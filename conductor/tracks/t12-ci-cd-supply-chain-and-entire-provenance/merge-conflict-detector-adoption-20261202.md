@@ -4,7 +4,7 @@
 
 This adoption proposal is based on PelicanBench main
 `7479829116a1c22e457ef72fb6de82023d7dec45`. The caller pins central candidate
-`1e01de06358cad7b2216604b4e2607fb87d00cc3` in both its reusable-workflow reference
+`715a49c4ef8635ec35ea5c8e7fd581e4fad8f3a5` in both its reusable-workflow reference
 and source input. Central PR #270 supplies source qualification; merge this
 consumer only after that exact implementation is accepted and its checks pass.
 No GitHub workflow execution or operational adoption is claimed by this source
