@@ -1,15 +1,13 @@
 name: Renovate
 on:
-  schedule:
-    - cron: '41 18 * * 0'
+  pull_request:
+    paths: [renovate.json, .github/workflows/renovate.yml]
+  push:
+    branches: [main]
+    paths: [renovate.json, .github/workflows/renovate.yml]
   workflow_dispatch:
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
-concurrency:
-  group: renovate
-  cancel-in-progress: false
+  contents: read
 jobs:
   renovate:
     runs-on: ubuntu-latest
