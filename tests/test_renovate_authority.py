@@ -4,7 +4,6 @@ import pytest
 
 from pelicanbench.validation import _validate_renovate_authority
 
-
 CALLER = """name: Renovate
 on:
   pull_request:
@@ -54,4 +53,6 @@ def test_noncanonical_caller_is_rejected(tmp_path: Path, caller: str) -> None:
 def test_competing_dependabot_config_is_rejected(tmp_path: Path) -> None:
     _write_caller(tmp_path, CALLER)
     (tmp_path / ".github/dependabot.yml").write_text("version: 2\n", encoding="utf-8")
-    assert {f.code for f in _validate_renovate_authority(tmp_path)} == {"renovate-competing-updater"}
+    assert {f.code for f in _validate_renovate_authority(tmp_path)} == {
+        "renovate-competing-updater"
+    }
