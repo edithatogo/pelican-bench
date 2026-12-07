@@ -492,3 +492,15 @@ the helpers outside the shipped package, with no participant endpoint or asset r
 This implementation choice does not amend D044 or exercise scientific/publication gates.
 The user remains decision-maker rather than a required rater; agent advice remains synthetic
 and non-independent. See `docs/t14-synthetic-contract-tests.md` for scope and limitations.
+
+## 7 December 2026 — dependency-update authority maintenance
+
+Use the already observed hosted Mend Renovate provider as the sole dependency
+proposal authority once its applicable manager coverage and account scope are
+confirmed. Replace the failed, write-capable scheduled action with a read-only
+pinned configuration validation call, preserving the current dependency policy.
+The local contract now checks the exact known caller shape and prevents adding
+a second Dependabot configuration; it is not an estate-wide workflow parser or
+provider entitlement check. Keep benchmark meaning and evidence levels unchanged.
+See T12/#84, repository-standards #2 and renovate-config #15. Integration requires
+the shared receiving revision and all normal hosted checks.

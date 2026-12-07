@@ -1100,6 +1100,43 @@ def _validate_ontology_interoperability(project: Path) -> list[ValidationFinding
     return findings
 
 
+def _validate_renovate_authority(project: Path) -> list[ValidationFinding]:
+    """Validate the known updater lane's canonical, read-only consumer caller."""
+    findings: list[ValidationFinding] = []
+    relative = ".github/workflows/renovate.yml"
+    path = project / relative
+    # This is a deliberately narrow, exact caller contract, not a general YAML parser.
+    caller = (
+        r"name: Renovate\non:\n  pull_request:\n"
+        r"    paths: \[renovate\.json, \.github/workflows/renovate\.yml\]\n"
+        r"  push:\n    branches: \[main\]\n"
+        r"    paths: \[renovate\.json, \.github/workflows/renovate\.yml\]\n"
+        r"  workflow_dispatch:\npermissions:\n  contents: read\njobs:\n  renovate:\n"
+        r"    uses: edithatogo/renovate-config/\.github/workflows/validate\.yml@[0-9a-f]{40}\n"
+        r"    with:\n      config-path: renovate\.json\n"
+    )
+    if path.exists() and re.fullmatch(caller, path.read_text(encoding="utf-8")) is None:
+        findings.append(
+            ValidationFinding(
+                "error",
+                "renovate-caller-unsafe",
+                "Renovate must use the immutable read-only configuration validator caller",
+                relative,
+            )
+        )
+    for relative in (".github/dependabot.yml", ".github/dependabot.yaml"):
+        if (project / relative).exists():
+            findings.append(
+                ValidationFinding(
+                    "error",
+                    "renovate-competing-updater",
+                    "Do not introduce a competing Dependabot update configuration",
+                    relative,
+                )
+            )
+    return findings
+
+
 def _validate_quality_configuration(project: Path) -> list[ValidationFinding]:
     findings: list[ValidationFinding] = []
     pyproject_path = project / "pyproject.toml"
@@ -1214,7 +1251,6 @@ def _validate_quality_configuration(project: Path) -> list[ValidationFinding]:
             "autonomous",
         ),
         ".github/workflows/mutation.yml": ("mutation_smoke.py", "mutmut"),
-        ".github/workflows/renovate.yml": ("renovatebot/github-action@",),
     }
     for relative, fragments in required_fragments.items():
         path = project / relative
@@ -1231,6 +1267,8 @@ def _validate_quality_configuration(project: Path) -> list[ValidationFinding]:
                     relative,
                 )
             )
+
+    findings.extend(_validate_renovate_authority(project))
 
     codecov_path = project / "codecov.yml"
     if codecov_path.exists():
