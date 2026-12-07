@@ -43,3 +43,11 @@
 - [ ] Task: Complete bridge, migration and deprecation policy.
 - [ ] Task: Validate operational ownership, incident response and archival.
 - [ ] Task: Phase verification and stable-release checkpoint.
+
+## 7 December 2026 — single dependency-update authority (#84)
+
+- [~] Replace the known failing scheduled self-hosted writer with the shared immutable read-only Renovate validator, and forbid competing Dependabot configuration in the repository contract. The existing hosted bot dashboard #178 (6 December) shows actual GitHub Actions, pep621 and git-submodule discovery; self-hosted run 47723817704/job 146317359719 failed at its missing action entry point. Preserve existing `renovate.json` exactly.
+- [~] Nine isolated synthetic caller contract cases: reproduced the old gate failure; proposed helper passed all nine locally. Full Python 3.14 harness, formatting/type checks, actual reusable workflow invocation and receiving checks pending.
+- [ ] Integrate only after edithatogo/renovate-config#15 is received with exact workflow bytes, full checks pass, and current hosted provider scope and applicable manager coverage are confirmed. Review #194 separately; its dashboard-shape migration conflicts with current explicit configuration contract. Reconcile overlapping StepSecurity #192 without adding Dependabot. No historical Dependabot PR closure, publication, release, benchmark or evidence-level promotion.
+
+Codecov evidence remains independently recorded on #84: current receiving commit 470d6361ef0c50bf2331750a373cafac93dbb23c, Python job 143628821920 (90.14% coverage) and successful provider-issued patch status. Preserve the 90% threshold and existing scientific gates.

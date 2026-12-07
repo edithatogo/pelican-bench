@@ -70,3 +70,9 @@ A local `HARNESS_OK` demonstrates E2 fixture evidence for the checks that actual
 It does not establish that absent third-party tools passed, that remote CI is operational,
 or that the benchmark is empirically calibrated. E3 requires prospective model and human
 calibration evidence. E4 requires reproduction in an independently controlled environment.
+
+The known Renovate workflow is a read-only configuration validation caller, not
+a second scheduled dependency updater. Hosted provider activity and current
+manager coverage must be evidenced separately; no competing Dependabot config.
+The shared validator is pinned, and any change to its caller shape requires
+review with the local repository-contract tests. See T12/#84.
