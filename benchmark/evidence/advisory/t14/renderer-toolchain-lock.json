@@ -16,7 +16,7 @@
     "cairocffi": "1.7.1",
     "cairo": "1.18.4",
     "pyproject_sha256": "feb09f763e52a47897db12da2e7824968c714b5e79d1c3054383f658bee46d3b",
-    "uv_lock_sha256": "13eeca3e64bdf1fdac44434d0a8af03153f0842b380f86949f62da3b9610b94e"
+    "uv_lock_sha256": "53046a51ddfcd966c6b88aed4cb48f8aa772ed7433d8fd67747373d80027a348"
   },
   "boundaries": {
     "environment_independently_reproduced": false,
