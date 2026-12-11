@@ -10,6 +10,22 @@ permissions:
   contents: read
 jobs:
   renovate:
-    uses: edithatogo/renovate-config/.github/workflows/validate.yml@1625f6f5e8af9de00ca2ce9be929249a7dc6a3b1
-    with:
-      config-path: renovate.json
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@v2
+        with:
+          egress-policy: audit
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          submodules: recursive
+      - uses: renovatebot/github-action@581f6ac0a630038ab49d600de079abcbcee26c06 # renovate action, 2026-08-01
+        with:
+          configurationFile: renovate.json
+          renovate-version: 44.5.3
+          token: ${{ secrets.RENOVATE_TOKEN || github.token }}
+        env:
+          LOG_LEVEL: info
+          RENOVATE_REPOSITORIES: edithatogo/pelican-bench
