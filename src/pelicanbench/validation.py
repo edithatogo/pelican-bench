@@ -869,7 +869,6 @@ def _validate_ecosystem_contract(project: Path) -> list[ValidationFinding]:
         "edithatogo/authentext",
         "edithatogo/osf-cli-go",
         "edithatogo/substack-cli-ts",
-        "edithatogo/arxiv-paper-template",
         "edithatogo/hermes-training",
         "edithatogo/krita-cli",
         "edithatogo/pelican-bench",
@@ -886,8 +885,23 @@ def _validate_ecosystem_contract(project: Path) -> list[ValidationFinding]:
                 _relative(project, registry_path),
             )
         )
+    publication_interfaces = {"latex-paper-source", "arxiv-source-archive", "readiness-record"}
+    provider = next(
+        (item for item in registry.assets if item.name == "edithatogo/repository-standards"),
+        None,
+    )
+    if provider is not None and not publication_interfaces <= set(provider.interfaces):
+        findings.append(
+            ValidationFinding(
+                "error",
+                "missing-publication-provider-contract",
+                "repository-standards must retain the consolidated arXiv interfaces",
+                _relative(project, registry_path),
+            )
+        )
     all_names = {item.name for item in registry.assets}
     required_dispositions = {
+        "edithatogo/arxiv-paper-template",
         "edithatogo/UOGTO",
         "edithatogo/codev",
         "edithatogo/ralph-codex",

@@ -504,3 +504,18 @@ a second Dependabot configuration; it is not an estate-wide workflow parser or
 provider entitlement check. Keep benchmark meaning and evidence levels unchanged.
 See T12/#84, repository-standards #2 and renovate-config #15. Integration requires
 the shared receiving revision and all normal hosted checks.
+
+## 13 December 2026 — Consolidated arXiv preparation provider
+
+**Decision:** use `edithatogo/repository-standards/publishing/arxiv` for the
+existing local manuscript-quality hand-off, with candidate revision
+`539f273e84cc5c336caedb31be4915b2ab04c06b` qualified before consumer receipt. The publication plan names
+the component's working directory explicitly. Retain the former donor's
+identity and original source revision as historical evidence.
+
+**Acceptance:** test the generated command against an isolated checkout path
+containing spaces; reject a successor registry entry missing publication
+interfaces; retain deterministic bundles and disabled external writes; run the
+full harness and native checks; receive the provider on main before merging
+this consumer. No normative benchmark content, empirical evidence level,
+rights clearance, publication authority or T14 freeze decision changes.
