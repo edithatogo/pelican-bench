@@ -3,19 +3,25 @@
     {
       "asset_id": "github:edithatogo/repository-standards",
       "asset_kind": "github-repository",
-      "capability": "Estate-level solo-maintainer governance, release controls, and verification receipts.",
+      "capability": "Estate-level solo-maintainer governance, verification receipts, and reproducible arXiv preparation.",
       "command_names": [],
-      "contract": "Repository verification receipt v1 plus evidence-gated solo-maintainer controls.",
-      "direction": "import",
+      "contract": "Repository verification receipt v1 plus evidence-gated solo-maintainer controls and publishing/arxiv manuscript preparation.",
+      "direction": "bidirectional",
       "evidence": [
         "benchmark/schemas/repository-verification-receipt.schema.json",
         "src/pelicanbench/verification.py",
-        "scripts/generate_verification_receipt.py"
+        "scripts/generate_verification_receipt.py",
+        "src/pelicanbench/publication.py",
+        "docs/publication-roadmap.md",
+        "tests/test_ecosystem_publication_verification.py"
       ],
       "integration_class": "governance",
       "interfaces": [
         "verification-receipt-v1",
-        "repository-profile"
+        "repository-profile",
+        "latex-paper-source",
+        "arxiv-source-archive",
+        "readiness-record"
       ],
       "local_names": [
         "repository-standards"
@@ -24,8 +30,9 @@
       "rationale": "PelicanBench should conform to the user's estate-wide standards rather than inventing a parallel repository-governance dialect.",
       "relevance": "direct",
       "required": true,
-      "source_revision": "730561b4ffd2ab8790905f76b648eefcfc8c328f",
-      "status": "implemented"
+      "source_revision": "539f273e84cc5c336caedb31be4915b2ab04c06b",
+      "status": "implemented",
+      "notes": "Publication preparation is provided by publishing/arxiv in this repository. The historical arxiv-paper-template identity is retained separately; no authenticated submission or publication authority is delegated."
     },
     {
       "asset_id": "github:edithatogo/template-solo-data",
@@ -346,10 +353,10 @@
     {
       "asset_id": "github:edithatogo/arxiv-paper-template",
       "asset_kind": "github-repository",
-      "capability": "Reproducible, source-audited arXiv LaTeX build and readiness packaging.",
+      "capability": "Historical source of the consolidated arXiv preparation component.",
       "command_names": [],
-      "contract": "Export the manuscript into the template contract rather than vendoring the template into benchmark runtime.",
-      "direction": "export",
+      "contract": "Retain original template provenance; use repository-standards/publishing/arxiv for maintained preparation.",
+      "direction": "pattern-only",
       "evidence": [
         "publications/arxiv/main.tex",
         "src/pelicanbench/publication.py",
@@ -365,11 +372,12 @@
         "arxiv-paper-template"
       ],
       "name": "edithatogo/arxiv-paper-template",
-      "rationale": "The dedicated template already handles arXiv-specific reproducibility and source-package checks.",
-      "relevance": "direct",
+      "rationale": "The donor work is being consolidated into repository-standards; its original source revision remains historical evidence.",
+      "relevance": "pattern-source",
       "required": false,
       "source_revision": "d8194b41d1d3bb72853e249560cf9d6191f14c99",
-      "status": "contracted"
+      "status": "pattern-adopted",
+      "notes": "Final admitted donor commit: 0334455cd2f930d995b62ebe96d0a6d79dc67bd6. Maintained successor: edithatogo/repository-standards/publishing/arxiv at 539f273e84cc5c336caedb31be4915b2ab04c06b. This donor is not a required local clone or runtime provider."
     },
     {
       "asset_id": "github:edithatogo/scholarly-publishing-agents",

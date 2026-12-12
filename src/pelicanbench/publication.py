@@ -234,20 +234,34 @@ def default_publication_plan() -> PublicationPlan:
             ),
             PublicationAction(
                 action_id="arxiv-template-quality",
-                tool="arxiv-paper-template",
+                tool="repository-standards",
                 mode="local-check",
                 description=(
-                    "Copy the prepared paper directory into the dedicated template and run "
-                    "its reproducible quality target."
+                    "Use an isolated checkout of the received repository-standards revision, "
+                    "prepare its paper and metadata from the exported bundle, and run "
+                    "the component quality target after the documented mapping review."
                 ),
-                command=("make", "quality"),
+                command=(
+                    "make",
+                    "-C",
+                    "<REPOSITORY_STANDARDS_CHECKOUT>/publishing/arxiv",
+                    "quality",
+                ),
                 input_paths=(
                     "arxiv/paper/main.tex",
                     "arxiv/paper/metadata.json",
                     "arxiv/paper/references.bib",
                     ".sourceright/references.csl.json",
                 ),
-                requires_configuration=("local clone of edithatogo/arxiv-paper-template",),
+                requires_configuration=(
+                    "repository-standards candidate "
+                    "539f273e84cc5c336caedb31be4915b2ab04c06b; "
+                    "require central main reception before use",
+                    "replace <REPOSITORY_STANDARDS_CHECKOUT> with its isolated local checkout",
+                    "initialize publication submodules and tools using publishing/arxiv/README.md",
+                    "map exported metadata to the receiver schema and retain its readiness manifest",
+                    "copy the reviewed paper and SourceRight workspace using docs/publication-roadmap.md",
+                ),
             ),
         ),
     )

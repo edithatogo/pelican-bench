@@ -41,3 +41,35 @@
 - [ ] Task: Complete bridge, migration and deprecation policy.
 - [ ] Task: Validate operational ownership, incident response and archival.
 - [ ] Task: Phase verification and stable-release checkpoint.
+
+## Provider consolidation — 13 December 2026
+
+This bounded maintenance change moves the existing arXiv preparation hand-off to
+`repository-standards/publishing/arxiv`. It does not change benchmark tasks,
+scores, empirical claims, rights decisions or publication authority.
+
+Acceptance before receiving this consumer:
+
+- [~] The generated local quality command selects the central publication component even when its checkout path contains spaces.
+- [~] The ecosystem registry retains the historical donor identity and requires the successor's publication interfaces.
+- [~] Publication bundles remain deterministic and external writes remain disabled.
+- [!] The existing full harness and the consumer's own hosted checks qualify the final candidate.
+- [ ] The central provider is received on main before this consumer is merged.
+
+The local candidate passed all 12 focused publication/ecosystem tests and Ruff
+on Python 3.15.2 after initializing the pinned Conductor submodule. The full
+harness was attempted and its pytest process was killed; the execution
+environment then went offline. The patch was reconstructed from the same
+immutable GitHub base. Actual hosted qualification for the reconstructed head
+remains required; no full-harness success is claimed.
+
+Candidate provider: `539f273e84cc5c336caedb31be4915b2ab04c06b` in
+[repository-standards #437](https://github.com/edithatogo/repository-standards/pull/437).
+This is a test pin until actual main reception. External tool execution and
+scientific/publication gates above remain outstanding.
+
+The exported internal metadata needs the receiver-schema mapping documented in
+`docs/publication-roadmap.md`; it lacks the receiver's abstract, categories,
+license and comments keys. This manual preparation and execution against the
+actual manuscript remain external-tool qualification work. The command-path
+test and repository checks do not establish that publication decisions are complete.
