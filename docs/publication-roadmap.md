@@ -98,8 +98,36 @@ The maintained provider is
 [repository-standards/publishing/arxiv](https://github.com/edithatogo/repository-standards/tree/539f273e84cc5c336caedb31be4915b2ab04c06b/publishing/arxiv).
 Use an isolated checkout at the received provider revision recorded in
 `benchmark/integrations/ecosystem-registry.json`. Initialize its publication
-submodules and native tools, copy the prepared bundle's `arxiv/paper/` contents
-into the component's `paper/` directory, then run:
+submodules and native tools using the component's README.
+
+Prepare the component's `paper/` directory from the exported manuscript,
+retaining the receiving `readiness-manifest.json` and its open human gates.
+Replace the sample manuscript files with the exported paper sources; keep
+unused sample sections and figures out of the prepared source package. Copy the
+bundle's `.sourceright/references.csl.json` into the component's corresponding
+workspace when running the provenance hand-off.
+
+The exported PelicanBench metadata is an internal draft record. Review and map
+it to the component schema before invoking quality:
+
+| Component field | Preparation from the existing draft |
+|---|---|
+| `title`, `authors` | Preserve the recorded values and their review status. |
+| `abstract` | Use the authored manuscript abstract, with plain-text rendering reviewed. |
+| `categories` | Map the recorded primary and secondary candidates to a list; category confirmation remains pending. |
+| `license` | Preserve the review-required decision marker until the owner selects a licence. |
+| `comments` | Prepare a draft comment from the manuscript's actual scope; retain its methods/software-alpha limitations. |
+
+Retain the exported `submission_status`, limitations and original metadata as
+provenance. Passing the component's structural validator does not confirm these
+publication decisions. The source schema requires these fields, so copying the
+internal metadata file unchanged is insufficient.
+
+Run the receiving metadata preflight, then the quality target:
+
+```sh
+python3 /path/to/repository-standards/publishing/arxiv/scripts/validate_manifest.py
+```
 
 ```sh
 make -C /path/to/repository-standards/publishing/arxiv quality

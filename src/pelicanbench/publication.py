@@ -238,8 +238,8 @@ def default_publication_plan() -> PublicationPlan:
                 mode="local-check",
                 description=(
                     "Use an isolated checkout of the received repository-standards revision, "
-                    "copy the prepared paper into publishing/arxiv/paper, and run its "
-                    "reproducible quality target."
+                    "prepare its paper and metadata from the exported bundle, and run "
+                    "the component quality target after the documented mapping review."
                 ),
                 command=(
                     "make",
@@ -259,6 +259,8 @@ def default_publication_plan() -> PublicationPlan:
                     "require central main reception before use",
                     "replace <REPOSITORY_STANDARDS_CHECKOUT> with its isolated local checkout",
                     "initialize publication submodules and tools using publishing/arxiv/README.md",
+                    "map exported metadata to the receiver schema and retain its readiness manifest",
+                    "copy the reviewed paper and SourceRight workspace using docs/publication-roadmap.md",
                 ),
             ),
         ),

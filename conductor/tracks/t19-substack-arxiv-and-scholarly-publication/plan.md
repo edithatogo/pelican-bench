@@ -67,3 +67,9 @@ Candidate provider: `539f273e84cc5c336caedb31be4915b2ab04c06b` in
 [repository-standards #437](https://github.com/edithatogo/repository-standards/pull/437).
 This is a test pin until actual main reception. External tool execution and
 scientific/publication gates above remain outstanding.
+
+The exported internal metadata needs the receiver-schema mapping documented in
+`docs/publication-roadmap.md`; it lacks the receiver's abstract, categories,
+license and comments keys. This manual preparation and execution against the
+actual manuscript remain external-tool qualification work. The command-path
+test and repository checks do not establish that publication decisions are complete.
