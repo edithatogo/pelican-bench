@@ -254,7 +254,9 @@ def default_publication_plan() -> PublicationPlan:
                     ".sourceright/references.csl.json",
                 ),
                 requires_configuration=(
-                    "repository-standards candidate 539f273e84cc5c336caedb31be4915b2ab04c06b; require central main reception before use",
+                    "repository-standards candidate "
+                    "539f273e84cc5c336caedb31be4915b2ab04c06b; "
+                    "require central main reception before use",
                     "replace <REPOSITORY_STANDARDS_CHECKOUT> with its isolated local checkout",
                     "initialize publication submodules and tools using publishing/arxiv/README.md",
                 ),

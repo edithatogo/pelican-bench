@@ -110,7 +110,7 @@ def build_task(
         "prompt_template",
         (
             "Generate an SVG of a {animal} {relation_phrase} {mobile_object}, "
-            "viewed from the {viewpoint}, in a {style} style."  # ruff: ignore[missing-f-string-syntax] -- .format() template
+            "viewed from the {viewpoint}, in a {style} style."  # ruff: ignore[possibly-missing-f-string-prefix] -- .format() template
         ),
     )
     prompt = str(template).format(
