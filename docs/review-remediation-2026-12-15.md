@@ -21,13 +21,17 @@ Run-identity environment binding intentionally changes run IDs across environmen
 
 ## Execution plan
 
-- [~] Repair scientific decisions and evidence controls with regressions demonstrating prior failures.
-- [~] Repair protocol/run provenance and current claim descriptions.
-- [~] Stabilise locked CI, packaging and dependency automation.
-- [ ] Apply minimal validated helper/dependency simplifications.
-- [ ] Reconcile existing publication and dependency PRs, retaining qualified gates.
-- [ ] Run focused verification, full harness, and final-head GitHub checks.
-- [ ] Record exact commits, results, known limitations and real canary prerequisites.
+- [x] Repair scientific decisions and evidence controls with regressions demonstrating prior failures.
+- [x] Repair protocol/run provenance and current claim descriptions.
+- [x] Stabilise locked CI, packaging and dependency automation.
+- [x] Apply minimal validated helper/dependency simplifications.
+- [x] Integrate the publication successor and qualified dependency changes; record dispositions for the remaining PRs.
+- [x] Run focused verification, the complete harness, and exact-head GitHub checks on the integrated implementation.
+- [x] Record exact commits, results, known limitations and real canary prerequisites.
+
+Reception remains subject to the enforced checks on the resulting PR head. The
+receipt below names the tested implementation revision; any later documentation
+commit must also pass GitHub's checks before merge. PR closures follow reception.
 
 Live empirical results, participant calibration, externally controlled reproduction and publication remain separate evidenced activities. No provider credentials or paid execution are assumed.
 
@@ -55,13 +59,28 @@ Live empirical results, participant calibration, externally controlled reproduct
 
 ## Validation observations
 
-The latest local full-harness attempt passed 791 tests with one skip and 90.58%
-combined coverage. It passed repository, schema, Conductor, rights, T14 freeze,
-protocol, deterministic replay, publication hand-off, mutation, all eleven taxonomy,
-static audit, Ruff and ty gates. The process stopped during the following Pyright
-stage without a diagnostic; completion of that stage and the final-head hosted
-harness remains required. The local installed-wheel smoke returned
-`INSTALLED_WHEEL_OK` under Python 3.14.5.
+The complete local harness passed uninterrupted with exit 0 and `HARNESS_OK`:
+791 tests passed, one optional SHACL-engine test skipped, and 90.58% combined
+coverage. It passed repository, schema, Conductor, rights, T14 freeze, protocol,
+deterministic replay, publication hand-off, mutation, all eleven taxonomy, static
+audit, Ruff, ty and the configured Pyright gates. Public-API type completeness
+was 94%, above the unchanged 90% threshold. The local installed-wheel smoke
+returned `INSTALLED_WHEEL_OK` under Python 3.14.5.
+
+The local Git tree `8313d012c5865e4aaf20a1553de560687077be29` is identical to
+published implementation commit `f9c2d8ad2b64c5530a0832ac809954fb3b86ac43`.
+Its hosted full harness also returned `HARNESS_OK`: 789 tests passed, three
+dependency-specific tests skipped, and 90.52% combined coverage. The separate
+renderer bridge and genuine SHACL jobs passed. Free-threaded Python passed
+193 tests; stable/nightly Rust, static quality, Vale, privacy, security and
+Renovate checks passed, and Codecov accepted the upload. The manual-only full
+mutmut job was explicitly skipped; the mutation-smoke gate passed.
+
+Machine-readable commands, counts, check URLs, source bindings and PR dispositions
+are retained in
+`benchmark/evidence/review-2026-12-15/engineering-acceptance.json`. The earlier
+local exit 247 at Pyright did not recur in either the isolated checks or the
+complete rerun; its exact cause remains unproven.
 
 The strict hashed core/dev/Hub audit covered 56 packages with zero findings and zero
 skips. The optional explorer audit covered 62 packages and reports four unresolved
@@ -69,21 +88,41 @@ orjson advisories. Its publication preflight deliberately fails before authentic
 or writes. These results qualify the audited closures; they do not establish that a
 future hosted Space build is reproducible or cleared.
 
-The first hosted integration checks passed installed-wheel, renderer bridge,
-Rust, SHACL, privacy and security. Ruff found an ambiguous test regex and formatting;
-those were corrected. Renovate rejected the proposed dashboard object under its
-pinned 44.166.0 validator, so the compatible boolean remains and PR #194 is deferred.
-Final-head checks and merge evidence belong to
+The first hosted integration exposed an ambiguous test regex and formatting;
+both were corrected and the subsequent native checks passed. Renovate rejected
+the proposed dashboard object under its pinned 44.166.0 validator, so the compatible
+boolean remains and PR #194 is deferred. Final reception and merge evidence belong to
 [PR #200](https://github.com/edithatogo/pelican-bench/pull/200).
 
 ## Required merge checks
 
 [Ruleset 29489015](https://github.com/edithatogo/pelican-bench/rules/29489015)
-is active for `main`. It requires a pull request, an up-to-date branch, and six
+is active for `main`. It requires a pull request, an up-to-date branch, and eight
 GitHub Actions checks: `python (3.14)`, `python-quality`, `installed-wheel`,
-`privacy-and-secrets`, `renderer-bridge` and `rust`. Required approvals are zero;
+`privacy-and-secrets`, `renderer-bridge`, `rust`, `audit` and `ontology-shacl`.
+Required approvals are zero;
 the bypass list is empty. Deletion and force pushes are blocked. The observed
 API receipt is `benchmark/evidence/review-2026-12-15/main-ruleset.json`.
+
+## Existing PR reconciliation
+
+Apply these dispositions after successful reception of PR #200; the machine-readable
+receipt retains each audited head. Recheck any moved head before closing it.
+
+| PRs | Disposition and reason |
+| --- | --- |
+| #197 | Integrated with ancestry; receive #200 with a merge commit. |
+| #198, #13 | Bounded immutable Action updates integrated; attest is 4.2.2. |
+| #182, #185, #186, #189 | Superseded by qualified Pillow, Brotli, certifi and filelock updates. |
+| #184, #187, #188 | Resolved by removal of the unused aiohttp, multidict and urllib3 closure. |
+| #183 | Existing scanner pins retained and useful manual profile selector integrated. |
+| #28, #31, #36 | Obsolete historical-environment edits; current lock already covers the requested versions. Preserve the historical snapshot. |
+| #179, #180 | Replaced by the reviewed lock/support strategy. #179 additionally excludes supported Python 3.14 and omits its matching lock change. |
+| #192 | Do not adopt the conflicting dependency writer, competing Dependabot configuration or mutable action pin. |
+| #199 | Replace the broad update with the narrower qualified dependency refresh. Not every proposed version change was adopted; future maintenance must start from the new manifest. |
+| #194 | Defer until the shared validator supports the dashboard object. |
+| #37, #38 | Retain major checkout/setup-python upgrades for a fresh compatible proposal and consumer qualification. |
+| #190 | Retain draft and offline runner/image/scanner qualification. Upstream repository-standards #126 is merged, but the consumer's offline run was cancelled. |
 
 ## Remaining evidence and operational work
 

@@ -39,7 +39,8 @@ does not advance the reusable workflow or add another dependency writer.
 Activate repository ruleset `29489015` for the default branch, with no bypass
 actors: require a pull request, zero mandatory approvals, an up-to-date branch,
 and the GitHub Actions checks `python (3.14)`, `python-quality`, `installed-wheel`,
-`privacy-and-secrets`, `renderer-bridge` and `rust`. Block deletion and force
+`privacy-and-secrets`, `renderer-bridge`, `rust`, `audit` and `ontology-shacl`.
+Block deletion and force
 pushes. Manual-only and path-filtered jobs are not universal merge requirements.
 The observed ruleset is retained with the review evidence.
 

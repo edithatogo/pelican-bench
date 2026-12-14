@@ -41,4 +41,4 @@
 
 ## Approved repository review remediation — 15 December 2026
 
-- [~] Complete the applicable correctness, provenance and engineering repairs in [the consolidated review plan](../../../docs/review-remediation-2026-12-15.md). Preserve empirical, independent and frozen-evidence boundaries; record focused checks and the full harness before completion.
+- [x] Implement and validate the applicable correctness, provenance and engineering repairs in [the consolidated review plan](../../../docs/review-remediation-2026-12-15.md). The complete local and hosted harnesses passed on the recorded implementation tree. Final reception requires the enforced PR checks; empirical, independent and frozen-evidence gates remain unchanged.
