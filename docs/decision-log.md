@@ -30,6 +30,19 @@ updates. Preserve the former donor's provenance and all manuscript/publication
 decisions. The two conflicting lint edits use the implementation's behaviour-preserving
 forms instead of version-specific Ruff suppression names.
 
+Keep `dependencyDashboard: true` while the pinned shared validator installs
+Renovate 44.166.0. The object migration in PR #194 fails that validator; the
+provider's current main has the same version. The repository contract accepts
+both enabled shapes so a later qualified migration is possible, but this change
+does not advance the reusable workflow or add another dependency writer.
+
+Activate repository ruleset `29489015` for the default branch, with no bypass
+actors: require a pull request, zero mandatory approvals, an up-to-date branch,
+and the GitHub Actions checks `python (3.14)`, `python-quality`, `installed-wheel`,
+`privacy-and-secrets`, `renderer-bridge` and `rust`. Block deletion and force
+pushes. Manual-only and path-filtered jobs are not universal merge requirements.
+The observed ruleset is retained with the review evidence.
+
 See `docs/review-remediation-2026-12-15.md` for acceptance evidence and remaining work.
 
 ## Code-only GitHub delivery, 2026-08-31

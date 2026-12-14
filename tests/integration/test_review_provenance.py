@@ -60,19 +60,23 @@ def test_protocol_accepts_complete_contract_and_detects_data_drift(protocol_work
 def test_protocol_never_follows_paths_outside_workspace(protocol_workspace, unsafe):
     root, lock = protocol_workspace
     lock["files"][0]["path"] = unsafe
-    with pytest.raises(ValueError, match="relative|escape|workspace"):
+    with pytest.raises(ValueError, match=r"relative|escape|workspace"):
         verify_study_protocol(root, lock)
 
 
 def test_run_identity_binds_environment_but_result_identity_compares_outputs(heritage):
     common = {
-        "tasks": [heritage], "artifacts": [],
-        "benchmark_release": heritage.benchmark_release, "benchmark_commit": "review",
-        "model_id": "fixture/review", "model_revision": "1", "adapter_id": "fixture",
-        "seed": 1, "configuration": {},
+        "tasks": [heritage],
+        "artifacts": [],
+        "benchmark_release": heritage.benchmark_release,
+        "benchmark_commit": "review",
+        "model_id": "fixture/review",
+        "model_revision": "1",
+        "adapter_id": "fixture",
+        "seed": 1,
+        "configuration": {},
     }
     first = build_run_manifest(**common, environment_digest="environment-a")
     second = build_run_manifest(**common, environment_digest="environment-b")
     assert first.run_id != second.run_id
     assert first.result_hash == second.result_hash
-

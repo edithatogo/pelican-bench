@@ -143,9 +143,9 @@
       "sha256": "sha256:e062c0e8e43f2408da091ddcabda2011f29857119185607a53bf258417dfd6e1"
     },
     {
-      "bytes": 8993,
+      "bytes": 8965,
       "path": "src/pelicanbench/models.py",
-      "sha256": "sha256:d33f4e3d5670ed5df1dbce136cabfbb8131a6ec42823cecf6a7393dc44494d4f"
+      "sha256": "sha256:8f59118fe8c926a18125e8f64e2c435c3c939236c81b3c9345eba136c7996e3a"
     },
     {
       "bytes": 8176,
