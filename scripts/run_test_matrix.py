@@ -46,7 +46,10 @@ DEFAULT_CATEGORY_TIMEOUT_SECONDS = 60
 # The unit selector intentionally includes the broad historical root-level suite.
 # Keep enough headroom for deterministic rendering tests on a concurrently loaded
 # development machine while retaining a finite, fail-closed timeout.
-CATEGORY_TIMEOUT_SECONDS = {"unit": 600}
+# macOS arm64 passed the full suite in 117.73s, but its isolated e2e lane hit
+# the 60s watchdog after 23 tests (Actions run 49401908661). Retain a finite
+# limit with host headroom; selectors, test assertions and other limits stay fixed.
+CATEGORY_TIMEOUT_SECONDS = {"unit": 600, "e2e": 180}
 
 CATEGORIES = tuple(CATEGORY_SELECTORS)
 

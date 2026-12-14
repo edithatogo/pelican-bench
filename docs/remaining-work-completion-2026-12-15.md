@@ -144,3 +144,13 @@ columns on narrow screens. A bounded CSS correction gives the table a minimum
 readable width with contained horizontal scrolling. Browser assertions now check
 single-line Inspect labels on desktop and mobile as well as page containment.
 Both corrections remain in PR #206; no additional PR is needed.
+
+The isolated Cairo 1.18.4 macOS run subsequently passed all 986 tests, including
+the frozen render commitments, with 91.20% coverage. A later taxonomy run exceeded
+the end-to-end category's 60-second watchdog; the other ten categories and all
+nine mutation sentinels passed. The failure is retained in
+`benchmark/evidence/completion-2026-12-15/macos-e2e-watchdog-failure.json`.
+Structured gate results now remain in the bound harness log. The end-to-end
+category receives a finite 180-second scheduling allowance; test selection,
+assertions, timeout failure handling and normative benchmark limits are unchanged.
+Fresh complete native validation remains the integration gate.
