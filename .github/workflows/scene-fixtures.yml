@@ -37,7 +37,8 @@ jobs:
           uv sync --frozen --extra dev --extra analysis
           npm ci --prefix web/scene-renderer
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends blender
+          sudo apt-get install --yes --no-install-recommends blender python3-numpy
+          blender --background --factory-startup --python-exit-code 1 --python-expr 'import numpy; print("Blender NumPy:", numpy.__version__)'
           cd web/scene-renderer
           npx playwright install --with-deps chromium
       - name: Check scene contracts and native helper syntax
