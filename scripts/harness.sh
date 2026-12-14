@@ -220,10 +220,11 @@ python -m pelicanbench.cli verification-receipt \
 printf '%s\n' '== Dependency-free quality, prose, toolchain, mutation, and taxonomy gates =='
 python scripts/static_audit.py --output artifacts/static-audit.json
 python scripts/prose_audit.py --output artifacts/prose-audit.json
-python scripts/toolchain_preflight.py --output artifacts/toolchain-preflight.json >/dev/null
-python scripts/mutation_smoke.py --output artifacts/mutation-smoke.json >/dev/null
-python scripts/run_test_matrix.py --output artifacts/test-taxonomy.json >/dev/null
-python scripts/quality_gate.py --output artifacts/quality-gate.json --coverage coverage.xml >/dev/null
+# Keep each gate's structured result in the retained harness log, including failures.
+python scripts/toolchain_preflight.py --output artifacts/toolchain-preflight.json
+python scripts/mutation_smoke.py --output artifacts/mutation-smoke.json
+python scripts/run_test_matrix.py --output artifacts/test-taxonomy.json
+python scripts/quality_gate.py --output artifacts/quality-gate.json --coverage coverage.xml
 
 if command -v ruff >/dev/null 2>&1; then
   printf '%s\n' '== Ruff =='
