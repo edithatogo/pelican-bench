@@ -1,8 +1,9 @@
+import json
 from pathlib import Path
 
 import pytest
 
-from pelicanbench.validation import _validate_renovate_authority
+from pelicanbench.validation import _validate_quality_configuration, _validate_renovate_authority
 
 CALLER = """name: Renovate
 on:
@@ -56,3 +57,39 @@ def test_competing_dependabot_config_is_rejected(tmp_path: Path) -> None:
     assert {f.code for f in _validate_renovate_authority(tmp_path)} == {
         "renovate-competing-updater"
     }
+
+
+def test_python_compatibility_range_is_exempt_from_dependency_pinning(root: Path) -> None:
+    config = json.loads((root / "renovate.json").read_text(encoding="utf-8"))
+    matches = [
+        rule
+        for rule in config["packageRules"]
+        if "pep621" in rule.get("matchManagers", [])
+        and "requires-python" in rule.get("matchDepTypes", [])
+    ]
+    assert matches, "requires-python needs an explicit compatibility-policy exception"
+    assert matches[-1]["enabled"] is False
+
+
+@pytest.mark.parametrize("dashboard", [True, {"enabled": True}])
+def test_renovate_dashboard_schema_migration_preserves_enabled_gate(
+    tmp_path: Path, dashboard
+) -> None:
+    (tmp_path / "renovate.json").write_text(
+        json.dumps({"enabled": True, "dependencyDashboard": dashboard})
+    )
+    assert not any(
+        item.code == "renovate-disabled" for item in _validate_quality_configuration(tmp_path)
+    )
+
+
+@pytest.mark.parametrize(
+    "dashboard", [False, None, "true", {}, {"enabled": False}, {"enabled": "true"}]
+)
+def test_dashboard_missing_or_nonboolean_enablement_is_rejected(tmp_path: Path, dashboard) -> None:
+    (tmp_path / "renovate.json").write_text(
+        json.dumps({"enabled": True, "dependencyDashboard": dashboard})
+    )
+    assert any(
+        item.code == "renovate-disabled" for item in _validate_quality_configuration(tmp_path)
+    )

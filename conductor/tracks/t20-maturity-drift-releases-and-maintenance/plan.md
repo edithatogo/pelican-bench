@@ -38,3 +38,7 @@
 - [ ] Task: Complete bridge, migration and deprecation policy.
 - [ ] Task: Validate operational ownership, incident response and archival.
 - [ ] Task: Phase verification and stable-release checkpoint.
+
+## Approved repository review remediation — 15 December 2026
+
+- [~] Complete the applicable correctness, provenance and engineering repairs in [the consolidated review plan](../../../docs/review-remediation-2026-12-15.md). Preserve empirical, independent and frozen-evidence boundaries; record focused checks and the full harness before completion.

@@ -11,14 +11,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           submodules: recursive
-      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with: {python-version: '3.14'}
-      - run: python -m pip install -e '.[dev]' pip-audit bandit
-      - run: pip-audit
-      - run: bandit -q -r src scripts -x tests -b .bandit-baseline.json
+      - run: python -m pip install uv==0.11.8
+      - name: Install reviewed project lock
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-env
+        run: |
+          uv sync --locked --extra dev --extra hub --python "$(command -v python)"
+          echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
+      - name: Audit the locked environment
+        run: |
+          uv export --locked --extra dev --extra hub --no-emit-project \
+            --format requirements.txt --output-file "$RUNNER_TEMP/pelicanbench-audit.txt"
+          uv tool run --from pip-audit==2.10.1 pip-audit --strict --no-deps \
+            --disable-pip --require-hashes --requirement "$RUNNER_TEMP/pelicanbench-audit.txt"
+      - run: uv tool run --from bandit==1.9.4 bandit -q -r src scripts -x tests -b .bandit-baseline.json
       - name: SVG and scorer adversarial suite
         run: python -m pytest -q tests/test_svg_scoring.py tests/test_metamorphic.py tests/test_fuzzing.py
       - name: Bounded mutation fuzz campaign

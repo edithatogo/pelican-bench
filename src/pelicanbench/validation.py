@@ -40,6 +40,7 @@ from .registry import (
     runtime_profile_for_model,
 )
 from .release_records import ReleasePackageReceipt
+from .semantic import EmpiricalCalibrationReceipt
 from .taskgen import load_grammar, task_set_commitment
 from .workgraph import build_issue_manifest, track_metadata_paths
 
@@ -135,6 +136,7 @@ SCHEMA_MODELS = {
     "run-manifest.schema.json": RunManifest,
     "scorecard.schema.json": ScoreCard,
     "semantic-assessment.schema.json": SemanticAssessment,
+    "empirical-calibration-receipt.schema.json": EmpiricalCalibrationReceipt,
     "trial-record.schema.json": TrialRecord,
     "evaluation-record.schema.json": EvaluationRecord,
     "source-record.schema.json": SourceRecord,
@@ -869,7 +871,6 @@ def _validate_ecosystem_contract(project: Path) -> list[ValidationFinding]:
         "edithatogo/authentext",
         "edithatogo/osf-cli-go",
         "edithatogo/substack-cli-ts",
-        "edithatogo/arxiv-paper-template",
         "edithatogo/hermes-training",
         "edithatogo/krita-cli",
         "edithatogo/pelican-bench",
@@ -886,8 +887,23 @@ def _validate_ecosystem_contract(project: Path) -> list[ValidationFinding]:
                 _relative(project, registry_path),
             )
         )
+    publication_interfaces = {"latex-paper-source", "arxiv-source-archive", "readiness-record"}
+    provider = next(
+        (item for item in registry.assets if item.name == "edithatogo/repository-standards"),
+        None,
+    )
+    if provider is not None and not publication_interfaces <= set(provider.interfaces):
+        findings.append(
+            ValidationFinding(
+                "error",
+                "missing-publication-provider-contract",
+                "repository-standards must retain the consolidated arXiv interfaces",
+                _relative(project, registry_path),
+            )
+        )
     all_names = {item.name for item in registry.assets}
     required_dispositions = {
+        "edithatogo/arxiv-paper-template",
         "edithatogo/UOGTO",
         "edithatogo/codev",
         "edithatogo/ralph-codex",
@@ -1289,7 +1305,11 @@ def _validate_quality_configuration(project: Path) -> list[ValidationFinding]:
         except json.JSONDecodeError:
             pass
         else:
-            if renovate.get("enabled") is False or renovate.get("dependencyDashboard") is not True:
+            dashboard = renovate.get("dependencyDashboard")
+            dashboard_enabled = (
+                dashboard.get("enabled") if isinstance(dashboard, dict) else dashboard
+            )
+            if renovate.get("enabled") is not True or dashboard_enabled is not True:
                 findings.append(
                     ValidationFinding(
                         "error",

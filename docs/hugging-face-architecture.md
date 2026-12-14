@@ -15,6 +15,12 @@ PelicanBench prepares three independently versioned Hub repositories:
 The dataset is authoritative. Spaces consume pinned dataset revisions and must not contain
 sealed tasks, credentials or unversioned normative scores.
 
+The `hub` installation extra contains only the Hub publishing client. Local UI evaluation
+uses `uv sync --locked --extra explorer`. The optional Gradio closure is currently held for
+unresolved orjson advisories; successful core tests do not qualify that environment for
+publication. The publication workflow audits the locked Space dependencies before performing writes.
+See [the dependency hold](reproducible-environments.md#explorer-dependency-hold).
+
 ## Storage and jobs
 
 Large mutable traces, temporary renders and checkpoints belong in short-lived job storage

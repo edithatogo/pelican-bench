@@ -30,10 +30,11 @@
 - [x] Task: Generate a repository-standards verification receipt with explicit pass, fail and skipped checks.
 - [x] Task: Generate deterministic source/full-history archives, Git bundle, publication archive, QA receipt and top-level checksums.
 - [x] Review fix: Reconcile contingency-model runtime and pilot-plan contracts, widen the bounded unit-taxonomy budget for concurrent workloads, preflight the optional free-threaded test environment, and make Entire status non-interactive. Evidence: full `scripts/harness.sh` (`HARNESS_OK`). Commits: `b63afd2`, `9b63ea6`.
-- [ ] Task: Run remote GitHub CI, release attestations and Entire CLI provenance.
+- [x] Task: Run remote GitHub CI. Dated exact-head native harness evidence is recorded in PR #197 (13 December 2026); the current remediation head requires fresh checks.
+- [ ] Task: Produce release attestations and Entire CLI provenance for an authorized release.
 - [ ] Task: Verify the published release from an independent clean clone.
 
-**Current limitation:** Configured remote workflows are not counted as executed evidence.
+**Current limitation:** Historical remote CI and Codecov evidence exist. Current-revision checks, independent release verification and Entire CLI provenance remain separate acceptance requirements.
 
 ## P3 Hardened
 
@@ -51,3 +52,7 @@
 - [ ] Integrate only after edithatogo/renovate-config#15 is received with exact workflow bytes, full checks pass, and current hosted provider scope and applicable manager coverage are confirmed. Review #194 separately; its dashboard-shape migration conflicts with current explicit configuration contract. Reconcile overlapping StepSecurity #192 without adding Dependabot. No historical Dependabot PR closure, publication, release, benchmark or evidence-level promotion.
 
 Codecov evidence remains independently recorded on #84: current receiving commit 470d6361ef0c50bf2331750a373cafac93dbb23c, Python job 143628821920 (90.14% coverage) and successful provider-issued patch status. Preserve the 90% threshold and existing scientific gates.
+
+## Approved repository review remediation — 15 December 2026
+
+- [~] Complete the applicable correctness, provenance and engineering repairs in [the consolidated review plan](../../../docs/review-remediation-2026-12-15.md). Preserve empirical, independent and frozen-evidence boundaries; record focused checks and the full harness before completion.

@@ -26,6 +26,10 @@ machine-readable receipt. The full suite separately enforces at least 90% branch
 coverage. The coverage total weights executable lines and branch arcs, matching
 `coverage.py`; it does not average line and branch percentages.
 
+The ordinary CI, nightly and release harnesses run these independent lanes. The separate
+eleven-job taxonomy workflow is available on demand for diagnosis; it does not repeat every
+category on each pull request. Each category retains its own exit status, timeout and receipt.
+
 ## Repository-native floor
 
 The dependency-free checks include:
@@ -42,7 +46,7 @@ The dependency-free checks include:
 - contract, candidate, empirical-NLP and assurance validation; and
 - deterministic task, pilot, publication, SBOM and run-manifest replay.
 
-These checks are deliberately narrower than Ruff, mypy, Pyright, Vale, Hypothesis and
+These checks are deliberately narrower than Ruff, ty, basedpyright, Vale, Hypothesis and
 mutmut. Their receipt states that limitation.
 
 ## CI-only authoritative tools
@@ -52,17 +56,33 @@ The CI configuration fails closed on:
 ```text
 ruff check
 ruff format --check
-mypy --strict
-pyright (strict mode)
+ty check src/pelicanbench
+basedpyright (strict checks for adapters.py and verification.py)
+basedpyright public API type completeness >= 90%
 Vale prose linting
 Hypothesis property tests
 mutmut scheduled mutation campaign
 Codecov project and patch thresholds
 ```
 
+Ruff currently excludes `calibration_ops.py`, `campaign.py`, `coercion.py`,
+`design_assurance.py`, `judge_firewall.py`, `protocol.py` and `scoring.py`, as declared
+in `pyproject.toml`. These are exceptions to the lint/format scope, not evidence of a
+repository-wide Ruff pass. The whole-source ty check and the targeted strict basedpyright
+checks have different scopes. Retire exceptions when the affected module is qualified.
+
+Project dependencies come from `uv sync --locked`. The installed-wheel job builds and
+tests the noneditable distribution from outside the repository, including the public SVG
+fixture and renderer. Its result complements the source-checkout harness.
+
 Codecov requires 90% project and patch coverage. Renovate is configured with immutable
 GitHub Action digests, vulnerability alerts, minimum release age, dependency grouping and
 reviewed major updates.
+
+The read-only merge-conflict observer wakes after the main CI workflow completes, after
+relevant PR or base-branch changes, and on its daily catch-up schedule. It does not subscribe
+to every workflow's requested and completed events. Its status is separate from code and
+benchmark validation.
 
 ## Evidence interpretation
 

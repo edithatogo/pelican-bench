@@ -175,52 +175,53 @@ def test_fixture_model_qualification_cli_is_resumable(tmp_path: Path) -> None:
 
 
 @pytest.mark.e2e
-def test_design_and_judge_evidence_cli_matches_snapshots(tmp_path: Path) -> None:
+def test_design_and_judge_evidence_cli_rejects_fixture_promotion(tmp_path: Path) -> None:
     power_output = tmp_path / "power.json"
-    power = _json_output(
-        RUNNER.invoke(
-            app,
-            [
-                "simulate-design-power",
-                "--root",
-                str(ROOT),
-                "--spec",
-                str(ROOT / "benchmark/design/power-simulation.json"),
-                "--output",
-                str(power_output),
-            ],
-        )
+    power_result = RUNNER.invoke(
+        app,
+        [
+            "simulate-design-power",
+            "--root",
+            str(ROOT),
+            "--spec",
+            str(ROOT / "benchmark/design/power-simulation.json"),
+            "--output",
+            str(power_output),
+        ],
     )
-    assert power == json.loads(
-        (ROOT / "benchmark/evidence/snapshots/power-simulation.json").read_text()
-    )
+    assert power_result.exit_code == 2
+    power = json.loads(power_output.read_text())
+    assert power["status"] == "insufficient-design-assumptions"
+    assert power["recommended_replicates"] is None
+    assert not power["decision_eligible"]
+    assert power["scenarios"] == []
+    assert power["evidence_level"] == "E2"
 
     judge_output = tmp_path / "judges.json"
-    judge = _json_output(
-        RUNNER.invoke(
-            app,
-            [
-                "evaluate-judge-panel",
-                "--root",
-                str(ROOT),
-                "--config",
-                str(ROOT / "benchmark/judges/calibration-policy.json"),
-                "--source",
-                str(ROOT / "benchmark/fixtures/design/judge-calibration-observations.jsonl"),
-                "--output",
-                str(judge_output),
-                "--require-empirical",
-            ],
-        )
+    judge_result = RUNNER.invoke(
+        app,
+        [
+            "evaluate-judge-panel",
+            "--root",
+            str(ROOT),
+            "--config",
+            str(ROOT / "benchmark/judges/calibration-policy.json"),
+            "--source",
+            str(ROOT / "benchmark/fixtures/design/judge-calibration-observations.jsonl"),
+            "--output",
+            str(judge_output),
+            "--require-empirical",
+        ],
     )
-    assert judge["panel_empirically_qualified"]
-    snapshot = json.loads(
-        (ROOT / "benchmark/evidence/snapshots/judge-panel-calibration-fixture.json").read_text()
-    )
-    assert snapshot["evidence_level"] == "E2"
-    assert snapshot["evidence_context"] == "synthetic-fixture"
-    assert not snapshot["empirical_release_claim_permitted"]
-    assert snapshot["calibration_report"] == judge
+    assert judge_result.exit_code == 1
+    judge = json.loads(judge_output.read_text())
+    assert judge["panel_technically_qualified"]
+    assert judge["panel_empirical_threshold_met"]
+    assert not judge["panel_empirically_qualified"]
+    assert not judge["panel_qualified"]
+    assert judge["evidence_level"] == "E2"
+    assert judge["evidence_context"] == "synthetic-fixture"
+    assert not judge["empirical_release_claim_permitted"]
 
 
 @pytest.mark.e2e
@@ -287,6 +288,19 @@ def test_challenge_commit_reveal_verify_cli(tmp_path: Path) -> None:
 
 @pytest.mark.e2e
 def test_blinded_reassessment_and_replicate_wave_cli(tmp_path: Path) -> None:
+    policy = json.loads((ROOT / "benchmark/design/assumptions.json").read_text())
+    clusters = [f"cluster:{index:064x}" for index in range(16)]
+    policy.update(core_models=2, expected_cluster_ids=clusters, bootstrap_iterations=1000)
+    policy_path = tmp_path / "policy.json"
+    policy_path.write_text(json.dumps(policy))
+    source = tmp_path / "blinded.jsonl"
+    source.write_text(
+        "".join(
+            json.dumps({"cluster_id": cluster, "replicate": replicate, "outcome": outcome}) + "\n"
+            for index, cluster in enumerate(clusters)
+            for replicate, outcome in enumerate((0, 1, index % 2), start=1)
+        )
+    )
     reassessment = _json_output(
         RUNNER.invoke(
             app,
@@ -295,20 +309,21 @@ def test_blinded_reassessment_and_replicate_wave_cli(tmp_path: Path) -> None:
                 "--root",
                 str(ROOT),
                 "--source",
-                str(ROOT / "benchmark/fixtures/design/blinded-reassessment.jsonl"),
+                str(source),
                 "--tasks-per-model",
-                "64",
+                "8",
                 "--policy",
-                str(ROOT / "benchmark/design/replicate-reassessment.json"),
+                str(policy_path),
                 "--output",
                 str(tmp_path / "reassessment.json"),
             ],
         )
     )
     assert reassessment["status"] == "decision-ready"
-    assert reassessment == json.loads(
-        (ROOT / "benchmark/evidence/snapshots/blinded-reassessment-fixture.json").read_text()
-    )
+    assert reassessment["blinded_observations"] == 48
+    assert reassessment["complete_clusters"] == 16
+    assert reassessment["input_hash"].startswith("sha256:")
+    assert not reassessment["empirical_release_claim_permitted"]
 
     wave_path = tmp_path / "wave.json"
     planned = RUNNER.invoke(
@@ -328,4 +343,4 @@ def test_blinded_reassessment_and_replicate_wave_cli(tmp_path: Path) -> None:
     assert wave["current_replicates"] == 3
     assert wave["target_replicates"] == 5
     assert wave["additional_replicates"] == 2
-    assert wave["cell_count"] > 0
+    assert wave["cell_count"] == 6 * 64 * 2
