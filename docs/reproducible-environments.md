@@ -18,8 +18,9 @@ bash scripts/harness.sh
 
 CI uses the same locked development extra. Its virtual environment is outside the checkout,
 so tests that copy a repository do not copy the installed dependencies. The unused `analysis`
-extra remains empty for compatibility. `hub` installs the publishing client; the separate
-`explorer` extra contains Gradio and its UI dependencies. The scheduled full mutation
+extra remains empty for compatibility. `hub` installs the publishing client; the
+`explorer` extra is also empty because its viewer uses native static HTML/JavaScript.
+The scheduled full mutation
 campaign selects the `mutation` extra explicitly.
 
 `--locked` fails when project dependency metadata and the lock disagree; CI must not regenerate
@@ -68,25 +69,57 @@ study or publish results.
 
 ## Explorer dependency hold
 
-The optional `explorer` environment retains a security hold as of 15 December 2026.
-Its Gradio dependency requires orjson; the audited locked orjson version has four reported
-vulnerabilities with no released fix identified. The core, development and lightweight Hub
-client environments do not depend on orjson. The existing publication workflow also uploads
-Spaces, so it audits the complete locked `explorer` export before reaching any authenticated
-write. Direct `scripts/setup_huggingface.py --apply` runs the same preflight before creating
-an API client; its default dry run remains offline. An advisory is not ignored to obtain a
-passing result.
+The original Gradio explorer closure was held on 15 December 2026 after a fresh
+strict hashed audit found four advisories in orjson 3.12.0, without fixed versions.
+The upstream latest release, 3.13.0, remained affected. This was not resolved by a
+version upgrade, downgrade or advisory exception.
+
+The explorer now uses the official [static Space SDK](https://huggingface.co/docs/hub/spaces-sdks-static).
+It imports local scorecard/results files, retains unscored failures, filters the
+recorded task/model/outcome and displays JSON as text. It does not upload or render
+untrusted source. The prior hosted SVG-evaluation feature remains available as the
+unchanged local `pelicanbench.explorer.evaluate` API, documented in
+[`hf/space/README.md`](../hf/space/README.md). No scoring logic was ported to JavaScript.
+
+Removing Gradio removes orjson and its other exclusive dependencies from the lock.
+The empty `explorer` extra preserves installation compatibility. The publisher now
+audits the actual locked `hub` closure, validates the static asset allowlist/SDK,
+and rejects the unimplemented OpenEnv target before authentication. Use
+`python scripts/setup_huggingface.py --target explorer --audit-only` for this check.
+Its default dry run remains offline. A passing audit establishes only the checked
+local dependency closure, not remote deployment or scientific release readiness.
 
 See the primary advisory records for
 [CVE-2026-120506](https://github.com/advisories/GHSA-x24x-6cph-g679) and
 [CVE-2026-111186](https://github.com/advisories/GHSA-gxwc-9pfr-x84p).
-Requalification requires a supported fixed dependency closure and a fresh successful audit;
-the current lock preserves the prior orjson version rather than claiming that an unfixed
-upgrade resolves these findings.
+The discoverers' [primary advisory](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/)
+recommends removing the dependency where possible and warns against downgrading as
+a workaround. The separate Gradio human-study reference remains unpublished; it
+requires its own supported, audited runtime and study controls before production use.
 
 ## Remaining release evidence
 
-The historical missing-lock limitation is resolved. Stable release and scientific gates still
-require the applicable immutable image, dependency-aware SBOM, clean-clone reproduction,
-second-environment reproduction and manifest bindings. Fixture verification does not satisfy
-prospective calibration or independent reproduction.
+`scripts/verify_clean_clone.sh` checks out an exact committed revision, initializes
+the pinned Conductor submodule and creates a fresh external environment with
+`uv sync --locked --extra dev`. It retains the complete harness log alongside its
+receipt, records the actual verification time separately from `SOURCE_DATE_EPOCH`,
+and binds the commit/tree, project/lock hashes and observed installed packages.
+Release packaging rejects missing, mismatched or changed evidence before replacing
+an existing output directory. Choose a new output path for each verification run.
+
+The Clean-clone reproduction workflow runs this same script on Linux and macOS,
+then compares validated receipts, the source and dependency identities, and exact
+fixture replay artifacts. A passing comparison is technical E2 reproduction across
+observed environments. It does not establish independent scientific reproduction,
+an immutable operating-system image or a published release.
+
+The SPDX source inventory describes Git-tracked files and the reviewed universal
+Python lock, including optional and platform candidates. Installed-package versions
+are recorded separately in each clean-clone receipt; the scene workflow produces
+its own JavaScript SBOM. Historical reference constraints do not supply current
+release dependency versions.
+
+The historical missing-lock limitation is resolved. Stable release and scientific gates
+still require the applicable immutable image, authorized release attestations,
+independent verification of the published release and empirical study evidence.
+Fixture verification does not satisfy prospective calibration or independent reproduction.

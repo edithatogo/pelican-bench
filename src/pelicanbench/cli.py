@@ -60,7 +60,7 @@ from .human_eval import (
 from .human_study import analyse_calibration_responses
 from .interoperability import load_ontology_interoperability_profile
 from .io import content_hash, read_json, read_jsonl, write_json, write_jsonl
-from .judge_calibration import evaluate_judge_panel
+from .judge_calibration import analyse_judge_sensitivity, evaluate_judge_panel
 from .judge_firewall import JudgeFirewallPolicy, evaluate_judge_input
 from .metamorphic import run_scorer_challenges
 from .pilot import build_pilot_execution_plan, load_tasks, write_pilot_execution_plan
@@ -295,6 +295,30 @@ def evaluate_judge_panel_command(
         raise typer.BadParameter(str(exc)) from exc
     _emit_json(payload, output)
     raise typer.Exit(0 if payload["panel_qualified"] else 1)
+
+
+@app.command("analyse-judge-sensitivity")
+def analyse_judge_sensitivity_command(
+    source: Annotated[Path, typer.Option(help="Explicit per-artifact judge score JSONL")],
+    root: Path = Path(),
+    panel: Path = Path("benchmark/judges/prospective-panel.json"),
+    canary_manifest: Path = Path("benchmark/judges/canary-manifest.json"),
+    output: Path | None = None,
+    bootstrap_samples: int = 2_000,
+    seed: int = 20260803,
+) -> None:
+    """Report family and ordering diagnostics; never promote scores or empirical evidence."""
+    try:
+        payload = analyse_judge_sensitivity(
+            read_jsonl(source),
+            read_json(panel if panel.is_absolute() else root / panel),
+            read_json(canary_manifest if canary_manifest.is_absolute() else root / canary_manifest),
+            bootstrap_samples=bootstrap_samples,
+            seed=seed,
+        )
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    _emit_json(payload, output)
 
 
 @app.command("run-model-qualification")

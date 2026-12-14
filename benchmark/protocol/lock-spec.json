@@ -21,6 +21,7 @@
     "docs/v1-pilot-amendment-001.md",
     "docs/v1-pilot-amendment-002.md",
     "docs/v1-pilot-amendment-005.md",
+    "docs/v1-pilot-amendment-006.md",
     "docs/v1-pilot-analysis-plan.md",
     "src/pelicanbench/adapters.py",
     "src/pelicanbench/calibration_ops.py",
@@ -34,13 +35,14 @@
     "src/pelicanbench/models.py",
     "src/pelicanbench/power_simulation.py",
     "src/pelicanbench/protocol.py",
+    "src/pelicanbench/qualification.py",
     "src/pelicanbench/qualification_runner.py",
     "src/pelicanbench/reassessment.py",
     "src/pelicanbench/runner.py",
     "src/pelicanbench/scoring.py",
     "src/pelicanbench/semantic.py"
   ],
-  "generated_at": "2026-12-14T14:49:53Z",
-  "protocol_revision": "PB-PROTOCOL-2026.08-r5",
+  "generated_at": "2026-12-14T20:53:49.500913Z",
+  "protocol_revision": "PB-PROTOCOL-2026.08-r6",
   "schema_version": "1.0.0"
 }

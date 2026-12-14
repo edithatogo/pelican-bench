@@ -899,7 +899,7 @@
       "track_id": "T12"
     },
     {
-      "blocker": "Explorer prototypes exist; deployment and usability validation remain outstanding.",
+      "blocker": "Static artifact inspection and local scoring have technical checks; hosted deployment and human usability validation remain outstanding.",
       "evidence_level": "E1",
       "parent_body": "## Conductor track\n\n**Track:** T13 — Public explorer and result explanation\n**Specification:** [`conductor/tracks/t13-public-explorer-and-result-explanation/spec.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/spec.md)\n**Plan:** [`conductor/tracks/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/plan.md)\n**Evidence level:** `E1`\n**Nested work packages:** 0\n\nThe parent remains open until P3 is complete. Phase issues are the maturity graph; their nested work packages are executable, evidence-specific deliverables.\n",
       "parent_issue": 92,
@@ -929,7 +929,7 @@
           "work_packages": []
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T13 — Public explorer and result explanation\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E1`\n**Plan:** [`conductor/tracks/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nExplorer prototypes exist; deployment and usability validation remain outstanding.\n",
+          "body": "## Conductor phase\n\n**Track:** T13 — Public explorer and result explanation\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E1`\n**Plan:** [`conductor/tracks/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nStatic artifact inspection and local scoring have technical checks; hosted deployment and human usability validation remain outstanding.\n",
           "issue_number": 90,
           "phase": "P2",
           "status": "partial",
@@ -937,7 +937,7 @@
           "work_packages": []
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T13 — Public explorer and result explanation\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E1`\n**Plan:** [`conductor/tracks/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nExplorer prototypes exist; deployment and usability validation remain outstanding.\n",
+          "body": "## Conductor phase\n\n**Track:** T13 — Public explorer and result explanation\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E1`\n**Plan:** [`conductor/tracks/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nStatic artifact inspection and local scoring have technical checks; hosted deployment and human usability validation remain outstanding.\n",
           "issue_number": 91,
           "phase": "P3",
           "status": "planned",
@@ -945,7 +945,7 @@
           "work_packages": []
         }
       ],
-      "summary": "Provide side-by-side outputs, overlays, contact sheets, timelines, score explanations and blinded voting.",
+      "summary": "Provide inspectable benchmark results, with a prospective path to side-by-side\noutputs, overlays, contact sheets, timelines, score explanations and blinded voting.",
       "title": "Public explorer and result explanation",
       "track_id": "T13"
     },

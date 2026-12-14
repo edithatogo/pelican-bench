@@ -1,0 +1,76 @@
+name: Clean-clone reproduction
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/clean-clone.yml'
+      - 'scripts/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'benchmark/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: clean-clone-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  reproduce:
+    name: Clean clone (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          submodules: recursive
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14'
+      - run: python -m pip install uv==0.11.8
+      - name: Install native Cairo on macOS
+        if: runner.os == 'macOS'
+        run: brew install cairo
+      - name: Reproduce a committed checkout in a fresh locked environment
+        env:
+          PB_CLONE_PYTHON: '3.14'
+        run: bash scripts/verify_clean_clone.sh HEAD artifacts/clean-clone-${{ matrix.os }}.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: clean-clone-${{ matrix.os }}
+          path: artifacts/clean-clone-*
+          if-no-files-found: warn
+  compare:
+    name: Compare clean-clone replay
+    needs: reproduce
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14'
+      - run: python -m pip install uv==0.11.8
+      - name: Install reviewed runtime
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-env
+        run: |
+          uv sync --locked --python "$(command -v python)"
+          echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: clean-clone-*
+          path: artifacts/clean-clones
+          merge-multiple: true
+      - name: Compare source, lock and replay identities
+        run: python scripts/compare_clean_clones.py artifacts/clean-clones/*.json --output artifacts/clean-clone-comparison.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: clean-clone-comparison
+          path: artifacts/clean-clone-comparison.json

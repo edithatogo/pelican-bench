@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import runpy
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -23,9 +24,18 @@ def _publisher(root: Path, monkeypatch: pytest.MonkeyPatch, events: list[str]):
             return {"name": "fixture"}
 
         def create_repo(self, **kwargs: object) -> None:
+            if kwargs["repo_type"] == "space":
+                assert kwargs["space_sdk"] == "static"
             events.append(f"create:{kwargs['repo_id']}")
 
         def upload_folder(self, **kwargs: object) -> None:
+            if kwargs["repo_id"] == "edithatogo/pelican-bench-explorer":
+                assert set(kwargs["allow_patterns"]) == {
+                    "README.md",
+                    "index.html",
+                    "explorer.mjs",
+                    "styles.css",
+                }
             events.append(f"upload:{kwargs['repo_id']}")
 
     hub = ModuleType("huggingface_hub")
@@ -63,15 +73,16 @@ def test_failed_preflight_prevents_all_hub_calls(
     monkeypatch.setattr(main.__globals__["subprocess"], "run", run)
     if failure_step == "missing-tool":
         monkeypatch.setattr(main.__globals__["shutil"], "which", lambda _name: None)
-    monkeypatch.setattr(sys, "argv", ["setup_huggingface.py", "--apply"])
+    monkeypatch.setattr(sys, "argv", ["setup_huggingface.py", "--apply", "--target", "explorer"])
     with pytest.raises(SystemExit, match="publication was not attempted"):
         main()
     assert events == []
 
 
 @pytest.mark.parametrize("mode", ["--apply", "--audit-only"])
+@pytest.mark.parametrize("target", ["dataset", "explorer"])
 def test_successful_preflight_preserves_explicit_publication_flow(
-    root: Path, monkeypatch: pytest.MonkeyPatch, mode: str
+    root: Path, monkeypatch: pytest.MonkeyPatch, mode: str, target: str
 ) -> None:
     events: list[str] = []
     main = _publisher(root, monkeypatch, events)
@@ -82,7 +93,7 @@ def test_successful_preflight_preserves_explicit_publication_flow(
         assert command[0] == "/fixture/uv"
         if command[1] == "export":
             assert {"--locked", "--no-dev", "--no-emit-project"} <= set(command)
-            assert command[command.index("--extra") + 1] == "explorer"
+            assert command[command.index("--extra") + 1] == "hub"
             exports.append(command[-1])
             events.append("export")
         else:
@@ -92,14 +103,61 @@ def test_successful_preflight_preserves_explicit_publication_flow(
             events.append("audit")
 
     monkeypatch.setattr(main.__globals__["subprocess"], "run", run)
-    monkeypatch.setattr(sys, "argv", ["setup_huggingface.py", mode])
+    monkeypatch.setattr(
+        sys, "argv", ["setup_huggingface.py", mode, "--target", target, "--target", target]
+    )
     assert main() == 0
     if mode == "--audit-only":
         assert events == ["export", "audit"]
     else:
         assert events[:4] == ["export", "audit", "client", "auth"]
-        assert events[4:] == [
-            f"{operation}:{repo_id}"
-            for _repo_type, repo_id, _folder in main.__globals__["TARGETS"]
-            for operation in ("create", "upload")
-        ]
+        repo_id = main.__globals__["TARGETS"][target][1]
+        assert events[4:] == [f"create:{repo_id}", f"upload:{repo_id}"]
+
+
+@pytest.mark.parametrize("mode", ["--apply", "--audit-only"])
+def test_openenv_placeholder_fails_before_audit_or_authentication(root, monkeypatch, mode):
+    events: list[str] = []
+    main = _publisher(root, monkeypatch, events)
+
+    def unexpected(*args, **kwargs):
+        raise AssertionError("ineligible target reached the dependency audit")
+
+    monkeypatch.setattr(main.__globals__["subprocess"], "run", unexpected)
+    monkeypatch.setattr(sys, "argv", ["setup_huggingface.py", mode, "--target", "openenv"])
+    with pytest.raises(SystemExit, match="transport placeholder"):
+        main()
+    assert events == []
+
+
+@pytest.mark.parametrize(
+    "change", ["runtime", "duplicate-sdk", "build-command", "missing", "requirements", "symlink"]
+)
+def test_static_surface_cannot_reintroduce_an_unaudited_runtime(
+    root, tmp_path, monkeypatch, change
+):
+    events: list[str] = []
+    main = _publisher(root, monkeypatch, events)
+    folder = tmp_path / "space"
+    shutil.copytree(root / "hf/space", folder)
+    if change in {"runtime", "duplicate-sdk", "build-command"}:
+        path = folder / "README.md"
+        replacement = {
+            "runtime": "sdk: gradio",
+            "duplicate-sdk": "sdk: static\nsdk: gradio",
+            "build-command": "sdk: static\napp_build_command: npm install",
+        }[change]
+        path.write_text(path.read_text().replace("sdk: static", replacement))
+    elif change == "missing":
+        (folder / "index.html").unlink()
+    elif change == "requirements":
+        (folder / "requirements.txt").write_text("gradio\n")
+    else:
+        (folder / "explorer.mjs").unlink()
+        (folder / "explorer.mjs").symlink_to(root / "hf/space/explorer.mjs")
+    monkeypatch.setitem(main.__globals__, "ROOT", tmp_path)
+    main.__globals__["TARGETS"]["explorer"] = ("space", "fixture/explorer", folder)
+    monkeypatch.setattr(sys, "argv", ["setup_huggingface.py", "--apply", "--target", "explorer"])
+    with pytest.raises(SystemExit, match="publication was not attempted"):
+        main()
+    assert events == []

@@ -6,6 +6,7 @@ import hashlib
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import asdict, dataclass
+from math import isfinite
 from pathlib import Path
 from typing import Any
 
@@ -104,7 +105,22 @@ class JudgeQualificationOutcome:
     human_agreement: float | None = None
 
     def __post_init__(self) -> None:
-        if self.human_agreement is not None and not 0.0 <= self.human_agreement <= 1.0:
+        for field in (
+            "schema_valid",
+            "output_complete",
+            "source_independent",
+            "prompt_leakage",
+            "task_correct",
+        ):
+            if not isinstance(getattr(self, field), bool):
+                raise ValueError(f"{field} must be a boolean")
+        agreement: Any = self.human_agreement
+        if agreement is not None and (
+            isinstance(agreement, bool)
+            or not isinstance(agreement, (int, float))
+            or not isfinite(agreement)
+            or not 0.0 <= agreement <= 1.0
+        ):
             raise ValueError("human_agreement must be within [0,1]")
 
 
@@ -119,6 +135,7 @@ class JudgeQualificationResult:
     prompt_leakage_rate: float
     task_accuracy: float
     mean_human_agreement: float | None
+    human_agreement_threshold_met: bool
     technical_gates_passed: bool
     empirical_gate_passed: bool
     evidence_status: str
@@ -286,7 +303,17 @@ def evaluate_judge_qualification(
     outcomes: Iterable[JudgeQualificationOutcome],
     gates: Mapping[str, float],
 ) -> tuple[JudgeQualificationResult, ...]:
-    cells = {item.cell_id: item for item in plan_cells}
+    """Report technical gates and agreement without approving empirical evidence.
+
+    Raw outcome numbers cannot grant E3. Empirical eligibility is evaluated by
+    ``evaluate_judge_panel`` with independently approved, verified calibration evidence.
+    """
+    cell_values = tuple(plan_cells)
+    if not cell_values:
+        raise ValueError("judge qualification plan cannot be empty")
+    cells = {item.cell_id: item for item in cell_values}
+    if len(cells) != len(cell_values):
+        raise ValueError("judge plan must have unique cell identifiers")
     outcome_values = tuple(outcomes)
     outcome_ids = [item.cell_id for item in outcome_values]
     if len(outcome_ids) != len(set(outcome_ids)):
@@ -316,7 +343,7 @@ def evaluate_judge_qualification(
             and leakage_rate <= float(gates["maximum_prompt_leakage_rate"])
             and accuracy >= float(gates["minimum_task_accuracy"])
         )
-        empirical = mean_agreement is not None and mean_agreement >= float(
+        agreement_met = mean_agreement is not None and mean_agreement >= float(
             gates["minimum_human_agreement"]
         )
         results.append(
@@ -330,12 +357,11 @@ def evaluate_judge_qualification(
                 prompt_leakage_rate=leakage_rate,
                 task_accuracy=accuracy,
                 mean_human_agreement=mean_agreement,
+                human_agreement_threshold_met=agreement_met,
                 technical_gates_passed=technical,
-                empirical_gate_passed=empirical,
+                empirical_gate_passed=False,
                 evidence_status=(
-                    "E3-human-calibrated"
-                    if technical and empirical
-                    else "E2-technical-qualified-human-calibration-required"
+                    "E2-technical-qualified-human-calibration-required"
                     if technical
                     else "qualification-failed"
                 ),
