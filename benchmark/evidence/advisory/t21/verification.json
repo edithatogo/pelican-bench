@@ -1,0 +1,138 @@
+{
+  "application_qualified": false,
+  "archive": {
+    "bytes": 1816768,
+    "path": "four-stage-reference-20261215.zip",
+    "sha256": "sha256:1dd99823d337dee96d86616753ec8693b6b23796d52b8743ce300a704daa6861"
+  },
+  "base_commit": "2e215c6f1e9446d9033dc9911d7cc4d49a79a3a8",
+  "contact_sheet": {
+    "path": "contact-sheet.png",
+    "sha256": "sha256:4f438f2063faaf629303b04d6bbce921f2552ba6c203a14259ec8ee38414ae52"
+  },
+  "date": "2026-12-15",
+  "empirical_claim_permitted": false,
+  "evidence_kind": "reference-fixture",
+  "evidence_level": "E2",
+  "experiment_id": "pelican-four-stage/0.1",
+  "harness": {
+    "combined_coverage_percent": 90.65,
+    "command": "bash scripts/harness.sh",
+    "exit_code": 0,
+    "log_sha256": "sha256:09d692e089faaf4bef1fd2da9bbf41f7d35018e0f92c145d7bc45531b39c36ed",
+    "pyright_api_completeness_percent": 94.4,
+    "pytest_seed": 0,
+    "tests_passed": 738,
+    "tests_skipped": 1,
+    "unavailable_optional_lanes": [
+      "Vale",
+      "Rust/cargo",
+      "Mojo",
+      "nightly Rust",
+      "free-threaded Python",
+      "Entire runtime"
+    ]
+  },
+  "limitations": [
+    "Trusted reference code only; untrusted execution worker unqualified.",
+    "No live Penpot or Blender MCP session was run.",
+    "No calibrated semantic or spatial model score was produced.",
+    "Browser capture used explicitly recorded @sparticuz/chromium@158.0.1 after Playwright CDN download failed."
+  ],
+  "native_reopen": {
+    "colour-edit": {
+      "application_control_qualified": false,
+      "application_version": "4.3.2",
+      "condition_id": "blender-bpy-reference",
+      "empirical_claim_permitted": false,
+      "evidence_kind": "reference-fixture",
+      "load_ui": false,
+      "native_file_unchanged": true,
+      "native_path": "scene.blend",
+      "native_sha256": "sha256:421f314af1f763cf00befc902a475d875d19abf5d173085775c9ef3ae4560617",
+      "original_native_sha256": "sha256:421f314af1f763cf00befc902a475d875d19abf5d173085775c9ef3ae4560617",
+      "original_object_counts": {
+        "meshes": 60,
+        "objects": 60
+      },
+      "original_scene_sha256": "sha256:936da3d7081ff22e98a19711a4cbf1e9e7a91e344303aa2de44f6bacd864d042",
+      "reexport_bytes_equal": true,
+      "reloaded_path": "reloaded.glb",
+      "reloaded_sha256": "sha256:936da3d7081ff22e98a19711a4cbf1e9e7a91e344303aa2de44f6bacd864d042",
+      "reopened_object_counts": {
+        "meshes": 60,
+        "objects": 60
+      },
+      "schema_version": "0.1.0",
+      "script_auto_execution": "disabled",
+      "status": "pass",
+      "verification": "blender-native-reopen/0.1"
+    },
+    "initial": {
+      "application_control_qualified": false,
+      "application_version": "4.3.2",
+      "condition_id": "blender-bpy-reference",
+      "empirical_claim_permitted": false,
+      "evidence_kind": "reference-fixture",
+      "load_ui": false,
+      "native_file_unchanged": true,
+      "native_path": "scene.blend",
+      "native_sha256": "sha256:5e2cdf3fd05727621f48edd94f89a86e877551a785db1dfcc9a38dd028b23256",
+      "original_native_sha256": "sha256:5e2cdf3fd05727621f48edd94f89a86e877551a785db1dfcc9a38dd028b23256",
+      "original_object_counts": {
+        "meshes": 60,
+        "objects": 60
+      },
+      "original_scene_sha256": "sha256:583b40a6946f254779e00bff27c5bcbc1bbd1fb1d3eae46dbcc500d85a1569f2",
+      "reexport_bytes_equal": true,
+      "reloaded_path": "reloaded.glb",
+      "reloaded_sha256": "sha256:583b40a6946f254779e00bff27c5bcbc1bbd1fb1d3eae46dbcc500d85a1569f2",
+      "reopened_object_counts": {
+        "meshes": 60,
+        "objects": 60
+      },
+      "schema_version": "0.1.0",
+      "script_auto_execution": "disabled",
+      "status": "pass",
+      "verification": "blender-native-reopen/0.1"
+    }
+  },
+  "node_contract_tests": 5,
+  "primary_views": 20,
+  "repeat_views": 4,
+  "same_runtime_export_and_render": {
+    "application_control_qualified": false,
+    "colour_edit_changes_pixels": true,
+    "deterministic_export_same_runtime": true,
+    "empirical_claim_permitted": false,
+    "evidence_kind": "reference-fixture",
+    "planar_negative_flagged": true,
+    "repeated_render_same_runtime": true,
+    "runtime": {
+      "application": "Three.js common GLB viewer",
+      "application_version": "0.187.0",
+      "capture_method": "frozen-glb-four-views",
+      "chromium": "158.0.8127.0",
+      "chromium_executable": "/tmp/chromium",
+      "chromium_executable_sha256": "sha256:78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+      "chromium_source": "@sparticuz/chromium@158.0.1",
+      "control_method": "trusted-fixture-capture",
+      "node": "v24.24.0",
+      "package_lock_sha256": "sha256:c48ee29e9aa26ef0c70504c51c9099eaef6f919021361e8f5ec41d6f1318752c",
+      "playwright": "1.66.0",
+      "reference_fixture_sha256": "sha256:f2179f486cddd058548db25bbea2a48e780664a069c1fe961c430d22ac98f8dc",
+      "renderer_cli_sha256": "sha256:81623dabbf1a067a494ad0e0650d37ab606482cd7e5cec9dc63a983ad0510f01",
+      "renderer_html_sha256": "sha256:20fec1c920724c6870149fdf0bf7284bc5162d253a845d642390d8f002159e16",
+      "renderer_viewer_sha256": "sha256:576318d1b79013151a2e29a08e522c42e139d289de57ed32371b09a7d6474ae0",
+      "sandbox": "disabled; trusted fixtures only",
+      "webgl_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "scene_sha256": "sha256:2b4ee8424be00224c01c16cf1b4c8fe0a7d6868bd702cd90cf548b6fa1580a3f",
+    "schema_version": "0.1.0",
+    "status": "pass"
+  },
+  "schema_version": "0.1.0",
+  "sealed_bundles": 5,
+  "timezone": "Australia/Brisbane"
+}

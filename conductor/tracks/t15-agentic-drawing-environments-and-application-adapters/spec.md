@@ -2,60 +2,81 @@
 
 ## Overview
 
-Build a benchmark-owned canvas and adapters for Penpot, Figma, Krita legacy, Inkscape and future applications.
+Qualify native vector construction through Penpot's upstream MCP and Plugin API, retaining PelicanCanvas as the deterministic reference and Krita as historical proof-of-concept evidence only.
 
-## Why this track exists
+## Intended inference and scope
 
-This track is a separately testable capability in the PelicanBench programme. It must remain usable for the V1 MVP while preserving a path to calibrated and hardened research infrastructure.
+The `penpot-app` condition in `pelican-four-stage/0.1` measures a model-plus-tool
+system constructing, observing and revising a vector document. Compare it with
+`svg-code` under declared feedback, asset and resource policies. The tool interface
+is part of the condition; API control is not evidence of GUI navigation.
+
+The existing Canvas simulation and bounded reference-agent evidence remain E2.
+They do not qualify Penpot or another live application. The frozen one-shot SVG V1
+study and public heritage identifiers remain unchanged. See
+[`docs/four-stage-programme.md`](../../../docs/four-stage-programme.md).
 
 ## MoSCoW requirements
 
 ### Must
 
-- Define versioned inputs, outputs and acceptance evidence.
-- Preserve rights, security, provenance and sealed-set boundaries.
-- Include deterministic fixtures or an explicit externally blocked state.
-- Link implementation evidence, tests and GitHub phase issues.
+- Use the official Penpot MCP/Plugin API rather than maintain a new controller.
+- Retain native editable state, exported SVG, observations, actions and failures.
+- Pin or identify application, server, plugin, browser and tool definitions together.
+- Qualify native paths, transforms, styles, grouping, undo, export and save/reload.
+- Preserve initial/final artifacts and a controlled colour edit with preservation evidence.
+- Record the feedback and budget policy before model execution; retain every attempt.
+- Keep source labels separate from rendered semantic assessment and uphold the judge firewall.
+- Preserve sealed tasks, rights provenance and the existing SVG study commitments.
 
 ### Should
 
-- Expose an implementation-independent interface.
-- Quantify uncertainty, failure modes and comparability impact.
-- Integrate with the shared ontology, manifest and registry contracts.
+- Reuse existing artifact, manifest, action-trace and failure-accounting contracts.
+- Verify reconnect and browser/tab lifecycle behaviour in the chosen deployment.
+- Prefer a pinned self-hosted deployment when freezing an empirical campaign warrants it.
 
 ### Could
 
-- Add experimental Rust, Mojo, WASM, OpenEnv or live-provider backends.
-- Support public visualisation and scholarly outputs.
+- Add a separately versioned Figma comparison through its official integration.
+- Add an Inkscape editing condition after qualifying its actual control surface.
 
-### Won't in V1
+### Won't in this slice
 
-- Claim maturity without independent validation.
-- Redistribute rights-restricted historical material.
-- Allow agents to autonomously alter normative scoring from sealed results.
-
-## Acceptance criteria
-
-- P0 documents contracts, options, recommendation, decision and risks.
-- P1 produces an executable or inspectable vertical slice.
-- P2 demonstrates validation, adversarial or reproducibility evidence.
-- P3 meets stable-release security, performance, migration and operational gates.
+- Maintain `krita-cli`, a custom editor, a universal graphics controller or a new result store.
+- Treat import of a complete SVG or a hidden generative delegate as native construction.
+- Count configured tools, synthetic fixtures or packet receipts as live application qualification.
+- Add GUI control or empirical participant/model collection without their own execution contract.
 
 ## Architecture
 
 ```mermaid
-flowchart LR
-    C[Contract] --> F[Fixture / source]
-    F --> I[Implementation]
-    I --> V[Verification]
-    V --> E[Evidence and manifest]
-    E --> R[Release / publication]
+flowchart TD
+    A[Agent] --> T[Official Penpot tools]
+    T --> D[Native vector document]
+    D --> O[Observation]
+    O --> A
+    D --> E[SVG export and run receipt]
 ```
 
-## Dependencies
+## Acceptance evidence
 
-Shared schema and provenance contracts in T02; governance and workflow in T00; release/drift policy in T20.
+The existing `T15-P2-W02` owns real-application validation. A qualification receipt
+must bind the selected runtime to an observed create/inspect/edit/export/reload
+trajectory. Include a stale reference or tool failure and recovery, exported SVG
+integrity, native state, before/after renders, exact action definitions and usage.
+Call the application unqualified when any required evidence is absent.
 
-## Out of scope
+Fixtures establish only the tested contract. Semantic comparison requires its own
+calibration, matched condition policy and independent run accounting. Views and
+edits from one artifact remain observations within one run.
 
-Unreviewed production claims, hidden paid execution and silent changes to public benchmark meaning.
+## Dependencies, risks and compatibility
+
+Reuse T02/T10 identities and failure records, T07 judging/calibration, T14 edit
+locality, T17 isolation/firewall controls and T20 release evidence. Existing
+foundation fixes retain their owners. The extension adds an experiment and has no
+SVG V1 score or identity change.
+
+Application state loss, export drift, changing cloud services, high-bandwidth code
+tools and undisclosed model delegation can confound comparisons. Record and test
+these concrete behaviours; do not hide them behind a common application label.

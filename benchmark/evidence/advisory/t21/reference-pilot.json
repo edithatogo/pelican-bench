@@ -1,0 +1,234 @@
+{
+  "application_qualified": false,
+  "empirical_claim_permitted": false,
+  "evidence_kind": "reference-fixture",
+  "evidence_level": "E2",
+  "expected_bundles": 5,
+  "experiment_id": "pelican-four-stage/0.1",
+  "passed": true,
+  "receipts": [
+    {
+      "application_qualified": false,
+      "artifact_manifest_hash": "sha256:725d7ae4e94d1eb1df12dbe599485dd03563cd8c7a5dfae6ead07da175e1a056",
+      "attempt_error": null,
+      "attempt_id": "threejs-initial",
+      "attempt_status": "success",
+      "condition_id": "threejs-code",
+      "empirical_claim_permitted": false,
+      "errors": [],
+      "evidence_kind": "reference-fixture",
+      "evidence_level": "E2",
+      "experiment_id": "pelican-four-stage/0.1",
+      "glb_diagnostics": {
+        "binary_bytes": 309672,
+        "json_bytes": 49804,
+        "materials": 7,
+        "meshes": 60,
+        "nodes": 60,
+        "profile": "embedded-glb/0.1",
+        "scenes": 1
+      },
+      "receipt_id": "scene-receipt:64657443cc8ee14fba8a3c72",
+      "runtime_hash": "sha256:2801ffb8e96bce85d16a7422b12763745f9f89302422c3ad8f24b551eb43ca2b",
+      "schema_version": "0.1.0",
+      "submission_hash": "sha256:d4df83cf858745f4c19b63ab1df33ccfaa1e072aef9a2edf42edc295488dfb3f",
+      "valid": true,
+      "validator_authenticity_verified": false,
+      "validator_report_status": "reported-pass",
+      "warnings": [
+        "Diagnostic intake only; native code was not executed and semantic quality was not assessed.",
+        "Khronos report is artifact-bound; execution authenticity is unverified."
+      ]
+    },
+    {
+      "application_qualified": false,
+      "artifact_manifest_hash": "sha256:4c81862fd256b1c93828699c439420b6757fc66add5d424c5634a15a8c8052a8",
+      "attempt_error": null,
+      "attempt_id": "threejs-colour-edit",
+      "attempt_status": "success",
+      "condition_id": "threejs-code",
+      "empirical_claim_permitted": false,
+      "errors": [],
+      "evidence_kind": "reference-fixture",
+      "evidence_level": "E2",
+      "experiment_id": "pelican-four-stage/0.1",
+      "glb_diagnostics": {
+        "binary_bytes": 309672,
+        "json_bytes": 49804,
+        "materials": 7,
+        "meshes": 60,
+        "nodes": 60,
+        "profile": "embedded-glb/0.1",
+        "scenes": 1
+      },
+      "receipt_id": "scene-receipt:84cdbbbe0f0fc1999b7b06dc",
+      "runtime_hash": "sha256:2801ffb8e96bce85d16a7422b12763745f9f89302422c3ad8f24b551eb43ca2b",
+      "schema_version": "0.1.0",
+      "submission_hash": "sha256:744ff959767524765ec63d34f9beadedcb06ee3d54744d9b761073dad53c080b",
+      "valid": true,
+      "validator_authenticity_verified": false,
+      "validator_report_status": "reported-pass",
+      "warnings": [
+        "Diagnostic intake only; native code was not executed and semantic quality was not assessed.",
+        "Khronos report is artifact-bound; execution authenticity is unverified."
+      ]
+    },
+    {
+      "application_qualified": false,
+      "artifact_manifest_hash": "sha256:d387387af3e34fe54bfa3c7b377789d700aa0874a82f11e45dad20d51d972aca",
+      "attempt_error": null,
+      "attempt_id": "threejs-planar-negative",
+      "attempt_status": "success",
+      "condition_id": "threejs-code",
+      "empirical_claim_permitted": false,
+      "errors": [],
+      "evidence_kind": "reference-fixture",
+      "evidence_level": "E2",
+      "experiment_id": "pelican-four-stage/0.1",
+      "glb_diagnostics": {
+        "binary_bytes": 108,
+        "json_bytes": 1004,
+        "materials": 1,
+        "meshes": 1,
+        "nodes": 1,
+        "profile": "embedded-glb/0.1",
+        "scenes": 1
+      },
+      "receipt_id": "scene-receipt:bff973c7926bb59f8737c824",
+      "runtime_hash": "sha256:2801ffb8e96bce85d16a7422b12763745f9f89302422c3ad8f24b551eb43ca2b",
+      "schema_version": "0.1.0",
+      "submission_hash": "sha256:c7f5b28fb1ab8f2241671a4a337fc33254000ea0f0ccf3dc1022bb611b059439",
+      "valid": true,
+      "validator_authenticity_verified": false,
+      "validator_report_status": "reported-pass",
+      "warnings": [
+        "Diagnostic intake only; native code was not executed and semantic quality was not assessed.",
+        "Khronos report is artifact-bound; execution authenticity is unverified."
+      ]
+    },
+    {
+      "application_qualified": false,
+      "artifact_manifest_hash": "sha256:ba4dc68aaee21871a9d79a3adbf0385af9d8e4803fbf3a796879b7026cb65293",
+      "attempt_error": null,
+      "attempt_id": "blender-initial",
+      "attempt_status": "success",
+      "condition_id": "blender-bpy-reference",
+      "empirical_claim_permitted": false,
+      "errors": [],
+      "evidence_kind": "reference-fixture",
+      "evidence_level": "E2",
+      "experiment_id": "pelican-four-stage/0.1",
+      "glb_diagnostics": {
+        "binary_bytes": 209772,
+        "json_bytes": 42740,
+        "materials": 7,
+        "meshes": 60,
+        "nodes": 60,
+        "profile": "embedded-glb/0.1",
+        "scenes": 1
+      },
+      "receipt_id": "scene-receipt:70bac5d41b74b9fe5717ecd3",
+      "runtime_hash": "sha256:2775249ac8880889ecbae2f9d5a7b48ca78b55289d3ac05b1e814dc68284a91b",
+      "schema_version": "0.1.0",
+      "submission_hash": "sha256:7c67a7a54486bc61d1eb8d1217acade877df8b356a293b55222aeb753b501143",
+      "valid": true,
+      "validator_authenticity_verified": false,
+      "validator_report_status": "reported-pass",
+      "warnings": [
+        "Diagnostic intake only; native code was not executed and semantic quality was not assessed.",
+        "Khronos report is artifact-bound; execution authenticity is unverified."
+      ]
+    },
+    {
+      "application_qualified": false,
+      "artifact_manifest_hash": "sha256:fdb05c718b47ae9c01f398b87230c3f736961204ec93428a745f59a901340250",
+      "attempt_error": null,
+      "attempt_id": "blender-colour-edit",
+      "attempt_status": "success",
+      "condition_id": "blender-bpy-reference",
+      "empirical_claim_permitted": false,
+      "errors": [],
+      "evidence_kind": "reference-fixture",
+      "evidence_level": "E2",
+      "experiment_id": "pelican-four-stage/0.1",
+      "glb_diagnostics": {
+        "binary_bytes": 209772,
+        "json_bytes": 42740,
+        "materials": 7,
+        "meshes": 60,
+        "nodes": 60,
+        "profile": "embedded-glb/0.1",
+        "scenes": 1
+      },
+      "receipt_id": "scene-receipt:d25fea7101ed3868e6c8ff2f",
+      "runtime_hash": "sha256:2775249ac8880889ecbae2f9d5a7b48ca78b55289d3ac05b1e814dc68284a91b",
+      "schema_version": "0.1.0",
+      "submission_hash": "sha256:23449bc5327cbbd0c74bfae417d83271794aa613c2fc0272942b95a640fa4d66",
+      "valid": true,
+      "validator_authenticity_verified": false,
+      "validator_report_status": "reported-pass",
+      "warnings": [
+        "Diagnostic intake only; native code was not executed and semantic quality was not assessed.",
+        "Khronos report is artifact-bound; execution authenticity is unverified."
+      ]
+    }
+  ],
+  "recorded_bundles": 5,
+  "schema_version": "0.1.0",
+  "steps": [
+    {
+      "log": "logs/threejs-smoke.txt",
+      "log_sha256": "sha256:a72dee0b6638b72d013d46a2d976f4f5cddd5c0e2d2242c5caaf32cf69360bce",
+      "returncode": 0,
+      "step": "threejs-smoke"
+    },
+    {
+      "log": "logs/blender-reference.txt",
+      "log_sha256": "sha256:86dcca47a44186ffffa4f062ff39121c2a8a22372f32df4811a898f9d0128ff1",
+      "returncode": 0,
+      "step": "blender-reference"
+    },
+    {
+      "log": "logs/seal-threejs-initial.txt",
+      "log_sha256": "sha256:5a8ffddf9cd3c186256b9704450fd8c7a78a2a7cc288d652256e1f55d6c51340",
+      "returncode": 0,
+      "step": "seal-threejs-initial"
+    },
+    {
+      "log": "logs/seal-threejs-colour-edit.txt",
+      "log_sha256": "sha256:b88321d0c7d69716d332d0780ca2672c958f20b17ca9413ea98c4d8668f69797",
+      "returncode": 0,
+      "step": "seal-threejs-colour-edit"
+    },
+    {
+      "log": "logs/seal-threejs-planar-negative.txt",
+      "log_sha256": "sha256:6304c0f9d8c0a17592b5f88dd9531d3f95d14add84403993b4b6bf946a29b9ba",
+      "returncode": 0,
+      "step": "seal-threejs-planar-negative"
+    },
+    {
+      "log": "logs/render-blender-initial.txt",
+      "log_sha256": "sha256:7cdda2e3b4f181fe2d690529b6fa73bd8dd0c230875a98b674836a2eb2c689c0",
+      "returncode": 0,
+      "step": "render-blender-initial"
+    },
+    {
+      "log": "logs/seal-blender-initial.txt",
+      "log_sha256": "sha256:ca3d675b3052e959336387d66b9d543290c3dfd23d42be7d88219fe0e1a3066f",
+      "returncode": 0,
+      "step": "seal-blender-initial"
+    },
+    {
+      "log": "logs/render-blender-colour-edit.txt",
+      "log_sha256": "sha256:e8502a0305b5f43087dc0c4d9e63669d52f01ecd146e4b669b147bde3b05818a",
+      "returncode": 0,
+      "step": "render-blender-colour-edit"
+    },
+    {
+      "log": "logs/seal-blender-colour-edit.txt",
+      "log_sha256": "sha256:eaead7dbc0cb5db5bd13e219df75f872343d43f14f36d940382855aa418034d9",
+      "returncode": 0,
+      "step": "seal-blender-colour-edit"
+    }
+  ]
+}

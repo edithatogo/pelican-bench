@@ -1,0 +1,177 @@
+{
+  "schema_version": "0.1.0",
+  "experiment_id": "pelican-four-stage/0.1",
+  "title": "Four-stage editable visual construction",
+  "decision_date": "2026-12-15",
+  "decision_timezone": "Australia/Brisbane",
+  "status": "experimental-engineering",
+  "model_execution_enabled": false,
+  "empirical_claim_permitted": false,
+  "normative_svg_v1_amended": false,
+  "protocol": "docs/four-stage-programme.md",
+  "provenance": "User-authorized extension; decision D045 in docs/decision-log.md",
+  "rights_status": "project-authored-protocol-no-third-party-artwork",
+  "conditions": [
+    {
+      "stage": 1,
+      "condition_id": "svg-code",
+      "representation": "vector-2d",
+      "authoring_mode": "direct-source",
+      "application": null,
+      "native_artifact": "svg-source",
+      "exchange_artifact": "svg",
+      "feedback_policy_id": "initial-plus-bounded-visual-revision-v1",
+      "asset_policy_id": "blank-native-construction-v1",
+      "budget_policy_id": "explicit-campaign-budget-required-v1",
+      "qualification_status": "existing-svg-path-extension-campaign-not-run",
+      "owner_track": "T10"
+    },
+    {
+      "stage": 2,
+      "condition_id": "penpot-app",
+      "representation": "vector-2d",
+      "authoring_mode": "stateful-application-api",
+      "application": "Penpot official MCP and Plugin API",
+      "native_artifact": "restorable-penpot-document",
+      "exchange_artifact": "svg",
+      "feedback_policy_id": "initial-plus-bounded-visual-revision-v1",
+      "asset_policy_id": "blank-native-construction-v1",
+      "budget_policy_id": "explicit-campaign-budget-required-v1",
+      "qualification_status": "unqualified-upstream-candidate",
+      "owner_track": "T15",
+      "qualification_work_package": "T15-P2-W02"
+    },
+    {
+      "stage": 3,
+      "condition_id": "threejs-code",
+      "representation": "scene-3d",
+      "authoring_mode": "direct-source",
+      "application": "Three.js",
+      "native_artifact": "scene-javascript-and-configuration",
+      "exchange_artifact": "glb",
+      "feedback_policy_id": "initial-plus-bounded-visual-revision-v1",
+      "asset_policy_id": "blank-native-construction-v1",
+      "budget_policy_id": "explicit-campaign-budget-required-v1",
+      "qualification_status": "reference-engineering-only",
+      "owner_track": "T21"
+    },
+    {
+      "stage": 4,
+      "condition_id": "blender-app",
+      "representation": "scene-3d",
+      "authoring_mode": "stateful-application-api",
+      "application": "Blender Lab official MCP",
+      "native_artifact": "blend",
+      "exchange_artifact": "glb",
+      "feedback_policy_id": "initial-plus-bounded-visual-revision-v1",
+      "asset_policy_id": "blank-native-construction-v1",
+      "budget_policy_id": "explicit-campaign-budget-required-v1",
+      "qualification_status": "unqualified-upstream-candidate",
+      "owner_track": "T21",
+      "qualification_work_package": "T21-P2-W01"
+    }
+  ],
+  "heritage_policy": {
+    "prompt": "Generate an SVG of a pelican riding a bicycle.",
+    "source": "https://simonwillison.net/2024/Oct/25/pelicans-on-a-bicycle/",
+    "preserve_existing_prompt_and_condition_ids": true,
+    "feedback": "existing-one-shot-condition-unchanged",
+    "frozen_v1_files_modified": false,
+    "extension_pairing": "explicit-semantic-pair-record-no-historical-rehash"
+  },
+  "feedback_policy": {
+    "policy_id": "initial-plus-bounded-visual-revision-v1",
+    "retain_initial_submission": true,
+    "retain_final_submission": true,
+    "observation_and_revision_limits": "lock-before-model-execution",
+    "record_observation_resolution_and_type": true,
+    "controlled_edit": "change-bicycle-frame-colour-preserve-bird",
+    "independent_unit": "creation-attempt",
+    "views_edits_and_checkpoints_are_repeated_observations": true
+  },
+  "asset_policy": {
+    "policy_id": "blank-native-construction-v1",
+    "starting_state": "blank-document-or-neutral-render-infrastructure",
+    "generic_primitives_allowed": true,
+    "premade_animal_or_vehicle_assets_allowed": false,
+    "completed_svg_or_glb_import_allowed": false,
+    "hidden_generative_delegates_allowed": false,
+    "live_source_generation_allowed": true,
+    "external_asset_network_access": "disabled-in-primary-condition",
+    "transfer_experiments": "separately-versioned-condition-required"
+  },
+  "budget_policy": {
+    "policy_id": "explicit-campaign-budget-required-v1",
+    "status": "uncommitted-no-live-campaign",
+    "numerical_limits": null,
+    "required_before_model_execution": [
+      "wall_time_limit",
+      "model_usage_limit",
+      "action_limit",
+      "retry_policy",
+      "observation_resolution",
+      "worker_cpu_memory_and_storage_limits"
+    ],
+    "report_separately": [
+      "environment_provisioning",
+      "model_and_tool_execution",
+      "feedback_rendering",
+      "final_assessment"
+    ],
+    "equal_action_count_implies_equal_resources": false
+  },
+  "identity_policy": {
+    "bind_before_campaign": [
+      "experiment_and_protocol",
+      "semantic_pair_and_prompt",
+      "condition_and_feedback_policy",
+      "model_revision_and_sampling",
+      "tool_definitions_and_revisions",
+      "application_plugin_server_browser_and_runtime",
+      "asset_and_budget_policies",
+      "assessment_renderer_and_view_profile"
+    ],
+    "retain_every_attempt_and_failure": true,
+    "new_application_revision_requires_identified_condition": true,
+    "basic_scene_intake_enforces_all_campaign_rules": false
+  },
+  "assessment_policy": {
+    "status": "not-empirically-calibrated",
+    "scene_viewer": "web/scene-renderer/",
+    "scene_input": "frozen-self-contained-glb",
+    "execute_authoring_code_per_assessment_view": false,
+    "retain_native_artifacts_and_individual_views": true,
+    "dimensions": [
+      "completion-and-artifact-integrity",
+      "semantic-compliance",
+      "presentation",
+      "spatial-consistency",
+      "edit-success-and-preservation",
+      "resource-use-and-reliability"
+    ],
+    "source_labels_are_semantic_evidence": false,
+    "svg_calibration_transfers_automatically": false,
+    "primary_cross_media_composite": null,
+    "eligibility_precedes_judging": true,
+    "format_integrity_implies_semantic_success": false
+  },
+  "diagnostic_reference_producers": [
+    {
+      "condition_id": "blender-bpy-reference",
+      "kind": "trusted-scripted-fixture",
+      "benchmark_stage": null,
+      "counts_as_blender_app_qualification": false,
+      "evidence_ceiling": "E2",
+      "empirical_claim_permitted": false
+    }
+  ],
+  "maintenance_policy": {
+    "own_only_benchmark_boundaries": true,
+    "vector_primary": "Penpot official MCP",
+    "vector_optional": "Figma official MCP",
+    "svg_renderer_fallback": "Inkscape",
+    "krita_cli": "historical-proof-of-concept-import-only",
+    "blender_control": "Blender Lab official MCP",
+    "custom_application_bridge": false
+  }
+}

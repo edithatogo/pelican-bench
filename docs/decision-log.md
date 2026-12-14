@@ -504,3 +504,37 @@ a second Dependabot configuration; it is not an estate-wide workflow parser or
 provider entitlement check. Keep benchmark meaning and evidence levels unchanged.
 See T12/#84, repository-standards #2 and renovate-config #15. Integration requires
 the shared receiving revision and all normal hosted checks.
+
+## D045 — Add four authoring conditions using upstream application tools
+
+**Date:** 15 December 2026 (Australia/Brisbane).
+
+**Decision:** add `pelican-four-stage/0.1` with `svg-code`, `penpot-app`,
+`threejs-code` and `blender-app`. Preserve the existing one-shot heritage condition
+and frozen SVG V1 files, identities and scores. Keep feedback, assets, budgets and
+runtime/tool identities explicit; compare condition-specific outcomes before any
+cross-media aggregate.
+
+Use Penpot's official MCP/Plugin API as the first native vector candidate and
+Blender Lab's official MCP as the native 3D candidate. Figma is optional;
+Inkscape remains a renderer/export fallback. Retain `krita-cli` as historical
+proof-of-concept evidence without a production dependency or maintenance burden.
+PelicanCanvas remains the deterministic fixture/reference environment. This
+updates the production adapter choice in D005 without replacing its prior evidence.
+
+**Implementation:** reuse artifact/provenance and failure contracts, upstream
+GLB exporters and one common viewer. Keep native files and frozen exported scenes.
+An ordinary `blender-bpy-reference` program is a trusted engineering fixture, not
+a fifth stage, a live MCP qualification or evidence of GUI control. No custom
+application bridge or general graphics framework is required.
+
+**Evidence and scope:** the new catalogue and protocol are experimental. Each
+slice needs actual verification before E2, and application control, calibration
+and independent reproduction remain separate acceptance criteria. The earlier
+T21 prototype covered supplied frame-score helpers only; its new static-scene
+work is recorded as partial. Animation, rigs, physics and broad transfer follow
+only after the static path is evidenced. This decision neither amends the frozen
+V1 study nor authorises empirical or publication claims from synthetic fixtures.
+
+**Sources and owners:** `docs/four-stage-programme.md`,
+`benchmark/experiments/four-stage-v1.json`, T15 (existing `T15-P2-W02`) and T21.

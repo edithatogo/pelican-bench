@@ -1,15 +1,48 @@
-# Future media protocol: video, animation, 3D, and transfer
+# Future media protocol: static 3D first
 
-Future media are separate tracks because temporal and spatial consistency are not interchangeable with single-image quality.
+Spatial and temporal consistency require separate evidence from single-image
+quality. The initial T21 extension is static 3D in the
+[four-stage programme](four-stage-programme.md), with its own experiment identity.
+The frozen SVG V1 protocol is unchanged.
 
-## Animation and video
+## Current static scene scope
 
-Measure identity consistency, relation persistence, mechanical plausibility, contact continuity, motion periodicity, camera compliance, temporal artifacts, and editable timeline/rig quality. Report worst-frame and sequence-level outcomes, not only average frame quality.
+`threejs-code` uses source authoring. `blender-app` requires an observed application
+tool loop. A trusted `blender-bpy-reference` program is only an export/render fixture.
+Both 3D routes retain native artifacts and export a frozen GLB for the same trusted
+viewer. Do not execute submitted code again when changing assessment cameras.
 
-## 3D
+Measure semantic compliance, cross-view form and relationships, requested edit
+success, preservation and resource use. Keep artifact-integrity results separate
+from these uncalibrated semantic outcomes. Object names, polygon counts and a valid
+GLB are insufficient evidence of a good pelican or bicycle.
 
-Measure topology, rigging, physical contact, centre of mass, collision, camera controllability, material provenance, and whether requested edits remain local. A rendered turntable cannot substitute for an inspectable scene file.
+Receipt `valid` describes the integrity of the recorded attempt. A retained failure
+may be `valid=true` while `attempt_status=failed`. Check both fields when counting
+successful scene outputs and retain failures in the denominator.
 
-## Cross-application transfer
+A reference run retains several fixed views, native/exported before-and-after files,
+runtime identity and hashes. A planar negative demonstrates a failure to be assessed;
+it does not establish an automatic detector. Full glTF format validation and basic
+bundle checks are reported separately. The public fixture pathway does not qualify
+untrusted code execution, live application control or empirical model performance.
 
-The same task is attempted in PelicanCanvas, Penpot, Figma, Krita, Inkscape, Blender, or future tools using adapter-specific action contracts. Results separate model capability from tool affordance, latency, error recovery, and export fidelity.
+Rigging, physically simulated contact, centre of mass, collision dynamics,
+watertight meshes and photorealism are not prerequisites for the static pilot.
+
+## Later animation and video
+
+Future protocols may measure identity and relation persistence, mechanical
+plausibility, contact continuity, motion periodicity, camera compliance, temporal
+artifacts and editable timeline/rig quality. Retain worst-frame and sequence-level
+outcomes. `media_contracts.py` currently aggregates supplied frame scores; those
+helpers are not an operational video or 3D evaluation system.
+
+## Later cross-application transfer
+
+Transferring an existing SVG or GLB to a second application is a separate task
+from independent creation. Declare the source artifact and its information content,
+then assess edit locality, export fidelity, recovery and cost in the receiving app.
+Krita is a historical import source, not a required maintained production adapter.
+Application and interface revisions identify distinct conditions; do not silently
+pool results from different authoring environments.
