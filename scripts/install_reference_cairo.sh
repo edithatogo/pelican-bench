@@ -41,14 +41,23 @@ if [[ "$SDKROOT" != /* || ! -d "$SDKROOT" ]]; then
   printf '%s\n' 'Selected macOS SDK is unavailable.' >&2
   exit 2
 fi
+PB_CAIRO_LZO_PREFIX="$(brew --prefix lzo)"
+PB_CAIRO_LZO_INCLUDE="$PB_CAIRO_LZO_PREFIX/include"
+if [[ ! -f "$PB_CAIRO_LZO_INCLUDE/lzo/lzo2a.h" || ! -f "$PB_CAIRO_LZO_INCLUDE/lzo/lzoconf.h" ]]; then
+  printf '%s\n' 'Selected LZO headers are unavailable.' >&2
+  exit 2
+fi
 export CC SDKROOT PB_CAIRO_SDK_VERSION
-export CFLAGS="${CFLAGS:+$CFLAGS }-isysroot \"$SDKROOT\""
+export PB_CAIRO_LZO_INCLUDE
+export PKG_CONFIG_PATH="$PB_CAIRO_LZO_PREFIX/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+# lzo2.pc supplies include/lzo, while its headers also include <lzo/lzoconf.h>.
+export CFLAGS="${CFLAGS:+$CFLAGS }-isysroot \"$SDKROOT\" -I\"$PB_CAIRO_LZO_INCLUDE\""
 export LDFLAGS="${LDFLAGS:+$LDFLAGS }-isysroot \"$SDKROOT\""
 printf 'Selected macOS SDK: %s (%s)\n' "$SDKROOT" "$PB_CAIRO_SDK_VERSION"
 meson setup "$PB_CAIRO_BUILD/build" "$PB_CAIRO_BUILD/cairo-1.18.4" \
   --prefix "$PB_CAIRO_PREFIX" --libdir lib --buildtype release \
   --default-library shared --wrap-mode nofallback \
-  -Dfontconfig=enabled -Dfreetype=enabled -Dpng=enabled -Dquartz=enabled \
+  -Dfontconfig=enabled -Dfreetype=enabled -Dpng=enabled -Dquartz=enabled -Dlzo=enabled \
   -Dxlib=disabled -Dxcb=disabled -Dglib=disabled -Dtests=disabled -Dgtk_doc=false
 meson compile -C "$PB_CAIRO_BUILD/build"
 meson install -C "$PB_CAIRO_BUILD/build"
@@ -85,6 +94,7 @@ record = {
     'source_sha256': source_hash,
     'builders': {name: importlib.metadata.version(name) for name in ('meson', 'ninja')},
     'sdk': {'path': os.environ['SDKROOT'], 'version': os.environ['PB_CAIRO_SDK_VERSION']},
+    'lzo_include': os.environ['PB_CAIRO_LZO_INCLUDE'],
     'cairo_version': actual,
     'library_path': str(library),
     'library_sha256': hashlib.sha256(library.read_bytes()).hexdigest(),

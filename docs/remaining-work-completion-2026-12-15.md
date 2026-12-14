@@ -83,8 +83,10 @@ its operational work under T17/P3; closing that draft does not qualify the scann
 
 - Real provider canaries and prospective runs with immutable model/tool identities,
   credentials, current terms/prices and an explicit execution budget.
-- Participant governance, recruitment, actual human ratings and independently
-  approved calibration receipts; the reference human interface remains unqualified.
+- Recruitment and consent execution under the existing scoped steward
+  determinations, actual human ratings and independently approved calibration
+  receipts; material scope changes require re-determination. The reference human
+  interface remains unqualified.
 - Qualification of the final crossed judge/rater/task estimator and prospective
   design assumptions; descriptive sensitivity is not the final inferential model.
 - T14 custody, frozen-packet and empirical acceptance decisions, plus independent

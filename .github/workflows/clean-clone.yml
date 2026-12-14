@@ -39,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p artifacts/cairo-build
-          brew install pkgconf pixman libpng fontconfig freetype
+          brew install pkgconf pixman libpng fontconfig freetype lzo
           bash scripts/install_reference_cairo.sh "$RUNNER_TEMP/cairo-1.18.4" artifacts/cairo-build \
             2>&1 | tee artifacts/cairo-build/install.log
           echo "PB_CAIRO_LIBRARY_DIR=$RUNNER_TEMP/cairo-1.18.4/lib" >> "$GITHUB_ENV"

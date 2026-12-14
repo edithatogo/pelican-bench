@@ -28,10 +28,10 @@
 - [x] Task: Implement deterministic stratified calibration sampling and within-task blinded pair generation.
 - [x] Task: Export a privacy-minimised, data-dictionary-backed rating package and reject direct-identifier columns.
 - [x] Task: Add criterion-specific Bradley-Terry and inter-rater agreement analysis commands.
-- [ ] Task: Complete participant governance, recruit and evaluate the prespecified sample.
+- [ ] Task: Execute the scoped governance conditions and consent process, recruit and evaluate the prespecified sample.
 - [ ] Task: Estimate judge-family, rater and task effects with uncertainty.
 
-**Current limitation:** Calibration design is E2 fixture-verified; no empirical human-validity claim is made before governance, recruitment and analysis.
+**Current limitation:** Calibration design is E2 fixture-verified and scoped governance determinations are recorded; consent execution, recruitment, qualification of the human-rating runtime and store, and empirical analysis remain outstanding.
 
 ## P3 Hardened
 
@@ -48,7 +48,7 @@
 
 ## Remaining-work completion — 15 December 2026
 
-The legacy raw-agreement helper is diagnostic E2 only. Explicit matched judge-ordering, family and leave-one-family-out diagnostics are implemented with bounded task-cluster bootstrap uncertainty. Participant governance, real calibration and the final crossed judge/rater/task model remain open.
+The legacy raw-agreement helper is diagnostic E2 only. Explicit matched judge-ordering, family and leave-one-family-out diagnostics are implemented with bounded task-cluster bootstrap uncertainty. Recruitment and consent execution under the scoped governance determinations, real calibration and the final crossed judge/rater/task model remain open. Material protocol changes require governance re-determination.
 
 Implementation and validation receipts are recorded in
 [the consolidated completion plan](../../../docs/remaining-work-completion-2026-12-15.md).

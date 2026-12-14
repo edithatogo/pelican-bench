@@ -1,5 +1,5 @@
 {
-  "blocker": "Privacy-minimised human-rating exchange is E2 fixture-verified; accessibility co-design, participant governance and real human-in-the-loop studies remain outstanding.",
+  "blocker": "Privacy-minimised human-rating exchange is E2 fixture-verified, with scoped calibration governance determinations recorded. Accessibility co-design, recruitment and consent execution, qualification of the participant-facing runtime and rating store, and real human-in-the-loop studies remain outstanding. Materially changed study scopes require governance re-determination.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "docs/accessibility-protocol.md",
