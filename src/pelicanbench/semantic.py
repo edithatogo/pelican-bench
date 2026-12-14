@@ -3,13 +3,165 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from datetime import datetime
+from pathlib import Path
 from statistics import mean
-from typing import Protocol
+from typing import Any, Literal, Protocol, cast
 
-from .io import content_hash
+from pydantic import BaseModel, ConfigDict, Field
+
+from .io import content_hash, file_hash, read_json, read_jsonl
 from .models import BenchmarkTask, QuestionAssessment, SemanticAssessment
 from .render import RenderedSVG
+
+
+class CalibrationEvidenceFile(BaseModel):
+    """An existing, reviewed calibration artifact; no evidence is manufactured here."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    path: str = Field(min_length=1)
+    sha256: str = Field(pattern=r"^sha256:[0-9a-f]{64}$")
+    bytes: int = Field(ge=1)
+
+
+class CalibratedJudge(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    judge_id: str = Field(min_length=1)
+    judge_revision: str = Field(min_length=1)
+
+
+class EmpiricalCalibrationReceipt(BaseModel):
+    """Content-addressed evidence and a separate human promotion decision."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    schema_version: Literal["1.0.0"] = "1.0.0"
+    evidence_context: Literal["empirical-human-calibration"]
+    calibration_version: str = Field(min_length=1)
+    benchmark_release: str = Field(min_length=1)
+    scorer_version: str = Field(min_length=1)
+    judges: tuple[CalibratedJudge, ...] = Field(min_length=1)
+    protocol: CalibrationEvidenceFile
+    rubric: CalibrationEvidenceFile
+    observations: CalibrationEvidenceFile
+    approval: CalibrationEvidenceFile
+    observation_hash: str = Field(pattern=r"^sha256:[0-9a-f]{64}$")
+
+
+def _fixture_identifier(value: str) -> bool:
+    return any(marker in value.casefold() for marker in ("fixture", "synthetic", "mock"))
+
+
+_CALIBRATION_VERIFICATION = object()
+
+
+@dataclass(frozen=True, slots=True)
+class VerifiedCalibrationReceipt:
+    """Verification result anchored to an independently approved receipt digest.
+
+    Construct through :func:`verify_calibration_receipt`. This is a validation result,
+    not an approval mechanism: the expected digest must come from the human promotion
+    decision, never from the untrusted assessment or a freshly generated receipt.
+    """
+
+    receipt_hash: str
+    record: EmpiricalCalibrationReceipt
+    _verification_token: object = field(repr=False)
+
+    def __post_init__(self) -> None:
+        if self._verification_token is not _CALIBRATION_VERIFICATION:
+            raise ValueError("use verify_calibration_receipt to construct verified evidence")
+
+    def permits_assessment(
+        self, task: BenchmarkTask, assessment: SemanticAssessment, *, scorer_version: str
+    ) -> bool:
+        expected = {(item.judge_id, item.judge_revision) for item in self.record.judges}
+        return (
+            assessment.calibration_receipt_hash == self.receipt_hash
+            and assessment.calibration_version == self.record.calibration_version
+            and task.benchmark_release == self.record.benchmark_release
+            and scorer_version == self.record.scorer_version
+            and bool(assessment.questions)
+            and all(
+                (item.judge_id, item.judge_revision) in expected
+                and not _fixture_identifier(item.judge_id)
+                and not _fixture_identifier(item.method)
+                for item in assessment.questions
+            )
+        )
+
+    def permits_observations(self, rows: list[dict[str, Any]]) -> bool:
+        expected = {(item.judge_id, item.judge_revision) for item in self.record.judges}
+        supplied = {(str(row["judge_id"]), str(row.get("judge_revision", ""))) for row in rows}
+        return content_hash(rows) == self.record.observation_hash and supplied == expected
+
+
+def verify_calibration_receipt(
+    root: str | Path,
+    receipt_path: str | Path,
+    *,
+    expected_receipt_hash: str,
+) -> VerifiedCalibrationReceipt:
+    """Verify approved empirical evidence without interpreting a label as authority.
+
+    All files must remain within ``root``. The independent expected digest binds the
+    receipt, its source artifacts and the exact promotion decision. Verification proves
+    integrity and scope, not the substantive quality of the underlying human study.
+    """
+
+    project = Path(root).resolve()
+
+    def within_root(path: str | Path) -> Path:
+        candidate = Path(path)
+        resolved = (candidate if candidate.is_absolute() else project / candidate).resolve()
+        if not resolved.is_relative_to(project) or not resolved.is_file():
+            raise ValueError("calibration evidence must be an existing file within its root")
+        return resolved
+
+    receipt_file = within_root(receipt_path)
+    if file_hash(receipt_file) != expected_receipt_hash:
+        raise ValueError("calibration receipt does not match the independently approved digest")
+    record = EmpiricalCalibrationReceipt.model_validate(read_json(receipt_file))
+    pairs = [(item.judge_id, item.judge_revision) for item in record.judges]
+    if (
+        len(pairs) != len(set(pairs))
+        or any(_fixture_identifier(item[0]) for item in pairs)
+        or _fixture_identifier(record.calibration_version)
+        or any(item[1].casefold() in {"unknown", "latest", "main"} for item in pairs)
+    ):
+        raise ValueError("empirical calibration requires unique non-fixture judge revisions")
+    for evidence in (record.protocol, record.rubric, record.observations, record.approval):
+        source = within_root(evidence.path)
+        if source.stat().st_size != evidence.bytes or file_hash(source) != evidence.sha256:
+            raise ValueError(f"calibration evidence has changed: {evidence.path}")
+    observations = read_jsonl(within_root(record.observations.path))
+    verified = VerifiedCalibrationReceipt(expected_receipt_hash, record, _CALIBRATION_VERIFICATION)
+    if not observations or not verified.permits_observations(observations):
+        raise ValueError("calibration observations do not match the approved evidence")
+    approval_value = read_json(within_root(record.approval.path))
+    if not isinstance(approval_value, dict):
+        raise ValueError("calibration promotion decision must be an object")
+    approval = cast("dict[str, Any]", approval_value)
+    required = {
+        "decision": "approve-empirical-calibration",
+        "calibration_version": record.calibration_version,
+        "benchmark_release": record.benchmark_release,
+        "scorer_version": record.scorer_version,
+        "judge_revisions": [list(item) for item in sorted(pairs)],
+        "protocol_sha256": record.protocol.sha256,
+        "rubric_sha256": record.rubric.sha256,
+        "observations_sha256": record.observations.sha256,
+    }
+    if any(approval.get(key) != value for key, value in required.items()):
+        raise ValueError("calibration promotion decision does not match the receipt scope")
+    reviewer = approval.get("approved_by")
+    approved_at = approval.get("approved_at")
+    if not isinstance(reviewer, str) or not reviewer.strip() or not isinstance(approved_at, str):
+        raise ValueError("calibration promotion decision must record its reviewer and time")
+    timestamp = datetime.fromisoformat(approved_at)
+    if timestamp.tzinfo is None or timestamp.utcoffset() is None:
+        raise ValueError("calibration promotion time must include a timezone")
+    return verified
 
 
 @dataclass(frozen=True, slots=True)
@@ -115,9 +267,13 @@ def build_semantic_assessment(
     method: str,
     source_independent: bool = True,
     calibration_version: str | None = None,
+    verified_calibration: VerifiedCalibrationReceipt | None = None,
 ) -> SemanticAssessment:
     """Freeze visual-judge answers against the exact canonical render."""
 
+    if verified_calibration is not None and calibration_version is None:
+        calibration_version = verified_calibration.record.calibration_version
+    receipt_hash = verified_calibration.receipt_hash if verified_calibration else None
     known = {question.question_id: question for question in questions_for_task(task)}
     if len({answer.question_id for answer in answers}) != len(answers):
         raise ValueError("judge answers must contain unique question identifiers")
@@ -144,6 +300,8 @@ def build_semantic_assessment(
         "questions": [item.model_dump(mode="json") for item in assessments],
         "calibration_version": calibration_version,
     }
+    if receipt_hash is not None:
+        payload["calibration_receipt_hash"] = receipt_hash
     return SemanticAssessment(
         assessment_id="sem:" + content_hash(payload).split(":", 1)[1][:24],
         task_id=task.task_id,
@@ -151,6 +309,7 @@ def build_semantic_assessment(
         source_independent=source_independent,
         questions=tuple(assessments),
         calibration_version=calibration_version,
+        calibration_receipt_hash=receipt_hash,
     )
 
 
@@ -167,6 +326,7 @@ class EnsembleSemanticAssessor:
         *,
         family_weights: Mapping[str, float] | None = None,
         calibration_version: str | None = None,
+        verified_calibration: VerifiedCalibrationReceipt | None = None,
     ) -> None:
         if not judges:
             raise ValueError("at least one visual judge is required")
@@ -175,11 +335,14 @@ class EnsembleSemanticAssessor:
             raise ValueError("visual judge identity and revision pairs must be unique")
         self._judges = judges
         self._family_weights = dict(family_weights or {})
-        self._calibration_version = calibration_version
+        self._verified_calibration = verified_calibration
+        self._calibration_version = calibration_version or (
+            verified_calibration.record.calibration_version if verified_calibration else None
+        )
         manifest = {
             "judges": identifiers,
             "weights": self._family_weights,
-            "calibration_version": calibration_version,
+            "calibration_version": self._calibration_version,
         }
         digest = content_hash(manifest).split(":", 1)[1]
         self.assessor_id = "pelicanbench/visual-ensemble"
@@ -223,6 +386,7 @@ class EnsembleSemanticAssessor:
             method="visual-judge-ensemble",
             source_independent=True,
             calibration_version=self._calibration_version,
+            verified_calibration=self._verified_calibration,
         )
 
 

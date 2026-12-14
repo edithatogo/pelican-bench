@@ -73,6 +73,16 @@
         "dependencies",
         "major-update"
       ]
+    },
+    {
+      "description": "Python support is a reviewed compatibility policy, not a dependency pin",
+      "matchManagers": [
+        "pep621"
+      ],
+      "matchDepTypes": [
+        "requires-python"
+      ],
+      "enabled": false
     }
   ],
   "enabled": true,

@@ -30,7 +30,7 @@
 - [x] Task: Add continuous coverage-guided parser and transform fuzzing with sustained resource budgets. Evidence: `src/pelicanbench/fuzzing.py` (`run_coverage_guided_svg_fuzz_campaign`, stdlib `trace`-guided), regression coverage in `tests/test_fuzzing.py`; full `scripts/harness.sh` (`HARNESS_OK`). Commit: `2d22469`.
 - [ ] Task: Run rendered prompt-injection studies and an independent scorer challenge.
 
-**Current limitation:** Known exploit protection and bounded fuzz smoke are E2; coverage-guided and independent adversarial validation remain open.
+**Current limitation:** Known exploit protection and the bounded coverage-guided campaign are E2. Sustained fuzzing budgets, rendered prompt-injection studies and independent adversarial validation remain open.
 
 ## P3 Hardened
 
@@ -40,3 +40,7 @@
 - [ ] Task: Complete bridge, migration and deprecation policy.
 - [ ] Task: Validate operational ownership, incident response and archival.
 - [ ] Task: Phase verification and stable-release checkpoint.
+
+## Approved repository review remediation — 15 December 2026
+
+- [x] Implement and validate the applicable correctness, provenance and engineering repairs in [the consolidated review plan](../../../docs/review-remediation-2026-12-15.md). The complete local and hosted harnesses passed on the recorded implementation tree. Final reception requires the enforced PR checks; empirical, independent and frozen-evidence gates remain unchanged.

@@ -202,14 +202,14 @@ def test_build_release_package_happy_path(tmp_path: Path, monkeypatch):
     )
 
     commit = "a" * 40
-    tree = "b" * 40
+    tree_sha = "b" * 40
 
     def fake_run(_root: Path, *args: str) -> str:
         command = " ".join(args)
         if "status" in command:
             return ""
-        if "HEAD^{tree}" in command:  # ruff: ignore[missing-f-string-syntax] -- literal git ref syntax
-            return tree
+        if "HEAD^{tree}" in command:
+            return tree_sha
         return commit
 
     monkeypatch.setattr(rp, "_run", fake_run)
@@ -301,7 +301,7 @@ def test_build_release_package_happy_path(tmp_path: Path, monkeypatch):
     )
 
     assert receipt.commit == commit
-    assert receipt.tree == tree
+    assert receipt.tree == tree_sha
     assert receipt.clean_clone_result == "HARNESS_OK"
     assert receipt.pilot_cells == 3
     assert receipt.publication_bundle_hash == publication_hash

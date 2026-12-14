@@ -40,7 +40,9 @@ flowchart LR
 Run the deterministic fixture benchmark after installing the package and development dependencies:
 
 ```bash
-python -m pip install -e '.[dev,analysis]'
+python -m pip install uv==0.11.8
+uv sync --locked --extra dev
+source .venv/bin/activate
 pelicanbench validate-repo
 pelicanbench validate-v1-candidate
 pelicanbench release-readiness --profile v0.4-alpha
@@ -56,7 +58,10 @@ pelicanbench run-fixture --output runs/fixture
 bash scripts/harness.sh
 ```
 
-`uv` remains the intended environment manager. The alpha deliberately does not include a fabricated or incomplete lockfile; see [`docs/reproducible-environments.md`](docs/reproducible-environments.md).
+The committed `uv.lock` records the reviewed project dependency set. CI installs it with
+`uv sync --locked`; lock changes must pass the renderer and protocol binding checks.
+The wheel includes the public fixture and is exercised from an isolated installation outside
+the checkout. See [`docs/reproducible-environments.md`](docs/reproducible-environments.md).
 
 The complete local and CI quality contract is documented in [`docs/quality-engineering.md`](docs/quality-engineering.md). Missing local analyzers are recorded as deferred evidence rather than treated as passing.
 

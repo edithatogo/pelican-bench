@@ -1,9 +1,15 @@
 {
-  "blocker": "Cluster-aware estimators are fixture-tested; the prespecified prospective model and human data are not yet available.",
+  "blocker": "Cluster-aware estimators, explicit-assumption power sensitivity and complete-wave blinded pooled ICC/variance reassessment are E2 fixture-tested. Legacy abbreviated inputs do not support decisions; prospective model and human data and validation against the final hierarchical analysis remain outstanding.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/statistics.py",
     "tests/test_statistics_semantic_human.py",
+    "src/pelicanbench/power_simulation.py",
+    "src/pelicanbench/reassessment.py",
+    "tests/test_power_simulation.py",
+    "tests/integration/test_blinded_reassessment.py",
+    "docs/power-simulation.md",
+    "docs/blinded-replicate-reassessment.md",
     "docs/v1-pilot-analysis-plan.md",
     "benchmark/assurance-case.json"
   ],
@@ -30,5 +36,5 @@
   "title": "Statistics, uncertainty and Pelicanmaxxing",
   "track_id": "T09",
   "type": "programme",
-  "updated_at": "2026-08-01T00:00:00Z"
+  "updated_at": "2026-12-14T14:53:54Z"
 }

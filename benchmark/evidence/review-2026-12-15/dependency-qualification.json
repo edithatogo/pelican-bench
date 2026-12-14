@@ -1,0 +1,73 @@
+{
+  "added_packages": 0,
+  "context": "engineering-dependency-qualification",
+  "core_dev_hub": {
+    "dependencies": 56,
+    "report_sha256": "sha256:9ad26c1ce1e4f80a3477192be104b28bd7f1d3ee3be486d5c5098d551b400319",
+    "requirements_sha256": "sha256:00bb0593ffcfb8c20186560b2a5a6dc9f06b54cc88d0550bccab463662aae5a7",
+    "skipped": 0,
+    "vulnerabilities": 0
+  },
+  "empirical_release_claim_permitted": false,
+  "evidence_level": "E2",
+  "lock_hash": "sha256:22d6595d64d46c1aea2f8d3e7663e49f1afdfc1eb595394ce90b99fe1988d5fc",
+  "locked_packages": 88,
+  "observed_date": "2026-12-15",
+  "optional_explorer": {
+    "dependencies": 62,
+    "findings": [
+      {
+        "package": "orjson",
+        "version": "3.12.0",
+        "vulnerabilities": [
+          {
+            "aliases": [
+              "CVE-2026-111186",
+              "GHSA-gxwc-9pfr-x84p"
+            ],
+            "description": "When `orjson.dumps()` serializes a list or tuple in its default compact format, strings can consume the space reserved for subsequent numbers. In release builds, the serializer writes those numbers without checking how much space remains in the output buffer.  An attacker who controls the contents of the list or tuple can trigger a heap buffer overflow that crashes the process or exposes data from an earlier request in the returned JSON. Depending on the heap layout, subsequent use of a corrupted object can allow arbitrary code execution. ",
+            "fix_versions": [],
+            "id": "PYSEC-2026-4404"
+          },
+          {
+            "aliases": [
+              "GHSA-xx49-6mph-j9xm",
+              "CVE-2026-111189"
+            ],
+            "description": "`orjson.loads()` reads the buffer address and length of a C-contiguous `memoryview` without checking whether the view has been released. If an application passes a released view after its backing storage has been freed, the decoder reads from freed memory. This can crash the process or expose data from another request if the allocator has reused the memory for that request. ",
+            "fix_versions": [],
+            "id": "PYSEC-2026-4405"
+          },
+          {
+            "aliases": [
+              "CVE-2026-111182",
+              "GHSA-8w9h-qcf8-jg86"
+            ],
+            "description": "`orjson.loads()` caches JSON object keys by a 64-bit hash. When two keys have the same hash, the decoder reuses the cached key without comparing the strings.  An attacker can supply a colliding key to make the decoder assign a value to the wrong field in the same document or in a later request handled by the same process. This can hide or overwrite a field used for authorization and bypass access controls, even if the application verifies a signature over the original JSON bytes. ",
+            "fix_versions": [],
+            "id": "PYSEC-2026-4403"
+          },
+          {
+            "aliases": [
+              "CVE-2026-120506",
+              "GHSA-x24x-6cph-g679"
+            ],
+            "description": "When `orjson.dumps()` serializes nested arrays in its default compact format, the array contents can exhaust the space reserved for the closing brackets. In release builds, the serializer can then write `]` past the end of the output buffer and corrupt the heap.  Versions 3.10.6 through 3.13.0 are affected on all platforms. In the 3.8.x series, only the following PyPI wheels are affected.  - macOS and glibc-based Linux (manylinux), 3.8.4 through 3.8.9 - musl-based Linux (musllinux), 3.8.4 through 3.8.6 - Windows, 3.8.4 and 3.8.6 ",
+            "fix_versions": [],
+            "id": "PYSEC-2026-4406"
+          }
+        ]
+      }
+    ],
+    "limitation": "Local locked dependency audit; actual hosted Space build dependencies require separate qualification.",
+    "report_sha256": "sha256:12b6463d9dccc980e45b8b31d79eeea55cf39e2ff675a1a10799ea2289c5ac8e",
+    "requirements_sha256": "sha256:1123faf2c12d1d98d7c30373168a0d5b6ceaf5fd0724e60ca9feee90f4cc3d26",
+    "skipped": 0,
+    "status": "publication-held"
+  },
+  "previous_locked_packages": 106,
+  "pyproject_hash": "sha256:9e794ae951867f6aa50b56079d2257057388efc07e9328b0cb4f53a2ef269675",
+  "removed_packages": 18,
+  "schema_version": "1.0.0",
+  "timezone": "Australia/Brisbane"
+}

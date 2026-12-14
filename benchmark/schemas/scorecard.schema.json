@@ -56,6 +56,19 @@
       "title": "Aggregate",
       "type": "number"
     },
+    "calibration_receipt_hash": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calibration Receipt Hash"
+    },
     "critical_gates": {
       "additionalProperties": {
         "type": "boolean"

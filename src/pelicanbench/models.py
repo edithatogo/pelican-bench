@@ -116,6 +116,7 @@ class SemanticAssessment(StrictModel):
     source_independent: bool
     questions: tuple[QuestionAssessment, ...]
     calibration_version: str | None = None
+    calibration_receipt_hash: str | None = Field(default=None, pattern=r"^sha256:[0-9a-f]{64}$")
 
     @model_validator(mode="after")
     def unique_questions(self) -> SemanticAssessment:
@@ -148,6 +149,7 @@ class ScoreCard(StrictModel):
     aggregate: float = Field(ge=0.0, le=1.0)
     scorer_version: str
     evidence_level: EvidenceLevel = "E2"
+    calibration_receipt_hash: str | None = Field(default=None, pattern=r"^sha256:[0-9a-f]{64}$")
     warnings: tuple[str, ...] = ()
 
 

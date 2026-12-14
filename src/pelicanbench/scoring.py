@@ -6,9 +6,10 @@ import math
 from collections.abc import Iterable
 from typing import cast
 
+from .judge_firewall import JudgeFirewallPolicy, evaluate_judge_input
 from .models import BenchmarkTask, DimensionScore, EvidenceLevel, ScoreCard, SemanticAssessment
 from .render import RenderedSVG, SVGRenderError, render_svg
-from .semantic import validate_semantic_assessment
+from .semantic import VerifiedCalibrationReceipt, validate_semantic_assessment
 from .svg import SVGInspection, inspect_svg
 
 DEFAULT_WEIGHTS = {
@@ -78,6 +79,8 @@ def score_svg(
     inspection: SVGInspection | None = None,
     rendered: RenderedSVG | None = None,
     scorer_version: str = "svg-multilayer/0.2.0",
+    judge_policy: JudgeFirewallPolicy | None = None,
+    verified_calibration: VerifiedCalibrationReceipt | None = None,
 ) -> ScoreCard:
     """Score SVG source, canonical render and optional source-independent semantics.
 
@@ -95,7 +98,10 @@ def score_svg(
         except SVGRenderError as exc:
             warnings.append(str(exc))
 
-    assessment = semantic_assessment
+    firewall = evaluate_judge_input(svg, checked, rendered_value, policy=judge_policy)
+    assessment = semantic_assessment if firewall.eligible else None
+    if not firewall.eligible:
+        warnings.extend(firewall.reasons)
     assessment_errors: tuple[str, ...] = ()
     if assessment is not None and rendered_value is not None:
         assessment_errors = validate_semantic_assessment(task, rendered_value, assessment)
@@ -244,6 +250,7 @@ def score_svg(
         "animal_minimum": animal >= 0.25,
         "vehicle_minimum": vehicle >= 0.25,
         "interaction_minimum": interaction >= 0.25,
+        "judge_input_safe": firewall.eligible,
     }
     if semantic_assessment is None:
         warnings.append(
@@ -257,16 +264,26 @@ def score_svg(
         aggregate = 0.0
         warnings.append("non-finite aggregate replaced with zero")
 
-    evidence_level = (
-        "E3"
-        if assessment and assessment.calibration_version not in {None, "fixture-only"}
-        else "E2"
+    empirical = bool(
+        assessment
+        and verified_calibration
+        and verified_calibration.permits_assessment(task, assessment, scorer_version=scorer_version)
     )
+    evidence_level = "E3" if empirical else "E2"
+    if (
+        assessment
+        and assessment.calibration_version not in {None, "fixture-only"}
+        and not empirical
+    ):
+        warnings.append("no matching verified empirical calibration receipt; evidence remains E2")
     return ScoreCard(
         task_id=task.task_id,
         submission_id=submission_id,
         render_hash=rendered_value.render_hash if rendered_value else None,
         semantic_assessment_id=assessment.assessment_id if assessment else None,
+        calibration_receipt_hash=(
+            verified_calibration.receipt_hash if empirical and verified_calibration else None
+        ),
         dimensions=dimensions,
         critical_gates=gates,
         valid=all(gates.values()),

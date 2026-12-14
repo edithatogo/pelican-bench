@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "repository_commit": "2e215c6f1e9446d9033dc9911d7cc4d49a79a3a8",
+  "classification": "public-fixture-engineering-reference-E2",
+  "cases": [
+    {
+      "path": "benchmark/fixtures/svg/pelican-bicycle-valid.svg",
+      "source_sha256": "45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a",
+      "render_hash": "sha256:f1e03e915caff9f21a381707697720e3488509ed350798ba6f236fb7b2fda023"
+    },
+    {
+      "path": "benchmark/fixtures/svg/pelican-bicycle-broken.svg",
+      "source_sha256": "2f82c28a3c9d8d008dba1c280e30d38a5f4141dcb8126e5f6be6da624cd02487",
+      "render_hash": "sha256:c9061bc18545004b89716dbcacffb8033af6c015144a5bf50c02974432b62076"
+    }
+  ]
+}

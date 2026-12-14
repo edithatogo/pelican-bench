@@ -1,0 +1,95 @@
+{
+  "id": 29489015,
+  "name": "main-required-checks",
+  "target": "branch",
+  "source_type": "Repository",
+  "source": "edithatogo/pelican-bench",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "exclude": [],
+      "include": [
+        "~DEFAULT_BRANCH"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "type": "deletion"
+    },
+    {
+      "type": "non_fast_forward"
+    },
+    {
+      "type": "pull_request",
+      "parameters": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": false,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": true,
+        "allowed_merge_methods": [
+          "merge",
+          "squash",
+          "rebase"
+        ]
+      }
+    },
+    {
+      "type": "required_status_checks",
+      "parameters": {
+        "strict_required_status_checks_policy": true,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "python (3.14)",
+            "integration_id": 15368
+          },
+          {
+            "context": "python-quality",
+            "integration_id": 15368
+          },
+          {
+            "context": "installed-wheel",
+            "integration_id": 15368
+          },
+          {
+            "context": "privacy-and-secrets",
+            "integration_id": 15368
+          },
+          {
+            "context": "renderer-bridge",
+            "integration_id": 15368
+          },
+          {
+            "context": "rust",
+            "integration_id": 15368
+          },
+          {
+            "context": "audit",
+            "integration_id": 15368
+          },
+          {
+            "context": "ontology-shacl",
+            "integration_id": 15368
+          }
+        ]
+      }
+    }
+  ],
+  "node_id": "RRS_lACqUmVwb3NpdG9yec5OnOx4zgHB93c",
+  "created_at": "2026-12-15T02:23:58.886+11:00",
+  "updated_at": "2026-12-15T02:32:24.031+11:00",
+  "bypass_actors": [],
+  "current_user_can_bypass": "never",
+  "_links": {
+    "self": {
+      "href": "https://api.github.com/repos/edithatogo/pelican-bench/rulesets/29489015"
+    },
+    "html": {
+      "href": "https://github.com/edithatogo/pelican-bench/rules/29489015"
+    }
+  }
+}

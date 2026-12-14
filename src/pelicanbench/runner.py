@@ -12,6 +12,7 @@ from .io import atomic_write_bytes, atomic_write_text, content_hash, write_json,
 from .judge_firewall import JudgeFirewallPolicy, evaluate_judge_input
 from .manifest import artifact_record, build_run_manifest
 from .models import (
+    ArtifactRecord,
     BenchmarkTask,
     EvaluationRecord,
     RunManifest,
@@ -21,7 +22,7 @@ from .models import (
 from .provenance import build_prov_jsonld, build_ro_crate, reproduction_script
 from .render import SVGRenderError, render_svg
 from .scoring import score_svg
-from .semantic import SemanticAssessor
+from .semantic import SemanticAssessor, VerifiedCalibrationReceipt
 from .svg import inspect_svg
 
 
@@ -49,6 +50,7 @@ def run_benchmark(
     environment_digest: str,
     semantic_assessor: SemanticAssessor | None = None,
     judge_policy: JudgeFirewallPolicy | None = None,
+    verified_calibration: VerifiedCalibrationReceipt | None = None,
     continue_on_error: bool = False,
 ) -> RunResult:
     task_values = list(tasks)
@@ -63,10 +65,11 @@ def run_benchmark(
     renders_dir = root / "renders"
     scores_dir = root / "scores"
     semantics_dir = root / "semantic-assessments"
-    for directory in (outputs_dir, renders_dir, scores_dir, semantics_dir):
+    firewall_dir = root / "judge-firewall"
+    for directory in (outputs_dir, renders_dir, scores_dir, semantics_dir, firewall_dir):
         directory.mkdir(parents=True, exist_ok=True)
 
-    artifacts = []
+    artifacts: list[ArtifactRecord] = []
     scorecards: list[ScoreCard] = []
     trials: list[TrialRecord] = []
     evaluations: list[EvaluationRecord] = []
@@ -88,6 +91,10 @@ def run_benchmark(
         "contract": (
             "source labels are diagnostic only; semantic dimensions require a matching "
             "source-independent assessment of the canonical render"
+        ),
+        "judge_policy_hash": (judge_policy or JudgeFirewallPolicy()).policy_hash,
+        "calibration_receipt_hash": (
+            verified_calibration.receipt_hash if verified_calibration else None
         ),
     }
     write_json(scorer_manifest_path, scorer_manifest)
@@ -160,9 +167,12 @@ def run_benchmark(
         if rendered is not None:
             atomic_write_bytes(render_path, rendered.png)
 
+        firewall = evaluate_judge_input(generated.output, inspection, rendered, policy=judge_policy)
+        firewall_path = firewall_dir / f"{safe_id}.json"
+        write_json(firewall_path, firewall.as_dict())
         semantic_assessment = (
             semantic_assessor.assess(task, rendered)
-            if semantic_assessor is not None and rendered is not None
+            if semantic_assessor is not None and rendered is not None and firewall.eligible
             else None
         )
         semantic_path = semantics_dir / f"{safe_id}.json"
@@ -176,21 +186,8 @@ def run_benchmark(
             semantic_assessment=semantic_assessment,
             inspection=inspection,
             rendered=rendered,
-        )
-        firewall = evaluate_judge_input(
-            generated.output,
-            inspection,
-            rendered,
-            policy=judge_policy,
-        )
-        score = score.model_copy(
-            update={
-                "critical_gates": {
-                    **score.critical_gates,
-                    "judge_input_safe": firewall.eligible,
-                },
-                "valid": score.valid and firewall.eligible,
-            }
+            judge_policy=judge_policy,
+            verified_calibration=verified_calibration,
         )
         score_path = scores_dir / f"{safe_id}.json"
         write_json(score_path, score.model_dump(mode="json"))
@@ -209,7 +206,7 @@ def run_benchmark(
             attempts=max(1, int(generated.metadata.get("attempts", 1))),
             artifact_id=artifact_id,
             raw_response_hash=content_hash(generated.raw_response or ""),
-            metadata=generated.metadata,
+            metadata={**generated.metadata, "judge_firewall": firewall.as_dict()},
         )
         scorecard_hash = content_hash(score.model_dump(mode="json"))
         evaluation_payload = {
@@ -234,6 +231,7 @@ def run_benchmark(
             (
                 artifact_record(output_path, media_type=generated.media_type, relative_to=root),
                 artifact_record(score_path, media_type="application/json", relative_to=root),
+                artifact_record(firewall_path, media_type="application/json", relative_to=root),
             )
         )
         if rendered is not None:

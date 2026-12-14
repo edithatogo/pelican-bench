@@ -18,6 +18,22 @@ from .io import content_hash, write_json
 from .models import BenchmarkTask
 
 
+def _redact_provider_secret(value: Any, secret: str) -> Any:
+    """Remove the explicitly configured credential before retaining provider data."""
+    if not secret:
+        return value
+    if isinstance(value, str):
+        return value.replace(secret, "[REDACTED]").replace(json.dumps(secret)[1:-1], "[REDACTED]")
+    if isinstance(value, list):
+        return [_redact_provider_secret(item, secret) for item in cast("list[Any]", value)]
+    if isinstance(value, dict):
+        return {
+            _redact_provider_secret(key, secret): _redact_provider_secret(item, secret)
+            for key, item in cast("dict[str, Any]", value).items()
+        }
+    return value
+
+
 class AdapterGenerationError(RuntimeError):
     """A retry wrapper exhausted its bounded attempts."""
 
@@ -335,10 +351,9 @@ class OpenAICompatibleAdapter(ModelAdapter):
             # Python-urllib user agent with error 1010.
             "User-Agent": "pelicanbench-openai-compatible/0.2",
         }
-        if self.api_key_environment:
-            token = os.getenv(self.api_key_environment)
-            if token:
-                headers["Authorization"] = f"Bearer {token}"
+        token = os.getenv(self.api_key_environment, "") if self.api_key_environment else ""
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
         request = urllib.request.Request(
             self.endpoint,
             data=json.dumps(payload, separators=(",", ":")).encode("utf-8"),
@@ -352,18 +367,24 @@ class OpenAICompatibleAdapter(ModelAdapter):
                 status = int(getattr(response, "status", 200))
         except urllib.error.HTTPError as exc:
             try:
-                body = exc.read().decode("utf-8", errors="replace")[-2000:]
+                body = _redact_provider_secret(exc.read().decode("utf-8", errors="replace"), token)[
+                    -2000:
+                ]
             finally:
                 exc.close()
             raise RuntimeError(
                 f"OpenAI-compatible endpoint returned HTTP {exc.code}: {body}"
             ) from exc
         except urllib.error.URLError as exc:
-            raise RuntimeError(f"OpenAI-compatible endpoint unavailable: {exc.reason}") from exc
+            reason = _redact_provider_secret(str(exc.reason), token)
+            raise RuntimeError(f"OpenAI-compatible endpoint unavailable: {reason}") from exc
         try:
             value = (
                 self._stream_value(raw) if self.stream else cast("dict[str, Any]", json.loads(raw))
             )
+            safe_value: dict[str, Any] = _redact_provider_secret(value, token)
+            redaction_applied = safe_value != value
+            value = safe_value
             choice = cast("dict[str, Any]", value["choices"][0])
             content = self._message_content(choice["message"]["content"])
         except RuntimeError:
@@ -380,16 +401,20 @@ class OpenAICompatibleAdapter(ModelAdapter):
             raw_response=content,
             metadata={
                 "seed": seed,
-                "endpoint": self.endpoint,
+                "endpoint": _redact_provider_secret(self.endpoint, token),
                 "http_status": status,
                 "usage": usage if isinstance(usage, dict) else {},
                 "finish_reason": finish_reason,
                 "stream": self.stream,
                 "stream_event_count": int(value.get("stream_event_count", 0)),
-                "prompt_profile": {
-                    "first_user_prefix": self.first_user_prefix,
-                    "assistant_prefill": self.assistant_prefill,
-                },
+                "credential_redacted": redaction_applied,
+                "prompt_profile": _redact_provider_secret(
+                    {
+                        "first_user_prefix": self.first_user_prefix,
+                        "assistant_prefill": self.assistant_prefill,
+                    },
+                    token,
+                ),
             },
         )
 

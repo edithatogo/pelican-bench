@@ -12,6 +12,10 @@ from .io import content_hash, read_json
 from .models import BenchmarkTask, EntitySpec, RelationSpec, TrackName
 
 HERITAGE_PROMPT = "Generate an SVG of a pelican riding a bicycle"
+_DEFAULT_PROMPT_TEMPLATE = (
+    "Generate an SVG of a {animal} {relation_phrase} {mobile_object}, "
+    "viewed from the {viewpoint}, in a {style} style."
+)
 
 
 def _stable_id(prefix: str, payload: Any, *, length: int = 20) -> str:
@@ -108,10 +112,7 @@ def build_task(
     object_entity = _entity(mobile_object, "mobile-object")
     template = prompt_template or relation.get(
         "prompt_template",
-        (
-            "Generate an SVG of a {animal} {relation_phrase} {mobile_object}, "
-            "viewed from the {viewpoint}, in a {style} style."  # ruff: ignore[missing-f-string-syntax] -- .format() template
-        ),
+        _DEFAULT_PROMPT_TEMPLATE,
     )
     prompt = str(template).format(
         animal=animal_entity.label,

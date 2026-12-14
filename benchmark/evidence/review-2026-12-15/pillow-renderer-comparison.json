@@ -1,0 +1,24 @@
+{
+  "baseline": {
+    "python": "3.14.5",
+    "pillow": "12.3.0",
+    "png_sha256": "2144ba2abb5d81fbca1285d1ba9b9df890415e991fc3c4cb54ead510401bcde5",
+    "rgba_sha256": "a5a50ebd57aff81b2753050e33651dcfb0f5865d59fef6dbb296fb42fd2c76e3",
+    "size": [
+      512,
+      512
+    ]
+  },
+  "candidate": {
+    "python": "3.14.5",
+    "pillow": "13.0.0",
+    "png_sha256": "2144ba2abb5d81fbca1285d1ba9b9df890415e991fc3c4cb54ead510401bcde5",
+    "rgba_sha256": "a5a50ebd57aff81b2753050e33651dcfb0f5865d59fef6dbb296fb42fd2c76e3",
+    "size": [
+      512,
+      512
+    ]
+  },
+  "png_equal": true,
+  "rgba_equal": true
+}

@@ -16,16 +16,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           submodules: recursive
-      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.14'
-          cache: pip
-      - run: python -m pip install --upgrade pip
       - run: python -m pip install uv==0.11.8
-      - run: python -m pip install -e '.[dev,analysis]'
+      - name: Install reviewed project lock
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-env
+        run: |
+          uv sync --locked --extra dev --python "$(command -v python)"
+          echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
       - name: Dependency-free static audit
         run: python scripts/static_audit.py --output artifacts/static-audit.json
       - name: Dependency-free prose audit
@@ -47,10 +50,10 @@ jobs:
       - name: Free-threaded Python conformance
         run: |
           uv python install 3.14+freethreaded
-          uv venv --python 3.14+freethreaded .venv-ft
-          uv pip install --python .venv-ft/bin/python -e '.[dev]'
-          .venv-ft/bin/python -m pytest -q tests/unit tests/integration -o addopts= -p no:randomly
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+          UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/pelicanbench-free-threaded" \
+            uv sync --locked --extra dev --python 3.14+freethreaded
+          "$RUNNER_TEMP/pelicanbench-free-threaded/bin/python" -m pytest -q tests/unit tests/integration -o addopts= -p no:randomly
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: static-quality-evidence
@@ -59,7 +62,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           submodules: recursive
       - name: Install Vale and report annotations when the PR diff API permits

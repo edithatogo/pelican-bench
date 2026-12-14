@@ -5,8 +5,10 @@ from __future__ import annotations
 import json
 import os
 from dataclasses import asdict
+from importlib.resources import files
 from pathlib import Path
-from typing import Annotated, cast
+from typing import Annotated, Any, cast
+from urllib.parse import urlsplit
 
 import typer
 
@@ -57,7 +59,7 @@ from .human_eval import (
 )
 from .human_study import analyse_calibration_responses
 from .interoperability import load_ontology_interoperability_profile
-from .io import read_json, read_jsonl, write_json, write_jsonl
+from .io import content_hash, read_json, read_jsonl, write_json, write_jsonl
 from .judge_calibration import evaluate_judge_panel
 from .judge_firewall import JudgeFirewallPolicy, evaluate_judge_input
 from .metamorphic import run_scorer_challenges
@@ -70,7 +72,7 @@ from .qualification import (
     load_default_judge_qualification_plan,
     load_default_model_qualification_plan,
 )
-from .qualification_runner import run_fixture_model_qualification
+from .qualification_runner import run_fixture_model_qualification, run_model_qualification
 from .reassessment import blinded_reassessment, plan_replicate_wave
 from .registry import (
     load_registry,
@@ -81,7 +83,7 @@ from .registry import (
 from .render import render_svg
 from .render_bridge import compare_renderers
 from .runner import run_benchmark
-from .semantic import StaticSemanticAssessor
+from .semantic import StaticSemanticAssessor, verify_calibration_receipt
 from .simon_corpus import fetch_atom, parse_simon_atom, write_simon_atom_corpus
 from .study_freeze import (
     FreezeType,
@@ -120,10 +122,19 @@ def _campaign_manifest(path: Path) -> CampaignManifest:
 
 
 def _fixture_svg(_task: object, _seed: int) -> str:
+    packaged = files("pelicanbench").joinpath("fixtures/pelican-bicycle-valid.svg")
+    if packaged.is_file():
+        return packaged.read_text(encoding="utf-8")
     fixture = (
         Path(__file__).resolve().parents[2] / "benchmark/fixtures/svg/pelican-bicycle-valid.svg"
     )
     return fixture.read_text(encoding="utf-8")
+
+
+def _emit_json(payload: Any, output: Path | None = None) -> None:
+    if output is not None:
+        write_json(output, payload)
+    typer.echo(json.dumps(payload, indent=2, sort_keys=True))
 
 
 @app.command("validate-repo")
@@ -148,9 +159,7 @@ def validate_v1_candidate_command(
 ) -> None:
     report = validate_candidate(root)
     payload = report.as_dict()
-    if output is not None:
-        write_json(output, payload)
-    typer.echo(json.dumps(payload, indent=2, sort_keys=True))
+    _emit_json(payload, output)
     raise typer.Exit(0 if report.passed else 1)
 
 
@@ -160,9 +169,7 @@ def candidate_commitment_command(
     output: Annotated[Path | None, typer.Option(help="Optional JSON destination")] = None,
 ) -> None:
     payload = candidate_commitment_payload(root)
-    if output is not None:
-        write_json(output, payload)
-    typer.echo(json.dumps(payload, indent=2, sort_keys=True))
+    _emit_json(payload, output)
 
 
 @app.command("analyse-empirical-prompt-bridge")
@@ -186,9 +193,7 @@ def analyse_empirical_prompt_bridge_command(
         ),
         "annotations": [item.as_dict() for item in annotations],
     }
-    if output is not None:
-        write_json(output, payload)
-    typer.echo(json.dumps(payload, indent=2, sort_keys=True))
+    _emit_json(payload, output)
 
 
 @app.command("plan-prospective-pilot")
@@ -227,9 +232,7 @@ def plan_model_qualification_command(
     output: Annotated[Path | None, typer.Option(help="Optional plan destination")] = None,
 ) -> None:
     payload = load_default_model_qualification_plan(root)
-    if output is not None:
-        write_json(output, payload)
-    typer.echo(json.dumps(payload, indent=2, sort_keys=True))
+    _emit_json(payload, output)
 
 
 @app.command("plan-judge-qualification")
@@ -267,13 +270,134 @@ def evaluate_judge_panel_command(
     source: Path = Path("benchmark/fixtures/design/judge-calibration-observations.jsonl"),
     output: Path = Path("artifacts/judge-panel-calibration.json"),
     require_empirical: bool = False,
+    calibration_receipt: Path | None = None,
+    approved_receipt_hash: str | None = None,
 ) -> None:
-    del root
-    payload = evaluate_judge_panel(
-        read_jsonl(source), read_json(config), require_empirical=require_empirical
-    )
-    write_json(output, payload)
-    typer.echo(json.dumps(payload, sort_keys=True))
+    if (calibration_receipt is None) != (approved_receipt_hash is None):
+        raise typer.BadParameter(
+            "receipt and independently approved digest must be supplied together"
+        )
+    try:
+        verified = (
+            verify_calibration_receipt(
+                root, calibration_receipt, expected_receipt_hash=approved_receipt_hash
+            )
+            if calibration_receipt is not None and approved_receipt_hash is not None
+            else None
+        )
+        payload = evaluate_judge_panel(
+            read_jsonl(source),
+            read_json(config),
+            require_empirical=require_empirical,
+            verified_calibration=verified,
+        )
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    _emit_json(payload, output)
+    raise typer.Exit(0 if payload["panel_qualified"] else 1)
+
+
+@app.command("run-model-qualification")
+def run_model_qualification_command(
+    base_url: Annotated[str, typer.Option(help="Configured local or hosted compatible endpoint")],
+    model_id: Annotated[str, typer.Option(help="Exact model in the approved canary plan")],
+    model_revision: Annotated[str, typer.Option(help="Immutable model revision")],
+    benchmark_commit: Annotated[str, typer.Option(help="Full benchmark Git commit SHA")],
+    environment_digest: Annotated[
+        str, typer.Option(help="Prefixed SHA-256 of the runtime environment")
+    ],
+    root: Path = Path(),
+    output: Path = Path("artifacts/model-qualification-live"),
+    runtime_profiles: Path = Path("hf/runtime-profiles.json"),
+    api_key_environment: str | None = None,
+    execute: Annotated[
+        bool, typer.Option("--execute", help="Execute the reviewed bounded canary")
+    ] = False,
+) -> None:
+    """Preview a nine-cell canary; --execute retains actual attempts and resume receipts."""
+    import re
+
+    parsed = urlsplit(base_url)
+    if (
+        parsed.scheme not in {"http", "https"}
+        or not parsed.hostname
+        or any((parsed.username, parsed.password, parsed.query, parsed.fragment))
+    ):
+        raise typer.BadParameter(
+            "endpoint must use http(s) without embedded credentials, query or fragment"
+        )
+    if not re.fullmatch(r"[0-9a-f]{40}", benchmark_commit):
+        raise typer.BadParameter("benchmark commit must be a full lowercase Git SHA")
+    if not re.fullmatch(r"sha256:[0-9a-f]{64}", environment_digest):
+        raise typer.BadParameter("environment digest must be a prefixed SHA-256")
+    if not model_revision.strip() or model_revision.lower() in {
+        "main",
+        "master",
+        "latest",
+        "unknown",
+        "local",
+        "unresolved",
+        "placeholder",
+    }:
+        raise typer.BadParameter("qualification requires an immutable model revision")
+    plan = load_default_model_qualification_plan(root)
+    cells = [cell for cell in plan["cells"] if cell["model_id"] == model_id]
+    if len(cells) != 9:
+        raise typer.BadParameter(
+            "the approved qualification plan must contain nine cells for this model"
+        )
+    profiles_path = runtime_profiles if runtime_profiles.is_absolute() else root / runtime_profiles
+    profile = runtime_profile_for_model(load_runtime_profiles(profiles_path), model_id)
+    if profile is None:
+        raise typer.BadParameter(f"no runtime prompt profile matches {model_id}")
+    settings: dict[str, Any] = {
+        "base_url": base_url.rstrip("/"),
+        "adapter_id": f"openai-compatible:{profile.profile_id}",
+        "model_id": model_id,
+        "model_revision": model_revision,
+        "api_key_environment": api_key_environment,
+        "system_prompt": profile.system_prompt,
+        "first_user_prefix": profile.first_user_prefix,
+        "assistant_prefill": profile.assistant_prefill,
+        "temperature": profile.temperature,
+        "max_tokens": profile.max_tokens,
+        "timeout_seconds": profile.timeout_seconds or 180,
+    }
+    configuration_hash = content_hash(settings)
+    if not execute:
+        _emit_json(
+            {
+                "status": "dry-run",
+                "requests": len(cells),
+                "model_id": model_id,
+                "model_revision": model_revision,
+                "plan_hash": content_hash(plan),
+                "adapter_configuration_hash": configuration_hash,
+                "benchmark_commit": benchmark_commit,
+                "environment_digest": environment_digest,
+                "maximum_generated_tokens": len(cells) * profile.max_tokens,
+                "executed_cells": 0,
+                "production_eligible": False,
+            }
+        )
+        return
+    if api_key_environment is not None:
+        _required_secret(api_key_environment)
+    adapter = OpenAICompatibleAdapter(**settings)
+    try:
+        payload = run_model_qualification(
+            plan,
+            load_tasks(root / "benchmark/tasks/v1-candidate.jsonl"),
+            adapter,
+            output=output,
+            benchmark_commit=benchmark_commit,
+            environment_digest=environment_digest,
+            adapter_configuration_hash=configuration_hash,
+        )
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    _emit_json(payload)
+    raise typer.Exit(0 if all(result["qualified"] for result in payload["results"]) else 1)
 
 
 @app.command("analyse-human-calibration-jsonl")
@@ -282,9 +406,7 @@ def analyse_human_calibration_jsonl_command(
     output: Annotated[Path | None, typer.Option(help="Optional analysis destination")] = None,
 ) -> None:
     payload = analyse_calibration_responses(read_jsonl(source))
-    if output is not None:
-        write_json(output, payload)
-    typer.echo(json.dumps(payload, indent=2, sort_keys=True))
+    _emit_json(payload, output)
 
 
 @app.command("import-simon-atom")
@@ -413,9 +535,7 @@ def scorer_challenges_command(
         source.read_text(encoding="utf-8"),
     )
     payload = report.as_dict()
-    if output is not None:
-        write_json(output, payload)
-    typer.echo(json.dumps(payload, indent=2, sort_keys=True))
+    _emit_json(payload, output)
     raise typer.Exit(0 if report.passed else 1)
 
 
@@ -440,9 +560,7 @@ def fuzz_svg_command(
         budget_ms=budget_ms,
     )
     payload = report.as_dict()
-    if output is not None:
-        write_json(output, payload)
-    typer.echo(json.dumps(payload, indent=2, sort_keys=True))
+    _emit_json(payload, output)
     raise typer.Exit(0 if report.passed else 1)
 
 
@@ -525,9 +643,7 @@ def analyse_human_evaluation_command(
             result["agreement"] = {"status": "insufficient-replicate-ratings", "reason": str(exc)}
         criterion_results[criterion] = result
     payload["criteria"] = criterion_results
-    if output is not None:
-        write_json(output, payload)
-    typer.echo(json.dumps(payload, indent=2, sort_keys=True))
+    _emit_json(payload, output)
 
 
 @app.command("analyse-corpus")
@@ -551,9 +667,7 @@ def ecosystem_audit_command(
 ) -> None:
     report = audit_ecosystem(root, load_ecosystem_registry(registry))
     payload = report.as_dict()
-    if output is not None:
-        write_json(output, payload)
-    typer.echo(json.dumps(payload, indent=2, sort_keys=True))
+    _emit_json(payload, output)
     raise typer.Exit(0 if report.passed else 1)
 
 
@@ -1027,24 +1141,33 @@ def simulate_design_power_command(
     spec: Path = Path("benchmark/design/power-simulation.json"),
     output: Path = Path("artifacts/power-simulation.json"),
 ) -> None:
-    payload = simulate_design_power(read_json(spec))
-    write_json(output, payload)
-    typer.echo(json.dumps(payload, sort_keys=True))
+    try:
+        payload = simulate_design_power(read_json(spec if spec.is_absolute() else root / spec))
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    _emit_json(payload, output)
+    raise typer.Exit(0 if payload["decision_eligible"] else 2)
 
 
 @app.command("blinded-replicate-reassessment")
 def blinded_replicate_reassessment_command(
+    source: Annotated[Path, typer.Option(help="Complete blinded initial-wave observations")],
+    policy: Annotated[
+        Path, typer.Option(help="Prespecified policy with the blinded cluster roster")
+    ],
     root: Path = Path(),
-    source: Path = Path("benchmark/fixtures/design/blinded-reassessment.jsonl"),
     tasks_per_model: int = 64,
-    policy: Path = Path("benchmark/design/replicate-reassessment.json"),
     output: Path = Path("artifacts/blinded-reassessment.json"),
 ) -> None:
-    payload = blinded_reassessment(
-        read_jsonl(source), tasks_per_model=tasks_per_model, policy=read_json(policy)
-    )
-    write_json(output, payload)
-    typer.echo(json.dumps(payload, sort_keys=True))
+    try:
+        payload = blinded_reassessment(
+            read_jsonl(source if source.is_absolute() else root / source),
+            tasks_per_model=tasks_per_model,
+            policy=read_json(policy if policy.is_absolute() else root / policy),
+        )
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    _emit_json(payload, output)
 
 
 @app.command("plan-replicate-wave")
@@ -1054,12 +1177,23 @@ def plan_replicate_wave_command(
     output: Path = Path("artifacts/replicate-wave.json"),
 ) -> None:
     panel = read_json(root / "benchmark/models/prospective-panel.json")
+    assumptions = read_json(root / "benchmark/design/assumptions.json")
+    if target_replicates not in assumptions["blinded_reassessment"]["permitted_options"]:
+        raise typer.BadParameter("target replicates must be one of the prespecified options")
     models = len(
-        next(x for x in panel["cohorts"] if x["cohort_id"] == "core-prospective-six")["models"]
+        next(x for x in panel["cohorts"] if x["cohort_id"] == assumptions["core_cohort_id"])[
+            "models"
+        ]
     )
-    tasks = len(read_jsonl(root / "benchmark/tasks/v1-candidate.jsonl"))
+    tasks = sum(
+        task.metadata.get("panel_id") == assumptions["confirmatory_panel_id"]
+        for task in load_tasks(root / "benchmark/tasks/v1-candidate.jsonl")
+    )
     payload = plan_replicate_wave(
-        models=models, tasks=tasks, current_replicates=3, target_replicates=target_replicates
+        models=models,
+        tasks=tasks,
+        current_replicates=assumptions["replicates"],
+        target_replicates=target_replicates,
     )
     write_json(output, payload)
     typer.echo(json.dumps(payload, sort_keys=True))
