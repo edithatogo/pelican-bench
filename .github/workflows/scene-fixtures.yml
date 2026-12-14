@@ -1,0 +1,60 @@
+name: Scene reference fixtures
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/scene-fixtures.yml'
+      - 'src/pelicanbench/scene*.py'
+      - 'scripts/*scene*.py'
+      - 'web/scene-renderer/**'
+      - 'adapters/penpot/qualification/**'
+      - 'tests/test_scene*.py'
+      - 'uv.lock'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: scene-fixtures-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  trusted-reference-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/scene-renderer/package-lock.json
+      - name: Install reviewed dependencies and reference Blender
+        run: |
+          python -m pip install uv==0.13.13
+          uv sync --frozen --extra dev --extra analysis
+          npm ci --prefix web/scene-renderer
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends blender
+          cd web/scene-renderer
+          npx playwright install --with-deps chromium
+      - name: Check scene contracts and native helper syntax
+        run: |
+          uv run --frozen python -m pytest -q tests/test_scenes.py tests/test_scene_cli.py tests/test_schema_generation.py
+          node --check adapters/penpot/qualification/reference.mjs
+          npm test --prefix web/scene-renderer
+          mkdir -p artifacts
+          npm sbom --prefix web/scene-renderer --sbom-format cyclonedx --omit=dev > artifacts/scene-renderer-sbom.cdx.json
+      - name: Produce and verify trusted reference bundles
+        run: uv run --frozen python scripts/run_scene_reference_pilot.py --output artifacts/scene-reference-ci
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: scene-reference-evidence
+          path: |
+            artifacts/scene-reference-ci/
+            artifacts/scene-renderer-sbom.cdx.json
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,171 @@
+{
+  "$defs": {
+    "ArtifactRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "minimum": 0,
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "media_type": {
+          "title": "Media Type",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "media_type",
+        "sha256",
+        "bytes"
+      ],
+      "title": "ArtifactRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Experimental attempt and complete file inventory, independent of frozen V1.",
+  "properties": {
+    "artifacts": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ArtifactRecord"
+      },
+      "maxItems": 128,
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "attempt_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Attempt Id",
+      "type": "string"
+    },
+    "attempt_status": {
+      "enum": [
+        "success",
+        "failed"
+      ],
+      "title": "Attempt Status",
+      "type": "string"
+    },
+    "condition_id": {
+      "enum": [
+        "threejs-code",
+        "blender-app",
+        "blender-bpy-reference"
+      ],
+      "title": "Condition Id",
+      "type": "string"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error"
+    },
+    "evidence_kind": {
+      "enum": [
+        "reference-fixture",
+        "model-attempt"
+      ],
+      "title": "Evidence Kind",
+      "type": "string"
+    },
+    "exchange_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Exchange Path"
+    },
+    "experiment_id": {
+      "const": "pelican-four-stage/0.1",
+      "default": "pelican-four-stage/0.1",
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "native_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Native Path"
+    },
+    "runtime": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "maxProperties": 64,
+      "minProperties": 4,
+      "title": "Runtime",
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "0.1.0",
+      "default": "0.1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "trajectory_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trajectory Path"
+    },
+    "validator_report_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Validator Report Path"
+    }
+  },
+  "required": [
+    "condition_id",
+    "attempt_id",
+    "attempt_status",
+    "evidence_kind",
+    "runtime"
+  ],
+  "title": "SceneSubmission",
+  "type": "object"
+}

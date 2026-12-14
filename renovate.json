@@ -26,6 +26,7 @@
   },
   "enabledManagers": [
     "pep621",
+    "npm",
     "cargo",
     "github-actions",
     "dockerfile",

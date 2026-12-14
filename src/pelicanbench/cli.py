@@ -81,6 +81,7 @@ from .registry import (
 from .render import render_svg
 from .render_bridge import compare_renderers
 from .runner import run_benchmark
+from .scene_cli import app as scene_app
 from .semantic import StaticSemanticAssessor
 from .simon_corpus import fetch_atom, parse_simon_atom, write_simon_atom_corpus
 from .study_freeze import (
@@ -106,6 +107,7 @@ from .verification import (
 )
 
 app = typer.Typer(no_args_is_help=True, help="PelicanBench research and evaluation CLI.")
+app.add_typer(scene_app, name="scene")
 
 
 def _required_secret(name: str) -> str:
