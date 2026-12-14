@@ -34,7 +34,17 @@ tar -xf "$PB_CAIRO_ARCHIVE" -C "$PB_CAIRO_BUILD"
 uv venv "$PB_CAIRO_BUILD/tools" --python "$(command -v python)"
 uv pip install --python "$PB_CAIRO_BUILD/tools/bin/python" meson==1.10.0 ninja==1.13.0
 export PATH="$PB_CAIRO_BUILD/tools/bin:$PATH"
-export CC="$(xcrun --find clang)"
+CC="$(xcrun --sdk macosx --find clang)"
+SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+PB_CAIRO_SDK_VERSION="$(xcrun --sdk macosx --show-sdk-version)"
+if [[ "$SDKROOT" != /* || ! -d "$SDKROOT" ]]; then
+  printf '%s\n' 'Selected macOS SDK is unavailable.' >&2
+  exit 2
+fi
+export CC SDKROOT PB_CAIRO_SDK_VERSION
+export CFLAGS="${CFLAGS:+$CFLAGS }-isysroot \"$SDKROOT\""
+export LDFLAGS="${LDFLAGS:+$LDFLAGS }-isysroot \"$SDKROOT\""
+printf 'Selected macOS SDK: %s (%s)\n' "$SDKROOT" "$PB_CAIRO_SDK_VERSION"
 meson setup "$PB_CAIRO_BUILD/build" "$PB_CAIRO_BUILD/cairo-1.18.4" \
   --prefix "$PB_CAIRO_PREFIX" --libdir lib --buildtype release \
   --default-library shared --wrap-mode nofallback \
@@ -51,6 +61,7 @@ import ctypes
 import hashlib
 import importlib.metadata
 import json
+import os
 import platform
 import subprocess
 import sys
@@ -73,6 +84,7 @@ record = {
     'source_url': 'https://cairographics.org/releases/cairo-1.18.4.tar.xz',
     'source_sha256': source_hash,
     'builders': {name: importlib.metadata.version(name) for name in ('meson', 'ninja')},
+    'sdk': {'path': os.environ['SDKROOT'], 'version': os.environ['PB_CAIRO_SDK_VERSION']},
     'cairo_version': actual,
     'library_path': str(library),
     'library_sha256': hashlib.sha256(library.read_bytes()).hexdigest(),
