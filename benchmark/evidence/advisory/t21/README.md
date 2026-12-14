@@ -46,8 +46,8 @@ Follow [`web/scene-renderer/README.md`](../../../../web/scene-renderer/README.md
 saved evidence without executing its native source, extract the ZIP and run:
 
 ```bash
-uv run --frozen pelicanbench scene verify --bundle <extracted-root>/threejs/initial
-uv run --frozen pelicanbench scene verify --bundle <extracted-root>/blender/initial
+uv run --frozen python -m pelicanbench.scene_cli verify --bundle <extracted-root>/threejs/initial
+uv run --frozen python -m pelicanbench.scene_cli verify --bundle <extracted-root>/blender/initial
 ```
 
 Exact pixel and native-file hashes are observations on the recorded runtime, not a

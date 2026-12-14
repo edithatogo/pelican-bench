@@ -596,15 +596,16 @@
       "title": "Model qualification is executable, resumable and judge-firewall aware"
     },
     {
-      "claim": "Automatic-judge qualification evaluates technical integrity, human-anchor agreement, expected ordering, same-family bias and leave-one-family-out stability while synthetic calibration fixtures remain explicitly classified as E2 rather than empirical E3 evidence.",
+      "claim": "Automatic-judge qualification validates technical gates and human-agreement thresholds separately. Empirical admission requires an approved calibration receipt bound to the observations; synthetic or unverified inputs remain E2 and cannot support an empirical release claim.",
       "defeaters": [
-        "The current snapshot uses synthetic human anchors.",
+        "The historical snapshot uses synthetic human anchors and is not acceptance evidence for the current receipt-bound runtime.",
+        "Expected ordering, same-family bias and leave-one-family-out stability remain specified analyses, not implemented qualification gates.",
         "No live judge is qualified for published scoring until participant evidence and provenance are audited."
       ],
       "evidence": [
         "src/pelicanbench/judge_calibration.py",
         "benchmark/judges/calibration-policy.json",
-        "benchmark/evidence/snapshots/judge-panel-calibration-fixture.json",
+        "src/pelicanbench/semantic.py",
         "tests/integration/test_judge_panel_calibration.py",
         "tests/unit/test_judge_calibration.py",
         "docs/model-and-judge-qualification-execution.md"
@@ -614,20 +615,20 @@
       "linked_blockers": [
         "RB-03"
       ],
-      "status": "implemented",
-      "title": "Judge calibration is family-sensitive and release-honest"
+      "status": "partial",
+      "title": "Judge calibration separates technical and verified empirical gates"
     },
     {
-      "claim": "The initial three-replicate design can expand only through a content-addressed reassessment that rejects model and comparative identifiers, estimates clustered dependence and emits only newly approved replicate cells.",
+      "claim": "Complete opaque original-wave observations support a blinded pooled ICC and binary-variance reassessment under the prespecified permitted options. The E2 result binds inputs, policy, uncertainty bounds and an additional-wave count and index plan while preserving original-wave reporting; it does not execute or authorize campaign cells.",
       "defeaters": [
-        "The selected fixture wave is not the real campaign decision.",
-        "The approximation must be checked against the final multilevel analysis."
+        "The legacy abbreviated policy and summary-row fixtures are insufficient for a decision; their snapshots remain historical artifacts.",
+        "The supplied opaque roster establishes input completeness, not independent proof of provenance or blinding.",
+        "Pooled ICC, percentile-bootstrap bounds and the effective-sample-size approximation must be checked against the final multilevel analysis.",
+        "No reassessment has been performed on a real initial campaign wave, and the report cannot support an empirical release claim."
       ],
       "evidence": [
         "src/pelicanbench/reassessment.py",
-        "benchmark/design/replicate-reassessment.json",
-        "benchmark/evidence/snapshots/blinded-reassessment-fixture.json",
-        "benchmark/evidence/snapshots/replicate-wave-fixture.json",
+        "benchmark/design/assumptions.json",
         "tests/integration/test_blinded_reassessment.py",
         "docs/blinded-replicate-reassessment.md"
       ],
@@ -638,18 +639,18 @@
         "RB-03"
       ],
       "status": "implemented",
-      "title": "Replicate expansion follows a blinded prespecified rule"
+      "title": "Blinded reassessment produces a bound additional-wave plan"
     },
     {
-      "claim": "A locked deterministic simulation evaluates null rejection, power, clustered dependence, retained failures and underidentification across candidate replicate counts.",
+      "claim": "Explicit design assumptions enable a bounded deterministic Monte Carlo sensitivity analysis of null rejection, power, clustered dependence, retained failures and underidentification across candidate replicate counts. Incomplete legacy inputs produce no power estimate or replicate recommendation; all outputs remain E2 and disallow empirical release claims.",
       "defeaters": [
+        "The legacy three-field input and its fixed-estimate snapshot do not establish power or justify the initial replicate count.",
         "Simulation assumptions are not observed pilot estimates.",
-        "The simulation approximates rather than reproduces the final hierarchical estimator."
+        "The independent two-group cluster-means simulation does not reproduce semantic-scenario pairing or the final hierarchical estimator.",
+        "Monte Carlo intervals measure simulation error, not uncertainty about the supplied assumptions or exact finite-sample test calibration."
       ],
       "evidence": [
         "src/pelicanbench/power_simulation.py",
-        "benchmark/design/power-simulation.json",
-        "benchmark/evidence/snapshots/power-simulation.json",
         "tests/test_power_simulation.py",
         "docs/power-simulation.md"
       ],
@@ -659,7 +660,7 @@
         "RB-02"
       ],
       "status": "implemented",
-      "title": "Initial replicate selection has deterministic design-power evidence"
+      "title": "Power sensitivity requires explicit assumptions and reports simulation uncertainty"
     },
     {
       "claim": "Salted domain-separated Merkle commitments detect post-commit task substitution and support independently verifiable staged or full disclosure.",
@@ -828,5 +829,5 @@
     }
   },
   "schema_version": "1.0.0",
-  "updated_at": "2026-08-03T00:00:00Z"
+  "updated_at": "2026-12-14T14:53:54Z"
 }

@@ -33,7 +33,7 @@ a missing declared evidence artifact fails the audit.
 | `open_social_data` | tabular/data-dictionary/provenance conventions for human ratings | privacy-minimised CSV exchange and data dictionary |
 | `osf-cli-go` | OSF validation and explicit manual upload plan | project metadata and machine-readable publication action |
 | `substack-cli-ts` | front-matter-aware preflight and dry-run publication plan | Substack draft and action contract |
-| `arxiv-paper-template` | reproducible scholarly-paper hand-off | `paper/`-shaped source, metadata and references |
+| `repository-standards/publishing/arxiv` | reproducible scholarly-paper hand-off | `paper/`-shaped source, metadata and references |
 | `scholarly-publishing-agents` | integrity and publication-lifecycle review | explicit review brief and evidence-only claim rule |
 | `academic-research-skills` | human-in-loop research and manuscript integrity patterns | publication and assurance workflow contract |
 | `krita-cli` | legacy drawing trajectory and compatibility adapter | documented adapter boundary; not the future normative environment |

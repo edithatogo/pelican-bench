@@ -72,6 +72,19 @@
       "title": "Assessment Id",
       "type": "string"
     },
+    "calibration_receipt_hash": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calibration Receipt Hash"
+    },
     "calibration_version": {
       "anyOf": [
         {

@@ -71,6 +71,7 @@ def build_run_manifest(
         "model": model_id,
         "revision": model_revision,
         "adapter": adapter_id,
+        "environment": environment_digest,
         "seed": seed,
         "result": content_hash(result_payload),
     }

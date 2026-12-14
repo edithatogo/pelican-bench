@@ -131,8 +131,7 @@ def main() -> int:
             command = [
                 sys.executable,
                 "-m",
-                "pelicanbench.cli",
-                "scene",
+                "pelicanbench.scene_cli",
                 "record",
                 "--bundle",
                 str(bundle),

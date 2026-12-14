@@ -1,5 +1,51 @@
 # Decision log
 
+## 15 December 2026 — Implement the approved repository review
+
+The owner authorized the review recommendations and remaining engineering work.
+Use the existing Conductor tracks and existing adapter/runner rather than adding a
+parallel coordinator. Protocol amendment PB-AMD-005 records the statistical,
+semantic-evidence, quarantine and provenance corrections in current revision r5;
+the r4 lock and historical fixture outputs remain preserved.
+
+The independent Ponytail review reproduced provider-error credential retention.
+The adapter now redacts its explicitly configured credential before retention, with
+mocked error and successful-response tests. No real provider call was needed.
+
+CI consumes the committed lock. Remove unused scientific/data-loader dependencies,
+retain an empty compatibility analysis extra, and separate the lightweight Hub
+client from the optional Gradio explorer. The core/dev/Hub closure passed a strict
+hashed audit. Four unresolved orjson advisories keep Space publication blocked in
+both the workflow and direct apply script. No vulnerability waiver is introduced.
+
+Restore the historical T14 renderer-lock bytes that match the frozen decision
+packet, preserving the intervening main version in an archive. Qualify the current
+toolchain against measured public-fixture references in a separate E2 receipt.
+This does not change the frozen study, custody or human-evidence authority.
+
+Receive PR #197's publication successor in this integration. Its candidate pin is
+superseded by repository-standards main
+`18cb345a12664b9564e7c86f9b6e08ab31f8c234`, after PR #437 and subsequent policy/tool
+updates. Preserve the former donor's provenance and all manuscript/publication
+decisions. The two conflicting lint edits use the implementation's behaviour-preserving
+forms instead of version-specific Ruff suppression names.
+
+Keep `dependencyDashboard: true` while the pinned shared validator installs
+Renovate 44.166.0. The object migration in PR #194 fails that validator; the
+provider's current main has the same version. The repository contract accepts
+both enabled shapes so a later qualified migration is possible, but this change
+does not advance the reusable workflow or add another dependency writer.
+
+Activate repository ruleset `29489015` for the default branch, with no bypass
+actors: require a pull request, zero mandatory approvals, an up-to-date branch,
+and the GitHub Actions checks `python (3.14)`, `python-quality`, `installed-wheel`,
+`privacy-and-secrets`, `renderer-bridge`, `rust`, `audit` and `ontology-shacl`.
+Block deletion and force
+pushes. Manual-only and path-filtered jobs are not universal merge requirements.
+The observed ruleset is retained with the review evidence.
+
+See `docs/review-remediation-2026-12-15.md` for acceptance evidence and remaining work.
+
 ## Code-only GitHub delivery, 2026-08-31
 
 The user authorized a pull request, exact-head Actions verification and merge.
@@ -536,5 +582,24 @@ work is recorded as partial. Animation, rigs, physics and broad transfer follow
 only after the static path is evidenced. This decision neither amends the frozen
 V1 study nor authorises empirical or publication claims from synthetic fixtures.
 
+Scene commands use the standalone `python -m pelicanbench.scene_cli` entry point.
+Receiving the foundation review preserves the main CLI bytes and the existing r5
+protocol lock, with no protocol amendment or regenerated historical scene evidence.
+
 **Sources and owners:** `docs/four-stage-programme.md`,
 `benchmark/experiments/four-stage-v1.json`, T15 (existing `T15-P2-W02`) and T21.
+
+## 13 December 2026 — Consolidated arXiv preparation provider
+
+**Decision:** use `edithatogo/repository-standards/publishing/arxiv` for the
+existing local manuscript-quality hand-off, with candidate revision
+`539f273e84cc5c336caedb31be4915b2ab04c06b` qualified before consumer receipt. The publication plan names
+the component's working directory explicitly. Retain the former donor's
+identity and original source revision as historical evidence.
+
+**Acceptance:** test the generated command against an isolated checkout path
+containing spaces; reject a successor registry entry missing publication
+interfaces; retain deterministic bundles and disabled external writes; run the
+full harness and native checks; receive the provider on main before merging
+this consumer. No normative benchmark content, empirical evidence level,
+rights clearance, publication authority or T14 freeze decision changes.

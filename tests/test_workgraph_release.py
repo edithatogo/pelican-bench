@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import runpy
 import shutil
 from pathlib import Path
@@ -140,11 +141,13 @@ def test_validation_requires_immutable_workflow_action_pins(root: Path, tmp_path
     project = _copy_repository(root, tmp_path / "repo")
     workflow = project / ".github/workflows/ci.yml"
     text = workflow.read_text(encoding="utf-8")
-    text = text.replace(
-        "actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+    text, replacements = re.subn(
+        r"actions/checkout@[0-9a-f]{40}",
         "actions/checkout@v6",
-        1,
+        text,
+        count=1,
     )
+    assert replacements == 1, "the test must mutate one immutable checkout pin"
     workflow.write_text(text, encoding="utf-8")
     codes = {item.code for item in validate_repository(project)}
     assert "unpinned-workflow-action" in codes

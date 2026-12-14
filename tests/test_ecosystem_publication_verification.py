@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 from pathlib import Path
 
 from pelicanbench.ecosystem import (
@@ -134,6 +135,50 @@ def test_publication_bundle_is_deterministic_and_never_writes_externally(
         not action.writes_external or (action.mode == "manual-write" and action.approval_required)
         for action in plan.actions
     )
+
+
+def test_arxiv_quality_command_selects_the_consolidated_component(tmp_path: Path):
+    checkout = tmp_path / "standards checkout with spaces"
+    component = checkout / "publishing/arxiv"
+    component.mkdir(parents=True)
+    (component / "Makefile").write_text("quality:\n\t@echo qualified > quality-ran\n")
+    plan = default_publication_plan()
+    action = next(item for item in plan.actions if item.action_id == "arxiv-template-quality")
+    command = tuple(
+        argument.replace("<REPOSITORY_STANDARDS_CHECKOUT>", str(checkout))
+        for argument in action.command
+    )
+    subprocess.run(command, cwd=tmp_path, check=True, capture_output=True, text=True)
+    assert (component / "quality-ran").read_text().strip() == "qualified"
+    assert not (tmp_path / "quality-ran").exists()
+    assert action.tool == "repository-standards"
+    assert action.mode == "local-check"
+    assert not action.writes_external
+    assert all(
+        "local clone of edithatogo/arxiv-paper-template" not in item
+        for item in action.requires_configuration
+    )
+
+
+def test_ecosystem_requires_publication_interfaces_after_donor_retirement(root: Path, monkeypatch):
+    from pelicanbench import validation
+
+    registry = load_ecosystem_registry(root / "benchmark/integrations/ecosystem-registry.json")
+    donor = next(item for item in registry.assets if item.name == "edithatogo/arxiv-paper-template")
+    assert donor.relevance == "pattern-source"
+    assert donor.direction == "pattern-only"
+    assert donor.source_revision == "d8194b41d1d3bb72853e249560cf9d6191f14c99"
+    assert not validation._validate_ecosystem_contract(root)
+
+    value = registry.model_dump(mode="json")
+    provider = next(
+        item for item in value["assets"] if item["name"] == "edithatogo/repository-standards"
+    )
+    provider["interfaces"].remove("arxiv-source-archive")
+    broken = EcosystemRegistry.model_validate(value)
+    monkeypatch.setattr(validation, "load_ecosystem_registry", lambda _path: broken)
+    findings = validation._validate_ecosystem_contract(root)
+    assert any(item.code == "missing-publication-provider-contract" for item in findings)
 
 
 def test_ontology_interoperability_is_formal_but_does_not_overclaim_publication(root: Path):

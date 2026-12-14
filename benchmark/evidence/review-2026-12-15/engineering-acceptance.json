@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "scope": "review engineering remediation",
+  "evidence_level": "E2",
+  "benchmark_empirical_claim": false,
+  "baseline_commit": "2e215c6f1e9446d9033dc9911d7cc4d49a79a3a8",
+  "validated_remote_head": "f9c2d8ad2b64c5530a0832ac809954fb3b86ac43",
+  "validated_tree": "8313d012c5865e4aaf20a1553de560687077be29",
+  "local_tree_equivalent_commit": "8434629738ad7efbe9f36c3cdb46347e42ba6b3c",
+  "integration_pr": "https://github.com/edithatogo/pelican-bench/pull/200",
+  "final_reception_requirement": "Every required check must pass on the eventual PR head; this receipt records the cited already-tested implementation revision.",
+  "hosted_harness": {
+    "run_id": 49321766978,
+    "job_id": 151766724260,
+    "conclusion": "success",
+    "completion_marker": "HARNESS_OK",
+    "tests_passed": 789,
+    "tests_skipped": 3,
+    "combined_coverage_percent": 90.52,
+    "skips": [
+      "two Inkscape-dependent tests; exercised in separate renderer-bridge job",
+      "optional genuine SHACL engine; exercised in separate ontology-shacl job"
+    ],
+    "public_api_type_completeness_percent": 94,
+    "codecov_upload": "success"
+  },
+  "hosted_free_threaded": {
+    "run_id": 49321766806,
+    "job_id": 151766722267,
+    "tests_passed": 193,
+    "conclusion": "success"
+  },
+  "checks": [
+    {
+      "name": "vale",
+      "head_sha": "f9c2d8ad2b64c5530a0832ac809954fb3b86ac43",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/runs/151766842050"
+    },
+    {
+      "name": "full-mutmut",
+      "head_sha": "f9c2d8ad2b64c5530a0832ac809954fb3b86ac43",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49321767012/job/151766729502"
+    },
+    {
+      "name": "renovate / validate",
+      "head_sha": "f9c2d8ad2b64c5530a0832ac809954fb3b86ac43",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49321768082/job/151766726419"
+    },
+    {
+      "name": "smoke",
+      "head_sha": "f9c2d8ad2b64c5530a0832ac809954fb3b86ac43",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49321767012/job/151766726327"
+    },
+    {
+      "name": "installed-wheel",
+      "head_sha": "f9c2d8ad2b64c5530a0832ac809954fb3b86ac43",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49321766978/job/151766725256"
+    },
+    {
+      "name": "ontology-shacl",
+      "head_sha": "f9c2d8ad2b64c5530a0832ac809954fb3b86ac43",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49321766978/job/151766724470"
+    },
+    {
+      "name": "renderer-bridge",
+      "head_sha": "f9c2d8ad2b64c5530a0832ac809954fb3b86ac43",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49321766978/job/151766724334"
+    },
+    {
+      "name": "privacy-and-secrets",
+      "head_sha": "f9c2d8ad2b64c5530a0832ac809954fb3b86ac43",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49321767136/job/151766724304"
+    },
+    {
+      "name": "python (3.14)",
+      "head_sha": "f9c2d8ad2b64c5530a0832ac809954fb3b86ac43",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49321766978/job/151766724260"
+    },
+    {
+      "name": "rust",
+      "head_sha": "f9c2d8ad2b64c5530a0832ac809954fb3b86ac43",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49321766978/job/151766723861"
+    },
+    {
+      "name": "audit",
+      "head_sha": "f9c2d8ad2b64c5530a0832ac809954fb3b86ac43",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49321767089/job/151766723611"
+    },
+    {
+      "name": "prose",
+      "head_sha": "f9c2d8ad2b64c5530a0832ac809954fb3b86ac43",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49321766806/job/151766723105"
+    },
+    {
+      "name": "python-quality",
+      "head_sha": "f9c2d8ad2b64c5530a0832ac809954fb3b86ac43",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49321766806/job/151766722267"
+    }
+  ],
+  "required_checks_ruleset": "https://github.com/edithatogo/pelican-bench/rules/29489015",
+  "dependency_audits": {
+    "core_dev_hub": {
+      "packages": 56,
+      "findings": 0,
+      "skipped": 0,
+      "report": "dependency-core-audit.json"
+    },
+    "explorer": {
+      "packages": 62,
+      "findings": 4,
+      "skipped": 0,
+      "report": "dependency-explorer-audit.json",
+      "publication_eligible": false
+    }
+  },
+  "preserved_boundaries": [
+    "sealed and retired task firewall",
+    "historical T14 procedural freeze",
+    "human calibration and empirical promotion decisions",
+    "actual provider execution authorization and budget",
+    "independent reproduction and offline qualification",
+    "external publication and release decisions"
+  ],
+  "local_harness": {
+    "command": "bash scripts/harness.sh",
+    "returncode": 0,
+    "completion_marker": "HARNESS_OK",
+    "started_at": "2026-12-14T15:28:15.501105+00:00",
+    "completed_at": "2026-12-14T15:31:00.734172+00:00",
+    "elapsed_seconds": 165.189,
+    "tests_passed": 791,
+    "tests_skipped": 1,
+    "combined_coverage_percent": 90.58,
+    "public_api_type_completeness_percent": 94,
+    "source_unchanged_during_run": true,
+    "source_files": {
+      "scripts/harness.sh": "38a284ae74c1e7947ddd735d4d5788c208aaeccb4c7393257982197af3273bd0",
+      "pyproject.toml": "9e794ae951867f6aa50b56079d2257057388efc07e9328b0cb4f53a2ef269675",
+      "uv.lock": "22d6595d64d46c1aea2f8d3e7663e49f1afdfc1eb595394ce90b99fe1988d5fc",
+      "src/pelicanbench/adapters.py": "b75d780a0317ea89bfe3eba745b7e71a64b3aec6e027468b31b1b9cb6925c40a",
+      "src/pelicanbench/verification.py": "51e2008bb713be62e344d3ae7d24621d3e91cec152b68cddfbaec012a2259d57"
+    },
+    "local_to_remote_tree_parity": true,
+    "skipped_optional_tools": [
+      "genuine SHACL engine",
+      "Vale",
+      "Cargo",
+      "Mojo",
+      "nightly Rust",
+      "free-threaded Python",
+      "Entire CLI"
+    ],
+    "followup_hosted_success": [
+      "ontology-shacl",
+      "prose",
+      "rust",
+      "python-quality (nightly Rust and free-threaded Python)"
+    ]
+  },
+  "ponytail_review": {
+    "result": "no new scientific assurance blocker to E2 engineering merge",
+    "credential_retention_regressions": "passed",
+    "independent_reproduction_claim": false
+  },
+  "pr_dispositions": [
+    {
+      "number": 199,
+      "audited_head": "786b50285ceeb50061a24877b5db2cf1de37e13c",
+      "disposition": "close-after-PR200-reception",
+      "reason": "Replaced by narrower reviewed dependency refresh and removal of unused dependencies; not every broad proposal update was adopted."
+    },
+    {
+      "number": 198,
+      "audited_head": "8f6c81bb73fd4402267c3abe238d559eb35fe9b3",
+      "disposition": "close-after-PR200-reception",
+      "reason": "Bounded immutable Action updates integrated."
+    },
+    {
+      "number": 197,
+      "audited_head": "fcb4a24840796bbba69c6568b6a8684d5eea0324",
+      "disposition": "merge-through-ancestry",
+      "reason": "Integrated as an ancestor; receive PR200 with a merge commit to preserve history."
+    },
+    {
+      "number": 194,
+      "audited_head": "30af87fc678a8b6333e03a7bb740772a2c21771a",
+      "disposition": "retain-deferred",
+      "reason": "Deferred: dashboard-object migration rejected by pinned and current provider validator44.166.0."
+    },
+    {
+      "number": 192,
+      "audited_head": "a6e65c75a652d2e65aadd01dd2a26c45516c184f",
+      "disposition": "close-after-PR200-reception",
+      "reason": "Not adopted: conflicts with sole dependency writer, immutable action pins and the read-only Renovate validator."
+    },
+    {
+      "number": 190,
+      "audited_head": "52c507bf4b2a94f8b75e96832159579d30768b30",
+      "disposition": "retain-deferred",
+      "reason": "Keep draft: cancelled consumer offline run is not runner/image/scanner qualification."
+    },
+    {
+      "number": 189,
+      "audited_head": "ecb5ceb4708be972396fc67e6616a4585baa3213",
+      "disposition": "close-after-PR200-reception",
+      "reason": "Superseded by filelock4.5.3 in the reviewed lock."
+    },
+    {
+      "number": 188,
+      "audited_head": "a57d74af43735126906cd72d90652f36254f2516",
+      "disposition": "close-after-PR200-reception",
+      "reason": "Resolved by removal of unused datasets/urllib3 dependency closure."
+    },
+    {
+      "number": 187,
+      "audited_head": "7d854361f5cf823315c4367d76aed6c5a7dbe2ae",
+      "disposition": "close-after-PR200-reception",
+      "reason": "Resolved by removal of unused datasets/multidict dependency closure."
+    },
+    {
+      "number": 186,
+      "audited_head": "af4cecdbdfaf644395f93e8fad20ceaad978490a",
+      "disposition": "close-after-PR200-reception",
+      "reason": "Superseded by certifi2026.11.20 in the reviewed lock."
+    },
+    {
+      "number": 185,
+      "audited_head": "eb89f03e4e50baa4c45c501ef2e715786e51071a",
+      "disposition": "close-after-PR200-reception",
+      "reason": "Superseded by Brotli1.2.1 in the reviewed lock."
+    },
+    {
+      "number": 184,
+      "audited_head": "e5c54820d965e00fcf7d05072808a054bd501290",
+      "disposition": "close-after-PR200-reception",
+      "reason": "Resolved by removal of unused datasets/aiohttp dependency closure."
+    },
+    {
+      "number": 183,
+      "audited_head": "8647bf42832ff728c54450b2e9c00044497ce473",
+      "disposition": "close-after-PR200-reception",
+      "reason": "Existing immutable scanner pins preserved; useful manual profile selector integrated."
+    },
+    {
+      "number": 182,
+      "audited_head": "5c5099afcb015afb3cf8e393e983739db0b00925",
+      "disposition": "close-after-PR200-reception",
+      "reason": "Superseded by qualified Pillow13.0.0 update and separate current renderer receipt."
+    },
+    {
+      "number": 180,
+      "audited_head": "fbf5db76f7db4ae4acd5f971a3096111db90ebf4",
+      "disposition": "close-after-PR200-reception",
+      "reason": "Replaced by reproducible uv sync --locked; exact manifest restrictions are unnecessary."
+    },
+    {
+      "number": 179,
+      "audited_head": "b4690f9db510276ec413b2e936efeed492f1391a",
+      "disposition": "close-after-PR200-reception",
+      "reason": "Not adopted: requires-python ==3.15.3 excludes supported Python3.14, retains obsolete extras and omits matching lock update."
+    },
+    {
+      "number": 38,
+      "audited_head": "e4d9fdb15f9751e1c39e06719068435d5de55868",
+      "disposition": "retain-deferred",
+      "reason": "Deferred: setup-python7 major change needs a fresh compatible proposal and consumer qualification."
+    },
+    {
+      "number": 37,
+      "audited_head": "2b72e67201877266f0b58d8da65a43ca4dcb26d8",
+      "disposition": "retain-deferred",
+      "reason": "Deferred: checkout7 major change needs a fresh compatible proposal and consumer qualification."
+    },
+    {
+      "number": 36,
+      "audited_head": "218ec767de094d74f35f333499d51d76b5284407",
+      "disposition": "close-after-PR200-reception",
+      "reason": "Obsolete historical reference-environment edit; authoritative lock already has tzdata 2026.3."
+    },
+    {
+      "number": 31,
+      "audited_head": "533b079b75a6dd1a8187b204b3a3de6c07102576",
+      "disposition": "close-after-PR200-reception",
+      "reason": "Obsolete historical reference-environment edit; authoritative lock already has coverage 7.15.4."
+    },
+    {
+      "number": 28,
+      "audited_head": "e3a4be3a4c91986ac07209e9ccb040ce7a4ff629",
+      "disposition": "close-after-PR200-reception",
+      "reason": "Obsolete historical reference-environment edit; authoritative lock already has idna 3.19."
+    },
+    {
+      "number": 13,
+      "audited_head": "f4f2b6895b39c00f2f4a26e356f1c457d17ced8d",
+      "disposition": "close-after-PR200-reception",
+      "reason": "Superseded: attest 4.2.2 includes the requested update."
+    }
+  ]
+}

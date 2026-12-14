@@ -37,3 +37,7 @@
 - [x] Task: Complete bridge, migration and deprecation policy.
 - [x] Task: Validate operational ownership, incident response and archival. Evidence: `benchmark/evidence/snapshots/contract-operations.json`, `docs/contract-operations-runbook.md`, `tests/contract/test_contract_operations.py`; full `scripts/harness.sh` (`HARNESS_OK`). Commit: `3782500`.
 - [ ] Task: Phase verification and stable-release checkpoint. Blocked on appointment of a backup contract steward and an independently executed archive-recovery rehearsal against a tagged release.
+
+## Approved repository review remediation — 15 December 2026
+
+- [x] Implement and validate the applicable correctness, provenance and engineering repairs in [the consolidated review plan](../../../docs/review-remediation-2026-12-15.md). The complete local and hosted harnesses passed on the recorded implementation tree. Final reception requires the enforced PR checks; empirical, independent and frozen-evidence gates remain unchanged.

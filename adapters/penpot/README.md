@@ -55,7 +55,7 @@ claim to provide a programmatic undo or rollback API.
 
 Only captured application evidence may advance T15's application work package. The
 existing PelicanCanvas fixtures validate the benchmark's own environment and do not
-qualify Penpot. The new `pelicanbench scene` CLI is for 3D scene bundles; 2D Penpot exports
+qualify Penpot. The standalone `python -m pelicanbench.scene_cli` module handles 3D scene bundles; 2D Penpot exports
 continue through the existing SVG/state artifact path.
 
 ## Upstream references

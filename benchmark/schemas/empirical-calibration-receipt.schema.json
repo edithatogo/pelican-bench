@@ -1,0 +1,122 @@
+{
+  "$defs": {
+    "CalibratedJudge": {
+      "additionalProperties": false,
+      "properties": {
+        "judge_id": {
+          "minLength": 1,
+          "title": "Judge Id",
+          "type": "string"
+        },
+        "judge_revision": {
+          "minLength": 1,
+          "title": "Judge Revision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "judge_id",
+        "judge_revision"
+      ],
+      "title": "CalibratedJudge",
+      "type": "object"
+    },
+    "CalibrationEvidenceFile": {
+      "additionalProperties": false,
+      "description": "An existing, reviewed calibration artifact; no evidence is manufactured here.",
+      "properties": {
+        "bytes": {
+          "minimum": 1,
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "path": {
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "bytes"
+      ],
+      "title": "CalibrationEvidenceFile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Content-addressed evidence and a separate human promotion decision.",
+  "properties": {
+    "approval": {
+      "$ref": "#/$defs/CalibrationEvidenceFile"
+    },
+    "benchmark_release": {
+      "minLength": 1,
+      "title": "Benchmark Release",
+      "type": "string"
+    },
+    "calibration_version": {
+      "minLength": 1,
+      "title": "Calibration Version",
+      "type": "string"
+    },
+    "evidence_context": {
+      "const": "empirical-human-calibration",
+      "title": "Evidence Context",
+      "type": "string"
+    },
+    "judges": {
+      "items": {
+        "$ref": "#/$defs/CalibratedJudge"
+      },
+      "minItems": 1,
+      "title": "Judges",
+      "type": "array"
+    },
+    "observation_hash": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Observation Hash",
+      "type": "string"
+    },
+    "observations": {
+      "$ref": "#/$defs/CalibrationEvidenceFile"
+    },
+    "protocol": {
+      "$ref": "#/$defs/CalibrationEvidenceFile"
+    },
+    "rubric": {
+      "$ref": "#/$defs/CalibrationEvidenceFile"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "scorer_version": {
+      "minLength": 1,
+      "title": "Scorer Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "evidence_context",
+    "calibration_version",
+    "benchmark_release",
+    "scorer_version",
+    "judges",
+    "protocol",
+    "rubric",
+    "observations",
+    "approval",
+    "observation_hash"
+  ],
+  "title": "EmpiricalCalibrationReceipt",
+  "type": "object"
+}

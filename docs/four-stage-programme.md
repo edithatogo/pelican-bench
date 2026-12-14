@@ -132,6 +132,11 @@ must not be relabelled as elapsed-time efficiency.
 
 ## Implementation and evidence sequence
 
+Scene intake runs through `python -m pelicanbench.scene_cli record` and
+`python -m pelicanbench.scene_cli verify`. The standalone entry point preserves
+the main CLI bytes bound by the current V1 protocol lock. Scene contracts and
+runtime identities remain part of the separate experimental programme.
+
 | Owner | Smallest useful delivery | Remaining qualification |
 |---|---|---|
 | T15 / existing `T15-P2-W02` | Upstream Penpot qualification contract and native-operation examples | Live create/inspect/edit/export/reload and recovery receipt |

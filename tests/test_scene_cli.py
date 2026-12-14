@@ -7,7 +7,7 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from pelicanbench.cli import app
+from pelicanbench.scene_cli import app
 
 runner = CliRunner()
 
@@ -28,7 +28,6 @@ def failed_attempt_arguments(tmp_path: Path) -> list[str]:
         )
     )
     return [
-        "scene",
         "record",
         "--bundle",
         str(bundle),
@@ -56,11 +55,11 @@ def test_failed_attempt_remains_verifiable_and_tampering_fails(tmp_path: Path) -
     assert not recorded["empirical_claim_permitted"]
     assert not recorded["application_qualified"]
     bundle = tmp_path / "attempt"
-    result = runner.invoke(app, ["scene", "verify", "--bundle", str(bundle)])
+    result = runner.invoke(app, ["verify", "--bundle", str(bundle)])
     assert result.exit_code == 0, result.output
     assert json.loads(result.output)["receipt_id"] == recorded["receipt_id"]
     (bundle / "stderr.txt").write_text("Replaced error message\n")
-    result = runner.invoke(app, ["scene", "verify", "--bundle", str(bundle)])
+    result = runner.invoke(app, ["verify", "--bundle", str(bundle)])
     assert result.exit_code == 1
     assert not json.loads(result.output)["valid"]
 

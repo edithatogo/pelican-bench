@@ -109,3 +109,7 @@ def record(
         raise typer.BadParameter(str(exc)) from exc
     write_json(manifest_path, submission.model_dump(mode="json"))
     _emit_receipt(verify_scene_bundle(bundle), receipt)
+
+
+if __name__ == "__main__":
+    app()

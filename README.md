@@ -40,7 +40,9 @@ flowchart LR
 Run the deterministic fixture benchmark after installing the package and development dependencies:
 
 ```bash
-python -m pip install -e '.[dev,analysis]'
+python -m pip install uv==0.11.8
+uv sync --locked --extra dev
+source .venv/bin/activate
 pelicanbench validate-repo
 pelicanbench validate-v1-candidate
 pelicanbench release-readiness --profile v0.4-alpha
@@ -56,7 +58,10 @@ pelicanbench run-fixture --output runs/fixture
 bash scripts/harness.sh
 ```
 
-`uv` remains the intended environment manager. The alpha deliberately does not include a fabricated or incomplete lockfile; see [`docs/reproducible-environments.md`](docs/reproducible-environments.md).
+The committed `uv.lock` records the reviewed project dependency set. CI installs it with
+`uv sync --locked`; lock changes must pass the renderer and protocol binding checks.
+The wheel includes the public fixture and is exercised from an isolated installation outside
+the checkout. See [`docs/reproducible-environments.md`](docs/reproducible-environments.md).
 
 The complete local and CI quality contract is documented in [`docs/quality-engineering.md`](docs/quality-engineering.md). Missing local analyzers are recorded as deferred evidence rather than treated as passing.
 
@@ -100,16 +105,18 @@ cd web/scene-renderer
 npx playwright install chromium
 cd ../..
 uv run --frozen python scripts/run_scene_reference_pilot.py --output artifacts/scene-pilot
-uv run --frozen pelicanbench scene verify --bundle artifacts/scene-pilot/threejs/initial
+uv run --frozen python -m pelicanbench.scene_cli verify --bundle artifacts/scene-pilot/threejs/initial
 ```
 
 Use a fresh output directory for each pilot. The pilot retains native sources/projects,
 GLB files, validator reports, individual PNG views, runtime records, logs and receipts.
 [`web/scene-renderer/README.md`](web/scene-renderer/README.md) explains the capture profile
-and the trusted-fixture limitation. `scene record` and `scene verify` do not execute
-submitted source; their validity result concerns record integrity, with attempt success
-or failure recorded separately. T15 owns live vector application qualification and T21
-owns this scene extension.
+and the trusted-fixture limitation. The standalone `pelicanbench.scene_cli` module
+provides `record` and `verify` without executing submitted source. Its validity result
+concerns record integrity, with attempt success or failure recorded separately.
+This separate entry point preserves the main CLI bytes bound by the current V1
+protocol lock. T15 owns live vector application qualification and T21 owns this scene
+extension.
 
 The [15 December reference evidence](benchmark/evidence/advisory/t21/README.md) includes
 the native projects, fixed views, replay receipts and a contact sheet. The fixture slice
