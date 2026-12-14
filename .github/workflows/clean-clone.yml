@@ -33,9 +33,17 @@ jobs:
         with:
           python-version: '3.14'
       - run: python -m pip install uv==0.11.8
-      - name: Install native Cairo on macOS
+      - name: Build the reviewed Cairo version on macOS
         if: runner.os == 'macOS'
-        run: brew install cairo
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/cairo-build
+          brew install pkgconf pixman libpng fontconfig freetype
+          bash scripts/install_reference_cairo.sh "$RUNNER_TEMP/cairo-1.18.4" artifacts/cairo-build \
+            2>&1 | tee artifacts/cairo-build/install.log
+          echo "PB_CAIRO_LIBRARY_DIR=$RUNNER_TEMP/cairo-1.18.4/lib" >> "$GITHUB_ENV"
+          echo "PB_EXPECTED_CAIRO_VERSION=1.18.4" >> "$GITHUB_ENV"
       - name: Reproduce a committed checkout in a fresh locked environment
         env:
           PB_CLONE_PYTHON: '3.14'
@@ -45,6 +53,12 @@ jobs:
         with:
           name: clean-clone-${{ matrix.os }}
           path: artifacts/clean-clone-*
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && runner.os == 'macOS'
+        with:
+          name: cairo-build-${{ matrix.os }}
+          path: artifacts/cairo-build
           if-no-files-found: warn
   compare:
     name: Compare clean-clone replay

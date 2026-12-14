@@ -16,11 +16,14 @@ button:hover { background: #103d52; }
 .filters label:first-child { flex: 1; min-width: 220px; }
 .filters input { width: 100%; }
 #error { color: #a3291b; }
-.table-scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; text-align: left; }
+.table-scroll { max-width: 100%; overflow-x: auto; }
+table { width: 100%; min-width: 56rem; border-collapse: collapse; text-align: left; }
 caption { text-align: left; color: #516575; margin-bottom: .5rem; }
 th, td { padding: .65rem; border-bottom: 1px solid #d5dde3; vertical-align: top; overflow-wrap: anywhere; }
 th { font-size: .9rem; }
+th, td:nth-child(n+4), td button { white-space: nowrap; }
+td:nth-child(-n+2) { min-width: 12rem; }
+td:nth-child(3) { min-width: 11rem; }
 pre { overflow: auto; max-height: 32rem; padding: 1rem; background: #f4f6f8; white-space: pre-wrap; overflow-wrap: anywhere; }
 summary { cursor: pointer; font-weight: 650; }
 @media (prefers-color-scheme: dark) {

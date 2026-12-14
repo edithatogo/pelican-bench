@@ -5,7 +5,28 @@ export PYTHONPATH=src
 export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1785628800}"
 if [[ "$(uname -s)" == "Darwin" ]]; then
   PB_DYLD_PATHS="/opt/homebrew/opt/cairo/lib:/opt/homebrew/lib:/usr/local/opt/cairo/lib:/usr/local/lib:/usr/lib"
+  if [[ -n "${PB_CAIRO_LIBRARY_DIR:-}" ]]; then
+    if [[ "$PB_CAIRO_LIBRARY_DIR" != /* || ! -f "$PB_CAIRO_LIBRARY_DIR/libcairo.2.dylib" ]]; then
+      printf '%s\n' 'PB_CAIRO_LIBRARY_DIR must contain the isolated Cairo library.' >&2
+      exit 1
+    fi
+    PB_DYLD_PATHS="$PB_CAIRO_LIBRARY_DIR:$PB_DYLD_PATHS"
+  fi
+  # Reconstruct after macOS strips DYLD_* when launching a system shell.
   export DYLD_FALLBACK_LIBRARY_PATH="${PB_DYLD_PATHS}${DYLD_FALLBACK_LIBRARY_PATH:+:${DYLD_FALLBACK_LIBRARY_PATH}}"
+fi
+if [[ -n "${PB_EXPECTED_CAIRO_VERSION:-}" ]]; then
+  python - <<'PYCAIRO'
+import os
+
+import cairocffi
+
+actual = cairocffi.cairo_version_string()
+expected = os.environ['PB_EXPECTED_CAIRO_VERSION']
+if actual != expected:
+    raise SystemExit(f'Cairo runtime mismatch: expected {expected}, loaded {actual}')
+print(f'Native Cairo runtime: {actual}')
+PYCAIRO
 fi
 
 cleanup() {

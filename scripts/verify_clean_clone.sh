@@ -2,6 +2,18 @@
 set -euo pipefail
 
 PB_CLONE_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+if [[ "$(uname -s)" == "Darwin" ]]; then
+  PB_CLONE_DYLD_PATHS="/opt/homebrew/opt/cairo/lib:/opt/homebrew/lib:/usr/local/opt/cairo/lib:/usr/local/lib:/usr/lib"
+  if [[ -n "${PB_CAIRO_LIBRARY_DIR:-}" ]]; then
+    if [[ "$PB_CAIRO_LIBRARY_DIR" != /* || ! -f "$PB_CAIRO_LIBRARY_DIR/libcairo.2.dylib" ]]; then
+      printf '%s\n' 'PB_CAIRO_LIBRARY_DIR must name an absolute Cairo library directory.' >&2
+      exit 1
+    fi
+    PB_CLONE_DYLD_PATHS="$PB_CAIRO_LIBRARY_DIR:$PB_CLONE_DYLD_PATHS"
+  fi
+  # Reconstruct this in the child harness too: macOS system shells can strip DYLD_*.
+  export DYLD_FALLBACK_LIBRARY_PATH="$PB_CLONE_DYLD_PATHS${DYLD_FALLBACK_LIBRARY_PATH:+:$DYLD_FALLBACK_LIBRARY_PATH}"
+fi
 REF="${1:-HEAD}"
 PB_CLONE_COMMIT="$(git -C "$PB_CLONE_ROOT" rev-parse --verify --end-of-options "${REF}^{commit}")"
 OUTPUT="${2:-$PB_CLONE_ROOT/artifacts/clean-clone-receipt.json}"
@@ -60,6 +72,8 @@ import shutil
 from datetime import UTC, datetime
 from pathlib import Path
 
+import cairocffi
+
 from pelicanbench.io import content_hash, file_hash, read_json, write_json
 
 root = Path(os.environ['PB_CLONE_ROOT'])
@@ -68,6 +82,10 @@ output = Path(os.environ['OUTPUT'])
 log = Path(os.environ['HARNESS_LOG'])
 retained_replay = Path(os.environ['REPLAY_DIRECTORY'])
 source_date_epoch = int(os.environ['SOURCE_DATE_EPOCH'])
+observed_cairo = cairocffi.cairo_version_string()
+expected_cairo = os.environ.get('PB_EXPECTED_CAIRO_VERSION')
+if expected_cairo and observed_cairo != expected_cairo:
+    raise SystemExit(f'Cairo receipt runtime mismatch: expected {expected_cairo}, got {observed_cairo}')
 if log.read_text(encoding='utf-8').rstrip().splitlines()[-1:] != ['HARNESS_OK']:
     raise SystemExit('Harness completion marker missing; no acceptance receipt written.')
 retained_log = log
@@ -75,12 +93,17 @@ environment = {
     'python': platform.python_version(),
     'implementation': platform.python_implementation(),
     'platform': platform.platform(),
+    'native': {'cairo': observed_cairo},
     'packages': sorted(
         ({'name': item.metadata['Name'], 'version': item.version}
          for item in importlib.metadata.distributions()),
         key=lambda item: item['name'].lower(),
     ),
 }
+if os.environ.get('PB_CAIRO_LIBRARY_DIR'):
+    environment['native']['configured_cairo_binary_sha256'] = file_hash(
+        Path(os.environ['PB_CAIRO_LIBRARY_DIR']) / 'libcairo.2.dylib'
+    )
 # Keep the bytes after the temporary clone is removed. Preserve any unexpected
 # symlinks so comparison rejects them instead of silently copying external data.
 shutil.copytree(clone / 'artifacts/harness-a', retained_replay, symlinks=True)

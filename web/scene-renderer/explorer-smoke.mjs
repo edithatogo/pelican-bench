@@ -75,10 +75,22 @@ try {
   await page.locator('#files').setInputFiles({name: 'invalid.json', mimeType: 'application/json', buffer: Buffer.from('{}')});
   await page.waitForFunction(() => document.getElementById('error').textContent.startsWith('Import rejected'));
   assert.equal(await page.locator('#records tr').count(), 2);
-  await page.screenshot({path: join(output, 'desktop.png'), fullPage: true});
-  await page.setViewportSize({width: 390, height: 844});
-  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
-  await page.screenshot({path: join(output, 'mobile.png'), fullPage: true});
+  for (const [name, width, height] of [['desktop', 1280, 900], ['mobile', 390, 844]]) {
+    await page.setViewportSize({width, height});
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
+    assert.equal(await page.locator('#records button').evaluateAll(buttons => buttons.every(button => {
+      const range = document.createRange();
+      range.selectNodeContents(button);
+      const rectangles = [...range.getClientRects()];
+      return rectangles.length === 1 && rectangles[0].width <= button.clientWidth
+        && button.scrollWidth <= button.clientWidth;
+    })), true, `Inspect labels must stay on one unclipped line at ${width}px`);
+    if (width === 390) {
+      assert.equal(await page.locator('.table-scroll').evaluate(node => node.scrollWidth > node.clientWidth), true);
+      await page.locator('#records button').first().scrollIntoViewIfNeeded();
+    }
+    await page.screenshot({path: join(output, `${name}.png`), fullPage: true});
+  }
   await page.getByRole('button', {name: 'Clear view'}).click();
   assert.equal(await page.locator('#count').textContent(), 'No artifacts loaded.');
   assert.equal(await page.locator('#records tr').count(), 0);
@@ -88,7 +100,8 @@ try {
     browser: await browser.version(), requests, checks: [
       'canonical scorecard and scored/unscored runner imports', 'model/outcome/query filters',
       'literal HTML-safe identity and original JSON', 'inspection focus',
-      'invalid import preserves previous rows', '390px responsive layout', 'clear view',
+      'invalid import preserves previous rows', '390px contained horizontal scrolling',
+      'single-line unclipped Inspect labels at desktop/mobile widths', 'clear view',
       'no page errors or external page requests',
     ]};
   writeFileSync(join(output, 'report.json'), JSON.stringify(report, null, 2) + '\n');

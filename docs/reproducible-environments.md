@@ -50,6 +50,31 @@ lock. The SHACL lane installs its explicitly pinned engine; security tools run i
 environments and audit the locked project installation. Their logs remain part of validation
 evidence. A successful locked sync does not establish an immutable operating-system image.
 
+### Native Cairo compatibility observed on macOS
+
+The first macOS clean-clone run in PR #206 loaded the host's Cairo 1.18.6 and
+failed the frozen render commitment for `diagnostic-t14-01-02.svg`; its source and
+provenance checks passed. The preceding diagnostic and 985 tests passed. The
+[failed job](https://github.com/edithatogo/pelican-bench/actions/runs/49394284765/job/152026546258)
+and `benchmark/evidence/completion-2026-12-15/macos-cairo-1.18.6-failure.json`
+retain this result. No successful receipt was issued.
+
+[Cairo 1.18.6](https://cairographics.org/news/cairo-1.18.6/) changed rectangle
+coordinates and rounding and regenerated affected reference images. This is a
+specific candidate explanation for the observed geometric raster difference;
+the failed run did not retain the failing pixels, so it is not a complete causal
+experiment. The hash covers decoded RGBA, and this SVG contains no text.
+
+The native qualification candidate builds the officially checksum-bound
+[Cairo 1.18.4 source](https://cairographics.org/news/cairo-1.18.4/) in an isolated
+runner directory. Homebrew remains untouched. `PB_CAIRO_LIBRARY_DIR` selects that
+directory for the harness and receipt producer, and `PB_EXPECTED_CAIRO_VERSION`
+requires the intended loaded version. macOS system shells can strip `DYLD_*`, so
+both scripts reconstruct their library path from the ordinary `PB_*` setting.
+The receipt records the observed Cairo version and selected library's binary hash.
+Actual native checks must qualify the resulting pixels; this is not an immutable
+image or a blanket recommendation to downgrade deployed graphics software.
+
 ## Checking the built wheel
 
 ```bash

@@ -119,3 +119,26 @@ single deterministic replay ZIP to the publication hand-off. It rejects destinat
 containing the checkout, Git metadata, tracked source or retained replay evidence.
 The source acceptance summary is retained in
 `benchmark/evidence/completion-2026-12-15/engineering-acceptance.json`.
+
+## Native receiving observations and controlled follow-up
+
+On the initial receiving head `4f03d7e3ad643dc9187fb5ed3e6da0684fdeee22`,
+the hosted Python harness passed 986 tests with three dependency-specific skips,
+91.20% coverage and `HARNESS_OK`. The separate genuine SHACL, renderer, wheel,
+security, privacy, Renovate, prose, stable/nightly Rust and free-threaded Python
+checks passed; the free-threaded subset passed 235 tests. The actual Chromium
+interaction test and all five Three.js/Blender reference bundles also passed.
+
+The Linux clean clone passed. The macOS attempt failed a frozen diagnostic pixel
+commitment under the host's Cairo 1.18.6, before any acceptance receipt was emitted.
+Its preserved failure record identifies exactly what was and was not observed.
+The follow-up builds checksum-bound Cairo 1.18.4 in an isolated prefix and requires
+the loaded version in both harness and receipt processes. Frozen files, expected
+pixels, test selection and tolerances remain unchanged. The receiving native run
+must demonstrate the complete harness and byte-verified replay comparison.
+
+Visual inspection of the Chromium screenshots also identified compressed table
+columns on narrow screens. A bounded CSS correction gives the table a minimum
+readable width with contained horizontal scrolling. Browser assertions now check
+single-line Inspect labels on desktop and mobile as well as page containment.
+Both corrections remain in PR #206; no additional PR is needed.
