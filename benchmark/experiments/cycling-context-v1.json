@@ -1,0 +1,557 @@
+{
+  "schema_version": "0.1.0",
+  "experiment_id": "pelican-cycling-context/0.1",
+  "inherits_experiment_id": "pelican-four-stage/0.1",
+  "title": "Cycling contexts across static 2D, static 3D and video",
+  "status": "experimental-engineering",
+  "model_execution_enabled": false,
+  "empirical_claim_permitted": false,
+  "protocol": "docs/cycling-context-programme.md",
+  "provenance": "User-requested four-setting and three-media extension; project-authored generic scenarios.",
+  "rights_status": "no-third-party-artwork-logos-riders-or-event-footage",
+  "preserve_existing_contracts": [
+    "frozen-svg-v1",
+    "r5-static-reference-receipts",
+    "pelican-four-stage/0.1"
+  ],
+  "primary_cell_count": 24,
+  "primary_count_definition": "4 scenarios times 6 conditions per selected model and independent replicate",
+  "scenarios": [
+    {
+      "scenario_id": "beach-footpath",
+      "title": "Beach footpath",
+      "brief": "A pelican rides a bicycle along a paved beachfront path beside sand and the sea.",
+      "bicycle_profile": "upright-leisure-bicycle",
+      "visible_cues": [
+        "paved-coastal-path",
+        "adjacent-sand",
+        "sea-and-shoreline",
+        "pelican-riding-bicycle-on-path"
+      ],
+      "motion_expectations": [
+        "forward-progression-along-path",
+        "steady-rolling-and-optional-pedalling",
+        "stable-rider-and-bicycle-identity"
+      ],
+      "mechanics_notes": "A generic coastal riding scene; no claim about the access rules of a real footpath.",
+      "source_ids": []
+    },
+    {
+      "scenario_id": "velodrome",
+      "title": "Velodrome",
+      "brief": "A pelican rides a track bicycle in a smooth banked velodrome, following the track.",
+      "bicycle_profile": "fixed-gear-track-bicycle",
+      "visible_cues": [
+        "smooth-banked-oval-track",
+        "track-lane-lines",
+        "track-bicycle",
+        "pelican-following-track"
+      ],
+      "motion_expectations": [
+        "forward-progress-following-track",
+        "wheel-and-crank-motion-coupled-by-fixed-gearing",
+        "continuous-path-and-rider-contact"
+      ],
+      "mechanics_notes": "Do not reward freewheeling with stationary cranks during visible forward wheel motion. The clip may show a straight section; assess lean and curve-following only when a bend is depicted. A complete lap is not required.",
+      "source_ids": [
+        "uci-track-geometry",
+        "uci-track-equipment"
+      ]
+    },
+    {
+      "scenario_id": "enduro-world-championships",
+      "title": "Mountain-bike enduro world championships",
+      "brief": "A pelican on a full-suspension mountain bike descends a marked rocky enduro special stage in a generic world-championship race setting.",
+      "bicycle_profile": "full-suspension-mountain-bike",
+      "visible_cues": [
+        "predominantly-descending-off-road-trail",
+        "rocks-or-roots",
+        "marked-race-corridor",
+        "mountain-bike-equipment"
+      ],
+      "motion_expectations": [
+        "descending-progression-on-trail",
+        "coasting-or-pedalling-as-appropriate",
+        "stable-bicycle-through-terrain",
+        "continuous-rider-and-scene-identity"
+      ],
+      "mechanics_notes": "Enduro means pedal-powered mountain-bike enduro, not motorcycle enduro or E-enduro. Coasting or standing on the pedals is allowed; jumps and simulated suspension are not required for the first clip.",
+      "source_ids": [
+        "uci-enduro-format"
+      ]
+    },
+    {
+      "scenario_id": "belgian-cobbled-classic",
+      "title": "Belgian cobbled one-day classic",
+      "brief": "A pelican on a road bicycle races over a cobbled road in a generic Belgian one-day classic, with Flemish rural or village race surroundings.",
+      "bicycle_profile": "road-racing-bicycle",
+      "visible_cues": [
+        "cobbled-road-surface",
+        "road-racing-bicycle",
+        "Flemish-rural-or-village-surroundings",
+        "unbranded-road-race-cues"
+      ],
+      "motion_expectations": [
+        "forward-progression-over-cobbles",
+        "rolling-and-plausible-pedalling-or-coasting",
+        "stable-rider-and-bike-despite-surface-motion"
+      ],
+      "mechanics_notes": "A Belgian classic setting inspired by Flanders; Paris-Roubaix in France is not the target. A short cobbled rise is allowed but no exact event route or result is reproduced.",
+      "source_ids": [
+        "uci-belgian-cobbles"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "condition_id": "svg-code",
+      "media_stage": "static-2d",
+      "authoring_mode": "direct-source",
+      "application": "SVG",
+      "native_artifacts": [
+        "svg"
+      ],
+      "qualification_status": "new-context-model-condition-unqualified"
+    },
+    {
+      "condition_id": "penpot-app",
+      "media_stage": "static-2d",
+      "authoring_mode": "stateful-application-api",
+      "application": "Penpot official MCP and Plugin API",
+      "native_artifacts": [
+        "restorable-penpot-document",
+        "svg-export",
+        "action-observation-trace"
+      ],
+      "qualification_status": "live-application-unqualified"
+    },
+    {
+      "condition_id": "threejs-code",
+      "media_stage": "static-3d",
+      "authoring_mode": "direct-source",
+      "application": "Three.js",
+      "native_artifacts": [
+        "javascript-source",
+        "glb",
+        "fixed-views"
+      ],
+      "qualification_status": "new-context-model-condition-unqualified"
+    },
+    {
+      "condition_id": "blender-app",
+      "media_stage": "static-3d",
+      "authoring_mode": "stateful-application-api",
+      "application": "Blender Lab official MCP",
+      "native_artifacts": [
+        "blend",
+        "glb",
+        "fixed-views",
+        "action-observation-trace"
+      ],
+      "qualification_status": "live-application-unqualified"
+    },
+    {
+      "condition_id": "threejs-video",
+      "media_stage": "video-3d",
+      "authoring_mode": "direct-source",
+      "application": "Three.js",
+      "native_artifacts": [
+        "javascript-source",
+        "animated-glb",
+        "ordered-frame-sequence",
+        "video",
+        "timing-and-encoder-receipt"
+      ],
+      "qualification_status": "temporal-model-condition-unqualified"
+    },
+    {
+      "condition_id": "blender-app-video",
+      "media_stage": "video-3d",
+      "authoring_mode": "stateful-application-api",
+      "application": "Blender Lab official MCP",
+      "native_artifacts": [
+        "blend-with-animation",
+        "animated-glb",
+        "ordered-frame-sequence",
+        "video",
+        "action-observation-trace",
+        "timing-and-encoder-receipt"
+      ],
+      "qualification_status": "live-temporal-application-unqualified"
+    }
+  ],
+  "primary_cells": [
+    {
+      "cell_id": "beach-footpath--svg-code",
+      "scenario_id": "beach-footpath",
+      "condition_id": "svg-code",
+      "media_stage": "static-2d",
+      "pair_id": "pelican-cycling-context/0.1::beach-footpath"
+    },
+    {
+      "cell_id": "beach-footpath--penpot-app",
+      "scenario_id": "beach-footpath",
+      "condition_id": "penpot-app",
+      "media_stage": "static-2d",
+      "pair_id": "pelican-cycling-context/0.1::beach-footpath"
+    },
+    {
+      "cell_id": "beach-footpath--threejs-code",
+      "scenario_id": "beach-footpath",
+      "condition_id": "threejs-code",
+      "media_stage": "static-3d",
+      "pair_id": "pelican-cycling-context/0.1::beach-footpath"
+    },
+    {
+      "cell_id": "beach-footpath--blender-app",
+      "scenario_id": "beach-footpath",
+      "condition_id": "blender-app",
+      "media_stage": "static-3d",
+      "pair_id": "pelican-cycling-context/0.1::beach-footpath"
+    },
+    {
+      "cell_id": "beach-footpath--threejs-video",
+      "scenario_id": "beach-footpath",
+      "condition_id": "threejs-video",
+      "media_stage": "video-3d",
+      "pair_id": "pelican-cycling-context/0.1::beach-footpath"
+    },
+    {
+      "cell_id": "beach-footpath--blender-app-video",
+      "scenario_id": "beach-footpath",
+      "condition_id": "blender-app-video",
+      "media_stage": "video-3d",
+      "pair_id": "pelican-cycling-context/0.1::beach-footpath"
+    },
+    {
+      "cell_id": "velodrome--svg-code",
+      "scenario_id": "velodrome",
+      "condition_id": "svg-code",
+      "media_stage": "static-2d",
+      "pair_id": "pelican-cycling-context/0.1::velodrome"
+    },
+    {
+      "cell_id": "velodrome--penpot-app",
+      "scenario_id": "velodrome",
+      "condition_id": "penpot-app",
+      "media_stage": "static-2d",
+      "pair_id": "pelican-cycling-context/0.1::velodrome"
+    },
+    {
+      "cell_id": "velodrome--threejs-code",
+      "scenario_id": "velodrome",
+      "condition_id": "threejs-code",
+      "media_stage": "static-3d",
+      "pair_id": "pelican-cycling-context/0.1::velodrome"
+    },
+    {
+      "cell_id": "velodrome--blender-app",
+      "scenario_id": "velodrome",
+      "condition_id": "blender-app",
+      "media_stage": "static-3d",
+      "pair_id": "pelican-cycling-context/0.1::velodrome"
+    },
+    {
+      "cell_id": "velodrome--threejs-video",
+      "scenario_id": "velodrome",
+      "condition_id": "threejs-video",
+      "media_stage": "video-3d",
+      "pair_id": "pelican-cycling-context/0.1::velodrome"
+    },
+    {
+      "cell_id": "velodrome--blender-app-video",
+      "scenario_id": "velodrome",
+      "condition_id": "blender-app-video",
+      "media_stage": "video-3d",
+      "pair_id": "pelican-cycling-context/0.1::velodrome"
+    },
+    {
+      "cell_id": "enduro-world-championships--svg-code",
+      "scenario_id": "enduro-world-championships",
+      "condition_id": "svg-code",
+      "media_stage": "static-2d",
+      "pair_id": "pelican-cycling-context/0.1::enduro-world-championships"
+    },
+    {
+      "cell_id": "enduro-world-championships--penpot-app",
+      "scenario_id": "enduro-world-championships",
+      "condition_id": "penpot-app",
+      "media_stage": "static-2d",
+      "pair_id": "pelican-cycling-context/0.1::enduro-world-championships"
+    },
+    {
+      "cell_id": "enduro-world-championships--threejs-code",
+      "scenario_id": "enduro-world-championships",
+      "condition_id": "threejs-code",
+      "media_stage": "static-3d",
+      "pair_id": "pelican-cycling-context/0.1::enduro-world-championships"
+    },
+    {
+      "cell_id": "enduro-world-championships--blender-app",
+      "scenario_id": "enduro-world-championships",
+      "condition_id": "blender-app",
+      "media_stage": "static-3d",
+      "pair_id": "pelican-cycling-context/0.1::enduro-world-championships"
+    },
+    {
+      "cell_id": "enduro-world-championships--threejs-video",
+      "scenario_id": "enduro-world-championships",
+      "condition_id": "threejs-video",
+      "media_stage": "video-3d",
+      "pair_id": "pelican-cycling-context/0.1::enduro-world-championships"
+    },
+    {
+      "cell_id": "enduro-world-championships--blender-app-video",
+      "scenario_id": "enduro-world-championships",
+      "condition_id": "blender-app-video",
+      "media_stage": "video-3d",
+      "pair_id": "pelican-cycling-context/0.1::enduro-world-championships"
+    },
+    {
+      "cell_id": "belgian-cobbled-classic--svg-code",
+      "scenario_id": "belgian-cobbled-classic",
+      "condition_id": "svg-code",
+      "media_stage": "static-2d",
+      "pair_id": "pelican-cycling-context/0.1::belgian-cobbled-classic"
+    },
+    {
+      "cell_id": "belgian-cobbled-classic--penpot-app",
+      "scenario_id": "belgian-cobbled-classic",
+      "condition_id": "penpot-app",
+      "media_stage": "static-2d",
+      "pair_id": "pelican-cycling-context/0.1::belgian-cobbled-classic"
+    },
+    {
+      "cell_id": "belgian-cobbled-classic--threejs-code",
+      "scenario_id": "belgian-cobbled-classic",
+      "condition_id": "threejs-code",
+      "media_stage": "static-3d",
+      "pair_id": "pelican-cycling-context/0.1::belgian-cobbled-classic"
+    },
+    {
+      "cell_id": "belgian-cobbled-classic--blender-app",
+      "scenario_id": "belgian-cobbled-classic",
+      "condition_id": "blender-app",
+      "media_stage": "static-3d",
+      "pair_id": "pelican-cycling-context/0.1::belgian-cobbled-classic"
+    },
+    {
+      "cell_id": "belgian-cobbled-classic--threejs-video",
+      "scenario_id": "belgian-cobbled-classic",
+      "condition_id": "threejs-video",
+      "media_stage": "video-3d",
+      "pair_id": "pelican-cycling-context/0.1::belgian-cobbled-classic"
+    },
+    {
+      "cell_id": "belgian-cobbled-classic--blender-app-video",
+      "scenario_id": "belgian-cobbled-classic",
+      "condition_id": "blender-app-video",
+      "media_stage": "video-3d",
+      "pair_id": "pelican-cycling-context/0.1::belgian-cobbled-classic"
+    }
+  ],
+  "supplementary_conditions": [
+    {
+      "condition_id": "svg-video",
+      "media_stage": "video-2d",
+      "authoring_mode": "direct-source",
+      "application": "SVG plus declared frame capture and encoder",
+      "status": "planned",
+      "included_in_primary_count": false,
+      "scope": "Animate the same four 2D semantic briefs; preserve source, ordered frames and timing evidence."
+    },
+    {
+      "condition_id": "penpot-app-video",
+      "media_stage": "video-2d",
+      "authoring_mode": "stateful-application-api",
+      "application": "Penpot plus a separately qualified temporal export path",
+      "status": "planned",
+      "included_in_primary_count": false,
+      "scope": "Qualify upstream temporal authoring/export first; any external animation engine is an explicitly identified hybrid condition."
+    }
+  ],
+  "static_profile": {
+    "profile_id": "cycling-context-four-views/0.1",
+    "width": 512,
+    "height": 512,
+    "azimuth_degrees": [
+      45,
+      135,
+      225,
+      315
+    ],
+    "projection": "orthographic",
+    "elevation_degrees": 30,
+    "target": [
+      0,
+      1.3,
+      0
+    ],
+    "half_span": 6,
+    "up_axis": "Y",
+    "bounds_normalization": false,
+    "applicable_media_stages": [
+      "static-3d"
+    ]
+  },
+  "video_profile": {
+    "profile_id": "cycling-context-video/0.1",
+    "purpose": "bounded-reference-prototype",
+    "duration_seconds": 4,
+    "fps": 12,
+    "frame_count": 48,
+    "width": 512,
+    "height": 512,
+    "time_rule": "t_i=i/fps for i=0..47; the endpoint t=4 is excluded",
+    "azimuth_degrees": 45,
+    "camera_motion": "none",
+    "shot_count": 1,
+    "audio": "none",
+    "projection": "orthographic",
+    "elevation_degrees": 30,
+    "target": [
+      0,
+      1.3,
+      0
+    ],
+    "half_span": 6,
+    "up_axis": "Y",
+    "bounds_normalization": false,
+    "applicable_media_stages": [
+      "video-3d"
+    ]
+  },
+  "identity_policy": {
+    "semantic_family_id": "pelican-riding-bicycle",
+    "cross_media_pair": "same scenario brief and scenario_id within this versioned experiment",
+    "independent_unit": "creation-attempt",
+    "required_attempt_identity": [
+      "experiment_id",
+      "scenario_id",
+      "condition_id",
+      "model_revision",
+      "replicate_id",
+      "attempt_id",
+      "prompt_hash",
+      "protocol_hash",
+      "runtime_hash",
+      "budget_policy_hash"
+    ],
+    "primary_attempts_start_independently": true,
+    "reuse_of_previous_output_in_primary_attempts": false,
+    "transfer_arm": "separate condition with parent artifact and attempt hashes",
+    "reference_derivatives_count_as_independent_attempts": false,
+    "frames_views_checkpoints_and_edits_are_repeated_observations": true,
+    "retain_success_failure_and_not_attempted_states": true
+  },
+  "shared_policies": {
+    "same_semantic_information_across_media": true,
+    "source_of_setting_facts": "sources below; depiction and scoring design are project choices",
+    "heritage_and_sealed_challenges_unchanged": true,
+    "starting_state": "blank document or neutral tool infrastructure for model attempts",
+    "premade_task_specific_assets_in_model_attempts": false,
+    "hidden_generative_delegates_allowed": false,
+    "logos_specific_riders_event_media_or_exact_routes_required": false,
+    "feedback": "retain initial output; freeze any observation and revision limits before model execution",
+    "model_budgets": "must be explicit and frozen before a campaign; no implied model spend",
+    "application_control": "upstream API/tool control; script references do not qualify live applications"
+  },
+  "assessment_policy": {
+    "status": "draft-not-calibrated",
+    "automatic_semantic_scoring_implemented": false,
+    "common_dimensions": [
+      "pelican-identity",
+      "bicycle-structure",
+      "riding-relation",
+      "setting-compliance",
+      "equipment-context",
+      "presentation"
+    ],
+    "static_3d_dimensions": [
+      "cross-view-form-and-relation-consistency"
+    ],
+    "temporal_dimensions": [
+      "identity-and-structure-continuity",
+      "world-path-progression",
+      "context-appropriate-wheel-and-crank-motion",
+      "rider-contact-and-terrain-consistency",
+      "environment-and-camera-continuity"
+    ],
+    "integrity_dimensions": [
+      "artifact-completeness",
+      "native-save-and-reload",
+      "profile-compliance",
+      "ordered-frame-and-video-binding",
+      "retained-failures",
+      "runtime-and-source-provenance"
+    ],
+    "judgement_values": [
+      "satisfied",
+      "violated",
+      "not-assessable",
+      "not-applicable"
+    ],
+    "evidence_required": "criterion decision with artifact/view/frame/time references; unassessed is not a zero or a pass",
+    "event_status_inferable_from_picture_alone": false,
+    "source_labels_are_semantic_evidence": false,
+    "video_file_existence_establishes_motion_quality": false,
+    "source_motion_diagnostics_establish_calibrated_physics": false,
+    "primary_cross_media_composite": null,
+    "svg_or_static_3d_calibration_transfers_automatically": false,
+    "aggregate_reporting": "report by scenario and condition; retain failure denominators and within-attempt dependence"
+  },
+  "temporal_contract": {
+    "freeze_animated_asset_before_assessment": true,
+    "rerun_submitted_authoring_code_per_assessment_frame": false,
+    "retain_ordered_frames_and_timestamps": true,
+    "video_is_derived_from_declared_sequence": true,
+    "retain_encoder_command_version_and_probe": true,
+    "missing_duplicate_or_out_of_order_frame_records": "reject-profile-conformance",
+    "repeated_image_pixels": "retain; may be legitimate holds or a temporal failure, not automatically corrupt evidence",
+    "all_frames_part_of_one_creation_attempt": true,
+    "video_validation_proves_semantic_success": false,
+    "profile_limits": "Short low-frame-rate fixture clips do not establish full-race mechanics or general temporal validity."
+  },
+  "diagnostic_reference_producers": [
+    {
+      "condition_id": "blender-bpy-reference",
+      "media_stage": "static-3d",
+      "kind": "trusted-scripted-fixture",
+      "intended_condition": "blender-app",
+      "primary_model_condition": false,
+      "application_qualified": false,
+      "evidence_ceiling": "E2"
+    },
+    {
+      "condition_id": "blender-bpy-video-reference",
+      "media_stage": "video-3d",
+      "kind": "trusted-scripted-fixture",
+      "intended_condition": "blender-app-video",
+      "primary_model_condition": false,
+      "application_qualified": false,
+      "evidence_ceiling": "E2"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "uci-track-geometry",
+      "url": "https://www.uci.org/article/what-is-track-cycling/6yFQsdYGiuw1bIWiLS6Hxq",
+      "basis": "Banked velodrome context; no venue, logo or race imagery is copied."
+    },
+    {
+      "source_id": "uci-track-equipment",
+      "url": "https://www.uci.org/article/seven-steps-in-the-pursuit-of-speed/3LsvJAfePeRu6M9qJieNah",
+      "basis": "Track bicycles have fixed gearing and no brakes; this motivates a distinct motion expectation."
+    },
+    {
+      "source_id": "uci-enduro-format",
+      "url": "https://www.uci.org/article/uci-mountain-bike-enduro-and-e-enduro-world-championships-a-brief-history-and-explainer/1XgUcMekwE2XYfypon9yze",
+      "basis": "Mountain-bike enduro uses mostly downhill timed stages linked by liaisons, and full-suspension bikes for technical descents."
+    },
+    {
+      "source_id": "uci-belgian-cobbles",
+      "url": "https://www.uci.org/article/the-cobbled-climbs-of-the-tour-of-flanders-ronde-s-epic-soul/5AbNl6K790vT5yQaj93Rkb",
+      "basis": "Flanders supplies a Belgian one-day classic context with cobbles, short climbs, valleys and villages; no specific route is reproduced."
+    }
+  ]
+}

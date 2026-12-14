@@ -1,0 +1,46 @@
+{
+  "additionalProperties": false,
+  "description": "Movie-bound ffprobe output; a tool label is not proof of execution.",
+  "properties": {
+    "movie_sha256": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "title": "Movie Sha256",
+      "type": "string"
+    },
+    "report": {
+      "additionalProperties": true,
+      "title": "Report",
+      "type": "object"
+    },
+    "returncode": {
+      "default": 0,
+      "title": "Returncode",
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "0.1.0",
+      "default": "0.1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "tool": {
+      "const": "ffprobe",
+      "title": "Tool",
+      "type": "string"
+    },
+    "tool_version": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "title": "Tool Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "tool",
+    "tool_version",
+    "movie_sha256",
+    "report"
+  ],
+  "title": "FfprobeEvidence",
+  "type": "object"
+}

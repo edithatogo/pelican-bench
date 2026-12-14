@@ -1,0 +1,278 @@
+{
+  "additionalProperties": false,
+  "description": "Integrity result with failure status and strict limits on evidence claims.",
+  "properties": {
+    "animation_validator_report_status": {
+      "enum": [
+        "not-provided",
+        "not-checked",
+        "reported-pass",
+        "reported-fail",
+        "invalid"
+      ],
+      "title": "Animation Validator Report Status",
+      "type": "string"
+    },
+    "application_qualified": {
+      "const": false,
+      "default": false,
+      "title": "Application Qualified",
+      "type": "boolean"
+    },
+    "artifact_manifest_hash": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Artifact Manifest Hash"
+    },
+    "attempt_error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Attempt Error"
+    },
+    "attempt_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Attempt Id"
+    },
+    "attempt_status": {
+      "enum": [
+        "success",
+        "failed",
+        "unreadable"
+      ],
+      "title": "Attempt Status",
+      "type": "string"
+    },
+    "condition_id": {
+      "anyOf": [
+        {
+          "enum": [
+            "svg-code",
+            "penpot-app",
+            "threejs-code",
+            "blender-app",
+            "threejs-video",
+            "blender-app-video",
+            "blender-bpy-reference",
+            "blender-bpy-video-reference"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Condition Id"
+    },
+    "diagnostics": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "title": "Diagnostics",
+      "type": "object"
+    },
+    "empirical_claim_permitted": {
+      "const": false,
+      "default": false,
+      "title": "Empirical Claim Permitted",
+      "type": "boolean"
+    },
+    "errors": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Errors",
+      "type": "array"
+    },
+    "evidence_kind": {
+      "anyOf": [
+        {
+          "enum": [
+            "reference-fixture",
+            "model-attempt"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Evidence Kind"
+    },
+    "evidence_level": {
+      "enum": [
+        "E0",
+        "E2"
+      ],
+      "title": "Evidence Level",
+      "type": "string"
+    },
+    "experiment_id": {
+      "const": "pelican-cycling-context/0.1",
+      "default": "pelican-cycling-context/0.1",
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "ffprobe_report_status": {
+      "enum": [
+        "not-provided",
+        "not-checked",
+        "reported-pass",
+        "reported-fail",
+        "invalid"
+      ],
+      "title": "Ffprobe Report Status",
+      "type": "string"
+    },
+    "media_stage": {
+      "anyOf": [
+        {
+          "enum": [
+            "static-2d",
+            "static-3d",
+            "video-3d"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Media Stage"
+    },
+    "receipt_id": {
+      "title": "Receipt Id",
+      "type": "string"
+    },
+    "report_authenticity_verified": {
+      "const": false,
+      "default": false,
+      "title": "Report Authenticity Verified",
+      "type": "boolean"
+    },
+    "runtime_hash": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Runtime Hash"
+    },
+    "scenario_id": {
+      "anyOf": [
+        {
+          "enum": [
+            "beach-footpath",
+            "velodrome",
+            "enduro-world-championships",
+            "belgian-cobbled-classic"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Scenario Id"
+    },
+    "schema_version": {
+      "const": "0.1.0",
+      "default": "0.1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "semantic_quality_assessed": {
+      "const": false,
+      "default": false,
+      "title": "Semantic Quality Assessed",
+      "type": "boolean"
+    },
+    "submission_hash": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Submission Hash"
+    },
+    "valid": {
+      "description": "Attempt-record and bundle integrity only; a failed attempt can be valid.",
+      "title": "Valid",
+      "type": "boolean"
+    },
+    "validator_report_status": {
+      "enum": [
+        "not-provided",
+        "not-checked",
+        "reported-pass",
+        "reported-fail",
+        "invalid"
+      ],
+      "title": "Validator Report Status",
+      "type": "string"
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "receipt_id",
+    "submission_hash",
+    "runtime_hash",
+    "artifact_manifest_hash",
+    "scenario_id",
+    "media_stage",
+    "condition_id",
+    "attempt_id",
+    "attempt_status",
+    "evidence_kind",
+    "attempt_error",
+    "valid",
+    "validator_report_status",
+    "animation_validator_report_status",
+    "ffprobe_report_status",
+    "evidence_level"
+  ],
+  "title": "CyclingReceipt",
+  "type": "object"
+}

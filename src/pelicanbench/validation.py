@@ -15,6 +15,7 @@ from pydantic import ValidationError
 from .assurance import EVIDENCE_ORDER, evaluate_release_readiness
 from .candidate import validate_candidate
 from .conductor_docs import generated_documents
+from .cycling import CyclingReceipt, CyclingSubmission, FfprobeEvidence
 from .ecosystem import EcosystemRegistry, audit_ecosystem, load_ecosystem_registry
 from .interoperability import (
     OntologyInteroperabilityProfile,
@@ -151,6 +152,9 @@ SCHEMA_MODELS = {
     "ontology-interoperability-profile.schema.json": OntologyInteroperabilityProfile,
     "scene-submission.schema.json": SceneSubmission,
     "scene-receipt.schema.json": SceneReceipt,
+    "cycling-submission.schema.json": CyclingSubmission,
+    "cycling-receipt.schema.json": CyclingReceipt,
+    "ffprobe-evidence.schema.json": FfprobeEvidence,
 }
 ALLOWED_PHASE_STATUS = {"complete", "partial", "blocked", "planned", "reopened"}
 ALLOWED_BLOCKER_STATUS = ALLOWED_PHASE_STATUS

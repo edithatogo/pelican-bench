@@ -589,6 +589,42 @@ protocol lock, with no protocol amendment or regenerated historical scene eviden
 **Sources and owners:** `docs/four-stage-programme.md`,
 `benchmark/experiments/four-stage-v1.json`, T15 (existing `T15-P2-W02`) and T21.
 
+## D046 — Pair four cycling contexts across static and temporal media
+
+**Date:** 15 December 2026. **Status:** accepted experimental engineering scope.
+
+**Decision:** add `pelican-cycling-context/0.1` as a separate experiment: beach
+footpath, velodrome, mountain-bike enduro world championships, and a Belgian
+cobbled one-day classic. Each has SVG/Penpot static 2D, Three.js/Blender static
+3D, and Three.js/Blender 3D video conditions: 24 primary cells per model and
+independent replicate. SVG and Penpot animation are supplementary routes rather
+than assumed capabilities. The heritage prompt, frozen V1/r5 contracts and
+`pelican-four-stage/0.1` remain unchanged.
+
+**Implementation:** reuse the existing trusted rider, native vector helpers,
+Blender/Three.js exporters, bounded artifact checks and common capture approach.
+A separate video profile samples 48 frames at 12 fps over four seconds from a
+frozen animated GLB. FFmpeg encodes the frames; a hash-bound ffprobe report
+records the resulting stream. Keep native projects, static views, animation,
+frame hashes, runtime/source identities, failures and complete inventories.
+Standalone `pelicanbench.cycling_cli` avoids changing the locked V1 CLI.
+
+**Inference:** an independent creation attempt is the experimental unit. Views,
+frames and edits are repeated observations. Reusing a static scene for a video
+is a declared transfer arm, and the trusted engineering pilot uses that reuse
+without pretending to fill independent model cells. A format-valid video is
+not proof of coherent riding. Fixed-gear track motion, downhill coasting, tyre
+contact, terrain response, identity and scene recognition need visual ratings
+and calibration. No fixture receipt permits model ranking or live application
+qualification.
+
+**Ownership:** extend T15's existing application qualification and T21's media
+work. Use generic race contexts with project-authored geometry; no event logos,
+historical rider likenesses or third-party race footage are required. Source
+references and prospective assessment criteria are recorded in
+`docs/cycling-context-programme.md` and
+`benchmark/experiments/cycling-context-v1.json`.
+
 ## 13 December 2026 — Consolidated arXiv preparation provider
 
 **Decision:** use `edithatogo/repository-standards/publishing/arxiv` for the

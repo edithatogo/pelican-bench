@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test test.mjs",
+    "test": "node --test test.mjs cycling-test.mjs",
     "smoke": "node cli.mjs smoke --out ../../artifacts/scene-renderer-smoke"
   },
   "dependencies": {
