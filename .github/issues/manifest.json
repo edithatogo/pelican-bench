@@ -452,7 +452,7 @@
       "track_id": "T06"
     },
     {
-      "blocker": "Source-independent assessment, staged blind-first human calibration, deterministic sampling, privacy-minimised exchange and judge qualification planning are E2 fixture-verified; participant governance, recruitment and empirical judge calibration remain outstanding.",
+      "blocker": "Source-independent assessment, staged blind-first human calibration, deterministic sampling, privacy-minimised exchange and judge qualification planning are E2 fixture-verified. Scoped calibration governance determinations are recorded; recruitment, consent execution, qualification of the human-rating runtime and store, and empirical judge calibration remain outstanding. Material protocol changes require re-determination.",
       "evidence_level": "E2",
       "parent_body": "## Conductor track\n\n**Track:** T07 — Semantic judges and human calibration\n**Specification:** [`conductor/tracks/t07-semantic-judges-and-human-calibration/spec.md`](../blob/main/conductor/tracks/t07-semantic-judges-and-human-calibration/spec.md)\n**Plan:** [`conductor/tracks/t07-semantic-judges-and-human-calibration/plan.md`](../blob/main/conductor/tracks/t07-semantic-judges-and-human-calibration/plan.md)\n**Evidence level:** `E2`\n**Nested work packages:** 5\n\nThe parent remains open until P3 is complete. Phase issues are the maturity graph; their nested work packages are executable, evidence-specific deliverables.\n",
       "parent_issue": 53,
@@ -482,7 +482,7 @@
           "work_packages": []
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T07 — Semantic judges and human calibration\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t07-semantic-judges-and-human-calibration/plan.md`](../blob/main/conductor/tracks/t07-semantic-judges-and-human-calibration/plan.md)\n**Nested work packages:** 4\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nSource-independent assessment, staged blind-first human calibration, deterministic sampling, privacy-minimised exchange and judge qualification planning are E2 fixture-verified; participant governance, recruitment and empirical judge calibration remain outstanding.\n",
+          "body": "## Conductor phase\n\n**Track:** T07 — Semantic judges and human calibration\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t07-semantic-judges-and-human-calibration/plan.md`](../blob/main/conductor/tracks/t07-semantic-judges-and-human-calibration/plan.md)\n**Nested work packages:** 4\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nSource-independent assessment, staged blind-first human calibration, deterministic sampling, privacy-minimised exchange and judge qualification planning are E2 fixture-verified. Scoped calibration governance determinations are recorded; recruitment, consent execution, qualification of the human-rating runtime and store, and empirical judge calibration remain outstanding. Material protocol changes require re-determination.\n",
           "issue_number": 51,
           "phase": "P2",
           "status": "partial",
@@ -527,7 +527,7 @@
           ]
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T07 — Semantic judges and human calibration\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t07-semantic-judges-and-human-calibration/plan.md`](../blob/main/conductor/tracks/t07-semantic-judges-and-human-calibration/plan.md)\n**Nested work packages:** 1\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nSource-independent assessment, staged blind-first human calibration, deterministic sampling, privacy-minimised exchange and judge qualification planning are E2 fixture-verified; participant governance, recruitment and empirical judge calibration remain outstanding.\n",
+          "body": "## Conductor phase\n\n**Track:** T07 — Semantic judges and human calibration\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t07-semantic-judges-and-human-calibration/plan.md`](../blob/main/conductor/tracks/t07-semantic-judges-and-human-calibration/plan.md)\n**Nested work packages:** 1\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nSource-independent assessment, staged blind-first human calibration, deterministic sampling, privacy-minimised exchange and judge qualification planning are E2 fixture-verified. Scoped calibration governance determinations are recorded; recruitment, consent execution, qualification of the human-rating runtime and store, and empirical judge calibration remain outstanding. Material protocol changes require re-determination.\n",
           "issue_number": 52,
           "phase": "P3",
           "status": "planned",
@@ -652,7 +652,7 @@
       "track_id": "T09"
     },
     {
-      "blocker": "Failure retention, model and judge qualification, deterministic 2,178-cell prospective planning, bounded retries, secret minimisation and research-object outputs are E2 fixture-verified; real provider behaviour and second-environment reproduction remain outstanding.",
+      "blocker": "Failure retention, model and judge qualification, deterministic 2,178-cell prospective planning, bounded retries, secret minimisation and research-object outputs are E2 fixture-verified. Native clean-clone verification is a technical E2 receiving gate in PR #206; real provider behaviour and independent study reproduction remain outstanding.",
       "evidence_level": "E2",
       "parent_body": "## Conductor track\n\n**Track:** T10 — Reproducible runner and model adapters\n**Specification:** [`conductor/tracks/t10-reproducible-runner-and-model-adapters/spec.md`](../blob/main/conductor/tracks/t10-reproducible-runner-and-model-adapters/spec.md)\n**Plan:** [`conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md`](../blob/main/conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md)\n**Evidence level:** `E2`\n**Nested work packages:** 4\n\nThe parent remains open until P3 is complete. Phase issues are the maturity graph; their nested work packages are executable, evidence-specific deliverables.\n",
       "parent_issue": 72,
@@ -682,7 +682,7 @@
           "work_packages": []
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T10 — Reproducible runner and model adapters\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md`](../blob/main/conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md)\n**Nested work packages:** 4\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nFailure retention, model and judge qualification, deterministic 2,178-cell prospective planning, bounded retries, secret minimisation and research-object outputs are E2 fixture-verified; real provider behaviour and second-environment reproduction remain outstanding.\n",
+          "body": "## Conductor phase\n\n**Track:** T10 — Reproducible runner and model adapters\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md`](../blob/main/conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md)\n**Nested work packages:** 4\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nFailure retention, model and judge qualification, deterministic 2,178-cell prospective planning, bounded retries, secret minimisation and research-object outputs are E2 fixture-verified. Native clean-clone verification is a technical E2 receiving gate in PR #206; real provider behaviour and independent study reproduction remain outstanding.\n",
           "issue_number": 70,
           "phase": "P2",
           "status": "partial",
@@ -727,7 +727,7 @@
           ]
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T10 — Reproducible runner and model adapters\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md`](../blob/main/conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nFailure retention, model and judge qualification, deterministic 2,178-cell prospective planning, bounded retries, secret minimisation and research-object outputs are E2 fixture-verified; real provider behaviour and second-environment reproduction remain outstanding.\n",
+          "body": "## Conductor phase\n\n**Track:** T10 — Reproducible runner and model adapters\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md`](../blob/main/conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nFailure retention, model and judge qualification, deterministic 2,178-cell prospective planning, bounded retries, secret minimisation and research-object outputs are E2 fixture-verified. Native clean-clone verification is a technical E2 receiving gate in PR #206; real provider behaviour and independent study reproduction remain outstanding.\n",
           "issue_number": 71,
           "phase": "P3",
           "status": "planned",
@@ -899,7 +899,7 @@
       "track_id": "T12"
     },
     {
-      "blocker": "Explorer prototypes exist; deployment and usability validation remain outstanding.",
+      "blocker": "Static artifact inspection and local scoring have technical checks; hosted deployment and human usability validation remain outstanding.",
       "evidence_level": "E1",
       "parent_body": "## Conductor track\n\n**Track:** T13 — Public explorer and result explanation\n**Specification:** [`conductor/tracks/t13-public-explorer-and-result-explanation/spec.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/spec.md)\n**Plan:** [`conductor/tracks/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/plan.md)\n**Evidence level:** `E1`\n**Nested work packages:** 0\n\nThe parent remains open until P3 is complete. Phase issues are the maturity graph; their nested work packages are executable, evidence-specific deliverables.\n",
       "parent_issue": 92,
@@ -929,7 +929,7 @@
           "work_packages": []
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T13 — Public explorer and result explanation\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E1`\n**Plan:** [`conductor/tracks/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nExplorer prototypes exist; deployment and usability validation remain outstanding.\n",
+          "body": "## Conductor phase\n\n**Track:** T13 — Public explorer and result explanation\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E1`\n**Plan:** [`conductor/tracks/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nStatic artifact inspection and local scoring have technical checks; hosted deployment and human usability validation remain outstanding.\n",
           "issue_number": 90,
           "phase": "P2",
           "status": "partial",
@@ -937,7 +937,7 @@
           "work_packages": []
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T13 — Public explorer and result explanation\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E1`\n**Plan:** [`conductor/tracks/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nExplorer prototypes exist; deployment and usability validation remain outstanding.\n",
+          "body": "## Conductor phase\n\n**Track:** T13 — Public explorer and result explanation\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E1`\n**Plan:** [`conductor/tracks/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nStatic artifact inspection and local scoring have technical checks; hosted deployment and human usability validation remain outstanding.\n",
           "issue_number": 91,
           "phase": "P3",
           "status": "planned",
@@ -945,7 +945,7 @@
           "work_packages": []
         }
       ],
-      "summary": "Provide side-by-side outputs, overlays, contact sheets, timelines, score explanations and blinded voting.",
+      "summary": "Provide inspectable benchmark results, with a prospective path to side-by-side\noutputs, overlays, contact sheets, timelines, score explanations and blinded voting.",
       "title": "Public explorer and result explanation",
       "track_id": "T13"
     },
@@ -1201,7 +1201,7 @@
       "track_id": "T17"
     },
     {
-      "blocker": "Privacy-minimised human-rating exchange is E2 fixture-verified; accessibility co-design, participant governance and real human-in-the-loop studies remain outstanding.",
+      "blocker": "Privacy-minimised human-rating exchange is E2 fixture-verified, with scoped calibration governance determinations recorded. Accessibility co-design, recruitment and consent execution, qualification of the participant-facing runtime and rating store, and real human-in-the-loop studies remain outstanding. Materially changed study scopes require governance re-determination.",
       "evidence_level": "E1",
       "parent_body": "## Conductor track\n\n**Track:** T18 — Accessibility and human-in-the-loop creation\n**Specification:** [`conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/spec.md`](../blob/main/conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/spec.md)\n**Plan:** [`conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/plan.md`](../blob/main/conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/plan.md)\n**Evidence level:** `E1`\n**Nested work packages:** 1\n\nThe parent remains open until P3 is complete. Phase issues are the maturity graph; their nested work packages are executable, evidence-specific deliverables.\n",
       "parent_issue": 122,
@@ -1239,7 +1239,7 @@
           "work_packages": []
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T18 — Accessibility and human-in-the-loop creation\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E1`\n**Plan:** [`conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/plan.md`](../blob/main/conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/plan.md)\n**Nested work packages:** 1\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nPrivacy-minimised human-rating exchange is E2 fixture-verified; accessibility co-design, participant governance and real human-in-the-loop studies remain outstanding.\n",
+          "body": "## Conductor phase\n\n**Track:** T18 — Accessibility and human-in-the-loop creation\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E1`\n**Plan:** [`conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/plan.md`](../blob/main/conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/plan.md)\n**Nested work packages:** 1\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nPrivacy-minimised human-rating exchange is E2 fixture-verified, with scoped calibration governance determinations recorded. Accessibility co-design, recruitment and consent execution, qualification of the participant-facing runtime and rating store, and real human-in-the-loop studies remain outstanding. Materially changed study scopes require governance re-determination.\n",
           "issue_number": 121,
           "phase": "P3",
           "status": "planned",

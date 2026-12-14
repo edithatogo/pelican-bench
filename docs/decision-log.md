@@ -603,3 +603,35 @@ interfaces; retain deterministic bundles and disabled external writes; run the
 full harness and native checks; receive the provider on main before merging
 this consumer. No normative benchmark content, empirical evidence level,
 rights clearance, publication authority or T14 freeze decision changes.
+
+## 15 December 2026 — Remaining engineering completion
+
+**Decision:** consolidate the approved remaining work into one receiving change.
+Use the official static Space SDK for saved-result inspection and retain the
+existing Python evaluator for local SVG scoring. Remove the unused Gradio runtime
+and its 22 exclusive packages, including orjson; preserve the separate unqualified
+human-study reference. This supersedes the explorer dependency hold recorded in
+the earlier review, without claiming an upstream fix or authorizing publication.
+
+Use explicit, matched judge quality observations for bounded sensitivity reports.
+Raw agreement values remain diagnostic E2; empirical admission still requires the
+independently approved calibration receipt. Record amendment PB-AMD-006 and archive
+the preceding r5 protocol lock. Normative scores and candidate tasks do not change.
+
+Reproduce committed source in a fresh locked environment, retain the full log and
+observed runtime, and validate their identity before release packaging. Compare
+Linux/macOS fixture outputs as technical E2 evidence. Describe universal Python
+lock candidates in the SPDX SBOM and installed packages in execution receipts.
+Neither record establishes an immutable operating system or independent study.
+
+Qualify the compatible Action majors and use the final dependency-dashboard preset
+accepted by Renovate 44 and 45. Replace the obsolete offline caller draft with the
+provider-specific qualification handoff, keeping existing T17 ownership open.
+A permanently queued workflow or an unrelated hosted-image success would not
+supply the missing PelicanBench runner and scanner evidence.
+
+**Evidence:** `docs/remaining-work-completion-2026-12-15.md`,
+`docs/v1-pilot-amendment-006.md`, `docs/offline-security-qualification.md`,
+focused regression tests and current renderer conformance. Final integrated and
+native checks are recorded with the receiving PR. No human observations, live
+paid provider executions, releases or external publication were manufactured.

@@ -1,0 +1,50 @@
+{
+  "acceptance_receipt_written": false,
+  "bound_inputs": {
+    "benchmark/fixtures/repair/diagnostic/manifest.json": "ae53d75ac351a00394222494eb7d8fa1779044138ddab2d26bdc70edd8a0a2e2",
+    "benchmark/protocol/v1-study-lock.json": "0e2e57bee8d6562577e3baaa74f6ad0bd26b810ddc717f761c594a7e8426ee83",
+    "pyproject.toml": "b63542e017ed476adf3cb52a54fd5624b425e23d96b5cd3f2b9e209fecd7db49",
+    "src/pelicanbench/render.py": "223c3c8b63f3807ed70c256b9befb6c7346f5100a1cf63deb7a6b3b565182b02",
+    "uv.lock": "68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064"
+  },
+  "empirical_claim": false,
+  "evidence_level": "E2",
+  "failure": {
+    "artifact": "benchmark/fixtures/repair/diagnostic/assets/diagnostic-t14-01-02.svg",
+    "artifact_sha256": "0780201e4330888d324c8e90f65ecdc5f6b97dd682d7889b3273f6058cd8e78e",
+    "expected_render_hash": "sha256:2990b2a04eb7d9b42b0564fbf25f18fdf36c1334cf22ad1d0f132f4fd57f13db",
+    "message": "diagnostic render commitment mismatch",
+    "observed_render_hash": null,
+    "prior_byte_and_provenance_checks_passed": true,
+    "test": "tests/contract/test_t14_diagnostic_package.py::test_diagnostic_semantics_and_candidate_non_overlap"
+  },
+  "homebrew_cairo_reported": "1.18.6",
+  "inference": "A native Cairo version difference is a specific candidate: upstream1.18.6 changed rectangle coordinates and reference images. Only a controlled pinned rerun can qualify the environment.",
+  "job_id": 152026546258,
+  "job_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49394284765/job/152026546258",
+  "limitations": [
+    "Failure occurred before replay retention; failed raster bytes and the actual failing-case pixel hash were not retained.",
+    "The render_hash variable shown in traceback locals belongs to the preceding loop iteration and is not the failing-case observation.",
+    "This geometric SVG has no font/text nodes. PNG container metadata cannot explain a decoded-RGBA hash mismatch.",
+    "All frozen source/expected render commitments remain unchanged."
+  ],
+  "pull_request": 206,
+  "pull_request_head": "4f03d7e3ad643dc9187fb5ed3e6da0684fdeee22",
+  "python": "3.14.10",
+  "recorded_at": "2026-12-14T21:24:06.140604Z",
+  "run_id": 49394284765,
+  "runner": "macos-15-arm64/20261207.0585",
+  "schema_version": "1.0.0",
+  "sources": [
+    "https://cairographics.org/news/cairo-1.18.6/",
+    "https://cairographics.org/news/cairo-1.18.4/"
+  ],
+  "status": "nonconformant",
+  "test_summary": {
+    "coverage_percent": 91.2,
+    "failed": 1,
+    "passed": 985,
+    "skipped": 3
+  },
+  "tested_checkout": "ba12cdb02eb271c7ba7e82b905fc8782fab8013e"
+}

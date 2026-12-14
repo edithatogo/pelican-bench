@@ -7,19 +7,28 @@ PelicanBench prepares three independently versioned Hub repositories:
 1. `edithatogo/pelican-bench`, a dataset containing public tasks, schemas, cards,
    rights-cleared artifacts, results, retired holdouts, human annotations and evaluation
    records.
-2. `edithatogo/pelican-bench-explorer`, a read-only Gradio Space for scorecards,
-   uncertainty, pairwise comparisons, longitudinal views and trajectory replay.
+2. `edithatogo/pelican-bench-explorer`, a static HTML Space for importing local
+   scorecards and runner records, filtering by task/model/outcome, and inspecting
+   reported values and original JSON. It retains unscored failures and does not
+   infer empirical validity from imported evidence labels.
 3. `edithatogo/pelican-bench-openenv`, a separately deployed environment boundary for
    PelicanCanvas and later real-application adapters.
 
 The dataset is authoritative. Spaces consume pinned dataset revisions and must not contain
 sealed tasks, credentials or unversioned normative scores.
 
-The `hub` installation extra contains only the Hub publishing client. Local UI evaluation
-uses `uv sync --locked --extra explorer`. The optional Gradio closure is currently held for
-unresolved orjson advisories; successful core tests do not qualify that environment for
-publication. The publication workflow audits the locked Space dependencies before performing writes.
-See [the dependency hold](reproducible-environments.md#explorer-dependency-hold).
+The `hub` installation extra contains only the Hub publishing client. The explorer
+has no Python or npm runtime dependencies; its `explorer` extra is empty for
+compatibility. Hosted SVG evaluation was replaced by artifact inspection. The same
+canonical Python `pelicanbench.explorer.evaluate` API remains available locally;
+there is no browser reimplementation of the score. The explorer makes no uploads,
+remote data fetches, rendering calls or study submissions.
+
+The publisher selects dataset/explorer explicitly, validates the static asset and
+SDK contract, and audits the actual locked Hub client closure before authentication.
+OpenEnv remains a transport placeholder and fails preflight rather than being
+misdeclared as a Gradio Space. The separate Gradio human-study reference remains
+unpublished and unqualified. See [the explorer migration and advisory history](reproducible-environments.md#explorer-dependency-hold).
 
 ## Storage and jobs
 

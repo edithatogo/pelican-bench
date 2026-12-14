@@ -1,5 +1,5 @@
 {
-  "blocker": "Failure retention, model and judge qualification, deterministic 2,178-cell prospective planning, bounded retries, secret minimisation and research-object outputs are E2 fixture-verified; real provider behaviour and second-environment reproduction remain outstanding.",
+  "blocker": "Failure retention, model and judge qualification, deterministic 2,178-cell prospective planning, bounded retries, secret minimisation and research-object outputs are E2 fixture-verified. Native clean-clone verification is a technical E2 receiving gate in PR #206; real provider behaviour and independent study reproduction remain outstanding.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/runner.py",

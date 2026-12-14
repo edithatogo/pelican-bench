@@ -1,0 +1,63 @@
+{
+  "base_commit": "d94e5300531f83f9999e21038cd1a7ca640a9873",
+  "dependency_audit": {
+    "command": "python scripts/setup_huggingface.py --target explorer --audit-only",
+    "hub_packages_audited": 41,
+    "known_vulnerabilities": 0,
+    "lock_sha256": "68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064",
+    "publishing_target": "explorer",
+    "removed_exclusive_explorer_packages": 22,
+    "universal_lock_packages": 66
+  },
+  "empirical_claim": false,
+  "evidence_level": "E2",
+  "implementation_tree_before_this_receipt": "8ad29b7b64dec0c47d842fb81f5d9b365284101d",
+  "independent_reproduction": false,
+  "limitations": [
+    "No real provider calls or human data collected.",
+    "No publication, release attestation, immutable operating-system image or independent study reproduction established.",
+    "Local Chromium browser download was unavailable; actual browser qualification belongs to the native scene workflow."
+  ],
+  "local_harness": {
+    "api_type_completeness_percent": 93.9,
+    "command": "bash scripts/harness.sh",
+    "coverage_percent": 91.25,
+    "exit_code": 0,
+    "log_sha256": "da56fba1770ab5ce934947b122641db4d609e6f194cdbd889396238831eba5c8",
+    "optional_local_lanes_not_executed": [
+      "genuine SHACL engine",
+      "Vale",
+      "Rust stable/nightly",
+      "Mojo",
+      "free-threaded Python",
+      "Entire CLI"
+    ],
+    "python": "3.14.11",
+    "result": "HARNESS_OK",
+    "tests_passed": 988,
+    "tests_skipped": 1
+  },
+  "receiving_policy": {
+    "native_validation": "Require exact-head protected and added workflow checks; observed results recorded on the receiving PR.",
+    "offline_draft_replaced_by_handoff": 190,
+    "offline_operational_issues_remain_open": [
+      117,
+      116
+    ],
+    "pull_requests": "one consolidated receiving PR",
+    "superseded_after_integration": [
+      37,
+      38,
+      194
+    ]
+  },
+  "recorded_at": "2026-12-14T21:12:16.255735Z",
+  "schema_version": "1.0.0",
+  "source_controls": {
+    "archived_prior_lock": "benchmark/protocol/archive/v1-study-lock-r5.json",
+    "candidate_commitment_unchanged": true,
+    "historical_t14_evidence_preserved": true,
+    "protocol_revision": "PB-PROTOCOL-2026.08-r6",
+    "renderer_receipt": "benchmark/toolchains/renderer-current.json"
+  }
+}

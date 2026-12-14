@@ -42,3 +42,10 @@
 ## Approved repository review remediation — 15 December 2026
 
 - [x] Implement and validate the applicable correctness, provenance and engineering repairs in [the consolidated review plan](../../../docs/review-remediation-2026-12-15.md). The complete local and hosted harnesses passed on the recorded implementation tree. Final reception requires the enforced PR checks; empirical, independent and frozen-evidence gates remain unchanged.
+
+## Remaining-work completion — 15 December 2026
+
+Matched judge sensitivity diagnostics retain whole task clusters, finite computation budgets and input provenance. Their descriptive intervals do not qualify the final crossed estimator or replace prospective power and calibration evidence.
+
+Implementation and validation receipts are recorded in
+[the consolidated completion plan](../../../docs/remaining-work-completion-2026-12-15.md).

@@ -47,3 +47,10 @@
 ## Approved repository review remediation — 15 December 2026
 
 - [x] Implement and validate the applicable correctness, provenance and engineering repairs in [the consolidated review plan](../../../docs/review-remediation-2026-12-15.md). The complete local and hosted harnesses passed on the recorded implementation tree. Final reception requires the enforced PR checks; empirical, independent and frozen-evidence gates remain unchanged.
+
+## Remaining-work completion — 15 December 2026
+
+Clean-clone verification installs the reviewed development lock into a fresh external environment and retains the source, environment, replay and harness-log bindings. The Linux/macOS workflow compares these technical fixtures; operational model qualification and independent study reproduction remain separate.
+
+Implementation and validation receipts are recorded in
+[the consolidated completion plan](../../../docs/remaining-work-completion-2026-12-15.md).

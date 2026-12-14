@@ -1,5 +1,10 @@
 # Approved repository review remediation
 
+This is the historical receipt for PR #200. The subsequent
+[remaining-work completion](remaining-work-completion-2026-12-15.md) supersedes its
+open explorer, Action-major, Renovate and offline-draft dispositions while retaining
+the original observations below.
+
 The steward authorised the 15 December 2026 review recommendations and remaining work in this session. This is coordinated work within existing T02/T06/T07/T09/T10/T12/T17/T20 ownership. It does not create another benchmark programme or authorise synthetic evidence promotion.
 
 ## Requirements

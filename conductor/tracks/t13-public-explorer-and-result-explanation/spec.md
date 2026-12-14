@@ -2,7 +2,28 @@
 
 ## Overview
 
-Provide side-by-side outputs, overlays, contact sheets, timelines, score explanations and blinded voting.
+Provide inspectable benchmark results, with a prospective path to side-by-side
+outputs, overlays, contact sheets, timelines, score explanations and blinded voting.
+
+## Current prototype boundary
+
+The static explorer under `hf/space/` reads local scorecard JSON and runner results
+JSONL, filters by task, model and recorded outcome, and displays the original JSON.
+It retains unscored failed trials and labels imported scores and evidence levels as
+reported values. Imports are bounded to 2 MB and 1,000 records. Files remain in the
+browser; the viewer neither executes SVG nor verifies provenance.
+
+Canonical local SVG evaluation remains the existing `pelicanbench.explorer.evaluate`
+API. The former hosted evaluation callback has been replaced by static inspection,
+with no second scorer or Python server. The native canvas remains a separate
+prototype. Rich visual comparisons and blinded voting are prospective capabilities;
+this viewer does not collect study responses or establish human usability.
+
+Contract checks use actual canonical fixture scorecards. The existing scene-fixtures
+workflow runs a loopback browser smoke with its locked Playwright installation and
+retains screenshots and an E2 technical report. Deployment and human usability
+validation still require their own evidence; configured CI is not a claim that an
+external publication or human evaluation has occurred.
 
 ## Why this track exists
 
