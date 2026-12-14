@@ -78,6 +78,50 @@ The scorecard separates the **Heritage SVG**, **Compositional SVG**, **Direct Im
 
 V1 is deliberately narrow: a prospective, human-calibrated one-shot SVG benchmark. Repair, agentic drawing, accessibility and future media remain separate follow-on tracks. The current alpha establishes fixture-verified contracts but does not claim empirical model rankings. Evidence-backed progress is recorded in [`conductor/status.md`](conductor/status.md).
 
+## Four-stage extension
+
+The experimental [`pelican-four-stage/0.1`](docs/four-stage-programme.md) programme adds
+matched 2D and 3D authoring routes alongside the existing SVG study:
+
+| Stage | Authoring route | Evidence currently implemented |
+|---|---|---|
+| 1 | Direct SVG source | Existing SVG benchmark and fixture path |
+| 2 | Penpot official MCP / Plugin API | Native create/inspect/edit helpers and live qualification contract |
+| 3 | Three.js source | Reference scenes, GLB export, common four-view capture and artifact intake |
+| 4 | Blender official MCP | Application qualification contract; a separately labelled Blender Python reference producer exercises save/export |
+
+The [condition catalogue](benchmark/experiments/four-stage-v1.json) preserves the heritage
+prompt and frozen V1 commitments. Krita CLI is historical proof-of-concept evidence;
+new application integrations reuse maintained upstream tools. Source authoring, stateful
+API control and GUI control remain distinct conditions. Fixtures establish engineering
+behaviour, not model rankings or application qualification.
+
+To reproduce the trusted 3D reference pilot, install Blender and a Node.js 22+ runtime:
+
+```bash
+uv sync --frozen --extra dev --extra analysis
+npm ci --prefix web/scene-renderer
+cd web/scene-renderer
+npx playwright install chromium
+cd ../..
+uv run --frozen python scripts/run_scene_reference_pilot.py --output artifacts/scene-pilot
+uv run --frozen python -m pelicanbench.scene_cli verify --bundle artifacts/scene-pilot/threejs/initial
+```
+
+Use a fresh output directory for each pilot. The pilot retains native sources/projects,
+GLB files, validator reports, individual PNG views, runtime records, logs and receipts.
+[`web/scene-renderer/README.md`](web/scene-renderer/README.md) explains the capture profile
+and the trusted-fixture limitation. The standalone `pelicanbench.scene_cli` module
+provides `record` and `verify` without executing submitted source. Its validity result
+concerns record integrity, with attempt success or failure recorded separately.
+This separate entry point preserves the main CLI bytes bound by the current V1
+protocol lock. T15 owns live vector application qualification and T21 owns this scene
+extension.
+
+The [15 December reference evidence](benchmark/evidence/advisory/t21/README.md) includes
+the native projects, fixed views, replay receipts and a contact sheet. The fixture slice
+is E2 verified; live application qualification and calibrated model comparisons remain open.
+
 ## Conductor and agent workflow
 
 The repository pins the upstream Conductor plugin as a Git submodule at [`.agents/plugins/conductor`](.agents/plugins/conductor), keeps PelicanBench-specific callable adapters at [`.agents/skills`](.agents/skills), and stores the project context, specifications and plans under [`conductor/`](conductor/). Initialize the plugin with `git submodule update --init --recursive`. Every programme track is specified as one parent GitHub issue and four phase issues, with five cross-track release blockers. The deterministic manifest therefore defines 115 work items; authenticated synchronization creates and updates that hierarchy idempotently.

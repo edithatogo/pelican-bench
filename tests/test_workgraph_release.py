@@ -77,6 +77,9 @@ def _copy_repository(root: Path, destination: Path) -> Path:
             destination,
             ignore=shutil.ignore_patterns(
                 ".git",
+                ".venv",
+                "venv",
+                "node_modules",
                 "artifacts",
                 "runs",
                 "__pycache__",

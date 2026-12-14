@@ -1,5 +1,5 @@
 {
-  "blocker": "PelicanCanvas, deterministic simulation, consumer contracts and a bounded autonomous reference agent are E2 fixture-verified; Penpot and other real-application adapters remain unvalidated.",
+  "blocker": "Canvas, simulation and bounded reference-agent contracts retain E2 fixture evidence. The expanded Penpot condition is an unqualified upstream candidate; official native operations, live state/reload and recovery still require runtime receipts. Krita is historical import only.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/canvas.py",
@@ -12,7 +12,11 @@
     "tests/dst",
     "tests/agent",
     "tests/autonomous",
-    "tests/integration/test_consumer_contracts.py"
+    "tests/integration/test_consumer_contracts.py",
+    "docs/agentic-drawing.md",
+    "docs/four-stage-programme.md",
+    "benchmark/experiments/four-stage-v1.json",
+    "adapters/penpot/qualification/reference.mjs"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -26,16 +30,16 @@
     }
   },
   "phase_status": {
-    "P0": "complete",
-    "P1": "complete",
+    "P0": "partial",
+    "P1": "partial",
     "P2": "partial",
     "P3": "planned"
   },
-  "score_compatibility": "none-until-normative-release",
+  "score_compatibility": "additive-experiment-no-svg-v1-change",
   "slug": "t15-agentic-drawing-environments-and-application-adapters",
   "status": "prototype",
   "title": "Agentic drawing environments and application adapters",
   "track_id": "T15",
   "type": "programme",
-  "updated_at": "2026-08-02T00:00:00Z"
+  "updated_at": "2026-12-14T15:29:02.880103Z"
 }

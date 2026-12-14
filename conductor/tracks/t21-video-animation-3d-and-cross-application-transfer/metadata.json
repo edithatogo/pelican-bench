@@ -1,12 +1,22 @@
 {
-  "blocker": "Contracts exist; video, 3D, and cross-application empirical tracks are intentionally post-V1.",
+  "blocker": "Static scene intake and trusted Three.js/Blender-Python reference slices are E2 fixture-verified with retained native exports, fixed views and native Blender reopen receipts. Live Penpot/Blender MCP, untrusted execution, calibrated spatial judging, model attempts and independent reproduction remain unqualified. Frozen SVG V1 is unchanged.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "docs/future-media-protocol.md",
-    "src/pelicanbench/media_contracts.py"
+    "src/pelicanbench/media_contracts.py",
+    "docs/four-stage-programme.md",
+    "benchmark/experiments/four-stage-v1.json",
+    "src/pelicanbench/scenes.py",
+    "src/pelicanbench/scene_cli.py",
+    "web/scene-renderer",
+    "scripts/build_blender_scene_fixture.py",
+    "tests/test_scenes.py",
+    "scripts/run_scene_reference_pilot.py",
+    "tests/test_scene_cli.py",
+    "benchmark/evidence/advisory/t21/verification.json"
   ],
-  "evidence_definition": "implemented",
-  "evidence_level": "E1",
+  "evidence_definition": "fixture-verified",
+  "evidence_level": "E2",
   "github": {
     "parent_issue": null,
     "phase_issues": {
@@ -22,11 +32,91 @@
     "P2": "planned",
     "P3": "planned"
   },
-  "score_compatibility": "none-until-normative-release",
+  "score_compatibility": "additive-experiment-no-svg-v1-change",
   "slug": "t21-video-animation-3d-and-cross-application-transfer",
   "status": "prototype",
   "title": "Video, animation, 3D and cross-application transfer",
   "track_id": "T21",
   "type": "programme",
-  "updated_at": "2026-08-01T00:00:00Z"
+  "updated_at": "2026-12-14T15:29:02.875817Z",
+  "work_packages": [
+    {
+      "acceptance": [
+        "Malformed framing, unsafe paths, missing or mismatched artifacts and invalid identities fail closed.",
+        "Failed attempts are retained without becoming valid scene successes.",
+        "Receipts remain integrity-only, at most E2, with no application or empirical qualification."
+      ],
+      "blocker": null,
+      "evidence": [
+        "src/pelicanbench/scenes.py",
+        "src/pelicanbench/scene_cli.py",
+        "tests/test_scenes.py",
+        "benchmark/evidence/advisory/t21/verification.json"
+      ],
+      "evidence_level": "E2",
+      "id": "T21-P1-W01",
+      "phase": "P1",
+      "status": "complete",
+      "summary": "Use existing artifact records for native/exported scene intake; separate integrity from semantic quality and empirical eligibility.",
+      "title": "Verify bounded scene bundles and retained failed attempts"
+    },
+    {
+      "acceptance": [
+        "Both native export paths produce inspectable files and reload in the common viewer.",
+        "Initial and colour-edited scenes have retained fixed views and a runtime-bound receipt.",
+        "A planar negative is retained as an adversarial fixture, without an automatic semantic-success claim.",
+        "Blender Python output is labelled blender-bpy-reference rather than blender-app qualification."
+      ],
+      "blocker": null,
+      "evidence": [
+        "web/scene-renderer",
+        "scripts/build_blender_scene_fixture.py",
+        "docs/four-stage-programme.md",
+        "benchmark/evidence/advisory/t21/verification.json"
+      ],
+      "evidence_level": "E2",
+      "id": "T21-P1-W02",
+      "phase": "P1",
+      "status": "complete",
+      "summary": "Build static source/native scenes, GLB exports, a colour edit and a planar negative; render frozen exports with one view policy.",
+      "title": "Replay trusted Three.js and Blender reference scenes in one viewer"
+    },
+    {
+      "acceptance": [
+        "Runtime, add-on, server and tool definitions are bound to an observed stateful trajectory.",
+        "Create, inspect, edit, export, reload and bounded recovery are demonstrated with native artifacts.",
+        "Worker isolation and resource boundaries are qualified before generated code execution."
+      ],
+      "blocker": "No supported official MCP runtime or live qualification receipt; the local Blender 4.3.2 scripted reference does not satisfy the Blender 5.1-or-later integration requirement.",
+      "evidence": [
+        "docs/four-stage-programme.md",
+        "docs/future-media-protocol.md"
+      ],
+      "evidence_level": "E0",
+      "id": "T21-P2-W01",
+      "phase": "P2",
+      "status": "blocked",
+      "summary": "Use the upstream server/add-on in a supported isolated Blender runtime for observed native scene creation and editing.",
+      "title": "Qualify official Blender MCP application control"
+    },
+    {
+      "acceptance": [
+        "Model/tool/runtime, input, feedback, assets, budget and view identities are committed before attempts.",
+        "Every success and failure is retained; views and edits do not inflate independent sample counts.",
+        "Semantic and spatial assessment has separate human/judge calibration evidence.",
+        "Independent replay is obtained before claiming E4."
+      ],
+      "blocker": "No operational model campaign or calibrated 3D evaluation has been executed; existing foundation assurance work retains its owners.",
+      "evidence": [
+        "benchmark/experiments/four-stage-v1.json",
+        "docs/four-stage-programme.md"
+      ],
+      "evidence_level": "E0",
+      "id": "T21-P2-W02",
+      "phase": "P2",
+      "status": "planned",
+      "summary": "Retain real model attempts and repeated edits under a prespecified policy before comparative or independently reproduced claims.",
+      "title": "Run a locked operational pilot and calibrate spatial assessment"
+    }
+  ]
 }

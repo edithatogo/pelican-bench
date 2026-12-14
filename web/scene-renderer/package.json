@@ -1,0 +1,19 @@
+{
+  "name": "@pelicanbench/scene-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Trusted reference fixtures and frozen GLB multiview rendering for PelicanBench.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test.mjs",
+    "smoke": "node cli.mjs smoke --out ../../artifacts/scene-renderer-smoke"
+  },
+  "dependencies": {
+    "gltf-validator": "2.0.0-dev.3.10",
+    "playwright": "1.66.0",
+    "three": "0.187.0"
+  }
+}

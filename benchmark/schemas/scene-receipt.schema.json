@@ -1,0 +1,208 @@
+{
+  "additionalProperties": false,
+  "description": "Integrity result; attempt_status independently records success or failure.",
+  "properties": {
+    "application_qualified": {
+      "const": false,
+      "default": false,
+      "title": "Application Qualified",
+      "type": "boolean"
+    },
+    "artifact_manifest_hash": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Artifact Manifest Hash"
+    },
+    "attempt_error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Attempt Error"
+    },
+    "attempt_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Attempt Id"
+    },
+    "attempt_status": {
+      "enum": [
+        "success",
+        "failed",
+        "unreadable"
+      ],
+      "title": "Attempt Status",
+      "type": "string"
+    },
+    "condition_id": {
+      "anyOf": [
+        {
+          "enum": [
+            "threejs-code",
+            "blender-app",
+            "blender-bpy-reference"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Condition Id"
+    },
+    "empirical_claim_permitted": {
+      "const": false,
+      "default": false,
+      "title": "Empirical Claim Permitted",
+      "type": "boolean"
+    },
+    "errors": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Errors",
+      "type": "array"
+    },
+    "evidence_kind": {
+      "anyOf": [
+        {
+          "enum": [
+            "reference-fixture",
+            "model-attempt"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Evidence Kind"
+    },
+    "evidence_level": {
+      "enum": [
+        "E0",
+        "E2"
+      ],
+      "title": "Evidence Level",
+      "type": "string"
+    },
+    "experiment_id": {
+      "const": "pelican-four-stage/0.1",
+      "default": "pelican-four-stage/0.1",
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "glb_diagnostics": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "title": "Glb Diagnostics",
+      "type": "object"
+    },
+    "receipt_id": {
+      "title": "Receipt Id",
+      "type": "string"
+    },
+    "runtime_hash": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Runtime Hash"
+    },
+    "schema_version": {
+      "const": "0.1.0",
+      "default": "0.1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "submission_hash": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Submission Hash"
+    },
+    "valid": {
+      "description": "Attempt-record and bundle integrity only; a failed attempt can be valid.",
+      "title": "Valid",
+      "type": "boolean"
+    },
+    "validator_authenticity_verified": {
+      "const": false,
+      "default": false,
+      "title": "Validator Authenticity Verified",
+      "type": "boolean"
+    },
+    "validator_report_status": {
+      "enum": [
+        "not-provided",
+        "not-checked",
+        "reported-pass",
+        "reported-fail",
+        "invalid"
+      ],
+      "title": "Validator Report Status",
+      "type": "string"
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "receipt_id",
+    "submission_hash",
+    "runtime_hash",
+    "artifact_manifest_hash",
+    "condition_id",
+    "attempt_id",
+    "attempt_status",
+    "evidence_kind",
+    "attempt_error",
+    "valid",
+    "validator_report_status",
+    "evidence_level"
+  ],
+  "title": "SceneReceipt",
+  "type": "object"
+}

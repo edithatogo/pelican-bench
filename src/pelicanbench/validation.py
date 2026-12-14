@@ -40,6 +40,7 @@ from .registry import (
     runtime_profile_for_model,
 )
 from .release_records import ReleasePackageReceipt
+from .scenes import SceneReceipt, SceneSubmission
 from .semantic import EmpiricalCalibrationReceipt
 from .taskgen import load_grammar, task_set_commitment
 from .workgraph import build_issue_manifest, track_metadata_paths
@@ -148,6 +149,8 @@ SCHEMA_MODELS = {
     "publication-bundle-manifest.schema.json": PublicationBundleManifest,
     "release-package-receipt.schema.json": ReleasePackageReceipt,
     "ontology-interoperability-profile.schema.json": OntologyInteroperabilityProfile,
+    "scene-submission.schema.json": SceneSubmission,
+    "scene-receipt.schema.json": SceneReceipt,
 }
 ALLOWED_PHASE_STATUS = {"complete", "partial", "blocked", "planned", "reopened"}
 ALLOWED_BLOCKER_STATUS = ALLOWED_PHASE_STATUS
