@@ -1,0 +1,1115 @@
+{
+  "application_qualified": false,
+  "capture_replays": [
+    {
+      "comparisons": [
+        {
+          "original_sha256": "sha256:eb8e97803f7f742a0cfa12c7f7d3eaf0e0402b9025747d5585932a1a056cb377",
+          "path": "view-045.png",
+          "replay_sha256": "sha256:eb8e97803f7f742a0cfa12c7f7d3eaf0e0402b9025747d5585932a1a056cb377"
+        },
+        {
+          "original_sha256": "sha256:46387a29ac31b72f6bb827eadb7791af7bb3b389cbb41a1a684eb26f88486753",
+          "path": "view-135.png",
+          "replay_sha256": "sha256:46387a29ac31b72f6bb827eadb7791af7bb3b389cbb41a1a684eb26f88486753"
+        },
+        {
+          "original_sha256": "sha256:20c0aa8157e1e13f273ab90179d5b4abf767197d827f9d99201cb586f807d925",
+          "path": "view-225.png",
+          "replay_sha256": "sha256:20c0aa8157e1e13f273ab90179d5b4abf767197d827f9d99201cb586f807d925"
+        },
+        {
+          "original_sha256": "sha256:b2c4db6b85e249e150e9172b875bbcb4cfd4f788d37fb3c306e82e2c190ee598",
+          "path": "view-315.png",
+          "replay_sha256": "sha256:b2c4db6b85e249e150e9172b875bbcb4cfd4f788d37fb3c306e82e2c190ee598"
+        },
+        {
+          "original_sha256": "sha256:8f5bc750ad16f6e654f22223c47e753b041664c76bef2f581f7dd732fd35e3d9",
+          "path": "frames/frame-0000.png",
+          "replay_sha256": "sha256:8f5bc750ad16f6e654f22223c47e753b041664c76bef2f581f7dd732fd35e3d9"
+        },
+        {
+          "original_sha256": "sha256:73a523bc50dff46e9bfff33e60ce6979d571c56b348de2b868416580a2bea2e4",
+          "path": "frames/frame-0001.png",
+          "replay_sha256": "sha256:73a523bc50dff46e9bfff33e60ce6979d571c56b348de2b868416580a2bea2e4"
+        },
+        {
+          "original_sha256": "sha256:18e71b149631ad7ae69ef8798a1249720fd7bb56d524b03fd377229b176d7899",
+          "path": "frames/frame-0002.png",
+          "replay_sha256": "sha256:18e71b149631ad7ae69ef8798a1249720fd7bb56d524b03fd377229b176d7899"
+        },
+        {
+          "original_sha256": "sha256:2b3c90e2273f0df9fcccc4d321b0ffa36c01e65bab420e22f750791b9c3031c3",
+          "path": "frames/frame-0003.png",
+          "replay_sha256": "sha256:2b3c90e2273f0df9fcccc4d321b0ffa36c01e65bab420e22f750791b9c3031c3"
+        },
+        {
+          "original_sha256": "sha256:b675ff32c00041263c2cef07923f0d4526f7e8cc7d7d0b18e57d91c9ad6568af",
+          "path": "frames/frame-0004.png",
+          "replay_sha256": "sha256:b675ff32c00041263c2cef07923f0d4526f7e8cc7d7d0b18e57d91c9ad6568af"
+        },
+        {
+          "original_sha256": "sha256:69a5f84e7d4bafb237689aff2e66377944e5aacce591de2f27a7b9a9df2c40eb",
+          "path": "frames/frame-0005.png",
+          "replay_sha256": "sha256:69a5f84e7d4bafb237689aff2e66377944e5aacce591de2f27a7b9a9df2c40eb"
+        },
+        {
+          "original_sha256": "sha256:233e4b019627b60e593369829cb2cc206612d6dc3ba3b0ca85607393aa5ea690",
+          "path": "frames/frame-0006.png",
+          "replay_sha256": "sha256:233e4b019627b60e593369829cb2cc206612d6dc3ba3b0ca85607393aa5ea690"
+        },
+        {
+          "original_sha256": "sha256:dac09366ac0faff33e9d03d9ed23c2010ce417e6ec6a6f5bea7027226c7c425e",
+          "path": "frames/frame-0007.png",
+          "replay_sha256": "sha256:dac09366ac0faff33e9d03d9ed23c2010ce417e6ec6a6f5bea7027226c7c425e"
+        },
+        {
+          "original_sha256": "sha256:22b66481ff497c161b0e63df8c70c283f4e86144bd72e84d0954f7b81ea99191",
+          "path": "frames/frame-0008.png",
+          "replay_sha256": "sha256:22b66481ff497c161b0e63df8c70c283f4e86144bd72e84d0954f7b81ea99191"
+        },
+        {
+          "original_sha256": "sha256:a16853052e05521dbf7877ab22a7058aca4d25cf33c7c67dca898375c08c64e2",
+          "path": "frames/frame-0009.png",
+          "replay_sha256": "sha256:a16853052e05521dbf7877ab22a7058aca4d25cf33c7c67dca898375c08c64e2"
+        },
+        {
+          "original_sha256": "sha256:3705db77f543aef3a19e4b42e90ec41a62d01f5600f0e1cdf599c3eebbe6aa00",
+          "path": "frames/frame-0010.png",
+          "replay_sha256": "sha256:3705db77f543aef3a19e4b42e90ec41a62d01f5600f0e1cdf599c3eebbe6aa00"
+        },
+        {
+          "original_sha256": "sha256:8cb7f512dd98e4658c3fcd6f80869add0672cefda7b5b580d3bc63a0e0f3a476",
+          "path": "frames/frame-0011.png",
+          "replay_sha256": "sha256:8cb7f512dd98e4658c3fcd6f80869add0672cefda7b5b580d3bc63a0e0f3a476"
+        },
+        {
+          "original_sha256": "sha256:863c13896401d43fa81413cd306b5e8b395f62667b88fc71609d7a3b6af1c4b7",
+          "path": "frames/frame-0012.png",
+          "replay_sha256": "sha256:863c13896401d43fa81413cd306b5e8b395f62667b88fc71609d7a3b6af1c4b7"
+        },
+        {
+          "original_sha256": "sha256:268405cdef0f02f5bf2c022ec04b3dbb7848bbb1cbe903351f65bad20e635e5d",
+          "path": "frames/frame-0013.png",
+          "replay_sha256": "sha256:268405cdef0f02f5bf2c022ec04b3dbb7848bbb1cbe903351f65bad20e635e5d"
+        },
+        {
+          "original_sha256": "sha256:7858040b67fbb1d4186366da23ec9f9c1a4ef35013bb4c641f02f69c70b83c2f",
+          "path": "frames/frame-0014.png",
+          "replay_sha256": "sha256:7858040b67fbb1d4186366da23ec9f9c1a4ef35013bb4c641f02f69c70b83c2f"
+        },
+        {
+          "original_sha256": "sha256:ecd346b0e8c4dc89cd144a58c11d33c57d93db1b0bc83e77d2650d7b0f408e64",
+          "path": "frames/frame-0015.png",
+          "replay_sha256": "sha256:ecd346b0e8c4dc89cd144a58c11d33c57d93db1b0bc83e77d2650d7b0f408e64"
+        },
+        {
+          "original_sha256": "sha256:5e36e04af85c7e6f598061d94f962a4861a84df73bc50fe968c0df334e37cf91",
+          "path": "frames/frame-0016.png",
+          "replay_sha256": "sha256:5e36e04af85c7e6f598061d94f962a4861a84df73bc50fe968c0df334e37cf91"
+        },
+        {
+          "original_sha256": "sha256:99f26c43c4a29e6294329e0d77e705a0800f15e2717620cf0b73caa151b6057e",
+          "path": "frames/frame-0017.png",
+          "replay_sha256": "sha256:99f26c43c4a29e6294329e0d77e705a0800f15e2717620cf0b73caa151b6057e"
+        },
+        {
+          "original_sha256": "sha256:0f1ee5428085630b3c8739b1bee18f2ec6bc302fe3ce90c627e5fe2ca41aae27",
+          "path": "frames/frame-0018.png",
+          "replay_sha256": "sha256:0f1ee5428085630b3c8739b1bee18f2ec6bc302fe3ce90c627e5fe2ca41aae27"
+        },
+        {
+          "original_sha256": "sha256:2a4f3dc4e90e7ef1bad5b32574cc4fc5ebd1be596f4450bf903954214ee2fe3c",
+          "path": "frames/frame-0019.png",
+          "replay_sha256": "sha256:2a4f3dc4e90e7ef1bad5b32574cc4fc5ebd1be596f4450bf903954214ee2fe3c"
+        },
+        {
+          "original_sha256": "sha256:f3fe047f8a7e96461bca3c273008bc7a836eb57d7675422a686064a91f7d840c",
+          "path": "frames/frame-0020.png",
+          "replay_sha256": "sha256:f3fe047f8a7e96461bca3c273008bc7a836eb57d7675422a686064a91f7d840c"
+        },
+        {
+          "original_sha256": "sha256:d12dd1cf36c3824d7979afcc0c1830f6a6dacdee248ab48ff17a77562e0eda23",
+          "path": "frames/frame-0021.png",
+          "replay_sha256": "sha256:d12dd1cf36c3824d7979afcc0c1830f6a6dacdee248ab48ff17a77562e0eda23"
+        },
+        {
+          "original_sha256": "sha256:b274f7dc64f43ed0f17a5a0c7bb1d2d69804f62ac518746278d359fdf83cb7aa",
+          "path": "frames/frame-0022.png",
+          "replay_sha256": "sha256:b274f7dc64f43ed0f17a5a0c7bb1d2d69804f62ac518746278d359fdf83cb7aa"
+        },
+        {
+          "original_sha256": "sha256:3fef7c0763db8beac6639cbffdbe372e26d791173a4b536000ee9cb6bfbc59a0",
+          "path": "frames/frame-0023.png",
+          "replay_sha256": "sha256:3fef7c0763db8beac6639cbffdbe372e26d791173a4b536000ee9cb6bfbc59a0"
+        },
+        {
+          "original_sha256": "sha256:eb8e97803f7f742a0cfa12c7f7d3eaf0e0402b9025747d5585932a1a056cb377",
+          "path": "frames/frame-0024.png",
+          "replay_sha256": "sha256:eb8e97803f7f742a0cfa12c7f7d3eaf0e0402b9025747d5585932a1a056cb377"
+        },
+        {
+          "original_sha256": "sha256:076592f5ad702e77fd012cb87ed69a074b54a43441cc5b150b71dd7459c96312",
+          "path": "frames/frame-0025.png",
+          "replay_sha256": "sha256:076592f5ad702e77fd012cb87ed69a074b54a43441cc5b150b71dd7459c96312"
+        },
+        {
+          "original_sha256": "sha256:eceb345e8ea2e13937c3ee02d812bf2bfc74c73b4b9c71c8f3636a0628b9310a",
+          "path": "frames/frame-0026.png",
+          "replay_sha256": "sha256:eceb345e8ea2e13937c3ee02d812bf2bfc74c73b4b9c71c8f3636a0628b9310a"
+        },
+        {
+          "original_sha256": "sha256:736582f0af9f803ccaa5eb84d914f576a2c0b14233c8e54138c9cfba54b15d39",
+          "path": "frames/frame-0027.png",
+          "replay_sha256": "sha256:736582f0af9f803ccaa5eb84d914f576a2c0b14233c8e54138c9cfba54b15d39"
+        },
+        {
+          "original_sha256": "sha256:487fbeb4272098bbcb977f7bd867ecf4488eed66a6e7e106b4969454a8941dd1",
+          "path": "frames/frame-0028.png",
+          "replay_sha256": "sha256:487fbeb4272098bbcb977f7bd867ecf4488eed66a6e7e106b4969454a8941dd1"
+        },
+        {
+          "original_sha256": "sha256:abe4a85c14fccc6c277b0feac9c180349e260a21ac18cab60e7d4338f30e0c3e",
+          "path": "frames/frame-0029.png",
+          "replay_sha256": "sha256:abe4a85c14fccc6c277b0feac9c180349e260a21ac18cab60e7d4338f30e0c3e"
+        },
+        {
+          "original_sha256": "sha256:c0956579da6f4e8f3d03f55027cb35f84c29df2ee2325735520f4d953f84ae7b",
+          "path": "frames/frame-0030.png",
+          "replay_sha256": "sha256:c0956579da6f4e8f3d03f55027cb35f84c29df2ee2325735520f4d953f84ae7b"
+        },
+        {
+          "original_sha256": "sha256:1b3eb488c41864db5161f4b0817c1948a038cb54ea6c38a5e342fbc1cb88a4f4",
+          "path": "frames/frame-0031.png",
+          "replay_sha256": "sha256:1b3eb488c41864db5161f4b0817c1948a038cb54ea6c38a5e342fbc1cb88a4f4"
+        },
+        {
+          "original_sha256": "sha256:9654792ee37aa5d14fdfeb89709fe22c07ed95ccefb6469b5307f06da219ca47",
+          "path": "frames/frame-0032.png",
+          "replay_sha256": "sha256:9654792ee37aa5d14fdfeb89709fe22c07ed95ccefb6469b5307f06da219ca47"
+        },
+        {
+          "original_sha256": "sha256:96ae24dfabadce7d237b6abc9201fd73b95672dfd70f5b4c8ec14778df4bdcb4",
+          "path": "frames/frame-0033.png",
+          "replay_sha256": "sha256:96ae24dfabadce7d237b6abc9201fd73b95672dfd70f5b4c8ec14778df4bdcb4"
+        },
+        {
+          "original_sha256": "sha256:e32d8ef136143edca61e03bee8366ae90e38fbfc12cac7d09b28a48972efd728",
+          "path": "frames/frame-0034.png",
+          "replay_sha256": "sha256:e32d8ef136143edca61e03bee8366ae90e38fbfc12cac7d09b28a48972efd728"
+        },
+        {
+          "original_sha256": "sha256:0d52c36d2d154422bbd66d7ff5a6f3132f361940d226f4798d597824aeb0eb06",
+          "path": "frames/frame-0035.png",
+          "replay_sha256": "sha256:0d52c36d2d154422bbd66d7ff5a6f3132f361940d226f4798d597824aeb0eb06"
+        },
+        {
+          "original_sha256": "sha256:22f30873eb09bc3842bd7490f21a2533f6c4d78d8713d4fde9ffbef4a6292401",
+          "path": "frames/frame-0036.png",
+          "replay_sha256": "sha256:22f30873eb09bc3842bd7490f21a2533f6c4d78d8713d4fde9ffbef4a6292401"
+        },
+        {
+          "original_sha256": "sha256:e153b7d15f428f5262041955d1f6fc0c451de42864574fb8b3fe332292809b16",
+          "path": "frames/frame-0037.png",
+          "replay_sha256": "sha256:e153b7d15f428f5262041955d1f6fc0c451de42864574fb8b3fe332292809b16"
+        },
+        {
+          "original_sha256": "sha256:254d0027fe23596ec3cd3c9d762cd3366781027f7d65dd2dc70772d9095ac1e0",
+          "path": "frames/frame-0038.png",
+          "replay_sha256": "sha256:254d0027fe23596ec3cd3c9d762cd3366781027f7d65dd2dc70772d9095ac1e0"
+        },
+        {
+          "original_sha256": "sha256:621e21f7a6ef801f501cd9057f10e45ed0c91f3e978c83c0b9a301a953d97b7e",
+          "path": "frames/frame-0039.png",
+          "replay_sha256": "sha256:621e21f7a6ef801f501cd9057f10e45ed0c91f3e978c83c0b9a301a953d97b7e"
+        },
+        {
+          "original_sha256": "sha256:729921ab9f54ebbf300b03bcb12ca7f6cb21c5ebb0d8e2494841ae048b19c677",
+          "path": "frames/frame-0040.png",
+          "replay_sha256": "sha256:729921ab9f54ebbf300b03bcb12ca7f6cb21c5ebb0d8e2494841ae048b19c677"
+        },
+        {
+          "original_sha256": "sha256:4fa70537ec3ee8a8f4a1b30cf31b2e50908bbcacd259699ce8af91243da5f6de",
+          "path": "frames/frame-0041.png",
+          "replay_sha256": "sha256:4fa70537ec3ee8a8f4a1b30cf31b2e50908bbcacd259699ce8af91243da5f6de"
+        },
+        {
+          "original_sha256": "sha256:f9ef94abef47f031ed6a77fa0676de79d2125230f285d85ce8cf4943c0eda108",
+          "path": "frames/frame-0042.png",
+          "replay_sha256": "sha256:f9ef94abef47f031ed6a77fa0676de79d2125230f285d85ce8cf4943c0eda108"
+        },
+        {
+          "original_sha256": "sha256:fa23ad8ee5c0032cf1ac59ba11fdc7d7a96d66a7f6d41bd260c7c2306816914a",
+          "path": "frames/frame-0043.png",
+          "replay_sha256": "sha256:fa23ad8ee5c0032cf1ac59ba11fdc7d7a96d66a7f6d41bd260c7c2306816914a"
+        },
+        {
+          "original_sha256": "sha256:6c248ed09a94d30f578fa5bf78d6938815a416011b143813e874a43b33eda2ae",
+          "path": "frames/frame-0044.png",
+          "replay_sha256": "sha256:6c248ed09a94d30f578fa5bf78d6938815a416011b143813e874a43b33eda2ae"
+        },
+        {
+          "original_sha256": "sha256:38eca952135287d271b2077bb603ba489895f6511d69904203cffb6efb94de74",
+          "path": "frames/frame-0045.png",
+          "replay_sha256": "sha256:38eca952135287d271b2077bb603ba489895f6511d69904203cffb6efb94de74"
+        },
+        {
+          "original_sha256": "sha256:08ccf6fab71b73cf5fd9d67bf20f690c7d6d7502ef0a60dee50c533c9d5723be",
+          "path": "frames/frame-0046.png",
+          "replay_sha256": "sha256:08ccf6fab71b73cf5fd9d67bf20f690c7d6d7502ef0a60dee50c533c9d5723be"
+        },
+        {
+          "original_sha256": "sha256:88f1c297594d123361dbc8dc6801cabf32aea4be9fae6ec373fa4ba73d96b22d",
+          "path": "frames/frame-0047.png",
+          "replay_sha256": "sha256:88f1c297594d123361dbc8dc6801cabf32aea4be9fae6ec373fa4ba73d96b22d"
+        },
+        {
+          "original_sha256": "sha256:c1a22b984fdb6ba275ca9d6f8e7911afffc19c52d58a6752dc3c170dd8de5638",
+          "path": "video.mp4",
+          "replay_sha256": "sha256:c1a22b984fdb6ba275ca9d6f8e7911afffc19c52d58a6752dc3c170dd8de5638"
+        }
+      ],
+      "passed": true,
+      "producer": "threejs",
+      "same_runtime_only": true,
+      "scenario_id": "beach-footpath"
+    },
+    {
+      "comparisons": [
+        {
+          "original_sha256": "sha256:34e9aa6eff89efc1e0a3ee0f8f61dd23c2399a7f75b867b20722c6e219b832fe",
+          "path": "view-045.png",
+          "replay_sha256": "sha256:34e9aa6eff89efc1e0a3ee0f8f61dd23c2399a7f75b867b20722c6e219b832fe"
+        },
+        {
+          "original_sha256": "sha256:eea115362c5fe43e1c14a1a07bbaea8c623801010b8b046c89a50f8b093e1df1",
+          "path": "view-135.png",
+          "replay_sha256": "sha256:eea115362c5fe43e1c14a1a07bbaea8c623801010b8b046c89a50f8b093e1df1"
+        },
+        {
+          "original_sha256": "sha256:b2452dc397de0d8310c8b55ca3eea8f68c49d5f8130bf617434547b1cba3ebc8",
+          "path": "view-225.png",
+          "replay_sha256": "sha256:b2452dc397de0d8310c8b55ca3eea8f68c49d5f8130bf617434547b1cba3ebc8"
+        },
+        {
+          "original_sha256": "sha256:817836f50d41e2d42d3a85e204e1fbcbda699a4f1ce1b3fa0adaee2c2fe613bd",
+          "path": "view-315.png",
+          "replay_sha256": "sha256:817836f50d41e2d42d3a85e204e1fbcbda699a4f1ce1b3fa0adaee2c2fe613bd"
+        },
+        {
+          "original_sha256": "sha256:369edb8941c7be0c705dcf0a64ca9ba507c2578f0af2db0c3395ed862820d37f",
+          "path": "frames/frame-0000.png",
+          "replay_sha256": "sha256:369edb8941c7be0c705dcf0a64ca9ba507c2578f0af2db0c3395ed862820d37f"
+        },
+        {
+          "original_sha256": "sha256:b9d24083c7d5e4623c9b283155dfb64853ed12b0a1352045d7d05c714834d00e",
+          "path": "frames/frame-0001.png",
+          "replay_sha256": "sha256:b9d24083c7d5e4623c9b283155dfb64853ed12b0a1352045d7d05c714834d00e"
+        },
+        {
+          "original_sha256": "sha256:914e9319f7851e5b92613a7944aa0417c9f684993445b58805f1d3a52cdd180f",
+          "path": "frames/frame-0002.png",
+          "replay_sha256": "sha256:914e9319f7851e5b92613a7944aa0417c9f684993445b58805f1d3a52cdd180f"
+        },
+        {
+          "original_sha256": "sha256:2b20e590613b777fffbcd0857efcee20baa0e42f646e1283d2b4b6e0e1790e74",
+          "path": "frames/frame-0003.png",
+          "replay_sha256": "sha256:2b20e590613b777fffbcd0857efcee20baa0e42f646e1283d2b4b6e0e1790e74"
+        },
+        {
+          "original_sha256": "sha256:97da4198f9a64a76cc45f7df41e0ab913a5093afe29e93d9157c160ed70bc429",
+          "path": "frames/frame-0004.png",
+          "replay_sha256": "sha256:97da4198f9a64a76cc45f7df41e0ab913a5093afe29e93d9157c160ed70bc429"
+        },
+        {
+          "original_sha256": "sha256:5c9156c766ef3b6140d917a1c87970aa0e80619cae7ee3ba39c5a0f83057d2ee",
+          "path": "frames/frame-0005.png",
+          "replay_sha256": "sha256:5c9156c766ef3b6140d917a1c87970aa0e80619cae7ee3ba39c5a0f83057d2ee"
+        },
+        {
+          "original_sha256": "sha256:dd221acf62609288c373089c9ba7d3998f44f97892491470d81bc6f6a30991d4",
+          "path": "frames/frame-0006.png",
+          "replay_sha256": "sha256:dd221acf62609288c373089c9ba7d3998f44f97892491470d81bc6f6a30991d4"
+        },
+        {
+          "original_sha256": "sha256:c694f76d04b3f6d67e57f6f049012a31d8b6ea40812303c65f6f3089f2a27fe1",
+          "path": "frames/frame-0007.png",
+          "replay_sha256": "sha256:c694f76d04b3f6d67e57f6f049012a31d8b6ea40812303c65f6f3089f2a27fe1"
+        },
+        {
+          "original_sha256": "sha256:95382d8981407bc25149189d024cc701be7e19f12c4d39bc36637b7c0fb13542",
+          "path": "frames/frame-0008.png",
+          "replay_sha256": "sha256:95382d8981407bc25149189d024cc701be7e19f12c4d39bc36637b7c0fb13542"
+        },
+        {
+          "original_sha256": "sha256:aa8033338216af28fd6e763b7dcdaa0c8696435e812207b4fda4fcd9306eeb6c",
+          "path": "frames/frame-0009.png",
+          "replay_sha256": "sha256:aa8033338216af28fd6e763b7dcdaa0c8696435e812207b4fda4fcd9306eeb6c"
+        },
+        {
+          "original_sha256": "sha256:ae90580e673262cf454a962b1808e173cdc6a7081eada98b71fca617d5c80c50",
+          "path": "frames/frame-0010.png",
+          "replay_sha256": "sha256:ae90580e673262cf454a962b1808e173cdc6a7081eada98b71fca617d5c80c50"
+        },
+        {
+          "original_sha256": "sha256:ae8ba806a3ef9803025274eea857e9ef4f39966b9abaeb323dfb7e370ee32878",
+          "path": "frames/frame-0011.png",
+          "replay_sha256": "sha256:ae8ba806a3ef9803025274eea857e9ef4f39966b9abaeb323dfb7e370ee32878"
+        },
+        {
+          "original_sha256": "sha256:a8f88c46849d9ce5ec0ac2000220bfef17a21e10ffc3f8c96133b914b0e533ab",
+          "path": "frames/frame-0012.png",
+          "replay_sha256": "sha256:a8f88c46849d9ce5ec0ac2000220bfef17a21e10ffc3f8c96133b914b0e533ab"
+        },
+        {
+          "original_sha256": "sha256:f0244568e382c6a94489b3e46f5daaf1048d3850faec076aae7e80a0014710a0",
+          "path": "frames/frame-0013.png",
+          "replay_sha256": "sha256:f0244568e382c6a94489b3e46f5daaf1048d3850faec076aae7e80a0014710a0"
+        },
+        {
+          "original_sha256": "sha256:e5fac2ef594f931a4774072cf5fe30fcded4add06311da3cdafab50f199800b4",
+          "path": "frames/frame-0014.png",
+          "replay_sha256": "sha256:e5fac2ef594f931a4774072cf5fe30fcded4add06311da3cdafab50f199800b4"
+        },
+        {
+          "original_sha256": "sha256:9bf55250153169ed3bc1c708b15e8d1f66e6050af1273aaa5c43e5432f36a9fd",
+          "path": "frames/frame-0015.png",
+          "replay_sha256": "sha256:9bf55250153169ed3bc1c708b15e8d1f66e6050af1273aaa5c43e5432f36a9fd"
+        },
+        {
+          "original_sha256": "sha256:9e6d83c5d716999e912797aaab4a0990c3cffc944fc04ef54febb4bf149b8908",
+          "path": "frames/frame-0016.png",
+          "replay_sha256": "sha256:9e6d83c5d716999e912797aaab4a0990c3cffc944fc04ef54febb4bf149b8908"
+        },
+        {
+          "original_sha256": "sha256:9a323b6d1deeffa14302ea73889d97c1475fe071693730bb1dc27f8aa781f781",
+          "path": "frames/frame-0017.png",
+          "replay_sha256": "sha256:9a323b6d1deeffa14302ea73889d97c1475fe071693730bb1dc27f8aa781f781"
+        },
+        {
+          "original_sha256": "sha256:73afba376ce01c39a7fc90355c871dc64f7085c8ecbc71aa42df05a9a151c770",
+          "path": "frames/frame-0018.png",
+          "replay_sha256": "sha256:73afba376ce01c39a7fc90355c871dc64f7085c8ecbc71aa42df05a9a151c770"
+        },
+        {
+          "original_sha256": "sha256:2c3025c5b98fd886364624eb084c7c7a0531190c543a2ba46fdc80e0c6fe5303",
+          "path": "frames/frame-0019.png",
+          "replay_sha256": "sha256:2c3025c5b98fd886364624eb084c7c7a0531190c543a2ba46fdc80e0c6fe5303"
+        },
+        {
+          "original_sha256": "sha256:00a6b57be2e6965787449c6ef905f5a2dc27b273ad2c65bb9fb59589ccb4f3c5",
+          "path": "frames/frame-0020.png",
+          "replay_sha256": "sha256:00a6b57be2e6965787449c6ef905f5a2dc27b273ad2c65bb9fb59589ccb4f3c5"
+        },
+        {
+          "original_sha256": "sha256:1cbd1136e96a5517def67f6f13edea1c387f0b074a866c1aafb28d66d1251cfb",
+          "path": "frames/frame-0021.png",
+          "replay_sha256": "sha256:1cbd1136e96a5517def67f6f13edea1c387f0b074a866c1aafb28d66d1251cfb"
+        },
+        {
+          "original_sha256": "sha256:7c419346a605a879190d434a9d5825c9c39191e3ca5a275a17cdc4d2bd47e9bc",
+          "path": "frames/frame-0022.png",
+          "replay_sha256": "sha256:7c419346a605a879190d434a9d5825c9c39191e3ca5a275a17cdc4d2bd47e9bc"
+        },
+        {
+          "original_sha256": "sha256:8337b272a3cd8b5d7c3b59a097190d5e69a6cecd0f4810413a099c271200960d",
+          "path": "frames/frame-0023.png",
+          "replay_sha256": "sha256:8337b272a3cd8b5d7c3b59a097190d5e69a6cecd0f4810413a099c271200960d"
+        },
+        {
+          "original_sha256": "sha256:34e9aa6eff89efc1e0a3ee0f8f61dd23c2399a7f75b867b20722c6e219b832fe",
+          "path": "frames/frame-0024.png",
+          "replay_sha256": "sha256:34e9aa6eff89efc1e0a3ee0f8f61dd23c2399a7f75b867b20722c6e219b832fe"
+        },
+        {
+          "original_sha256": "sha256:a46d92bfc8ada0ab4d58cbf948d511fc478afbe2f3463de1d7728abb06d65b6f",
+          "path": "frames/frame-0025.png",
+          "replay_sha256": "sha256:a46d92bfc8ada0ab4d58cbf948d511fc478afbe2f3463de1d7728abb06d65b6f"
+        },
+        {
+          "original_sha256": "sha256:609bb399c4012d6c6b39bdbfee05e017155b54eebf920447754178d177121cce",
+          "path": "frames/frame-0026.png",
+          "replay_sha256": "sha256:609bb399c4012d6c6b39bdbfee05e017155b54eebf920447754178d177121cce"
+        },
+        {
+          "original_sha256": "sha256:392bda1e3c7548f7ee24e0edc31e08cf4aa350ff6d4565a578cab15bc1a977f9",
+          "path": "frames/frame-0027.png",
+          "replay_sha256": "sha256:392bda1e3c7548f7ee24e0edc31e08cf4aa350ff6d4565a578cab15bc1a977f9"
+        },
+        {
+          "original_sha256": "sha256:2964b7009dd66d29d9876a1d3081603c037649521421dd428a18492c4c5987ac",
+          "path": "frames/frame-0028.png",
+          "replay_sha256": "sha256:2964b7009dd66d29d9876a1d3081603c037649521421dd428a18492c4c5987ac"
+        },
+        {
+          "original_sha256": "sha256:1122237b397ff855f3982c3950584da3dbae11105e0608e340890a7643b70bb8",
+          "path": "frames/frame-0029.png",
+          "replay_sha256": "sha256:1122237b397ff855f3982c3950584da3dbae11105e0608e340890a7643b70bb8"
+        },
+        {
+          "original_sha256": "sha256:269df42f421276c1ad7a92383775bcf391829815bc9c58792800d76b160b1844",
+          "path": "frames/frame-0030.png",
+          "replay_sha256": "sha256:269df42f421276c1ad7a92383775bcf391829815bc9c58792800d76b160b1844"
+        },
+        {
+          "original_sha256": "sha256:084b0e181a12fa7ea2ea15e44c4b2bedbd2d95d4eac64e526a85e4c6c06d4fbd",
+          "path": "frames/frame-0031.png",
+          "replay_sha256": "sha256:084b0e181a12fa7ea2ea15e44c4b2bedbd2d95d4eac64e526a85e4c6c06d4fbd"
+        },
+        {
+          "original_sha256": "sha256:895f7afd3bf3f59b252601c36265e26ce86698842161613ba43d148766680aa8",
+          "path": "frames/frame-0032.png",
+          "replay_sha256": "sha256:895f7afd3bf3f59b252601c36265e26ce86698842161613ba43d148766680aa8"
+        },
+        {
+          "original_sha256": "sha256:97d193b44917026c4ccd072fcecaf3b5bfd99ac82d2d96497094cef8133c35b6",
+          "path": "frames/frame-0033.png",
+          "replay_sha256": "sha256:97d193b44917026c4ccd072fcecaf3b5bfd99ac82d2d96497094cef8133c35b6"
+        },
+        {
+          "original_sha256": "sha256:ee4ad2b9d84ed6c0dd987f789ad94185649e7da7fd204613bcb23e71b17eaef7",
+          "path": "frames/frame-0034.png",
+          "replay_sha256": "sha256:ee4ad2b9d84ed6c0dd987f789ad94185649e7da7fd204613bcb23e71b17eaef7"
+        },
+        {
+          "original_sha256": "sha256:fdac9a1047f3ede05f2da628422680f19ebafbb6c9c7dee767fd7e06e73290bf",
+          "path": "frames/frame-0035.png",
+          "replay_sha256": "sha256:fdac9a1047f3ede05f2da628422680f19ebafbb6c9c7dee767fd7e06e73290bf"
+        },
+        {
+          "original_sha256": "sha256:af5e89e2de32833c5caed0fd8c9f1d56c0d7ab107c7c3b9cc241ce207c8cf711",
+          "path": "frames/frame-0036.png",
+          "replay_sha256": "sha256:af5e89e2de32833c5caed0fd8c9f1d56c0d7ab107c7c3b9cc241ce207c8cf711"
+        },
+        {
+          "original_sha256": "sha256:0736f30b86fced6483db7a3f9404c5a7a08550083d118b93c86698f347ac4944",
+          "path": "frames/frame-0037.png",
+          "replay_sha256": "sha256:0736f30b86fced6483db7a3f9404c5a7a08550083d118b93c86698f347ac4944"
+        },
+        {
+          "original_sha256": "sha256:37a1e0b4f2863a07a68328e4177f328dbcda6f6e5746d6bd13391a2078bf8593",
+          "path": "frames/frame-0038.png",
+          "replay_sha256": "sha256:37a1e0b4f2863a07a68328e4177f328dbcda6f6e5746d6bd13391a2078bf8593"
+        },
+        {
+          "original_sha256": "sha256:da22e34cfe3c74e268355ae6834b54dd7cd76884a1f221aa02e7a3feb4244af5",
+          "path": "frames/frame-0039.png",
+          "replay_sha256": "sha256:da22e34cfe3c74e268355ae6834b54dd7cd76884a1f221aa02e7a3feb4244af5"
+        },
+        {
+          "original_sha256": "sha256:ffae58434cf8bc56984dd024553e7836ae11de5236a4d650c5bcb260cabf7755",
+          "path": "frames/frame-0040.png",
+          "replay_sha256": "sha256:ffae58434cf8bc56984dd024553e7836ae11de5236a4d650c5bcb260cabf7755"
+        },
+        {
+          "original_sha256": "sha256:eda2c46cf05bfc0495bd55f6bff92a3be5a42d5c398cd663ada74e6ad72bf591",
+          "path": "frames/frame-0041.png",
+          "replay_sha256": "sha256:eda2c46cf05bfc0495bd55f6bff92a3be5a42d5c398cd663ada74e6ad72bf591"
+        },
+        {
+          "original_sha256": "sha256:0e16b992f8441389d000a31cd0dde75eae3426a9184436fdc37083d727c00143",
+          "path": "frames/frame-0042.png",
+          "replay_sha256": "sha256:0e16b992f8441389d000a31cd0dde75eae3426a9184436fdc37083d727c00143"
+        },
+        {
+          "original_sha256": "sha256:0017e7c7379dd22fec396651a001ad4e7adbe172468bbeac129c6017202a08f0",
+          "path": "frames/frame-0043.png",
+          "replay_sha256": "sha256:0017e7c7379dd22fec396651a001ad4e7adbe172468bbeac129c6017202a08f0"
+        },
+        {
+          "original_sha256": "sha256:e276d54a264359125cf8e40ff7576390f8afcbcc909d5b2edf8f5dbe5c539431",
+          "path": "frames/frame-0044.png",
+          "replay_sha256": "sha256:e276d54a264359125cf8e40ff7576390f8afcbcc909d5b2edf8f5dbe5c539431"
+        },
+        {
+          "original_sha256": "sha256:12b28534cfb095da2ab6e3dd5cc4a61a6d53f62b15b665c8062d61b208a1d5af",
+          "path": "frames/frame-0045.png",
+          "replay_sha256": "sha256:12b28534cfb095da2ab6e3dd5cc4a61a6d53f62b15b665c8062d61b208a1d5af"
+        },
+        {
+          "original_sha256": "sha256:21749f2c4ee0804455dcfb37feea05850e7fedc6b7fb35436b0e3bc0469ae2c7",
+          "path": "frames/frame-0046.png",
+          "replay_sha256": "sha256:21749f2c4ee0804455dcfb37feea05850e7fedc6b7fb35436b0e3bc0469ae2c7"
+        },
+        {
+          "original_sha256": "sha256:1f01a3e2a1a158fe2d08e5a6c07049c0c29b4c498c500f5f87be0b3e50cf80a1",
+          "path": "frames/frame-0047.png",
+          "replay_sha256": "sha256:1f01a3e2a1a158fe2d08e5a6c07049c0c29b4c498c500f5f87be0b3e50cf80a1"
+        },
+        {
+          "original_sha256": "sha256:5a09ba31b06ef5cd8badcfd5798adbabe5a42e37837b64e2c6dc7e8c925d2e26",
+          "path": "video.mp4",
+          "replay_sha256": "sha256:5a09ba31b06ef5cd8badcfd5798adbabe5a42e37837b64e2c6dc7e8c925d2e26"
+        }
+      ],
+      "passed": true,
+      "producer": "blender",
+      "same_runtime_only": true,
+      "scenario_id": "beach-footpath"
+    }
+  ],
+  "empirical_claim_permitted": false,
+  "evidence_kind": "reference-fixture",
+  "evidence_level": "E2",
+  "expected_bundles": 12,
+  "experiment_id": "pelican-cycling-context/0.1",
+  "passed": true,
+  "primary_model_cells_executed": 0,
+  "receipts": [
+    {
+      "animation_validator_report_status": "not-provided",
+      "application_qualified": false,
+      "artifact_manifest_hash": "sha256:3539e2780fdbcbb115e3703420f269eaaf8e9255411bfc6c65304df4b79e9175",
+      "attempt_error": null,
+      "attempt_id": "svg-beach-footpath",
+      "attempt_status": "success",
+      "condition_id": "svg-code",
+      "diagnostics": {},
+      "empirical_claim_permitted": false,
+      "errors": [],
+      "evidence_kind": "reference-fixture",
+      "evidence_level": "E2",
+      "experiment_id": "pelican-cycling-context/0.1",
+      "ffprobe_report_status": "not-provided",
+      "media_stage": "static-2d",
+      "receipt_id": "cycling-receipt:2130481385bce83277ccc357",
+      "report_authenticity_verified": false,
+      "runtime_hash": "sha256:1a70b67cde90b2df540fa2ae7c96856a37b637632b7d23b4723594ab55f135bc",
+      "scenario_id": "beach-footpath",
+      "schema_version": "0.1.0",
+      "semantic_quality_assessed": false,
+      "submission_hash": "sha256:30b1c7861028b1dab85e1abfcbdd1c4377be0c62673360225f04996d7fc2bc19",
+      "valid": true,
+      "validator_report_status": "not-provided",
+      "warnings": [
+        "Diagnostic intake only; native applications, scene semantics and physical motion were not assessed.",
+        "Khronos and ffprobe reports are artifact-bound observations with unverified execution authenticity."
+      ]
+    },
+    {
+      "animation_validator_report_status": "not-provided",
+      "application_qualified": false,
+      "artifact_manifest_hash": "sha256:c96b2d8846e814e858944396fb10e4925fa0ea0dd1483e00d9169f1d737801a4",
+      "attempt_error": null,
+      "attempt_id": "svg-velodrome",
+      "attempt_status": "success",
+      "condition_id": "svg-code",
+      "diagnostics": {},
+      "empirical_claim_permitted": false,
+      "errors": [],
+      "evidence_kind": "reference-fixture",
+      "evidence_level": "E2",
+      "experiment_id": "pelican-cycling-context/0.1",
+      "ffprobe_report_status": "not-provided",
+      "media_stage": "static-2d",
+      "receipt_id": "cycling-receipt:f14f490cec2f2e6a29576321",
+      "report_authenticity_verified": false,
+      "runtime_hash": "sha256:6a77f77243a36f986d22b8c8b0a0a6883269cbdefc8446a43e7ef3ab6fb7120d",
+      "scenario_id": "velodrome",
+      "schema_version": "0.1.0",
+      "semantic_quality_assessed": false,
+      "submission_hash": "sha256:b61432e47be1482c1df2b1f9299e285a1c3bbb339c860d3e3e8299a5cdde09fb",
+      "valid": true,
+      "validator_report_status": "not-provided",
+      "warnings": [
+        "Diagnostic intake only; native applications, scene semantics and physical motion were not assessed.",
+        "Khronos and ffprobe reports are artifact-bound observations with unverified execution authenticity."
+      ]
+    },
+    {
+      "animation_validator_report_status": "not-provided",
+      "application_qualified": false,
+      "artifact_manifest_hash": "sha256:0da8a2a80ef2fb8c12318a16c8138544be53960f8c48c96fbaf7a94e5f1e6a2a",
+      "attempt_error": null,
+      "attempt_id": "svg-enduro-world-championships",
+      "attempt_status": "success",
+      "condition_id": "svg-code",
+      "diagnostics": {},
+      "empirical_claim_permitted": false,
+      "errors": [],
+      "evidence_kind": "reference-fixture",
+      "evidence_level": "E2",
+      "experiment_id": "pelican-cycling-context/0.1",
+      "ffprobe_report_status": "not-provided",
+      "media_stage": "static-2d",
+      "receipt_id": "cycling-receipt:c78b18e2e72b080a10e3a76e",
+      "report_authenticity_verified": false,
+      "runtime_hash": "sha256:fbf4e3256cdd07638ce295e553d970558acd228c1ee8b9fb059cb842bfc87abb",
+      "scenario_id": "enduro-world-championships",
+      "schema_version": "0.1.0",
+      "semantic_quality_assessed": false,
+      "submission_hash": "sha256:23e62995e05fe0fb7cc6ab1a433a3ac04ea83d37355de62e88f4fd9be1f2b6c9",
+      "valid": true,
+      "validator_report_status": "not-provided",
+      "warnings": [
+        "Diagnostic intake only; native applications, scene semantics and physical motion were not assessed.",
+        "Khronos and ffprobe reports are artifact-bound observations with unverified execution authenticity."
+      ]
+    },
+    {
+      "animation_validator_report_status": "not-provided",
+      "application_qualified": false,
+      "artifact_manifest_hash": "sha256:a8f836bf95c718c526ab6a1551d5c9bce37b20bb051bb43ca2dcb97d445490d2",
+      "attempt_error": null,
+      "attempt_id": "svg-belgian-cobbled-classic",
+      "attempt_status": "success",
+      "condition_id": "svg-code",
+      "diagnostics": {},
+      "empirical_claim_permitted": false,
+      "errors": [],
+      "evidence_kind": "reference-fixture",
+      "evidence_level": "E2",
+      "experiment_id": "pelican-cycling-context/0.1",
+      "ffprobe_report_status": "not-provided",
+      "media_stage": "static-2d",
+      "receipt_id": "cycling-receipt:d6e55b468f3ce4512cc804e5",
+      "report_authenticity_verified": false,
+      "runtime_hash": "sha256:ada7b2b6eca3c8dbf288c70966c90b9097632945631673b3a8bd9aa97a17593e",
+      "scenario_id": "belgian-cobbled-classic",
+      "schema_version": "0.1.0",
+      "semantic_quality_assessed": false,
+      "submission_hash": "sha256:58099c1b46c47620966a05a1bbd3e389a05f2c390331d620b2fb0cdbbe6d7419",
+      "valid": true,
+      "validator_report_status": "not-provided",
+      "warnings": [
+        "Diagnostic intake only; native applications, scene semantics and physical motion were not assessed.",
+        "Khronos and ffprobe reports are artifact-bound observations with unverified execution authenticity."
+      ]
+    },
+    {
+      "animation_validator_report_status": "reported-pass",
+      "application_qualified": false,
+      "artifact_manifest_hash": "sha256:76fc8807b80cafaec1ec8bb9d768c3c848571e2d13eb14cf08e12b093c81cc8e",
+      "attempt_error": null,
+      "attempt_id": "threejs-beach-footpath",
+      "attempt_status": "success",
+      "condition_id": "threejs-video",
+      "diagnostics": {
+        "animation_glb_bytes": 511668,
+        "animation_meshes": 88,
+        "binary_bytes": 388032,
+        "duration_seconds": 4,
+        "fps": 12,
+        "frame_count": 48,
+        "json_bytes": 73132,
+        "materials": 19,
+        "meshes": 88,
+        "nodes": 91,
+        "profile": "embedded-glb/0.1",
+        "scenes": 1,
+        "video_profile": "cycling-context-video/0.1"
+      },
+      "empirical_claim_permitted": false,
+      "errors": [],
+      "evidence_kind": "reference-fixture",
+      "evidence_level": "E2",
+      "experiment_id": "pelican-cycling-context/0.1",
+      "ffprobe_report_status": "reported-pass",
+      "media_stage": "video-3d",
+      "receipt_id": "cycling-receipt:aa332a5703b7b0583acf3acb",
+      "report_authenticity_verified": false,
+      "runtime_hash": "sha256:0e927b83ded7d64edbbe7f7c6a15fbfce00153a4bc937497e16de94d4352b089",
+      "scenario_id": "beach-footpath",
+      "schema_version": "0.1.0",
+      "semantic_quality_assessed": false,
+      "submission_hash": "sha256:513eaa293c5a9f1422ff65fa36ff363865d3954af2c687e0d7cddbc29521b858",
+      "valid": true,
+      "validator_report_status": "reported-pass",
+      "warnings": [
+        "Diagnostic intake only; native applications, scene semantics and physical motion were not assessed.",
+        "Khronos and ffprobe reports are artifact-bound observations with unverified execution authenticity."
+      ]
+    },
+    {
+      "animation_validator_report_status": "reported-pass",
+      "application_qualified": false,
+      "artifact_manifest_hash": "sha256:20175b4a52a3e43c1ffcb8f6049f0032a9d5225d135dbee8ab5d6c79c5cd37a5",
+      "attempt_error": null,
+      "attempt_id": "threejs-velodrome",
+      "attempt_status": "success",
+      "condition_id": "threejs-video",
+      "diagnostics": {
+        "animation_glb_bytes": 441436,
+        "animation_meshes": 71,
+        "binary_bytes": 330048,
+        "duration_seconds": 4,
+        "fps": 12,
+        "frame_count": 48,
+        "json_bytes": 60888,
+        "materials": 17,
+        "meshes": 71,
+        "nodes": 74,
+        "profile": "embedded-glb/0.1",
+        "scenes": 1,
+        "video_profile": "cycling-context-video/0.1"
+      },
+      "empirical_claim_permitted": false,
+      "errors": [],
+      "evidence_kind": "reference-fixture",
+      "evidence_level": "E2",
+      "experiment_id": "pelican-cycling-context/0.1",
+      "ffprobe_report_status": "reported-pass",
+      "media_stage": "video-3d",
+      "receipt_id": "cycling-receipt:c011a8c0034c2b1edac8e891",
+      "report_authenticity_verified": false,
+      "runtime_hash": "sha256:281c87dcb64943333656d33b9e3b46a444ad75d1b550b7effee067d4e090bc67",
+      "scenario_id": "velodrome",
+      "schema_version": "0.1.0",
+      "semantic_quality_assessed": false,
+      "submission_hash": "sha256:f9c0001f775aa9f7cfba60cc4f2e433961922a3eada2bbf24eb3e29fc6cab3fd",
+      "valid": true,
+      "validator_report_status": "reported-pass",
+      "warnings": [
+        "Diagnostic intake only; native applications, scene semantics and physical motion were not assessed.",
+        "Khronos and ffprobe reports are artifact-bound observations with unverified execution authenticity."
+      ]
+    },
+    {
+      "animation_validator_report_status": "reported-pass",
+      "application_qualified": false,
+      "artifact_manifest_hash": "sha256:107fc4dedc57f7499603a24487993ebc315bb7c6fd99a5cf62e0fcfa18b5cc70",
+      "attempt_error": null,
+      "attempt_id": "threejs-enduro-world-championships",
+      "attempt_status": "success",
+      "condition_id": "threejs-video",
+      "diagnostics": {
+        "animation_glb_bytes": 640996,
+        "animation_meshes": 171,
+        "binary_bytes": 455076,
+        "duration_seconds": 4,
+        "fps": 12,
+        "frame_count": 48,
+        "json_bytes": 135348,
+        "materials": 24,
+        "meshes": 171,
+        "nodes": 174,
+        "profile": "embedded-glb/0.1",
+        "scenes": 1,
+        "video_profile": "cycling-context-video/0.1"
+      },
+      "empirical_claim_permitted": false,
+      "errors": [],
+      "evidence_kind": "reference-fixture",
+      "evidence_level": "E2",
+      "experiment_id": "pelican-cycling-context/0.1",
+      "ffprobe_report_status": "reported-pass",
+      "media_stage": "video-3d",
+      "receipt_id": "cycling-receipt:5fb0ccd68b5a5e27c799caa4",
+      "report_authenticity_verified": false,
+      "runtime_hash": "sha256:9aea9cc98e4802a2678750ee92bd1ffab7e021b20132cf656bcd6c77e263bf04",
+      "scenario_id": "enduro-world-championships",
+      "schema_version": "0.1.0",
+      "semantic_quality_assessed": false,
+      "submission_hash": "sha256:3061b452f8a03e9558502836d23e854ebd48cd8e0a2ffbafed1037a619544d51",
+      "valid": true,
+      "validator_report_status": "reported-pass",
+      "warnings": [
+        "Diagnostic intake only; native applications, scene semantics and physical motion were not assessed.",
+        "Khronos and ffprobe reports are artifact-bound observations with unverified execution authenticity."
+      ]
+    },
+    {
+      "animation_validator_report_status": "reported-pass",
+      "application_qualified": false,
+      "artifact_manifest_hash": "sha256:9d436ad8f9f2e645084a9c72e04f008a3d8296f2c6aa6e744bc64f457a8468c4",
+      "attempt_error": null,
+      "attempt_id": "threejs-belgian-cobbled-classic",
+      "attempt_status": "success",
+      "condition_id": "threejs-video",
+      "diagnostics": {
+        "animation_glb_bytes": 697468,
+        "animation_meshes": 248,
+        "binary_bytes": 454440,
+        "duration_seconds": 4,
+        "fps": 12,
+        "frame_count": 48,
+        "json_bytes": 192544,
+        "materials": 26,
+        "meshes": 248,
+        "nodes": 251,
+        "profile": "embedded-glb/0.1",
+        "scenes": 1,
+        "video_profile": "cycling-context-video/0.1"
+      },
+      "empirical_claim_permitted": false,
+      "errors": [],
+      "evidence_kind": "reference-fixture",
+      "evidence_level": "E2",
+      "experiment_id": "pelican-cycling-context/0.1",
+      "ffprobe_report_status": "reported-pass",
+      "media_stage": "video-3d",
+      "receipt_id": "cycling-receipt:77643fa221dc66ae50512853",
+      "report_authenticity_verified": false,
+      "runtime_hash": "sha256:bd9d977efe6fc76186342054880ddab34ed0b79d87fdca74ace16867b8b2f0a2",
+      "scenario_id": "belgian-cobbled-classic",
+      "schema_version": "0.1.0",
+      "semantic_quality_assessed": false,
+      "submission_hash": "sha256:e4ae5f3bfdf3d1dff553af2e294a4002e2603abbbebb0451e71a6a1b929b95b4",
+      "valid": true,
+      "validator_report_status": "reported-pass",
+      "warnings": [
+        "Diagnostic intake only; native applications, scene semantics and physical motion were not assessed.",
+        "Khronos and ffprobe reports are artifact-bound observations with unverified execution authenticity."
+      ]
+    },
+    {
+      "animation_validator_report_status": "reported-pass",
+      "application_qualified": false,
+      "artifact_manifest_hash": "sha256:e916ee83fa47d887d60eef1df53afe6fb0990fd43bda3c568cf29f0b7c5cafd3",
+      "attempt_error": null,
+      "attempt_id": "blender-beach-footpath",
+      "attempt_status": "success",
+      "condition_id": "blender-bpy-video-reference",
+      "diagnostics": {
+        "animation_glb_bytes": 348488,
+        "animation_meshes": 88,
+        "binary_bytes": 266640,
+        "duration_seconds": 4,
+        "fps": 12,
+        "frame_count": 48,
+        "json_bytes": 62524,
+        "materials": 18,
+        "meshes": 88,
+        "nodes": 91,
+        "profile": "embedded-glb/0.1",
+        "scenes": 1,
+        "video_profile": "cycling-context-video/0.1"
+      },
+      "empirical_claim_permitted": false,
+      "errors": [],
+      "evidence_kind": "reference-fixture",
+      "evidence_level": "E2",
+      "experiment_id": "pelican-cycling-context/0.1",
+      "ffprobe_report_status": "reported-pass",
+      "media_stage": "video-3d",
+      "receipt_id": "cycling-receipt:a19785d29d26eb0f3e9c933f",
+      "report_authenticity_verified": false,
+      "runtime_hash": "sha256:4f951b4bd2b65cb28c0fd059529c021dff70758bc5f5409142daef05785fc85c",
+      "scenario_id": "beach-footpath",
+      "schema_version": "0.1.0",
+      "semantic_quality_assessed": false,
+      "submission_hash": "sha256:d69249618d376f62b91aa3dcf0f412e64095a76f7cd69a253fd9a12f0962d6d3",
+      "valid": true,
+      "validator_report_status": "reported-pass",
+      "warnings": [
+        "Diagnostic intake only; native applications, scene semantics and physical motion were not assessed.",
+        "Khronos and ffprobe reports are artifact-bound observations with unverified execution authenticity."
+      ]
+    },
+    {
+      "animation_validator_report_status": "reported-pass",
+      "application_qualified": false,
+      "artifact_manifest_hash": "sha256:cdefc429be8fd15dd4bf2fa07deb77154b0244c07873657b09e305794bdff9ae",
+      "attempt_error": null,
+      "attempt_id": "blender-velodrome",
+      "attempt_status": "success",
+      "condition_id": "blender-bpy-video-reference",
+      "diagnostics": {
+        "animation_glb_bytes": 309116,
+        "animation_meshes": 71,
+        "binary_bytes": 238404,
+        "duration_seconds": 4,
+        "fps": 12,
+        "frame_count": 48,
+        "json_bytes": 51396,
+        "materials": 16,
+        "meshes": 71,
+        "nodes": 74,
+        "profile": "embedded-glb/0.1",
+        "scenes": 1,
+        "video_profile": "cycling-context-video/0.1"
+      },
+      "empirical_claim_permitted": false,
+      "errors": [],
+      "evidence_kind": "reference-fixture",
+      "evidence_level": "E2",
+      "experiment_id": "pelican-cycling-context/0.1",
+      "ffprobe_report_status": "reported-pass",
+      "media_stage": "video-3d",
+      "receipt_id": "cycling-receipt:638fa63cff45b5592ae4819a",
+      "report_authenticity_verified": false,
+      "runtime_hash": "sha256:840e5e58b214e4f4a1300cc875819cabfbd7031f7f870daaeb16b295d84976b4",
+      "scenario_id": "velodrome",
+      "schema_version": "0.1.0",
+      "semantic_quality_assessed": false,
+      "submission_hash": "sha256:07f4841d25357e77576012abd09ab4918eb67ab062c6c5f21ffa556f247c933e",
+      "valid": true,
+      "validator_report_status": "reported-pass",
+      "warnings": [
+        "Diagnostic intake only; native applications, scene semantics and physical motion were not assessed.",
+        "Khronos and ffprobe reports are artifact-bound observations with unverified execution authenticity."
+      ]
+    },
+    {
+      "animation_validator_report_status": "reported-pass",
+      "application_qualified": false,
+      "artifact_manifest_hash": "sha256:39a28c5779105a5d8508354452bdbed9e7932d735ccc1ef4f42ecadc81f7d83e",
+      "attempt_error": null,
+      "attempt_id": "blender-enduro-world-championships",
+      "attempt_status": "success",
+      "condition_id": "blender-bpy-video-reference",
+      "diagnostics": {
+        "animation_glb_bytes": 424192,
+        "animation_meshes": 171,
+        "binary_bytes": 305652,
+        "duration_seconds": 4,
+        "fps": 12,
+        "frame_count": 48,
+        "json_bytes": 113428,
+        "materials": 23,
+        "meshes": 171,
+        "nodes": 174,
+        "profile": "embedded-glb/0.1",
+        "scenes": 1,
+        "video_profile": "cycling-context-video/0.1"
+      },
+      "empirical_claim_permitted": false,
+      "errors": [],
+      "evidence_kind": "reference-fixture",
+      "evidence_level": "E2",
+      "experiment_id": "pelican-cycling-context/0.1",
+      "ffprobe_report_status": "reported-pass",
+      "media_stage": "video-3d",
+      "receipt_id": "cycling-receipt:720f0324b6d6f5583c0d3a3a",
+      "report_authenticity_verified": false,
+      "runtime_hash": "sha256:e3b00b106b0af15868a359fa90108b69b41c1b80436a635d751c3375d09ed2a8",
+      "scenario_id": "enduro-world-championships",
+      "schema_version": "0.1.0",
+      "semantic_quality_assessed": false,
+      "submission_hash": "sha256:4daeabdc648d4888abaeaf4e44d52c67f331f3194ec7508975bb7d607c24c872",
+      "valid": true,
+      "validator_report_status": "reported-pass",
+      "warnings": [
+        "Diagnostic intake only; native applications, scene semantics and physical motion were not assessed.",
+        "Khronos and ffprobe reports are artifact-bound observations with unverified execution authenticity."
+      ]
+    },
+    {
+      "animation_validator_report_status": "reported-pass",
+      "application_qualified": false,
+      "artifact_manifest_hash": "sha256:5ed4939f6ca0aec79667b5eba2d27873e93091d1f85f489aeb921d1c34728025",
+      "attempt_error": null,
+      "attempt_id": "blender-belgian-cobbled-classic",
+      "attempt_status": "success",
+      "condition_id": "blender-bpy-video-reference",
+      "diagnostics": {
+        "animation_glb_bytes": 490612,
+        "animation_meshes": 248,
+        "binary_bytes": 314664,
+        "duration_seconds": 4,
+        "fps": 12,
+        "frame_count": 48,
+        "json_bytes": 156636,
+        "materials": 25,
+        "meshes": 248,
+        "nodes": 251,
+        "profile": "embedded-glb/0.1",
+        "scenes": 1,
+        "video_profile": "cycling-context-video/0.1"
+      },
+      "empirical_claim_permitted": false,
+      "errors": [],
+      "evidence_kind": "reference-fixture",
+      "evidence_level": "E2",
+      "experiment_id": "pelican-cycling-context/0.1",
+      "ffprobe_report_status": "reported-pass",
+      "media_stage": "video-3d",
+      "receipt_id": "cycling-receipt:f97c21992385de7f5f8fe42c",
+      "report_authenticity_verified": false,
+      "runtime_hash": "sha256:6cbb40733f933859e79513e490251f067b505ac5c07ff3d1a24bdfa6ca56f052",
+      "scenario_id": "belgian-cobbled-classic",
+      "schema_version": "0.1.0",
+      "semantic_quality_assessed": false,
+      "submission_hash": "sha256:51b18fbf1a7c21fced98d91b207f4f789e0c2224137d9b3dad7cabb86fa8c7bc",
+      "valid": true,
+      "validator_report_status": "reported-pass",
+      "warnings": [
+        "Diagnostic intake only; native applications, scene semantics and physical motion were not assessed.",
+        "Khronos and ffprobe reports are artifact-bound observations with unverified execution authenticity."
+      ]
+    }
+  ],
+  "recorded_bundles": 12,
+  "schema_version": "0.1.0",
+  "static_views_are_linked_derivatives": true,
+  "steps": [
+    {
+      "log": "logs/svg-reference.txt",
+      "log_sha256": "sha256:bb155b0836ac0abb144ed4d8b653f0a2e7eb357863f3013a5b5aab06cfdf443a",
+      "returncode": 0,
+      "step": "svg-reference"
+    },
+    {
+      "log": "logs/threejs-reference.txt",
+      "log_sha256": "sha256:7370c437504ef229791c57545fd5da7f9f906b03008528d35bfc3cb7c7aa6325",
+      "returncode": 0,
+      "step": "threejs-reference"
+    },
+    {
+      "log": "logs/blender-reference.txt",
+      "log_sha256": "sha256:786780efcfd5ea8ea6d7fd410d2fa6128b00ef9d35540019ed801afec44882d9",
+      "returncode": 0,
+      "step": "blender-reference"
+    },
+    {
+      "log": "logs/capture-threejs-beach-footpath.txt",
+      "log_sha256": "sha256:da72de867aec06c594528f15bed0501753a957acc1d586ebf2825856f59d5f6b",
+      "returncode": 0,
+      "step": "capture-threejs-beach-footpath"
+    },
+    {
+      "log": "logs/capture-threejs-velodrome.txt",
+      "log_sha256": "sha256:950a2ce0eb5a73cba615ee6c128eb6efb2ce058f23f47639d5828926f83f0b58",
+      "returncode": 0,
+      "step": "capture-threejs-velodrome"
+    },
+    {
+      "log": "logs/capture-threejs-enduro-world-championships.txt",
+      "log_sha256": "sha256:a9294697004b1332d7b46c66cf999e607bfe8acf0b16187c006a6fd2c0a028b1",
+      "returncode": 0,
+      "step": "capture-threejs-enduro-world-championships"
+    },
+    {
+      "log": "logs/capture-threejs-belgian-cobbled-classic.txt",
+      "log_sha256": "sha256:0937ccca39fbcd849e79f44662d571b8677f792bb85dfa5ba951f7064563b223",
+      "returncode": 0,
+      "step": "capture-threejs-belgian-cobbled-classic"
+    },
+    {
+      "log": "logs/capture-blender-beach-footpath.txt",
+      "log_sha256": "sha256:702fddb726a4c930de0cccbe918cba42c43f6c74c51dd3059c1d33bcb4dd0447",
+      "returncode": 0,
+      "step": "capture-blender-beach-footpath"
+    },
+    {
+      "log": "logs/capture-blender-velodrome.txt",
+      "log_sha256": "sha256:c4cd2849a61154f21910b495799452afd5034cd02d086ae8bc3dbccdcdb8c98b",
+      "returncode": 0,
+      "step": "capture-blender-velodrome"
+    },
+    {
+      "log": "logs/capture-blender-enduro-world-championships.txt",
+      "log_sha256": "sha256:8bcaa2c1193060fe6f786f99cc1f36350a5f7be3f5b81b2308ff57569bf672b1",
+      "returncode": 0,
+      "step": "capture-blender-enduro-world-championships"
+    },
+    {
+      "log": "logs/capture-blender-belgian-cobbled-classic.txt",
+      "log_sha256": "sha256:8f71ed5ccd59491f964077f6364e80a9b499f5aa2a877c858dcaf899e3ae6bd5",
+      "returncode": 0,
+      "step": "capture-blender-belgian-cobbled-classic"
+    },
+    {
+      "log": "logs/replay-threejs-beach-footpath.txt",
+      "log_sha256": "sha256:38addc09fe61fe2bd264c314341b1a2b0a152b3cf417fae7507cd6a5eb068c71",
+      "returncode": 0,
+      "step": "replay-threejs-beach-footpath"
+    },
+    {
+      "log": "logs/replay-blender-beach-footpath.txt",
+      "log_sha256": "sha256:a03eb076321147a7445cf90dfba6e13b68e5c76f5dd02fbe64526f8ff8e4f961",
+      "returncode": 0,
+      "step": "replay-blender-beach-footpath"
+    }
+  ]
+}

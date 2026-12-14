@@ -2,7 +2,7 @@
 
 ## Overview
 
-Implement the static Three.js and Blender scene routes for the four-stage programme, using one GLB assessment path before expanding to animation, rigs or cross-application transfer.
+Extend the evidenced static Three.js and Blender reference paths to four cycling settings and bounded video, using separate profiles and attempt identities while preserving the prior static experiment.
 
 ## Intended inference and scope
 
@@ -11,10 +11,17 @@ Both construct the same intended scene independently and retain native artifacts
 The Blender application condition requires observed stateful tool use; trusted
 `blender-bpy-reference` exports are engineering fixtures and do not qualify it.
 
-The previous completed prototype supplied frame-score aggregation in
-`media_contracts.py`. It did not implement a 3D renderer, native application control
-or calibrated spatial assessment. The expanded prototype is therefore partial.
-Frozen SVG V1 tasks, scores, locks and heritage identities remain unchanged.
+The earlier `media_contracts.py` helpers aggregate supplied frame scores. The
+subsequent static reference slice has retained E2 evidence, including native
+Blender reopen and same-runtime re-export. That evidence remains unchanged.
+
+The new `pelican-cycling-context/0.1` experiment adds beach footpath, velodrome,
+mountain-bike enduro championship and Belgian cobbled classic briefs. Its primary
+matrix has 24 cells: four settings by SVG/Penpot static 2D, Three.js/Blender static
+3D and Three.js/Blender 3D video. Native application and model conditions remain
+unqualified by trusted references. New contextual and temporal work is partial;
+frozen SVG V1 and r5 commitments retain their meaning and bytes. See
+[`docs/cycling-context-programme.md`](../../../docs/cycling-context-programme.md).
 
 ## MoSCoW requirements
 
@@ -29,6 +36,10 @@ Frozen SVG V1 tasks, scores, locks and heritage identities remain unchanged.
 - Use official Blender Lab MCP for live application qualification; require its supported runtime.
 - Bind condition, model, tool, feedback, asset, budget and runtime identities before a campaign.
 - Keep engineering fixtures at E1/E2 and application/calibration/reproduction claims separately evidenced.
+- Use independent creation-attempt identities for primary cells; derived views/frames are not replicates.
+- Keep the new static and video profiles separate from the old frozen static renderer contract.
+- Freeze an animated asset and retain 48 ordered 512-square frames sampled at 12 fps over four seconds, excluding a duplicate endpoint.
+- Retain native timelines, video, frame/time bindings and encoder/probe evidence; report temporal quality separately from integrity.
 
 ### Should
 
@@ -44,7 +55,7 @@ Frozen SVG V1 tasks, scores, locks and heritage identities remain unchanged.
 
 ### Won't in this slice
 
-- Require animation, rigging, watertight topology, physics or photorealism.
+- Require a rigging framework, watertight topology, physical simulation, photorealism or movie-length clips.
 - Maintain a custom Blender bridge, universal graphics framework or second results database.
 - Treat object names, polygon counts or a single beauty render as semantic success.
 - Claim GUI ability, live application control or empirical validity from a Python fixture.
@@ -53,10 +64,11 @@ Frozen SVG V1 tasks, scores, locks and heritage identities remain unchanged.
 
 ```mermaid
 flowchart TD
-    S[Three.js source] --> G[Frozen GLB]
+    S[Three.js source] --> G[Frozen static or animated GLB]
     B[Blender native scene] --> G
-    G --> V[Trusted common viewer]
-    G --> R[Views and integrity receipt]
+    G --> V[Static views]
+    G --> T[Timed frames and video]
+    T --> R[Artifacts and integrity receipts]
     V --> R
 ```
 
@@ -66,6 +78,10 @@ flowchart TD
   or mismatched artifacts and invalid identities; failed attempts remain explicit.
 - `T21-P1-W02`: actual Three.js and Blender-Python exports reopen in the common
   viewer; reference/native files, fixed views and the colour edit are retained.
+- `T21-P1-W03`: four contextual static scenes export and render under the new
+  static profile, with old r5 artifacts and identities preserved.
+- `T21-P1-W04`: frozen animated assets produce ordered, hash-bound frame sequences
+  and videos; malformed/incomplete evidence remains a recorded failure.
 - `T21-P2-W01`: a supported official Blender MCP runtime produces a stateful
   create/observe/edit/export/reload trace with bounded recovery and isolation evidence.
 - `T21-P2-W02`: prespecified attempts, calibrated semantic/spatial assessment and
@@ -73,14 +89,19 @@ flowchart TD
 
 Bundle intake alone supplies no semantic score. Multiview negative fixtures expose
 failure modes for future assessment; they do not prove an automatic semantic detector.
-Views and edits are repeated observations of one creation attempt.
+Views, frames and edits are repeated observations of one creation attempt.
+Track fixed gearing and enduro coasting require different motion criteria; a
+universal pedalling rule is not valid. Source diagnostics and file existence do
+not establish calibrated mechanics, temporal semantics or real event status.
 
 ## Dependencies, risks and compatibility
 
 Reuse T02/T10 identities and provenance, T07/T09 calibration and analysis, T14/T16
 edit/trajectory evidence, T17 isolation/firewall controls and T20 reproducibility.
 Existing foundation remediation remains with those owners. Compatibility is an
-additive experimental lane with no amendment to SVG V1.
+additive experimental lane with no amendment to SVG V1, the earlier four-stage
+catalogue or its r5 evidence. Supplementary animated 2D work is explicitly outside
+the 24 primary cells.
 
 Generated source is executable and needs a qualified worker. Export feature loss,
 renderer/hardware drift, scene-specific camera adaptation and application/tool

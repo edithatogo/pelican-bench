@@ -1,5 +1,5 @@
 {
-  "blocker": "Static scene intake and trusted Three.js/Blender-Python reference slices are E2 fixture-verified with retained native exports, fixed views and native Blender reopen receipts. Live Penpot/Blender MCP, untrusted execution, calibrated spatial judging, model attempts and independent reproduction remain unqualified. Frozen SVG V1 is unchanged.",
+  "blocker": "The original static and new four-context static/video reference slices are E2 verified. Live Penpot/Blender MCP, untrusted execution, calibrated temporal/spatial judging, model attempts and independent reproduction remain unqualified. Frozen SVG V1, r5 and the original experiment are unchanged.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "docs/future-media-protocol.md",
@@ -13,7 +13,10 @@
     "tests/test_scenes.py",
     "scripts/run_scene_reference_pilot.py",
     "tests/test_scene_cli.py",
-    "benchmark/evidence/advisory/t21/verification.json"
+    "benchmark/evidence/advisory/t21/verification.json",
+    "docs/cycling-context-programme.md",
+    "benchmark/experiments/cycling-context-v1.json",
+    "benchmark/evidence/advisory/t21/cycling-context/verification.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -32,13 +35,13 @@
     "P2": "planned",
     "P3": "planned"
   },
-  "score_compatibility": "additive-experiment-no-svg-v1-change",
+  "score_compatibility": "additive-context-experiment-no-svg-v1-or-r5-change",
   "slug": "t21-video-animation-3d-and-cross-application-transfer",
   "status": "prototype",
   "title": "Video, animation, 3D and cross-application transfer",
   "track_id": "T21",
   "type": "programme",
-  "updated_at": "2026-12-14T15:29:02.875817Z",
+  "updated_at": "2026-12-14T21:10:02Z",
   "work_packages": [
     {
       "acceptance": [
@@ -104,19 +107,68 @@
         "Model/tool/runtime, input, feedback, assets, budget and view identities are committed before attempts.",
         "Every success and failure is retained; views and edits do not inflate independent sample counts.",
         "Semantic and spatial assessment has separate human/judge calibration evidence.",
-        "Independent replay is obtained before claiming E4."
+        "Independent replay is obtained before claiming E4.",
+        "Cycling-context temporal questions are calibrated separately; frames, views and transfer derivatives are not independent creation attempts."
       ],
       "blocker": "No operational model campaign or calibrated 3D evaluation has been executed; existing foundation assurance work retains its owners.",
       "evidence": [
         "benchmark/experiments/four-stage-v1.json",
-        "docs/four-stage-programme.md"
+        "docs/four-stage-programme.md",
+        "docs/cycling-context-programme.md",
+        "benchmark/experiments/cycling-context-v1.json"
       ],
       "evidence_level": "E0",
       "id": "T21-P2-W02",
       "phase": "P2",
       "status": "planned",
-      "summary": "Retain real model attempts and repeated edits under a prespecified policy before comparative or independently reproduced claims.",
+      "summary": "Retain real model attempts and repeated edits under separately locked static and cycling-context protocols; calibrate new temporal questions before comparison or independently reproduced claims.",
       "title": "Run a locked operational pilot and calibrate spatial assessment"
+    },
+    {
+      "acceptance": [
+        "Each context exports an inspectable static scene with source/native provenance and the declared four-view profile.",
+        "Native/project and export failures are retained; scripted Blender output is labelled as reference evidence.",
+        "Existing SVG V1 and r5 artifacts, identities and validation contracts remain unchanged.",
+        "Static views derived from a video creation are linked derivatives, not additional independent attempts."
+      ],
+      "blocker": null,
+      "evidence": [
+        "docs/cycling-context-programme.md",
+        "benchmark/experiments/cycling-context-v1.json",
+        "src/pelicanbench/cycling.py",
+        "scripts/run_cycling_reference_pilot.py",
+        "tests/test_cycling.py",
+        "benchmark/evidence/advisory/t21/cycling-context/verification.json"
+      ],
+      "evidence_level": "E2",
+      "id": "T21-P1-W03",
+      "phase": "P1",
+      "status": "complete",
+      "summary": "Extend the public pelican reference to beach, velodrome, mountain-bike enduro and Belgian cobbled classic contexts while preserving the original static receipts.",
+      "title": "Verify four contextual static scenes under a new profile"
+    },
+    {
+      "acceptance": [
+        "A frozen animated asset is sampled at t_i=i/12 for i=0..47 with the declared fixed camera and no repeated endpoint.",
+        "Missing/out-of-order frames and mismatched video/probe bindings fail the integrity contract.",
+        "Failed attempts retain their outcome independently of whether their evidence records pass integrity checks.",
+        "Frame count, hashes and source diagnostics do not confer semantic motion, application or empirical qualification."
+      ],
+      "blocker": null,
+      "evidence": [
+        "docs/cycling-context-programme.md",
+        "benchmark/experiments/cycling-context-v1.json",
+        "src/pelicanbench/cycling.py",
+        "scripts/run_cycling_reference_pilot.py",
+        "tests/test_cycling.py",
+        "benchmark/evidence/advisory/t21/cycling-context/verification.json"
+      ],
+      "evidence_level": "E2",
+      "id": "T21-P1-W04",
+      "phase": "P1",
+      "status": "complete",
+      "summary": "Capture four-second reference clips as 48 ordered 512-square frames at 12 fps, preserving native timelines, exported animation, video and timing/hash evidence.",
+      "title": "Verify frozen animation and bound video evidence"
     }
   ]
 }
