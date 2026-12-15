@@ -142,6 +142,7 @@
         "Workflow structure observed; execution and required checks are not certified"
       ],
       "paths": [
+        ".github/workflows/assurance-depth.yml",
         ".github/workflows/ci.yml",
         ".github/workflows/clean-clone.yml",
         ".github/workflows/dependency-review.yml",
@@ -154,6 +155,7 @@
         ".github/workflows/openenv-transport.yml",
         ".github/workflows/penpot-native.yml",
         ".github/workflows/privacy-secrets.yml",
+        ".github/workflows/profiling.yml",
         ".github/workflows/publication-preparation.yml",
         ".github/workflows/publish-hf.yml",
         ".github/workflows/quality.yml",

@@ -138,6 +138,13 @@ rights boundaries and available quality tools. Its log identifies unavailable
 optional lanes. Required hosted checks must pass on the final PR commit before
 integration; a local result does not close scientific release requirements.
 
+[Quality engineering](docs/quality-engineering.md) covers generated Hypothesis
+properties, seeded and coverage-guided SVG fuzzing, mutation analysis, metamorphic
+tests and cross-platform replay. The extended assurance workflow retains example
+statistics, seeds and reports. [CPU and memory profiling](docs/profiling.md)
+measures the public fixture separately from benchmark scores; mutation survivors
+and performance-baseline requirements remain visible in the evidence.
+
 ## Security
 
 Report suspected vulnerabilities, sealed-data exposure and sensitive rights or

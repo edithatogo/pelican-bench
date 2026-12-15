@@ -32,6 +32,10 @@ remaining evidence separately.
 | Workflow authority | Read-only defaults, nonpersistent checkout credentials and permissions limited to the jobs that need them. | Build validation and privileged publication are reviewed as different responsibilities. Existing branch protections remain the merge authority. |
 | FAIR research software | [FAIR4RS mapping, ARDC assessment and evidence](fair-software.md), advisory public checker, and contextual rights in emitted RO-Crate metadata. | The assessment is provisional. Scanner execution, checklist results, independent review and owner acceptance remain distinct. |
 | Reproduction accuracy | Generated `reproduce.sh` reads the final ID from the manifest it verifies. | Regression checks verify the reported ID and artifact fixity. The repair changes no normative scorer or frozen protocol input. |
+| Property-based testing | [Generated safety/state properties](../tests/property/test_generated_safety_properties.py) and [extended assurance](../.github/workflows/assurance-depth.yml) select the 1,000-example CI profile, with recorded seed, actual statistics and source hashes. | Ten Hypothesis properties complement three deterministic property/invariant tests. Finite spaces can exhaust early; passing generated cases are not a count of unique serialized inputs. |
+| Fuzzing | Existing seeded and Python line-guided harness campaigns, plus three-seed extended campaigns with external process deadlines and retained reports. | Guidance covers thirteen mutation families and one public baseline. Native edge instrumentation, evolving corpora and minimization remain separate work. |
+| Mutation analysis | Nine mandatory smoke sentinels and the existing complete scheduled/manual mutmut campaign, with [native results and survivor inventory](quality-engineering.md#mutation-evidence-and-remaining-sensitivity). | The retained full campaign killed 3,577 of 5,103 tested mutants; 1,526 survivors and the decorated-class generation gap remain explicit. No improved score is inferred from new tests. |
+| CPU and memory profiling | [Bounded fixture profiler](profiling.md), uninstrumented timing samples, cProfile, separate tracemalloc and Linux peak RSS, source/output binding and a scheduled workflow. | Measured resource diagnostics and execution guards are implemented. A stable versioned performance-regression budget needs further workload and noise qualification. |
 
 ## Existing capabilities retained
 
@@ -82,10 +86,12 @@ implementation remain active. See the [triage receipt](evidence/codeql-alert-1-2
 | T20: one version authority | Migrate Python to a reviewed tag-derived version source as required by the product metadata standard. Preserve historical tags and frozen evidence. | Wheel metadata, runtime version, citation and generated release metadata agree for the same future tag. The observed `v0.6.0-alpha.1` tag and 0.4 package metadata cannot be treated as a consistent release. |
 | T12/T20: release supply chain | Adopt the central [F05 evidence contract](https://github.com/edithatogo/repository-standards/blob/157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e/docs/release-supply-chain-standard.md): resolved release SBOM, fresh vulnerability database/report, verified provenance, reproducibility comparison and rollback instructions. | Exact published artifact digests, independently verified hosted attestations, database age no more than 120 hours, and two build results or specific documented nondeterminism. Offline assembly remains held and cannot assert a SLSA level. |
 | T20: dependency ownership | Reconcile Renovate's intended sole-updater policy with the observed enabled Dependabot security-update writer. Keep alerts and protection active while verifying replacement behavior. | One commissioned PR writer for each dependency scope, observed vulnerability intake and no duplicate security-update PRs. A missing `dependabot.yml` does not prove hosted security updates are disabled. |
-| T19/T20: FAIR adoption | Register the explicit FAIR opt-in in the central repository inventory, inspect actual checker results and reconcile the ARDC answers with the received revision. | Source-bound local evidence, hosted observation, independent review and a separate owner acceptance decision. An absent declaration is disabled under central policy. |
+| T19/T20: FAIR adoption | The explicit central opt-in was received in [PR #500](https://github.com/edithatogo/repository-standards/pull/500), with status `requested`. Inspect actual checker results and reconcile the ARDC answers with the received consumer revision. | Source-bound local evidence, hosted observation, independent review and a separate owner acceptance decision. Registry enrollment alone does not advance assessment status. |
 | T19/T20: preservation | Verify a persistent archive and software-registry entry for an actual version and its permitted deposit contents. | A resolvable identifier, actual deposited bytes, retrieval verification and preserved metadata. Do not add a placeholder DOI or publish restricted evidence. |
 | T20: operational evidence | Measure schedule freshness, queue and dependency latency, repair time and retention over operation. | Recorded observations; the central freshness target is at most eight days. A newly green workflow does not establish sustained reliability. |
 | T10/T20: CLI observability | Assess runtime event logging against the structured-logging contract, while preserving machine-readable result streams and existing redaction. | Safe timestamped event/component/run identifiers, a real log consumer, declared retention and tests that credentials and source payloads remain excluded. Existing JSON manifests alone do not establish a complete logging implementation. |
+| T17/T20: deeper assurance | Retain and triage consequential mutation survivors, qualify decorated-class mutation coverage, and develop reproducible fuzz corpora/minimization where justified. | New fault-detection evidence and current-source full campaigns, preserving all targets and unresolved mutants. |
+| T20: performance regression budgets | Extend the fixed-fixture profile to representative workloads and qualify a versioned runtime/machine comparison with a noise tolerance. | Repeated paired measurements and meaningful regression limits; a single shared-runner timing observation is not a stable budget. |
 
 Security Insights is applicable to this public executable research software
 because it processes untrusted artifacts. Its declaration must describe the
@@ -100,7 +106,7 @@ scores are prioritization aids and cannot replace the benchmark's evidence gates
 
 ## Reassessment
 
-The reviewed local candidate completed `bash scripts/harness.sh` with Python
+The initial reviewed homepage candidate completed `bash scripts/harness.sh` with Python
 3.14.11 and the CI-pinned uv 0.11.8: 2,133 tests and 58 subtests passed, eight
 optional/delegated tests were skipped, and combined coverage was 92.41%.
 [The receipt](evidence/harness-reviewed-2026-12-15.json) identifies the source
@@ -108,6 +114,26 @@ files and [complete log](evidence/harness-reviewed-2026-12-15.log), including
 unavailable native tool lanes. The first failed integration attempt is retained
 alongside the correction; it is not counted as a pass. The frozen protocol
 verification checked all 61 files without a missing or mismatched input.
+
+The advanced-assurance follow-up retains its separate
+[positive execution record](evidence/assurance-depth-2026-12-15/positive-execution.json)
+and [independent failure controls](evidence/assurance-depth-2026-12-15/independent-review.json).
+Thirteen property tests passed, including ten generated properties with 9,064
+reported passing cases. All six fuzz campaigns passed, covering 1,140 mutation
+cases; the three guided runs recorded positive Python line coverage. Three
+profiler guard tests passed, and all 14 fixture files matched across eight
+profiling passes. Eight representative behavioral mutants were detected; six
+workflow shell controls and both real CLI failure callbacks passed. These
+targeted results do not replace the integrated harness, receiving checks or
+the retained full mutation campaign.
+
+The privacy caller now pins the protected central reception at
+`44d047c547f64f36072c2dfef24f0e28db2ce93d`. The
+[reception record](evidence/privacy-policy-reception-2026-12-15.json) verifies
+that scanner implementation and rules remain unchanged while the exact original
+nonsecret digest occurrence is admitted. The current receipt uses explicit
+`sha256:` content identifiers; staged findings and unreviewed history remain
+blocking. The consumer's own receiving privacy check is still required.
 
 The [native health reports](evidence/repository-health-2026-12-15/execution-summary.json)
 retain 18 passing ALint rules and the advisory RepoHealth result of 89/100 with

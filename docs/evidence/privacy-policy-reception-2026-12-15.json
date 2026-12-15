@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "central_pull_request": "https://github.com/edithatogo/repository-standards/pull/500",
+  "received_commit": "44d047c547f64f36072c2dfef24f0e28db2ce93d",
+  "reviewed_head": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+  "reviewed_and_received_tree": "ee6010a02085b82779069daa82d152d927de0a9d",
+  "merge_method": "squash",
+  "protected_merge": true,
+  "required_contexts": [
+    "policy-gate",
+    "Analyze (actions)",
+    "Analyze (python)"
+  ],
+  "checks_at_merge": [
+    {
+      "name": "publish-aggregate",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221787/job/152596238221"
+    },
+    {
+      "name": "reconcile-estate",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221787/job/152596237169"
+    },
+    {
+      "name": "CodeQL",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/runs/152594678633"
+    },
+    {
+      "name": "zizmor",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/runs/152594556830"
+    },
+    {
+      "name": "image-controls",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221827/job/152594300503"
+    },
+    {
+      "name": "dapane-image-controls",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221827/job/152594299823"
+    },
+    {
+      "name": "Shared Typst workflow qualification / build",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594022733"
+    },
+    {
+      "name": "Native starter (python)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594022258"
+    },
+    {
+      "name": "Native starter (typst)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594022164"
+    },
+    {
+      "name": "Native starter (node)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594022072"
+    },
+    {
+      "name": "Native starter (docs)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594021972"
+    },
+    {
+      "name": "Native starter (data)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594021952"
+    },
+    {
+      "name": "Native starter (rust)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594021862"
+    },
+    {
+      "name": "Native starter (latex)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594021243"
+    },
+    {
+      "name": "behavioral-tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221978/job/152594020546"
+    },
+    {
+      "name": "conductor",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221833/job/152594020066"
+    },
+    {
+      "name": "policy-gate",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221826/job/152594020030"
+    },
+    {
+      "name": "privacy-and-secrets",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221892/job/152594019941"
+    },
+    {
+      "name": "canary-scan",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221978/job/152594019836"
+    },
+    {
+      "name": "community-standards",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221826/job/152594019794"
+    },
+    {
+      "name": "zizmor",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221842/job/152594019327"
+    },
+    {
+      "name": "validate-policy",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221787/job/152594019222"
+    },
+    {
+      "name": "Analyze (actions)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559208386/job/152593979032"
+    },
+    {
+      "name": "Analyze (python)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559208386/job/152593978823"
+    },
+    {
+      "name": "Analyze (javascript-typescript)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559208386/job/152593978805"
+    },
+    {
+      "name": "Analyze (rust)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559208386/job/152593978529"
+    }
+  ],
+  "hosted_full_suite": {
+    "job": "https://github.com/edithatogo/repository-standards/actions/runs/49559221787/job/152594019222",
+    "job_id": 152594019222,
+    "tests_run": 2539,
+    "skipped": 67,
+    "passed": 2472,
+    "failures": 0,
+    "errors": 0,
+    "additional_targeted_tests": 4,
+    "scope": "Actual validate-policy log on reviewed head; local historical full-suite environment restrictions remain recorded in central evidence."
+  },
+  "registry_merge": {
+    "reviewed_finding_count": 293,
+    "preserved_prior_entries": 292,
+    "added_exact_historical_entries": 1,
+    "maximum_bytes": 229376,
+    "actual_bytes": 225147,
+    "matching_axes": [
+      "commit",
+      "path",
+      "rule",
+      "line",
+      "matched-value digest"
+    ],
+    "synthetic_merge_admission": false,
+    "staged_allowlist_added": false
+  },
+  "fair_opt_in": {
+    "repository": "edithatogo/pelican-bench",
+    "enabled": true,
+    "assessment_status": "requested",
+    "owner_acceptance_claimed": false
+  },
+  "privacy_source_comparison": {
+    "from": "1de3e2df249ea8971145324b2a22b7e7e9b9740a",
+    "to": "44d047c547f64f36072c2dfef24f0e28db2ce93d",
+    "paths": [
+      ".github/actions/privacy-secrets/action.yml",
+      "privacy/build-requirements.lock",
+      "privacy/ctg-reviewed-findings.md",
+      "privacy/dapane-numeric-review.md",
+      "privacy/gitleaks.toml",
+      "privacy/install.sh",
+      "privacy/licenses/presidio-MIT.txt",
+      "privacy/local-hooks.md",
+      "privacy/rcagent-blood-gas-review.md",
+      "privacy/requirements.in",
+      "privacy/requirements.lock",
+      "privacy/reviewed-findings.json",
+      "privacy/reviewed-findings.md",
+      "privacy/reviewed-privacy-findings.json",
+      "privacy/reviewed-privacy-findings.md",
+      "scripts/privacy_guard.py",
+      "scripts/privacy_scan.py",
+      "scripts/secrets_scan.py",
+      "scripts/install_gitleaks.py"
+    ],
+    "changed": [
+      "privacy/reviewed-findings.json",
+      "privacy/reviewed-findings.md"
+    ],
+    "tree_matches_reviewed_head": true,
+    "scanner_code_or_rules_changed": false,
+    "installer_verified_unchanged": true
+  },
+  "consumer": {
+    "workflow": ".github/workflows/privacy-secrets.yml",
+    "action_pin": "44d047c547f64f36072c2dfef24f0e28db2ce93d",
+    "receiving_privacy_check": "pending; must pass on consumer PR head"
+  },
+  "limits": [
+    "Two unrelated optional image qualification jobs were still running at merge; no failing check was observed and no bypass was used.",
+    "This receives an exact historical nonsecret review and FAIR opt-in, not research, rights, release, certification or owner acceptance."
+  ]
+}

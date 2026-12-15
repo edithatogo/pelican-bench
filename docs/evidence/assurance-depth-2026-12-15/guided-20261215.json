@@ -1,0 +1,15 @@
+{
+  "accepted": 15,
+  "budget_ms": 2000.0,
+  "cases": 120,
+  "coverage_guided": true,
+  "coverage_lines": 357,
+  "failures": [],
+  "maximum_elapsed_ms": 105.37444899819093,
+  "passed": true,
+  "rejected": 105,
+  "render_rejected": 0,
+  "rendered": 15,
+  "schema_version": "1.0.0",
+  "seed": 20261215
+}

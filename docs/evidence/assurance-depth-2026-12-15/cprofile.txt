@@ -1,0 +1,48 @@
+         29751 function calls (29489 primitive calls) in 0.029 seconds
+
+   Ordered by: cumulative time
+   List reduced from 486 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.029    0.029 profile_fixture.py:179(run_once)
+        1    0.000    0.000    0.029    0.029 runner.py:48(run_benchmark)
+        1    0.002    0.002    0.024    0.024 render.py:46(render_svg)
+        1    0.000    0.000    0.009    0.009 __init__.py:50(svg2png)
+        1    0.000    0.000    0.009    0.009 surface.py:96(convert)
+        1    0.000    0.000    0.005    0.005 surface.py:534(finish)
+        1    0.005    0.005    0.005    0.005 surfaces.py:638(write_to_png)
+        8    0.005    0.001    0.005    0.001 {method 'reduce' of 'numpy.ufunc' objects}
+        1    0.000    0.000    0.005    0.005 fromnumeric.py:3049(max)
+        1    0.000    0.000    0.005    0.005 fromnumeric.py:66(_wrapreduction)
+        1    0.003    0.003    0.004    0.004 render.py:131(_connected_components)
+        1    0.000    0.000    0.003    0.003 surface.py:146(__init__)
+     16/1    0.000    0.000    0.003    0.003 surface.py:286(draw)
+        1    0.000    0.000    0.002    0.002 Image.py:1016(convert)
+        1    0.000    0.000    0.002    0.002 ImageFile.py:296(load)
+       14    0.000    0.000    0.001    0.000 io.py:45(atomic_write_bytes)
+        3    0.001    0.000    0.001    0.000 {method 'decode' of 'ImagingDecoder' objects}
+        1    0.000    0.000    0.001    0.001 svg.py:255(inspect_svg)
+       13    0.000    0.000    0.001    0.000 io.py:62(atomic_write_text)
+        2    0.001    0.001    0.001    0.001 {method 'astype' of 'numpy.ndarray' objects}
+     16/1    0.000    0.000    0.001    0.001 svg.py:298(walk)
+       11    0.000    0.000    0.001    0.000 manifest.py:21(artifact_record)
+        7    0.000    0.000    0.001    0.000 io.py:67(write_json)
+       21    0.000    0.000    0.001    0.000 io.py:19(content_hash)
+       32    0.001    0.000    0.001    0.000 {built-in method _hashlib.openssl_sha256}
+      179    0.000    0.000    0.001    0.000 __init__.py:251(__str__)
+      133    0.000    0.000    0.000    0.000 __init__.py:341(drive)
+        1    0.000    0.000    0.000    0.000 parser.py:344(__init__)
+      128    0.000    0.000    0.000    0.000 __init__.py:190(__fspath__)
+       11    0.000    0.000    0.000    0.000 __init__.py:476(relative_to)
+       16    0.000    0.000    0.000    0.000 context.py:1472(stroke)
+       30    0.000    0.000    0.000    0.000 __init__.py:185(dumps)
+       14    0.000    0.000    0.000    0.000 tempfile.py:372(mkstemp)
+       30    0.000    0.000    0.000    0.000 encoder.py:185(encode)
+     5279    0.000    0.000    0.000    0.000 {built-in method builtins.min}
+        3    0.000    0.000    0.000    0.000 io.py:78(write_jsonl)
+        1    0.000    0.000    0.000    0.000 fromnumeric.py:2031(nonzero)
+        1    0.000    0.000    0.000    0.000 fromnumeric.py:48(_wrapfunc)
+        1    0.000    0.000    0.000    0.000 {method 'nonzero' of 'numpy.ndarray' objects}
+        2    0.000    0.000    0.000    0.000 common.py:119(fromstring)
+
+

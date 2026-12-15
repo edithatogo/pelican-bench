@@ -137,6 +137,10 @@ The existing scientific evidence levels and release blockers remain unchanged.
   metadata or source/artifact handoff disagreement without altering old tags.
 - [~] Record the provisional FAIR4RS/ARDC assessment and central registry opt-in;
   reconcile actual hosted checker results before any validation or acceptance.
+- [~] Receive the owner's requested advanced assurance: generated safety/state
+  properties with recorded seeds/example statistics, process-bounded multi-seed
+  fuzzing, retained native mutation results and separately bounded CPU/memory
+  profiling. Preserve the existing T17 survivor and decorated-class limitations.
 - [ ] Migrate to one tag-derived Python version authority with a compatibility
   decision, generated metadata and actual installed-package checks.
 - [ ] Complete the F05 release contract with a resolved SBOM, fresh vulnerability
@@ -148,7 +152,18 @@ The existing scientific evidence levels and release blockers remain unchanged.
   publishing identifiers or claiming preservation.
 - [ ] Qualify structured CLI event logging and sustained maintenance/retention
   observations against the applicable central contracts.
+- [ ] Qualify representative versioned performance budgets and noise tolerances;
+  retain T17's consequential mutation-survivor and sustained fuzzing requirements.
 
 These engineering additions do not complete P2/P3, claim a Best Practices badge,
 establish a SLSA level, or authorize empirical benchmark promotion. Local results,
 hosted configuration and observed receiving execution retain separate evidence.
+
+The central FAIR opt-in and exact historical nonsecret review were received in
+[repository-standards PR #500](https://github.com/edithatogo/repository-standards/pull/500)
+at `44d047c547f64f36072c2dfef24f0e28db2ce93d`. The consumer pins that received
+policy and retains its [reception record](../../../docs/evidence/privacy-policy-reception-2026-12-15.json).
+FAIR status remains `requested` centrally and provisional locally. The
+[advanced-assurance execution](../../../docs/evidence/assurance-depth-2026-12-15/positive-execution.json)
+and independent review are local observations; final consumer reception and the
+remaining performance, mutation and preservation requirements stay explicit.

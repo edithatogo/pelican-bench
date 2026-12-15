@@ -1,33 +1,29 @@
 from __future__ import annotations
 
-import importlib.util
 import json
+import tempfile
 from pathlib import Path
 
 import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 from pelicanbench.source_rights import audit_sourced_artifacts
 
 pytestmark = pytest.mark.property
 
 
-@pytest.mark.skipif(
-    importlib.util.find_spec("hypothesis") is None,
-    reason="Hypothesis is a mandatory CI dependency",
+@settings(derandomize=True)
+@given(
+    source_id=st.text(min_size=1, max_size=64),
+    rights_status=st.text(max_size=64).filter(
+        lambda value: not value.startswith("project-original")
+    ),
 )
-def test_arbitrary_unregistered_sources_fail_closed(tmp_path: Path) -> None:
-    from hypothesis import given, settings
-    from hypothesis import strategies as st
-
-    @settings(max_examples=50, derandomize=True)
-    @given(
-        source_id=st.text(min_size=1, max_size=64),
-        rights_status=st.text(max_size=64).filter(
-            lambda value: not value.startswith("project-original")
-        ),
-    )
-    def check(source_id: str, rights_status: str) -> None:
-        project = tmp_path / "project"
+def test_arbitrary_unregistered_sources_fail_closed(source_id: str, rights_status: str) -> None:
+    # Each generated example owns its temporary repository; no fixture state leaks.
+    with tempfile.TemporaryDirectory(prefix="pelican-rights-property-") as directory:
+        project = Path(directory)
         fixtures = project / "data/fixtures"
         sources = project / "data/sources"
         fixtures.mkdir(parents=True, exist_ok=True)
@@ -42,5 +38,3 @@ def test_arbitrary_unregistered_sources_fail_closed(tmp_path: Path) -> None:
         report = audit_sourced_artifacts(project)
         assert not report.passed
         assert {finding.code for finding in report.findings} == {"unregistered-source"}
-
-    check()

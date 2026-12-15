@@ -1127,3 +1127,12 @@ retain the query and SHA-256 content-addressing contract.
 **Evidence:** [standards applicability and acceptance matrix](repository-standards.md),
 [FAIR assessment](fair-software.md), `docs/evidence/`, the independently verified
 fixture comparison and the final source's local and hosted validation records.
+
+The owner subsequently made fuzzing, mutation analysis, property-based testing
+and profiling explicit requirements. Preserve the native guided/seeded campaigns
+and full mutmut target selection. Add process deadlines and multi-seed receipts,
+generated safety/state invariants and directly reported Hypothesis statistics.
+Retain the actual mutation survivors and decorated-class limitation. Profile the
+public fixture with separate timing and instrumentation passes, source/output
+binding and real resource guards; do not infer performance budgets or scientific
+acceptance from these diagnostic measurements.

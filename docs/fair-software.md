@@ -5,8 +5,13 @@ provisional assessment**. The 15 December 2026 review covers the public research
 software and its bundled metadata. It does not establish empirical benchmark
 validity, independent reproduction, a preserved release or FAIR certification.
 The [assessment record](evidence/fair-software-2026-12-15.json) identifies the
-base commit, selected ARDC answers and remaining evidence. The central repository
-registry is unchanged by this local adoption.
+base commit, selected ARDC answers and remaining evidence. That record preserves
+the original local observation. The separately reviewed central opt-in was then
+received through [repository-standards PR #500](https://github.com/edithatogo/repository-standards/pull/500)
+at `44d047c547f64f36072c2dfef24f0e28db2ce93d`, with assessment status
+`requested`. The [reception record](evidence/privacy-policy-reception-2026-12-15.json)
+binds the protected integration. This registration does not promote the local
+assessment to validated or accepted.
 
 The [estate policy](https://github.com/edithatogo/repository-standards/blob/main/docs/fair-research-software-standard.md)
 distinguishes requested, provisional, validated and accepted evidence. Hosted
