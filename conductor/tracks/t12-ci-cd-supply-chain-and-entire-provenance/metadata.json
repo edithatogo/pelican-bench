@@ -1,5 +1,5 @@
 {
-  "blocker": "Configured locked analyzers, Codecov and Renovate passed actual hosted receiving at ef77d632. The Mac clean-clone taxonomy exhausted its original 60-second integration watchdog; its finite repair still requires a successful hosted Mac run and Linux/Mac comparison. Real supported-agent Entire session provenance, release attestations and independent published-release verification remain open. The unchanged 90-percent gate is combined line/branch coverage.",
+  "blocker": "Configured locked analyzers, Codecov and Renovate passed actual hosted receiving. PR #251 passed all protected checks and actual Ubuntu/Mac clean-clone execution; all eleven replay artifact pairs match. The original Mac timeout remains failed historical evidence, and the repaired integration category completed in 66.226 seconds within its reviewed 180-second allowance. Real supported-agent Entire session provenance, release attestations and independent published-release verification remain open. The unchanged 90-percent gate is combined line/branch coverage.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     ".github/workflows",
@@ -62,7 +62,10 @@
     "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/codecov-yaml-validation.json",
     "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/privacy-independent-readback.json",
     "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/clean-clone-ubuntu-independent-readback.json",
-    "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/clean-clone-macos-failure-readback.json"
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/clean-clone-macos-failure-readback.json",
+    "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/clean-clone-receiving-summary.json",
+    "docs/evidence/t00-t20-closeout-2026-12-15/pr251-protected-checks-and-merge.json",
+    "docs/evidence/t00-t20-closeout-2026-12-15/checklist-reconciliation.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -87,5 +90,5 @@
   "title": "CI/CD, supply chain and Entire provenance",
   "track_id": "T12",
   "type": "programme",
-  "updated_at": "2026-12-15T16:05:25.352848+00:00"
+  "updated_at": "2026-12-15T17:02:23.549065+00:00"
 }

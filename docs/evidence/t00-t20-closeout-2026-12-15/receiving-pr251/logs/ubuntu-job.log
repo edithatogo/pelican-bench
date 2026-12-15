@@ -1,0 +1,1106 @@
+﻿2026-12-15T16:39:11.4724987Z Current runner version: '2.338.2'
+2026-12-15T16:39:11.4741310Z ##[group]Runner Image Provisioner
+2026-12-15T16:39:11.4742046Z Hosted Compute Agent
+2026-12-15T16:39:11.4742477Z Version: 20261111.635
+2026-12-15T16:39:11.4742941Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-15T16:39:11.4743492Z Build Date: 2026-11-11T01:49:01Z
+2026-12-15T16:39:11.4743972Z Worker ID: {87228d90-de1c-4254-96a5-4bb29e9685cd}
+2026-12-15T16:39:11.4744490Z Region: us-west-2
+2026-12-15T16:39:11.4744935Z Cloud: AWS
+2026-12-15T16:39:11.4745366Z ##[endgroup]
+2026-12-15T16:39:11.4746607Z ##[group]Operating System
+2026-12-15T16:39:11.4747082Z Ubuntu
+2026-12-15T16:39:11.4747450Z 24.04.5
+2026-12-15T16:39:11.4747842Z LTS
+2026-12-15T16:39:11.4748211Z ##[endgroup]
+2026-12-15T16:39:11.4748607Z ##[group]Runner Image
+2026-12-15T16:39:11.4749029Z Image: ubuntu-24.04
+2026-12-15T16:39:11.4749448Z Version: 20261129.29.1
+2026-12-15T16:39:11.4750373Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-15T16:39:11.4751491Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-15T16:39:11.4752205Z ##[endgroup]
+2026-12-15T16:39:11.4753020Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T16:39:11.4754670Z Contents: read
+2026-12-15T16:39:11.4755084Z Metadata: read
+2026-12-15T16:39:11.4755540Z ##[endgroup]
+2026-12-15T16:39:11.4757323Z Secret source: Actions
+2026-12-15T16:39:11.4757988Z Cache mode: write
+2026-12-15T16:39:11.4758582Z Prepare workflow directory
+2026-12-15T16:39:11.4980498Z Prepare all required actions
+2026-12-15T16:39:11.5031776Z Getting action download info
+2026-12-15T16:39:11.9289448Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-15T16:39:12.5930150Z Download action repository 'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97' (SHA:5fda3b95a4ea91299a34e894583c3862153e4b97)
+2026-12-15T16:39:12.6841394Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-15T16:39:12.8866464Z Complete job name: Clean clone (ubuntu-24.04)
+2026-12-15T16:39:12.9464042Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-15T16:39:12.9464793Z with:
+2026-12-15T16:39:12.9465237Z   fetch-depth: 0
+2026-12-15T16:39:12.9465604Z   submodules: recursive
+2026-12-15T16:39:12.9466017Z   repository: edithatogo/pelican-bench
+2026-12-15T16:39:12.9469180Z   token: ***
+2026-12-15T16:39:12.9469542Z   ssh-strict: true
+2026-12-15T16:39:12.9469967Z   ssh-user: git
+2026-12-15T16:39:12.9470336Z   persist-credentials: true
+2026-12-15T16:39:12.9470904Z   clean: true
+2026-12-15T16:39:12.9471298Z   sparse-checkout-cone-mode: true
+2026-12-15T16:39:12.9471794Z   fetch-tags: false
+2026-12-15T16:39:12.9472177Z   show-progress: true
+2026-12-15T16:39:12.9472546Z   lfs: false
+2026-12-15T16:39:12.9472892Z   set-safe-directory: true
+2026-12-15T16:39:12.9473365Z   allow-unsafe-pr-checkout: false
+2026-12-15T16:39:12.9473952Z ##[endgroup]
+2026-12-15T16:39:14.8427201Z Syncing repository: edithatogo/pelican-bench
+2026-12-15T16:39:14.8428628Z ##[group]Getting Git version info
+2026-12-15T16:39:14.8429143Z Working directory is '/home/runner/work/pelican-bench/pelican-bench'
+2026-12-15T16:39:14.8429759Z [command]/usr/bin/git version
+2026-12-15T16:39:14.9512775Z git version 2.56.1
+2026-12-15T16:39:14.9525298Z ##[endgroup]
+2026-12-15T16:39:14.9532604Z Temporarily overriding HOME='/home/runner/work/_temp/948311ad-fd2b-429f-9fc8-120762e9c19e' before making global git config changes
+2026-12-15T16:39:14.9533602Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T16:39:14.9535892Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pelican-bench/pelican-bench
+2026-12-15T16:39:15.0010154Z Deleting the contents of '/home/runner/work/pelican-bench/pelican-bench'
+2026-12-15T16:39:15.0012251Z ##[group]Determining repository object format
+2026-12-15T16:39:15.0013197Z ##[endgroup]
+2026-12-15T16:39:15.0013707Z ##[group]Initializing the repository
+2026-12-15T16:39:15.0016379Z [command]/usr/bin/git init /home/runner/work/pelican-bench/pelican-bench
+2026-12-15T16:39:15.1094742Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-15T16:39:15.1095417Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-15T16:39:15.1096256Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-15T16:39:15.1096716Z hint: call:
+2026-12-15T16:39:15.1097043Z hint:
+2026-12-15T16:39:15.1097441Z hint: 	git config --global init.defaultBranch <name>
+2026-12-15T16:39:15.1097793Z hint:
+2026-12-15T16:39:15.1098363Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-15T16:39:15.1100456Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-15T16:39:15.1100832Z hint:
+2026-12-15T16:39:15.1101121Z hint: 	git branch -m <name>
+2026-12-15T16:39:15.1101433Z hint:
+2026-12-15T16:39:15.1101799Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-15T16:39:15.1110375Z Initialized empty Git repository in /home/runner/work/pelican-bench/pelican-bench/.git/
+2026-12-15T16:39:15.1116654Z [command]/usr/bin/git remote add origin https://github.com/edithatogo/pelican-bench
+2026-12-15T16:39:15.1170102Z ##[endgroup]
+2026-12-15T16:39:15.1170669Z ##[group]Disabling automatic garbage collection
+2026-12-15T16:39:15.1172087Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-15T16:39:15.1196944Z ##[endgroup]
+2026-12-15T16:39:15.1197486Z ##[group]Setting up auth
+2026-12-15T16:39:15.1198124Z Removing SSH command configuration
+2026-12-15T16:39:15.1201057Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T16:39:15.1229300Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T16:39:15.2802913Z Removing HTTP extra header
+2026-12-15T16:39:15.2804149Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T16:39:15.2829738Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T16:39:15.2984768Z Removing includeIf entries pointing to credentials config files
+2026-12-15T16:39:15.2989205Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T16:39:15.3013546Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T16:39:15.3162094Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-d671e5aa-1ffc-4d44-a628-b3c1dbe274d1.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-15T16:39:15.3190853Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git.path /home/runner/work/_temp/git-credentials-d671e5aa-1ffc-4d44-a628-b3c1dbe274d1.config
+2026-12-15T16:39:15.3213964Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-d671e5aa-1ffc-4d44-a628-b3c1dbe274d1.config
+2026-12-15T16:39:15.3235234Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d671e5aa-1ffc-4d44-a628-b3c1dbe274d1.config
+2026-12-15T16:39:15.3255926Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d671e5aa-1ffc-4d44-a628-b3c1dbe274d1.config
+2026-12-15T16:39:15.3275118Z ##[endgroup]
+2026-12-15T16:39:15.3276423Z ##[group]Fetching the repository
+2026-12-15T16:39:15.3280163Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +b57d0452bec41b22d76d3c1b1c49145211046fcd:refs/remotes/pull/251/merge
+2026-12-15T16:39:22.5580627Z From https://github.com/edithatogo/pelican-bench
+2026-12-15T16:39:22.5581839Z  * [new branch]      chore/GHA-161252-stepsecurity-remediation -> origin/chore/GHA-161252-stepsecurity-remediation
+2026-12-15T16:39:22.5582657Z  * [new branch]      codex/receiving-finalization-20261215    -> origin/codex/receiving-finalization-20261215
+2026-12-15T16:39:22.5583555Z  * [new branch]      dependabot/github_actions/actions/checkout-7.0.1 -> origin/dependabot/github_actions/actions/checkout-7.0.1
+2026-12-15T16:39:22.5584562Z  * [new branch]      dependabot/github_actions/actions/setup-python-7.0.0 -> origin/dependabot/github_actions/actions/setup-python-7.0.0
+2026-12-15T16:39:22.5585423Z  * [new branch]      dependabot/pip/coverage-7.15.2           -> origin/dependabot/pip/coverage-7.15.2
+2026-12-15T16:39:22.5586648Z  * [new branch]      dependabot/pip/typing-extensions-4.16.0  -> origin/dependabot/pip/typing-extensions-4.16.0
+2026-12-15T16:39:22.5587454Z  * [new branch]      entire/checkpoints/v1                    -> origin/entire/checkpoints/v1
+2026-12-15T16:39:22.5588196Z  * [new branch]      gap-closure                              -> origin/gap-closure
+2026-12-15T16:39:22.5588727Z  * [new branch]      main                                     -> origin/main
+2026-12-15T16:39:22.5589767Z  * [new branch]      pr184-fix-temp                           -> origin/pr184-fix-temp
+2026-12-15T16:39:22.5590394Z  * [new branch]      renovate/lock-file-maintenance           -> origin/renovate/lock-file-maintenance
+2026-12-15T16:39:22.5591094Z  * [new branch]      renovate/pin-dependencies                -> origin/renovate/pin-dependencies
+2026-12-15T16:39:22.5591845Z  * [new branch]      renovate/pypi-aihttp-vulnerability       -> origin/renovate/pypi-aihttp-vulnerability
+2026-12-15T16:39:22.5592620Z  * [new branch]      renovate/pypi-aiohttp-vulnerability      -> origin/renovate/pypi-aiohttp-vulnerability
+2026-12-15T16:39:22.5593565Z  * [new branch]      renovate/pypi-cairosvg-v2-9-1            -> origin/renovate/pypi-cairosvg-v2-9-1
+2026-12-15T16:39:22.5594285Z  * [new branch]      renovate/pypi-filelock-vulnerability     -> origin/renovate/pypi-filelock-vulnerability
+2026-12-15T16:39:22.5595192Z  * [new branch]      renovate/pypi-multidict-vulnerability    -> origin/renovate/pypi-multidict-vulnerability
+2026-12-15T16:39:22.5596345Z  * [new branch]      renovate/pypi-pillow-vulnerability       -> origin/renovate/pypi-pillow-vulnerability
+2026-12-15T16:39:22.5597086Z  * [new branch]      renovate/pypi-urllib3-vulnerability      -> origin/renovate/pypi-urllib3-vulnerability
+2026-12-15T16:39:22.5597945Z  * [new branch]      security/offline-ai-security-rollout-20261111 -> origin/security/offline-ai-security-rollout-20261111
+2026-12-15T16:39:22.5598623Z  * [new branch]      security/privacy-presidio-gitleaks-20261110 -> origin/security/privacy-presidio-gitleaks-20261110
+2026-12-15T16:39:22.5599174Z  * [new tag]         v0.1.0-alpha.1                           -> v0.1.0-alpha.1
+2026-12-15T16:39:22.5599581Z  * [new tag]         v0.2.0-alpha.1                           -> v0.2.0-alpha.1
+2026-12-15T16:39:22.5600051Z  * [new tag]         v0.3.0-alpha.1                           -> v0.3.0-alpha.1
+2026-12-15T16:39:22.5600457Z  * [new tag]         v0.4.0-alpha.1                           -> v0.4.0-alpha.1
+2026-12-15T16:39:22.5601532Z  * [new tag]         v0.6.0-alpha.1                           -> v0.6.0-alpha.1
+2026-12-15T16:39:22.5602124Z  * [new ref]         b57d0452bec41b22d76d3c1b1c49145211046fcd -> pull/251/merge
+2026-12-15T16:39:22.5603713Z ##[endgroup]
+2026-12-15T16:39:22.5604212Z ##[group]Determining the checkout info
+2026-12-15T16:39:22.5604756Z ##[endgroup]
+2026-12-15T16:39:22.5605164Z [command]/usr/bin/git sparse-checkout disable
+2026-12-15T16:39:22.5665532Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-15T16:39:22.5690579Z ##[group]Checking out the ref
+2026-12-15T16:39:22.5691243Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/251/merge
+2026-12-15T16:39:22.7094126Z Note: switching to 'refs/remotes/pull/251/merge'.
+2026-12-15T16:39:22.7094493Z 
+2026-12-15T16:39:22.7094668Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-15T16:39:22.7095198Z changes and commit them, and you can discard any commits you make in this
+2026-12-15T16:39:22.7095597Z state without impacting any branches by switching back to a branch.
+2026-12-15T16:39:22.7095878Z 
+2026-12-15T16:39:22.7096314Z If you want to create a new branch to retain commits you create, you may
+2026-12-15T16:39:22.7096831Z do so (now or later) by using -c with the switch command. Example:
+2026-12-15T16:39:22.7097064Z 
+2026-12-15T16:39:22.7097203Z   git switch -c <new-branch-name>
+2026-12-15T16:39:22.7097385Z 
+2026-12-15T16:39:22.7097485Z Or undo this operation with:
+2026-12-15T16:39:22.7097661Z 
+2026-12-15T16:39:22.7097764Z   git switch -
+2026-12-15T16:39:22.7097905Z 
+2026-12-15T16:39:22.7098089Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-15T16:39:22.7098348Z 
+2026-12-15T16:39:22.7098637Z HEAD is now at b57d045 Merge 4fae378cd413bda052c43f0c5f3639ce73fab2ef into 0635d69d874c9418b635fb47e73ee9600a4f2093
+2026-12-15T16:39:22.7111257Z ##[endgroup]
+2026-12-15T16:39:22.7111866Z ##[group]Setting up auth for fetching submodules
+2026-12-15T16:39:22.7115589Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-d671e5aa-1ffc-4d44-a628-b3c1dbe274d1.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-15T16:39:22.7145425Z [command]/usr/bin/git config --global include.path /home/runner/work/_temp/git-credentials-d671e5aa-1ffc-4d44-a628-b3c1dbe274d1.config
+2026-12-15T16:39:22.7167672Z [command]/usr/bin/git config --global --unset-all url.https://github.com/.insteadOf
+2026-12-15T16:39:22.7189270Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+2026-12-15T16:39:22.7214437Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf org-15080672@github.com:
+2026-12-15T16:39:22.7233716Z ##[endgroup]
+2026-12-15T16:39:22.7234295Z ##[group]Fetching submodules
+2026-12-15T16:39:22.7237029Z [command]/usr/bin/git submodule sync --recursive
+2026-12-15T16:39:22.7391005Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --recursive
+2026-12-15T16:39:22.7546494Z Submodule '.agents/plugins/conductor' (https://github.com/gemini-cli-extensions/conductor.git) registered for path '.agents/plugins/conductor'
+2026-12-15T16:39:22.7565151Z Cloning into '/home/runner/work/pelican-bench/pelican-bench/.agents/plugins/conductor'...
+2026-12-15T16:39:23.2076469Z Submodule path '.agents/plugins/conductor': checked out 'f06add33b598f4262a190f234828dda551db70d7'
+2026-12-15T16:39:23.2097286Z [command]/usr/bin/git submodule foreach --recursive git config --local gc.auto 0
+2026-12-15T16:39:23.2237703Z Entering '.agents/plugins/conductor'
+2026-12-15T16:39:23.2288032Z ##[endgroup]
+2026-12-15T16:39:23.2288455Z ##[group]Persisting credentials for submodules
+2026-12-15T16:39:23.2289193Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'url\.https\:\/\/github\.com\/\.insteadOf' && git config --local --unset-all 'url.https://github.com/.insteadOf' || :"
+2026-12-15T16:39:23.2425978Z Entering '.agents/plugins/conductor'
+2026-12-15T16:39:23.2469031Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T16:39:23.2609654Z Entering '.agents/plugins/conductor'
+2026-12-15T16:39:23.2628266Z file:/home/runner/work/pelican-bench/pelican-bench/.git/modules/.agents/plugins/conductor/config	remote.origin.url
+2026-12-15T16:39:23.2649112Z [command]/usr/bin/git config --file /home/runner/work/pelican-bench/pelican-bench/.git/modules/.agents/plugins/conductor/config includeIf.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git/modules/.agents/plugins/conductor.path /home/runner/work/_temp/git-credentials-d671e5aa-1ffc-4d44-a628-b3c1dbe274d1.config
+2026-12-15T16:39:23.2671806Z [command]/usr/bin/git config --file /home/runner/work/pelican-bench/pelican-bench/.git/modules/.agents/plugins/conductor/config includeIf.gitdir:/github/workspace/.git/modules/.agents/plugins/conductor.path /github/runner_temp/git-credentials-d671e5aa-1ffc-4d44-a628-b3c1dbe274d1.config
+2026-12-15T16:39:23.2693435Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'git@github.com:'
+2026-12-15T16:39:23.2837404Z Entering '.agents/plugins/conductor'
+2026-12-15T16:39:23.2871456Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'org-15080672@github.com:'
+2026-12-15T16:39:23.3013308Z Entering '.agents/plugins/conductor'
+2026-12-15T16:39:23.3044775Z ##[endgroup]
+2026-12-15T16:39:23.3077686Z [command]/usr/bin/git log -1 --format=%H
+2026-12-15T16:39:23.3096334Z b57d0452bec41b22d76d3c1b1c49145211046fcd
+2026-12-15T16:39:23.3299025Z ##[group]Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+2026-12-15T16:39:23.3299398Z with:
+2026-12-15T16:39:23.3299614Z   python-version: 3.14
+2026-12-15T16:39:23.3299853Z   check-latest: false
+2026-12-15T16:39:23.3301756Z   token: ***
+2026-12-15T16:39:23.3301972Z   update-environment: true
+2026-12-15T16:39:23.3302244Z   allow-prereleases: false
+2026-12-15T16:39:23.3302481Z   freethreaded: false
+2026-12-15T16:39:23.3302710Z ##[endgroup]
+2026-12-15T16:39:23.4217359Z ##[group]Installed versions
+2026-12-15T16:39:23.4312327Z Successfully set up CPython (3.14.10)
+2026-12-15T16:39:23.4312991Z ##[endgroup]
+2026-12-15T16:39:23.4427803Z ##[group]Run python -m pip install uv==0.11.8
+2026-12-15T16:39:23.4428255Z [36;1mpython -m pip install uv==0.11.8[0m
+2026-12-15T16:39:23.8059466Z shell: /usr/bin/bash -e {0}
+2026-12-15T16:39:23.8059852Z env:
+2026-12-15T16:39:23.8060250Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:39:23.8060862Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-15T16:39:23.8061413Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:39:23.8061952Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:39:23.8062429Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:39:23.8062911Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-15T16:39:23.8063692Z ##[endgroup]
+2026-12-15T16:39:27.3666774Z Collecting uv==0.11.8
+2026-12-15T16:39:27.4204624Z   Downloading uv-0.11.8-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+2026-12-15T16:39:27.4376828Z Downloading uv-0.11.8-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (24.8 MB)
+2026-12-15T16:39:27.8016637Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.8/24.8 MB 78.6 MB/s  0:00:00
+2026-12-15T16:39:28.0752578Z Installing collected packages: uv
+2026-12-15T16:39:28.3298132Z Successfully installed uv-0.11.8
+2026-12-15T16:39:28.3303463Z 
+2026-12-15T16:39:28.3303663Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-15T16:39:28.3304135Z [notice] To update, run: pip install --upgrade pip
+2026-12-15T16:39:28.4002658Z ##[group]Run bash scripts/verify_clean_clone.sh HEAD artifacts/clean-clone-ubuntu-24.04.json
+2026-12-15T16:39:28.4003229Z [36;1mbash scripts/verify_clean_clone.sh HEAD artifacts/clean-clone-ubuntu-24.04.json[0m
+2026-12-15T16:39:28.4032736Z shell: /usr/bin/bash -e {0}
+2026-12-15T16:39:28.4032979Z env:
+2026-12-15T16:39:28.4033235Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:39:28.4033636Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-15T16:39:28.4033998Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:39:28.4034331Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:39:28.4034802Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:39:28.4035157Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-15T16:39:28.4035464Z   PB_CLONE_PYTHON: 3.14
+2026-12-15T16:39:28.4035677Z ##[endgroup]
+2026-12-15T16:39:28.4356642Z Note: switching to 'b57d0452bec41b22d76d3c1b1c49145211046fcd'.
+2026-12-15T16:39:28.4356954Z 
+2026-12-15T16:39:28.4357225Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-15T16:39:28.4357873Z changes and commit them, and you can discard any commits you make in this
+2026-12-15T16:39:28.4358270Z state without impacting any branches by switching back to a branch.
+2026-12-15T16:39:28.4358483Z 
+2026-12-15T16:39:28.4358679Z If you want to create a new branch to retain commits you create, you may
+2026-12-15T16:39:28.4359054Z do so (now or later) by using -c with the switch command. Example:
+2026-12-15T16:39:28.4359273Z 
+2026-12-15T16:39:28.4359374Z   git switch -c <new-branch-name>
+2026-12-15T16:39:28.4359545Z 
+2026-12-15T16:39:28.4359646Z Or undo this operation with:
+2026-12-15T16:39:28.4359801Z 
+2026-12-15T16:39:28.4359908Z   git switch -
+2026-12-15T16:39:28.4360016Z 
+2026-12-15T16:39:28.4360481Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-15T16:39:28.4360723Z 
+2026-12-15T16:39:29.8387873Z Using CPython 3.14.10 interpreter at: /opt/hostedtoolcache/Python/3.14.10/x64/bin/python3.14
+2026-12-15T16:39:29.8388478Z Creating virtual environment at: /tmp/pelicanbench-clean-clone-hhJBKd/environment
+2026-12-15T16:39:29.8425656Z Resolved 66 packages in 0.64ms
+2026-12-15T16:39:29.8507877Z    Building pelicanbench @ file:///tmp/pelicanbench-clean-clone-hhJBKd/repo
+2026-12-15T16:39:29.9214453Z Downloading pydantic-core (2.0MiB)
+2026-12-15T16:39:29.9214862Z Downloading pygments (1.2MiB)
+2026-12-15T16:39:29.9219671Z Downloading pillow (6.8MiB)
+2026-12-15T16:39:29.9220090Z Downloading ruff (9.8MiB)
+2026-12-15T16:39:29.9220526Z Downloading hypothesis (1.1MiB)
+2026-12-15T16:39:29.9221203Z Downloading numpy (15.9MiB)
+2026-12-15T16:39:29.9221557Z Downloading nodejs-wheel-binaries (58.3MiB)
+2026-12-15T16:39:29.9225894Z Downloading basedpyright (12.9MiB)
+2026-12-15T16:39:29.9228038Z Downloading ty (12.4MiB)
+2026-12-15T16:39:30.1905064Z  Downloaded hypothesis
+2026-12-15T16:39:30.2087395Z  Downloaded pygments
+2026-12-15T16:39:30.2739364Z  Downloaded pydantic-core
+2026-12-15T16:39:30.5762879Z  Downloaded ruff
+2026-12-15T16:39:30.5833098Z  Downloaded pillow
+2026-12-15T16:39:30.6180419Z  Downloaded ty
+2026-12-15T16:39:30.6820755Z       Built pelicanbench @ file:///tmp/pelicanbench-clean-clone-hhJBKd/repo
+2026-12-15T16:39:30.9960766Z  Downloaded numpy
+2026-12-15T16:39:31.4353627Z  Downloaded basedpyright
+2026-12-15T16:39:31.5213600Z  Downloaded nodejs-wheel-binaries
+2026-12-15T16:39:31.5214299Z Prepared 44 packages in 1.67s
+2026-12-15T16:39:31.6364287Z Installed 44 packages in 114ms
+2026-12-15T16:39:31.6364769Z  + annotated-doc==0.0.5
+2026-12-15T16:39:31.6365078Z  + annotated-types==0.8.0
+2026-12-15T16:39:31.6365455Z  + attrs==26.1.0
+2026-12-15T16:39:31.6365768Z  + basedpyright==1.39.10
+2026-12-15T16:39:31.6366243Z  + cairocffi==1.7.1
+2026-12-15T16:39:31.6366534Z  + cairosvg==2.9.1
+2026-12-15T16:39:31.6366790Z  + cffi==2.1.1
+2026-12-15T16:39:31.6367164Z  + coverage==7.15.4
+2026-12-15T16:39:31.6367641Z  + cssselect2==0.9.0
+2026-12-15T16:39:31.6367919Z  + defusedxml==0.7.1
+2026-12-15T16:39:31.6368194Z  + execnet==2.1.2
+2026-12-15T16:39:31.6368484Z  + hypothesis==6.165.10
+2026-12-15T16:39:31.6368764Z  + iniconfig==2.3.0
+2026-12-15T16:39:31.6369045Z  + jsonschema==4.26.0
+2026-12-15T16:39:31.6369359Z  + jsonschema-specifications==2025.9.1
+2026-12-15T16:39:31.6369706Z  + markdown-it-py==4.2.0
+2026-12-15T16:39:31.6370120Z  + mdurl==0.1.2
+2026-12-15T16:39:31.6370434Z  + nodejs-wheel-binaries==24.19.0
+2026-12-15T16:39:31.6370744Z  + numpy==2.5.2
+2026-12-15T16:39:31.6372155Z  + packaging==26.3
+2026-12-15T16:39:31.6372547Z  + pelicanbench==0.4.0a1 (from file:///tmp/pelicanbench-clean-clone-hhJBKd/repo)
+2026-12-15T16:39:31.6373204Z  + pillow==13.0.0
+2026-12-15T16:39:31.6373504Z  + pluggy==1.6.0
+2026-12-15T16:39:31.6373795Z  + pycparser==3.0
+2026-12-15T16:39:31.6374068Z  + pydantic==2.13.4
+2026-12-15T16:39:31.6374326Z  + pydantic-core==2.46.4
+2026-12-15T16:39:31.6374637Z  + pygments==2.21.0
+2026-12-15T16:39:31.6374876Z  + pytest==9.1.1
+2026-12-15T16:39:31.6375095Z  + pytest-cov==7.1.0
+2026-12-15T16:39:31.6375378Z  + pytest-randomly==4.1.0
+2026-12-15T16:39:31.6375605Z  + pytest-timeout==2.4.0
+2026-12-15T16:39:31.6375859Z  + pytest-xdist==3.8.0
+2026-12-15T16:39:31.6376275Z  + referencing==0.37.0
+2026-12-15T16:39:31.6376517Z  + rich==15.0.0
+2026-12-15T16:39:31.6376742Z  + rpds-py==2026.6.3
+2026-12-15T16:39:31.6376954Z  + ruff==0.16.4
+2026-12-15T16:39:31.6377175Z  + shellingham==1.5.4
+2026-12-15T16:39:31.6377423Z  + sortedcontainers==2.4.0
+2026-12-15T16:39:31.6377644Z  + tinycss2==1.5.1
+2026-12-15T16:39:31.6377922Z  + ty==0.0.74
+2026-12-15T16:39:31.6378127Z  + typer==0.27.1
+2026-12-15T16:39:31.6378363Z  + typing-extensions==4.16.0
+2026-12-15T16:39:31.6378629Z  + typing-inspection==0.4.4
+2026-12-15T16:39:31.6378856Z  + webencodings==0.6.1
+2026-12-15T16:39:31.6457033Z == Syntax ==
+2026-12-15T16:39:32.3005885Z == Unit, malicious, integration, and contract tests ==
+2026-12-15T16:39:40.7874442Z ........................................................................ [  2%]
+2026-12-15T16:39:41.4010529Z ........................................................................ [  5%]
+2026-12-15T16:39:42.6736691Z ....................................................s................... [  8%]
+2026-12-15T16:39:46.5593528Z ........................................................................ [ 11%]
+2026-12-15T16:39:47.8055564Z ........................................................................ [ 14%]
+2026-12-15T16:39:51.2248056Z ........................................................................ [ 17%]
+2026-12-15T16:39:53.0879787Z ......s................................................................. [ 20%]
+2026-12-15T16:39:55.8021013Z ........................................................................ [ 22%]
+2026-12-15T16:40:02.5880348Z ........................................................................ [ 25%]
+2026-12-15T16:40:07.0711714Z ........................................................................ [ 28%]
+2026-12-15T16:40:07.2169236Z ........................................................................ [ 31%]
+2026-12-15T16:40:10.1831480Z ........................................................................ [ 34%]
+2026-12-15T16:40:11.1662596Z ........................................................................ [ 37%]
+2026-12-15T16:40:11.3008963Z ........................................................................ [ 40%]
+2026-12-15T16:40:12.2725194Z ........................................................................ [ 43%]
+2026-12-15T16:40:12.4132230Z ........................................................................ [ 45%]
+2026-12-15T16:40:14.0092778Z ..........s............................................................. [ 48%]
+2026-12-15T16:40:15.0207519Z ........................................................................ [ 51%]
+2026-12-15T16:40:17.2964782Z ........................................................................ [ 54%]
+2026-12-15T16:40:17.4352060Z ........................................................................ [ 57%]
+2026-12-15T16:40:18.0447705Z ........................................................................ [ 60%]
+2026-12-15T16:40:18.8873825Z ..s.......................................................... [ 62%]
+2026-12-15T16:40:20.4372273Z ........................................................................ [ 65%]
+2026-12-15T16:40:26.6917489Z ........................................................................ [ 68%]
+2026-12-15T16:40:27.8448646Z ...s................................................................ssss [ 71%]
+2026-12-15T16:40:28.5088238Z ss............................................................................................... [ 75%]
+2026-12-15T16:40:29.1788535Z ........................................................................ [ 78%]
+2026-12-15T16:40:30.6280628Z ........................................................................ [ 80%]
+2026-12-15T16:40:32.6301654Z ........................................................................ [ 83%]
+2026-12-15T16:40:33.1369574Z ........................................................................ [ 86%]
+2026-12-15T16:40:35.7155856Z ........................................................................ [ 89%]
+2026-12-15T16:40:40.1985681Z ........................................................................ [ 92%]
+2026-12-15T16:40:46.1008946Z ........................................................................ [ 95%]
+2026-12-15T16:40:47.1287259Z ........................................................................ [ 98%]
+2026-12-15T16:40:52.1049905Z .............s................................                           [100%]
+2026-12-15T16:40:52.1050734Z ================================ tests coverage ================================
+2026-12-15T16:40:52.1051400Z _______________ coverage: platform linux, python 3.14.10-final-0 _______________
+2026-12-15T16:40:52.1051651Z 
+2026-12-15T16:40:52.1051852Z Name                                                 Stmts   Miss Branch BrPart   Cover   Missing
+2026-12-15T16:40:52.1052518Z -------------------------------------------------------------------------------------------------
+2026-12-15T16:40:52.1053088Z src/pelicanbench/__init__.py                             3      0      0      0 100.00%
+2026-12-15T16:40:52.1053895Z src/pelicanbench/adapters.py                           296     28     90     17  85.23%   222, 224, 226, 231, 252, 259-269, 304->346, 309, 318, 326, 329, 335->340, 342-345, 467, 469, 471, 511
+2026-12-15T16:40:52.1054640Z src/pelicanbench/assurance.py                           85      0     18      0 100.00%
+2026-12-15T16:40:52.1055207Z src/pelicanbench/autonomous.py                          65      0     14      1  98.73%   14->exit
+2026-12-15T16:40:52.1056058Z src/pelicanbench/blinding.py                           282     32     78     29  82.50%   48, 94, 98, 169, 175, 242, 244, 247, 249, 258-261, 361, 395, 412, 414, 418, 420, 453, 455, 459, 476, 483, 503, 505, 521->525, 523, 527, 536, 538, 554, 605
+2026-12-15T16:40:52.1056978Z src/pelicanbench/calibration.py                        141      2     54      2  97.95%   147, 168
+2026-12-15T16:40:52.1057544Z src/pelicanbench/calibration_ops.py                     98      9     30      9  85.94%   55, 57, 59, 79->75, 90, 97-103, 104->87, 126->84, 132->84
+2026-12-15T16:40:52.1058281Z src/pelicanbench/campaign.py                           311     39    100     25  82.48%   65, 82, 84, 88, 113, 115, 117, 119, 121, 123, 127-128, 189, 193, 323-325, 328, 342, 351-354, 380, 382-392, 407, 409, 412-415, 516, 617, 639, 641, 643->648, 645
+2026-12-15T16:40:52.1059319Z src/pelicanbench/campaign_store.py                     488     47    138     38  85.78%   48->50, 52, 63, 81, 115, 125, 129, 185, 271, 371->373, 396, 398, 400, 517-520, 574-575, 594, 597, 654->656, 674, 683, 685, 690, 736->738, 759, 761, 769, 771, 806->808, 829, 856-859, 1017, 1019, 1025, 1028, 1031, 1035, 1037, 1051-1052, 1059-1060, 1069-1070, 1072-1073
+2026-12-15T16:40:52.1060296Z src/pelicanbench/campaign_worker.py                    292      1     76      1  99.46%   176
+2026-12-15T16:40:52.1060821Z src/pelicanbench/candidate.py                          135     12     42      9  88.14%   148, 152, 163, 171, 182, 197, 206, 245-247, 251, 264
+2026-12-15T16:40:52.1061360Z src/pelicanbench/canvas.py                             124      6     58      9  91.76%   75, 82, 84->88, 108->116, 110, 172, 176, 181->191, 183
+2026-12-15T16:40:52.1061837Z src/pelicanbench/challenge.py                           29      1      4      1  93.94%   39
+2026-12-15T16:40:52.1062562Z src/pelicanbench/cli.py                                547     46     70     14  90.28%   127, 146-147, 148->150, 211-224, 247->249, 249->251, 344-345, 492, 515, 613-614, 641-647, 663-672, 720, 750-751, 791-805, 858-870, 922, 925, 928, 1019->1021, 1091, 1094, 1191->1193, 1240->1242
+2026-12-15T16:40:52.1063347Z src/pelicanbench/coercion.py                            17      2     10      3  81.48%   21, 22->28, 25
+2026-12-15T16:40:52.1063866Z src/pelicanbench/conductor_docs.py                      83      2     20      2  96.12%   24, 41
+2026-12-15T16:40:52.1064299Z src/pelicanbench/contracts.py                           72      0     14      0 100.00%
+2026-12-15T16:40:52.1064719Z src/pelicanbench/corpus.py                              53      0     18      0 100.00%
+2026-12-15T16:40:52.1065128Z src/pelicanbench/corpus_cli.py                          19      0      0      0 100.00%
+2026-12-15T16:40:52.1065565Z src/pelicanbench/crossed_candidate.py                  212      2     66      2  98.56%   189, 253
+2026-12-15T16:40:52.1066044Z src/pelicanbench/crossed_reml.py                       159     10     48     10  90.34%   97, 100, 103, 113, 116, 150, 176, 252, 254, 273
+2026-12-15T16:40:52.1066823Z src/pelicanbench/crossed_scalable.py                   245     16     86     15  90.63%   108, 114, 118, 185, 193-194, 217, 235, 244, 254->258, 264, 269, 280, 287, 292, 300, 352
+2026-12-15T16:40:52.1067473Z src/pelicanbench/cycling.py                            393     12    168     12  95.72%   237, 248, 287, 293, 353, 376, 387, 552, 556, 656, 658, 755
+2026-12-15T16:40:52.1067962Z src/pelicanbench/cycling_cli.py                         28      0      6      0 100.00%
+2026-12-15T16:40:52.1068554Z src/pelicanbench/design_assurance.py                   163     20     52     23  80.00%   71, 77, 79, 97, 99, 105, 119, 121, 123, 132, 134, 144-148, 158, 160, 171->170, 173, 188, 193, 230, 281->286, 297->301, 301->306, 308
+2026-12-15T16:40:52.1069123Z src/pelicanbench/drift.py                               37      1     10      1  95.74%   55
+2026-12-15T16:40:52.1069655Z src/pelicanbench/ecosystem.py                          147      8     40      8  91.44%   91, 93, 95, 117, 119, 263, 297-298, 347->344, 360->359
+2026-12-15T16:40:52.1070184Z src/pelicanbench/empirical_nlp.py                      116      1     14      1  98.46%   178
+2026-12-15T16:40:52.1070679Z src/pelicanbench/environments.py                        35      0      6      5  87.80%   12->13, 12->exit, 13->14, 13->exit, 14->exit
+2026-12-15T16:40:52.1071141Z src/pelicanbench/explorer.py                            10      0      2      0 100.00%
+2026-12-15T16:40:52.1071609Z src/pelicanbench/fuzzing.py                            186     16     40      6  90.27%   77, 166, 224-225, 246, 275, 292-293, 348-349, 356-368, 372
+2026-12-15T16:40:52.1072127Z src/pelicanbench/hub_publication.py                     84      1     34      2  97.46%   64->69, 73
+2026-12-15T16:40:52.1072686Z src/pelicanbench/human_collection_http_v2.py           317     15    136     13  93.82%   120, 125, 133, 222, 225, 231, 261, 338, 341, 343, 396, 406, 417-418, 425
+2026-12-15T16:40:52.1073485Z src/pelicanbench/human_collection_operations_v2.py     393     30    108     22  89.22%   234, 247, 257-258, 270, 272, 277-278, 280, 290, 320, 332, 423, 428->exit, 441-442, 450, 461, 494, 532, 537, 544, 562, 576, 649, 656, 665, 716-720, 724
+2026-12-15T16:40:52.1074455Z src/pelicanbench/human_collection_v2.py                421     25    156     24  91.51%   154, 164, 168, 174, 177, 190, 201, 205, 208, 212, 214, 240, 274, 356, 369-371, 432, 435->437, 448, 478, 522, 556, 705, 743->745, 792, 830
+2026-12-15T16:40:52.1075100Z src/pelicanbench/human_eval.py                         151      7     48      7  92.96%   31, 46, 127, 230, 240, 243, 295
+2026-12-15T16:40:52.1075597Z src/pelicanbench/human_reference.py                     28      0      2      0 100.00%
+2026-12-15T16:40:52.1076189Z src/pelicanbench/human_study.py                        208      2     84      3  98.29%   237, 246, 361->359
+2026-12-15T16:40:52.1076838Z src/pelicanbench/human_study_exchange.py               368     21    182     21  92.36%   62, 76, 85, 88, 94, 121, 148, 176, 182, 185, 188, 194, 218, 224, 251, 260, 470, 491, 493, 500, 589
+2026-12-15T16:40:52.1077464Z src/pelicanbench/image_analysis.py                      25      2      2      0  92.59%   22-23
+2026-12-15T16:40:52.1077917Z src/pelicanbench/interoperability.py                    45      0     12      0 100.00%
+2026-12-15T16:40:52.1078403Z src/pelicanbench/io.py                                  51      1      8      1  96.61%   59
+2026-12-15T16:40:52.1078857Z src/pelicanbench/judge_calibration.py                  228      4     98      4  97.55%   50, 144, 248, 280
+2026-12-15T16:40:52.1079344Z src/pelicanbench/judge_firewall.py                      74      5     14      2  92.05%   59, 66, 70, 149-150
+2026-12-15T16:40:52.1079849Z src/pelicanbench/longitudinal.py                        79      1     28      1  98.13%   69
+2026-12-15T16:40:52.1080280Z src/pelicanbench/manifest.py                            23      0      2      1  96.00%   29->31
+2026-12-15T16:40:52.1080762Z src/pelicanbench/media_contracts.py                     27      0      6      0 100.00%
+2026-12-15T16:40:52.1081204Z src/pelicanbench/metamorphic.py                         98      1     14      0  99.11%   66
+2026-12-15T16:40:52.1081735Z src/pelicanbench/mock_services.py                      171     17     42      6  88.26%   56, 140, 234, 236-237, 244, 251-260, 277-278, 286-287, 291-297, 314->316
+2026-12-15T16:40:52.1082303Z src/pelicanbench/models.py                             199      5     14      5  95.31%   88, 125, 192, 194, 196
+2026-12-15T16:40:52.1082820Z src/pelicanbench/ontology.py                           249      8    128      6  95.76%   99, 147->149, 262-264, 281, 283, 285, 397
+2026-12-15T16:40:52.1083350Z src/pelicanbench/optional_runtime.py                    26      1     10      1  94.44%   43
+2026-12-15T16:40:52.1083787Z src/pelicanbench/pilot.py                               74      1     12      1  97.67%   95
+2026-12-15T16:40:52.1084221Z src/pelicanbench/power_simulation.py                    81      1     30      1  98.20%   67
+2026-12-15T16:40:52.1084681Z src/pelicanbench/prospective.py                        102      0     20      0 100.00%
+2026-12-15T16:40:52.1085153Z src/pelicanbench/protocol.py                            85      9     34      9  84.87%   32, 38, 52, 86, 95, 117, 121, 125, 127
+2026-12-15T16:40:52.1085680Z src/pelicanbench/provenance.py                          24      0     10      0 100.00%
+2026-12-15T16:40:52.1086266Z src/pelicanbench/publication.py                        165      5     48      4  95.77%   138->140, 142, 538, 541-543
+2026-12-15T16:40:52.1086788Z src/pelicanbench/publication_references.py              92      4     38      4  93.85%   48, 50, 56, 91
+2026-12-15T16:40:52.1087275Z src/pelicanbench/qualification.py                      209      1     46      1  99.22%   266
+2026-12-15T16:40:52.1087891Z src/pelicanbench/qualification_readiness.py            354      4    152      5  98.22%   149->154, 319, 532, 559, 575
+2026-12-15T16:40:52.1088575Z src/pelicanbench/qualification_runner.py               210     19     98     18  87.99%   56, 74, 83, 86, 209, 211, 220, 227, 231, 234, 241, 284, 286, 288, 295, 300, 365, 467, 513
+2026-12-15T16:40:52.1089167Z src/pelicanbench/reassessment.py                       119      5     48      5  94.01%   26, 77, 102, 104, 106
+2026-12-15T16:40:52.1089687Z src/pelicanbench/registry.py                            79      3     14      3  93.55%   41, 78, 86
+2026-12-15T16:40:52.1090146Z src/pelicanbench/release_manifest.py                    48      1      8      1  96.43%   47
+2026-12-15T16:40:52.1090896Z src/pelicanbench/release_packaging.py                  301     15    100      7  94.51%   38-45, 183-186, 199-202, 233, 353, 426, 429, 443->445, 484, 516->538
+2026-12-15T16:40:52.1091571Z src/pelicanbench/release_records.py                     32      0      0      0 100.00%
+2026-12-15T16:40:52.1092021Z src/pelicanbench/render.py                              86      2     24      0  98.18%   75-76
+2026-12-15T16:40:52.1092468Z src/pelicanbench/render_bridge.py                       70      1     10      1  97.50%   81
+2026-12-15T16:40:52.1093055Z src/pelicanbench/rendered_text_audit.py                100     11     34      7  85.07%   49->61, 56-57, 59->53, 62-65, 76, 80, 128-129, 162
+2026-12-15T16:40:52.1093606Z src/pelicanbench/repair.py                             127      4     36      5  94.48%   42, 76->78, 83, 178, 183
+2026-12-15T16:40:52.1094131Z src/pelicanbench/response_retention.py                 107      7     30      5  91.24%   93, 143, 194, 197, 238, 244-245
+2026-12-15T16:40:52.1094675Z src/pelicanbench/runner.py                             143      2     34      1  98.31%   196->198, 207-208
+2026-12-15T16:40:52.1095134Z src/pelicanbench/scene_cli.py                           40      0     12      0 100.00%
+2026-12-15T16:40:52.1095613Z src/pelicanbench/scenes.py                             359      3    188      4  98.72%   282, 356->358, 440, 454
+2026-12-15T16:40:52.1096200Z src/pelicanbench/scoring.py                             96      7     28      2  92.74%   98-99, 112-114, 264-265
+2026-12-15T16:40:52.1096683Z src/pelicanbench/self_learning.py                       52      0      6      0 100.00%
+2026-12-15T16:40:52.1097168Z src/pelicanbench/semantic.py                           224      7     80      9  94.74%   143, 193->exit, 200->exit, 401, 435, 437, 442, 468, 479
+2026-12-15T16:40:52.1097691Z src/pelicanbench/simon_archive.py                       88      2     30      2  96.61%   82, 86
+2026-12-15T16:40:52.1098162Z src/pelicanbench/simon_corpus.py                       162      3     54      5  96.30%   132, 142, 170->169, 188->187, 295
+2026-12-15T16:40:52.1098632Z src/pelicanbench/simulation.py                          69      0     16      0 100.00%
+2026-12-15T16:40:52.1099134Z src/pelicanbench/source_rights.py                      323     13    190     10  95.52%   219, 286-287, 298, 311, 374, 420-421, 442, 446, 462, 509, 560
+2026-12-15T16:40:52.1099693Z src/pelicanbench/statistics.py                         168     14     40      7  88.94%   35-37, 104, 149, 164, 170-171, 180-182, 208, 249, 287
+2026-12-15T16:40:52.1100291Z src/pelicanbench/study_freeze.py                       313     19    114     15  92.04%   178, 214->207, 252, 317, 320, 324, 328-329, 384, 386, 396, 413, 447, 454-456, 506, 508, 512, 523
+2026-12-15T16:40:52.1100985Z src/pelicanbench/svg.py                                283     15    106     11  93.32%   76, 79-80, 116, 125-126, 132, 156, 162->174, 167-168, 208-209, 241, 344, 352
+2026-12-15T16:40:52.1101495Z src/pelicanbench/svg_namespace_audit.py                 54      0     16      0 100.00%
+2026-12-15T16:40:52.1101960Z src/pelicanbench/t14_custody.py                         62     10     22      6  80.95%   45, 50, 56, 67, 92, 94, 150-153
+2026-12-15T16:40:52.1102533Z src/pelicanbench/t14_rating.py                         196     23     94     23  84.14%   37, 48, 51, 53, 100, 103, 108, 113, 118, 120, 125, 131, 133, 135, 140, 142, 144, 148, 155, 163, 166, 169, 182
+2026-12-15T16:40:52.1103102Z src/pelicanbench/t14_statistics.py                     130     10     48      8  89.89%   16, 20, 49, 74, 76, 78, 84, 157-159
+2026-12-15T16:40:52.1103712Z src/pelicanbench/taskgen.py                            162     14     76     16  87.39%   28, 39, 48, 54, 58, 75, 79, 81, 262, 266, 270, 273->275, 275->292, 293, 323, 352
+2026-12-15T16:40:52.1104253Z src/pelicanbench/timeutil.py                            10      0      2      0 100.00%
+2026-12-15T16:40:52.1104678Z src/pelicanbench/trajectory.py                          64      0     18      0 100.00%
+2026-12-15T16:40:52.1106169Z src/pelicanbench/validation.py                         560    115    272     78  76.56%   166-167, 191, 199, 202, 223, 226, 242-245, 249, 266, 269-271, 273, 280->307, 284, 299, 314, 327, 338, 348, 358, 368, 378->435, 382, 392, 402, 416-417, 443, 447, 464, 473, 483, 493, 503-511, 515-523, 529, 539, 548, 559, 581, 595, 606, 617, 627, 637, 649-650, 660, 675, 684-690, 693, 708-709, 727, 730-731, 739-747, 751, 762, 772-780, 785-793, 813, 820, 822-832, 850, 854-855, 866, 889, 925, 941, 945-946, 957, 967-976, 980, 996, 1008, 1022, 1030, 1078->1090, 1172-1173, 1182, 1191, 1205, 1223, 1248, 1288, 1303, 1312->1342, 1315-1316, 1350, 1358-1359, 1369->1379, 1372-1373, 1385-1386, 1393->1415, 1396-1397, 1429->1432, 1447, 1471
+2026-12-15T16:40:52.1107649Z src/pelicanbench/verification.py                       130      0     22      0 100.00%
+2026-12-15T16:40:52.1108130Z src/pelicanbench/workgraph.py                          120      4     38      4  94.94%   39, 45, 60, 67
+2026-12-15T16:40:52.1108586Z -------------------------------------------------------------------------------------------------
+2026-12-15T16:40:52.1108994Z TOTAL                                                14409    813   4798    640  92.24%
+2026-12-15T16:40:52.1109357Z Coverage XML written to file coverage.xml
+2026-12-15T16:40:52.1109708Z Required test coverage of 90% reached. Total coverage: 92.24%
+2026-12-15T16:40:52.1110083Z =========================== short test summary info ============================
+2026-12-15T16:40:52.1110592Z SKIPPED [1] tests/contract/test_ontology_shacl_runner.py:62: optional genuine SHACL engine unavailable; not SHACL success
+2026-12-15T16:40:52.1111117Z SKIPPED [1] tests/test_cli_extended.py:151: Inkscape not installed
+2026-12-15T16:40:52.1111660Z SKIPPED [1] tests/contract/test_evidence_archive_privacy.py:506: Explicit qualified provider/runtime settings required for this live lane
+2026-12-15T16:40:52.1112266Z SKIPPED [1] tests/unit/test_mutation_workspace.py:143: requires the lock-pinned optional mutation extra
+2026-12-15T16:40:52.1112913Z SKIPPED [1] tests/unit/test_rendered_text_audit.py:214: actual OCR qualification runs in its dedicated receiving workflow
+2026-12-15T16:40:52.1113562Z SKIPPED [1] tests/contract/test_repository_maintenance.py:501: Pinned source is exercised in the dedicated maintenance validation job
+2026-12-15T16:40:52.1114248Z SKIPPED [1] tests/contract/test_repository_maintenance.py:437: Pinned source is exercised in the dedicated maintenance validation job
+2026-12-15T16:40:52.1114910Z SKIPPED [1] tests/contract/test_repository_maintenance.py:527: Pinned source is exercised in the dedicated maintenance validation job
+2026-12-15T16:40:52.1115591Z SKIPPED [1] tests/contract/test_repository_maintenance.py:467: Pinned source is exercised in the dedicated maintenance validation job
+2026-12-15T16:40:52.1116432Z SKIPPED [1] tests/contract/test_repository_maintenance.py:484: Pinned source is exercised in the dedicated maintenance validation job
+2026-12-15T16:40:52.1117109Z SKIPPED [1] tests/contract/test_repository_maintenance.py:513: Pinned source is exercised in the dedicated maintenance validation job
+2026-12-15T16:40:52.1117688Z SKIPPED [1] tests/test_assurance_render_bridge.py:39: Inkscape not installed
+2026-12-15T16:40:52.1118093Z 2496 passed, 12 skipped, 58 subtests passed in 77.26s (0:01:17)
+2026-12-15T16:40:52.3906421Z == Repository contracts and release assurance ==
+2026-12-15T16:40:53.0028211Z Repository contract valid.
+2026-12-15T16:40:53.3747642Z Verified 21 schema snapshots.
+2026-12-15T16:40:53.5275966Z Verified 28 tracks, 112 phases and 5 release blockers.
+2026-12-15T16:40:53.6538645Z Conductor registry and status views are current.
+2026-12-15T16:40:53.7128585Z Conductor submodule and PelicanBench skill adapters are synchronized.
+2026-12-15T16:40:53.8328086Z Rights audit passed for 5 registered sources and 255 sourced records.
+2026-12-15T16:40:58.0657537Z T14 candidate deterministic: 96 episodes; proposed 72/24 split across 18/6 groups
+2026-12-15T16:41:01.3866415Z T14 candidate package valid: 96 episodes; proposed 72/24 split across 18/6 groups
+2026-12-15T16:41:02.6487436Z T14 diagnostics deterministic: 40 non-normative cases
+2026-12-15T16:41:03.9154009Z T14 diagnostic package valid: 40 separate non-normative cases
+2026-12-15T16:41:03.9979971Z T14 prospective statistical plan valid: real candidate and synthetic 24x4; 18/6
+2026-12-15T16:41:04.0238160Z Historical T14 freeze verified; current toolchain has separate E2 fixture conformance
+2026-12-15T16:41:04.0474533Z T14 exact-hash packet frozen as procedural non-independent E2 preparation; ratings and downstream gates remain unauthorized
+2026-12-15T16:41:04.4925171Z Profile: v0.4-alpha
+2026-12-15T16:41:04.4925625Z PASS C-CAL-DESIGN-01: E2 (requires E2)
+2026-12-15T16:41:04.4926043Z PASS C-CAND-01: E2 (requires E2)
+2026-12-15T16:41:04.4926501Z PASS C-ECO-01: E2 (requires E2)
+2026-12-15T16:41:04.4926777Z PASS C-HUM-STAGE-02: E2 (requires E2)
+2026-12-15T16:41:04.4927100Z PASS C-HUM-X-01: E2 (requires E2)
+2026-12-15T16:41:04.4927335Z PASS C-ID-01: E2 (requires E2)
+2026-12-15T16:41:04.4927608Z PASS C-MODEL-01: E2 (requires E2)
+2026-12-15T16:41:04.4927849Z PASS C-NLP-01: E2 (requires E2)
+2026-12-15T16:41:04.4928107Z PASS C-ONTO-01: E2 (requires E2)
+2026-12-15T16:41:04.4928352Z PASS C-PUB-01: E2 (requires E2)
+2026-12-15T16:41:04.4928586Z PASS C-QUAL-02: E2 (requires E2)
+2026-12-15T16:41:04.4928832Z PASS C-QUALITY-01: E2 (requires E2)
+2026-12-15T16:41:04.4929078Z PASS C-RUN-01: E2 (requires E2)
+2026-12-15T16:41:04.4929365Z PASS C-SEC-01: E2 (requires E2)
+2026-12-15T16:41:04.4929598Z PASS C-SEM-01: E2 (requires E2)
+2026-12-15T16:41:04.4929829Z PASS C-STAT-01: E2 (requires E2)
+2026-12-15T16:41:04.4930072Z PASS C-TASK-01: E2 (requires E2)
+2026-12-15T16:41:04.4930291Z READY
+2026-12-15T16:41:04.5429787Z == First-party ecosystem and model qualification audit ==
+2026-12-15T16:41:05.5209153Z == GitHub work graph dry run ==
+2026-12-15T16:41:05.5682878Z {
+2026-12-15T16:41:05.5683137Z   "mode": "dry-run",
+2026-12-15T16:41:05.5683375Z   "parent_issues": 28,
+2026-12-15T16:41:05.5683634Z   "phase_issues": 112,
+2026-12-15T16:41:05.5683860Z   "release_blocker_issues": 5,
+2026-12-15T16:41:05.5684129Z   "repository": "edithatogo/pelican-bench",
+2026-12-15T16:41:05.5684450Z   "total_issues": 178,
+2026-12-15T16:41:05.5684669Z   "work_package_issues": 33
+2026-12-15T16:41:05.5684915Z }
+2026-12-15T16:41:05.6118983Z {
+2026-12-15T16:41:05.6119380Z   "title": "PelicanBench roadmap",
+2026-12-15T16:41:05.6119705Z   "items_ready": 178,
+2026-12-15T16:41:05.6120003Z   "mode": "dry-run"
+2026-12-15T16:41:05.6120227Z }
+2026-12-15T16:41:05.6178292Z == Prospective candidate, empirical bridge, and canary commitments ==
+2026-12-15T16:41:07.1308690Z == Deterministic model and judge qualification plans ==
+2026-12-15T16:41:08.1089441Z == Deterministic staged prospective execution plan ==
+2026-12-15T16:41:09.1631008Z == Normative scorer metamorphic challenge ==
+2026-12-15T16:41:09.8302485Z == Bounded deterministic SVG mutation fuzzing ==
+2026-12-15T16:41:10.9682943Z == Coverage-guided SVG mutation fuzzing ==
+2026-12-15T16:41:12.1678731Z == Cross-renderer bridge ==
+2026-12-15T16:41:12.1679869Z Renderer bridge skipped: Inkscape unavailable.
+2026-12-15T16:41:12.1680263Z == Deterministic fixture replay ==
+2026-12-15T16:41:13.2598970Z == Deterministic SBOM ==
+2026-12-15T16:41:13.9407812Z == Deterministic publication hand-off ==
+2026-12-15T16:41:17.5597627Z == repository-standards verification receipt ==
+2026-12-15T16:41:18.3922639Z == Dependency-free quality, prose, toolchain, mutation, and taxonomy gates ==
+2026-12-15T16:41:19.7354710Z WARNING FMT004 hf/human-calibration/reference_v2.py:231:121 line length is 143 characters
+2026-12-15T16:41:19.7355527Z WARNING FMT004 hf/human-calibration/reference_v2.py:247:121 line length is 126 characters
+2026-12-15T16:41:19.7356443Z WARNING FMT004 hf/openenv/build_deployment.py:143:121 line length is 127 characters
+2026-12-15T16:41:19.7356958Z WARNING FMT004 hf/openenv/build_deployment.py:144:121 line length is 166 characters
+2026-12-15T16:41:19.7357426Z WARNING FMT004 hf/openenv/verify_transport.py:400:121 line length is 128 characters
+2026-12-15T16:41:19.7357870Z WARNING FMT004 scripts/analyse_licensed_history.py:166:121 line length is 122 characters
+2026-12-15T16:41:19.7358358Z WARNING FMT004 scripts/audit_simon_archive.py:73:121 line length is 127 characters
+2026-12-15T16:41:19.7358843Z WARNING FMT004 scripts/build_cycling_svg_fixtures.py:91:121 line length is 123 characters
+2026-12-15T16:41:19.7359337Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:179:121 line length is 150 characters
+2026-12-15T16:41:19.7359919Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:183:121 line length is 124 characters
+2026-12-15T16:41:19.7360390Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:190:121 line length is 136 characters
+2026-12-15T16:41:19.7360892Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:199:121 line length is 159 characters
+2026-12-15T16:41:19.7361382Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:204:121 line length is 154 characters
+2026-12-15T16:41:19.7361862Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:208:121 line length is 173 characters
+2026-12-15T16:41:19.7362392Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:212:121 line length is 129 characters
+2026-12-15T16:41:19.7362854Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:215:121 line length is 158 characters
+2026-12-15T16:41:19.7363353Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:216:121 line length is 132 characters
+2026-12-15T16:41:19.7363832Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:217:121 line length is 159 characters
+2026-12-15T16:41:19.7364308Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:226:121 line length is 207 characters
+2026-12-15T16:41:19.7364807Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:230:121 line length is 166 characters
+2026-12-15T16:41:19.7365285Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:234:121 line length is 199 characters
+2026-12-15T16:41:19.7365856Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:239:121 line length is 160 characters
+2026-12-15T16:41:19.7366546Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:243:121 line length is 171 characters
+2026-12-15T16:41:19.7367080Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:247:121 line length is 172 characters
+2026-12-15T16:41:19.7367584Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:251:121 line length is 136 characters
+2026-12-15T16:41:19.7368057Z WARNING FMT004 scripts/build_t14_candidate_episodes.py:352:121 line length is 199 characters
+2026-12-15T16:41:19.7368552Z WARNING FMT004 scripts/build_t14_diagnostic_episodes.py:36:121 line length is 122 characters
+2026-12-15T16:41:19.7369059Z WARNING FMT004 scripts/build_t14_diagnostic_episodes.py:46:121 line length is 130 characters
+2026-12-15T16:41:19.7369533Z WARNING FMT004 scripts/profile_fixture.py:255:121 line length is 310 characters
+2026-12-15T16:41:19.7369974Z WARNING FMT004 scripts/profile_fixture.py:263:121 line length is 182 characters
+2026-12-15T16:41:19.7370401Z WARNING FMT004 scripts/profile_fixture.py:269:121 line length is 143 characters
+2026-12-15T16:41:19.7370827Z WARNING FMT004 scripts/profile_fixture.py:272:121 line length is 169 characters
+2026-12-15T16:41:19.7371350Z WARNING FMT004 scripts/profile_fixture.py:341:121 line length is 168 characters
+2026-12-15T16:41:19.7371794Z WARNING FMT004 scripts/scan_evidence_archives.py:513:121 line length is 129 characters
+2026-12-15T16:41:19.7372335Z WARNING FMT004 scripts/t14_frozen_steward_app.py:30:121 line length is 3803 characters
+2026-12-15T16:41:19.7372779Z WARNING FMT004 scripts/t14_steward_app.py:100:121 line length is 708 characters
+2026-12-15T16:41:19.7373213Z WARNING FMT004 scripts/t14_steward_app.py:103:121 line length is 296 characters
+2026-12-15T16:41:19.7373698Z WARNING FMT004 scripts/t14_steward_app.py:107:121 line length is 220 characters
+2026-12-15T16:41:19.7374132Z WARNING FMT004 scripts/t14_steward_app.py:108:121 line length is 221 characters
+2026-12-15T16:41:19.7374563Z WARNING FMT004 scripts/t14_steward_app.py:109:121 line length is 222 characters
+2026-12-15T16:41:19.7374969Z WARNING FMT004 scripts/t14_steward_app.py:111:121 line length is 175 characters
+2026-12-15T16:41:19.7375417Z WARNING FMT004 scripts/t14_steward_app.py:112:121 line length is 228 characters
+2026-12-15T16:41:19.7375824Z WARNING FMT004 scripts/t14_steward_app.py:116:121 line length is 536 characters
+2026-12-15T16:41:19.7376363Z WARNING FMT004 scripts/t14_steward_app.py:118:121 line length is 934 characters
+2026-12-15T16:41:19.7376863Z WARNING FMT004 scripts/t14_steward_app.py:125:121 line length is 472 characters
+2026-12-15T16:41:19.7377265Z WARNING FMT004 scripts/t14_steward_app.py:127:121 line length is 266 characters
+2026-12-15T16:41:19.7377687Z WARNING FMT004 scripts/t14_steward_app.py:128:121 line length is 1113 characters
+2026-12-15T16:41:19.7378112Z WARNING FMT004 scripts/t14_steward_app.py:129:121 line length is 630 characters
+2026-12-15T16:41:19.7378549Z WARNING FMT004 scripts/t14_steward_app.py:131:121 line length is 274 characters
+2026-12-15T16:41:19.7378982Z WARNING FMT004 scripts/t14_steward_app.py:132:121 line length is 281 characters
+2026-12-15T16:41:19.7379390Z WARNING FMT004 scripts/t14_steward_app.py:133:121 line length is 262 characters
+2026-12-15T16:41:19.7379801Z WARNING FMT004 scripts/t14_steward_app.py:134:121 line length is 164 characters
+2026-12-15T16:41:19.7380235Z WARNING FMT004 scripts/t14_steward_app.py:135:121 line length is 163 characters
+2026-12-15T16:41:19.7380648Z WARNING FMT004 scripts/t14_steward_app.py:136:121 line length is 297 characters
+2026-12-15T16:41:19.7381069Z WARNING FMT004 scripts/t14_steward_app.py:138:121 line length is 480 characters
+2026-12-15T16:41:19.7381505Z WARNING FMT004 scripts/t14_steward_app.py:139:121 line length is 347 characters
+2026-12-15T16:41:19.7381941Z WARNING FMT004 scripts/validate_ontology_shacl.py:117:121 line length is 122 characters
+2026-12-15T16:41:19.7382439Z WARNING FMT004 scripts/validate_ontology_shacl.py:118:121 line length is 128 characters
+2026-12-15T16:41:19.7382894Z WARNING FMT004 scripts/verify_crossed_reml.py:79:121 line length is 193 characters
+2026-12-15T16:41:19.7383343Z WARNING FMT004 scripts/verify_crossed_reml.py:169:121 line length is 141 characters
+2026-12-15T16:41:19.7383788Z WARNING FMT004 scripts/verify_crossed_scalable.py:153:121 line length is 161 characters
+2026-12-15T16:41:19.7384261Z WARNING FMT004 src/pelicanbench/human_study_exchange.py:574:121 line length is 174 characters
+2026-12-15T16:41:19.7384820Z WARNING FMT004 src/pelicanbench/human_study_exchange.py:575:121 line length is 159 characters
+2026-12-15T16:41:19.7385312Z WARNING FMT004 src/pelicanbench/human_study_exchange.py:632:121 line length is 191 characters
+2026-12-15T16:41:19.7385809Z WARNING FMT004 src/pelicanbench/human_study_exchange.py:633:121 line length is 131 characters
+2026-12-15T16:41:19.7386413Z WARNING FMT004 src/pelicanbench/human_study_exchange.py:634:121 line length is 133 characters
+2026-12-15T16:41:19.7386886Z WARNING FMT004 src/pelicanbench/human_study_exchange.py:635:121 line length is 125 characters
+2026-12-15T16:41:19.7387404Z WARNING FMT004 src/pelicanbench/human_study_exchange.py:650:121 line length is 136 characters
+2026-12-15T16:41:19.7387914Z WARNING FMT004 src/pelicanbench/human_study_exchange.py:651:121 line length is 143 characters
+2026-12-15T16:41:19.7388400Z WARNING FMT004 src/pelicanbench/human_study_exchange.py:652:121 line length is 197 characters
+2026-12-15T16:41:19.7388882Z WARNING FMT004 src/pelicanbench/human_study_exchange.py:653:121 line length is 228 characters
+2026-12-15T16:41:19.7389356Z WARNING FMT004 src/pelicanbench/human_study_exchange.py:654:121 line length is 131 characters
+2026-12-15T16:41:19.7389943Z WARNING FMT004 src/pelicanbench/human_study_exchange.py:655:121 line length is 158 characters
+2026-12-15T16:41:19.7390427Z WARNING FMT004 src/pelicanbench/human_study_exchange.py:656:121 line length is 145 characters
+2026-12-15T16:41:19.7390905Z WARNING FMT004 src/pelicanbench/human_study_exchange.py:657:121 line length is 145 characters
+2026-12-15T16:41:19.7391421Z WARNING FMT004 src/pelicanbench/human_study_exchange.py:663:121 line length is 122 characters
+2026-12-15T16:41:19.7391911Z WARNING FMT004 src/pelicanbench/qualification_readiness.py:731:121 line length is 166 characters
+2026-12-15T16:41:19.7392464Z WARNING FMT004 src/pelicanbench/qualification_readiness.py:732:121 line length is 134 characters
+2026-12-15T16:41:19.7392955Z WARNING FMT004 src/pelicanbench/reassessment.py:220:121 line length is 159 characters
+2026-12-15T16:41:19.7393439Z WARNING FMT004 src/pelicanbench/scenes.py:446:121 line length is 133 characters
+2026-12-15T16:41:19.7393836Z Static audit: 1026 files, 0 errors, 80 warnings.
+2026-12-15T16:41:19.8724712Z {
+2026-12-15T16:41:19.8725271Z   "claim": "Missing local tools are not represented as having passed; repository-native fallbacks run separately.",
+2026-12-15T16:41:19.8725880Z   "local_tools_available": 5,
+2026-12-15T16:41:19.8726375Z   "missing_ci_tools": [
+2026-12-15T16:41:19.8726710Z     "vale"
+2026-12-15T16:41:19.8726988Z   ],
+2026-12-15T16:41:19.8727236Z   "schema_version": "1.0.0",
+2026-12-15T16:41:19.8727518Z   "tools": [
+2026-12-15T16:41:19.8727804Z     {
+2026-12-15T16:41:19.8728067Z       "available_locally": true,
+2026-12-15T16:41:19.8728476Z       "kind": "executable",
+2026-12-15T16:41:19.8728900Z       "location": "/tmp/pelicanbench-clean-clone-hhJBKd/environment/bin/ruff",
+2026-12-15T16:41:19.8729404Z       "required_in_ci": true,
+2026-12-15T16:41:19.8729723Z       "tool": "ruff",
+2026-12-15T16:41:19.8730015Z       "verification_state": "locally-runnable"
+2026-12-15T16:41:19.8730469Z     },
+2026-12-15T16:41:19.8730702Z     {
+2026-12-15T16:41:19.8730922Z       "available_locally": true,
+2026-12-15T16:41:19.8731258Z       "kind": "executable",
+2026-12-15T16:41:19.8731599Z       "location": "/tmp/pelicanbench-clean-clone-hhJBKd/environment/bin/ty",
+2026-12-15T16:41:19.8732094Z       "required_in_ci": true,
+2026-12-15T16:41:19.8732335Z       "tool": "ty",
+2026-12-15T16:41:19.8732574Z       "verification_state": "locally-runnable"
+2026-12-15T16:41:19.8732888Z     },
+2026-12-15T16:41:19.8733085Z     {
+2026-12-15T16:41:19.8733341Z       "available_locally": true,
+2026-12-15T16:41:19.8733584Z       "kind": "executable",
+2026-12-15T16:41:19.8733924Z       "location": "/tmp/pelicanbench-clean-clone-hhJBKd/environment/bin/basedpyright",
+2026-12-15T16:41:19.8734338Z       "required_in_ci": true,
+2026-12-15T16:41:19.8734580Z       "tool": "basedpyright",
+2026-12-15T16:41:19.8734858Z       "verification_state": "locally-runnable"
+2026-12-15T16:41:19.8735130Z     },
+2026-12-15T16:41:19.8735320Z     {
+2026-12-15T16:41:19.8735538Z       "available_locally": false,
+2026-12-15T16:41:19.8735813Z       "kind": "executable",
+2026-12-15T16:41:19.8736058Z       "location": null,
+2026-12-15T16:41:19.8736463Z       "required_in_ci": true,
+2026-12-15T16:41:19.8736697Z       "tool": "vale",
+2026-12-15T16:41:19.8736959Z       "verification_state": "deferred-to-ci"
+2026-12-15T16:41:19.8737218Z     },
+2026-12-15T16:41:19.8737416Z     {
+2026-12-15T16:41:19.8737645Z       "available_locally": true,
+2026-12-15T16:41:19.8737889Z       "kind": "module",
+2026-12-15T16:41:19.8738115Z       "location": null,
+2026-12-15T16:41:19.8738379Z       "required_in_ci": true,
+2026-12-15T16:41:19.8738622Z       "tool": "hypothesis",
+2026-12-15T16:41:19.8738902Z       "verification_state": "locally-runnable"
+2026-12-15T16:41:19.8739159Z     },
+2026-12-15T16:41:19.8739421Z     {
+2026-12-15T16:41:19.8739739Z       "available_locally": false,
+2026-12-15T16:41:19.8739974Z       "kind": "executable",
+2026-12-15T16:41:19.8740225Z       "location": null,
+2026-12-15T16:41:19.8740450Z       "required_in_ci": false,
+2026-12-15T16:41:19.8740682Z       "tool": "mutmut",
+2026-12-15T16:41:19.8741093Z       "verification_state": "deferred-to-ci"
+2026-12-15T16:41:19.8741354Z     },
+2026-12-15T16:41:19.8741553Z     {
+2026-12-15T16:41:19.8741757Z       "available_locally": true,
+2026-12-15T16:41:19.8742038Z       "kind": "executable",
+2026-12-15T16:41:19.8742325Z       "location": "/home/runner/.cargo/bin/cargo",
+2026-12-15T16:41:19.8742609Z       "required_in_ci": true,
+2026-12-15T16:41:19.8742859Z       "tool": "cargo",
+2026-12-15T16:41:19.8743108Z       "verification_state": "locally-runnable"
+2026-12-15T16:41:19.8743356Z     },
+2026-12-15T16:41:19.8743586Z     {
+2026-12-15T16:41:19.8743794Z       "available_locally": false,
+2026-12-15T16:41:19.8744048Z       "kind": "executable",
+2026-12-15T16:41:19.8744284Z       "location": null,
+2026-12-15T16:41:19.8744580Z       "required_in_ci": false,
+2026-12-15T16:41:19.8744850Z       "tool": "mojo",
+2026-12-15T16:41:19.8745088Z       "verification_state": "deferred-to-ci"
+2026-12-15T16:41:19.8745340Z     },
+2026-12-15T16:41:19.8745533Z     {
+2026-12-15T16:41:19.8745739Z       "available_locally": false,
+2026-12-15T16:41:19.8746009Z       "kind": "executable",
+2026-12-15T16:41:19.8746411Z       "location": null,
+2026-12-15T16:41:19.8746628Z       "required_in_ci": false,
+2026-12-15T16:41:19.8746890Z       "tool": "entire",
+2026-12-15T16:41:19.8747164Z       "verification_state": "deferred-to-ci"
+2026-12-15T16:41:19.8747443Z     }
+2026-12-15T16:41:19.8747633Z   ]
+2026-12-15T16:41:19.8747820Z }
+2026-12-15T16:41:25.9043985Z {
+2026-12-15T16:41:25.9044611Z   "infrastructure_errors": 0,
+2026-12-15T16:41:25.9045330Z   "mutants": [
+2026-12-15T16:41:25.9045725Z     {
+2026-12-15T16:41:25.9046311Z       "killed": true,
+2026-12-15T16:41:25.9046789Z       "mutant_id": "M-CANVAS-LIMIT",
+2026-12-15T16:41:25.9050622Z       "output_tail": "\n    def test_kills_canvas_limit_boundary_mutant() -> None:\n        canvas = CanvasEnvironment(max_elements=1)\n        canvas.step(_circle(\"one\"))\n>       with pytest.raises(ValueError, match=\"element limit\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntests/mutation/test_mutation_sentinels.py:33: Failed\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_canvas_limit_boundary_mutant - Failed: DID NOT RAISE ValueError\n1 failed, 9 deselected, 1 warning in 0.18s",
+2026-12-15T16:41:25.9053378Z       "returncode": 1,
+2026-12-15T16:41:25.9053650Z       "status": "killed"
+2026-12-15T16:41:25.9053911Z     },
+2026-12-15T16:41:25.9054209Z     {
+2026-12-15T16:41:25.9054447Z       "killed": true,
+2026-12-15T16:41:25.9054754Z       "mutant_id": "M-PILOT-EMPTY-TASKS",
+2026-12-15T16:41:25.9057073Z       "output_tail": "=================================== FAILURES ===================================\n___________________ test_kills_empty_task_acceptance_mutant ____________________\n\n    def test_kills_empty_task_acceptance_mutant() -> None:\n>       with pytest.raises(ValueError, match=\"pilot tasks\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntests/mutation/test_mutation_sentinels.py:43: Failed\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_empty_task_acceptance_mutant - Failed: DID NOT RAISE ValueError\n1 failed, 9 deselected, 1 warning in 0.18s",
+2026-12-15T16:41:25.9058941Z       "returncode": 1,
+2026-12-15T16:41:25.9059299Z       "status": "killed"
+2026-12-15T16:41:25.9059563Z     },
+2026-12-15T16:41:25.9059803Z     {
+2026-12-15T16:41:25.9060047Z       "killed": true,
+2026-12-15T16:41:25.9060359Z       "mutant_id": "M-CONTRACT-ALWAYS-VALID",
+2026-12-15T16:41:25.9064255Z       "output_tail": "    def test_kills_contract_validity_mutant(root: Path) -> None:\n        contract = load_contract(root / \"benchmark/contracts/human-rating-exchange.json\")\n        result = verify_contract_payload(contract, \"event\", {\"email\": \"forbidden@example.org\"})\n>       assert not result.valid\nE       assert not True\nE        +  where True = ContractVerification(contract_id='contract:human-rating-exchange-v1', contract_digest='sha256:4e6360ecf7a15e8892a95d24...wed ('email' was unexpected)\"), payload_hash='sha256:430049d42f8f03d65bd4aba66e13d2b61435fad5836e3d523b7865aae1668e73').valid\n\ntests/mutation/test_mutation_sentinels.py:50: AssertionError\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_contract_validity_mutant - assert not True\n +  where True = ContractVerification(contract_id='contract:human-rating-exchange-v1', contract_digest='sha256:4e6360ecf7a15e8892a95d24...wed ('email' was unexpected)\"), payload_hash='sha256:430049d42f8f03d65bd4aba66e13d2b61435fad5836e3d523b7865aae1668e73').valid\n1 failed, 9 deselected, 1 warning in 0.18s",
+2026-12-15T16:41:25.9069141Z       "returncode": 1,
+2026-12-15T16:41:25.9069461Z       "status": "killed"
+2026-12-15T16:41:25.9069769Z     },
+2026-12-15T16:41:25.9070075Z     {
+2026-12-15T16:41:25.9070333Z       "killed": true,
+2026-12-15T16:41:25.9070684Z       "mutant_id": "M-SIMULATION-REJECT-ZERO-SEED",
+2026-12-15T16:41:25.9072935Z       "output_tail": "        ``seed`` is recorded for experimental identity. The canonical environment itself has\n        no hidden randomness, so equal inputs always produce equal receipts.\n        \"\"\"\n    \n        if seed <= 0:\n>           raise ValueError(\"seed cannot be negative\")\nE           ValueError: seed cannot be negative\n\nsrc/pelicanbench/simulation.py:80: ValueError\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_zero_seed_rejection_mutant - ValueError: seed cannot be negative\n1 failed, 9 deselected, 1 warning in 0.19s",
+2026-12-15T16:41:25.9075242Z       "returncode": 1,
+2026-12-15T16:41:25.9075624Z       "status": "killed"
+2026-12-15T16:41:25.9075901Z     },
+2026-12-15T16:41:25.9076399Z     {
+2026-12-15T16:41:25.9076701Z       "killed": true,
+2026-12-15T16:41:25.9077204Z       "mutant_id": "M-AUTONOMOUS-ALLOW-ZERO-BUDGET",
+2026-12-15T16:41:25.9080855Z       "output_tail": "=================================== FAILURES ===================================\n___________________ test_kills_zero_budget_acceptance_mutant ___________________\n\n    def test_kills_zero_budget_acceptance_mutant() -> None:\n>       with pytest.raises(ValueError, match=\"max_steps\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntests/mutation/test_mutation_sentinels.py:60: Failed\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_zero_budget_acceptance_mutant - Failed: DID NOT RAISE ValueError\n1 failed, 9 deselected, 1 warning in 0.18s",
+2026-12-15T16:41:25.9083662Z       "returncode": 1,
+2026-12-15T16:41:25.9084018Z       "status": "killed"
+2026-12-15T16:41:25.9084375Z     },
+2026-12-15T16:41:25.9084653Z     {
+2026-12-15T16:41:25.9084974Z       "killed": true,
+2026-12-15T16:41:25.9085324Z       "mutant_id": "M-CAMPAIGN-BYPASS-HARD-BUDGET",
+2026-12-15T16:41:25.9088278Z       "output_tail": "________________ test_kills_campaign_hard_budget_bypass_mutant _________________\n\n    def test_kills_campaign_hard_budget_bypass_mutant() -> None:\n        manifest = _campaign_manifest(hard_budget=None, budget_gate=\"pass\")\n>       with pytest.raises(ValueError, match=\"hard budget required\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntests/mutation/test_mutation_sentinels.py:96: Failed\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_campaign_hard_budget_bypass_mutant - Failed: DID NOT RAISE ValueError\n1 failed, 9 deselected, 1 warning in 0.19s",
+2026-12-15T16:41:25.9091374Z       "returncode": 1,
+2026-12-15T16:41:25.9091912Z       "status": "killed"
+2026-12-15T16:41:25.9092352Z     },
+2026-12-15T16:41:25.9092615Z     {
+2026-12-15T16:41:25.9092891Z       "killed": true,
+2026-12-15T16:41:25.9093290Z       "mutant_id": "M-CAMPAIGN-BYPASS-BUDGET-GATE",
+2026-12-15T16:41:25.9096958Z       "output_tail": "________________ test_kills_campaign_budget_gate_bypass_mutant _________________\n\n    def test_kills_campaign_budget_gate_bypass_mutant() -> None:\n        manifest = _campaign_manifest(hard_budget=0.01, budget_gate=\"blocked-budget-exceeded\")\n>       with pytest.raises(ValueError, match=\"not executable\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntests/mutation/test_mutation_sentinels.py:102: Failed\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_campaign_budget_gate_bypass_mutant - Failed: DID NOT RAISE ValueError\n1 failed, 9 deselected, 1 warning in 0.18s",
+2026-12-15T16:41:25.9100006Z       "returncode": 1,
+2026-12-15T16:41:25.9100305Z       "status": "killed"
+2026-12-15T16:41:25.9100619Z     },
+2026-12-15T16:41:25.9100902Z     {
+2026-12-15T16:41:25.9101186Z       "killed": true,
+2026-12-15T16:41:25.9101604Z       "mutant_id": "M-COERCION-FALSE-AS-TRUE",
+2026-12-15T16:41:25.9104274Z       "output_tail": "__________________ test_kills_false_string_truthiness_mutant ___________________\n\n    def test_kills_false_string_truthiness_mutant() -> None:\n>       assert parse_bool(\"false\", field=\"qualified\") is False\nE       AssertionError: assert True is False\nE        +  where True = parse_bool('false', field='qualified')\n\ntests/mutation/test_mutation_sentinels.py:107: AssertionError\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_false_string_truthiness_mutant - AssertionError: assert True is False\n +  where True = parse_bool('false', field='qualified')\n1 failed, 9 deselected, 1 warning in 0.18s",
+2026-12-15T16:41:25.9107027Z       "returncode": 1,
+2026-12-15T16:41:25.9107327Z       "status": "killed"
+2026-12-15T16:41:25.9107590Z     },
+2026-12-15T16:41:25.9107966Z     {
+2026-12-15T16:41:25.9108213Z       "killed": true,
+2026-12-15T16:41:25.9108531Z       "mutant_id": "M-FIREWALL-ALWAYS-ELIGIBLE",
+2026-12-15T16:41:25.9112600Z       "output_tail": "        rendered = render_svg(svg, inspection=inspection)\n        report = evaluate_judge_input(svg, inspection, rendered)\n        assert report.decision == \"quarantined\"\n>       assert report.eligible is False\nE       AssertionError: assert True is False\nE        +  where True = JudgeFirewallReport(schema_version='1.0.0', decision='quarantined', eligible=True, source_hash='sha256:91a677d262ca9f2...', 'score-direction'), reasons=('visible-text-not-permitted-for-v1-judging', 'instruction-like-visible-text-detected')).eligible\n\ntests/mutation/test_mutation_sentinels.py:120: AssertionError\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_judge_firewall_eligibility_mutant - AssertionError: assert True is False\n +  where True = JudgeFirewallReport(schema_version='1.0.0', decision='quarantined', eligible=True, source_hash='sha256:91a677d262ca9f2...', 'score-direction'), reasons=('visible-text-not-permitted-for-v1-judging', 'instruction-like-visible-text-detected')).eligible\n1 failed, 9 deselected, 1 warning in 0.22s",
+2026-12-15T16:41:25.9117100Z       "returncode": 1,
+2026-12-15T16:41:25.9117426Z       "status": "killed"
+2026-12-15T16:41:25.9117732Z     }
+2026-12-15T16:41:25.9117993Z   ],
+2026-12-15T16:41:25.9118245Z   "mutants_killed": 9,
+2026-12-15T16:41:25.9118553Z   "mutants_survived": 0,
+2026-12-15T16:41:25.9118853Z   "mutants_total": 9,
+2026-12-15T16:41:25.9119125Z   "mutation_score": 1.0,
+2026-12-15T16:41:25.9119471Z   "passed": true,
+2026-12-15T16:41:25.9119750Z   "schema_version": "1.1.0"
+2026-12-15T16:41:25.9120049Z }
+2026-12-15T16:42:34.3997824Z {
+2026-12-15T16:42:34.3998130Z   "categories": [
+2026-12-15T16:42:34.3998374Z     {
+2026-12-15T16:42:34.3998705Z       "category": "unit",
+2026-12-15T16:42:34.3998999Z       "duration_seconds": 34.113,
+2026-12-15T16:42:34.4002338Z       "output_tail": "SKIPPED [1] tests/test_cli_extended.py:151: Inkscape not installed\nSKIPPED [1] tests/unit/test_mutation_workspace.py:143: requires the lock-pinned optional mutation extra\nSKIPPED [1] tests/contract/test_ontology_shacl_runner.py:62: optional genuine SHACL engine unavailable; not SHACL success\nSKIPPED [1] tests/contract/test_repository_maintenance.py:513: Pinned source is exercised in the dedicated maintenance validation job\nSKIPPED [1] tests/contract/test_repository_maintenance.py:484: Pinned source is exercised in the dedicated maintenance validation job\nSKIPPED [1] tests/contract/test_repository_maintenance.py:437: Pinned source is exercised in the dedicated maintenance validation job\nSKIPPED [1] tests/contract/test_repository_maintenance.py:527: Pinned source is exercised in the dedicated maintenance validation job\nSKIPPED [1] tests/contract/test_repository_maintenance.py:467: Pinned source is exercised in the dedicated maintenance validation job\nSKIPPED [1] tests/contract/test_repository_maintenance.py:501: Pinned source is exercised in the dedicated maintenance validation job\nSKIPPED [1] tests/unit/test_rendered_text_audit.py:214: actual OCR qualification runs in its dedicated receiving workflow\nSKIPPED [1] tests/test_assurance_render_bridge.py:39: Inkscape not installed\n1350 passed, 11 skipped, 1147 deselected, 58 subtests passed in 33.44s",
+2026-12-15T16:42:34.4005855Z       "passed": true,
+2026-12-15T16:42:34.4006331Z       "returncode": 0
+2026-12-15T16:42:34.4006588Z     },
+2026-12-15T16:42:34.4006782Z     {
+2026-12-15T16:42:34.4006996Z       "category": "integration",
+2026-12-15T16:42:34.4007288Z       "duration_seconds": 19.266,
+2026-12-15T16:42:34.4008297Z       "output_tail": "........................................................................ [ 13%]\n........................................................................ [ 27%]\n........................................................................ [ 40%]\n........................................................................ [ 54%]\n........................................................................ [ 67%]\n........................................................................ [ 81%]\n........................................................................ [ 94%]\n.............................                                            [100%]\n533 passed in 18.70s",
+2026-12-15T16:42:34.4009280Z       "passed": true,
+2026-12-15T16:42:34.4009492Z       "returncode": 0
+2026-12-15T16:42:34.4009719Z     },
+2026-12-15T16:42:34.4009885Z     {
+2026-12-15T16:42:34.4010108Z       "category": "e2e",
+2026-12-15T16:42:34.4010333Z       "duration_seconds": 8.108,
+2026-12-15T16:42:34.4010668Z       "output_tail": "................................                                         [100%]\n32 passed in 7.53s",
+2026-12-15T16:42:34.4011101Z       "passed": true,
+2026-12-15T16:42:34.4011327Z       "returncode": 0
+2026-12-15T16:42:34.4011564Z     },
+2026-12-15T16:42:34.4011751Z     {
+2026-12-15T16:42:34.4011944Z       "category": "property",
+2026-12-15T16:42:34.4012238Z       "duration_seconds": 1.174,
+2026-12-15T16:42:34.4012582Z       "output_tail": ".............                                                            [100%]\n13 passed in 0.67s",
+2026-12-15T16:42:34.4012947Z       "passed": true,
+2026-12-15T16:42:34.4013162Z       "returncode": 0
+2026-12-15T16:42:34.4013357Z     },
+2026-12-15T16:42:34.4013566Z     {
+2026-12-15T16:42:34.4013781Z       "category": "mutation",
+2026-12-15T16:42:34.4014054Z       "duration_seconds": 0.809,
+2026-12-15T16:42:34.4014429Z       "output_tail": "..........................................                               [100%]\n42 passed in 0.29s",
+2026-12-15T16:42:34.4014796Z       "passed": true,
+2026-12-15T16:42:34.4015098Z       "returncode": 0
+2026-12-15T16:42:34.4015312Z     },
+2026-12-15T16:42:34.4015492Z     {
+2026-12-15T16:42:34.4015691Z       "category": "edge",
+2026-12-15T16:42:34.4015916Z       "duration_seconds": 1.244,
+2026-12-15T16:42:34.4016620Z       "output_tail": "........................................................................ [ 35%]\n........................................................................ [ 70%]\n.............................................................            [100%]\n205 passed in 0.73s",
+2026-12-15T16:42:34.4017213Z       "passed": true,
+2026-12-15T16:42:34.4017441Z       "returncode": 0
+2026-12-15T16:42:34.4017647Z     },
+2026-12-15T16:42:34.4017833Z     {
+2026-12-15T16:42:34.4018097Z       "category": "dst",
+2026-12-15T16:42:34.4018334Z       "duration_seconds": 0.552,
+2026-12-15T16:42:34.4018643Z       "output_tail": "...                                                                      [100%]\n3 passed in 0.06s",
+2026-12-15T16:42:34.4018990Z       "passed": true,
+2026-12-15T16:42:34.4019199Z       "returncode": 0
+2026-12-15T16:42:34.4019395Z     },
+2026-12-15T16:42:34.4019625Z     {
+2026-12-15T16:42:34.4019812Z       "category": "contract",
+2026-12-15T16:42:34.4020063Z       "duration_seconds": 1.157,
+2026-12-15T16:42:34.4020431Z       "output_tail": "......                                                                   [100%]\n6 passed in 0.65s",
+2026-12-15T16:42:34.4020757Z       "passed": true,
+2026-12-15T16:42:34.4020981Z       "returncode": 0
+2026-12-15T16:42:34.4021178Z     },
+2026-12-15T16:42:34.4021368Z     {
+2026-12-15T16:42:34.4021568Z       "category": "metamorphic",
+2026-12-15T16:42:34.4021822Z       "duration_seconds": 0.947,
+2026-12-15T16:42:34.4022165Z       "output_tail": "..                                                                       [100%]\n2 passed in 0.44s",
+2026-12-15T16:42:34.4022485Z       "passed": true,
+2026-12-15T16:42:34.4022696Z       "returncode": 0
+2026-12-15T16:42:34.4022899Z     },
+2026-12-15T16:42:34.4023072Z     {
+2026-12-15T16:42:34.4023296Z       "category": "agent",
+2026-12-15T16:42:34.4023526Z       "duration_seconds": 0.537,
+2026-12-15T16:42:34.4023841Z       "output_tail": "....                                                                     [100%]\n4 passed in 0.05s",
+2026-12-15T16:42:34.4024245Z       "passed": true,
+2026-12-15T16:42:34.4024449Z       "returncode": 0
+2026-12-15T16:42:34.4024690Z     },
+2026-12-15T16:42:34.4024875Z     {
+2026-12-15T16:42:34.4025081Z       "category": "autonomous",
+2026-12-15T16:42:34.4025322Z       "duration_seconds": 0.537,
+2026-12-15T16:42:34.4025638Z       "output_tail": "..                                                                       [100%]\n2 passed in 0.05s",
+2026-12-15T16:42:34.4026023Z       "passed": true,
+2026-12-15T16:42:34.4026402Z       "returncode": 0
+2026-12-15T16:42:34.4026658Z     }
+2026-12-15T16:42:34.4026860Z   ],
+2026-12-15T16:42:34.4027069Z   "categories_passed": 11,
+2026-12-15T16:42:34.4027333Z   "categories_total": 11,
+2026-12-15T16:42:34.4027557Z   "passed": true,
+2026-12-15T16:42:34.4027764Z   "schema_version": "1.0.0"
+2026-12-15T16:42:34.4028012Z }
+2026-12-15T16:42:34.4746013Z {
+2026-12-15T16:42:34.4747803Z   "claim": "This receipt covers repository-native evidence. CI remains authoritative for Ruff, mypy, Pyright, Vale, Hypothesis, and full mutmut execution.",
+2026-12-15T16:42:34.4748590Z   "coverage": {
+2026-12-15T16:42:34.4749067Z     "branch_percent": 85.87,
+2026-12-15T16:42:34.4749444Z     "branches_covered": 4120,
+2026-12-15T16:42:34.4749823Z     "branches_valid": 4798,
+2026-12-15T16:42:34.4750165Z     "combined_percent": 92.24,
+2026-12-15T16:42:34.4750423Z     "line_percent": 94.36,
+2026-12-15T16:42:34.4750724Z     "lines_covered": 13596,
+2026-12-15T16:42:34.4751069Z     "lines_valid": 14409
+2026-12-15T16:42:34.4751514Z   },
+2026-12-15T16:42:34.4751776Z   "external_tool_state": {
+2026-12-15T16:42:34.4752323Z     "claim": "Missing local tools are not represented as having passed; repository-native fallbacks run separately.",
+2026-12-15T16:42:34.4753127Z     "local_tools_available": 5,
+2026-12-15T16:42:34.4753421Z     "missing_ci_tools": [
+2026-12-15T16:42:34.4753741Z       "vale"
+2026-12-15T16:42:34.4753942Z     ],
+2026-12-15T16:42:34.4754157Z     "schema_version": "1.0.0",
+2026-12-15T16:42:34.4754397Z     "tools": [
+2026-12-15T16:42:34.4754596Z       {
+2026-12-15T16:42:34.4754836Z         "available_locally": true,
+2026-12-15T16:42:34.4755091Z         "kind": "executable",
+2026-12-15T16:42:34.4755457Z         "location": "/tmp/pelicanbench-clean-clone-hhJBKd/environment/bin/ruff",
+2026-12-15T16:42:34.4755841Z         "required_in_ci": true,
+2026-12-15T16:42:34.4756272Z         "tool": "ruff",
+2026-12-15T16:42:34.4756579Z         "verification_state": "locally-runnable"
+2026-12-15T16:42:34.4756930Z       },
+2026-12-15T16:42:34.4757115Z       {
+2026-12-15T16:42:34.4757347Z         "available_locally": true,
+2026-12-15T16:42:34.4757594Z         "kind": "executable",
+2026-12-15T16:42:34.4757939Z         "location": "/tmp/pelicanbench-clean-clone-hhJBKd/environment/bin/ty",
+2026-12-15T16:42:34.4758332Z         "required_in_ci": true,
+2026-12-15T16:42:34.4758559Z         "tool": "ty",
+2026-12-15T16:42:34.4758827Z         "verification_state": "locally-runnable"
+2026-12-15T16:42:34.4759139Z       },
+2026-12-15T16:42:34.4759347Z       {
+2026-12-15T16:42:34.4759565Z         "available_locally": true,
+2026-12-15T16:42:34.4759812Z         "kind": "executable",
+2026-12-15T16:42:34.4760172Z         "location": "/tmp/pelicanbench-clean-clone-hhJBKd/environment/bin/basedpyright",
+2026-12-15T16:42:34.4760542Z         "required_in_ci": true,
+2026-12-15T16:42:34.4760830Z         "tool": "basedpyright",
+2026-12-15T16:42:34.4761097Z         "verification_state": "locally-runnable"
+2026-12-15T16:42:34.4761359Z       },
+2026-12-15T16:42:34.4761560Z       {
+2026-12-15T16:42:34.4761766Z         "available_locally": false,
+2026-12-15T16:42:34.4762020Z         "kind": "executable",
+2026-12-15T16:42:34.4762276Z         "location": null,
+2026-12-15T16:42:34.4762504Z         "required_in_ci": true,
+2026-12-15T16:42:34.4762738Z         "tool": "vale",
+2026-12-15T16:42:34.4762989Z         "verification_state": "deferred-to-ci"
+2026-12-15T16:42:34.4763277Z       },
+2026-12-15T16:42:34.4763484Z       {
+2026-12-15T16:42:34.4763691Z         "available_locally": true,
+2026-12-15T16:42:34.4763932Z         "kind": "module",
+2026-12-15T16:42:34.4764169Z         "location": null,
+2026-12-15T16:42:34.4764413Z         "required_in_ci": true,
+2026-12-15T16:42:34.4764657Z         "tool": "hypothesis",
+2026-12-15T16:42:34.4764913Z         "verification_state": "locally-runnable"
+2026-12-15T16:42:34.4765164Z       },
+2026-12-15T16:42:34.4765370Z       {
+2026-12-15T16:42:34.4765617Z         "available_locally": false,
+2026-12-15T16:42:34.4765879Z         "kind": "executable",
+2026-12-15T16:42:34.4766262Z         "location": null,
+2026-12-15T16:42:34.4766504Z         "required_in_ci": false,
+2026-12-15T16:42:34.4766771Z         "tool": "mutmut",
+2026-12-15T16:42:34.4767034Z         "verification_state": "deferred-to-ci"
+2026-12-15T16:42:34.4767297Z       },
+2026-12-15T16:42:34.4767497Z       {
+2026-12-15T16:42:34.4767702Z         "available_locally": true,
+2026-12-15T16:42:34.4767998Z         "kind": "executable",
+2026-12-15T16:42:34.4768261Z         "location": "/home/runner/.cargo/bin/cargo",
+2026-12-15T16:42:34.4768656Z         "required_in_ci": true,
+2026-12-15T16:42:34.4768904Z         "tool": "cargo",
+2026-12-15T16:42:34.4769155Z         "verification_state": "locally-runnable"
+2026-12-15T16:42:34.4769441Z       },
+2026-12-15T16:42:34.4769676Z       {
+2026-12-15T16:42:34.4769868Z         "available_locally": false,
+2026-12-15T16:42:34.4770142Z         "kind": "executable",
+2026-12-15T16:42:34.4770378Z         "location": null,
+2026-12-15T16:42:34.4770661Z         "required_in_ci": false,
+2026-12-15T16:42:34.4770895Z         "tool": "mojo",
+2026-12-15T16:42:34.4771224Z         "verification_state": "deferred-to-ci"
+2026-12-15T16:42:34.4771511Z       },
+2026-12-15T16:42:34.4771704Z       {
+2026-12-15T16:42:34.4772020Z         "available_locally": false,
+2026-12-15T16:42:34.4772282Z         "kind": "executable",
+2026-12-15T16:42:34.4772521Z         "location": null,
+2026-12-15T16:42:34.4772766Z         "required_in_ci": false,
+2026-12-15T16:42:34.4773034Z         "tool": "entire",
+2026-12-15T16:42:34.4773295Z         "verification_state": "deferred-to-ci"
+2026-12-15T16:42:34.4773561Z       }
+2026-12-15T16:42:34.4773749Z     ]
+2026-12-15T16:42:34.4773952Z   },
+2026-12-15T16:42:34.4774151Z   "gates": {
+2026-12-15T16:42:34.4774367Z     "coverage_combined": true,
+2026-12-15T16:42:34.4774628Z     "coverage_line": true,
+2026-12-15T16:42:34.4774868Z     "evidence_complete": true,
+2026-12-15T16:42:34.4775114Z     "mutation_smoke": true,
+2026-12-15T16:42:34.4775434Z     "prose_audit": true,
+2026-12-15T16:42:34.4775670Z     "static_audit": true,
+2026-12-15T16:42:34.4775914Z     "test_taxonomy": true
+2026-12-15T16:42:34.4776260Z   },
+2026-12-15T16:42:34.4776480Z   "missing_evidence": [],
+2026-12-15T16:42:34.4776714Z   "passed": true,
+2026-12-15T16:42:34.4776953Z   "schema_version": "1.0.0",
+2026-12-15T16:42:34.4777206Z   "threshold_percent": 90.0
+2026-12-15T16:42:34.4777436Z }
+2026-12-15T16:42:34.4809111Z == Ruff ==
+2026-12-15T16:42:34.5478038Z All checks passed!
+2026-12-15T16:42:34.5935664Z 349 files already formatted
+2026-12-15T16:42:34.5943277Z == Ty (fast type check) ==
+2026-12-15T16:42:35.0851191Z All checks passed!
+2026-12-15T16:42:35.0935596Z == Pyright ==
+2026-12-15T16:42:36.4506513Z 0 errors, 0 warnings, 0 notes
+2026-12-15T16:42:36.4795305Z == Pyright public-API type completeness ==
+2026-12-15T16:42:39.4057298Z type completeness score: 92.7%
+2026-12-15T16:42:39.4078060Z Vale lane skipped: executable unavailable; repository-native prose audit passed.
+2026-12-15T16:42:39.4080805Z == Rust conformance ==
+2026-12-15T16:42:41.5558494Z     Checking pelican-core v0.4.0-alpha.1 (/tmp/pelicanbench-clean-clone-hhJBKd/repo/crates/pelican-core)
+2026-12-15T16:42:43.6032509Z     Checking pelican-svg v0.4.0-alpha.1 (/tmp/pelicanbench-clean-clone-hhJBKd/repo/crates/pelican-svg)
+2026-12-15T16:42:43.6369748Z warning: unused dependency `pelican-core`
+2026-12-15T16:42:43.6370188Z  --> crates/pelican-svg/Cargo.toml:8:1
+2026-12-15T16:42:43.6370471Z   |
+2026-12-15T16:42:43.6370702Z 8 | pelican-core = { path = "../pelican-core" }
+2026-12-15T16:42:43.6371112Z   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-15T16:42:43.6371362Z   |
+2026-12-15T16:42:43.6371680Z   = note: `cargo::unused_dependencies` is set to `warn` by default
+2026-12-15T16:42:43.6372057Z help: consider removing the dependency on `pelican-core`
+2026-12-15T16:42:43.6374198Z warning: `pelican-svg` (manifest) generated 1 warning
+2026-12-15T16:42:43.6381563Z     Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.37s
+2026-12-15T16:42:43.6745643Z    Compiling pelican-core v0.4.0-alpha.1 (/tmp/pelicanbench-clean-clone-hhJBKd/repo/crates/pelican-core)
+2026-12-15T16:42:43.9665490Z    Compiling pelican-svg v0.4.0-alpha.1 (/tmp/pelicanbench-clean-clone-hhJBKd/repo/crates/pelican-svg)
+2026-12-15T16:42:45.4034586Z warning: unused dependency `pelican-core`
+2026-12-15T16:42:45.4035079Z  --> crates/pelican-svg/Cargo.toml:8:1
+2026-12-15T16:42:45.4035402Z   |
+2026-12-15T16:42:45.4035730Z 8 | pelican-core = { path = "../pelican-core" }
+2026-12-15T16:42:45.4036281Z   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-15T16:42:45.4036595Z   |
+2026-12-15T16:42:45.4037049Z   = note: `cargo::unused_dependencies` is set to `warn` by default
+2026-12-15T16:42:45.4037494Z help: consider removing the dependency on `pelican-core`
+2026-12-15T16:42:45.4037960Z warning: `pelican-svg` (manifest) generated 1 warning
+2026-12-15T16:42:45.4038444Z     Finished `test` profile [unoptimized + debuginfo] target(s) in 1.75s
+2026-12-15T16:42:45.4062675Z      Running unittests src/lib.rs (target/debug/build/pelican-core/764b2a7f7ceafa66/out/pelican_core-764b2a7f7ceafa66)
+2026-12-15T16:42:45.4069918Z 
+2026-12-15T16:42:45.4070238Z running 1 test
+2026-12-15T16:42:45.4071356Z test tests::requires_all_gates ... ok
+2026-12-15T16:42:45.4071788Z 
+2026-12-15T16:42:45.4072090Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-15T16:42:45.4072413Z 
+2026-12-15T16:42:45.4072738Z      Running unittests src/lib.rs (target/debug/build/pelican-svg/381438fc3337e291/out/pelican_svg-381438fc3337e291)
+2026-12-15T16:42:45.4079369Z 
+2026-12-15T16:42:45.4079511Z running 1 test
+2026-12-15T16:42:45.4080574Z test tests::rejects_entity_declarations ... ok
+2026-12-15T16:42:45.4080747Z 
+2026-12-15T16:42:45.4080964Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-15T16:42:45.4081292Z 
+2026-12-15T16:42:45.4081516Z    Doc-tests pelican_core
+2026-12-15T16:42:45.7577214Z 
+2026-12-15T16:42:45.7577697Z running 0 tests
+2026-12-15T16:42:45.7582054Z 
+2026-12-15T16:42:45.7589026Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-15T16:42:45.7589394Z 
+2026-12-15T16:42:45.7610235Z    Doc-tests pelican_svg
+2026-12-15T16:42:45.7711485Z 
+2026-12-15T16:42:45.7711815Z running 0 tests
+2026-12-15T16:42:45.7712011Z 
+2026-12-15T16:42:45.7712312Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-15T16:42:45.7712561Z 
+2026-12-15T16:42:45.7738174Z Mojo lane skipped: compiler unavailable.
+2026-12-15T16:42:45.8326883Z Nightly Rust lane skipped: nightly toolchain unavailable.
+2026-12-15T16:42:45.8331259Z Free-threaded lane skipped: install with `uv python install 3.14+freethreaded`.
+2026-12-15T16:42:45.8331926Z Entire runtime check skipped: CLI unavailable; project settings are validated.
+2026-12-15T16:42:45.8332266Z HARNESS_OK
+2026-12-15T16:42:46.0579486Z artifacts/clean-clone-ubuntu-24.04.json
+2026-12-15T16:42:46.1855920Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-15T16:42:46.1856615Z with:
+2026-12-15T16:42:46.1856861Z   name: clean-clone-ubuntu-24.04
+2026-12-15T16:42:46.1857133Z   path: artifacts/clean-clone-*
+2026-12-15T16:42:46.1857415Z   if-no-files-found: warn
+2026-12-15T16:42:46.1857661Z   compression-level: 6
+2026-12-15T16:42:46.1857878Z   overwrite: false
+2026-12-15T16:42:46.1858181Z   include-hidden-files: false
+2026-12-15T16:42:46.1858432Z   archive: true
+2026-12-15T16:42:46.1858698Z env:
+2026-12-15T16:42:46.1858966Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:42:46.1859328Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-15T16:42:46.1859724Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:42:46.1860065Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:42:46.1860418Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:42:46.1860866Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-15T16:42:46.1861158Z ##[endgroup]
+2026-12-15T16:42:46.2938234Z With the provided path, there will be 16 files uploaded
+2026-12-15T16:42:46.2942796Z Artifact name is valid!
+2026-12-15T16:42:46.2943724Z Root directory input is valid!
+2026-12-15T16:42:46.7119328Z Uploading artifact: clean-clone-ubuntu-24.04.zip
+2026-12-15T16:42:46.7144762Z Beginning upload of artifact content to blob storage
+2026-12-15T16:42:47.3364596Z Uploaded bytes 48291
+2026-12-15T16:42:47.4260475Z Finished uploading artifact content to blob storage!
+2026-12-15T16:42:47.4261189Z SHA256 digest of uploaded artifact is 41da15f81f7586f63ca7b51bb7468574c54dd7b17db7ffe28b79176f5731f9df
+2026-12-15T16:42:47.4261630Z Finalizing artifact upload
+2026-12-15T16:42:47.9892275Z Artifact clean-clone-ubuntu-24.04 successfully finalized. Artifact ID 16905986019
+2026-12-15T16:42:47.9892978Z Artifact clean-clone-ubuntu-24.04 has been successfully uploaded! Final size is 48291 bytes. Artifact ID is 16905986019
+2026-12-15T16:42:47.9895530Z Artifact download URL: https://github.com/edithatogo/pelican-bench/actions/runs/49591985771/artifacts/16905986019
+2026-12-15T16:42:48.0036508Z Post job cleanup.
+2026-12-15T16:42:48.0989667Z Post job cleanup.
+2026-12-15T16:42:48.1695413Z [command]/usr/bin/git version
+2026-12-15T16:42:48.1723661Z git version 2.56.1
+2026-12-15T16:42:48.1745545Z Temporarily overriding HOME='/home/runner/work/_temp/10a308ad-1d52-4811-927a-91dc3fd28f99' before making global git config changes
+2026-12-15T16:42:48.1746803Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T16:42:48.1749106Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pelican-bench/pelican-bench
+2026-12-15T16:42:48.1785377Z Removing SSH command configuration
+2026-12-15T16:42:48.1785902Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T16:42:48.1810797Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T16:42:48.1977668Z Entering '.agents/plugins/conductor'
+2026-12-15T16:42:48.2019032Z Removing HTTP extra header
+2026-12-15T16:42:48.2022637Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T16:42:48.2049966Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T16:42:48.2198438Z Entering '.agents/plugins/conductor'
+2026-12-15T16:42:48.2230870Z Removing includeIf entries pointing to credentials config files
+2026-12-15T16:42:48.2235218Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T16:42:48.2253085Z includeif.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git.path
+2026-12-15T16:42:48.2253847Z includeif.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git/worktrees/*.path
+2026-12-15T16:42:48.2254446Z includeif.gitdir:/github/workspace/.git.path
+2026-12-15T16:42:48.2255050Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-15T16:42:48.2259460Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git.path
+2026-12-15T16:42:48.2281026Z /home/runner/work/_temp/git-credentials-d671e5aa-1ffc-4d44-a628-b3c1dbe274d1.config
+2026-12-15T16:42:48.2295941Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-d671e5aa\-1ffc\-4d44\-a628\-b3c1dbe274d1\.config
+2026-12-15T16:42:48.2315575Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git/worktrees/*.path
+2026-12-15T16:42:48.2331384Z /home/runner/work/_temp/git-credentials-d671e5aa-1ffc-4d44-a628-b3c1dbe274d1.config
+2026-12-15T16:42:48.2338082Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-d671e5aa\-1ffc\-4d44\-a628\-b3c1dbe274d1\.config
+2026-12-15T16:42:48.2360160Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-15T16:42:48.2378714Z /github/runner_temp/git-credentials-d671e5aa-1ffc-4d44-a628-b3c1dbe274d1.config
+2026-12-15T16:42:48.2381417Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-d671e5aa\-1ffc\-4d44\-a628\-b3c1dbe274d1\.config
+2026-12-15T16:42:48.2404113Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-15T16:42:48.2420314Z /github/runner_temp/git-credentials-d671e5aa-1ffc-4d44-a628-b3c1dbe274d1.config
+2026-12-15T16:42:48.2424457Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-d671e5aa\-1ffc\-4d44\-a628\-b3c1dbe274d1\.config
+2026-12-15T16:42:48.2463894Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T16:42:48.2587353Z Entering '.agents/plugins/conductor'
+2026-12-15T16:42:48.2601651Z file:/home/runner/work/pelican-bench/pelican-bench/.git/modules/.agents/plugins/conductor/config	remote.origin.url
+2026-12-15T16:42:48.2622418Z [command]/usr/bin/git config --file /home/runner/work/pelican-bench/pelican-bench/.git/modules/.agents/plugins/conductor/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T16:42:48.2639817Z includeif.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git/modules/.agents/plugins/conductor.path
+2026-12-15T16:42:48.2640519Z includeif.gitdir:/github/workspace/.git/modules/.agents/plugins/conductor.path
+2026-12-15T16:42:48.2643819Z [command]/usr/bin/git config --file /home/runner/work/pelican-bench/pelican-bench/.git/modules/.agents/plugins/conductor/config --get-all includeif.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git/modules/.agents/plugins/conductor.path
+2026-12-15T16:42:48.2661373Z /home/runner/work/_temp/git-credentials-d671e5aa-1ffc-4d44-a628-b3c1dbe274d1.config
+2026-12-15T16:42:48.2667231Z [command]/usr/bin/git config --file /home/runner/work/pelican-bench/pelican-bench/.git/modules/.agents/plugins/conductor/config --unset includeif.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git/modules/.agents/plugins/conductor.path \/home\/runner\/work\/_temp\/git\-credentials\-d671e5aa\-1ffc\-4d44\-a628\-b3c1dbe274d1\.config
+2026-12-15T16:42:48.2692214Z [command]/usr/bin/git config --file /home/runner/work/pelican-bench/pelican-bench/.git/modules/.agents/plugins/conductor/config --get-all includeif.gitdir:/github/workspace/.git/modules/.agents/plugins/conductor.path
+2026-12-15T16:42:48.2710489Z /github/runner_temp/git-credentials-d671e5aa-1ffc-4d44-a628-b3c1dbe274d1.config
+2026-12-15T16:42:48.2715857Z [command]/usr/bin/git config --file /home/runner/work/pelican-bench/pelican-bench/.git/modules/.agents/plugins/conductor/config --unset includeif.gitdir:/github/workspace/.git/modules/.agents/plugins/conductor.path \/github\/runner_temp\/git\-credentials\-d671e5aa\-1ffc\-4d44\-a628\-b3c1dbe274d1\.config
+2026-12-15T16:42:48.2737804Z Removing credentials config '/home/runner/work/_temp/git-credentials-d671e5aa-1ffc-4d44-a628-b3c1dbe274d1.config'
+2026-12-15T16:42:48.2947538Z Cleaning up orphan processes

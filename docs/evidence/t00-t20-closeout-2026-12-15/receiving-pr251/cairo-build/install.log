@@ -1,0 +1,415 @@
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 67 31.0M   67 20.8M    0     0  16.2M      0  0:00:01  0:00:01 --:--:-- 16.2M100 31.0M  100 31.0M    0     0  20.4M      0  0:00:01  0:00:01 --:--:-- 20.4M
+Verified Cairo source SHA256: 445ed8208a6e4823de1226a74ca319d3600e83f6369f99b14265006599c32ccb
+Using CPython 3.14.10 interpreter at: /Library/Frameworks/Python.framework/Versions/3.14/bin/python
+Creating virtual environment at: /var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/tools
+Activate with: source /var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/tools/bin/activate
+Using Python 3.14.10 environment at: /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/tools
+Resolved 2 packages in 94ms
+Downloading meson (1.0MiB)
+ Downloaded meson
+Prepared 2 packages in 65ms
+Installed 2 packages in 6ms
+ + meson==1.10.0
+ + ninja==1.13.0
+Selected macOS SDK: /Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk (15.5)
+The Meson build system
+Version: 1.10.0
+Source dir: /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/cairo-1.18.4
+Build dir: /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build
+Build type: native build
+Program version.py found: YES (/private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/cairo-1.18.4/version.py)
+Project name: cairo
+Project version: 1.18.4
+C compiler for the host machine: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang (clang 17.0.0 "Apple clang version 17.0.0 (clang-1700.0.13.5)")
+C linker for the host machine: /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang ld64 1167.5
+Host machine cpu family: aarch64
+Host machine cpu: aarch64
+Compiler for C supports arguments -Wmissing-declarations: YES 
+Compiler for C supports arguments -Werror-implicit-function-declaration: YES 
+Compiler for C supports arguments -Wpointer-arith: YES 
+Compiler for C supports arguments -Wwrite-strings: YES 
+Compiler for C supports arguments -Wsign-compare: YES 
+Compiler for C supports arguments -Wpacked: YES 
+Compiler for C supports arguments -Wswitch-enum: YES 
+Compiler for C supports arguments -Wmissing-format-attribute: YES 
+Compiler for C supports arguments -Wvolatile-register-var: YES 
+Compiler for C supports arguments -Wstrict-aliasing=2: YES 
+Compiler for C supports arguments -Winit-self: YES 
+Compiler for C supports arguments -Wunsafe-loop-optimizations: NO 
+Compiler for C supports arguments -Wno-missing-field-initializers: YES 
+Compiler for C supports arguments -Wno-unused-parameter: YES 
+Compiler for C supports arguments -Wno-attributes: YES 
+Compiler for C supports arguments -Wno-long-long: YES 
+Compiler for C supports arguments -Winline: YES 
+Compiler for C supports arguments -Wno-unused-but-set-variable: YES 
+Compiler for C supports arguments -Wno-enum-conversion: YES 
+Compiler for C supports arguments -fno-strict-aliasing: YES 
+Compiler for C supports arguments -fno-common: YES 
+Compiler for C supports arguments -Wp,-D_FORTIFY_SOURCE=2: YES 
+Program python3 found: YES (/private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/tools/bin/python)
+Library m found: YES
+Dependency gtk+-2.0 skipped: feature gtk2-utils disabled
+Compiler for C supports link arguments -Wl,-Bsymbolic-functions: NO 
+Fetching value of define "__FLOAT_WORD_ORDER__" : (undefined) 
+Found pkg-config: YES (/opt/homebrew/bin/pkg-config) 3.0.11
+Run-time dependency lzo2 found: YES 2.10
+Library dl found: YES
+Checking for function "dlsym" with dependency -ldl: YES 
+Run-time dependency zlib found: YES 1.2.12
+Run-time dependency libpng found: YES 1.6.59
+Run-time dependency fontconfig found: YES 2.18.4
+Program ttx found: NO
+Run-time dependency freetype2 found: YES 26.7.20
+Checking for type "FT_SVG_Document" with dependency freetype2: YES 
+Checking if define "FT_LOAD_NO_SVG" with dependency freetype2 exists: YES 
+Checking for function "FT_Get_Color_Glyph_Paint" with dependency freetype2: YES 
+Dependency x11 skipped: feature xlib disabled
+Dependency xext skipped: feature xlib disabled
+Dependency xcb skipped: feature xcb disabled
+Dependency xcb-render skipped: feature xcb disabled
+Run-time dependency appleframeworks found: YES (CoreFoundation, ApplicationServices)
+Checking for function "CTFontDrawGlyphs" with dependency appleframeworks: YES 
+Dependency gobject-2.0 skipped: feature glib disabled
+Dependency glib-2.0 skipped: feature glib disabled
+Has header "bfd.h" : NO 
+Program gs skipped: feature tests disabled
+Found CMake: /opt/homebrew/bin/cmake (4.5.1)
+Run-time dependency libspectre found: NO (tried pkgconfig, framework and cmake)
+Dependency poppler-glib skipped: feature tests disabled
+Dependency librsvg-2.0 skipped: feature tests disabled
+Run-time dependency pixman-1 found: YES 0.46.4
+Checking for size of "void *" : 8 
+Checking for size of "int" : 4 
+Checking for size of "long" : 8 
+Checking for size of "long long" : 8 
+Checking for size of "size_t" : 8 
+Has header "stdint.h" : YES 
+Has header "inttypes.h" : YES 
+Has header "sys/int_types.h" : NO 
+Has header "fcntl.h" : YES 
+Has header "unistd.h" : YES 
+Has header "signal.h" : YES 
+Has header "sys/stat.h" : YES 
+Has header "sys/socket.h" : YES 
+Has header "poll.h" : YES 
+Has header "sys/poll.h" : YES 
+Has header "sys/un.h" : YES 
+Has header "sched.h" : YES 
+Has header "sys/mman.h" : YES 
+Has header "time.h" : YES 
+Has header "libgen.h" : YES 
+Has header "byteswap.h" : NO 
+Has header "signal.h" : YES (cached)
+Has header "setjmp.h" : YES 
+Has header "fenv.h" : YES 
+Has header "sys/wait.h" : YES 
+Has header "sys/stat.h" : YES (cached)
+Has header "io.h" : NO 
+Has header "fenv.h" : YES (cached)
+Has header "xlocale.h" : YES 
+Has header "sys/ioctl.h" : YES 
+Has header "intsafe.h" : NO 
+Has header "alloca.h" : YES 
+Has header "termios.h" : YES 
+Checking for type "uint64_t" : YES 
+Checking for type "uint128_t" : NO 
+Checking for type "__uint128_t" : YES 
+Checking for function "alarm" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "ctime_r" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "localtime_r" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "gmtime_r" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "drand48" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "flockfile" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "funlockfile" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "getline" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "link" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "fork" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "waitpid" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "raise" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "newlocale" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "strtod_l" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "FcInit" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "FcFini" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "sched_getaffinity" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: NO 
+Checking for function "mmap" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "clock_gettime" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "feenableexcept" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: NO 
+Checking for function "fedisableexcept" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: NO 
+Checking for function "feclearexcept" with dependencies -lm, -ldl, zlib, libpng, fontconfig, freetype2, appleframeworks, pixman-1: YES 
+Checking for function "strndup" : YES 
+Checking if "pthreads" links: YES 
+Checking if "Atomic ops: c11" links: YES 
+Library rt found: NO
+Compiler for C supports arguments -Wno-attributes: YES (cached)
+Compiler for C supports arguments -Wno-unused-but-set-variable: YES (cached)
+Compiler for C supports arguments -Wno-missing-field-initializers: YES (cached)
+Compiler for C supports arguments -Wno-unused-parameter: YES (cached)
+Compiler for C supports arguments -Wno-long-long: YES (cached)
+Configuring cairo-features.h using configuration
+Found pkg-config: YES (/opt/homebrew/bin/pkg-config) 3.0.11
+Program sh found: YES (/bin/sh)
+Configuring cairo-trace using configuration
+Configuring config.h using configuration
+Build targets in project: 10
+
+cairo 1.18.4
+
+  Surface Backends
+    Image                   : YES
+    Recording               : YES
+    Observer                : YES
+    Mime                    : YES
+    Tee                     : YES
+    Xlib                    : NO
+    Xlib Xrender            : NO
+    Quartz                  : YES
+    Quartz-image            : YES
+    XCB                     : NO
+    Win32                   : NO
+    CairoScript             : YES
+    PostScript              : YES
+    PDF                     : YES
+    SVG                     : YES
+
+  Font Backends
+    User                    : YES
+    FreeType                : YES
+    Fontconfig              : YES
+    Win32                   : NO
+    Win32 DWrite            : NO
+    Quartz                  : YES
+
+  Functions
+    PNG functions           : YES
+    X11-xcb                 : NO
+    XCB-shm                 : NO
+
+  Features and Utilities
+    cairo-trace:            : YES
+    cairo-script-interpreter: YES
+    API reference           : NO
+
+  User defined options
+    buildtype               : release
+    default_library         : shared
+    fontconfig              : enabled
+    freetype                : enabled
+    glib                    : disabled
+    gtk_doc                 : false
+    libdir                  : lib
+    lzo                     : enabled
+    png                     : enabled
+    prefix                  : /Users/runner/work/_temp/cairo-1.18.4
+    quartz                  : enabled
+    tests                   : disabled
+    wrap_mode               : nofallback
+    xcb                     : disabled
+    xlib                    : disabled
+
+Found ninja-1.13.0.git.kitware.jobserver-pipe-1 at /var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/tools/bin/ninja
+ninja: Entering directory `/private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build'
+[1/151] Compiling C object src/libcairo.2.dylib.p/cairo-atomic.c.o
+[2/151] Compiling C object src/libcairo.2.dylib.p/cairo-base64-stream.c.o
+[3/151] Compiling C object src/libcairo.2.dylib.p/cairo-arc.c.o
+[4/151] Compiling C object src/libcairo.2.dylib.p/cairo-array.c.o
+[5/151] Compiling C object src/libcairo.2.dylib.p/cairo-base85-stream.c.o
+[6/151] Compiling C object src/libcairo.2.dylib.p/cairo-analysis-surface.c.o
+[7/151] Compiling C object src/libcairo.2.dylib.p/cairo-bentley-ottmann-rectilinear.c.o
+[8/151] Compiling C object src/libcairo.2.dylib.p/cairo-bentley-ottmann-rectangular.c.o
+[9/151] Compiling C object src/libcairo.2.dylib.p/cairo-boxes-intersect.c.o
+[10/151] Compiling C object src/libcairo.2.dylib.p/cairo-cache.c.o
+[11/151] Compiling C object src/libcairo.2.dylib.p/cairo-bentley-ottmann.c.o
+[12/151] Compiling C object src/libcairo.2.dylib.p/cairo-clip-boxes.c.o
+[13/151] Compiling C object src/libcairo.2.dylib.p/cairo-clip-polygon.c.o
+[14/151] Compiling C object src/libcairo.2.dylib.p/cairo-clip-region.c.o
+[15/151] Compiling C object src/libcairo.2.dylib.p/cairo-boxes.c.o
+[16/151] Compiling C object src/libcairo.2.dylib.p/cairo-clip-surface.c.o
+[17/151] Compiling C object src/libcairo.2.dylib.p/cairo-color.c.o
+[18/151] Compiling C object src/libcairo.2.dylib.p/cairo-composite-rectangles.c.o
+[19/151] Compiling C object src/libcairo.2.dylib.p/cairo-compositor.c.o
+[20/151] Compiling C object src/libcairo.2.dylib.p/cairo-damage.c.o
+[21/151] Compiling C object src/libcairo.2.dylib.p/cairo-contour.c.o
+[22/151] Compiling C object src/libcairo.2.dylib.p/cairo-clip.c.o
+[23/151] Compiling C object src/libcairo.2.dylib.p/cairo-debug.c.o
+[24/151] Compiling C object src/libcairo.2.dylib.p/cairo-device.c.o
+[25/151] Compiling C object src/libcairo.2.dylib.p/cairo-botor-scan-converter.c.o
+[26/151] Compiling C object src/libcairo.2.dylib.p/cairo-error.c.o
+[27/151] Compiling C object src/libcairo.2.dylib.p/cairo-fallback-compositor.c.o
+[28/151] Compiling C object src/libcairo.2.dylib.p/cairo-font-face-twin-data.c.o
+[29/151] Compiling C object src/libcairo.2.dylib.p/cairo-fixed.c.o
+[30/151] Compiling C object src/libcairo.2.dylib.p/cairo-default-context.c.o
+[31/151] Compiling C object src/libcairo.2.dylib.p/cairo-font-face.c.o
+[32/151] Compiling C object src/libcairo.2.dylib.p/cairo-font-options.c.o
+[33/151] Compiling C object src/libcairo.2.dylib.p/cairo-freed-pool.c.o
+[34/151] Compiling C object src/libcairo.2.dylib.p/cairo-freelist.c.o
+[35/151] Compiling C object src/libcairo.2.dylib.p/cairo-hash.c.o
+[36/151] Compiling C object src/libcairo.2.dylib.p/cairo-hull.c.o
+[37/151] Compiling C object src/libcairo.2.dylib.p/cairo-clip-tor-scan-converter.c.o
+[38/151] Compiling C object src/libcairo.2.dylib.p/cairo-image-info.c.o
+[39/151] Compiling C object src/libcairo.2.dylib.p/cairo-font-face-twin.c.o
+[40/151] Compiling C object src/libcairo.2.dylib.p/cairo-line.c.o
+[41/151] Compiling C object src/libcairo.2.dylib.p/cairo-image-surface.c.o
+../cairo-1.18.4/src/cairo-image-surface.c:95:13: warning: enumeration value 'PIXMAN_a16b16g16r16' not explicitly handled in switch [-Wswitch-enum]
+   95 |     switch (pixman_format) {
+      |             ^~~~~~~~~~~~~
+../cairo-1.18.4/src/cairo-image-surface.c:95:13: note: add missing switch cases
+   95 |     switch (pixman_format) {
+      |             ^
+1 warning generated.
+[42/151] Compiling C object src/libcairo.2.dylib.p/cairo-lzw.c.o
+[43/151] Compiling C object src/libcairo.2.dylib.p/cairo-image-source.c.o
+[44/151] Compiling C object src/libcairo.2.dylib.p/cairo-matrix.c.o
+[45/151] Compiling C object src/libcairo.2.dylib.p/cairo-gstate.c.o
+[46/151] Compiling C object src/libcairo.2.dylib.p/cairo-mempool.c.o
+[47/151] Compiling C object src/libcairo.2.dylib.p/cairo-misc.c.o
+[48/151] Compiling C object src/libcairo.2.dylib.p/cairo-mask-compositor.c.o
+[49/151] Compiling C object src/libcairo.2.dylib.p/cairo-mutex.c.o
+[50/151] Compiling C object src/libcairo.2.dylib.p/cairo-no-compositor.c.o
+[51/151] Compiling C object src/libcairo.2.dylib.p/cairo-observer.c.o
+[52/151] Compiling C object src/libcairo.2.dylib.p/cairo-mono-scan-converter.c.o
+[53/151] Compiling C object src/libcairo.2.dylib.p/cairo-mesh-pattern-rasterizer.c.o
+[54/151] Compiling C object src/libcairo.2.dylib.p/cairo-path-bounds.c.o
+[55/151] Compiling C object src/libcairo.2.dylib.p/cairo-paginated-surface.c.o
+[56/151] Compiling C object src/libcairo.2.dylib.p/cairo-path-fill.c.o
+[57/151] Compiling C object src/libcairo.2.dylib.p/cairo-path-in-fill.c.o
+[58/151] Compiling C object src/libcairo.2.dylib.p/cairo-output-stream.c.o
+[59/151] Compiling C object src/libcairo.2.dylib.p/cairo-path-stroke-boxes.c.o
+[60/151] Compiling C object src/libcairo.2.dylib.p/cairo-path-stroke-traps.c.o
+[61/151] Compiling C object src/libcairo.2.dylib.p/cairo-path-stroke-polygon.c.o
+[62/151] Compiling C object src/libcairo.2.dylib.p/cairo-path-stroke-tristrip.c.o
+[63/151] Compiling C object src/libcairo.2.dylib.p/cairo-path.c.o
+[64/151] Compiling C object src/libcairo.2.dylib.p/cairo-image-compositor.c.o
+[65/151] Compiling C object src/libcairo.2.dylib.p/cairo-pen.c.o
+[66/151] Compiling C object src/libcairo.2.dylib.p/cairo-path-fixed.c.o
+[67/151] Compiling C object src/libcairo.2.dylib.p/cairo-path-stroke.c.o
+[68/151] Compiling C object src/libcairo.2.dylib.p/cairo-raster-source-pattern.c.o
+[69/151] Compiling C object src/libcairo.2.dylib.p/cairo-polygon.c.o
+[70/151] Compiling C object src/libcairo.2.dylib.p/cairo-polygon-reduce.c.o
+[71/151] Compiling C object src/libcairo.2.dylib.p/cairo-polygon-intersect.c.o
+[72/151] Compiling C object src/libcairo.2.dylib.p/cairo-rectangle.c.o
+[73/151] Compiling C object src/libcairo.2.dylib.p/cairo-region.c.o
+[74/151] Compiling C object src/libcairo.2.dylib.p/cairo-rtree.c.o
+[75/151] Compiling C object src/libcairo.2.dylib.p/cairo-rectangular-scan-converter.c.o
+[76/151] Compiling C object src/libcairo.2.dylib.p/cairo-pattern.c.o
+[77/151] Compiling C object src/libcairo.2.dylib.p/cairo-shape-mask-compositor.c.o
+[78/151] Compiling C object src/libcairo.2.dylib.p/cairo-slope.c.o
+[79/151] Compiling C object src/libcairo.2.dylib.p/cairo-spans.c.o
+[80/151] Compiling C object src/libcairo.2.dylib.p/cairo-spline.c.o
+[81/151] Compiling C object src/libcairo.2.dylib.p/cairo-stroke-dash.c.o
+[82/151] Compiling C object src/libcairo.2.dylib.p/cairo-stroke-style.c.o
+[83/151] Compiling C object src/libcairo.2.dylib.p/cairo-spans-compositor.c.o
+[84/151] Compiling C object src/libcairo.2.dylib.p/cairo-surface-clipper.c.o
+[85/151] Compiling C object src/libcairo.2.dylib.p/cairo-surface-fallback.c.o
+[86/151] Compiling C object src/libcairo.2.dylib.p/cairo-surface-offset.c.o
+[87/151] Compiling C object src/libcairo.2.dylib.p/cairo-recording-surface.c.o
+[88/151] Compiling C object src/libcairo.2.dylib.p/cairo-surface-snapshot.c.o
+[89/151] Compiling C object src/libcairo.2.dylib.p/cairo-surface-subsurface.c.o
+[90/151] Compiling C object src/libcairo.2.dylib.p/cairo-surface-wrapper.c.o
+[91/151] Compiling C object src/libcairo.2.dylib.p/cairo-time.c.o
+[92/151] Compiling C object src/libcairo.2.dylib.p/cairo-scaled-font.c.o
+[93/151] Compiling C object src/libcairo.2.dylib.p/cairo-toy-font-face.c.o
+[94/151] Compiling C object src/libcairo.2.dylib.p/cairo-surface-observer.c.o
+[95/151] Compiling C object src/libcairo.2.dylib.p/cairo-surface.c.o
+[96/151] Compiling C object src/libcairo.2.dylib.p/cairo-tor-scan-converter.c.o
+[97/151] Compiling C object src/libcairo.2.dylib.p/cairo-tor22-scan-converter.c.o
+[98/151] Compiling C object src/libcairo.2.dylib.p/cairo-traps-compositor.c.o
+[99/151] Compiling C object src/libcairo.2.dylib.p/cairo-tristrip.c.o
+[100/151] Compiling C object src/libcairo.2.dylib.p/cairo-unicode.c.o
+[101/151] Compiling C object src/libcairo.2.dylib.p/cairo-user-font.c.o
+[102/151] Compiling C object src/libcairo.2.dylib.p/cairo-wideint.c.o
+[103/151] Compiling C object src/libcairo.2.dylib.p/cairo-traps.c.o
+[104/151] Compiling C object src/libcairo.2.dylib.p/cairo-version.c.o
+[105/151] Compiling C object src/libcairo.2.dylib.p/cairo.c.o
+[106/151] Compiling C object src/libcairo.2.dylib.p/cairo-type1-fallback.c.o
+[107/151] Compiling C object src/libcairo.2.dylib.p/cairo-scaled-font-subsets.c.o
+[108/151] Compiling C object src/libcairo.2.dylib.p/cairo-type1-glyph-names.c.o
+[109/151] Compiling C object src/libcairo.2.dylib.p/cairo-type3-glyph-surface.c.o
+[110/151] Compiling C object src/libcairo.2.dylib.p/cairo-truetype-subset.c.o
+[111/151] Compiling C object src/libcairo.2.dylib.p/cairo-pdf-shading.c.o
+[112/151] Compiling C object src/libcairo.2.dylib.p/cairo-tag-stack.c.o
+[113/151] Compiling C object src/libcairo.2.dylib.p/cairo-deflate-stream.c.o
+[114/151] Compiling C object src/libcairo.2.dylib.p/cairo-pdf-operators.c.o
+[115/151] Compiling C object src/libcairo.2.dylib.p/cairo-tag-attributes.c.o
+[116/151] Compiling C object src/libcairo.2.dylib.p/cairo-png.c.o
+[117/151] Compiling C object src/libcairo.2.dylib.p/cairo-type1-subset.c.o
+[118/151] Compiling C object src/libcairo.2.dylib.p/cairo-cff-subset.c.o
+[119/151] Compiling C object src/libcairo.2.dylib.p/cairo-colr-glyph-render.c.o
+[120/151] Compiling C object src/libcairo.2.dylib.p/cairo-ft-font.c.o
+[121/151] Compiling C object src/libcairo.2.dylib.p/cairo-svg-surface.c.o
+[122/151] Compiling C object src/libcairo.2.dylib.p/cairo-quartz-image-surface.c.o
+[123/151] Compiling C object src/libcairo.2.dylib.p/cairo-svg-glyph-render.c.o
+[124/151] Compiling C object src/libcairo.2.dylib.p/cairo-quartz-surface.c.o
+[125/151] Compiling C object src/libcairo.2.dylib.p/cairo-quartz-font.c.o
+../cairo-1.18.4/src/cairo-quartz-font.c:830:21: warning: 'CGFontCreateWithPlatformFont' is deprecated: first deprecated in macOS 10.6 - No longer supported [-Wdeprecated-declarations]
+  830 |         CGFontRef cgFont = CGFontCreateWithPlatformFont (&atsFont);
+      |                            ^
+/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/System/Library/Frameworks/CoreGraphics.framework/Headers/CGFont.h:64:32: note: 'CGFontCreateWithPlatformFont' has been explicitly marked deprecated here
+   64 | CG_EXTERN CGFontRef __nullable CGFontCreateWithPlatformFont(
+      |                                ^
+1 warning generated.
+[126/151] Compiling C object src/libcairo.2.dylib.p/cairo-script-surface.c.o
+[127/151] Compiling C object src/libcairo.2.dylib.p/cairo-tee-surface.c.o
+[128/151] Compiling C object util/cairo-script/libcairo-script-interpreter.2.dylib.p/cairo-script-hash.c.o
+[129/151] Compiling C object util/cairo-script/libcairo-script-interpreter.2.dylib.p/cairo-script-file.c.o
+[130/151] Compiling C object src/libcairo.2.dylib.p/cairo-ps-surface.c.o
+[131/151] Compiling C object util/cairo-script/libcairo-script-interpreter.2.dylib.p/cairo-script-interpreter.c.o
+[132/151] Compiling C object util/cairo-script/libcairo-script-interpreter.2.dylib.p/cairo-script-objects.c.o
+[133/151] Compiling C object util/cairo-script/libcairo-script-interpreter.2.dylib.p/cairo-script-stack.c.o
+[134/151] Compiling C object src/libcairo.2.dylib.p/cairo-pdf-interchange.c.o
+[135/151] Compiling C object util/cairo-script/csi-replay.p/csi-replay.c.o
+[136/151] Compiling C object util/cairo-script/csi-exec.p/csi-exec.c.o
+[137/151] Compiling C object util/cairo-script/csi-trace.p/csi-trace.c.o
+[138/151] Compiling C object util/cairo-script/libcairo-script-interpreter.2.dylib.p/cairo-script-scanner.c.o
+[139/151] Compiling C object util/cairo-fdr/libcairo-fdr.dylib.p/fdr.c.o
+[140/151] Linking target util/cairo-fdr/libcairo-fdr.dylib
+[141/151] Compiling C object src/libcairo.2.dylib.p/cairo-pdf-surface.c.o
+[142/151] Linking target src/libcairo.2.dylib
+[143/151] Compiling C object util/cairo-script/libcairo-script-interpreter.2.dylib.p/cairo-script-operators.c.o
+[144/151] Compiling C object util/cairo-trace/libcairo-trace.dylib.p/trace.c.o
+[145/151] Linking target util/cairo-trace/libcairo-trace.dylib
+[146/151] Generating symbol file src/libcairo.2.dylib.p/libcairo.2.dylib.symbols
+[147/151] Linking target util/cairo-script/libcairo-script-interpreter.2.dylib
+[148/151] Generating symbol file util/cairo-script/libcairo-script-interpreter.2.dylib.p/libcairo-script-interpreter.2.dylib.symbols
+[149/151] Linking target util/cairo-script/csi-exec
+[150/151] Linking target util/cairo-script/csi-replay
+[151/151] Linking target util/cairo-script/csi-trace
+INFO: autodetecting backend as ninja
+INFO: calculating backend command to run: /var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/tools/bin/ninja -C /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build
+ninja: Entering directory `/private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build'
+ninja: no work to do.
+Installing src/libcairo.2.dylib to /Users/runner/work/_temp/cairo-1.18.4/lib
+Installing util/cairo-script/libcairo-script-interpreter.2.dylib to /Users/runner/work/_temp/cairo-1.18.4/lib
+Installing util/cairo-trace/libcairo-trace.dylib to /Users/runner/work/_temp/cairo-1.18.4/lib/cairo
+Installing util/cairo-fdr/libcairo-fdr.dylib to /Users/runner/work/_temp/cairo-1.18.4/lib/cairo
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/cairo-1.18.4/src/cairo.h to /Users/runner/work/_temp/cairo-1.18.4/include/cairo
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/cairo-1.18.4/src/cairo-version.h to /Users/runner/work/_temp/cairo-1.18.4/include/cairo
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/cairo-1.18.4/src/cairo-deprecated.h to /Users/runner/work/_temp/cairo-1.18.4/include/cairo
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/cairo-1.18.4/src/cairo-svg.h to /Users/runner/work/_temp/cairo-1.18.4/include/cairo
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/cairo-1.18.4/src/cairo-ft.h to /Users/runner/work/_temp/cairo-1.18.4/include/cairo
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/cairo-1.18.4/src/cairo-quartz.h to /Users/runner/work/_temp/cairo-1.18.4/include/cairo
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/cairo-1.18.4/src/cairo-quartz-image.h to /Users/runner/work/_temp/cairo-1.18.4/include/cairo
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/cairo-1.18.4/src/cairo-script.h to /Users/runner/work/_temp/cairo-1.18.4/include/cairo
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/cairo-1.18.4/src/cairo-ps.h to /Users/runner/work/_temp/cairo-1.18.4/include/cairo
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/cairo-1.18.4/src/cairo-pdf.h to /Users/runner/work/_temp/cairo-1.18.4/include/cairo
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/cairo-1.18.4/src/cairo-tee.h to /Users/runner/work/_temp/cairo-1.18.4/include/cairo
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build/src/cairo-features.h to /Users/runner/work/_temp/cairo-1.18.4/include/cairo
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/cairo-1.18.4/util/cairo-script/cairo-script-interpreter.h to /Users/runner/work/_temp/cairo-1.18.4/include/cairo
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build/meson-private/cairo.pc to /Users/runner/work/_temp/cairo-1.18.4/lib/pkgconfig
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build/meson-private/cairo-script-interpreter.pc to /Users/runner/work/_temp/cairo-1.18.4/lib/pkgconfig
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build/util/cairo-trace/cairo-trace to /Users/runner/work/_temp/cairo-1.18.4/bin
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build/meson-private/cairo-png.pc to /Users/runner/work/_temp/cairo-1.18.4/lib/pkgconfig
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build/meson-private/cairo-svg.pc to /Users/runner/work/_temp/cairo-1.18.4/lib/pkgconfig
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build/meson-private/cairo-fc.pc to /Users/runner/work/_temp/cairo-1.18.4/lib/pkgconfig
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build/meson-private/cairo-ft.pc to /Users/runner/work/_temp/cairo-1.18.4/lib/pkgconfig
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build/meson-private/cairo-quartz.pc to /Users/runner/work/_temp/cairo-1.18.4/lib/pkgconfig
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build/meson-private/cairo-quartz-image.pc to /Users/runner/work/_temp/cairo-1.18.4/lib/pkgconfig
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build/meson-private/cairo-quartz-font.pc to /Users/runner/work/_temp/cairo-1.18.4/lib/pkgconfig
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build/meson-private/cairo-script.pc to /Users/runner/work/_temp/cairo-1.18.4/lib/pkgconfig
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build/meson-private/cairo-ps.pc to /Users/runner/work/_temp/cairo-1.18.4/lib/pkgconfig
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build/meson-private/cairo-pdf.pc to /Users/runner/work/_temp/cairo-1.18.4/lib/pkgconfig
+Installing /private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/pelicanbench-cairo-XXXXXX.CfyGu2tqtg/build/meson-private/cairo-tee.pc to /Users/runner/work/_temp/cairo-1.18.4/lib/pkgconfig
+Installing symlink pointing to libcairo.2.dylib to /Users/runner/work/_temp/cairo-1.18.4/lib/libcairo.dylib
+Installing symlink pointing to libcairo-script-interpreter.2.dylib to /Users/runner/work/_temp/cairo-1.18.4/lib/libcairo-script-interpreter.dylib
+{"benchmark_qualified": false, "builders": {"meson": "1.10.0", "ninja": "1.13.0"}, "cairo_version": "1.18.4", "dynamic_dependencies": "/Users/runner/work/_temp/cairo-1.18.4/lib/libcairo.2.dylib:\n\t/Users/runner/work/_temp/cairo-1.18.4/lib/libcairo.2.dylib (compatibility version 2.0.0, current version 2.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/opt/homebrew/opt/libpng/lib/libpng16.16.dylib (compatibility version 76.0.0, current version 76.0.0)\n\t/opt/homebrew/opt/fontconfig/lib/libfontconfig.1.dylib (compatibility version 18.0.0, current version 18.0.0)\n\t/opt/homebrew/opt/freetype/lib/libfreetype.6.dylib (compatibility version 27.0.0, current version 27.7.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 3502.1.255)\n\t/opt/homebrew/opt/pixman/lib/libpixman-1.0.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics (compatibility version 64.0.0, current version 1889.5.3)\n\t/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText (compatibility version 1.0.0, current version 844.5.0)\n\t/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO (compatibility version 1.0.0, current version 1.0.0)\n", "library_path": "/Users/runner/work/_temp/cairo-1.18.4/lib/libcairo.2.dylib", "library_sha256": "cc18a6634dafed3ef3a070a7b25699a43a4113b89d47af8f7c56c15652074b3e", "lzo_include": "/opt/homebrew/opt/lzo/include", "machine": "arm64", "observed_at": "2026-12-15T16:39:50.032188Z", "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O", "schema_version": "1.0.0", "sdk": {"path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk", "version": "15.5"}, "source_sha256": "445ed8208a6e4823de1226a74ca319d3600e83f6369f99b14265006599c32ccb", "source_url": "https://cairographics.org/releases/cairo-1.18.4.tar.xz", "status": "native-build-verified"}

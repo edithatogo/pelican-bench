@@ -104,7 +104,7 @@ test and repository checks do not establish that publication decisions are compl
 ## T00–T20 completion and review — 15 December 2026
 
 - [x] Implement the bounded engineering changes described in `docs/tracks-t00-t20-review-2026-12-15.md`. Evidence: `scripts/prepare_publication_provider.py`, `.github/workflows/publication-preparation.yml`, `benchmark/evidence/completion-2026-12-15/t19-local-tool-execution.json`, `benchmark/evidence/completion-2026-12-15/t19-authentext-verification.json`, `benchmark/evidence/completion-2026-12-15/t19-sourceright-validation.json`, `benchmark/evidence/completion-2026-12-15/t19-sourceright-coverage.json`.
-- [~] Complete receiving validation and retain actual remote receipts in the consolidated review.
+- [x] Complete receiving validation and retain actual remote receipts in the consolidated review. PR #251 passed all protected checks; the independently verified PR #249 publication artifact retains all 49 current declared input bytes, its original execution identity and the open human/publication gates.
 
 Actual SourceRight validation and Authentext protected-literal checks ran; the pinned publication provider passed its hosted tests, pdfLaTeX build and qpdf/font audit. The observed runtime is TeX Live 2023/Debian. Reference verification coverage, empirical results, authorship/category/licence decisions and actual scholarly publication remain outstanding.
 

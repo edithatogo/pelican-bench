@@ -1,0 +1,167 @@
+{
+  "assessment_id": "sem:7fc4dcd8ebdb4d80aacb09ec",
+  "calibration_receipt_hash": null,
+  "calibration_version": "fixture-only",
+  "questions": [
+    {
+      "dimension": "animal_anatomy",
+      "evidence": [
+        "deterministic fixture assertion; not empirical model evidence"
+      ],
+      "judge_id": "pelicanbench/static-fixture",
+      "judge_revision": "1",
+      "method": "fixture-assertion",
+      "probability_yes": 1.0,
+      "question_id": "animal-present",
+      "uncertainty": null
+    },
+    {
+      "dimension": "vehicle_mechanics",
+      "evidence": [
+        "deterministic fixture assertion; not empirical model evidence"
+      ],
+      "judge_id": "pelicanbench/static-fixture",
+      "judge_revision": "1",
+      "method": "fixture-assertion",
+      "probability_yes": 1.0,
+      "question_id": "object-present",
+      "uncertainty": null
+    },
+    {
+      "dimension": "animal_anatomy",
+      "evidence": [
+        "deterministic fixture assertion; not empirical model evidence"
+      ],
+      "judge_id": "pelicanbench/static-fixture",
+      "judge_revision": "1",
+      "method": "fixture-assertion",
+      "probability_yes": 1.0,
+      "question_id": "animal-feature:bill",
+      "uncertainty": null
+    },
+    {
+      "dimension": "animal_anatomy",
+      "evidence": [
+        "deterministic fixture assertion; not empirical model evidence"
+      ],
+      "judge_id": "pelicanbench/static-fixture",
+      "judge_revision": "1",
+      "method": "fixture-assertion",
+      "probability_yes": 1.0,
+      "question_id": "animal-feature:gular-pouch",
+      "uncertainty": null
+    },
+    {
+      "dimension": "animal_anatomy",
+      "evidence": [
+        "deterministic fixture assertion; not empirical model evidence"
+      ],
+      "judge_id": "pelicanbench/static-fixture",
+      "judge_revision": "1",
+      "method": "fixture-assertion",
+      "probability_yes": 1.0,
+      "question_id": "animal-feature:wing",
+      "uncertainty": null
+    },
+    {
+      "dimension": "animal_anatomy",
+      "evidence": [
+        "deterministic fixture assertion; not empirical model evidence"
+      ],
+      "judge_id": "pelicanbench/static-fixture",
+      "judge_revision": "1",
+      "method": "fixture-assertion",
+      "probability_yes": 1.0,
+      "question_id": "animal-feature:webbed-foot",
+      "uncertainty": null
+    },
+    {
+      "dimension": "vehicle_mechanics",
+      "evidence": [
+        "deterministic fixture assertion; not empirical model evidence"
+      ],
+      "judge_id": "pelicanbench/static-fixture",
+      "judge_revision": "1",
+      "method": "fixture-assertion",
+      "probability_yes": 1.0,
+      "question_id": "object-feature:front-wheel",
+      "uncertainty": null
+    },
+    {
+      "dimension": "vehicle_mechanics",
+      "evidence": [
+        "deterministic fixture assertion; not empirical model evidence"
+      ],
+      "judge_id": "pelicanbench/static-fixture",
+      "judge_revision": "1",
+      "method": "fixture-assertion",
+      "probability_yes": 1.0,
+      "question_id": "object-feature:rear-wheel",
+      "uncertainty": null
+    },
+    {
+      "dimension": "vehicle_mechanics",
+      "evidence": [
+        "deterministic fixture assertion; not empirical model evidence"
+      ],
+      "judge_id": "pelicanbench/static-fixture",
+      "judge_revision": "1",
+      "method": "fixture-assertion",
+      "probability_yes": 1.0,
+      "question_id": "object-feature:frame",
+      "uncertainty": null
+    },
+    {
+      "dimension": "vehicle_mechanics",
+      "evidence": [
+        "deterministic fixture assertion; not empirical model evidence"
+      ],
+      "judge_id": "pelicanbench/static-fixture",
+      "judge_revision": "1",
+      "method": "fixture-assertion",
+      "probability_yes": 1.0,
+      "question_id": "object-feature:handlebar",
+      "uncertainty": null
+    },
+    {
+      "dimension": "vehicle_mechanics",
+      "evidence": [
+        "deterministic fixture assertion; not empirical model evidence"
+      ],
+      "judge_id": "pelicanbench/static-fixture",
+      "judge_revision": "1",
+      "method": "fixture-assertion",
+      "probability_yes": 1.0,
+      "question_id": "object-feature:pedal",
+      "uncertainty": null
+    },
+    {
+      "dimension": "interaction",
+      "evidence": [
+        "deterministic fixture assertion; not empirical model evidence"
+      ],
+      "judge_id": "pelicanbench/static-fixture",
+      "judge_revision": "1",
+      "method": "fixture-assertion",
+      "probability_yes": 1.0,
+      "question_id": "relation:rides_on",
+      "uncertainty": null
+    },
+    {
+      "dimension": "composition",
+      "evidence": [
+        "deterministic fixture assertion; not empirical model evidence"
+      ],
+      "judge_id": "pelicanbench/static-fixture",
+      "judge_revision": "1",
+      "method": "fixture-assertion",
+      "probability_yes": 1.0,
+      "question_id": "scene-coherent",
+      "uncertainty": null
+    }
+  ],
+  "render_hash": "sha256:f1e03e915caff9f21a381707697720e3488509ed350798ba6f236fb7b2fda023",
+  "schema_version": "1.0.0",
+  "source_independent": true,
+  "task_id": "pb:heritage-pelican-bike-v1"
+}

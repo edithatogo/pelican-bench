@@ -1,0 +1,378 @@
+{
+  "actual_PR251_evidence": {
+    "actual_comparison": {
+      "bytes": 9974,
+      "path": "/tmp/pelican-receiving-0312/hosted-pr251/actual-clean-clone-comparison.json",
+      "sha256": "sha256:6787b9e5b576f137ae062ae6cc4bda6ef97302be696dbe96f41e91502ece42e5"
+    },
+    "all_replay_bytes_equal": true,
+    "clean_clone_readback": {
+      "bytes": 45382,
+      "path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-independent-readback.json",
+      "sha256": "sha256:f9cea706f7b818913f1f6d7df8f1f5ac248fe8ef6ec86c599c6f7e711575f540"
+    },
+    "frozen_protocol_current_files_verified": 61,
+    "jobs": [
+      {
+        "conclusion": "success",
+        "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+        "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985686/job/152711608452",
+        "id": 152711608452,
+        "name": "community-standards"
+      },
+      {
+        "conclusion": "success",
+        "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+        "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985686/job/152711609025",
+        "id": 152711609025,
+        "name": "alint"
+      },
+      {
+        "conclusion": "success",
+        "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+        "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985686/job/152711609442",
+        "id": 152711609442,
+        "name": "repohealth"
+      },
+      {
+        "conclusion": "success",
+        "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+        "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985489/job/152711607449",
+        "id": 152711607449,
+        "name": "dependency-review"
+      },
+      {
+        "conclusion": "success",
+        "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+        "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985559/job/152711608990",
+        "id": 152711608990,
+        "name": "python (3.14)"
+      },
+      {
+        "conclusion": "success",
+        "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+        "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985665/job/152711608383",
+        "id": 152711608383,
+        "name": "python-quality"
+      },
+      {
+        "conclusion": "success",
+        "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+        "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985677/job/152711608243",
+        "id": 152711608243,
+        "name": "audit"
+      }
+    ],
+    "protected_receiving": {
+      "bytes": 8657,
+      "path": "/tmp/pelican-bench-0312/docs/evidence/t00-t20-closeout-2026-12-15/pr251-protected-checks-and-merge.json",
+      "sha256": "sha256:fb5fe91700888757c2f72a7bcfab2aa602e193a23f2e69d86190b23401373c00"
+    },
+    "replay_declared_artifacts": 11,
+    "replay_manifest_sha256": "sha256:d1b5b5fe44d34e438029b24d65c70c31bfa9ecd416f2dcd6da56d907e49d9b2a",
+    "replay_total_files_read_and_compared": 14,
+    "reproduction_script_sha256": "sha256:d85664a793095e53c1d84aa1884bbffb3f855117a2f9fb54cd7244b6b17967d4",
+    "ro_crate_sha256": "sha256:1103ebb805649632d8d027271caa9c280ca96aa732ab2e7b29708c37a75682cb"
+  },
+  "findings": [],
+  "new_execution": false,
+  "parent_consolidated_row_not_reviewed_here": 123,
+  "passed": true,
+  "proposed_reconciliation_packet": {
+    "bytes": 15685,
+    "path": "/tmp/pelican-archive-preview-rehearsal-4fae-0312/closeout-reconciliation-plan.json",
+    "sha256": "sha256:e53c618ff68cf144f165e69e983f16d3f41932dcf418583f471306adae45f9ad"
+  },
+  "read_only": true,
+  "received_PR249_projection": {
+    "all_relevant_selected_source_bytes_unchanged": true,
+    "method": "Empty git diff for named homepage/community/metadata, health/Scorecard/dependency/release workflows and controls, RO-Crate/regression, property/fuzz and repaired-profile inputs. Whole-tree identity is not claimed.",
+    "source": "git-sha1:bee3e1cce466e16a0f79fbb9bc6a0d598b0758c5"
+  },
+  "received_merge": "git-sha1:b62653069ac255ce2844ff41b142bf8f45564190",
+  "recommended_closures": 6,
+  "remote_mutations": false,
+  "repaired_profiler_actual_execution": {
+    "historical_96_file_projection_differences": [
+      "src/pelicanbench/conductor_docs.py",
+      "src/pelicanbench/release_manifest.py",
+      "src/pelicanbench/workgraph.py"
+    ],
+    "performance_budget_claimed": false,
+    "positive_and_negative_qualification_sufficient_for_bounded_fixture_control": true,
+    "runtimes": {
+      "free_threaded_3_14_4": {
+        "fixture_passes": 8,
+        "focused_passed": 5,
+        "focused_skipped": 0,
+        "identical_files": 14,
+        "limits": {
+          "RLIMIT_AS": 2147483648,
+          "RLIMIT_CPU": 60,
+          "RLIMIT_FSIZE": 16777216
+        },
+        "negative_probe": {
+          "bytearray_512_mib": "not_attempted_after_guard_refusal",
+          "guard": "refused_preexisting_mappings",
+          "native_mmap_512_mib": "not_attempted_after_guard_refusal"
+        },
+        "positive_exit": 0
+      },
+      "standard_3_14_11": {
+        "fixture_passes": 8,
+        "focused_passed": 5,
+        "focused_skipped": 0,
+        "identical_files": 14,
+        "limits": {
+          "RLIMIT_AS": 2147483648,
+          "RLIMIT_CPU": 60,
+          "RLIMIT_FSIZE": 16777216
+        },
+        "negative_probe": {
+          "bytearray_512_mib": "MemoryError",
+          "guard": "established",
+          "native_mmap_512_mib": {
+            "errno": 12,
+            "is_enomem": true
+          }
+        },
+        "positive_exit": 0
+      }
+    },
+    "source_sha256": "sha256:96e024ee70ee65dc56af876764548632b6a8244ace9ce00dd0e4affbd1c32055"
+  },
+  "repository_edits": false,
+  "retained_partial_among_these_six": 0,
+  "review_date": "2026-12-15",
+  "reviewed_rows": [
+    {
+      "evidence": [
+        {
+          "bytes": 5345,
+          "path": "docs/evidence/community-bootstrap-2026-12-15.json",
+          "sha256": "sha256:cde3ab5d825d6e30cc0a73aaa27cf1e85a6aa25d1e3272bc745b3254cf2ee036"
+        },
+        {
+          "bytes": 11683,
+          "path": "docs/evidence/community-bootstrap-2026-12-15-context.json",
+          "sha256": "sha256:9ddc3d08f3c753ff3b777fe7722d679bbb2c8227c246d21f3f322c49e19eda9e"
+        },
+        {
+          "bytes": 2166,
+          "path": "docs/evidence/repository-reception-2026-12-15/community-gate.json",
+          "sha256": "sha256:f25790134e001be36f4ca5bea9e07db262dec21458912f60dc78aaf763f116df"
+        },
+        {
+          "bytes": 10391,
+          "path": "docs/repository-reception-2026-12-15.md",
+          "sha256": "sha256:3f022cb8c279db6b01093dc61593ffd4c37e59f2b9b9fabd9bd12f0a667e5771"
+        }
+      ],
+      "id": "homepage-community-metadata",
+      "original_block": "- [~] Receive the revised homepage, safe locked quick start, complete community\n  guidance/forms, full selected licence and accurate citation/CodeMeta metadata.\n",
+      "recommend_close_bounded_receiving_row": true,
+      "remaining_condition_for_this_bounded_row": null,
+      "required_scoped_closure_note": "The named homepage, locked quick-start, community/form, licence and CFF/CodeMeta files are unchanged from received PR249. Independent review and PR251 community/health/protected checks support receiving them. The broader 50-file bootstrap audit remains historical: mutation.yml, privacy-secrets.yml and renovate.json changed later and have separate receiving evidence. No new complete 17-control audit, tag-derived version authority or expansion of third-party rights is claimed.",
+      "source_block_sha256": "sha256:03548f251a9f6428626d89395fef040e47316d5a337235b66ec6dc394e2a703e",
+      "source_line": 133
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 4017,
+          "path": "docs/evidence/repository-reception-2026-12-15/final-pr-health-depth.json",
+          "sha256": "sha256:45e0bb1b5d252d73bdd06d34bf6b41edf1fdb7d7d0eb02dad91a88f0df30871a"
+        },
+        {
+          "bytes": 7429,
+          "path": "docs/evidence/repository-reception-2026-12-15/scorecard-observation.json",
+          "sha256": "sha256:f36ce91693f4fef1968b34fc380093ed7f0befdae7e04e0e6a59ca693a5f38c5"
+        },
+        {
+          "bytes": 364,
+          "path": "docs/evidence/repository-reception-2026-12-15/scorecard-artifact-verification.json",
+          "sha256": "sha256:cfd98223c3d4e691a8929f89e9ec2ef3a500c9c67763a718abada983a6350064"
+        },
+        {
+          "bytes": 3014,
+          "path": "docs/evidence/security-insights-2026-12-15.json",
+          "sha256": "sha256:2344030f23ad80ccae8602ced590a79819cb91ed79d0a3f19e717f867ff5103b"
+        },
+        {
+          "bytes": 3518,
+          "path": "docs/evidence/workflow-lifecycle-2026-12-15.json",
+          "sha256": "sha256:1b6a5e8d092eb8f9120b04f3d2a465a97208f908520accd5eaea619f303de31b"
+        }
+      ],
+      "id": "repository-checks-permissions",
+      "original_block": "- [~] Receive the pinned community/ALint/RepoHealth checks, isolated Scorecard,\n  dependency review, Security Insights and job-level permission changes after\n  independent review and actual receiving checks.\n",
+      "recommend_close_bounded_receiving_row": true,
+      "remaining_condition_for_this_bounded_row": null,
+      "required_scoped_closure_note": "Relevant pinned workflows/configuration and Security Insights are unchanged from independently reviewed and received PR249. PR251 community-standards, ALint, RepoHealth and dependency-review jobs pass on 4fae378. Scorecard publication remains the actual bee3e1c result, 6.6/10 with findings and unknowns retained; it is not a new 4fae result. Official-schema success and its wrong-type negative control bind unchanged Security Insights bytes. This is control receiving, not certification, a score threshold, vulnerability clearance or SLSA.",
+      "source_block_sha256": "sha256:ec20de52701d5e994f396454fffad338bb186c64ce199ba3999e84b8934c7536",
+      "source_line": 135
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 7085,
+          "path": "src/pelicanbench/provenance.py",
+          "sha256": "sha256:2042d77dacd3ed922dbed058b22971209d31e8a6a4b83c08df81bb1073fb63ed"
+        },
+        {
+          "bytes": 12222,
+          "path": "tests/test_runner_manifest.py",
+          "sha256": "sha256:9ddddfa3efbde729c0b69d5e0b01c256999efa495806e95470d2135cd6ecf95f"
+        },
+        {
+          "bytes": 11161,
+          "path": "benchmark/protocol/v1-study-lock.json",
+          "sha256": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59"
+        },
+        {
+          "bytes": 108,
+          "path": "docs/evidence/assurance-depth-2026-12-15/frozen-protocol.json",
+          "sha256": "sha256:b158b49999b01b7ae1961b5777e0569d04d21533290c45e135ec89c5fef1291c"
+        }
+      ],
+      "id": "rights-reproduction-manifest",
+      "original_block": "- [~] Verify rights-aware RO-Crate metadata and the reproduction script's final\n  manifest ID, retaining byte-level comparison and the frozen protocol check.\n",
+      "recommend_close_bounded_receiving_row": true,
+      "remaining_condition_for_this_bounded_row": null,
+      "required_scoped_closure_note": "Both actual PR251 Ubuntu/macOS ZIPs were re-read without execution. All 14 replay files are byte-identical, including the 11 declared artifacts and RO-Crate/reproduce.sh/final manifest. RO-Crate uses per-artifact rights and the final run ID; reproduce.sh reads the verified final manifest ID. The current regression executes that script and checks output; current-source harness/receiving passes. All 61 frozen protocol sizes/hashes independently match. This is technical fixture reproduction, not scientific or authorized-release reproduction.",
+      "source_block_sha256": "sha256:183eaffe272141c092fcdc8f86cdd6c1d2b24d0b78595264de8cb6ad154ab848",
+      "source_line": 138
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 2500,
+          "path": "docs/evidence/release-boundary-review-2026-12-15.json",
+          "sha256": "sha256:7e0ccc3f5c9064c1403eef6a1cbe9bd14ca625775f8eb488b0f8881260f2f2a8"
+        },
+        {
+          "bytes": 1872,
+          "path": "docs/evidence/assurance-depth-2026-12-15/release-retry/independent-review.json",
+          "sha256": "sha256:df7179e871fff0882feff4c9ac0bdfb2b6596aa50e38f3a31b395c886264ab13"
+        },
+        {
+          "bytes": 2124,
+          "path": "docs/evidence/assurance-depth-2026-12-15/release-retry/patch-reception.json",
+          "sha256": "sha256:7cf9db183626804d63e269ba2527acb2baf20d42670e33b776479737fa4d3743"
+        },
+        {
+          "bytes": 11038,
+          "path": "docs/evidence/assurance-depth-2026-12-15/release-retry/focused-tests.xml",
+          "sha256": "sha256:bda6f806f94add3791b01556f15f401ed49557bd05ce0e85d49c028271386d4b"
+        }
+      ],
+      "id": "release-privilege-boundary",
+      "original_block": "- [~] Separate build validation from privileged publication and reject release\n  metadata or source/artifact handoff disagreement without altering old tags.\n",
+      "recommend_close_bounded_receiving_row": true,
+      "remaining_condition_for_this_bounded_row": null,
+      "required_scoped_closure_note": "Workflow/checker/publisher/contract bytes match received PR249. The initial review is supplemented by the later independent producer-attempt repair review: all three source hashes match current and the retained 70-case suite passes without skips. Current-source harness and PR251 checks pass with those contracts. Build stays read-only; publication rechecks source and exact artifact identity/inventory/checksums before privileged steps. No historical tag changes, actual publication/retry, independent release attestation or F05 completion is inferred.",
+      "source_block_sha256": "sha256:16adb55a16909d863f53a18ee49b09def3a041a164286e8cd6cfea884885d93d",
+      "source_line": 140
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 13687,
+          "path": "docs/fair-software.md",
+          "sha256": "sha256:fdeabf97ab54108af771a3329662dd29e7f3375fbf8628ab856714717853c31d"
+        },
+        {
+          "bytes": 7294,
+          "path": "docs/evidence/fair-software-2026-12-15.json",
+          "sha256": "sha256:c0aea9897fec6563d931c778303d11e26c3d933b445a9fe5e929fa64876661b8"
+        },
+        {
+          "bytes": 8749,
+          "path": "docs/evidence/privacy-policy-reception-2026-12-15.json",
+          "sha256": "sha256:c5c11d31f91bc23dd137925a1465a862961781490d7334bb648767d7eb94afed"
+        },
+        {
+          "bytes": 1245,
+          "path": "docs/evidence/repository-reception-2026-12-15/fair-original-observation.json",
+          "sha256": "sha256:1b275b0b0a7a01c6efdb4a37ea0c5f803b4f99ddea2e50ec30b9e8427fbe5d03"
+        },
+        {
+          "bytes": 8714,
+          "path": "docs/evidence/repository-reception-2026-12-15/fair-reconciliation.json",
+          "sha256": "sha256:84c60c7744eabc73d1f5a7433b53a7e78796e1532ab74eb50886d4320e2899c9"
+        }
+      ],
+      "id": "provisional-fair-recording",
+      "original_block": "- [~] Record the provisional FAIR4RS/ARDC assessment and central registry opt-in;\n  reconcile actual hosted checker results before any validation or acceptance.\n",
+      "recommend_close_bounded_receiving_row": true,
+      "remaining_condition_for_this_bounded_row": null,
+      "required_scoped_closure_note": "FAIR4RS/ARDC remains provisional and central PR500 enrollment remains requested without owner acceptance. Actual howfairis measurement recognised repository/licence/citation, did not detect registry/checklist, then failed badge consistency with exit 1; that failure and unknown exact remote commit remain unchanged. The later fair-software.md receiving explanation is not new scanner execution or a whole-current-source attestation. This closes recording/reconciliation only; validation/acceptance, archival deposit and registry listing stay open.",
+      "source_block_sha256": "sha256:ff53850d09571622fd01f4e67c0d8947fe755cbd553579d9948544d77babf09b",
+      "source_line": 142
+    },
+    {
+      "evidence": [
+        {
+          "bytes": 11173,
+          "path": "docs/evidence/assurance-depth-2026-12-15/positive-execution.json",
+          "sha256": "sha256:918e6f4d3b861fecc7560638f43a30ceaf76a2833216afcb4e63f34bc3e22535"
+        },
+        {
+          "bytes": 10544,
+          "path": "docs/evidence/assurance-depth-2026-12-15/independent-review.json",
+          "sha256": "sha256:f775a786cc1c23cb696fbbab3f2106b42d6c2ed86306c3e5b646587d700f5d6b"
+        },
+        {
+          "bytes": 67371,
+          "path": "docs/evidence/assurance-depth-2026-12-15/profiling-runtime-review.json",
+          "sha256": "sha256:d1e52abeec1ad731db38f792ff82a5dbb06d406a77648cb48d03f68f53b102c7"
+        },
+        {
+          "bytes": 4017,
+          "path": "docs/evidence/repository-reception-2026-12-15/final-pr-health-depth.json",
+          "sha256": "sha256:45e0bb1b5d252d73bdd06d34bf6b41edf1fdb7d7d0eb02dad91a88f0df30871a"
+        },
+        {
+          "bytes": 56993,
+          "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-receipt.json",
+          "sha256": "sha256:06565e579ba75dc163aff5566765f7ce34f4288e8918652802fbd0d86b1a3212"
+        },
+        {
+          "bytes": 379005,
+          "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-outcomes.json",
+          "sha256": "sha256:57227649121a086a8094aa0d8eb0018b21b0a8a60b3ceb21695b79b5270ef065"
+        },
+        {
+          "bytes": 11096,
+          "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/source-mutation-readback.json",
+          "sha256": "sha256:4b1a48bab33d0cfc41699ad0ee1e93d7af1da55925ecaa9ae3c6e59371de559f"
+        }
+      ],
+      "id": "bounded-advanced-assurance",
+      "original_block": "- [~] Receive the owner's requested advanced assurance: generated safety/state\n  properties with recorded seeds/example statistics, process-bounded multi-seed\n  fuzzing, retained native mutation results and separately bounded CPU/memory\n  profiling. Preserve the existing T17 survivor and decorated-class limitations.\n",
+      "recommend_close_bounded_receiving_row": true,
+      "remaining_condition_for_this_bounded_row": null,
+      "required_scoped_closure_note": "Actual property/fuzz evidence retains 13 tests, 10 generated properties/9064 passing cases and six campaigns/1140 cases across three seeds, without a unique-input claim. All 14 independent-review source bindings match current. The repaired profiler script/tests/docs match current and have actual post-repair positive and negative qualification: two runtimes, eight passes with 14 identical files each, five passing guard tests each, standard allocation/mmap rejection and free-threaded refusal of excessive pre-existing mappings. The original positive profile predates this repair. The broad historical 96-file profile snapshot differs in conductor_docs.py, release_manifest.py and workgraph.py, so old timings are not requalified as a whole-4fae profile. PR251 current Linux guard execution and Mac skips remain separate. Retained ef77 native outcomes stay 5122/3677/1445 and the separate source campaign 54 hypotheses; no full native rerun at 4fae is claimed. Performance budgets, consequential survivor adequacy, decorated-class limits and sustained fuzzing remain open.",
+      "source_block_sha256": "sha256:cf1394e9ad572a75770c98056a2287eed6a66497b26586dffa1e6cb876a21d5e",
+      "source_line": 144
+    }
+  ],
+  "reviewer": "review_code_fixes",
+  "schema_version": "pelicanbench.t20-bounded-receiving-row-independent-review.v1",
+  "scope_limits": {
+    "archive_approval_granted": false,
+    "completed_packages_unchanged": 14,
+    "historical_failed_observations_reclassified": false,
+    "other_T20_appendix_requirements_remain_open": 6,
+    "release_blockers_changed": false,
+    "track_phase_or_evidence_promotion": false,
+    "unfinished_packages_unchanged": 7
+  },
+  "source_head": "git-sha1:4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+  "source_plan": {
+    "bytes": 11105,
+    "path": "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+    "sha256": "sha256:76c5643dcd812d1197582d3eccd763ab91e8221b53bf4f1295fc22f5ace06029"
+  },
+  "source_tree": "git-sha1:d2f7ae89bed4c18443c2ac51804af14715139ab4"
+}

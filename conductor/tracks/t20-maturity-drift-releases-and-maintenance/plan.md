@@ -120,7 +120,7 @@ scientific validation and release acceptance retain their existing P2/P3 states.
 
 ## Consolidated finalization — 15 December 2026
 
-- [~] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.
+- [x] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Actual PR #251 receiving and its Linux/Mac artifact comparison are retained in `docs/evidence/t00-t20-closeout-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.
 
 ## Homepage and broader standards adoption — 15 December 2026
 
@@ -130,18 +130,18 @@ RepoHealth and FAIR, then asked which other estate standards apply. The scoped
 source revision, observed settings, implementation and outstanding requirements.
 The existing scientific evidence levels and release blockers remain unchanged.
 
-- [~] Receive the revised homepage, safe locked quick start, complete community
+- [x] Receive the revised homepage, safe locked quick start, complete community
   guidance/forms, full selected licence and accurate citation/CodeMeta metadata.
-- [~] Receive the pinned community/ALint/RepoHealth checks, isolated Scorecard,
+- [x] Receive the pinned community/ALint/RepoHealth checks, isolated Scorecard,
   dependency review, Security Insights and job-level permission changes after
   independent review and actual receiving checks.
-- [~] Verify rights-aware RO-Crate metadata and the reproduction script's final
+- [x] Verify rights-aware RO-Crate metadata and the reproduction script's final
   manifest ID, retaining byte-level comparison and the frozen protocol check.
-- [~] Separate build validation from privileged publication and reject release
+- [x] Separate build validation from privileged publication and reject release
   metadata or source/artifact handoff disagreement without altering old tags.
-- [~] Record the provisional FAIR4RS/ARDC assessment and central registry opt-in;
+- [x] Record the provisional FAIR4RS/ARDC assessment and central registry opt-in;
   reconcile actual hosted checker results before any validation or acceptance.
-- [~] Receive the owner's requested advanced assurance: generated safety/state
+- [x] Receive the owner's requested advanced assurance: generated safety/state
   properties with recorded seeds/example statistics, process-bounded multi-seed
   fuzzing, retained native mutation results and separately bounded CPU/memory
   profiling. Preserve the existing T17 survivor and decorated-class limitations.
@@ -171,3 +171,20 @@ FAIR status remains `requested` centrally and provisional locally. The
 [advanced-assurance execution](../../../docs/evidence/assurance-depth-2026-12-15/positive-execution.json)
 and independent review are local observations; final consumer reception and the
 remaining performance, mutation and preservation requirements stay explicit.
+
+### Current engineering receiving
+
+PR #251 passed the protected checks and both actual clean-clone jobs; the
+separate comparison and independent readback verified the retained replay
+bytes. The [row-by-row review](../../../docs/evidence/t00-t20-closeout-2026-12-15/t20-standards-independent-review.json)
+and [checklist reconciliation](../../../docs/evidence/t00-t20-closeout-2026-12-15/checklist-reconciliation.json)
+close the six bounded receiving rows above. All twelve original appendix
+obligations remain present, with the other six still open.
+
+The historical bootstrap differences in mutation/privacy/Renovate inputs retain
+their separate current qualification. The repaired profiler has its own actual
+positive and negative executions; earlier timing observations remain bound to
+their historical source. The FAIR badge-consistency scan remains failed, and
+the central requested/local provisional statuses remain unchanged. These are
+completed engineering receipt reconciliations, not new performance, FAIR,
+scientific, published-release or sustained-operation acceptance.

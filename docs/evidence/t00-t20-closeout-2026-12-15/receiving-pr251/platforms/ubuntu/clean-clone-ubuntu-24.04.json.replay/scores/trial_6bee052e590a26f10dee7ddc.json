@@ -1,0 +1,105 @@
+{
+  "aggregate": 0.98,
+  "calibration_receipt_hash": null,
+  "critical_gates": {
+    "animal_minimum": true,
+    "interaction_minimum": true,
+    "judge_input_safe": true,
+    "nonblank_render": true,
+    "safe_and_parseable": true,
+    "semantic_assessment_complete": true,
+    "source_independent_semantics": true,
+    "vehicle_minimum": true
+  },
+  "dimensions": [
+    {
+      "evidence": [],
+      "method": "bounded XML and source-security gate",
+      "name": "submission_integrity",
+      "uncertainty": null,
+      "value": 1.0
+    },
+    {
+      "evidence": [
+        "bill",
+        "gular-pouch",
+        "wing",
+        "webbed-foot"
+      ],
+      "method": "source-independent atomic visual questions",
+      "name": "animal_anatomy",
+      "uncertainty": null,
+      "value": 1.0
+    },
+    {
+      "evidence": [
+        "front-wheel",
+        "rear-wheel",
+        "frame",
+        "handlebar",
+        "pedal"
+      ],
+      "method": "source-independent atomic visual questions",
+      "name": "vehicle_mechanics",
+      "uncertainty": null,
+      "value": 1.0
+    },
+    {
+      "evidence": [
+        "relation:rides_on"
+      ],
+      "method": "source-independent required-relation questions",
+      "name": "interaction",
+      "uncertainty": null,
+      "value": 1.0
+    },
+    {
+      "evidence": [
+        "render_composition=1.000000"
+      ],
+      "method": "canonical-render occupancy plus source-independent scene question",
+      "name": "composition",
+      "uncertainty": null,
+      "value": 1.0
+    },
+    {
+      "evidence": [
+        "visible_shapes=15",
+        "hidden_shapes=0"
+      ],
+      "method": "source hygiene, visible structure and bounded editability diagnostics",
+      "name": "vector_quality",
+      "uncertainty": null,
+      "value": 0.8
+    },
+    {
+      "evidence": [
+        "animal-present",
+        "object-present",
+        "animal-feature:bill",
+        "animal-feature:gular-pouch",
+        "animal-feature:wing",
+        "animal-feature:webbed-foot",
+        "object-feature:front-wheel",
+        "object-feature:rear-wheel",
+        "object-feature:frame",
+        "object-feature:handlebar",
+        "object-feature:pedal",
+        "relation:rides_on"
+      ],
+      "method": "mean source-independent required concept coverage",
+      "name": "instruction_coverage",
+      "uncertainty": null,
+      "value": 1.0
+    }
+  ],
+  "evidence_level": "E2",
+  "render_hash": "sha256:f1e03e915caff9f21a381707697720e3488509ed350798ba6f236fb7b2fda023",
+  "schema_version": "2.0.0",
+  "scorer_version": "svg-multilayer/0.2.0",
+  "semantic_assessment_id": "sem:7fc4dcd8ebdb4d80aacb09ec",
+  "submission_id": "sha256:fdc785b570ad55791f3a4f53040cb7c1a2248c5742efb9a3e7122f8197297b2b",
+  "task_id": "pb:heritage-pelican-bike-v1",
+  "valid": true,
+  "warnings": []
+}

@@ -320,3 +320,33 @@ records the expected-head guard and the separately retained Mac failure. The
 reviewed Mac repair and current evidence are carried by the receiving follow-up;
 actual repaired-source Mac/Linux comparison remains pending. No additional
 archive approval or scientific acceptance is implied by that merge.
+
+## Receiving follow-up merged — 15 December 2026
+
+The Mac repair and guarded issue-transfer implementation were received through
+[PR #251](https://github.com/edithatogo/pelican-bench/pull/251) at
+`b62653069ac255ce2844ff41b142bf8f45564190`. The normal merge preserves the
+reviewed `4fae378c` source tree exactly. All eight protected checks passed;
+actual [run 49591985771](https://github.com/edithatogo/pelican-bench/actions/runs/49591985771)
+also passed both clean-clone platforms and the separate comparison job.
+
+Ubuntu passed 2,496 tests and 58 subtests with twelve explicit skips. macOS
+passed 2,491 tests and 58 subtests with seventeen explicit skips. Both passed
+all eleven taxonomy categories, and all eleven retained replay artifacts match
+byte for byte. Mac integration completed in 66.226 seconds under its reviewed
+180-second limit. Independent artifact readback verified the original logs,
+receipts, environment records, source bindings and comparison. No retry occurred.
+
+The [protected-check and merge record](evidence/t00-t20-closeout-2026-12-15/pr251-protected-checks-and-merge.json)
+and [actual clean-clone summary](evidence/t00-t20-closeout-2026-12-15/receiving-pr251/clean-clone-receiving-summary.json)
+resolve the pending receiving statements in the preceding historical sections.
+The original Mac failure remains failed. The native campaign retains its ef77
+identity and is not relabeled as a new whole-tree PR #251 execution. Development
+reproduction remains separate from an authorized published release, independent
+study reproduction and scientific acceptance.
+
+The [bounded checklist reconciliation](evidence/t00-t20-closeout-2026-12-15/checklist-reconciliation.json)
+records only requirement rows supported by the retained receiving evidence.
+No additional track is archived by this reconciliation. The new twelve-track
+scope proposal still requires a separately bound owner decision; existing
+T22–T27 approval and all release blockers are preserved.

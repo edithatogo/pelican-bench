@@ -1,0 +1,1188 @@
+{
+  "category_timeouts": {
+    "agent": 60,
+    "autonomous": 60,
+    "contract": 60,
+    "dst": 60,
+    "e2e": 180,
+    "edge": 60,
+    "integration": 180,
+    "metamorphic": 60,
+    "mutation": 60,
+    "property": 60,
+    "unit": 600
+  },
+  "empirical_claim": false,
+  "evidence_level": "E2",
+  "executed_checkout_sha": "b57d0452bec41b22d76d3c1b1c49145211046fcd",
+  "execution_merge_tree_equals_head_tree": true,
+  "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+  "helper_sha256": "sha256:33b38e5aff74511336e37b3a100ed4abe856dc99dab0cf381b50c29a77e2ccdf",
+  "independent_reproduction": false,
+  "jobs": {
+    "comparison": {
+      "accepted": true,
+      "artifact": {
+        "bytes": 1695,
+        "expanded_bytes": 9974,
+        "files": [
+          {
+            "bytes": 9974,
+            "path": "clean-clone-comparison.json",
+            "sha256": "sha256:6787b9e5b576f137ae062ae6cc4bda6ef97302be696dbe96f41e91502ece42e5"
+          }
+        ],
+        "id": 16905967735,
+        "members_crc_read": 1,
+        "name": "clean-clone-comparison",
+        "path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-comparison-49591985771.zip",
+        "sha256": "sha256:8e58091cb1e4b670b4d3a4ab96d762cc0b9c8b9ce6c4d7b035e88f1bd9341147"
+      },
+      "conclusion": "success",
+      "errors": [],
+      "job_id": 152720632685,
+      "name": "Compare clean-clone replay",
+      "observed_checkouts": [
+        "b57d0452bec41b22d76d3c1b1c49145211046fcd"
+      ],
+      "provider_job_log": {
+        "bytes": 27565,
+        "path": "/tmp/pelican-receiving-0312/hosted-pr251/comparison-job.log",
+        "sha256": "sha256:527f2d8e69f223581dce40ad76da1d982d3319f52a84a03b836749390ef1aff1"
+      },
+      "status": "completed",
+      "validation": {
+        "actual_hosted_comparison_verified": true,
+        "artifact_pairs_equal": 11,
+        "receipt_bindings_verified": 2,
+        "replay_result_hash": "sha256:c8f92d7ea27e78d5e99b48308e1b5aeb5fe1ee920910ac23de1c55ed34db7e85",
+        "report_sha256": "sha256:6787b9e5b576f137ae062ae6cc4bda6ef97302be696dbe96f41e91502ece42e5"
+      }
+    },
+    "macos": {
+      "accepted": true,
+      "artifact": {
+        "bytes": 48581,
+        "expanded_bytes": 113392,
+        "files": [
+          {
+            "bytes": 7463,
+            "path": "clean-clone-macos-15.json",
+            "sha256": "sha256:68b8f8990014f6d103835a32513750f8916bf00f0d062c4f72a772f81db7b687"
+          },
+          {
+            "bytes": 53434,
+            "path": "clean-clone-macos-15.json.log",
+            "sha256": "sha256:dcb02de34365a16869a4e5abdd782c597b5c2b5d4ca1f08d9c877b8404454db5"
+          },
+          {
+            "bytes": 545,
+            "path": "clean-clone-macos-15.json.replay/evaluations.jsonl",
+            "sha256": "sha256:bffa04fbb965803e6d295520a74baee1b862fdbe8f73e89d2923b6ebdfbde3f3"
+          },
+          {
+            "bytes": 0,
+            "path": "clean-clone-macos-15.json.replay/failures.jsonl",
+            "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 462,
+            "path": "clean-clone-macos-15.json.replay/judge-firewall/trial_6bee052e590a26f10dee7ddc.json",
+            "sha256": "sha256:2922eb37e3bad211c667859fefbc94afa17c7b125fb4e927463c3247762a6ed5"
+          },
+          {
+            "bytes": 2096,
+            "path": "clean-clone-macos-15.json.replay/outputs/trial_6bee052e590a26f10dee7ddc.svg",
+            "sha256": "sha256:45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a"
+          },
+          {
+            "bytes": 2528,
+            "path": "clean-clone-macos-15.json.replay/prov.jsonld",
+            "sha256": "sha256:9bf0a1b3833df29a248410a619de926eb4c0f4efb8612c302cb15c0dd6f9eaff"
+          },
+          {
+            "bytes": 23646,
+            "path": "clean-clone-macos-15.json.replay/renders/trial_6bee052e590a26f10dee7ddc.png",
+            "sha256": "sha256:2144ba2abb5d81fbca1285d1ba9b9df890415e991fc3c4cb54ead510401bcde5"
+          },
+          {
+            "bytes": 575,
+            "path": "clean-clone-macos-15.json.replay/reproduce.sh",
+            "sha256": "sha256:d85664a793095e53c1d84aa1884bbffb3f855117a2f9fb54cd7244b6b17967d4"
+          },
+          {
+            "bytes": 5158,
+            "path": "clean-clone-macos-15.json.replay/results.jsonl",
+            "sha256": "sha256:7ec23bbf01c69b288729a4f705427252335316a55d25a6402457d05948c6dc21"
+          },
+          {
+            "bytes": 4930,
+            "path": "clean-clone-macos-15.json.replay/ro-crate-metadata.json",
+            "sha256": "sha256:1103ebb805649632d8d027271caa9c280ca96aa732ab2e7b29708c37a75682cb"
+          },
+          {
+            "bytes": 3034,
+            "path": "clean-clone-macos-15.json.replay/run-manifest.json",
+            "sha256": "sha256:d1b5b5fe44d34e438029b24d65c70c31bfa9ecd416f2dcd6da56d907e49d9b2a"
+          },
+          {
+            "bytes": 446,
+            "path": "clean-clone-macos-15.json.replay/scorer-manifest.json",
+            "sha256": "sha256:3cfcfff6843d8139b85846f79441257a557b2121b25a004b2084e3ae61aa5587"
+          },
+          {
+            "bytes": 2818,
+            "path": "clean-clone-macos-15.json.replay/scores/trial_6bee052e590a26f10dee7ddc.json",
+            "sha256": "sha256:9135bf1078b224624afa68c193d28e75e74502a069d97964b52ffca00aa1c35d"
+          },
+          {
+            "bytes": 5134,
+            "path": "clean-clone-macos-15.json.replay/semantic-assessments/trial_6bee052e590a26f10dee7ddc.json",
+            "sha256": "sha256:38318f891f27c5509502cb5c8a9b5ae0efaa9ecb74a8ef1e919c3d540a53dc59"
+          },
+          {
+            "bytes": 1123,
+            "path": "clean-clone-macos-15.json.replay/trials.jsonl",
+            "sha256": "sha256:7d4a8f0199be9a36748d8649fb6190e7f68ef21bc06b34d74b2e8e2d7e97f4b3"
+          }
+        ],
+        "id": 16905274284,
+        "members_crc_read": 16,
+        "name": "clean-clone-macos-15",
+        "path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+        "sha256": "sha256:c7deda097656a3fc7bee05ad13a0896549cef5b50adbc3c84a014a302aacdc01"
+      },
+      "artifact_validation_passed": true,
+      "conclusion": "success",
+      "errors": [],
+      "harness_diagnosis": {
+        "ends_with_harness_ok": true,
+        "explicit_skips": [
+          "SKIPPED [1] tests/contract/test_evidence_archive_privacy.py:506: Explicit qualified provider/runtime settings required for this live lane",
+          "SKIPPED [1] tests/contract/test_ontology_shacl_runner.py:62: optional genuine SHACL engine unavailable; not SHACL success",
+          "SKIPPED [1] tests/contract/test_repository_maintenance.py:437: Pinned source is exercised in the dedicated maintenance validation job",
+          "SKIPPED [1] tests/contract/test_repository_maintenance.py:467: Pinned source is exercised in the dedicated maintenance validation job",
+          "SKIPPED [1] tests/contract/test_repository_maintenance.py:484: Pinned source is exercised in the dedicated maintenance validation job",
+          "SKIPPED [1] tests/contract/test_repository_maintenance.py:501: Pinned source is exercised in the dedicated maintenance validation job",
+          "SKIPPED [1] tests/contract/test_repository_maintenance.py:513: Pinned source is exercised in the dedicated maintenance validation job",
+          "SKIPPED [1] tests/contract/test_repository_maintenance.py:527: Pinned source is exercised in the dedicated maintenance validation job",
+          "SKIPPED [1] tests/test_assurance_render_bridge.py:39: Inkscape not installed",
+          "SKIPPED [1] tests/test_cli_extended.py:151: Inkscape not installed",
+          "SKIPPED [1] tests/unit/test_fixture_profile.py:112: process-group guard uses the Linux profiling lane",
+          "SKIPPED [1] tests/unit/test_fixture_profile.py:127: resource-limit enforcement is qualified on Linux",
+          "SKIPPED [1] tests/unit/test_fixture_profile.py:24: bounded fixture profiling is qualified on Linux",
+          "SKIPPED [1] tests/unit/test_mutation_workspace.py:143: requires the lock-pinned optional mutation extra",
+          "SKIPPED [1] tests/unit/test_rendered_text_audit.py:214: actual OCR qualification runs in its dedicated receiving workflow",
+          "SKIPPED [2] tests/unit/test_fixture_profile.py:170: resource-limit enforcement is qualified on Linux"
+        ],
+        "optional_lane_skip_lines": [
+          "Free-threaded lane skipped: install with `uv python install 3.14+freethreaded`.",
+          "Mojo lane skipped: compiler unavailable.",
+          "Nightly Rust lane skipped: nightly toolchain unavailable.",
+          "Vale lane skipped: executable unavailable; repository-native prose audit passed."
+        ],
+        "primary_or_other_plain_pytest_summaries": [
+          {
+            "passed": 2491,
+            "reported_duration": "224.97s (0:03:44)",
+            "skipped": 17,
+            "subtests": 58
+          }
+        ],
+        "retry_performed": false,
+        "sha256": "sha256:dcb02de34365a16869a4e5abdd782c597b5c2b5d4ca1f08d9c877b8404454db5",
+        "taxonomy": {
+          "categories": [
+            {
+              "category": "unit",
+              "duration_seconds": 123.73,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "integration",
+              "duration_seconds": 66.226,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "e2e",
+              "duration_seconds": 83.961,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "property",
+              "duration_seconds": 2.19,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "mutation",
+              "duration_seconds": 1.023,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "edge",
+              "duration_seconds": 4.608,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "dst",
+              "duration_seconds": 0.889,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "contract",
+              "duration_seconds": 36.422,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "metamorphic",
+              "duration_seconds": 0.957,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "agent",
+              "duration_seconds": 0.477,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "autonomous",
+              "duration_seconds": 0.514,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            }
+          ],
+          "categories_passed": 11,
+          "categories_total": 11,
+          "passed": true
+        }
+      },
+      "job_id": 152711609151,
+      "name": "Clean clone (macos-15)",
+      "observed_checkouts": [
+        "b57d0452bec41b22d76d3c1b1c49145211046fcd"
+      ],
+      "provider_job_log": {
+        "bytes": 156900,
+        "path": "/tmp/pelican-receiving-0312/hosted-pr251/macos-job.log",
+        "sha256": "sha256:33e0ad832e65b80edfe718ed0f90041f7ebd086fb9a747894e49d974ac7f8935"
+      },
+      "status": "completed",
+      "validation": {
+        "actual_source_identity_authority": "Outer clean-clone receipt commit/tree and provider checkout observation",
+        "environment": {
+          "implementation": "CPython",
+          "native": {
+            "cairo": "1.18.4",
+            "configured_cairo_binary_sha256": "sha256:cc18a6634dafed3ef3a070a7b25699a43a4113b89d47af8f7c56c15652074b3e"
+          },
+          "packages": [
+            {
+              "name": "annotated-doc",
+              "version": "0.0.5"
+            },
+            {
+              "name": "annotated-types",
+              "version": "0.8.0"
+            },
+            {
+              "name": "attrs",
+              "version": "26.1.0"
+            },
+            {
+              "name": "basedpyright",
+              "version": "1.39.10"
+            },
+            {
+              "name": "cairocffi",
+              "version": "1.7.1"
+            },
+            {
+              "name": "CairoSVG",
+              "version": "2.9.1"
+            },
+            {
+              "name": "cffi",
+              "version": "2.1.1"
+            },
+            {
+              "name": "coverage",
+              "version": "7.15.4"
+            },
+            {
+              "name": "cssselect2",
+              "version": "0.9.0"
+            },
+            {
+              "name": "defusedxml",
+              "version": "0.7.1"
+            },
+            {
+              "name": "execnet",
+              "version": "2.1.2"
+            },
+            {
+              "name": "hypothesis",
+              "version": "6.165.10"
+            },
+            {
+              "name": "iniconfig",
+              "version": "2.3.0"
+            },
+            {
+              "name": "jsonschema",
+              "version": "4.26.0"
+            },
+            {
+              "name": "jsonschema-specifications",
+              "version": "2025.9.1"
+            },
+            {
+              "name": "markdown-it-py",
+              "version": "4.2.0"
+            },
+            {
+              "name": "mdurl",
+              "version": "0.1.2"
+            },
+            {
+              "name": "nodejs-wheel-binaries",
+              "version": "24.19.0"
+            },
+            {
+              "name": "numpy",
+              "version": "2.5.2"
+            },
+            {
+              "name": "packaging",
+              "version": "26.3"
+            },
+            {
+              "name": "pelicanbench",
+              "version": "0.4.0a1"
+            },
+            {
+              "name": "pillow",
+              "version": "13.0.0"
+            },
+            {
+              "name": "pluggy",
+              "version": "1.6.0"
+            },
+            {
+              "name": "pycparser",
+              "version": "3.0"
+            },
+            {
+              "name": "pydantic",
+              "version": "2.13.4"
+            },
+            {
+              "name": "pydantic_core",
+              "version": "2.46.4"
+            },
+            {
+              "name": "Pygments",
+              "version": "2.21.0"
+            },
+            {
+              "name": "pytest",
+              "version": "9.1.1"
+            },
+            {
+              "name": "pytest-cov",
+              "version": "7.1.0"
+            },
+            {
+              "name": "pytest-randomly",
+              "version": "4.1.0"
+            },
+            {
+              "name": "pytest-timeout",
+              "version": "2.4.0"
+            },
+            {
+              "name": "pytest-xdist",
+              "version": "3.8.0"
+            },
+            {
+              "name": "referencing",
+              "version": "0.37.0"
+            },
+            {
+              "name": "rich",
+              "version": "15.0.0"
+            },
+            {
+              "name": "rpds-py",
+              "version": "2026.6.3"
+            },
+            {
+              "name": "ruff",
+              "version": "0.16.4"
+            },
+            {
+              "name": "shellingham",
+              "version": "1.5.4"
+            },
+            {
+              "name": "sortedcontainers",
+              "version": "2.4.0"
+            },
+            {
+              "name": "tinycss2",
+              "version": "1.5.1"
+            },
+            {
+              "name": "ty",
+              "version": "0.0.74"
+            },
+            {
+              "name": "typer",
+              "version": "0.27.1"
+            },
+            {
+              "name": "typing-inspection",
+              "version": "0.4.4"
+            },
+            {
+              "name": "typing_extensions",
+              "version": "4.16.0"
+            },
+            {
+              "name": "webencodings",
+              "version": "0.6.1"
+            }
+          ],
+          "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+          "python": "3.14.10"
+        },
+        "environment_digest": "sha256:4bcd9239b0b3b3fdb9eebd1cab78c5b8397862758a1dff4bd914d0e27f7a8afc",
+        "fixture_manifest_benchmark_commit": "working-tree",
+        "harness": {
+          "ends_with_harness_ok": true,
+          "explicit_skips": [
+            "SKIPPED [1] tests/contract/test_evidence_archive_privacy.py:506: Explicit qualified provider/runtime settings required for this live lane",
+            "SKIPPED [1] tests/contract/test_ontology_shacl_runner.py:62: optional genuine SHACL engine unavailable; not SHACL success",
+            "SKIPPED [1] tests/contract/test_repository_maintenance.py:437: Pinned source is exercised in the dedicated maintenance validation job",
+            "SKIPPED [1] tests/contract/test_repository_maintenance.py:467: Pinned source is exercised in the dedicated maintenance validation job",
+            "SKIPPED [1] tests/contract/test_repository_maintenance.py:484: Pinned source is exercised in the dedicated maintenance validation job",
+            "SKIPPED [1] tests/contract/test_repository_maintenance.py:501: Pinned source is exercised in the dedicated maintenance validation job",
+            "SKIPPED [1] tests/contract/test_repository_maintenance.py:513: Pinned source is exercised in the dedicated maintenance validation job",
+            "SKIPPED [1] tests/contract/test_repository_maintenance.py:527: Pinned source is exercised in the dedicated maintenance validation job",
+            "SKIPPED [1] tests/test_assurance_render_bridge.py:39: Inkscape not installed",
+            "SKIPPED [1] tests/test_cli_extended.py:151: Inkscape not installed",
+            "SKIPPED [1] tests/unit/test_fixture_profile.py:112: process-group guard uses the Linux profiling lane",
+            "SKIPPED [1] tests/unit/test_fixture_profile.py:127: resource-limit enforcement is qualified on Linux",
+            "SKIPPED [1] tests/unit/test_fixture_profile.py:24: bounded fixture profiling is qualified on Linux",
+            "SKIPPED [1] tests/unit/test_mutation_workspace.py:143: requires the lock-pinned optional mutation extra",
+            "SKIPPED [1] tests/unit/test_rendered_text_audit.py:214: actual OCR qualification runs in its dedicated receiving workflow",
+            "SKIPPED [2] tests/unit/test_fixture_profile.py:170: resource-limit enforcement is qualified on Linux"
+          ],
+          "optional_lane_skip_lines": [
+            "Free-threaded lane skipped: install with `uv python install 3.14+freethreaded`.",
+            "Mojo lane skipped: compiler unavailable.",
+            "Nightly Rust lane skipped: nightly toolchain unavailable.",
+            "Vale lane skipped: executable unavailable; repository-native prose audit passed."
+          ],
+          "primary_or_other_plain_pytest_summaries": [
+            {
+              "passed": 2491,
+              "reported_duration": "224.97s (0:03:44)",
+              "skipped": 17,
+              "subtests": 58
+            }
+          ],
+          "retry_performed": false,
+          "sha256": "sha256:dcb02de34365a16869a4e5abdd782c597b5c2b5d4ca1f08d9c877b8404454db5",
+          "taxonomy": {
+            "categories": [
+              {
+                "category": "unit",
+                "duration_seconds": 123.73,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "integration",
+                "duration_seconds": 66.226,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "e2e",
+                "duration_seconds": 83.961,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "property",
+                "duration_seconds": 2.19,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "mutation",
+                "duration_seconds": 1.023,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "edge",
+                "duration_seconds": 4.608,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "dst",
+                "duration_seconds": 0.889,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "contract",
+                "duration_seconds": 36.422,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "metamorphic",
+                "duration_seconds": 0.957,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "agent",
+                "duration_seconds": 0.477,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "autonomous",
+                "duration_seconds": 0.514,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              }
+            ],
+            "categories_passed": 11,
+            "categories_total": 11,
+            "passed": true
+          }
+        },
+        "receipt_filename": "clean-clone-macos-15.json",
+        "receipt_sha256": "sha256:68b8f8990014f6d103835a32513750f8916bf00f0d062c4f72a772f81db7b687",
+        "replay_artifact_bytes_verified": 42003,
+        "replay_artifacts_verified": 11,
+        "replay_manifest_sha256": "sha256:d1b5b5fe44d34e438029b24d65c70c31bfa9ecd416f2dcd6da56d907e49d9b2a",
+        "replay_result_hash": "sha256:c8f92d7ea27e78d5e99b48308e1b5aeb5fe1ee920910ac23de1c55ed34db7e85"
+      }
+    },
+    "ubuntu": {
+      "accepted": true,
+      "artifact": {
+        "bytes": 48291,
+        "expanded_bytes": 110578,
+        "files": [
+          {
+            "bytes": 7369,
+            "path": "clean-clone-ubuntu-24.04.json",
+            "sha256": "sha256:0789cdf59aee9c77aa8fc1c5b607a4b81bfc2ea04f4da139287a5d242d327618"
+          },
+          {
+            "bytes": 50714,
+            "path": "clean-clone-ubuntu-24.04.json.log",
+            "sha256": "sha256:c1775f779915dc82e717781ba80baecdf4356abc8163fcee935efc0b07ad30da"
+          },
+          {
+            "bytes": 545,
+            "path": "clean-clone-ubuntu-24.04.json.replay/evaluations.jsonl",
+            "sha256": "sha256:bffa04fbb965803e6d295520a74baee1b862fdbe8f73e89d2923b6ebdfbde3f3"
+          },
+          {
+            "bytes": 0,
+            "path": "clean-clone-ubuntu-24.04.json.replay/failures.jsonl",
+            "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 462,
+            "path": "clean-clone-ubuntu-24.04.json.replay/judge-firewall/trial_6bee052e590a26f10dee7ddc.json",
+            "sha256": "sha256:2922eb37e3bad211c667859fefbc94afa17c7b125fb4e927463c3247762a6ed5"
+          },
+          {
+            "bytes": 2096,
+            "path": "clean-clone-ubuntu-24.04.json.replay/outputs/trial_6bee052e590a26f10dee7ddc.svg",
+            "sha256": "sha256:45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a"
+          },
+          {
+            "bytes": 2528,
+            "path": "clean-clone-ubuntu-24.04.json.replay/prov.jsonld",
+            "sha256": "sha256:9bf0a1b3833df29a248410a619de926eb4c0f4efb8612c302cb15c0dd6f9eaff"
+          },
+          {
+            "bytes": 23646,
+            "path": "clean-clone-ubuntu-24.04.json.replay/renders/trial_6bee052e590a26f10dee7ddc.png",
+            "sha256": "sha256:2144ba2abb5d81fbca1285d1ba9b9df890415e991fc3c4cb54ead510401bcde5"
+          },
+          {
+            "bytes": 575,
+            "path": "clean-clone-ubuntu-24.04.json.replay/reproduce.sh",
+            "sha256": "sha256:d85664a793095e53c1d84aa1884bbffb3f855117a2f9fb54cd7244b6b17967d4"
+          },
+          {
+            "bytes": 5158,
+            "path": "clean-clone-ubuntu-24.04.json.replay/results.jsonl",
+            "sha256": "sha256:7ec23bbf01c69b288729a4f705427252335316a55d25a6402457d05948c6dc21"
+          },
+          {
+            "bytes": 4930,
+            "path": "clean-clone-ubuntu-24.04.json.replay/ro-crate-metadata.json",
+            "sha256": "sha256:1103ebb805649632d8d027271caa9c280ca96aa732ab2e7b29708c37a75682cb"
+          },
+          {
+            "bytes": 3034,
+            "path": "clean-clone-ubuntu-24.04.json.replay/run-manifest.json",
+            "sha256": "sha256:d1b5b5fe44d34e438029b24d65c70c31bfa9ecd416f2dcd6da56d907e49d9b2a"
+          },
+          {
+            "bytes": 446,
+            "path": "clean-clone-ubuntu-24.04.json.replay/scorer-manifest.json",
+            "sha256": "sha256:3cfcfff6843d8139b85846f79441257a557b2121b25a004b2084e3ae61aa5587"
+          },
+          {
+            "bytes": 2818,
+            "path": "clean-clone-ubuntu-24.04.json.replay/scores/trial_6bee052e590a26f10dee7ddc.json",
+            "sha256": "sha256:9135bf1078b224624afa68c193d28e75e74502a069d97964b52ffca00aa1c35d"
+          },
+          {
+            "bytes": 5134,
+            "path": "clean-clone-ubuntu-24.04.json.replay/semantic-assessments/trial_6bee052e590a26f10dee7ddc.json",
+            "sha256": "sha256:38318f891f27c5509502cb5c8a9b5ae0efaa9ecb74a8ef1e919c3d540a53dc59"
+          },
+          {
+            "bytes": 1123,
+            "path": "clean-clone-ubuntu-24.04.json.replay/trials.jsonl",
+            "sha256": "sha256:7d4a8f0199be9a36748d8649fb6190e7f68ef21bc06b34d74b2e8e2d7e97f4b3"
+          }
+        ],
+        "id": 16905986019,
+        "members_crc_read": 16,
+        "name": "clean-clone-ubuntu-24.04",
+        "path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+        "sha256": "sha256:41da15f81f7586f63ca7b51bb7468574c54dd7b17db7ffe28b79176f5731f9df"
+      },
+      "artifact_validation_passed": true,
+      "conclusion": "success",
+      "errors": [],
+      "harness_diagnosis": {
+        "ends_with_harness_ok": true,
+        "explicit_skips": [
+          "SKIPPED [1] tests/contract/test_evidence_archive_privacy.py:506: Explicit qualified provider/runtime settings required for this live lane",
+          "SKIPPED [1] tests/contract/test_ontology_shacl_runner.py:62: optional genuine SHACL engine unavailable; not SHACL success",
+          "SKIPPED [1] tests/contract/test_repository_maintenance.py:437: Pinned source is exercised in the dedicated maintenance validation job",
+          "SKIPPED [1] tests/contract/test_repository_maintenance.py:467: Pinned source is exercised in the dedicated maintenance validation job",
+          "SKIPPED [1] tests/contract/test_repository_maintenance.py:484: Pinned source is exercised in the dedicated maintenance validation job",
+          "SKIPPED [1] tests/contract/test_repository_maintenance.py:501: Pinned source is exercised in the dedicated maintenance validation job",
+          "SKIPPED [1] tests/contract/test_repository_maintenance.py:513: Pinned source is exercised in the dedicated maintenance validation job",
+          "SKIPPED [1] tests/contract/test_repository_maintenance.py:527: Pinned source is exercised in the dedicated maintenance validation job",
+          "SKIPPED [1] tests/test_assurance_render_bridge.py:39: Inkscape not installed",
+          "SKIPPED [1] tests/test_cli_extended.py:151: Inkscape not installed",
+          "SKIPPED [1] tests/unit/test_mutation_workspace.py:143: requires the lock-pinned optional mutation extra",
+          "SKIPPED [1] tests/unit/test_rendered_text_audit.py:214: actual OCR qualification runs in its dedicated receiving workflow"
+        ],
+        "optional_lane_skip_lines": [
+          "Free-threaded lane skipped: install with `uv python install 3.14+freethreaded`.",
+          "Mojo lane skipped: compiler unavailable.",
+          "Nightly Rust lane skipped: nightly toolchain unavailable.",
+          "Vale lane skipped: executable unavailable; repository-native prose audit passed."
+        ],
+        "primary_or_other_plain_pytest_summaries": [
+          {
+            "passed": 2496,
+            "reported_duration": "77.26s (0:01:17)",
+            "skipped": 12,
+            "subtests": 58
+          }
+        ],
+        "retry_performed": false,
+        "sha256": "sha256:c1775f779915dc82e717781ba80baecdf4356abc8163fcee935efc0b07ad30da",
+        "taxonomy": {
+          "categories": [
+            {
+              "category": "unit",
+              "duration_seconds": 34.113,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "integration",
+              "duration_seconds": 19.266,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "e2e",
+              "duration_seconds": 8.108,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "property",
+              "duration_seconds": 1.174,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "mutation",
+              "duration_seconds": 0.809,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "edge",
+              "duration_seconds": 1.244,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "dst",
+              "duration_seconds": 0.552,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "contract",
+              "duration_seconds": 1.157,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "metamorphic",
+              "duration_seconds": 0.947,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "agent",
+              "duration_seconds": 0.537,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            },
+            {
+              "category": "autonomous",
+              "duration_seconds": 0.537,
+              "exit_code": 0,
+              "passed": true,
+              "timed_out": false
+            }
+          ],
+          "categories_passed": 11,
+          "categories_total": 11,
+          "passed": true
+        }
+      },
+      "job_id": 152711608592,
+      "name": "Clean clone (ubuntu-24.04)",
+      "observed_checkouts": [
+        "b57d0452bec41b22d76d3c1b1c49145211046fcd"
+      ],
+      "provider_job_log": {
+        "bytes": 104147,
+        "path": "/tmp/pelican-receiving-0312/hosted-pr251/ubuntu-job.log",
+        "sha256": "sha256:f07980615ce24bc8751f367349a91454f14e0fdee43154f35791986f5f834aa2"
+      },
+      "status": "completed",
+      "validation": {
+        "actual_source_identity_authority": "Outer clean-clone receipt commit/tree and provider checkout observation",
+        "environment": {
+          "implementation": "CPython",
+          "native": {
+            "cairo": "1.18.0"
+          },
+          "packages": [
+            {
+              "name": "annotated-doc",
+              "version": "0.0.5"
+            },
+            {
+              "name": "annotated-types",
+              "version": "0.8.0"
+            },
+            {
+              "name": "attrs",
+              "version": "26.1.0"
+            },
+            {
+              "name": "basedpyright",
+              "version": "1.39.10"
+            },
+            {
+              "name": "cairocffi",
+              "version": "1.7.1"
+            },
+            {
+              "name": "CairoSVG",
+              "version": "2.9.1"
+            },
+            {
+              "name": "cffi",
+              "version": "2.1.1"
+            },
+            {
+              "name": "coverage",
+              "version": "7.15.4"
+            },
+            {
+              "name": "cssselect2",
+              "version": "0.9.0"
+            },
+            {
+              "name": "defusedxml",
+              "version": "0.7.1"
+            },
+            {
+              "name": "execnet",
+              "version": "2.1.2"
+            },
+            {
+              "name": "hypothesis",
+              "version": "6.165.10"
+            },
+            {
+              "name": "iniconfig",
+              "version": "2.3.0"
+            },
+            {
+              "name": "jsonschema",
+              "version": "4.26.0"
+            },
+            {
+              "name": "jsonschema-specifications",
+              "version": "2025.9.1"
+            },
+            {
+              "name": "markdown-it-py",
+              "version": "4.2.0"
+            },
+            {
+              "name": "mdurl",
+              "version": "0.1.2"
+            },
+            {
+              "name": "nodejs-wheel-binaries",
+              "version": "24.19.0"
+            },
+            {
+              "name": "numpy",
+              "version": "2.5.2"
+            },
+            {
+              "name": "packaging",
+              "version": "26.3"
+            },
+            {
+              "name": "pelicanbench",
+              "version": "0.4.0a1"
+            },
+            {
+              "name": "pillow",
+              "version": "13.0.0"
+            },
+            {
+              "name": "pluggy",
+              "version": "1.6.0"
+            },
+            {
+              "name": "pycparser",
+              "version": "3.0"
+            },
+            {
+              "name": "pydantic",
+              "version": "2.13.4"
+            },
+            {
+              "name": "pydantic_core",
+              "version": "2.46.4"
+            },
+            {
+              "name": "Pygments",
+              "version": "2.21.0"
+            },
+            {
+              "name": "pytest",
+              "version": "9.1.1"
+            },
+            {
+              "name": "pytest-cov",
+              "version": "7.1.0"
+            },
+            {
+              "name": "pytest-randomly",
+              "version": "4.1.0"
+            },
+            {
+              "name": "pytest-timeout",
+              "version": "2.4.0"
+            },
+            {
+              "name": "pytest-xdist",
+              "version": "3.8.0"
+            },
+            {
+              "name": "referencing",
+              "version": "0.37.0"
+            },
+            {
+              "name": "rich",
+              "version": "15.0.0"
+            },
+            {
+              "name": "rpds-py",
+              "version": "2026.6.3"
+            },
+            {
+              "name": "ruff",
+              "version": "0.16.4"
+            },
+            {
+              "name": "shellingham",
+              "version": "1.5.4"
+            },
+            {
+              "name": "sortedcontainers",
+              "version": "2.4.0"
+            },
+            {
+              "name": "tinycss2",
+              "version": "1.5.1"
+            },
+            {
+              "name": "ty",
+              "version": "0.0.74"
+            },
+            {
+              "name": "typer",
+              "version": "0.27.1"
+            },
+            {
+              "name": "typing-inspection",
+              "version": "0.4.4"
+            },
+            {
+              "name": "typing_extensions",
+              "version": "4.16.0"
+            },
+            {
+              "name": "webencodings",
+              "version": "0.6.1"
+            }
+          ],
+          "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+          "python": "3.14.10"
+        },
+        "environment_digest": "sha256:43e6c03d61cdda742976620a241933f9bf8f1f73d8305bdaafe077477511a146",
+        "fixture_manifest_benchmark_commit": "working-tree",
+        "harness": {
+          "ends_with_harness_ok": true,
+          "explicit_skips": [
+            "SKIPPED [1] tests/contract/test_evidence_archive_privacy.py:506: Explicit qualified provider/runtime settings required for this live lane",
+            "SKIPPED [1] tests/contract/test_ontology_shacl_runner.py:62: optional genuine SHACL engine unavailable; not SHACL success",
+            "SKIPPED [1] tests/contract/test_repository_maintenance.py:437: Pinned source is exercised in the dedicated maintenance validation job",
+            "SKIPPED [1] tests/contract/test_repository_maintenance.py:467: Pinned source is exercised in the dedicated maintenance validation job",
+            "SKIPPED [1] tests/contract/test_repository_maintenance.py:484: Pinned source is exercised in the dedicated maintenance validation job",
+            "SKIPPED [1] tests/contract/test_repository_maintenance.py:501: Pinned source is exercised in the dedicated maintenance validation job",
+            "SKIPPED [1] tests/contract/test_repository_maintenance.py:513: Pinned source is exercised in the dedicated maintenance validation job",
+            "SKIPPED [1] tests/contract/test_repository_maintenance.py:527: Pinned source is exercised in the dedicated maintenance validation job",
+            "SKIPPED [1] tests/test_assurance_render_bridge.py:39: Inkscape not installed",
+            "SKIPPED [1] tests/test_cli_extended.py:151: Inkscape not installed",
+            "SKIPPED [1] tests/unit/test_mutation_workspace.py:143: requires the lock-pinned optional mutation extra",
+            "SKIPPED [1] tests/unit/test_rendered_text_audit.py:214: actual OCR qualification runs in its dedicated receiving workflow"
+          ],
+          "optional_lane_skip_lines": [
+            "Free-threaded lane skipped: install with `uv python install 3.14+freethreaded`.",
+            "Mojo lane skipped: compiler unavailable.",
+            "Nightly Rust lane skipped: nightly toolchain unavailable.",
+            "Vale lane skipped: executable unavailable; repository-native prose audit passed."
+          ],
+          "primary_or_other_plain_pytest_summaries": [
+            {
+              "passed": 2496,
+              "reported_duration": "77.26s (0:01:17)",
+              "skipped": 12,
+              "subtests": 58
+            }
+          ],
+          "retry_performed": false,
+          "sha256": "sha256:c1775f779915dc82e717781ba80baecdf4356abc8163fcee935efc0b07ad30da",
+          "taxonomy": {
+            "categories": [
+              {
+                "category": "unit",
+                "duration_seconds": 34.113,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "integration",
+                "duration_seconds": 19.266,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "e2e",
+                "duration_seconds": 8.108,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "property",
+                "duration_seconds": 1.174,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "mutation",
+                "duration_seconds": 0.809,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "edge",
+                "duration_seconds": 1.244,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "dst",
+                "duration_seconds": 0.552,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "contract",
+                "duration_seconds": 1.157,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "metamorphic",
+                "duration_seconds": 0.947,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "agent",
+                "duration_seconds": 0.537,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              },
+              {
+                "category": "autonomous",
+                "duration_seconds": 0.537,
+                "exit_code": 0,
+                "passed": true,
+                "timed_out": false
+              }
+            ],
+            "categories_passed": 11,
+            "categories_total": 11,
+            "passed": true
+          }
+        },
+        "receipt_filename": "clean-clone-ubuntu-24.04.json",
+        "receipt_sha256": "sha256:0789cdf59aee9c77aa8fc1c5b607a4b81bfc2ea04f4da139287a5d242d327618",
+        "replay_artifact_bytes_verified": 42003,
+        "replay_artifacts_verified": 11,
+        "replay_manifest_sha256": "sha256:d1b5b5fe44d34e438029b24d65c70c31bfa9ecd416f2dcd6da56d907e49d9b2a",
+        "replay_result_hash": "sha256:c8f92d7ea27e78d5e99b48308e1b5aeb5fe1ee920910ac23de1c55ed34db7e85"
+      }
+    }
+  },
+  "limitations": [
+    "Provider JSON and logs must be collected independently from the stated GitHub API/run; this offline helper does not authenticate those input files itself.",
+    "Success requires both actual platform jobs and the separately executed comparison job, not a newly generated local comparison report.",
+    "Conditional skips and observed native runtime versions remain explicit. No independent study, scientific, production or immutable-image acceptance is implied.",
+    "A failed or incomplete execution remains failed/incomplete; this helper never retries jobs or changes source."
+  ],
+  "new_workflow_or_harness_run": false,
+  "observation": {
+    "bytes": 1737896,
+    "path": "/tmp/pelican-receiving-0312/hosted-pr251/provider-observations.json",
+    "sha256": "sha256:f7c05b25ce7d59cf2a44b0616d85046de26be61d3e19bcca66d8ca857ed7d4a4"
+  },
+  "passed": true,
+  "production_acceptance": false,
+  "pull_request": 251,
+  "repository": "edithatogo/pelican-bench",
+  "rerun_performed": false,
+  "run_attempt": 1,
+  "run_conclusion": "success",
+  "run_id": 49591985771,
+  "run_status": "completed",
+  "schema_version": "pelicanbench.clean-clone-receiving-readback.v1",
+  "source_hashes": {
+    ".github/workflows/clean-clone.yml": "sha256:dc08cc796d78143c92908956935f4c0d6c6cb7ee17aad1f51b384887161aa620",
+    "pyproject.toml": "sha256:65341d5ed17f2bd9f3c165463fe22ba1f9c3a4f594ef2205691b90e794ff97c3",
+    "scripts/compare_clean_clones.py": "sha256:c04923e6ee077bfc0e8b1b0c0ec48272502cbf30539add63c86220947645b417",
+    "scripts/harness.sh": "sha256:2cfa371850a9906c9d44ce51a7869b2129194640b3c18215c3590e39e2f184d3",
+    "scripts/install_reference_cairo.sh": "sha256:32a5e89e85db87477a483fbc4020b408f93d01227ff2d977adf667431f5c0974",
+    "scripts/run_test_matrix.py": "sha256:53a67dcddb5cd12fbc98bc7908eb796444899cb435b36786c86deabfc7c3b305",
+    "scripts/verify_clean_clone.sh": "sha256:eb02c2ae238cf15c32d041761972d8de4f106b0f9b01111154a0a2d7a2990444",
+    "src/pelicanbench/io.py": "sha256:39b1f7c0dad9765ba2b51c0f0253ff98008c3283e1e141c5e2f28a76c4ae6014",
+    "src/pelicanbench/manifest.py": "sha256:e062c0e8e43f2408da091ddcabda2011f29857119185607a53bf258417dfd6e1",
+    "src/pelicanbench/release_packaging.py": "sha256:6a5444570c93e3bf1b8d8684c85de8923430da4befceea95d96de6eea4ac6b81",
+    "tests/unit/test_quality_configuration.py": "sha256:183e4c5421710af20b2775016686b0800f06c557257a242c5f046d503e0ae492",
+    "uv.lock": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064"
+  },
+  "tree_sha": "d2f7ae89bed4c18443c2ac51804af14715139ab4",
+  "workflow": ".github/workflows/clean-clone.yml"
+}

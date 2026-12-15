@@ -1,0 +1,240 @@
+{
+  "schema_version": "pelicanbench.pr251-final-protected-receiving.v1",
+  "observed_on": "2026-12-15",
+  "pull_request": 251,
+  "url": "https://github.com/edithatogo/pelican-bench/pull/251",
+  "head": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+  "base": "0635d69d874c9418b635fb47e73ee9600a4f2093",
+  "protected_contexts": [
+    "python (3.14)",
+    "python-quality",
+    "installed-wheel",
+    "privacy-and-secrets",
+    "renderer-bridge",
+    "rust",
+    "audit",
+    "ontology-shacl"
+  ],
+  "checks": [
+    {
+      "name": "Compare clean-clone replay",
+      "id": 152720632685,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985771/job/152720632685"
+    },
+    {
+      "name": "codecov/patch",
+      "id": 152715480464,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/runs/152715480464"
+    },
+    {
+      "name": "CodeQL",
+      "id": 152712085054,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/runs/152712085054"
+    },
+    {
+      "name": "full-mutmut",
+      "id": 152711922238,
+      "status": "completed",
+      "conclusion": "skipped",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985696/job/152711922238"
+    },
+    {
+      "name": "source-mutation",
+      "id": 152711918450,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985696/job/152711918450"
+    },
+    {
+      "name": "vale",
+      "id": 152711893542,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/runs/152711893542"
+    },
+    {
+      "name": "smoke",
+      "id": 152711609756,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985696/job/152711609756"
+    },
+    {
+      "name": "repohealth",
+      "id": 152711609442,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985686/job/152711609442"
+    },
+    {
+      "name": "privacy-and-secrets",
+      "id": 152711609238,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985520/job/152711609238"
+    },
+    {
+      "name": "ontology-shacl",
+      "id": 152711609180,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985559/job/152711609180"
+    },
+    {
+      "name": "Clean clone (macos-15)",
+      "id": 152711609151,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985771/job/152711609151"
+    },
+    {
+      "name": "alint",
+      "id": 152711609025,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985686/job/152711609025"
+    },
+    {
+      "name": "python (3.14)",
+      "id": 152711608990,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985559/job/152711608990"
+    },
+    {
+      "name": "prose",
+      "id": 152711608988,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985665/job/152711608988"
+    },
+    {
+      "name": "rust",
+      "id": 152711608981,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985559/job/152711608981"
+    },
+    {
+      "name": "installed-wheel",
+      "id": 152711608855,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985559/job/152711608855"
+    },
+    {
+      "name": "Clean clone (ubuntu-24.04)",
+      "id": 152711608592,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985771/job/152711608592"
+    },
+    {
+      "name": "community-standards",
+      "id": 152711608452,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985686/job/152711608452"
+    },
+    {
+      "name": "python-quality",
+      "id": 152711608383,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985665/job/152711608383"
+    },
+    {
+      "name": "audit",
+      "id": 152711608243,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985677/job/152711608243"
+    },
+    {
+      "name": "renderer-bridge",
+      "id": 152711608082,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985559/job/152711608082"
+    },
+    {
+      "name": "dependency-review",
+      "id": 152711607449,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985489/job/152711607449"
+    },
+    {
+      "name": "Analyze (javascript-typescript)",
+      "id": 152711570447,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591972743/job/152711570447"
+    },
+    {
+      "name": "Analyze (python)",
+      "id": 152711570344,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591972743/job/152711570344"
+    },
+    {
+      "name": "Analyze (rust)",
+      "id": 152711570212,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591972743/job/152711570212"
+    },
+    {
+      "name": "Analyze (actions)",
+      "id": 152711569630,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591972743/job/152711569630"
+    }
+  ],
+  "unresolved_review_threads": 0,
+  "reviews": [],
+  "merge_result": {
+    "sha": "b62653069ac255ce2844ff41b142bf8f45564190",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  },
+  "normal_merge": true,
+  "expected_head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+  "full_native_campaign_was_not_reexecuted_on_this_head": true,
+  "additional_archive_approval_granted": false,
+  "scientific_acceptance_granted": false
+}

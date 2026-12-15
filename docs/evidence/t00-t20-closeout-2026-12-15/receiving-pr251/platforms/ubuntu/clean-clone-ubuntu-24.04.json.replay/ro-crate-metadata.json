@@ -1,0 +1,157 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "datePublished": "2026-08-02T00:00:00Z",
+      "description": "Reproducibility bundle for benchmark PB-2026.08, model pelicanbench/fixture at revision v1. The run manifest records artifact hashes and execution conditions.",
+      "hasPart": [
+        {
+          "@id": "run-manifest.json"
+        },
+        {
+          "@id": "scorer-manifest.json"
+        },
+        {
+          "@id": "outputs/trial_6bee052e590a26f10dee7ddc.svg"
+        },
+        {
+          "@id": "scores/trial_6bee052e590a26f10dee7ddc.json"
+        },
+        {
+          "@id": "judge-firewall/trial_6bee052e590a26f10dee7ddc.json"
+        },
+        {
+          "@id": "renders/trial_6bee052e590a26f10dee7ddc.png"
+        },
+        {
+          "@id": "semantic-assessments/trial_6bee052e590a26f10dee7ddc.json"
+        },
+        {
+          "@id": "results.jsonl"
+        },
+        {
+          "@id": "trials.jsonl"
+        },
+        {
+          "@id": "evaluations.jsonl"
+        },
+        {
+          "@id": "failures.jsonl"
+        },
+        {
+          "@id": "reproduce.sh"
+        }
+      ],
+      "identifier": "run:25bf85abe0e4b362268f",
+      "license": {
+        "@id": "#per-artifact-rights"
+      },
+      "name": "PelicanBench run",
+      "version": "PB-2026.08"
+    },
+    {
+      "@id": "#per-artifact-rights",
+      "@type": "CreativeWork",
+      "description": "No blanket redistribution licence is assigned to this mixed-content run. Project-original software follows Apache-2.0; each task, source asset and generated output retains its applicable licence, provider terms and rights-ledger decision. Missing or unresolved rights do not authorize redistribution.",
+      "name": "Per-artifact rights and redistribution conditions",
+      "url": "https://github.com/edithatogo/pelican-bench/blob/main/docs/rights-and-ethics.md"
+    },
+    {
+      "@id": "run-manifest.json",
+      "@type": "File",
+      "about": {
+        "@id": "./"
+      },
+      "encodingFormat": "application/json"
+    },
+    {
+      "@id": "scorer-manifest.json",
+      "@type": "File",
+      "contentSize": 446,
+      "encodingFormat": "application/json",
+      "sha256": "3cfcfff6843d8139b85846f79441257a557b2121b25a004b2084e3ae61aa5587"
+    },
+    {
+      "@id": "outputs/trial_6bee052e590a26f10dee7ddc.svg",
+      "@type": "File",
+      "contentSize": 2096,
+      "encodingFormat": "image/svg+xml",
+      "sha256": "45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a"
+    },
+    {
+      "@id": "scores/trial_6bee052e590a26f10dee7ddc.json",
+      "@type": "File",
+      "contentSize": 2818,
+      "encodingFormat": "application/json",
+      "sha256": "9135bf1078b224624afa68c193d28e75e74502a069d97964b52ffca00aa1c35d"
+    },
+    {
+      "@id": "judge-firewall/trial_6bee052e590a26f10dee7ddc.json",
+      "@type": "File",
+      "contentSize": 462,
+      "encodingFormat": "application/json",
+      "sha256": "2922eb37e3bad211c667859fefbc94afa17c7b125fb4e927463c3247762a6ed5"
+    },
+    {
+      "@id": "renders/trial_6bee052e590a26f10dee7ddc.png",
+      "@type": "File",
+      "contentSize": 23646,
+      "encodingFormat": "image/png",
+      "sha256": "2144ba2abb5d81fbca1285d1ba9b9df890415e991fc3c4cb54ead510401bcde5"
+    },
+    {
+      "@id": "semantic-assessments/trial_6bee052e590a26f10dee7ddc.json",
+      "@type": "File",
+      "contentSize": 5134,
+      "encodingFormat": "application/json",
+      "sha256": "38318f891f27c5509502cb5c8a9b5ae0efaa9ecb74a8ef1e919c3d540a53dc59"
+    },
+    {
+      "@id": "results.jsonl",
+      "@type": "File",
+      "contentSize": 5158,
+      "encodingFormat": "application/x-ndjson",
+      "sha256": "7ec23bbf01c69b288729a4f705427252335316a55d25a6402457d05948c6dc21"
+    },
+    {
+      "@id": "trials.jsonl",
+      "@type": "File",
+      "contentSize": 1123,
+      "encodingFormat": "application/x-ndjson",
+      "sha256": "7d4a8f0199be9a36748d8649fb6190e7f68ef21bc06b34d74b2e8e2d7e97f4b3"
+    },
+    {
+      "@id": "evaluations.jsonl",
+      "@type": "File",
+      "contentSize": 545,
+      "encodingFormat": "application/x-ndjson",
+      "sha256": "bffa04fbb965803e6d295520a74baee1b862fdbe8f73e89d2923b6ebdfbde3f3"
+    },
+    {
+      "@id": "failures.jsonl",
+      "@type": "File",
+      "contentSize": 0,
+      "encodingFormat": "application/x-ndjson",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "@id": "reproduce.sh",
+      "@type": "File",
+      "contentSize": 575,
+      "encodingFormat": "text/x-shellscript",
+      "sha256": "d85664a793095e53c1d84aa1884bbffb3f855117a2f9fb54cd7244b6b17967d4"
+    }
+  ]
+}

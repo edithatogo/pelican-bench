@@ -1,0 +1,361 @@
+{
+  "acceptance_reconciliation": {
+    "all_other_track_phase_package_statuses_and_evidence_levels_unchanged": true,
+    "authoritative_state_differences": [
+      {
+        "after": {
+          "P0": "complete",
+          "P1": "complete",
+          "P2": "partial",
+          "P3": "planned"
+        },
+        "before": {
+          "P0": "complete",
+          "P1": "partial",
+          "P2": "partial",
+          "P3": "planned"
+        },
+        "path": "conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/metadata.json/phase_status"
+      },
+      {
+        "after": "complete",
+        "before": "partial",
+        "path": "conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/metadata.json/work_packages/T15-P1-W01/status"
+      },
+      {
+        "after": "complete",
+        "before": "partial",
+        "path": "conductor/work-packages.json/packages/T12-P2-W02/status"
+      },
+      {
+        "after": "complete",
+        "before": "partial",
+        "path": "conductor/work-packages.json/packages/T12-P2-W03/status"
+      }
+    ],
+    "existing_issue_numbers_preserved": true,
+    "only_package_closures": [
+      {
+        "evidence_level": "E2",
+        "from": "partial",
+        "id": "T12-P2-W02",
+        "issue_number": 83,
+        "to": "complete"
+      },
+      {
+        "evidence_level": "E2",
+        "from": "partial",
+        "id": "T12-P2-W03",
+        "issue_number": 84,
+        "to": "complete"
+      },
+      {
+        "evidence_level": "E2",
+        "from": "partial",
+        "id": "T15-P1-W01",
+        "issue_number": 208,
+        "to": "complete"
+      }
+    ],
+    "only_phase_closure": {
+      "from": "partial",
+      "phase": "P1",
+      "to": "complete",
+      "track": "T15"
+    },
+    "track_count": 28
+  },
+  "archive_authority": {
+    "T28_T39_paths_absent": true,
+    "approved": false,
+    "archive_applied": false,
+    "issue_mutations_applied": false,
+    "new_owner_approval_record_created": false,
+    "new_transfer_registry_absent": true,
+    "proposal_unchanged_from_merge_parent": true,
+    "scope_decision": null,
+    "stale": true,
+    "status": "stale_unapproved_unapplied_pending_final_hosted_receiving",
+    "successor_tracks_created": false,
+    "track_and_archive_path_inventory_unchanged": true
+  },
+  "findings": [],
+  "harness_binding": {
+    "additional_files_outside_manifest": [
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/implementation-pr248-merge.json",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/macos-watchdog-source-review.json",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-comparison.json",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-job.log",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-member-inventory.json",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-outcomes.json",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-provider-observation.json",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-readback-helper.py.txt",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-receipt.json",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-required-regressions.py.txt",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-survivors.txt",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/retention.json",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/package-reconciliation-independent-review.json",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/publication-pr249-provider-observation.json",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-followup-harness-inputs.json",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-followup-harness-receipt.json",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-followup-harness-retention.json",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-followup-harness.log",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/t15-wording-fix-readback.json",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/t19-ef77-publication-source-review.json",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/t19-pr249-current-publication-artifact-readback.json"
+    ],
+    "all_additional_files_are_retained_evidence": true,
+    "all_input_paths_checked": 1710,
+    "changed_input_files": [
+      {
+        "classification": "generated_conductor_views",
+        "final_sha256": "sha256:761324db87eebe1d02ff19603575f2efbf2f1b30a4b2461c979757a33ce6681f",
+        "harness_sha256": "sha256:74d7c490037b2ce96a5e5ee9c2b493365be41f66690375b181d1ebac47c52e7a",
+        "path": ".github/issues/manifest.json"
+      },
+      {
+        "classification": "receipt",
+        "final_sha256": "sha256:d485ab43880befb3801e13a17942db87855fc2f0979157a3410e7b62d5da02aa",
+        "harness_sha256": "sha256:4828baa9a403f703248b029ac5ddc3dea8a34e27c8fd18f0a32350254bd52d2d",
+        "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/retention.json"
+      },
+      {
+        "classification": "generated_conductor_views",
+        "final_sha256": "sha256:e433ba3e846ab31fe7e89581c7c39aa9dbc4a18e4e472c3db7f714468b315b33",
+        "harness_sha256": "sha256:d7be3227d586b4491dcf5430824587dc4e8d1bbcd1f6ffec87cdea75a41afd4f",
+        "path": "conductor/status.md"
+      },
+      {
+        "classification": "owning_conductor_plan_or_metadata",
+        "final_sha256": "sha256:a16e04c0bd1aac36787912cd466f462bfacaf4a9be41a862f9fa66cf33bd11fb",
+        "harness_sha256": "sha256:600ba83126304181d82ad322eaf47924da79b2f9512ee7bca62e25e9c77b745f",
+        "path": "conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md"
+      },
+      {
+        "classification": "owning_conductor_plan_or_metadata",
+        "final_sha256": "sha256:b3b7c38dac78be735496c5771fb5bb0e89beec45c3db87d86b52d8901bbd6f09",
+        "harness_sha256": "sha256:36080082332e2a2a061b704590cf96d0c94739308f2b7f118e18f6c05fae1d47",
+        "path": "conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/metadata.json"
+      },
+      {
+        "classification": "owning_conductor_plan_or_metadata",
+        "final_sha256": "sha256:c0d7f16f50937cc7d5de9c496a9154637bab49fb51a80ede9e7b62d8445aa143",
+        "harness_sha256": "sha256:83afc32925504cc249b585ed4a2fa49c04160458cd53ff97a6d5bcb981cb948a",
+        "path": "conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md"
+      },
+      {
+        "classification": "owning_conductor_plan_or_metadata",
+        "final_sha256": "sha256:86dcf11732b7100f500332aa1e39cf33d7fcc54d818c308632b8dfef10ff7d29",
+        "harness_sha256": "sha256:13caea86b226f7bab4724e35dc8a2398570c63c011d8999350b11f716029727d",
+        "path": "conductor/tracks/t19-substack-arxiv-and-scholarly-publication/metadata.json"
+      },
+      {
+        "classification": "owning_conductor_plan_or_metadata",
+        "final_sha256": "sha256:06b3248e5d6bd278bb7d5e1f040ba117b0fb3491418bf827a7d7c7d31fd327b2",
+        "harness_sha256": "sha256:b7d10d1f5b6e9e0755cd673b458407b50ba009fac23a42b620c6e8a67ebdd503",
+        "path": "conductor/tracks/t19-substack-arxiv-and-scholarly-publication/plan.md"
+      },
+      {
+        "classification": "documentation",
+        "final_sha256": "sha256:e88bec1cb0433bee07e858fc344b19effb158c3bd274cff70fc5683de1c28f35",
+        "harness_sha256": "sha256:3ca8a1c62269e6838dccaf535dcaaeabdbc69ef1394e472804edb9e0fe2102dd",
+        "path": "docs/t00-t20-finalization-2026-12-15.md"
+      }
+    ],
+    "combined_coverage_percent": 92.32,
+    "critical_scope_changed": [],
+    "critical_scope_description": "src, scripts, tests, GitHub workflows/actions, adapters, Hugging Face apps, web runtime, and dependency manifests/locks selected by path/name; all other input paths were also compared.",
+    "critical_scope_input_count": 494,
+    "critical_scope_new": [],
+    "git_mode_changes_from_merge_parent": [],
+    "harness_ok_observed": true,
+    "input_manifest": {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-followup-harness-inputs.json",
+      "sha256": "sha256:9104a1c288138456a436fdd1c3733f86263d5613bb9fbf88f0f273ee76d74751"
+    },
+    "input_manifest_matches_recorded_before_after_digest": true,
+    "interpretation": "The execution evidence binds the frozen harness inputs. Nine subsequent documentation/receipt/owning or generated Conductor changes and 21 added evidence files are explicitly outside that execution; none changes runtime, script, test, workflow or lock inputs.",
+    "log": {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-followup-harness.log",
+      "sha256": "sha256:6b870704ce78c5c4a1b57e220f8f39570acfb7b15ba18f669a3536cff687a86e"
+    },
+    "missing_input_files": [],
+    "observed_log_summary": "2500 passed, 8 skipped, 58 subtests passed in 71.02s (0:01:11)",
+    "optional_unavailable": [
+      "Vale",
+      "cargo",
+      "Mojo",
+      "nightly Rust",
+      "Entire",
+      "free-threaded pytest"
+    ],
+    "receipt": {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-followup-harness-receipt.json",
+      "sha256": "sha256:45906a15558b8c3a5f53749d313813795cc4751b814b183b430f8dbb2198f258"
+    },
+    "retained_log_and_file_digests_verified": true,
+    "retention": {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-followup-harness-retention.json",
+      "sha256": "sha256:effa7490f4aeb8a7a9696cbe0052ab3deb55119b72cb4fbd3d6bbda21645ae0e"
+    },
+    "unchanged_input_files": 1701
+  },
+  "native_evidence": {
+    "all_9_retained_artifact_digests_and_sizes_match": true,
+    "artifact_id": 16904111334,
+    "artifact_sha256": "sha256:f0a10b83f07018a61f439545d8d3e1f649162c36d4f5043e576f4f989817e84d",
+    "complete_outcomes": {
+      "all_ids_unique_and_terminal": true,
+      "independently_aggregated": {
+        "killed": 3677,
+        "survived": 1445,
+        "total": 5122
+      },
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-outcomes.json",
+      "sha256": "sha256:57227649121a086a8094aa0d8eb0018b21b0a8a60b3ceb21695b79b5270ef065"
+    },
+    "executed_merge": "git-sha1:6c94651937916015199a8e5e911d613bb6cac5ca",
+    "head": "git-sha1:ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+    "job_id": 152662626596,
+    "later_followup_native_execution_claimed": false,
+    "member_inventory": {
+      "entries": 1725,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-member-inventory.json",
+      "sha256": "sha256:9b7cdd4a2ac2737ff742f252eff0f6bf807a1b7b14b4fb9cbf4d22ebe4133949"
+    },
+    "native_execution_source_bindings_all_still_match": true,
+    "original_module_sources": {
+      "all_module_counts_and_inventory_bindings_match": true,
+      "all_still_equal_native_head_and_final_commit": true,
+      "bindings": [
+        {
+          "path": "src/pelicanbench/adapters.py",
+          "sha256": "sha256:5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d"
+        },
+        {
+          "path": "src/pelicanbench/autonomous.py",
+          "sha256": "sha256:4f226f1ef1b92e27011b53763c1541d08fab437c0459639dde85836fa1f5f9a1"
+        },
+        {
+          "path": "src/pelicanbench/canvas.py",
+          "sha256": "sha256:5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338"
+        },
+        {
+          "path": "src/pelicanbench/contracts.py",
+          "sha256": "sha256:3887e73a62a3f9fe20dd74392baa2ce778cff11205bf9fd4bb017db5eb11625e"
+        },
+        {
+          "path": "src/pelicanbench/candidate.py",
+          "sha256": "sha256:84ff31c85d8672e466643e5766af97c1720bc273382dca1b8e29aa19c551d2cd"
+        },
+        {
+          "path": "src/pelicanbench/empirical_nlp.py",
+          "sha256": "sha256:7d968f9f4dc7b42403b451cab2cb6d3754f46fb4e1a3edfe2fe7411d3da9ad0d"
+        },
+        {
+          "path": "src/pelicanbench/human_study.py",
+          "sha256": "sha256:5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9"
+        },
+        {
+          "path": "src/pelicanbench/pilot.py",
+          "sha256": "sha256:6a833f851727cb97c56ff2a76cab97bd13e5042cf8b813a0d374c68eaf9043dc"
+        },
+        {
+          "path": "src/pelicanbench/prospective.py",
+          "sha256": "sha256:13a0c261c116fcb0a690132ca765c2f0923e945e29d6650f0fd6f21c27b6e7f1"
+        },
+        {
+          "path": "src/pelicanbench/qualification.py",
+          "sha256": "sha256:67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e"
+        },
+        {
+          "path": "src/pelicanbench/simon_corpus.py",
+          "sha256": "sha256:a2c7a7596b99ad80e5797ae1df24ccd9e57ab7eb199f9136f5e9ca9cbe95d2e6"
+        },
+        {
+          "path": "src/pelicanbench/scoring.py",
+          "sha256": "sha256:ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c"
+        },
+        {
+          "path": "src/pelicanbench/simulation.py",
+          "sha256": "sha256:7d6a60a7e092ebc50da22ac45828de317ec25d2e7c462c28879a2a24433bb5e0"
+        },
+        {
+          "path": "src/pelicanbench/svg.py",
+          "sha256": "sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f"
+        }
+      ],
+      "count": 14
+    },
+    "original_staged_test_bindings": {
+      "all_match_native_head": true,
+      "count": 191,
+      "later_followup_changes": [
+        "tests/integration/test_issue_workgraph_sync.py",
+        "tests/unit/test_quality_configuration.py"
+      ]
+    },
+    "preexisting_evidence": {
+      "changed_or_missing": [],
+      "parent_file_count": 355
+    },
+    "required_regression_exit_codes": {
+      "pelicanbench.svg.x__is_external_reference__mutmut_2": 1,
+      "pelicanbench.svg.x__view_box__mutmut_9": 1
+    },
+    "run_id": 49578264115,
+    "scientific_acceptance_or_survivor_equivalence_claimed": false,
+    "survivor_export": {
+      "entries": 1445,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-survivors.txt",
+      "sha256": "sha256:a5553ede748f7983f8ad8984da524eccfba42a13339980537cddc8606f3300c3",
+      "survivors_reclassified": false,
+      "unique_ids_equal_every_exit_zero_outcome": true
+    },
+    "tree": "git-sha1:2998767ea908df680d7a61d245a013e48cd17560"
+  },
+  "new_approval": false,
+  "passed": true,
+  "protected_acceptance": {
+    "all_equal_anchor_proposal_and_parent": true,
+    "anchor": "git-sha1:79e258124f34c3d98b6677dc2c9a9f736e2e3d80",
+    "files_checked": 44,
+    "protected_source_manifest": {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/archive-handoff-proposal.json",
+      "sha256": "sha256:55901e5a620451ffe35dd52741a4e3ca377a2e78f16148a266de066feda732a5"
+    },
+    "release_blockers": {
+      "byte_identical_to_parent_and_proposal": true,
+      "generated_issue_records_identical_to_parent_and_proposal": true,
+      "path": "conductor/release-blockers.json",
+      "records": 5,
+      "sha256": "sha256:bf29747f0bf688b064eadbe50f906a7d254de9ce35fdf637b87b459903f35598",
+      "statuses": {
+        "RB-01": "partial",
+        "RB-02": "partial",
+        "RB-03": "partial",
+        "RB-04": "partial",
+        "RB-05": "complete"
+      }
+    }
+  },
+  "remote_mutations": false,
+  "repository_mutations": false,
+  "review_date": "2026-12-15",
+  "reviewer": "review_code_fixes",
+  "schema_version": "pelicanbench.receiving-followup-final-independent-review.v1",
+  "scope": "Read-only final committed-object review after the retained 2500-test harness. This review neither reruns tests nor grants archival or remote-write approval.",
+  "source": {
+    "commit": "git-sha1:4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+    "first_parent": "git-sha1:0635d69d874c9418b635fb47e73ee9600a4f2093",
+    "implementation_head": "git-sha1:ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+    "implementation_merge_tree_matches_head": true,
+    "tree": "git-sha1:d2f7ae89bed4c18443c2ac51804af14715139ab4"
+  },
+  "verification_limits": [
+    "No tests, mutation campaign, provider jobs or artifact-source code executed in this review.",
+    "Retained committed outcomes, logs, inventories and source bindings were rehashed and independently aggregated; the provider artifact ZIP was not downloaded again.",
+    "The native campaign is bound to ef77 and its identical executed tree, not to the follow-up commit.",
+    "Final follow-up hosted receiving and final privacy acceptance remain separately recorded gates; this review does not claim their completion."
+  ]
+}

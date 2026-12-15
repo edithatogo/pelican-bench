@@ -57,7 +57,7 @@ Implementation and validation receipts are recorded in
 - [x] Reproduce the actual scheduled failure at missing `mutants/codecov.yml` from run `49072738158`, before statistics collection.
 - [x] Stage the full tracked input inventory, retain NumPy across native coverage collection, derive only an absolute-filename mutation coverage view and bind pytest's static inputs to the clean snapshot while importing generated `mutants/src` code. The original 14 target modules, selected test paths and assertions remain unchanged.
 - [x] Require a genuine test-body execution witness in the miniature native regression, so infrastructure failures cannot masquerade as killed behavioral mutants.
-- [~] Qualify the complete final staged input tree and full hosted campaign. Preliminary reproduction at source `53efee37` collected the unchanged 698-test baseline and generated 5,190 mutants; it is not a final full-campaign result.
+- [x] Qualify the complete final staged input tree and full hosted campaign. Actual implementation run `49578264115` at `ef77d632` retained all 5,122 native outcomes (3,677 killed; 1,445 survived), fourteen module metadata records and 191 staged test identities. The earlier `53efee37` 5,190-mutant observation remains preliminary. The native source/configuration/runner projection is unchanged in PR #251; its two changed administrative test files are outside the recorded mutant-specific selections and passed separate current receiving. The full 191-test snapshot and native execution remain bound to ef77, not relabeled as a PR #251 execution.
 
 Commands, compatibility boundaries and retained execution requirements are documented
 in `docs/quality-engineering.md`. Sustained independent fuzzing, rendered prompt
@@ -92,7 +92,7 @@ This is partial E2 execution evidence, not an empirical security qualification.
 - [~] Review consequential surviving mutations and add missing behavior assertions. Five consequential public source rechecks now fail the added analytical contract tests, and three domain-equivalent survivors remain explicit. The complete native receiving campaign and broader survivor triage remain separate.
   Preserve the complete survivor inventory and distinguish equivalent/diagnostic
   mutations from actual missing-contract coverage.
-- [~] Qualify decorated-class method mutation. The independently reviewed v2 source lane witnesses all 36 declared method bodies across the fixed 14-module inventory, preserving decorators and canonical source. Its 54-case execution retains 51 kills and three equivalent survivors; the integrated harness and hosted receiving execution remain required. The pinned engine skips decorated
+- [x] Qualify decorated-class method mutation. The independently reviewed v2 source lane witnesses all 36 declared method bodies across the fixed 14-module inventory, preserving decorators and canonical source. Its 54-case execution retains 51 kills and three equivalent survivors; the retained integrated harness and actual hosted source-mutation receiving passed. This closes only the declared 36-method/54-hypothesis matrix, not all possible method faults. The pinned engine skips decorated
   classes; CanvasEnvironment therefore has no generated mutants, and decorated
   classes inside other target files are also outside that native generation path.
 - [ ] Complete final-source receiving qualification and sustained/external studies.
@@ -114,7 +114,7 @@ not establish exhaustive adequacy or replace the original native campaign.
 
 ## Consolidated finalization — 15 December 2026
 
-- [~] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.
+- [x] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Actual PR #251 receiving and its Linux/Mac artifact comparison are retained in `docs/evidence/t00-t20-closeout-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.
 
 ## Native receiving — 15 December 2026
 
