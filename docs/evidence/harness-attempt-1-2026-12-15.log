@@ -1,0 +1,213 @@
+== Syntax ==
+== Unit, malicious, integration, and contract tests ==
+........................................................................ [  3%]
+............................................................. [  6%]
+.......................................................................s [  9%]
+........................................................................ [ 12%]
+........................................................................ [ 16%]
+........................................................................ [ 19%]
+......F...............................................................F. [ 23%]
+................................................ssssss........................................... [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 61%]
+........................................................................ [ 64%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+........................................................................ [ 74%]
+..............F......................................................... [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+..............................s...                                       [100%]
+=================================== FAILURES ===================================
+__________________ test_repository_standards_receipt_contract __________________
+
+root = PosixPath('/workspace/scratch/d339addda7e3/pelican-bench')
+tmp_path = PosixPath('/home/agent/tmp/pelican-full-harness-d339addda7e3/tmp/pytest-of-agent/pytest-0/test_repository_standards_rece0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0ebdb78c90>
+
+    def test_repository_standards_receipt_contract(root: Path, tmp_path: Path, monkeypatch):
+        monkeypatch.setenv("SOURCE_DATE_EPOCH", "0")
+        coverage = tmp_path / "coverage.xml"
+        coverage.write_text(
+            '<?xml version="1.0" ?><coverage line-rate="0.95" branch-rate="0.91"></coverage>',
+            encoding="utf-8",
+        )
+        metrics = coverage_metrics(coverage)
+        assert metrics.line_coverage_percent == 95
+        receipt = build_repository_verification_receipt(
+            root,
+            coverage_path=coverage,
+            revision="1234567",
+        )
+        assert receipt.generated_at == "1970-01-01T00:00:00Z"
+>       assert receipt.result in {"pass", "partial"}
+E       AssertionError: assert 'fail' in {'partial', 'pass'}
+E        +  where 'fail' = RepositoryVerificationReceipt(schema_version=1, repository='edithatogo/pelican-bench', revision='1234567', generated_a..._scenarios=None, contract_tests=None, quarantined_tests=None, oldest_quarantine_days=None, benchmark_regressions=None)).result
+
+coverage   = PosixPath('/home/agent/tmp/pelican-full-harness-d339addda7e3/tmp/pytest-of-agent/pytest-0/test_repository_standards_rece0/coverage.xml')
+metrics    = VerificationQualityMetrics(line_coverage_percent=95.0, branch_coverage_percent=91.0, patch_coverage_percent=None, muta...n_scenarios=None, contract_tests=None, quarantined_tests=None, oldest_quarantine_days=None, benchmark_regressions=None)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0ebdb78c90>
+receipt    = RepositoryVerificationReceipt(schema_version=1, repository='edithatogo/pelican-bench', revision='1234567', generated_a..._scenarios=None, contract_tests=None, quarantined_tests=None, oldest_quarantine_days=None, benchmark_regressions=None))
+root       = PosixPath('/workspace/scratch/d339addda7e3/pelican-bench')
+tmp_path   = PosixPath('/home/agent/tmp/pelican-full-harness-d339addda7e3/tmp/pytest-of-agent/pytest-0/test_repository_standards_rece0')
+
+tests/test_ecosystem_publication_verification.py:222: AssertionError
+__________________ test_validate_and_json_readiness_commands ___________________
+
+root = PosixPath('/workspace/scratch/d339addda7e3/pelican-bench')
+
+    def test_validate_and_json_readiness_commands(root: Path):
+        validated = runner.invoke(app, ["validate-repo", "--root", str(root)])
+>       assert validated.exit_code == 0, validated.output
+E       AssertionError: ERROR renovate-caller-unsafe [.github/workflows/renovate.yml]: Renovate must use the immutable read-only configuration validator caller
+E         
+E       assert 1 == 0
+E        +  where 1 = <Result SystemExit(1)>.exit_code
+
+root       = PosixPath('/workspace/scratch/d339addda7e3/pelican-bench')
+validated  = <Result SystemExit(1)>
+
+tests/test_cli_extended.py:49: AssertionError
+___________________________ test_repository_contract ___________________________
+
+root = PosixPath('/workspace/scratch/d339addda7e3/pelican-bench')
+
+    def test_repository_contract(root: Path):
+        findings = validate_repository(root)
+        # Later evidence files are created by the repository harness; keep the assertion diagnostic.
+        errors = [item for item in findings if item.severity == "error"]
+>       assert not errors, errors
+E       AssertionError: [ValidationFinding(severity='error', code='renovate-caller-unsafe', message='Renovate must use the immutable read-only configuration validator caller', path='.github/workflows/renovate.yml')]
+E       assert not [ValidationFinding(severity='error', code='renovate-caller-unsafe', message='Renovate must use the immutable read-only configuration validator caller', path='.github/workflows/renovate.yml')]
+
+errors     = [ValidationFinding(severity='error', code='renovate-caller-unsafe', message='Renovate must use the immutable read-only configuration validator caller', path='.github/workflows/renovate.yml')]
+findings   = [ValidationFinding(severity='error', code='renovate-caller-unsafe', message='Renovate must use the immutable read-only configuration validator caller', path='.github/workflows/renovate.yml')]
+root       = PosixPath('/workspace/scratch/d339addda7e3/pelican-bench')
+
+tests/test_validation_cli.py:31: AssertionError
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.11-final-0 _______________
+
+Name                                           Stmts   Miss Branch BrPart   Cover   Missing
+-------------------------------------------------------------------------------------------
+src/pelicanbench/__init__.py                       3      0      0      0 100.00%
+src/pelicanbench/adapters.py                     296     28     90     17  85.23%   222, 224, 226, 231, 252, 259-269, 304->346, 309, 318, 326, 329, 335->340, 342-345, 467, 469, 471, 511
+src/pelicanbench/assurance.py                     85      0     18      0 100.00%
+src/pelicanbench/autonomous.py                    65      0     14      1  98.73%   14->exit
+src/pelicanbench/blinding.py                     282     32     78     29  82.50%   48, 94, 98, 169, 175, 242, 244, 247, 249, 258-261, 361, 395, 412, 414, 418, 420, 453, 455, 459, 476, 483, 503, 505, 521->525, 523, 527, 536, 538, 554, 605
+src/pelicanbench/calibration.py                  141      2     54      2  97.95%   147, 168
+src/pelicanbench/calibration_ops.py               98      9     30      9  85.94%   55, 57, 59, 79->75, 90, 97-103, 104->87, 126->84, 132->84
+src/pelicanbench/campaign.py                     311     39    100     25  82.48%   65, 82, 84, 88, 113, 115, 117, 119, 121, 123, 127-128, 189, 193, 323-325, 328, 342, 351-354, 380, 382-392, 407, 409, 412-415, 516, 617, 639, 641, 643->648, 645
+src/pelicanbench/campaign_store.py               488     47    138     38  85.78%   48->50, 52, 63, 81, 115, 125, 129, 185, 271, 371->373, 396, 398, 400, 517-520, 574-575, 594, 597, 654->656, 674, 683, 685, 690, 736->738, 759, 761, 769, 771, 806->808, 829, 856-859, 1017, 1019, 1025, 1028, 1031, 1035, 1037, 1051-1052, 1059-1060, 1069-1070, 1072-1073
+src/pelicanbench/campaign_worker.py              292      1     76      1  99.46%   176
+src/pelicanbench/candidate.py                    135     12     42      9  88.14%   148, 152, 163, 171, 182, 197, 206, 245-247, 251, 264
+src/pelicanbench/canvas.py                       124      6     58      9  91.76%   75, 82, 84->88, 108->116, 110, 172, 176, 181->191, 183
+src/pelicanbench/challenge.py                     29      1      4      1  93.94%   39
+src/pelicanbench/cli.py                          547     42     70     14  90.92%   127, 149, 211-224, 247->249, 249->251, 344-345, 492, 515, 549, 663-672, 720, 750-751, 791-805, 814-815, 858-870, 922, 925, 928, 1019->1021, 1091, 1094, 1191->1193, 1240->1242
+src/pelicanbench/coercion.py                      17      2     10      3  81.48%   21, 22->28, 25
+src/pelicanbench/conductor_docs.py                81      2     20      2  96.04%   24, 41
+src/pelicanbench/contracts.py                     72      0     14      0 100.00%
+src/pelicanbench/corpus.py                        53      0     18      0 100.00%
+src/pelicanbench/corpus_cli.py                    19      0      0      0 100.00%
+src/pelicanbench/crossed_candidate.py            212      2     66      2  98.56%   189, 253
+src/pelicanbench/cycling.py                      393     12    168     12  95.72%   237, 248, 287, 293, 353, 376, 387, 552, 556, 656, 658, 755
+src/pelicanbench/cycling_cli.py                   28      0      6      0 100.00%
+src/pelicanbench/design_assurance.py             163     20     52     23  80.00%   71, 77, 79, 97, 99, 105, 119, 121, 123, 132, 134, 144-148, 158, 160, 171->170, 173, 188, 193, 230, 281->286, 297->301, 301->306, 308
+src/pelicanbench/drift.py                         37      1     10      1  95.74%   55
+src/pelicanbench/ecosystem.py                    147      8     40      8  91.44%   91, 93, 95, 117, 119, 263, 297-298, 347->344, 360->359
+src/pelicanbench/empirical_nlp.py                116      2     14      1  97.69%   97, 178
+src/pelicanbench/environments.py                  35      0      6      5  87.80%   12->13, 12->exit, 13->14, 13->exit, 14->exit
+src/pelicanbench/explorer.py                      10      0      2      0 100.00%
+src/pelicanbench/fuzzing.py                      186     16     40      6  90.27%   77, 166, 224-225, 246, 275, 292-293, 348-349, 356-368, 372
+src/pelicanbench/hub_publication.py               84      1     34      2  97.46%   64->69, 73
+src/pelicanbench/human_collection_http_v2.py     317     15    136     13  93.82%   120, 125, 133, 222, 225, 231, 261, 338, 341, 343, 396, 406, 417-418, 425
+src/pelicanbench/human_collection_v2.py          421     25    156     24  91.51%   154, 164, 168, 174, 177, 190, 201, 205, 208, 212, 214, 240, 274, 356, 369-371, 432, 435->437, 448, 478, 522, 556, 705, 743->745, 792, 830
+src/pelicanbench/human_eval.py                   151      7     48      7  92.96%   31, 46, 127, 230, 240, 243, 295
+src/pelicanbench/human_reference.py               28      0      2      0 100.00%
+src/pelicanbench/human_study.py                  208      2     84      3  98.29%   237, 246, 361->359
+src/pelicanbench/human_study_exchange.py         368     21    182     21  92.36%   62, 76, 85, 88, 94, 121, 148, 176, 182, 185, 188, 194, 218, 224, 251, 260, 470, 491, 493, 500, 589
+src/pelicanbench/image_analysis.py                25      2      2      0  92.59%   22-23
+src/pelicanbench/interoperability.py              45      0     12      0 100.00%
+src/pelicanbench/io.py                            51      1      8      1  96.61%   59
+src/pelicanbench/judge_calibration.py            228      4     98      4  97.55%   50, 144, 248, 280
+src/pelicanbench/judge_firewall.py                74      5     14      2  92.05%   59, 66, 70, 149-150
+src/pelicanbench/longitudinal.py                  79      1     28      1  98.13%   69
+src/pelicanbench/manifest.py                      23      0      2      1  96.00%   29->31
+src/pelicanbench/media_contracts.py               27      0      6      0 100.00%
+src/pelicanbench/metamorphic.py                   98      0     14      0 100.00%
+src/pelicanbench/mock_services.py                171     17     42      6  88.26%   56, 140, 234, 236-237, 244, 251-260, 277-278, 286-287, 291-297, 314->316
+src/pelicanbench/models.py                       199      5     14      5  95.31%   88, 125, 192, 194, 196
+src/pelicanbench/ontology.py                     249      8    128      6  95.76%   99, 147->149, 262-264, 281, 283, 285, 397
+src/pelicanbench/optional_runtime.py              26      1     10      1  94.44%   43
+src/pelicanbench/pilot.py                         74      1     12      1  97.67%   95
+src/pelicanbench/power_simulation.py              81      1     30      1  98.20%   67
+src/pelicanbench/prospective.py                  102      0     20      0 100.00%
+src/pelicanbench/protocol.py                      85      9     34      9  84.87%   32, 38, 52, 86, 95, 117, 121, 125, 127
+src/pelicanbench/provenance.py                    24      0     10      0 100.00%
+src/pelicanbench/publication.py                  165      5     48      4  95.77%   138->140, 142, 538, 541-543
+src/pelicanbench/publication_references.py        92      4     38      4  93.85%   48, 50, 56, 91
+src/pelicanbench/qualification.py                209      2     46      1  98.82%   144, 266
+src/pelicanbench/qualification_readiness.py      354      4    152      5  98.22%   149->154, 319, 532, 559, 575
+src/pelicanbench/qualification_runner.py         210     19     98     18  87.99%   56, 74, 83, 86, 209, 211, 220, 227, 231, 234, 241, 284, 286, 288, 295, 300, 365, 467, 513
+src/pelicanbench/reassessment.py                 119      5     48      5  94.01%   26, 77, 102, 104, 106
+src/pelicanbench/registry.py                      79      3     14      3  93.55%   41, 78, 86
+src/pelicanbench/release_manifest.py              47      1      8      2  94.55%   47, 82->85
+src/pelicanbench/release_packaging.py            301     15    100      7  94.51%   38-45, 183-186, 199-202, 233, 353, 426, 429, 443->445, 484, 516->538
+src/pelicanbench/release_records.py               32      0      0      0 100.00%
+src/pelicanbench/render.py                        86      2     24      0  98.18%   75-76
+src/pelicanbench/render_bridge.py                 70      1     10      1  97.50%   81
+src/pelicanbench/rendered_text_audit.py          100      6     34      5  91.79%   63, 76, 80, 128-129, 162
+src/pelicanbench/repair.py                       127      4     36      5  94.48%   42, 76->78, 83, 178, 183
+src/pelicanbench/response_retention.py           107      7     30      5  91.24%   93, 143, 194, 197, 238, 244-245
+src/pelicanbench/runner.py                       143      2     34      1  98.31%   196->198, 207-208
+src/pelicanbench/scene_cli.py                     40      0     12      0 100.00%
+src/pelicanbench/scenes.py                       359      3    188      4  98.72%   282, 356->358, 440, 454
+src/pelicanbench/scoring.py                       96      9     28      4  89.52%   44, 49, 98-99, 112-114, 264-265
+src/pelicanbench/self_learning.py                 52      0      6      0 100.00%
+src/pelicanbench/semantic.py                     224      7     80      9  94.74%   143, 193->exit, 200->exit, 401, 435, 437, 442, 468, 479
+src/pelicanbench/simon_archive.py                 88      2     30      2  96.61%   82, 86
+src/pelicanbench/simon_corpus.py                 162      3     54      5  96.30%   132, 142, 170->169, 188->187, 295
+src/pelicanbench/simulation.py                    69      0     16      0 100.00%
+src/pelicanbench/source_rights.py                323     13    190     10  95.52%   219, 286-287, 298, 311, 374, 420-421, 442, 446, 462, 509, 560
+src/pelicanbench/statistics.py                   168     14     40      7  88.94%   35-37, 104, 149, 164, 170-171, 180-182, 208, 249, 287
+src/pelicanbench/study_freeze.py                 313     19    114     15  92.04%   178, 214->207, 252, 317, 320, 324, 328-329, 384, 386, 396, 413, 447, 454-456, 506, 508, 512, 523
+src/pelicanbench/svg.py                          283     16    106     12  92.80%   76, 79-80, 116, 125-126, 132, 156, 162->174, 167-168, 208-209, 241, 279, 344, 352
+src/pelicanbench/svg_namespace_audit.py           54      0     16      0 100.00%
+src/pelicanbench/t14_custody.py                   62     10     22      6  80.95%   45, 50, 56, 67, 92, 94, 150-153
+src/pelicanbench/t14_rating.py                   196     23     94     23  84.14%   37, 48, 51, 53, 100, 103, 108, 113, 118, 120, 125, 131, 133, 135, 140, 142, 144, 148, 155, 163, 166, 169, 182
+src/pelicanbench/t14_statistics.py               130     10     48      8  89.89%   16, 20, 49, 74, 76, 78, 84, 157-159
+src/pelicanbench/taskgen.py                      162     14     76     16  87.39%   28, 39, 48, 54, 58, 75, 79, 81, 262, 266, 270, 273->275, 275->292, 293, 323, 352
+src/pelicanbench/timeutil.py                      10      0      2      0 100.00%
+src/pelicanbench/trajectory.py                    64      0     18      0 100.00%
+src/pelicanbench/validation.py                   560    115    272     78  76.56%   166-167, 191, 199, 202, 223, 226, 242-245, 249, 266, 269-271, 273, 280->307, 284, 299, 314, 327, 338, 348, 358, 368, 378->435, 382, 392, 402, 416-417, 443, 447, 464, 473, 483, 493, 503-511, 515-523, 529, 539, 548, 559, 581, 595, 606, 617, 627, 637, 649-650, 660, 675, 684-690, 693, 708-709, 727, 730-731, 739-747, 751, 762, 772-780, 785-793, 813, 820, 822-832, 850, 854-855, 866, 889, 925, 941, 945-946, 957, 967-976, 980, 996, 1008, 1022, 1030, 1078->1090, 1169-1170, 1179, 1188, 1202, 1220, 1245, 1285, 1300, 1309->1339, 1312-1313, 1347, 1355-1356, 1366->1376, 1369-1370, 1382-1383, 1390->1412, 1393-1394, 1426->1429, 1444, 1468
+src/pelicanbench/verification.py                 130      3     22      0  98.03%   273-279
+src/pelicanbench/workgraph.py                    115      4     36      4  94.70%   38, 44, 59, 66
+-------------------------------------------------------------------------------------------
+TOTAL                                          13604    755   4554    595  92.38%
+Coverage XML written to file coverage.xml
+Required test coverage of 90% reached. Total coverage: 92.38%
+=========================== short test summary info ============================
+SKIPPED [1] tests/contract/test_ontology_shacl_runner.py:62: optional genuine SHACL engine unavailable; not SHACL success
+SKIPPED [1] tests/contract/test_repository_maintenance.py:513: Pinned source is exercised in the dedicated maintenance validation job
+SKIPPED [1] tests/contract/test_repository_maintenance.py:501: Pinned source is exercised in the dedicated maintenance validation job
+SKIPPED [1] tests/contract/test_repository_maintenance.py:484: Pinned source is exercised in the dedicated maintenance validation job
+SKIPPED [1] tests/contract/test_repository_maintenance.py:527: Pinned source is exercised in the dedicated maintenance validation job
+SKIPPED [1] tests/contract/test_repository_maintenance.py:467: Pinned source is exercised in the dedicated maintenance validation job
+SKIPPED [1] tests/contract/test_repository_maintenance.py:437: Pinned source is exercised in the dedicated maintenance validation job
+SKIPPED [1] tests/unit/test_mutation_workspace.py:143: requires the lock-pinned optional mutation extra
+FAILED tests/test_ecosystem_publication_verification.py::test_repository_standards_receipt_contract
+FAILED tests/test_cli_extended.py::test_validate_and_json_readiness_commands
+FAILED tests/test_validation_cli.py::test_repository_contract - AssertionErro...
+3 failed, 2125 passed, 8 skipped, 58 subtests passed in 58.73s

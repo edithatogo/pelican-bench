@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "assessment_date": "2026-12-15",
+  "repository": "edithatogo/pelican-bench",
+  "repository_id": 1318907000,
+  "base_commit": "d7f128830a7f5c89248ce22fcb6e300b773ed187",
+  "assessed_state": "candidate working tree; reconcile with published revision before acceptance",
+  "assessment_status": "provisional",
+  "assessment_type": "agent-prepared evidence-backed desk assessment",
+  "independent_review_recorded": false,
+  "owner_acceptance_claimed": false,
+  "central_registry_mutated": false,
+  "howfairis": {
+    "action": "fair-software/howfairis-github-action",
+    "revision": "4c11146488125aa6e1531184eed51d781bcd5871",
+    "hosted_run": null,
+    "execution_status": "not_executed",
+    "components": {
+      "repository": {
+        "status": "unknown",
+        "evidence": null
+      },
+      "license": {
+        "status": "unknown",
+        "evidence": null
+      },
+      "registry": {
+        "status": "unknown",
+        "evidence": null
+      },
+      "citation": {
+        "status": "unknown",
+        "evidence": null
+      },
+      "checklist": {
+        "status": "unknown",
+        "evidence": null
+      }
+    },
+    "runtime_limitations": [
+      "mutable python:3.9-alpine base tag",
+      "unversioned Alpine packages",
+      "unpinned pip and wheel upgrades",
+      "unpinned howfairis and transitive packages"
+    ],
+    "source_binding": "public default-branch URL; no exact-source input or structured output in upstream action",
+    "exit_status_interpretation": "README badge consistency; not a five-component pass"
+  },
+  "ardc": {
+    "version": "0.2",
+    "source_revision": "c5b7c692279c3371c9a7bebc20c1f668517be422",
+    "source_url": "https://github.com/ardc-fair-checklist/ardc-fair-checklist.github.io/blob/c5b7c692279c3371c9a7bebc20c1f668517be422/pages/v0.2/questions.json",
+    "answers": [
+      {
+        "question_id": "f:q0",
+        "answer_id": "f:q0:a2",
+        "basis": "GitHub presentation and bundled descriptive metadata; no verified SEO-rich catalogue.",
+        "evidence_paths": [
+          "README.md",
+          "codemeta.json"
+        ]
+      },
+      {
+        "question_id": "f:q1",
+        "answer_id": "f:q1:a1",
+        "basis": "Repository and commit-qualified URLs provide unique identifiers; preservation remains separate.",
+        "evidence_paths": [
+          "CITATION.cff"
+        ]
+      },
+      {
+        "question_id": "a:q0",
+        "answer_id": "a:q0:a3",
+        "basis": "Public HTTPS source retrieval is documented and was used for this checkout.",
+        "evidence_paths": [
+          "docs/getting-started.md"
+        ]
+      },
+      {
+        "question_id": "a:q1",
+        "answer_id": "a:q1:a0",
+        "basis": "A persistent archived release and metadata preservation have not been verified.",
+        "evidence_paths": [
+          "docs/release-policy.md"
+        ]
+      },
+      {
+        "question_id": "a:q2",
+        "answer_id": "a:q2:a1",
+        "basis": "HTTPS and Git support source retrieval.",
+        "evidence_paths": [
+          "docs/getting-started.md"
+        ]
+      },
+      {
+        "question_id": "a:q3",
+        "answer_id": "a:q3:a1",
+        "basis": "Project source is openly retrievable; protected evidence has separate access controls.",
+        "evidence_paths": [
+          "docs/rights-and-ethics.md"
+        ]
+      },
+      {
+        "question_id": "a:q4",
+        "answer_id": "a:q4:a2",
+        "basis": "CFF repository-code and CodeMeta identify the repository; no archive DOI is asserted.",
+        "evidence_paths": [
+          "CITATION.cff",
+          "codemeta.json"
+        ]
+      },
+      {
+        "question_id": "i:q0",
+        "answer_id": "i:q0:a3",
+        "basis": "The software exchanges JSON, JSON-LD, CSV and SVG with explicit schemas and provenance.",
+        "evidence_paths": [
+          "benchmark/schemas",
+          "src/pelicanbench/provenance.py",
+          "src/pelicanbench/human_study.py"
+        ]
+      },
+      {
+        "question_id": "i:q1",
+        "answer_id": "i:q1:a1",
+        "basis": "Distinct version labels exist; package/CFF 0.4 versus the v0.6 tag needs compatibility reconciliation.",
+        "evidence_paths": [
+          "pyproject.toml",
+          "CITATION.cff",
+          "docs/release-policy.md"
+        ]
+      },
+      {
+        "question_id": "i:q2",
+        "answer_id": "i:q2:a2",
+        "basis": "Lockfiles include resolved dependencies and source URIs; complete native/application reconstruction is not established.",
+        "evidence_paths": [
+          "uv.lock",
+          "Cargo.lock",
+          "web/scene-renderer/package-lock.json"
+        ]
+      },
+      {
+        "question_id": "i:q3",
+        "answer_id": "i:q3:a2",
+        "basis": "Typed software source records qualify URI links, purposes and rights; ecosystem roles add context.",
+        "evidence_paths": [
+          "data/sources/source-registry.json",
+          "benchmark/integrations/ecosystem-registry.json"
+        ]
+      },
+      {
+        "question_id": "i:q4",
+        "answer_id": "i:q4:a2",
+        "basis": "Typed archive/artifact source records qualify URI links, provenance and permitted use.",
+        "evidence_paths": [
+          "data/sources/source-registry.json",
+          "data/sources/rights-ledger.json"
+        ]
+      },
+      {
+        "question_id": "r:q0",
+        "answer_id": "r:q0:a1",
+        "basis": "Installation, locked dependencies and fixture commands support execution within documented runtime scope.",
+        "evidence_paths": [
+          "docs/getting-started.md",
+          "docs/reproducible-environments.md",
+          "scripts/harness.sh"
+        ]
+      },
+      {
+        "question_id": "r:q1",
+        "answer_id": "r:q1:a2",
+        "basis": "Source and documentation support modification/reuse; package-registry publication is unverified.",
+        "evidence_paths": [
+          "README.md",
+          "CONTRIBUTING.md"
+        ]
+      },
+      {
+        "question_id": "r:q2",
+        "answer_id": "r:q2:a3",
+        "basis": "Complete project Apache-2.0 terms, attribution and machine-readable declarations; third-party terms remain separate.",
+        "evidence_paths": [
+          "LICENSE",
+          "NOTICE",
+          "CITATION.cff",
+          "data/sources/rights-ledger.json"
+        ]
+      }
+    ],
+    "aggregate_score": null,
+    "badge_published": false
+  },
+  "fair4rs_source": "https://doi.org/10.15497/RDA00068",
+  "release_version_observation": {
+    "package_version": "0.4.0a1",
+    "citation_version": "0.4.0-alpha.1",
+    "highest_observed_local_tag": "v0.6.0-alpha.1",
+    "reconciliation": "open; no historical tag or package version changed by this assessment"
+  },
+  "remaining_evidence": [
+    "Exact published revision and actual hosted howfairis output, including failures and resolved runtime versions.",
+    "Independent review and reconciliation of the fifteen ARDC answers.",
+    "Release/package/citation version alignment through the governed migration process.",
+    "Verified archival identifier and real software-registry listing, if selected.",
+    "Independent research reproduction, actual release attestations and sustained operations.",
+    "Owner acceptance and a separately reviewed central registry update."
+  ]
+}

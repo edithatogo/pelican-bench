@@ -117,3 +117,38 @@ acceptance.
 Unattended model execution remains unavailable in the shared shadow-only lane.
 The queue records that no agent has executed it. Sustained maintenance history,
 scientific validation and release acceptance retain their existing P2/P3 states.
+
+## Homepage and broader standards adoption — 15 December 2026
+
+The owner requested homepage maturation, community standards, OpenSSF, ALint,
+RepoHealth and FAIR, then asked which other estate standards apply. The scoped
+[adoption matrix](../../../docs/repository-standards.md) records the central
+source revision, observed settings, implementation and outstanding requirements.
+The existing scientific evidence levels and release blockers remain unchanged.
+
+- [~] Receive the revised homepage, safe locked quick start, complete community
+  guidance/forms, full selected licence and accurate citation/CodeMeta metadata.
+- [~] Receive the pinned community/ALint/RepoHealth checks, isolated Scorecard,
+  dependency review, Security Insights and job-level permission changes after
+  independent review and actual receiving checks.
+- [~] Verify rights-aware RO-Crate metadata and the reproduction script's final
+  manifest ID, retaining byte-level comparison and the frozen protocol check.
+- [~] Separate build validation from privileged publication and reject release
+  metadata or source/artifact handoff disagreement without altering old tags.
+- [~] Record the provisional FAIR4RS/ARDC assessment and central registry opt-in;
+  reconcile actual hosted checker results before any validation or acceptance.
+- [ ] Migrate to one tag-derived Python version authority with a compatibility
+  decision, generated metadata and actual installed-package checks.
+- [ ] Complete the F05 release contract with a resolved SBOM, fresh vulnerability
+  audit, independent attestation verification and a reproducibility comparison
+  for an actual authorized release.
+- [ ] Reconcile the observed Dependabot security-update writer with Renovate's
+  intended ownership after confirming actual vulnerability intake.
+- [ ] Verify a persistent archival deposit and software-registry listing before
+  publishing identifiers or claiming preservation.
+- [ ] Qualify structured CLI event logging and sustained maintenance/retention
+  observations against the applicable central contracts.
+
+These engineering additions do not complete P2/P3, claim a Best Practices badge,
+establish a SLSA level, or authorize empirical benchmark promotion. Local results,
+hosted configuration and observed receiving execution retain separate evidence.

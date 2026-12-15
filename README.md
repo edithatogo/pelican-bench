@@ -1,206 +1,181 @@
 # PelicanBench
 
-**PelicanBench** is a longitudinal, compositional and agentic visual-generation benchmark anchored by the deceptively difficult task of depicting a pelican riding a bicycle.
+[![CI](https://github.com/edithatogo/pelican-bench/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/edithatogo/pelican-bench/actions/workflows/ci.yml)
+[![Quality](https://github.com/edithatogo/pelican-bench/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/edithatogo/pelican-bench/actions/workflows/quality.yml)
+[![Security](https://github.com/edithatogo/pelican-bench/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/edithatogo/pelican-bench/actions/workflows/security.yml)
 
-It turns a memorable model demonstration into a reproducible research programme. The benchmark evaluates not only the selected final picture, but also source integrity, anatomy, mechanics, interaction geometry, editability, repair, tool use, trajectories, calibration, cost, stability and learning. The public pelican-on-a-bike prompt remains the heritage anchor; the scientific benchmark uses dynamic animals, mobile non-living objects and interaction relations to resist prompt-specific optimisation.
+**Research infrastructure for reproducible evaluation of visual generation,
+editing and tool use.** PelicanBench starts with a pelican riding a bicycle, then
+varies animals, mobile objects and their interactions to study compositional
+generalisation. It records source, renders, scores, failures and provenance so
+an experiment can be inspected beyond a selected final picture.
 
-> **Status:** `v0.4.0-alpha.1` is the prospective-pilot and quality-engineering alpha. It retains the measurement-validity repair and ecosystem contracts, then adds a committed 113-prompt candidate benchmark, an exact 48-prompt empirical replication bridge, deterministic 2,178-cell multi-model planning, staged human calibration, rights-aware corpus ingestion, eleven independent test classes, branch-aware coverage above 90%, mutation sentinels, Codecov, Renovate, Vale, and strict linting and typing gates. It is E2 fixture-verified, not yet prospectively executed, human-calibrated, remotely published or independently reproduced.
+**Research alpha: `v0.4.0-alpha.1`.** The implemented fixture paths have E2
+engineering evidence. A validated V1 leaderboard still requires the applicable
+prospective, human-calibration, publication and independent-reproduction evidence.
+The [evidence status](conductor/status.md) and
+[release blockers](conductor/release-blockers.json) record those requirements.
+CI badges describe workflow results, not scientific validation.
 
-The current execution handoffs are [SVG qualification in GitHub Actions](docs/qualification-actions.md)
-and [staged human-study preparation and return validation](docs/human-calibration-preparation.md).
-They expose missing runtime and collection controls while retaining actual source,
-artifact and response-integrity bindings.
+[Quick start](#quick-start) · [Documentation](#documentation) ·
+[Research programme](docs/programme-overview.md) · [Contributing](CONTRIBUTING.md) ·
+[Support](SUPPORT.md) · [Citation](#citation)
 
-## Why this exists
+## What this repository provides
 
-Simon Willison has repeatedly used “a pelican riding a bicycle” as a compact test of LLM-generated SVG capability. Dylan Mordaunt subsequently explored the same problem through agentic drawing and argued that the attempts, feedback loops and contact sheets reveal more than a single selected image. PelicanBench preserves that history while expanding it into a dynamic benchmark that can ask whether systems:
+| Capability | What you can inspect or run |
+| --- | --- |
+| SVG evaluation | Bounded source inspection, canonical rendering, artifact diagnostics and render-bound semantic assessments. |
+| Experimental design | A [113-prompt V1 candidate](docs/benchmark-card.md#candidate-v1-design), qualification plans and staged human-calibration preparation. |
+| Reproducibility | Content-addressed run manifests, JSON/JSONL results, W3C PROV, RO-Crate metadata and verification commands. |
+| Research extensions | Separate repair, agentic drawing, 3D and video contracts with trusted reference fixtures. |
+| Engineering assurance | Locked dependencies, adversarial fixtures, coverage and type gates, privacy checks and protected PR integration. |
 
-- recognise and construct the right animal and mobile object;
-- create a mechanically and anatomically coherent interaction;
-- generate safe, editable artifacts rather than visual shortcuts;
-- diagnose and repair defects without damaging correct regions;
-- use drawing tools iteratively, recover from mistakes and learn within governed boundaries; and
-- remain reproducible as models, judges and benchmarks change.
+The public heritage prompt is reported separately from the dynamic challenge
+set. Direct image generation, source generation and tool-using agents retain
+separate conditions. Intended uses and limitations are in the
+[benchmark card](docs/benchmark-card.md).
 
-## V1 MVP
+## Quick start
+
+### Installation
+
+Use Git, **Python 3.14** and the native **Cairo** library. The package declares
+Python 3.14 or later; the principal CI lane uses 3.14. Follow the
+[platform prerequisites](docs/getting-started.md#prerequisites) if Cairo is not
+already installed. These POSIX shell commands use the CI-pinned uv.
+
+```bash
+git clone --recurse-submodules https://github.com/edithatogo/pelican-bench.git
+cd pelican-bench
+python -m pip install uv==0.11.8
+uv sync --locked --extra dev --python 3.14
+```
+
+### Usage
+
+From the repository root, validate the workspace and run the public fixture:
+
+```bash
+uv run --locked --extra dev pelicanbench validate-repo
+uv run --locked --extra dev pelicanbench run-fixture --output runs/quickstart
+```
+
+Use a fresh output directory for each run. After installation, this fixture
+runs locally without a model account, API key or GPU. It uses a project-authored
+SVG and a fixed semantic assessor to check the pipeline; its scores cannot rank
+models.
+
+Inspect `runs/quickstart/renders/` for the PNG and `outputs/` for the SVG.
+`results.jsonl`, `run-manifest.json`, `prov.jsonld` and `ro-crate-metadata.json`
+retain the result and provenance. See [getting started](docs/getting-started.md)
+for the output map, additional commands and troubleshooting.
+
+The reviewed dependency set is in [uv.lock](uv.lock). `--locked` rejects a
+project/lock mismatch without changing the lock. Native runtime differences
+still matter for exact render hashes; see
+[reproducible environments](docs/reproducible-environments.md).
+
+## How evaluation works
 
 ```mermaid
-flowchart LR
-    G[Typed task grammar] --> T[Versioned BenchmarkTask]
-    O[Animal, object and interface ontologies] --> T
-    T --> A[Model or archived-output adapter]
-    A --> S[SVG security gate]
-    S --> R[Canonical render]
-    R --> J[Source-independent semantic assessment]
-    S --> Q[Artifact-quality diagnostics]
-    J --> C[Multidimensional scorecard]
+flowchart TD
+    T["Versioned task"] --> A["Model or fixture adapter"]
+    A --> S["Bounded SVG inspection"]
+    S --> R["Canonical render"]
+    S --> Q["Artifact diagnostics"]
+    R --> J["Render-bound semantic assessment"]
+    H["Human calibration"] -.-> J
+    J --> C["Dimension scorecard"]
     Q --> C
-    C --> M[Content-addressed run manifest]
-    C --> E[Explorer / HF dataset]
-    T --> P[PelicanCanvas agentic environment]
-    P --> X[Trajectory and repair metrics]
-    H[Blinded human calibration] -.->|V1 gate| C
+    C --> M["Manifest and research metadata"]
 ```
 
-Run the deterministic fixture benchmark after installing the package and development dependencies:
+Author-controlled SVG labels, comments and invisible elements do not earn
+semantic credit. Animal, object and interaction scores require an assessment
+bound to the canonical render. The original scoring exploit and its regression
+cases remain available in the [scorer challenges](benchmark/scorer-challenges/).
+The [assurance case](benchmark/assurance-case.json) defines the evidence needed
+to advance those claims.
+
+## Reference examples
+
+The 3D extension retains native sources, fixed views and verification receipts.
+These are trusted engineering fixtures; they are not model-generated benchmark
+results or live application qualification.
+
+![Initial, frame-colour edit and opposite-side views of the trusted pelican-bicycle fixtures from Three.js and Blender.](benchmark/evidence/advisory/t21/contact-sheet.png)
+
+Explore the [reference evidence](benchmark/evidence/advisory/t21/README.md),
+[cycling-context clips](benchmark/evidence/advisory/t21/cycling-context/README.md)
+and [programme overview](docs/programme-overview.md) for reproduction instructions
+and the remaining qualification limits.
+
+## Documentation
+
+| Goal | Start here |
+| --- | --- |
+| Run a fixture and inspect its files | [Getting started](docs/getting-started.md) |
+| Understand the design, data and scoring | [Benchmark card](docs/benchmark-card.md), [data card](docs/data-card.md), [scorecard](docs/scorecard.md) |
+| Qualify models or prepare human calibration | [Qualification Actions](docs/qualification-actions.md), [human-study preparation](docs/human-calibration-preparation.md) |
+| Explore 2D, 3D, video and agentic routes | [Research programme](docs/programme-overview.md), [four-stage protocol](docs/four-stage-programme.md), [cycling contexts](docs/cycling-context-programme.md) |
+| Check priorities and release evidence | [Conductor index](conductor/index.md), [status](conductor/status.md), [release policy](docs/release-policy.md) |
+| Reproduce engineering checks | [Quality engineering](docs/quality-engineering.md), [environment contract](docs/reproducible-environments.md) |
+| Review community, security and FAIR controls | [Repository standards](docs/repository-standards.md), [FAIR software](docs/fair-software.md), [security policy](SECURITY.md) |
+| Operate maintenance and PR automation | [Maintenance runbook](docs/repository-maintenance.md) |
+
+## Development and verification
+
+Use a focused branch and the [contribution workflow](CONTRIBUTING.md). After
+running the tests relevant to your change, run the repository harness:
 
 ```bash
-python -m pip install uv==0.13.13
-uv sync --frozen --extra dev
-source .venv/bin/activate
-pelicanbench validate-repo
-pelicanbench validate-v1-candidate
-pelicanbench release-readiness --profile v0.4-alpha
-pelicanbench ecosystem-audit --output artifacts/ecosystem-audit.json
-pelicanbench model-registry-status
-pelicanbench plan-model-qualification --output artifacts/model-qualification-plan.json
-pelicanbench plan-judge-qualification --output artifacts/judge-qualification-plan.json
-pelicanbench plan-prospective-pilot --output artifacts/prospective-pilot-plan.json
-pelicanbench scorer-challenges \
-  --source benchmark/fixtures/svg/pelican-bicycle-valid.svg \
-  --output artifacts/scorer-challenge-report.json
-pelicanbench run-fixture --output runs/fixture
-bash scripts/harness.sh
+uv run --locked --extra dev bash scripts/harness.sh
 ```
 
-The committed `uv.lock` records the reviewed project dependency set. CI installs it with
-`uv sync --frozen`; lock changes must pass the renderer and protocol binding checks.
-The wheel includes the public fixture and is exercised from an isolated installation outside
-the checkout. See [`docs/reproducible-environments.md`](docs/reproducible-environments.md).
+The harness checks tests and coverage, research contracts, deterministic outputs,
+rights boundaries and available quality tools. Its log identifies unavailable
+optional lanes. Required hosted checks must pass on the final PR commit before
+integration; a local result does not close scientific release requirements.
 
-The complete local and CI quality contract is documented in [`docs/quality-engineering.md`](docs/quality-engineering.md). Missing local analyzers are recorded as deferred evidence rather than treated as passing.
+## Security
 
-[Repository maintenance](docs/repository-maintenance.md) combines the shared
-Renovate policy, protected dependency auto-merges, scheduled PR/CI diagnosis,
-conflict preparation and a bounded coding-agent work queue. Its runbook separates
-observed automation from the shared AI lane that still requires a worker.
+Report suspected vulnerabilities, sealed-data exposure and sensitive rights or
+privacy concerns through [SECURITY.md](SECURITY.md), which describes private
+reporting, supported versions and disclosure. Keep exploit payloads and private
+records out of public issues.
 
+The local fixture renderer runs in process. Source inspection is not an
+operating-system sandbox: untrusted model outputs and native application files
+require the restricted execution arrangements described in the security policy.
 
-## Measurement validity
+## Contributing and support
 
-The original structural prototype could be gamed by placing semantic words in SVG IDs or invisible elements. `svg-multilayer/0.2.0` treats those labels as diagnostic only. Animal, object and interaction scores require a source-independent assessment of the canonical render. The exploit and its regression tests remain public under [`benchmark/scorer-challenges`](benchmark/scorer-challenges).
+Evidence-backed bug reports, scorer challenges, documentation fixes and research
+proposals are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[issue chooser](https://github.com/edithatogo/pelican-bench/issues/new/choose).
+[SUPPORT.md](SUPPORT.md) routes usage questions and sensitive reports;
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) applies in project spaces.
+Issue and PR creation currently require collaborator access. If unavailable,
+use Q&A in [Discussions](https://github.com/edithatogo/pelican-bench/discussions/categories/q-a)
+where your account can participate, as described in the support guide.
 
-Release claims are evaluated against the machine-readable [`benchmark/assurance-case.json`](benchmark/assurance-case.json) and [`conductor/release-blockers.json`](conductor/release-blockers.json).
+Dylan Mordaunt is the accountable maintainer. Ordinary engineering work uses
+protected checks and independent agent review for material changes. Benchmark
+promotion, rights and sealed-data decisions retain the explicit
+[governance](GOVERNANCE.md) requirements. Automatic maintenance does not grant
+agents permission to change the scientific benchmark.
 
-## Benchmark tracks
+## Citation
 
-The scorecard separates the **Heritage SVG**, **Compositional SVG**, **Direct Image**, **Reference-Grounded**, **Repair**, **Agentic Drawing** and **Human-in-the-Loop** tracks. Direct generators, code-generating models and tool-using agents are not collapsed into one leaderboard.
+Use [CITATION.cff](CITATION.cff) and record the exact release or commit used.
+Include the benchmark, scorer and run identifiers when reporting results.
+Research-object metadata and outstanding identifier/archive requirements are
+recorded in [FAIR software](docs/fair-software.md).
 
-V1 is deliberately narrow: a prospective, human-calibrated one-shot SVG benchmark. Repair, agentic drawing, accessibility and future media remain separate follow-on tracks. The current alpha establishes fixture-verified contracts but does not claim empirical model rankings. Evidence-backed progress is recorded in [`conductor/status.md`](conductor/status.md).
+## License
 
-## Four-stage extension
-
-The experimental [`pelican-four-stage/0.1`](docs/four-stage-programme.md) programme adds
-matched 2D and 3D authoring routes alongside the existing SVG study:
-
-| Stage | Authoring route | Evidence currently implemented |
-|---|---|---|
-| 1 | Direct SVG source | Existing SVG benchmark and fixture path |
-| 2 | Penpot official MCP / Plugin API | Native create/inspect/edit helpers and live qualification contract |
-| 3 | Three.js source | Reference scenes, GLB export, common four-view capture and artifact intake |
-| 4 | Blender official MCP | Application qualification contract; a separately labelled Blender Python reference producer exercises save/export |
-
-The [condition catalogue](benchmark/experiments/four-stage-v1.json) preserves the heritage
-prompt and frozen V1 commitments. Krita CLI is historical proof-of-concept evidence;
-new application integrations reuse maintained upstream tools. Source authoring, stateful
-API control and GUI control remain distinct conditions. Fixtures establish engineering
-behaviour, not model rankings or application qualification.
-
-To reproduce the trusted 3D reference pilot, install Blender and a Node.js 22+ runtime:
-
-```bash
-uv sync --frozen --extra dev --extra analysis
-npm ci --prefix web/scene-renderer
-cd web/scene-renderer
-npx playwright install chromium
-cd ../..
-uv run --frozen python scripts/run_scene_reference_pilot.py --output artifacts/scene-pilot
-uv run --frozen python -m pelicanbench.scene_cli verify --bundle artifacts/scene-pilot/threejs/initial
-```
-
-Use a fresh output directory for each pilot. The pilot retains native sources/projects,
-GLB files, validator reports, individual PNG views, runtime records, logs and receipts.
-[`web/scene-renderer/README.md`](web/scene-renderer/README.md) explains the capture profile
-and the trusted-fixture limitation. The standalone `pelicanbench.scene_cli` module
-provides `record` and `verify` without executing submitted source. Its validity result
-concerns record integrity, with attempt success or failure recorded separately.
-This separate entry point preserves the main CLI bytes bound by the current V1
-protocol lock. T15 owns live vector application qualification and T21 owns this scene
-extension.
-
-The [15 December reference evidence](benchmark/evidence/advisory/t21/README.md) includes
-the native projects, fixed views, replay receipts and a contact sheet. The fixture slice
-is E2 verified; live application qualification and calibrated model comparisons remain open.
-
-## Cycling contexts: 2D, 3D and video
-
-The additive [`pelican-cycling-context/0.1`](docs/cycling-context-programme.md)
-experiment pairs four settings across the existing authoring routes:
-
-| Setting | Static 2D | Static 3D | Video |
-|---|---|---|---|
-| Beach footpath beside sand and sea | SVG / Penpot | Three.js / Blender | Three.js / Blender |
-| Banked velodrome | SVG / Penpot | Three.js / Blender | Three.js / Blender |
-| Mountain-bike enduro world championships | SVG / Penpot | Three.js / Blender | Three.js / Blender |
-| Belgian cobbled one-day classic | SVG / Penpot | Three.js / Blender | Three.js / Blender |
-
-The [catalogue](benchmark/experiments/cycling-context-v1.json) defines 24 primary
-cells per model and independent replicate. Native application qualification and
-model evaluation remain separate from the trusted reference pipeline. Frames,
-views and edits are repeated observations; they do not inflate the number of
-independent attempts. SVG/Penpot animation is a supplementary planned route.
-
-With the same dependencies as the scene pilot, plus FFmpeg and ffprobe:
-
-```bash
-uv run --frozen python scripts/run_cycling_reference_pilot.py --output artifacts/cycling-pilot
-uv run --frozen python -m pelicanbench.cycling_cli verify \
-  --bundle artifacts/cycling-pilot/threejs/beach-footpath
-```
-
-The pilot creates 12 reference bundles: four SVG scenes and eight Three.js/Blender
-video bundles retaining their linked static views. Each video uses 48 frames over
-four seconds at 12 fps, with a frozen animated GLB, native source/project, encoded
-MP4, exact frame inventory and ffprobe evidence. The Blender producer uses native
-Python for diagnostic fixtures; it is not a live Blender MCP attempt. These
-artifacts demonstrate the engineering path, not calibrated scene recognition,
-physical correctness or model performance. Existing SVG V1 and four-stage
-protocols remain intact.
-
-The [reference evidence](benchmark/evidence/advisory/t21/cycling-context/README.md)
-includes a contact sheet, playable clips, all 12 complete bundles and observed
-verification results. T21's contextual static/video prototype is E2 verified;
-T15's live application and supplementary animation work remains partial.
-
-## Conductor and agent workflow
-
-The repository pins the upstream Conductor plugin as a Git submodule at [`.agents/plugins/conductor`](.agents/plugins/conductor), keeps PelicanBench-specific callable adapters at [`.agents/skills`](.agents/skills), and stores the project context, specifications and plans under [`conductor/`](conductor/). Initialize the plugin with `git submodule update --init --recursive`. Every programme track is specified as one parent GitHub issue and four phase issues, with five cross-track release blockers. The deterministic manifest defines 145 parent, phase and release-blocker work items (28 tracks, 112 phases and five blockers), with executable work packages nested separately. Authenticated synchronization creates and updates that hierarchy idempotently. Archived engineering scopes retain linked active acceptance tracks; their closure does not complete the original scientific, operational or production requirements.
-
-The development contract is:
-
-1. Context and decision record.
-2. Specification with MoSCoW requirements and Mermaid design.
-3. Test-first phased plan.
-4. Small implementation commits with evidence.
-5. Review, threat-model and reproducibility checks.
-6. Governed learning proposals, never automatic benchmark mutation.
-
-## Provenance
-
-Entire is configured from the first repository revision through [`.entire/settings.json`](.entire/settings.json). Entire captures development-session provenance on its checkpoint branch; benchmark execution separately emits immutable run manifests, W3C PROV JSON-LD, RO-Crate metadata and reproduction commands. These are complementary, not interchangeable.
-
-## Ecosystem
-
-PelicanBench is designed to interoperate with Dylan Mordaunt’s repositories rather than duplicate them. The typed registry currently records 40 GitHub and Hugging Face assets, including direct contracts for repository standards, Conductor, Entire, SourceRight, Authentext, human-rating exchange, OSF, Substack, scholarly publication, local-model runtimes and Hugging Face publication. It also records formal ontology patterns from UOGTO, agent-engineering patterns from Codev and Ralph-Codex, archival patterns from FYI tooling, a planned w3id namespace and an approval-gated Postiz dissemination hand-off. Pattern-only, candidate, watch and excluded assets are explicit, so “not imported” is distinguishable from “not considered”.
-
-Dylan’s two Qwen3 Hermes adapters are included as first-party **candidates**, not presumed eligible systems. The pilot planner retains their cells as `qualification-required` until immutable revisions, licence review, runtime conditions and valid-SVG canaries are recorded. See [`docs/ecosystem-integration.md`](docs/ecosystem-integration.md).
-
-## Publication and release hand-offs
-
-`pelicanbench publication-bundle` creates a deterministic, rights-aware hand-off for SourceRight, Authentext, scholarly review, Substack, Postiz, OSF and the arXiv template without performing an authenticated write. The Postiz payload is a placeholder-bearing template and cannot be executed without explicit account, time, link, media-rights and content approval. `scripts/package_release.py` produces source and full-history archives, a Git bundle, SBOM, release manifest, verification receipt, publication archive, QA receipt and top-level checksums after a clean tagged verification.
-
-## Governance and citation
-
-See [`GOVERNANCE.md`](GOVERNANCE.md), [`SECURITY.md`](SECURITY.md), the benchmark/data/scorer cards under [`docs/`](docs/), and [`CITATION.cff`](CITATION.cff). Historical text and images are not redistributed merely because they are publicly visible; the rights ledger determines what can be mirrored, transformed or linked.
-
-Licensed under Apache-2.0. Third-party source materials retain their own rights.
+Project code is licensed under [Apache-2.0](LICENSE). Third-party materials retain
+their own licences and permissions. The [rights ledger](data/sources/rights-ledger.json)
+controls which historical text, images and SVGs may be redistributed; public
+visibility alone does not grant that permission.

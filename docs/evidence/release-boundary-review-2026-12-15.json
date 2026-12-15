@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "reviewer": "root integration agent; independent of security_fair_audit implementation",
+  "base_commit": "d7f128830a7f5c89248ce22fcb6e300b773ed187",
+  "observed_at": "2026-12-15T13:04:56.165466+00:00",
+  "verdict": "no blocking finding within changed release trust-boundary scope",
+  "source_files": {
+    ".github/workflows/release.yml": "278792933a268939496a22aae6db16417c043e51a4a767e119b0b0dbd469156a",
+    "scripts/check_release_inputs.py": "c9ef0e74a10e3931175a029bcce02623465806cc4647bee06c0f2eb6b3f8d432",
+    "scripts/publish_github_release.py": "cec16868ccc8cc7017fcdbf2a2622c6a745e8a39e17bd952f83df220f04e67b6",
+    "tests/contract/test_release_input_handoff.py": "c25c1a1afba1299e9e3b14f24bf730e7af6759ba5352e1802393ebff721ede24"
+  },
+  "observations": [
+    "Build has read-only contents permission and no OIDC or attestation write grant.",
+    "Tag identity, default-branch ancestry and four equivalent metadata versions are checked before installs and again in a clean publication job.",
+    "Publication downloads one same-run artifact ID outside the trusted source checkout, treats native digest mismatch as error, and verifies complete recursive inventory, both checksum manifests, source hashes and workflow identity.",
+    "Official download-artifact v8.0.2 source was independently read: exactly one artifact extracts directly to selected path; omitted github-token scopes downloads to current run; digest-mismatch:error is supported.",
+    "Privileged helpers use python3 -I -S; publisher loads existing stdlib io.py without package initializer; no pip/uv/apt/project dependency build occurs in publish.",
+    "Existing immutable upload/read-back behavior remains covered by original tests. New tests exercise drift, substitution, symlinks, checksum path traversal and source/run identity mismatches."
+  ],
+  "focused_verification": "Implementing agent observed69 passing tests; root inspected tests and current implementation; full harness is separately retained.",
+  "limitations": [
+    "No tag, GitHub release or remote attestation was created for this review.",
+    "Integrity/source association does not establish a reproducible build or SLSA level.",
+    "Future major-version/profile mapping must be reviewed as part of version authority migration; existing profile selection recognizes v1.* and otherwise uses v0.4-alpha.",
+    "CFF currently uses JSON serialization (valid YAML), deliberately parsed without privileged dependencies."
+  ]
+}

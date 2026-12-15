@@ -21,6 +21,11 @@ jobs:
     with:
       config-path: renovate.json
 """
+BOUNDED_CALLER = CALLER.replace(
+    "jobs:\n",
+    "concurrency:\n  group: renovate-validation-${{ github.ref }}\n"
+    "  cancel-in-progress: true\njobs:\n",
+)
 
 
 def _write_caller(root: Path, text: str) -> None:
@@ -29,8 +34,9 @@ def _write_caller(root: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def test_read_only_pinned_caller(tmp_path: Path) -> None:
-    _write_caller(tmp_path, CALLER)
+@pytest.mark.parametrize("caller", [CALLER, BOUNDED_CALLER])
+def test_read_only_pinned_caller(tmp_path: Path, caller: str) -> None:
+    _write_caller(tmp_path, caller)
     assert not _validate_renovate_authority(tmp_path)
 
 
@@ -44,6 +50,12 @@ def test_read_only_pinned_caller(tmp_path: Path) -> None:
         CALLER + "    secrets: inherit\n",
         CALLER.replace("config-path: renovate.json", "config-path: other.json"),
         "name: Renovate\n# renovatebot/github-action@sha\n",
+        BOUNDED_CALLER.replace("contents: read", "contents: write"),
+        BOUNDED_CALLER + "    secrets: inherit\n",
+        BOUNDED_CALLER.replace(
+            "renovate-validation-${{ github.ref }}", "release-${{ github.ref }}"
+        ),
+        BOUNDED_CALLER.replace("cancel-in-progress: true", "cancel-in-progress: false"),
     ],
 )
 def test_noncanonical_caller_is_rejected(tmp_path: Path, caller: str) -> None:

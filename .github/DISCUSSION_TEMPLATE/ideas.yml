@@ -1,0 +1,29 @@
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose improvements before implementation. Benchmark changes retain the existing
+        Conductor and scientific review requirements. Keep credentials, participant information,
+        sealed tasks and rights-restricted material out of proposals.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and intended benefit
+      description: Who would benefit, what limitation would this resolve, and how would you measure improvement?
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Options and trade-offs
+      description: Compare the current approach and alternatives against validity, reproducibility, safety, accessibility, compute cost and maintenance effort where relevant. Explain the criteria that matter most.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Evidence and evaluation
+      description: Link relevant work and propose a small test. Identify evidence that would support or reject the idea, score-comparability implications and any rights or access needs.
+    validations:
+      required: true

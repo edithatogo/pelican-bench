@@ -1,0 +1,100 @@
+name: FAIR software advisory
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fair-software.yml'
+      - 'README.md'
+      - 'LICENSE'
+      - 'NOTICE'
+      - 'CITATION.cff'
+      - 'codemeta.json'
+      - '.howfairis.yml'
+      - 'docs/fair-software.md'
+  schedule:
+    - cron: '12 19 * * 3'
+  workflow_dispatch:
+permissions:
+  contents: read
+cache-mode: none
+concurrency:
+  group: fair-software-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  howfairis:
+    name: Observe public FAIR recommendations
+    if: github.event.repository.private == false && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      step_outcome: ${{ steps.measure.outcome }}
+    steps:
+      # The pinned upstream recipe installs mutable dependencies. Keep it
+      # unprivileged, without a checkout or extra credentials; see the runbook.
+      - name: Measure the public repository
+        id: measure
+        uses: fair-software/howfairis-github-action@4c11146488125aa6e1531184eed51d781bcd5871 # v0.2.1
+        with:
+          MY_REPO_URL: https://github.com/edithatogo/pelican-bench
+  receipt:
+    name: Record the advisory outcome
+    needs: howfairis
+    if: always() && github.event.repository.private == false && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retain observed execution status without inventing component results
+        env:
+          SCAN_JOB_RESULT: ${{ needs.howfairis.result }}
+          SCAN_STEP_OUTCOME: ${{ needs.howfairis.outputs.step_outcome }}
+          WORKFLOW_COMMIT: ${{ github.sha }}
+          REPOSITORY_ID: ${{ github.repository_id }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          run_url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
+          report = {
+              "schema_version": 1,
+              "assessment_status": "provisional",
+              "repository": os.environ["GITHUB_REPOSITORY"],
+              "repository_id": os.environ["REPOSITORY_ID"],
+              "workflow_commit": os.environ["WORKFLOW_COMMIT"],
+              "run_url": run_url,
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "scan_job_result": os.environ["SCAN_JOB_RESULT"],
+              "scan_step_outcome": os.environ["SCAN_STEP_OUTCOME"] or "unavailable",
+              "scanner_action": "fair-software/howfairis-github-action@4c11146488125aa6e1531184eed51d781bcd5871",
+              "scanner_input": "https://github.com/edithatogo/pelican-bench",
+              "scanner_commit_binding": "remote default branch; exact observed commit is not exposed by the action",
+              "runtime_reproducibility": "upstream base image and package resolutions are mutable",
+              "components": {name: "unknown" for name in ["repository", "license", "registry", "citation", "checklist"]},
+              "component_evidence": "Review the upstream console results in the scan job; this action exposes no structured component outputs.",
+              "exit_status_meaning": "Normal howfairis exit status checks README badge consistency; success does not mean all five recommendations are met.",
+              "fair_pass_claimed": False,
+              "owner_acceptance_claimed": False,
+          }
+          directory = Path("artifacts")
+          directory.mkdir(exist_ok=True)
+          (directory / "fair-software-observation.json").write_text(json.dumps(report, indent=2) + "\n")
+          summary = [
+              "## FAIR advisory observation",
+              f"Scanner job result: **{report['scan_job_result']}**.",
+              f"Scanner step outcome: **{report['scan_step_outcome']}**.",
+              "This receipt does not claim a FAIR pass or owner acceptance.",
+              "The five component results remain unknown here until the upstream console evidence is reconciled.",
+              "A missing or changed README badge can produce an unsuccessful scanner exit after measurement.",
+              f"[Retained workflow and scanner logs]({run_url})",
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+              output.write("\n\n".join(summary) + "\n")
+          PY
+      - name: Upload the observation receipt
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fair-software-observation
+          path: artifacts/fair-software-observation.json
+          if-no-files-found: error
+          retention-days: 30

@@ -45,6 +45,30 @@ Sealed task bytes remain outside public artifacts until retirement. A release wo
 
 ## Immutable GitHub publication
 
+The workflow accepts version-tag pushes in the canonical repository. It verifies
+that the tag and checkout resolve to the same commit and that the commit belongs
+to the observed default-branch history. Before installing dependencies, it checks
+equivalent versions in `pyproject.toml`, the literal runtime `__version__`,
+`CITATION.cff`, CodeMeta and the tag. CFF retains its JSON serialization, which is
+valid YAML and lets this privileged check run without installed packages.
+
+Build, tests, clean-clone verification and packaging run with read-only repository
+permissions. A separate clean publication job consumes the dependent build's
+same-run artifact ID. It fails on a native download-digest mismatch, verifies the
+source/run-bound complete file inventory and both checksum manifests, and only
+then creates attestations and publishes. Downloaded data remains outside the
+trusted source checkout; the publication helpers run with `python3 -I -S` and
+install no project dependencies. Per-tag serialization lets an active publication
+finish before another attempt starts.
+
+The current 0.4 package/citation metadata disagrees with the existing
+`v0.6.0-alpha.1` tag. The new guard rejects that combination; it does not rewrite
+either historical tags or frozen evidence. A version-authority migration must
+reconcile all emitted metadata. Future major-version support also requires an
+explicit evidence-profile mapping: the existing workflow selects `v1.0` for
+`v1.*` and `v0.4-alpha` otherwise. Do not treat that fallback as authorization for
+an undefined future release family.
+
 The tagged release workflow publishes through `scripts/publish_github_release.py`.
 Its default is a read-only preview; the release workflow explicitly enables writes.
 Before writing, the publisher validates the full local asset inventory, rejects

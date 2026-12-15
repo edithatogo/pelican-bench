@@ -8,16 +8,23 @@ on:
       - 'scripts/sync_github_issues.py'
   workflow_dispatch:
 permissions:
-  contents: write
-  issues: write
+  contents: read
+concurrency:
+  group: sync-conductor-issues
+  # Finish each active issue update; all source refs share this repository group.
+  cancel-in-progress: false
 jobs:
   synchronize:
+    permissions:
+      contents: read
+      issues: write
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive
+          persist-credentials: false
       - env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/sync_github_issues.py --apply

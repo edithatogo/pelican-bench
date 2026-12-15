@@ -1,0 +1,23 @@
+{
+  "base_commit": "d7f128830a7f5c89248ce22fcb6e300b773ed187",
+  "started_at": "2026-12-15T13:04:12.363221+00:00",
+  "source_files": {
+    "src/pelicanbench/provenance.py": "2042d77dacd3ed922dbed058b22971209d31e8a6a4b83c08df81bb1073fb63ed",
+    "src/pelicanbench/validation.py": "1b5337af18f9cbe0e7c038edf5cc690239ee562cbc621b707239016eac80da45",
+    "scripts/check_release_inputs.py": "c9ef0e74a10e3931175a029bcce02623465806cc4647bee06c0f2eb6b3f8d432",
+    "scripts/publish_github_release.py": "cec16868ccc8cc7017fcdbf2a2622c6a745e8a39e17bd952f83df220f04e67b6",
+    "tests/contract/test_release_input_handoff.py": "c25c1a1afba1299e9e3b14f24bf730e7af6759ba5352e1802393ebff721ede24",
+    "tests/test_runner_manifest.py": "9ddddfa3efbde729c0b69d5e0b01c256999efa495806e95470d2135cd6ecf95f",
+    "tests/test_renovate_authority.py": "5b788a4952f69a93cd55fc77cabe1e33a02b826fa0612d4106a909691008fc2e"
+  },
+  "python": "Python 3.14.11",
+  "uv": "uv 0.11.8 (x86_64-unknown-linux-gnu)",
+  "environment_scope": "Reused reviewed Python3.14 dependency environment; candidate source selected by harness PYTHONPATH=src. Temporary writes isolated under /home/agent/tmp. Isolated uv matches CI0.11.8.",
+  "exit_code": 0,
+  "duration_seconds": 168.682,
+  "finished_at": "2026-12-15T13:07:01.060609+00:00",
+  "source_unchanged": true,
+  "log_sha256": "688e9a952b2744f01da19cf32deeb15e645611f5b0c66be0af14aceca70853a4",
+  "log": "harness-reviewed-2026-12-15.log",
+  "local_optional_skips": "SHACL engine1, pinned central maintenance-source6, optional mutmut1; full tool inventory retained in the log. Hosted jobs supply their separate required observations."
+}

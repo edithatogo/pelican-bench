@@ -1,13 +1,47 @@
 name: Bug report
 description: Reproducible software or benchmark defect
 title: "[Bug] "
-labels: ["type:bug"]
+labels: [bug]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        For vulnerabilities or sensitive records, follow [SECURITY.md](https://github.com/edithatogo/pelican-bench/blob/main/SECURITY.md).
+        Use public, synthetic or rights-cleared inputs in this form.
+  - type: input
+    id: revision
+    attributes:
+      label: Release or commit
+      description: Include benchmark/scorer versions if the defect affects a result.
+    validations: {required: true}
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Python, uv and Cairo versions; relevant optional tools.
+    validations: {required: true}
   - type: textarea
     id: reproduction
-    attributes: {label: Reproduction, description: Include task, release, scorer, commit, and minimal artifact.}
+    attributes:
+      label: Reproduction
+      description: Exact command or steps and the smallest safe public artifact or fixture.
+    validations: {required: true}
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected and observed behaviour
+      description: Include a short redacted error or log excerpt where useful.
     validations: {required: true}
   - type: textarea
     id: impact
-    attributes: {label: Score and research impact}
+    attributes:
+      label: Score and research impact
+      description: Explain affected results, comparability or user impact; say if unknown.
     validations: {required: true}
+  - type: checkboxes
+    id: safe_report
+    attributes:
+      label: Public-report check
+      options:
+        - label: This report contains no credentials, sealed tasks, private participant information or restricted source media.
+          required: true

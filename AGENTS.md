@@ -2,6 +2,27 @@
 
 Read `conductor/index.md` before modifying the repository. Follow the active track specification and plan, preserve benchmark comparability, and never infer completion from file presence alone.
 
+## Project structure
+
+- `src/pelicanbench/` contains the Python implementation; `crates/` contains the Rust components.
+- `benchmark/` contains versioned tasks, schemas, protocols and evidence; `data/` contains source inventories and the operative rights ledger.
+- `tests/` contains deterministic, adversarial and integration tests; `scripts/` provides validation and release commands.
+- `conductor/` records active specifications, plans, acceptance criteria and derived status views.
+- `docs/` explains methods and operations; `.github/` contains community files and automated checks.
+
+## Setup and verification
+
+Follow `docs/getting-started.md` for native prerequisites and the locked Python
+environment. Initialize the pinned Conductor submodule before validation. Run
+focused tests for the changed behaviour, then `bash scripts/harness.sh` before
+claiming implementation completion. Record skipped or unavailable tools explicitly.
+Never weaken a gate to turn missing evidence into a pass.
+
+After changing track metadata, check the generated views with
+`python scripts/generate_issue_manifest.py --check` and
+`python scripts/generate_conductor_docs.py --check`. Review `.github/workflows/`
+for actual hosted results; a local pass does not establish receiving-main status.
+
 ## Non-negotiable rules
 
 - Keep the canonical benchmark contracts deterministic and content-addressed.

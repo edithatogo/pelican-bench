@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -60,7 +61,26 @@ def test_run_benchmark(tmp_path: Path, heritage, valid_svg: str, monkeypatch):
     assert (tmp_path / "run/evaluations.jsonl").exists()
     assert (tmp_path / "run/prov.jsonld").exists()
     assert (tmp_path / "run/ro-crate-metadata.json").exists()
+    crate = read_json(tmp_path / "run/ro-crate-metadata.json")
+    entities = {entity["@id"]: entity for entity in crate["@graph"]}
+    dataset = entities["./"]
+    assert {"name", "description", "datePublished", "license"} <= dataset.keys()
+    assert result.manifest.model_id in dataset["description"]
+    assert dataset["datePublished"] == result.manifest.created_at
+    # Do not silently extend the software licence to third-party outputs.
+    terms = entities[dataset["license"]["@id"]]
+    assert terms["@type"] == "CreativeWork"
+    assert "No blanket redistribution licence" in terms["description"]
+    assert "rights-ledger decision" in terms["description"]
+    assert all("license" not in entities[item["@id"]] for item in dataset["hasPart"])
     assert (tmp_path / "run/reproduce.sh").exists()
+    verified = subprocess.run(
+        ["bash", str(tmp_path / "run/reproduce.sh")],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert verified.stdout.strip() == f"verified {result.manifest.run_id}"
     assert any((tmp_path / "run/renders").glob("*.png"))
 
 

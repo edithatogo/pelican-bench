@@ -1,0 +1,26 @@
+title: "[Announcement] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share public project updates with their supporting evidence. Keep credentials,
+        participant information, sealed tasks and rights-restricted material out of discussions.
+  - type: textarea
+    id: announcement
+    attributes:
+      label: What changed
+      description: Identify the affected release, commit or research work package and the change that matters to users.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and remaining limits
+      description: Link completed checks or public results. State whether the evidence is a fixture, a prospective study or an independent reproduction, and which acceptance gates remain open.
+    validations:
+      required: true
+  - type: textarea
+    id: next_steps
+    attributes:
+      label: What readers need to do
+      description: Describe any installation, compatibility or migration steps, or say that no action is needed.

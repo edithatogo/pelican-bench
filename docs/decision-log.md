@@ -1075,3 +1075,55 @@ by this engineering work. The strict archive validator remains in force.
 **Evidence:** the separately versioned T09 plans and advisory receipts,
 `docs/source-mutation-campaign.md`, `docs/t19-reference-verification.md`, and
 `benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json`.
+
+## D054 — Adopt community, security and FAIR standards with observed evidence
+
+**Date:** 15 December 2026. **Status:** implementation and receiving validation
+under the owner's homepage and broader repository-standards request.
+
+Use the existing repository-owned harness, scientific contracts and protected
+merge checks. Apply the estate profile at `157e0692` where it adds missing
+capability: usable onboarding, complete community guidance, discovery metadata,
+licence/citation clarity, continuous assurance and provisional FAIR assessment.
+Keep the separately commissioned maintenance source lock intact.
+
+Restore the full text of the already selected Apache-2.0 licence and retain
+copyright in NOTICE. This is not a new licence grant for historical or generated
+material. The data card must reflect the previously approved exact six MIT SVGs;
+RO-Crate uses an explicit contextual rights statement for mixed run contents.
+Remove the unsupported citation date and paper reference. Keep the observed
+package/tag version discrepancy visible until a reviewed migration resolves it.
+
+Run ALint without command spawning and verify official archive digests. Require
+the complete expected rule identities, severities and analysis results, rather
+than accepting an empty report or a successful process exit. RepoHealth remains
+advisory; its skipped checks are not successes. The 17-control community bootstrap
+inspection and the seven-control native hosted gate have different scopes.
+
+Isolate Scorecard publication from repository execution, reduce job permissions
+and separate release build validation from privileged publication. Bind the
+release handoff to source and artifact identity, and reject inconsistent version
+metadata. A configured attestation action does not establish a SLSA level or a
+verified release. Preserve existing zero-review protection and scientific gates.
+
+The FAIR request authorizes an explicit central registry opt-in, not an accepted
+assessment. The public checker has mutable internal runtime dependencies, no
+commit input and a badge-sensitive exit status; retain those limits and actual
+execution status. ARDC answers, FAIR4RS mapping, hosted observations, archival
+identifiers and owner acceptance require their own evidence.
+
+Inspect hosted settings independently of repository files. GitHub's private
+reporting, scanning and push protection are active; issue and PR creation are
+restricted to collaborators, so public support guidance uses Q&A. Hosted
+Dependabot security updates are also enabled despite the intended Renovate-only
+PR policy. Preserve protection while verifying and reconciling writer ownership.
+
+The CodeQL weak-sensitive-hashing alert was independently traced to environment
+variable names and configuration content, not actual credentials. Existing
+credential-retention tests and an isolated token-rotation check passed. Dismiss
+only that observed false positive with the reasoning recorded on the alert;
+retain the query and SHA-256 content-addressing contract.
+
+**Evidence:** [standards applicability and acceptance matrix](repository-standards.md),
+[FAIR assessment](fair-software.md), `docs/evidence/`, the independently verified
+fixture comparison and the final source's local and hosted validation records.

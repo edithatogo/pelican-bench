@@ -1,0 +1,82 @@
+{
+  "alert_number": 1,
+  "alert_url": "https://github.com/edithatogo/pelican-bench/security/code-scanning/1",
+  "analyzed_commit": "d7f128830a7f5c89248ce22fcb6e300b773ed187",
+  "assessment_kind": "source review and existing regression tests",
+  "classification": "false_positive",
+  "conclusion": "The observed paths hash credential environment-variable names as configuration identities. They do not hash the values of configured credentials for password storage or verification.",
+  "flows": [
+    {
+      "finding": "api_key_environment is a variable name; credential availability is checked later and its returned value is discarded.",
+      "sink": "content_hash(settings) at line 415",
+      "source": "src/pelicanbench/cli.py:361",
+      "through": "settings at lines 402-413"
+    },
+    {
+      "finding": "The environment name is retained. Reading its value yields only a boolean presence flag.",
+      "sink": "configuration, scope and report content hashes",
+      "source": "src/pelicanbench/qualification_readiness.py:617",
+      "through": "settings, scope and report"
+    },
+    {
+      "finding": "The configured credential is used for transport and redaction. The reviewed adapter returns redacted values; retention checks for residual plain or JSON-escaped token before hashing.",
+      "sink": "runner output/raw-response hashes and response-retention hashes",
+      "source": "src/pelicanbench/adapters.py:368",
+      "through": "Authorization header; recursive response and error redaction"
+    }
+  ],
+  "hash_algorithm_changed": false,
+  "limits": [
+    "The review covers alert 1 at the recorded commit and its environment-name data flows.",
+    "It is not an attestation that arbitrary custom adapters or arbitrary encoded provider output cannot contain secrets.",
+    "CodeQL was not rerun locally. The alert identity and dismissal were observed through the parent GitHub browser session."
+  ],
+  "primary_rule_documentation": "https://codeql.github.com/codeql-query-help/python/py-weak-sensitive-data-hashing/",
+  "query_suppression_added": false,
+  "remote_action": {
+    "evidence_source": "parent-observed GitHub UI; not independently read through the API",
+    "explanatory_comment_test_count": 124,
+    "performed_by": "parent agent using the existing authenticated GitHub session",
+    "read_back": [
+      "Reopen alert",
+      "Dismissed",
+      "false positive"
+    ],
+    "reason": "false positive",
+    "state": "dismissed"
+  },
+  "repository": "edithatogo/pelican-bench",
+  "reviewed_on": "2026-12-15",
+  "reviewed_source_files": {
+    "src/pelicanbench/adapters.py": "sha256:5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+    "src/pelicanbench/cli.py": "sha256:d0444e7c8525e370573bad0f67b15160801925a4c8eaa5b0cab3af784ca77030",
+    "src/pelicanbench/io.py": "sha256:39b1f7c0dad9765ba2b51c0f0253ff98008c3283e1e141c5e2f28a76c4ae6014",
+    "src/pelicanbench/qualification_readiness.py": "sha256:22e14866e57f62756252a0832d73a689ab8d519dea0e343a12186acd7ffc938f",
+    "src/pelicanbench/response_retention.py": "sha256:a66a2c4661998e85c3d04c030ef2d1cc914423a5035e6cb415cd42bd3b57d4b9",
+    "src/pelicanbench/runner.py": "sha256:3dee4af1143486d5cf49e6158ff719743c38fea6672d1d3d231713ed508d1c27"
+  },
+  "reviewed_sources_match_analyzed_commit": true,
+  "rule_id": "py/weak-sensitive-data-hashing",
+  "schema_version": 1,
+  "sink": {
+    "line": 22,
+    "path": "src/pelicanbench/io.py"
+  },
+  "test_files": {
+    "tests/e2e/test_review_workflows_cli.py": "sha256:5a7834d6458c922daf2eb6ca5ce10ceb91396990aae27bde120fa852845f3325",
+    "tests/integration/test_provider_secret_retention.py": "sha256:b6b8716ad7f04b3c7a40306b3ab0c30f12d40e30d6d6f061524d3361dd766608",
+    "tests/integration/test_response_retention.py": "sha256:fc7931b06fac67770f95457bdbdf4b961f3d2374f072505d2251ddbf719ad9be",
+    "tests/test_io_models.py": "sha256:e54f940ab336181c16b479b5053f667e4fee61c0f278ac9b1e57c83790472c16",
+    "tests/unit/test_adapter_mocking.py": "sha256:66759da3f019435a3f12c5c00670dbe2cd22989665a5bca43d6bbfbcbfbeecde",
+    "tests/unit/test_qualification_actions.py": "sha256:c2ac5e0a7cee0431c81d6d70a3e142c3156616fdaec42f1d7ee5f4600b2af4c4",
+    "tests/unit/test_qualification_readiness.py": "sha256:c716772c8ec5ce6a46ccaac7b618aec0e0b7c8cc1593473fcd6f199c64d20b0d"
+  },
+  "validation": {
+    "existing_cli_e2e_tests_passed": 1,
+    "existing_unit_and_integration_tests_passed": 123,
+    "local_log": "/home/agent/tmp/pelican-codeql-review-d339addda7e3/test-results.txt",
+    "model_requests": 0,
+    "synthetic_token_rotation_check": "passed",
+    "token_rotation_preserves_configuration_hash": true
+  }
+}

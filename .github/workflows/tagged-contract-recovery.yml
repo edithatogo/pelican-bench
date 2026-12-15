@@ -27,6 +27,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: tagged-contract-recovery-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   recover:
     name: Tagged contracts (${{ matrix.os }})

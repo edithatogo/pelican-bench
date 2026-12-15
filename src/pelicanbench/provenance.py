@@ -113,6 +113,12 @@ def build_ro_crate(manifest: RunManifest, *, root_name: str = "PelicanBench run"
             "@id": "./",
             "@type": "Dataset",
             "name": root_name,
+            "description": (
+                f"Reproducibility bundle for benchmark {manifest.benchmark_release}, "
+                f"model {manifest.model_id} at revision {manifest.model_revision}. "
+                "The run manifest records artifact hashes and execution conditions."
+            ),
+            "license": {"@id": "#per-artifact-rights"},
             "datePublished": manifest.created_at,
             "identifier": manifest.run_id,
             "version": manifest.benchmark_release,
@@ -120,6 +126,19 @@ def build_ro_crate(manifest: RunManifest, *, root_name: str = "PelicanBench run"
                 {"@id": "run-manifest.json"},
                 *({"@id": artifact.path} for artifact in manifest.artifacts),
             ],
+        },
+        {
+            "@id": "#per-artifact-rights",
+            "@type": "CreativeWork",
+            "name": "Per-artifact rights and redistribution conditions",
+            "description": (
+                "No blanket redistribution licence is assigned to this mixed-content run. "
+                "Project-original software follows Apache-2.0; each task, source asset and "
+                "generated output retains its applicable licence, provider terms and "
+                "rights-ledger decision. Missing or unresolved rights do not authorize "
+                "redistribution."
+            ),
+            "url": "https://github.com/edithatogo/pelican-bench/blob/main/docs/rights-and-ethics.md",
         },
         {
             "@id": "run-manifest.json",
@@ -163,7 +182,7 @@ def reproduction_script(manifest: RunManifest) -> str:
             "    digest = 'sha256:' + hashlib.sha256(path.read_bytes()).hexdigest()",
             "    if digest != artifact['sha256']:",
             '        raise SystemExit(f"hash mismatch: {path}")',
-            f"print('verified {manifest.run_id}')",
+            "print('verified ' + manifest['run_id'])",
             "PY",
             "",
         )

@@ -8,3 +8,5 @@
 *.mojo text eol=lf
 # Preserve acquired candidate bytes, including original CRLF, for upstream hashes.
 data/candidates/licensed-history/*.svg -text -diff
+# Keep captured validation logs byte-exact for their recorded SHA-256 receipts.
+docs/evidence/*.log -text -diff

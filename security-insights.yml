@@ -1,0 +1,106 @@
+header:
+  schema-version: 2.2.0
+  last-updated: '2026-12-15'
+  last-reviewed: '2026-12-15'
+  url: https://raw.githubusercontent.com/edithatogo/pelican-bench/main/security-insights.yml
+  comment: |
+    This self-reported snapshot describes PelicanBench's public research alpha.
+    Schema validation establishes document structure, not security effectiveness
+    or independent certification. Review the source revision and linked evidence
+    before relying on a claim. Project-original code and documentation use
+    Apache-2.0; third-party material, datasets and generated outputs retain the
+    terms and restrictions recorded in NOTICE and the per-artifact rights ledger.
+
+project:
+  name: PelicanBench
+  homepage: https://github.com/edithatogo/pelican-bench
+  roadmap: https://github.com/edithatogo/pelican-bench/blob/main/conductor/status.md
+  administrators:
+    - name: Dylan Mordaunt
+      primary: true
+      social: https://github.com/edithatogo
+  repositories:
+    - name: pelican-bench
+      url: https://github.com/edithatogo/pelican-bench
+      comment: |
+        Research software for reproducible evaluation of compositional visual
+        generation, SVG integrity and tool-using drawing systems. Engineering
+        fixtures do not establish model-ranking validity or human calibration.
+  vulnerability-reporting:
+    reports-accepted: true
+    bug-bounty-available: false
+    policy: https://github.com/edithatogo/pelican-bench/blob/main/SECURITY.md
+    comment: |
+      Private vulnerability reporting was observed enabled on 2026-12-15.
+      Submit reports through
+      https://github.com/edithatogo/pelican-bench/security/advisories/new.
+      The security policy describes supported development versions, the
+      seven-calendar-day acknowledgement target and the fallback contact route.
+      Do not include credentials, personal data, sealed tasks or active exploits
+      in public discussions. No bug bounty is offered.
+    in-scope:
+      - Vulnerabilities in the maintained PelicanBench source and execution paths.
+      - Unsafe SVG processing, resource exhaustion and external-resource access.
+      - Repository supply-chain, privacy and sealed-task disclosure concerns.
+  documentation:
+    design: https://github.com/edithatogo/pelican-bench/blob/main/conductor/index.md
+    detailed-guide: https://github.com/edithatogo/pelican-bench/blob/main/docs/programme-overview.md
+    quickstart-guide: https://github.com/edithatogo/pelican-bench/blob/main/docs/getting-started.md
+    code-of-conduct: https://github.com/edithatogo/pelican-bench/blob/main/CODE_OF_CONDUCT.md
+    release-process: https://github.com/edithatogo/pelican-bench/blob/main/docs/release-policy.md
+    support-policy: https://github.com/edithatogo/pelican-bench/blob/main/SUPPORT.md
+
+repository:
+  url: https://github.com/edithatogo/pelican-bench
+  status: WIP
+  accepts-change-request: true
+  accepts-automated-change-request: true
+  bug-fixes-only: false
+  no-third-party-packages: false
+  core-team:
+    - name: Dylan Mordaunt
+      primary: true
+      social: https://github.com/edithatogo
+  license:
+    url: https://github.com/edithatogo/pelican-bench/blob/main/LICENSE
+    expression: Apache-2.0
+  documentation:
+    contributing-guide: https://github.com/edithatogo/pelican-bench/blob/main/CONTRIBUTING.md
+    dependency-management-policy: https://github.com/edithatogo/pelican-bench/blob/main/docs/repository-maintenance.md
+    governance: https://github.com/edithatogo/pelican-bench/blob/main/GOVERNANCE.md
+    review-policy: https://github.com/edithatogo/pelican-bench/blob/main/docs/repository-maintenance.md
+    security-policy: https://github.com/edithatogo/pelican-bench/blob/main/SECURITY.md
+  security:
+    assessments:
+      self:
+        name: Research-alpha repository security posture
+        date: '2026-12-15'
+        evidence: https://github.com/edithatogo/pelican-bench/blob/main/docs/repository-standards.md
+        comment: |
+          Browser inspection on 2026-12-15 confirmed private vulnerability
+          reporting, dependency graph and submission, Dependabot alerts and
+          security updates (including grouped updates), CodeQL default setup,
+          secret scanning and push protection enabled. These are observations
+          of configuration. They do not assert a clean finding inventory or
+          prove that every configured check has run successfully.
+
+          Change requests, including authorized automation, are accepted within
+          the contributor access policy. Issue and pull-request creation are
+          currently restricted to collaborators. Outside contributors can ask
+          questions or propose changes through the public Q&A category:
+          https://github.com/edithatogo/pelican-bench/discussions/categories/q-a.
+          Governance retains human authority for benchmark promotion and rights
+          decisions; automated agents may propose ordinary engineering changes.
+
+          The SVG fixture renderer runs in process. Untrusted artifacts require
+          the restricted execution profile documented in SECURITY.md; installing
+          the package does not provide a sandbox. Source checks and deterministic
+          fixtures are implementation evidence, not empirical model validation.
+
+          The repository standards review records remaining work on dependency
+          update ownership, release identity and release supply-chain evidence.
+          New Scorecard, dependency-review and repository-health workflow
+          configurations require actual receiving-revision CI results. No
+          OpenSSF badge, independent security assessment or SLSA level is claimed.
+          Source tags exist, but no published GitHub release or verified release
+          attestation was observed for this snapshot; no release block is asserted.

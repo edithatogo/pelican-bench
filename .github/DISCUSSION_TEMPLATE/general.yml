@@ -1,0 +1,22 @@
+title: "[Discussion] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this category for public questions about the project and its research direction.
+        Keep credentials, participant information, sealed tasks and rights-restricted material private.
+        Report vulnerabilities through the private route in SECURITY.md.
+  - type: textarea
+    id: topic
+    attributes:
+      label: Topic and context
+      description: Explain the question, the affected part of PelicanBench and why it matters.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: What decision, explanation or collaboration would help? Include relevant public links and uncertainties.
+    validations:
+      required: true

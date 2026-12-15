@@ -1,0 +1,29 @@
+name: Feature or research proposal
+description: Propose a capability, integration or study-design improvement
+title: "[Proposal] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and intended users
+      description: Explain the need and link relevant existing issues or Conductor tracks.
+    validations: {required: true}
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour and alternatives
+      description: Describe a bounded change and why existing capabilities do not meet the need.
+    validations: {required: true}
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance evidence
+      description: What observable test, artifact or result would show the change works?
+    validations: {required: true}
+  - type: textarea
+    id: research_constraints
+    attributes:
+      label: Research, rights and runtime implications
+      description: Note any scoring/compatibility change, data permission, participant involvement, new service or execution cost. Say if none or unknown.
+    validations: {required: true}
