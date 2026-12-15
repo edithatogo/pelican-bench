@@ -93,7 +93,7 @@ jobs:
           docker exec --user 1000:1000 pelicanbench-openenv-qualification \
             /opt/openenv-venv/bin/python -B /app/hf/openenv/verify_container.py \
             --output /tmp/container-qualification.json
-      - name: Retain container evidence and remove the local test container
+      - name: Retain container evidence
         if: always()
         run: |
           if docker container inspect pelicanbench-openenv-qualification > /dev/null 2>&1; then
@@ -101,10 +101,37 @@ jobs:
               > artifacts/openenv-transport/container-server.log 2>&1
             docker inspect --format '{{json .HostConfig}}' pelicanbench-openenv-qualification \
               > artifacts/openenv-transport/container-isolation.json
-            if docker exec pelicanbench-openenv-qualification test -f /tmp/container-qualification.json; then
-              docker cp pelicanbench-openenv-qualification:/tmp/container-qualification.json \
-                artifacts/openenv-transport/container-qualification.json
-            fi
+            docker exec --user 1000:1000 pelicanbench-openenv-qualification \
+              /opt/openenv-venv/bin/python -B -c '
+          import json, os, stat, sys
+          descriptor = os.open(
+              "/tmp/container-qualification.json", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+          )
+          with os.fdopen(descriptor, "rb") as stream:
+              before = os.fstat(stream.fileno())
+              if not stat.S_ISREG(before.st_mode):
+                  raise ValueError("container receipt must be a regular file")
+              if not 0 < before.st_size <= 1024 * 1024:
+                  raise ValueError("container receipt exceeds its byte bound")
+              payload = stream.read(1024 * 1024)
+              after = os.fstat(stream.fileno())
+              if (len(payload) != before.st_size or after.st_size != before.st_size
+                  or after.st_mtime_ns != before.st_mtime_ns):
+                  raise ValueError("container receipt changed while reading")
+          report = json.loads(payload)
+          if (not isinstance(report, dict)
+              or report.get("schema_version") != "openenv-container-qualification-v1"
+              or type(report.get("passed")) is not bool):
+              raise ValueError("container receipt has an invalid schema")
+          sys.stdout.buffer.write(payload)
+          ' > artifacts/openenv-transport/container-qualification.json.tmp
+            mv artifacts/openenv-transport/container-qualification.json.tmp \
+              artifacts/openenv-transport/container-qualification.json
+          fi
+      - name: Remove the local test container
+        if: always()
+        run: |
+          if docker container inspect pelicanbench-openenv-qualification > /dev/null 2>&1; then
             docker rm --force pelicanbench-openenv-qualification
           fi
       - name: Retain success and failure evidence

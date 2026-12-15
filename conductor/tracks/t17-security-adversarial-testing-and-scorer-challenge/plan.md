@@ -76,7 +76,7 @@ injection adjudication and external submissions remain open.
 - [x] Fix independently reproduced descendant leakage after timeout when the
   process-group leader had already exited. A real-process regression verifies
   cleanup, alongside image-binding, output-cap and error-path contracts.
-- [~] Receive the dedicated native Actions lane and consolidated harness.
+- [x] Receive the dedicated native Actions lane and consolidated harness. Actions run `49475693786` and repeat run `49476763167` passed 23 focused tests and all three original controls with Tesseract 5.3.4. The complete corrective local harness passed 1,695 tests, with two explicit optional skips. This closes bounded advisory execution only; false-positive discrimination and human adjudication remain open.
 - [!] Qualify attack discrimination and human adjudication before closing
   T17-P2-W03. Advisory negatives and failures never grant judge eligibility.
 

@@ -40,8 +40,8 @@ remain outstanding; the report is E2 descriptive evidence.
 
 **Phase state:** `partial`
 
-- [~] Task: Meet stable performance, fuzzing, security and supply-chain budgets. Bounded observation streams, unique identities, finite summaries and UTC ordering are tested in `tests/edge/test_longitudinal_integrity.py`. `tests/contract/test_longitudinal_scaling.py` preserves the prior finite-input formula. Final review and full harness remain required.
-- [~] Task: Complete bridge, migration and deprecation policy. `docs/longitudinal-image-analysis.md` records timestamp semantics, index-slope limitations, immutable reports and paired reanalysis for future substantive changes. No frozen scorer or dataset was rewritten.
+- [x] Task: Meet the bounded component performance, fuzzing, security and supply-chain budgets at E2. Bounded observation streams, unique identities, finite summaries and UTC ordering are tested in `tests/edge/test_longitudinal_integrity.py`. `tests/contract/test_longitudinal_scaling.py` preserves the prior finite-input formula. Separate engineering reviews and the complete local harness passed; see `receiving-correction-review.json`.
+- [x] Task: Complete bridge, migration and deprecation policy. `docs/longitudinal-image-analysis.md` records timestamp semantics, index-slope limitations, immutable reports and paired reanalysis for future substantive changes. No frozen scorer or dataset was rewritten.
 - [~] Task: Validate operational ownership, incident response and archival. The same document reuses the source-rights incident process; the rights auditor validates any future raw candidate against a recorded redistributable decision and exact inventory. `scripts/analyse_licensed_history.py` refuses the current metadata-only inventory. Independent candidate admission and an empirical operations run remain outstanding.
 - [ ] Task: Phase verification and stable-release checkpoint.
 

@@ -78,7 +78,7 @@ test and repository checks do not establish that publication decisions are compl
 
 - [x] Verify repository-standards #437 is merged; advance the provider pin to received main `18cb345a12664b9564e7c86f9b6e08ab31f8c234`, including later policy/tool updates. This supersedes the candidate-only reception requirement above.
 - [~] Integrate existing PR #197 with the approved review remediation and run current consumer checks.
-- [ ] Run the external preparation tools on the actual reviewed manuscript; retain the separate publication and scientific decisions.
+- [x] Run the external preparation tools on the actual reviewed manuscript; retain the separate publication and scientific decisions. Actual SourceRight, Authentext and hosted central-provider execution are retained in the later P2 checkpoint below.
 
 ## T00–T20 completion and review — 15 December 2026
 

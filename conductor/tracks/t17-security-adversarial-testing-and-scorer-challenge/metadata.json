@@ -25,7 +25,9 @@
     ".github/workflows/rendered-text-audit.yml",
     "docs/rendered-text-advisory.md",
     "benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-controls.json",
-    "benchmark/evidence/track-completion-2026-12-15/mutation-local-interrupted.json"
+    "benchmark/evidence/track-completion-2026-12-15/mutation-local-interrupted.json",
+    "benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-hosted-receipt.json",
+    "benchmark/evidence/track-completion-2026-12-15/receiving-correction-review.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -52,5 +54,5 @@
   "title": "Security, adversarial testing and scorer challenge",
   "track_id": "T17",
   "type": "programme",
-  "updated_at": "2026-12-15T05:58:09.943291+00:00"
+  "updated_at": "2026-12-15T06:28:54.134073+00:00"
 }

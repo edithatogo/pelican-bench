@@ -138,3 +138,8 @@ from its current base to head. A later documentation-only push in the same
 infrastructure-changing PR therefore schedules a replacement full campaign if
 workflow concurrency cancels the preceding run. A green smoke-only run is never
 recorded as full mutation qualification.
+
+The selected e2e command-smoke helper explicitly gives its nested subprocess the
+canonical source path. Its integration and agent tests are also selected directly
+in the main native mutation process. The generated-code witness establishes that
+main-process boundary; it does not claim every nested subprocess imports mutants.

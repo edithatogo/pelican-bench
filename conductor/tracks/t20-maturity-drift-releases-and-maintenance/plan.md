@@ -25,7 +25,7 @@
 - [x] Task: Add independent, adversarial or property-oriented validation.
 - [x] Task: Measure uncertainty, repeatability and known limitations.
 - [x] Task: Add complete deterministic local release packaging and an aggregate QA receipt.
-- [ ] Task: Reproduce through the project harness and update evidence.
+- [x] Task: Reproduce through the project harness and update evidence. The corrective source passed the complete local harness; `benchmark/evidence/track-completion-2026-12-15/receiving-correction-review.json` binds its tree and log. Empirical and published-release acceptance remain separate.
 - [ ] Task: Phase verification and validated checkpoint.
 
 **Current limitation:** Drift and release contracts exist; multiple production releases are needed for operational validation.

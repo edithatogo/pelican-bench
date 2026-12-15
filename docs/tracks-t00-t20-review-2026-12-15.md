@@ -30,7 +30,7 @@ criteria. An agent code review does not establish independent human evidence.
 | T08 | Reject string/coerced public flags while preserving all valid committed task bytes. | Prospective multi-model execution and empirical item difficulty. |
 | T09 | Reject unreplicated or undefined reliability instead of assigning perfect reliability. Existing valid diagnostic formula is preserved. | Qualified final hierarchical analysis, empirical uncertainty/calibration and independent statistical reproduction. |
 | T10 | Execute the fixed nine-task CPU canary on public GitHub Actions with zero provider charge; independently reverify all nine outcome records. Seven complete SVG responses, four valid secure renders, three source-security rejects and two incomplete-SVG failures. Candidate qualification failed. | Qualification of the frozen model/judge panels and the prospective campaign. Retain r8 as the original negative result; disclose later instrumentation separately. |
-| T11 | Publish the development dataset and static explorer; verify all 13 files at immutable Hub commits against source `53efee37`. Implement and locally qualify the separate official OpenEnv SDK transport, exact audited dependency closure, isolation/expiry and explicit container export. | Actual container and live compute-Space qualification; connected personal account lacks required PRO eligibility. A production participant service/private store is separate. |
+| T11 | Publish the development dataset and static explorer; verify eight dataset files against source `53efee37` and the five repaired explorer files against source `f86eec47`. Qualify the separate official OpenEnv SDK transport locally and on Actions, retaining exact audited dependency closure, isolation/expiry and explicit container export. | The container verifier passed on Actions, but receipt export from its temporary mount failed. Corrected retention needs a fresh hosted result. Live compute-Space qualification remains open; the connected personal account lacks required PRO eligibility. A production participant service/private store is separate. |
 | T12 | Preserve protected checks, dependency locks, provenance contracts and full quality harness; reconcile actual issue IDs. Verify Entire v0.14.0 and refresh Codex hooks with actual status retained. | Current receiving CI, release attestations, Codex hook trust review and actual session provenance, and independent release verification. |
 | T13 | Reviewed and archived at its bounded E2 static-inspector scope. Repair deep JSON handling; pass full harness, browser performance, seeded mutations and offline restore. Publish repaired source `f86eec47` at immutable Hub revision `38870c9b`; verify all five managed files and live assets. | Human usability, prospective richer interfaces and sustained E5 operation are outside this technical closeout. Protected integration remains required. |
 | T14 | Preserve governed protocol and D044 frozen inputs; re-run existing integrity and synthetic storage/allocation contracts. | Actual human calibration, external challenge, witnessed recovery and the separately held promotion/release/publication/unblinding decisions. |
@@ -93,7 +93,8 @@ The official OpenEnv leaf passed eighteen SDK/export tests, seventeen core tests
 and seventeen real client/server checks, including actual session expiry and
 capacity recovery. Its original orjson audit remains retained alongside a clean
 107-package audited replacement closure. The prepared image is separate from the
-core runtime and still requires actual Actions execution; no OS-image audit or
+core runtime. Actions subsequently built the image and passed its default-server
+verifier, but receipt export failed; that run is incomplete. No OS-image audit or
 public Docker Space deployment is inferred.
 
 The shared optional-runtime guard uses only the standard library at import time.
@@ -157,6 +158,33 @@ from interrupted or storage-exhausted attempts. A fresh public-fixture renderer
 qualification reproduced both reference hashes and a zero-error Inkscape bridge;
 the historical T14 freeze is unchanged. The local full-mutation generation was
 interrupted and does not establish native campaign qualification.
+
+### Receiving corrections
+
+At source `c8003b8a199f41b10e239e22c3267154b2e41ebc`, the protected CI,
+security, privacy, publication and rendered-text workflows passed. Both detached
+Linux and macOS clones passed 1,689 tests with five capability skips and 92.06%
+combined coverage; their replay artifacts matched. Scene qualification passed on
+its second attempt after the first pinned Blender download returned HTTP 403.
+The unchanged download and checksum succeeded on retry. Privacy retained 25
+advisories and one previously reviewed nonidentifier; these are not zero findings.
+
+Two hosted defects remained. OpenEnv's actual default-server verifier passed, but
+`docker cp` could not export the receipt from its temporary filesystem mount.
+Retention now uses a bounded, schema-validated regular-file read as UID 1000;
+cleanup runs separately even if retention fails. The full native mutation
+campaign generated 4,266 records across all 14 modules, then failed before
+statistics because the audit excluded every source file beneath the absolute
+`artifacts` ancestor. Exclusions now apply relative to the project root; three
+regressions preserve all eight intended generated-directory exclusions.
+
+The corrective staged source tree passed the complete local harness: **1,695
+tests, two explicit optional skips, 92.16% combined coverage**, all eleven test
+groups, nine killed mutation sentinels and the lint/type gates. Two separate
+agent reviews found no remaining blocker in these corrections. The retained
+receipt identifies the tested tree and complete log; subsequent hosted OpenEnv,
+full mutation and final receiving results must be read from PR #211. Neither the
+failed nor interrupted full mutation attempts count as completed qualification.
 
 ## Archival rule
 

@@ -1,0 +1,68 @@
+{
+  "base_commit": "c8003b8a199f41b10e239e22c3267154b2e41ebc",
+  "harness": {
+    "combined_line_branch_coverage_percent": 92.16,
+    "command": "bash scripts/harness.sh",
+    "exit_code": 0,
+    "log": "benchmark/evidence/track-completion-2026-12-15/receiving-correction-harness.log",
+    "log_sha256": "66fe76ad1fdd16c7a90bc5639f5161e0e92e290ba71bdf02c6c71694144764ef",
+    "mutation_sentinels_killed": 9,
+    "mutation_sentinels_survived": 0,
+    "passed": true,
+    "public_api_type_completeness_percent": 93.8,
+    "taxonomy_groups": 11,
+    "tests_passed": 1695,
+    "tests_skipped": 2
+  },
+  "mutation_failure": {
+    "attempted_mutations": 0,
+    "configured_modules": 14,
+    "configured_targets_or_tests_removed": false,
+    "fix": "Apply exclusions relative to the selected project root, retaining all eight generated-directory exclusions.",
+    "generated_records": 4266,
+    "job_id": 152311172256,
+    "regression_cases": 3,
+    "root_cause": "Absolute checkout ancestor artifacts was treated as an excluded project directory.",
+    "run_id": 49476763238,
+    "statistics_completed": false
+  },
+  "openenv_retention_fix": "benchmark/evidence/track-completion-2026-12-15/openenv-container-retention-fix.json",
+  "pending_hosted_qualification": [
+    "Corrected optional OpenEnv container receipt retention",
+    "Full native mutation campaign",
+    "Protected checks on the final PR head",
+    "AMD010/r10 retained-response CPU canary"
+  ],
+  "recorded_at": "2026-12-15T06:28:54.134073+00:00",
+  "reports": {
+    "mutation-smoke": {
+      "passed": true,
+      "sha256": "b103af28abcce77eb552120ac3c2c6c34c13f872a643cc5e88f6b782c804a44b"
+    },
+    "prose-audit": {
+      "passed": true,
+      "sha256": "7f1fd4a569b21ac832c51614f5fd149248a42b585cff278ee438d5171f179224"
+    },
+    "quality-gate": {
+      "passed": true,
+      "sha256": "2bad7995d302ec5286cfb0f7c2526d0151997a2c2719d2f8b38c157e6a4d1d55"
+    },
+    "static-audit": {
+      "passed": true,
+      "sha256": "3b4d1a3f47bfe36e6d016256fafafd41bef95b19462fee5b2c12a9f3051c2147"
+    },
+    "test-taxonomy": {
+      "passed": true,
+      "sha256": "96978f7b0df4f309d831dcd7b177d6e86b30c4531c7ff94aa21a71165b3447d2"
+    }
+  },
+  "review": {
+    "blocking_findings": 0,
+    "independent_human_review_claimed": false,
+    "separate_agent_reviews": 2
+  },
+  "schema_version": "pelicanbench.receiving-correction-review.v1",
+  "scientific_or_publication_authority_changed": false,
+  "tested_staged_tree": "cd2ee64bb7ab698584cd0c029493856259bb8458",
+  "tree_scope": "Implementation and focused-review receipt, before this harness receipt and later status-document reconciliation."
+}

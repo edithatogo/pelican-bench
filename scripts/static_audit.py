@@ -108,7 +108,7 @@ def _iter_files(root: Path) -> Iterable[Path]:
         if not base.exists():
             continue
         for path in sorted(base.rglob("*")):
-            if path.is_file() and not (set(path.parts) & EXCLUDED_PARTS):
+            if path.is_file() and not (set(path.relative_to(root).parts) & EXCLUDED_PARTS):
                 yield path
     for name in (
         "pyproject.toml",
