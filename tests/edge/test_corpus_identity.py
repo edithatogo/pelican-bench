@@ -32,8 +32,8 @@ identifiers = itemgetter("annotation_id", "idea_id")
     ],
 )
 def test_distinct_documents_and_revisions_cannot_share_annotation_or_idea_identity(changes):
-    original = annotate_document(record())
-    different = annotate_document(record(**changes))
+    original = annotate_document(record(), pipeline_version="0.2.0")
+    different = annotate_document(record(**changes), pipeline_version="0.2.0")
     assert original["categories"] == different["categories"] == ["anatomy"]
     assert original["relations"] == different["relations"] == []
     assert all(
@@ -45,9 +45,11 @@ def test_distinct_documents_and_revisions_cannot_share_annotation_or_idea_identi
 
 def test_identity_replay_ignores_capture_clock_and_unrelated_bibliographic_fields(monkeypatch):
     monkeypatch.setattr("pelicanbench.corpus.utc_now_iso", lambda: "2026-12-15T10:00:00Z")
-    first = annotate_document(record(title="Original title"))
+    first = annotate_document(record(title="Original title"), pipeline_version="0.2.0")
     monkeypatch.setattr("pelicanbench.corpus.utc_now_iso", lambda: "2026-12-16T10:00:00Z")
-    replay = annotate_document(record(title="Corrected title", date="2026-12-16"))
+    replay = annotate_document(
+        record(title="Corrected title", date="2026-12-16"), pipeline_version="0.2.0"
+    )
     assert identifiers(first) == identifiers(replay)
     assert first["created_at"] != replay["created_at"]
     assert first["record_id"] == "document-a"
@@ -58,9 +60,11 @@ def test_identity_replay_ignores_capture_clock_and_unrelated_bibliographic_field
 def test_missing_record_id_uses_explicit_content_identity_without_claiming_a_publication():
     first_input = record()
     first_input.pop("record_id")
-    first = annotate_document(first_input)
-    replay = annotate_document(first_input)
-    other = annotate_document(first_input | {"text": "The pelican foot is short."})
+    first = annotate_document(first_input, pipeline_version="0.2.0")
+    replay = annotate_document(first_input, pipeline_version="0.2.0")
+    other = annotate_document(
+        first_input | {"text": "The pelican foot is short."}, pipeline_version="0.2.0"
+    )
     assert identifiers(first) == identifiers(replay)
     assert all(
         left != right for left, right in zip(identifiers(first), identifiers(other), strict=True)
@@ -73,13 +77,13 @@ def test_missing_record_id_uses_explicit_content_identity_without_claiming_a_pub
 @pytest.mark.parametrize("value", [None, "", "   ", 123, ["document"]])
 def test_supplied_identity_must_be_a_nonempty_string(field, value):
     with pytest.raises(ValueError, match=field):
-        annotate_document(record(**{field: value}))
+        annotate_document(record(**{field: value}), pipeline_version="0.2.0")
 
 
 @pytest.mark.parametrize("value", [None, 123, ["text"]])
 def test_text_is_not_silently_coerced_into_a_new_content_identity(value):
     with pytest.raises(ValueError, match="text"):
-        annotate_document(record(text=value))
+        annotate_document(record(text=value), pipeline_version="0.2.0")
 
 
 @pytest.mark.parametrize("version", ["", "0.0.0", "0.3.0", "future"])
@@ -94,7 +98,7 @@ def test_legacy_replay_and_identity_bridge_preserve_existing_fixture_semantics(
     monkeypatch.setattr("pelicanbench.corpus.utc_now_iso", lambda: "2026-12-15T10:00:00Z")
     records = read_jsonl(root / "data/fixtures/corpus.jsonl")
     legacy = [annotate_document(item, pipeline_version="0.1.0") for item in records]
-    current = [annotate_document(item) for item in records]
+    current = [annotate_document(item, pipeline_version="0.2.0") for item in records]
     # Frozen IDs observed from the original implementation before this repair.
     assert [identifiers(item) for item in legacy] == [
         ("ann:fixture-001", "idea:54fe1907c72d"),
@@ -115,7 +119,15 @@ def test_legacy_replay_and_identity_bridge_preserve_existing_fixture_semantics(
 
 
 def test_legacy_identity_mapping_is_explicitly_many_to_one_for_colliding_old_documents():
-    left = annotate_document(record())
-    right = annotate_document(record(record_id="document-b", text="The pelican foot is short."))
+    left = annotate_document(record(), pipeline_version="0.2.0")
+    right = annotate_document(
+        record(record_id="document-b", text="The pelican foot is short."), pipeline_version="0.2.0"
+    )
     assert identifiers(left) != identifiers(right)
     assert left["legacy_ids"] == right["legacy_ids"]
+
+
+def test_default_api_preserves_frozen_cli_legacy_output(root: Path, monkeypatch):
+    monkeypatch.setattr("pelicanbench.corpus.utc_now_iso", lambda: "2026-12-15T10:00:00Z")
+    for item in read_jsonl(root / "data/fixtures/corpus.jsonl"):
+        assert annotate_document(item) == annotate_document(item, pipeline_version="0.1.0")

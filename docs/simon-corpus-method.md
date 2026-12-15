@@ -65,13 +65,19 @@ source and extracted labels. Do not join new study rows on those legacy identifi
 The category, entity and relation extraction semantics remain unchanged.
 
 ```bash
-# Default: version 0.2.0 document identities.
-pelicanbench analyse-corpus --source permitted-documents.jsonl --output annotations.jsonl
+# Separate corpus command: version 0.2.0 document identities by default.
+python -m pelicanbench.corpus_cli annotate-corpus \
+  --source permitted-documents.jsonl --output annotations.jsonl
 
 # Explicit historical replay, preserving the old output shape and IDs.
-pelicanbench analyse-corpus --source permitted-documents.jsonl \
+python -m pelicanbench.corpus_cli annotate-corpus --source permitted-documents.jsonl \
   --output annotations-legacy.jsonl --pipeline-version 0.1.0
 ```
+
+The frozen `pelicanbench analyse-corpus` command and the unversioned Python API
+retain the original 0.1.0 behavior. Version selection belongs to the separate
+corpus module above. This keeps the protocol-bound benchmark CLI bytes and
+behavior unchanged; the protocol lock is not regenerated for the corpus repair.
 
 Keep source permissions and the human review requirements below in force. An
 identity repair does not validate extraction accuracy or idea coverage.

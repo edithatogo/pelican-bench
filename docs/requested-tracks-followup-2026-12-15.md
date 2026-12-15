@@ -19,7 +19,7 @@ See [the preflight receipt](../benchmark/evidence/requested-track-followup-2026-
 | --- | --- | --- |
 | T02 | Add read-only Ubuntu/macOS tagged-source recovery and comparison against the exact retained receipt. | A configured workflow is not a hosted result. A successful source replay does not establish an actual published-package recovery or operational appointment. |
 | T03 | Prepare unchanged JSON-LD exports, a resolver registration template, manifest and 108 local identifier traces. | The namespace remains unregistered. The target is deliberately unresolved until licence/version/hosting review; no Apache or live-resolver claim follows. |
-| T04 | Repair annotation and idea identity collisions across documents and revisions. Default pipeline 0.2.0 records source/document/content identity; 0.1.0 remains available for exact replay. | Extraction labels and canonical fixtures remain unchanged. Machine proposals do not establish human-reviewed commentary coverage. |
+| T04 | Repair annotation and idea identity collisions across documents and revisions. The separate corpus CLI defaults to pipeline 0.2.0 with source/document/content identity; 0.1.0 remains available for exact replay. | Extraction labels, the original CLI and canonical fixtures remain unchanged. Machine proposals do not establish human-reviewed commentary coverage. |
 | T05 | Accept the steward-approved six-SVG MIT source decision, verify all acquired bytes, bind permission to the exact inventory and rerun descriptive analysis. | Source permission is now recorded. Empirical admission and actual generation/model provenance remain open. |
 | T11/T18 | Add a separately versioned, dependency-free HTTP adapter and browser interface over the existing collection service, restricted to explicit synthetic loopback use. | Public hosting, production identity/recovery/private storage, real participant collection and accessibility co-design remain separate acceptance requirements. |
 
@@ -33,13 +33,20 @@ the historical ID mapping. That mapping is explicitly many-to-one when the old
 identifiers collided. A content-derived fallback does not prove independent
 publication identity.
 
-The legacy CLI switch reproduces the original full output for all three canonical
+The separate `python -m pelicanbench.corpus_cli annotate-corpus` command defaults
+to 0.2.0 and offers `--pipeline-version 0.1.0` for exact historical replay. The frozen
+`pelicanbench analyse-corpus` command and unversioned Python API keep their original
+0.1.0 behavior. The original CLI bytes and protocol lock remain unchanged. The
+versioned command reproduces the original full output for all three canonical
 fixtures at a fixed clock; semantic summaries remain equal. Review also found that
-an empty input could bypass the new version check. Validation now occurs at the
-command boundary even when there are no input rows.
+an empty input could bypass version validation, which now occurs at the separate
+command boundary before reading any rows.
 
 See [the method and replay commands](simon-corpus-method.md) and
-[the regression/compatibility receipt](../benchmark/evidence/requested-track-followup-2026-12-15/t04-corpus-identity.json).
+[the original regression/compatibility receipt](../benchmark/evidence/requested-track-followup-2026-12-15/t04-corpus-identity.json).
+The later [CLI receiving-fix receipt](../benchmark/evidence/requested-track-followup-2026-12-15/t04-corpus-cli-receiving-fix.json)
+records restoration of all 61 frozen protocol file identities and the separate
+versioned entry point without rewriting the earlier receipt or protocol lock.
 
 ## Rights and archival decisions
 
@@ -101,6 +108,24 @@ removed. Disk-backed temporary storage and hosted CI provide subsequent full
 verification. One outdated publication test expected four source records after
 the approved fifth source was added. It now compares the exact exported source
 identities against the registry; all ten publication metadata tests pass.
+
+The third local attempt reached at least 63% before the workspace disconnected.
+Its final result and temporary log were unavailable after the runtime reset, so
+it is not counted as a pass. The hosted full run completed 1,987 passing tests and
+five explicit optional skips, with 92.29% combined coverage, but correctly failed
+the changed frozen CLI hash. The receiving correction restores all 61 locked
+inputs and moves version selection into the separate corpus module above.
+
+The receiving security audit also required explicit qualification checks in the
+two new scripts. All 43 original predicate expressions are retained in calls that
+raise on failure independently of assertion compilation settings. The local
+browser subprocess has two scoped review comments for its operator-selected
+interpreter and fixed argument list; no global scanner baseline is changed.
+The PR review's failed-image transition finding is addressed by clearing old
+response state before loading and enabling a new assignment only after its own
+media and empty fields are ready. Its regression is part of hosted Chromium
+qualification. See `initial-receiving-findings.json` and the follow-up review
+receipts in the evidence directory.
 
 The consolidated harness and receiving-CI results are recorded after execution.
 No normative score, ontology source, frozen study protocol or historical receipt

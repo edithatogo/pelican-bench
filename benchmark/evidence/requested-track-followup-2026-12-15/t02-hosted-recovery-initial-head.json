@@ -1,0 +1,50 @@
+{
+  "schema_version": "pelicanbench.hosted-tagged-recovery-observation.v1",
+  "repository": "edithatogo/pelican-bench",
+  "pull_request": 245,
+  "run_id": 49515817111,
+  "run_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49515817111",
+  "head_sha": "5bccb3d430fdd06511446d96f76d239de9e983e3",
+  "executed_merge_sha": "3caa3e0a515eb829f770b224969a4203a68629f1",
+  "executed_tree": "23f5bcbf78e7266c264d983ce4a878e1c6560c87",
+  "executed_tree_matches_head": true,
+  "conclusion": "success",
+  "completed_at": "2026-12-15T10:12:48Z",
+  "source_tag": "v0.6.0-alpha.1",
+  "source_commit": "9495e8b1890f48632c52ed732bd0fbe73ac300dd",
+  "reference_sha256": "0484b777a8ed0e71ce94b6df9c8fd37700809973fba82685c7432908357cf783",
+  "result": {
+    "identity_fields_compared": 13,
+    "files_verified": 19,
+    "schemas_validated": 16,
+    "records_accepted": 33,
+    "malformed_records_rejected": 33,
+    "evidence_level": "E2",
+    "independent_human_acceptance": false,
+    "published_release_package_recovered": false
+  },
+  "jobs": [
+    {
+      "job_id": 152442063590,
+      "os": "ubuntu-24.04",
+      "conclusion": "success",
+      "observed_receipt_sha256": "1f760564e14e4603234496152346514761c16545e6fa8cc06e46884d87003007",
+      "artifact_id": 16865419810,
+      "artifact_digest": "sha256:8520f7756a23bee47eb1cb5c85ba5bc509a1dcbab4e85358af4d609b03c9993e",
+      "artifact_size_bytes": 43170,
+      "uploaded_file_count": 24
+    },
+    {
+      "job_id": 152442064240,
+      "os": "macos-15",
+      "conclusion": "success",
+      "observed_receipt_sha256": "a9a50a563c02efd78f1544649f00782ee91439cd1acd00b9afdae27114d5edc1",
+      "artifact_id": 16867410097,
+      "artifact_digest": "sha256:80ebf842819ff448ad9925500cd359fb91905761bb345c36641789573e49deaa",
+      "artifact_size_bytes": 43168,
+      "uploaded_file_count": 24
+    }
+  ],
+  "review_scope": "Actual logs and comparison JSON read by an independent agent; all identity fields compared to the pinned reference. Artifact metadata and upload logs agree; ZIPs were not locally extracted.",
+  "requirements_waived": false
+}

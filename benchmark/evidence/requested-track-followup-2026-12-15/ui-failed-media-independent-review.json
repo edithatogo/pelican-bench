@@ -1,0 +1,90 @@
+{
+  "green": {
+    "exit_code": 0,
+    "results": [
+      {
+        "app_sha256": "sha256:7ac23bdca0285f340b1759f945126c4833d9daa92fa21508e80ee48052e56b3c",
+        "evidence_type": "actual app.js under synthetic DOM and HTTP responses; not a native browser",
+        "failure_boundary": {
+          "assignment_hidden": true,
+          "first_submission_count": 1,
+          "remaining_fields": 0,
+          "remaining_images": 0
+        },
+        "stale_second_submission": false,
+        "submissions": [
+          {
+            "assignment_id": "assignment-a",
+            "response": {
+              "animal_open_text": "answers for image A",
+              "mobile_object_open_text": "answers for image A",
+              "recognition_confidence": 80,
+              "relation_open_text": "answers for image A"
+            }
+          }
+        ]
+      },
+      {
+        "passed": true,
+        "recovery_loaded_fresh_empty_fields": true
+      }
+    ]
+  },
+  "missing_original_browser_predicates": 0,
+  "native_browser_execution": "pending hosted browser qualification gate",
+  "original_browser_predicates_preserved": 25,
+  "red": {
+    "exit_code": 1,
+    "result": {
+      "app_sha256": "sha256:0a42b652dc34d10a39cd3dfc9e4a8e10ab3d3202f3f3779f1841b8b16ab73356",
+      "evidence_type": "actual app.js under synthetic DOM and HTTP responses; not a native browser",
+      "failure_boundary": {
+        "assignment_hidden": false,
+        "first_submission_count": 1,
+        "remaining_fields": 8,
+        "remaining_images": 0
+      },
+      "stale_second_submission": true,
+      "submissions": [
+        {
+          "assignment_id": "assignment-a",
+          "response": {
+            "animal_open_text": "answers for image A",
+            "mobile_object_open_text": "answers for image A",
+            "recognition_confidence": 80,
+            "relation_open_text": "answers for image A"
+          }
+        },
+        {
+          "assignment_id": "assignment-b",
+          "response": {
+            "animal_open_text": "answers for image A",
+            "mobile_object_open_text": "answers for image A",
+            "recognition_confidence": 80,
+            "relation_open_text": "answers for image A"
+          }
+        }
+      ]
+    }
+  },
+  "review_scope": "Actual app.js executed in a synthetic DOM/fetch environment, plus static review of the native-browser regression. No native Chromium execution was inferred.",
+  "schema_version": "human-http-ui-media-failure-independent-review-v1",
+  "source": {
+    "app_path": "hf/human-calibration/collection-v2/app.js",
+    "browser_checker_path": "scripts/check_human_collection_http_browser.py",
+    "original_staged_sha256": "0a42b652dc34d10a39cd3dfc9e4a8e10ab3d3202f3f3779f1841b8b16ab73356",
+    "reviewed_app_sha256": "7ac23bdca0285f340b1759f945126c4833d9daa92fa21508e80ee48052e56b3c",
+    "reviewed_browser_checker_sha256": "9854ebe10fb45e650243f02f7cda28d086fda69718c018ccd3f1dd7cfaa1bd61",
+    "shared_check_helper_sha256": "462010c7d124a61db1d6eea106ece7c43d60334fdbc5a2af39c2e2e07e82852f",
+    "synthetic_reproducer_sha256": "65d77eff49fbcd55254e13c9f9c2201faba53f0c0efb9c60c4cc7fd14a10ab86"
+  },
+  "static_review": [
+    "loadNext clears assignment authority, old fields, prompt and images before its first request.",
+    "showAssignment keeps the assignment unavailable until media loading and empty field creation finish.",
+    "Media failure clears any partial images and leaves the response handler without assignment authority.",
+    "The browser regression injects one503 for a different next assignment, directly submits the hidden form, verifies no additional response POST and verifies empty blind-stage recovery.",
+    "Epoch/abort and memory-only credential behavior remain unchanged.",
+    "The common explicit guard is now ordinarily imported from scripts/qualification_checks.py and bound in both qualification receipts; shared helper tests and unchanged static audit pass."
+  ],
+  "unresolved_findings": []
+}

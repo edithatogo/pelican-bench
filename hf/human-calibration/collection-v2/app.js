@@ -57,18 +57,26 @@
     element("images").replaceChildren();
   }
 
+  function clearAssignment() {
+    state.assignment = null;
+    element("assignment-section").hidden = true;
+    element("response-fields").replaceChildren();
+    element("task-prompt").textContent = "";
+    element("task-prompt").hidden = true;
+    element("stage-instructions").textContent = "";
+    clearImages();
+  }
+
   function forget() {
     state.epoch += 1;
     state.abort.abort();
     state.abort = new AbortController();
     state.invitation = state.consentNonce = state.session = state.withdrawal = "";
-    state.document = state.assignment = null;
-    clearImages();
+    state.document = null;
+    clearAssignment();
     document.querySelectorAll("form").forEach((form) => form.reset());
     element("withdrawal-record").value = "";
     element("consent-text").textContent = element("consent-version").textContent = "";
-    element("task-prompt").textContent = "";
-    element("response-fields").replaceChildren();
     ["consent-section", "assignment-section", "recovery-section"].forEach((id) => { element(id).hidden = true; });
     element("invitation-section").hidden = false;
   }
@@ -87,8 +95,7 @@
   }
 
   async function showAssignment(view) {
-    clearImages();
-    state.assignment = view;
+    clearAssignment();
     element("task-prompt").textContent = view.prompt || "";
     element("task-prompt").hidden = !view.prompt;
     element("stage-instructions").textContent = view.next_stage === "blind-recognition"
@@ -96,7 +103,13 @@
       : view.next_stage === "prompt-aware-criteria" ? "Consider the displayed prompt and rate the image."
       : "Compare image A with image B. You may choose a tie.";
     for (const [index, imageId] of view.image_ids.entries()) {
-      const blob = await api(`/api/assignments/${view.assignment_id}/media/${imageId}`, state.session, undefined, true);
+      let blob;
+      try {
+        blob = await api(`/api/assignments/${view.assignment_id}/media/${imageId}`, state.session, undefined, true);
+      } catch (error) {
+        clearAssignment();
+        throw error;
+      }
       const url = URL.createObjectURL(blob);
       state.images.push(url);
       const figure = document.createElement("figure");
@@ -108,7 +121,6 @@
       figure.append(image, caption);
       element("images").append(figure);
     }
-    element("response-fields").replaceChildren();
     for (const [name, title, kind] of labels[view.next_stage]) {
       const label = document.createElement("label");
       label.htmlFor = name;
@@ -132,12 +144,14 @@
       } else { input.maxLength = 1000; }
       element("response-fields").append(label, input);
     }
+    state.assignment = view;
     element("assignment-section").hidden = false;
     element("assignment-heading").focus();
     announce("A task is ready. All response fields start empty.");
   }
 
   async function loadNext() {
+    clearAssignment();
     const { assignment_ids: ids } = await api("/api/assignments", state.session);
     let unavailable = false;
     for (const identifier of ids) {
@@ -149,9 +163,7 @@
       }
       if (view.next_stage) { await showAssignment(view); return; }
     }
-    state.assignment = null;
-    clearImages();
-    element("assignment-section").hidden = true;
+    clearAssignment();
     announce(unavailable ? "No task is available. The session may have expired or a prerequisite is incomplete."
       : "All assigned fictional responses are locked. Keep your withdrawal code if you want to erase them later.");
   }

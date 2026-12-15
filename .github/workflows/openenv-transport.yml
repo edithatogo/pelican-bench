@@ -17,6 +17,9 @@ on:
       - 'src/pelicanbench/human_study_exchange.py'
       - 'hf/human-calibration/collection-v2/**'
       - 'scripts/qualify_human_collection_http_v2.py'
+      - 'scripts/check_human_collection_http_browser.py'
+      - 'scripts/qualification_checks.py'
+      - 'tests/contract/test_qualification_checks.py'
       - 'tests/integration/test_human_collection_http_v2.py'
       - 'tests/test_canvas_environment.py'
       - 'tests/unit/test_canvas_atomicity.py'
@@ -46,6 +49,8 @@ jobs:
       - name: Select the isolated runtime directory
         run: |
           printf 'UV_PROJECT_ENVIRONMENT=%s/pelicanbench-openenv-env\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'BROWSER_TOOLING_ENV=%s/pelicanbench-browser-tools\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'PLAYWRIGHT_BROWSERS_PATH=%s/pelicanbench-test-browsers\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Install pinned resolver
         run: python -m pip install uv==0.11.8
       - name: Audit the exact isolated dependency closure
@@ -85,6 +90,86 @@ jobs:
             --output "$RUNNER_TEMP/human-http-qualification" --enable-synthetic-loopback
           cp "$RUNNER_TEMP/human-http-qualification/receipt.json" \
             artifacts/openenv-transport/human-http-receipt.json
+          cat artifacts/openenv-transport/human-http-receipt.json
+      - name: Install and audit separate pinned browser tooling
+        run: |
+          cat > "$RUNNER_TEMP/browser-tooling.in" <<'EOF'
+          playwright==1.62.0
+          pyee==13.0.1
+          greenlet==3.5.5
+          typing-extensions==4.16.0
+          EOF
+          uv pip compile --python-version 3.14 --generate-hashes \
+            --output-file "$RUNNER_TEMP/browser-tooling-requirements.txt" \
+            "$RUNNER_TEMP/browser-tooling.in" > /dev/null
+          uv tool run --from pip-audit==2.10.1 pip-audit --strict \
+            --disable-pip --require-hashes \
+            --requirement "$RUNNER_TEMP/browser-tooling-requirements.txt" \
+            --format json --output "$RUNNER_TEMP/browser-tooling-audit.json"
+          uv venv --python "$(command -v python)" "$BROWSER_TOOLING_ENV"
+          uv pip install --python "$BROWSER_TOOLING_ENV/bin/python" --no-deps --require-hashes \
+            --requirement "$RUNNER_TEMP/browser-tooling-requirements.txt"
+          "$BROWSER_TOOLING_ENV/bin/python" - <<'PY'
+          import hashlib
+          import importlib.metadata
+          import json
+          import os
+          import platform
+          from pathlib import Path
+
+          expected = {
+              "playwright": "1.62.0", "pyee": "13.0.1",
+              "greenlet": "3.5.5", "typing-extensions": "4.16.0",
+          }
+          actual = {
+              dist.metadata["Name"].lower().replace("_", "-"): dist.version
+              for dist in importlib.metadata.distributions()
+          }
+          if actual != expected:
+              raise RuntimeError("browser tooling differs from its exact pinned closure")
+          temporary = Path(os.environ["RUNNER_TEMP"])
+          requirements = (temporary / "browser-tooling-requirements.txt").read_bytes()
+          audit_bytes = (temporary / "browser-tooling-audit.json").read_bytes()
+          audit = json.loads(audit_bytes)
+          if any(item["vulns"] for item in audit["dependencies"]):
+              raise RuntimeError("browser tooling dependency audit did not pass")
+          audited = {item["name"].lower().replace("_", "-"): item["version"]
+                     for item in audit["dependencies"]}
+          if audited != actual:
+              raise RuntimeError("browser tooling audit does not match the installed closure")
+          manifest = {
+              "schema_version": "pelicanbench.browser-tooling-runtime.v1",
+              "python": platform.python_version(),
+              "packages": actual,
+              "requirements_sha256": "sha256:" + hashlib.sha256(requirements).hexdigest(),
+              "dependency_audit": {
+                  "passed": True, "tool": "pip-audit==2.10.1",
+                  "sha256": "sha256:" + hashlib.sha256(audit_bytes).hexdigest(),
+                  "audited_packages": audited,
+              },
+              "separate_from_app_runtime": True,
+          }
+          Path("artifacts/openenv-transport/browser-tooling-runtime.json").write_text(
+              json.dumps(manifest, indent=2, sort_keys=True) + "\n"
+          )
+          print(json.dumps(manifest, indent=2, sort_keys=True))
+          PY
+          "$BROWSER_TOOLING_ENV/bin/python" -m playwright install --with-deps chromium
+      - name: Exercise the real browser and failed-media recovery
+        run: |
+          browser_binary=$("$BROWSER_TOOLING_ENV/bin/python" -c \
+            'from playwright.sync_api import sync_playwright; p = sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          "$BROWSER_TOOLING_ENV/bin/python" -B scripts/check_human_collection_http_browser.py \
+            --app-python "$UV_PROJECT_ENVIRONMENT/bin/python" --browser "$browser_binary" \
+            --output "$RUNNER_TEMP/human-http-browser-qualification"
+      - name: Retain only the sanitized browser receipt
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/human-http-browser-qualification/browser-receipt.json"; then
+            cp "$RUNNER_TEMP/human-http-browser-qualification/browser-receipt.json" \
+              artifacts/openenv-transport/human-http-browser-receipt.json
+            cat artifacts/openenv-transport/human-http-browser-receipt.json
+          fi
       - name: Prepare the exact unpublished Docker source snapshot
         run: |
           python -B hf/openenv/build_deployment.py \

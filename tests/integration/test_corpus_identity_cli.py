@@ -1,9 +1,12 @@
 from __future__ import annotations
 
-import pytest
-from typer.testing import CliRunner
+import os
+import subprocess
+import sys
 
-from pelicanbench.cli import app
+import pytest
+
+from pelicanbench.corpus_cli import main
 from pelicanbench.io import read_json, read_jsonl, write_jsonl
 
 pytestmark = pytest.mark.integration
@@ -22,17 +25,12 @@ def test_corpus_cli_defaults_to_document_identity_and_exposes_legacy_replay(tmp_
             for name in ("document-a", "document-b")
         ],
     )
-    runner = CliRunner()
     current = tmp_path / "current.jsonl"
     legacy = tmp_path / "legacy.jsonl"
-    result = runner.invoke(
-        app, ["analyse-corpus", "--source", str(source), "--output", str(current)]
-    )
-    assert result.exit_code == 0, result.output
-    replay = runner.invoke(
-        app,
+    assert main(["annotate-corpus", "--source", str(source), "--output", str(current)]) == 0
+    replay = main(
         [
-            "analyse-corpus",
+            "annotate-corpus",
             "--source",
             str(source),
             "--output",
@@ -41,7 +39,7 @@ def test_corpus_cli_defaults_to_document_identity_and_exposes_legacy_replay(tmp_
             "0.1.0",
         ],
     )
-    assert replay.exit_code == 0, replay.output
+    assert replay == 0
     rows = read_jsonl(current)
     old_rows = read_jsonl(legacy)
     assert len({item["annotation_id"] for item in rows}) == 2
@@ -62,18 +60,43 @@ def test_corpus_cli_rejects_an_unknown_version_without_writing_an_annotation(tmp
         source,
         [{"source_id": "fixture-original", "record_id": "doc", "text": "pelican"}] * row_count,
     )
-    result = CliRunner().invoke(
-        app,
+    with pytest.raises(SystemExit) as error:
+        main(
+            [
+                "annotate-corpus",
+                "--source",
+                str(source),
+                "--output",
+                str(output),
+                "--pipeline-version",
+                "0.3.0",
+            ]
+        )
+    assert error.value.code == 2
+    assert not output.exists()
+    assert not output.with_suffix(".summary.json").exists()
+
+
+def test_versioned_corpus_module_is_independently_executable(root, tmp_path):
+    source = tmp_path / "source.jsonl"
+    output = tmp_path / "output.jsonl"
+    write_jsonl(source, [{"source_id": "fixture-original", "record_id": "doc", "text": "pelican"}])
+    result = subprocess.run(
         [
-            "analyse-corpus",
+            sys.executable,
+            "-m",
+            "pelicanbench.corpus_cli",
+            "annotate-corpus",
             "--source",
             str(source),
             "--output",
             str(output),
-            "--pipeline-version",
-            "0.3.0",
         ],
+        cwd=root,
+        env=os.environ | {"PYTHONPATH": str(root / "src")},
+        capture_output=True,
+        text=True,
+        check=False,
     )
-    assert result.exit_code != 0
-    assert not output.exists()
-    assert not output.with_suffix(".summary.json").exists()
+    assert result.returncode == 0, result.stderr
+    assert read_jsonl(output)[0]["pipeline_version"] == "0.2.0"

@@ -41,12 +41,7 @@ from .campaign_worker import (
 )
 from .candidate import candidate_commitment_payload, validate_candidate
 from .challenge import commit_challenge, reveal_challenge, verify_challenge
-from .corpus import (
-    CORPUS_PIPELINE_VERSION,
-    LEGACY_CORPUS_PIPELINE_VERSION,
-    annotate_document,
-    corpus_summary,
-)
+from .corpus import annotate_document, corpus_summary
 from .design_assurance import build_design_assurance_report
 from .ecosystem import audit_ecosystem, load_ecosystem_registry
 from .empirical_nlp import (
@@ -761,22 +756,10 @@ def analyse_human_evaluation_command(
 
 @app.command("analyse-corpus")
 def analyse_corpus(
-    source: Annotated[
-        Path, typer.Option(help="Source JSONL with source_id, text and optional record_id")
-    ],
+    source: Annotated[Path, typer.Option(help="Source JSONL with source_id and text")],
     output: Annotated[Path, typer.Option(help="Annotation JSONL destination")],
-    pipeline_version: Annotated[
-        str, typer.Option(help="Annotation pipeline version; 0.1.0 replays legacy source-only IDs")
-    ] = CORPUS_PIPELINE_VERSION,
 ) -> None:
-    if pipeline_version not in {CORPUS_PIPELINE_VERSION, LEGACY_CORPUS_PIPELINE_VERSION}:
-        raise typer.BadParameter(
-            f"unsupported corpus pipeline version {pipeline_version!r}",
-            param_hint="--pipeline-version",
-        )
-    annotations = [
-        annotate_document(item, pipeline_version=pipeline_version) for item in read_jsonl(source)
-    ]
+    annotations = [annotate_document(item) for item in read_jsonl(source)]
     write_jsonl(output, annotations)
     write_json(output.with_suffix(".summary.json"), corpus_summary(annotations))
     typer.echo(f"Annotated {len(annotations)} documents")

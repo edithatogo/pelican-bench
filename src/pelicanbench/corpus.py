@@ -62,14 +62,15 @@ def _document_identity(record: dict[str, Any], text: str) -> dict[str, Any]:
 
 
 def annotate_document(
-    record: dict[str, Any], *, pipeline_version: str = CORPUS_PIPELINE_VERSION
+    record: dict[str, Any], *, pipeline_version: str = LEGACY_CORPUS_PIPELINE_VERSION
 ) -> dict[str, Any]:
     """Propose a document-level idea with content-bound source identity.
 
     Version 0.2.0 distinguishes documents and text revisions within a source. The
     content-derived record fallback does not establish independent publication
-    identity. Version 0.1.0 retains the historical output for explicit replay;
-    its source-only IDs can collide and must not identify multi-document studies.
+    identity. The API default remains 0.1.0 for the frozen benchmark CLI and
+    historical callers. Its source-only IDs can collide and must not identify
+    multi-document studies. The separate corpus CLI explicitly defaults to 0.2.0.
     """
     if pipeline_version not in {CORPUS_PIPELINE_VERSION, LEGACY_CORPUS_PIPELINE_VERSION}:
         raise ValueError(f"unsupported corpus pipeline version {pipeline_version!r}")

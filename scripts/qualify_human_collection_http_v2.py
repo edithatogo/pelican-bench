@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from PIL import Image
+from qualification_checks import require as _require
 
 from pelicanbench.human_collection_http_v2 import CollectionHTTPPolicy, HumanCollectionHTTPV2
 from pelicanbench.human_collection_v2 import ConsentDocument, HumanCollectionV2
@@ -28,6 +29,8 @@ from pelicanbench.io import file_hash, read_json, write_json
 from pelicanbench.optional_runtime import verify_json_runtime
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
 RESPONSES = {
     "blind-recognition": {
         "animal_open_text": "synthetic bird",
@@ -192,8 +195,8 @@ def replay(exercise: SyntheticExercise) -> dict[str, Any]:
     """Exercise real HTTP against two generated identities and canonical validators."""
     origin = exercise.origin
     status, headers, _ = http_call(origin, "/")
-    assert status == 200 and headers["cache-control"] == "no-store"
-    assert (
+    _require(status == 200 and headers["cache-control"] == "no-store")
+    _require(
         http_call(
             origin,
             "/api/consent",
@@ -202,13 +205,13 @@ def replay(exercise: SyntheticExercise) -> dict[str, Any]:
         )[0]
         == 403
     )
-    assert http_call(origin, "/api/consent?token=synthetic")[0] == 400
-    assert http_call(origin, "/api/export", token=exercise.operator)[0] == 404
+    _require(http_call(origin, "/api/consent?token=synthetic")[0] == 400)
+    _require(http_call(origin, "/api/export", token=exercise.operator)[0] == 404)
     grants = []
     for invitation in exercise.invitations:
-        assert http_call(origin, "/api/assignments", token=invitation)[0] == 403
+        _require(http_call(origin, "/api/assignments", token=invitation)[0] == 403)
         status, _, document = http_call(origin, "/api/consent", token=invitation)
-        assert status == 200
+        _require(status == 200)
         status, _, grant = http_call(
             origin,
             "/api/consent",
@@ -220,12 +223,12 @@ def replay(exercise: SyntheticExercise) -> dict[str, Any]:
                 "request_nonce": str(uuid.uuid4()),
             },
         )
-        assert status == 200
+        _require(status == 200)
         grants.append(grant)
     first_owned = http_call(origin, "/api/assignments", token=grants[0]["session_token"])[2][
         "assignment_ids"
     ]
-    assert (
+    _require(
         http_call(origin, "/api/assignments/" + first_owned[0], token=grants[1]["session_token"])[0]
         == 403
     )
@@ -239,17 +242,17 @@ def replay(exercise: SyntheticExercise) -> dict[str, Any]:
                 status, _, view = http_call(origin, "/api/assignments/" + identifier, token=token)
                 if status == 403:
                     continue
-                assert status == 200
+                _require(status == 200)
                 if view["next_stage"] != stage:
                     continue
                 if stage == "blind-recognition":
-                    assert view["prompt"] is None
+                    _require(view["prompt"] is None)
                     status, _, image = http_call(
                         origin,
                         f"/api/assignments/{identifier}/media/{view['image_ids'][0]}",
                         token=token,
                     )
-                    assert status == 200 and image.startswith(b"\x89PNG")
+                    _require(status == 200 and image.startswith(b"\x89PNG"))
                     image_checks += 1
                 status, _, _ = http_call(
                     origin,
@@ -257,23 +260,23 @@ def replay(exercise: SyntheticExercise) -> dict[str, Any]:
                     token=token,
                     value={"stage": stage, "response": response},
                 )
-                assert status == 200
+                _require(status == 200)
                 written += 1
     exported = exercise.service.export(exercise.operator)
-    assert exported["validation"]["complete"]
-    assert len(exported["rows"]) == written
+    _require(exported["validation"]["complete"])
+    _require(len(exported["rows"]) == written)
     exercise.clock[0] += 3601
-    assert http_call(origin, "/api/assignments", token=grants[0]["session_token"])[0] == 403
+    _require(http_call(origin, "/api/assignments", token=grants[0]["session_token"])[0] == 403)
     status, _, receipt = http_call(
         origin, "/api/withdraw", token=grants[0]["withdrawal_token"], value={}
     )
-    assert status == 200 and receipt["responses_erased"] > 0
-    assert (
+    _require(status == 200 and receipt["responses_erased"] > 0)
+    _require(
         http_call(origin, "/api/withdraw", token=grants[0]["withdrawal_token"], value={})[2]
         == receipt
     )
     remaining = exercise.service.export(exercise.operator)
-    assert len(remaining["rows"]) + receipt["responses_erased"] == written
+    _require(len(remaining["rows"]) + receipt["responses_erased"] == written)
     return {
         "schema_version": "pelicanbench.human-http-qualification.v2",
         "passed": True,
@@ -313,6 +316,7 @@ def replay(exercise: SyntheticExercise) -> dict[str, Any]:
                 "hf/human-calibration/collection-v2/app.js",
                 "hf/human-calibration/collection-v2/style.css",
                 "scripts/qualify_human_collection_http_v2.py",
+                "scripts/qualification_checks.py",
             )
         ],
     }

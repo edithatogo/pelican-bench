@@ -932,8 +932,11 @@ T04 corrects document identity collisions with a versioned annotation pipeline.
 Version 0.2.0 binds source, record, exact text and source span; explicit 0.1.0
 replay retains historical outputs. Legacy identifiers may be many-to-one, and a
 content fallback does not establish a distinct publication. Empty inputs must
-not bypass version validation. Human-reviewed labels, source permission and the
-specified double-annotation study remain acceptance requirements.
+not bypass version validation. Receiving tests caught that the new command options
+changed a protocol-locked CLI. Restore that exact CLI and its legacy behavior;
+provide the versioned corpus command in a separate module without changing the
+study lock. Human-reviewed labels, source permission and the specified
+double-annotation study remain acceptance requirements.
 
 The steward separately accepted the exact six-SVG MIT source decision after two
 independent agent reviews. Retain only those immutable SVG bytes and their
@@ -949,9 +952,14 @@ timing, empirical admission or temporal validity.
 T11/T18 add an opt-in loopback HTTP adapter and browser interface over the
 unchanged collection core. Independent review reproduced premature worker-slot
 release on repeated cancellation, lost consent-response recovery and a missing
-initial-load retry. Retain a worker slot until execution actually ends; require
+initial-load retry. The receiving PR review additionally caught stale response
+fields surviving a failed next-image load. Clear the active view and old fields
+before loading, and activate the next assignment only once its own media and
+empty fields are ready. Retain a worker slot until execution actually ends; require
 the original invitation, exact consent and a separate client nonce for bounded
-in-memory response retry; keep assignment reload available after consent. This
+in-memory response retry; keep assignment reload available after consent. Explicit
+qualification checks preserve all original predicates independently of assertion
+compilation settings. This
 does not provide durable crash recovery, public participant hosting or production
 identity and storage. Actual synthetic HTTP and Chromium observations qualify
 only their declared engineering scope.
