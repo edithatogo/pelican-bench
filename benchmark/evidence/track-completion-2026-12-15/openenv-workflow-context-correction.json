@@ -1,0 +1,24 @@
+{
+  "actual_container_execution_claimed": false,
+  "after_sha256": "bb9810546dc40e9ec5cb77fd7131a7ba315f6e972858ff454303c26cac591528",
+  "before_sha256": "79a070588776e518146e71f5f65dc01cbf8506d871e54bc950fff2bf1260162d",
+  "canary_protocol_or_model_request_changes": false,
+  "correction": "Set UV_PROJECT_ENVIRONMENT through GITHUB_ENV from actual RUNNER_TEMP in a step before uv.",
+  "failed_head": "a4bd0005344c97b1d4e33c02c535feee0b453fbb",
+  "failed_run_id": 49475683001,
+  "failed_run_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49475683001",
+  "failure": "GitHub workflow validation: runner context unavailable in job-level env.",
+  "historical_receipt_preserved": "hf/openenv/evidence/2026-12-15/shared-guard-extraction.json",
+  "jobs_executed": 0,
+  "primary_context_reference": "https://github.com/github/docs/blob/main/content/actions/reference/workflows-and-actions/contexts.md",
+  "recorded_at": "2026-12-15T06:08:37.473477+00:00",
+  "remaining_gate": "Actual hosted OpenEnv container and client verification on corrected workflow.",
+  "schema_version": "1.0.0",
+  "validation": {
+    "context_placement_reviewed_against_primary_documentation": true,
+    "diff_check_passed": true,
+    "static_errors": 0,
+    "yaml_parsed": true
+  },
+  "workflow": ".github/workflows/openenv-transport.yml"
+}
