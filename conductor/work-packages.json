@@ -170,14 +170,17 @@
       "acceptance_criteria": [
         "Dataset and Spaces exist."
       ],
-      "blocker": "Dataset and static explorer are published with immutable read-back. Official OpenEnv transport is locally qualified, but actual image/endpoint publication remains open; connected personal account lacks required compute-Space plan eligibility.",
+      "blocker": "Dataset and repaired static explorer are published with immutable read-back. Official OpenEnv transport and the isolated default-server container passed hosted qualification. Live environment publication and endpoint replay remain open because the connected personal account lacks required compute-Space plan eligibility; production participant-service qualification remains separate.",
       "description": "Publish verified Hub surfaces.",
       "evidence": [
         "scripts/setup_huggingface.py",
         "benchmark/evidence/track-completion-2026-12-15/hf-dataset-bae6bd8cbb1f87894e4e17860f5c8109c672fbb7-receipt.json",
         "benchmark/evidence/track-completion-2026-12-15/hf-explorer-29ee79665330ca4c96755f9592d8213d7cd1d6ab-receipt.json",
         "hf/openenv/evidence/2026-12-15/receipt.json",
-        "benchmark/evidence/track-completion-2026-12-15/hf-openenv-deployment-preflight.json"
+        "benchmark/evidence/track-completion-2026-12-15/hf-openenv-deployment-preflight.json",
+        "benchmark/evidence/track-completion-2026-12-15/hf-explorer-38870c9bbbc083b9d4fe5641b5e7ec88b603ba23-receipt.json",
+        "benchmark/evidence/track-completion-2026-12-15/hf-explorer-repaired-live-delivery.json",
+        "benchmark/evidence/track-completion-2026-12-15/t11-openenv-hosted-9d68ddf-receipt.json"
       ],
       "evidence_level": "E2",
       "id": "T11-P2-W02",

@@ -94,6 +94,24 @@ def test_missing_competency_field_is_not_a_successful_negative_case(root: Path, 
         evaluate_competency_cases(animal, mobile, interface, [case])
 
 
+@pytest.mark.parametrize("field", ["animal", "mobile_object", "relation"])
+@pytest.mark.parametrize("expected", [False, True])
+def test_unknown_competency_reference_is_not_a_logical_result(root: Path, field, expected):
+    animal = Ontology.load(root / "benchmark/ontologies/animal.json")
+    mobile = Ontology.load(root / "benchmark/ontologies/mobile-object.json")
+    interface = Ontology.load(root / "benchmark/ontologies/interface.json")
+    case = {
+        "id": "case",
+        "animal": "pelican",
+        "mobile_object": "bicycle",
+        "relation": "passenger_in",
+        "expected_compatible": expected,
+        field: "missing-id",
+    }
+    with pytest.raises(ValueError, match=r"unknown .*missing-id"):
+        evaluate_competency_cases(animal, mobile, interface, [case])
+
+
 def test_valid_negative_competency_case_is_still_evaluated(root: Path):
     animal = Ontology.load(root / "benchmark/ontologies/animal.json")
     mobile = Ontology.load(root / "benchmark/ontologies/mobile-object.json")
@@ -161,7 +179,7 @@ def test_direct_constructor_validation_and_mutated_cycle_do_not_hang():
 
 
 def test_empty_malformed_duplicate_and_unbounded_competency_cases(monkeypatch):
-    ontology = Ontology.from_dict(_ontology())
+    ontology = Ontology.from_dict(_ontology(relations=[{"id": "known"}]))
     with pytest.raises(ValueError, match="empty"):
         evaluate_competency_cases(ontology, ontology, ontology, [])
     with pytest.raises(TypeError, match="objects"):
@@ -170,8 +188,8 @@ def test_empty_malformed_duplicate_and_unbounded_competency_cases(monkeypatch):
         "id": "x",
         "animal": "root",
         "mobile_object": "root",
-        "relation": "unknown",
-        "expected_compatible": False,
+        "relation": "known",
+        "expected_compatible": True,
     }
     with pytest.raises(ValueError, match="unique"):
         evaluate_competency_cases(ontology, ontology, ontology, [case, case])

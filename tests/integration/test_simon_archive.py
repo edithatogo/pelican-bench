@@ -98,6 +98,40 @@ def test_complete_feed_is_distinct_from_complete_archive_index():
     assert report["missing_from_feed"] == report["missing_from_archive"] == []
 
 
+@pytest.mark.parametrize(
+    "urls",
+    [
+        ("/2026/Jan/1/one/", "/2026/Jan/1/one/"),
+        ("/2026/Jan/1/one/", "/2026/Jan/1/one/#duplicate"),
+    ],
+)
+def test_duplicate_feed_records_cannot_claim_complete_coverage(urls):
+    archive = parse_simon_archive_page(page(total=1, posts=1, urls=("/2026/Jan/1/one/",)))
+    corpus = feed(urls)
+    report = compare_archive_feed([archive], corpus)
+    assert report["archive_complete"]
+    assert report["feed"]["entry_count"] == 2
+    assert report["feed_posts"] == 1
+    assert report["duplicate_feed_urls"] == ["https://simonwillison.net/2026/Jan/1/one/"]
+    assert not report["feed_complete"]
+
+
+def test_duplicate_entry_conflicts_remain_errors_before_coverage_reporting():
+    corpus = parse_simon_atom(
+        '<feed xmlns="http://www.w3.org/2005/Atom"><title>Fixture</title>'
+        + "".join(
+            "<entry><id>same-entry</id>"
+            '<link href="https://simonwillison.net/2026/Jan/1/one/"/>'
+            f"<title>Fixture</title><content>{body}</content></entry>"
+            for body in ("First fixture body", "Changed fixture body")
+        )
+        + "</feed>"
+    )
+    archive = parse_simon_archive_page(page(total=1, posts=1, urls=("/2026/Jan/1/one/",)))
+    with pytest.raises(ValueError, match="conflicting content hashes"):
+        compare_archive_feed([archive], corpus)
+
+
 @pytest.mark.parametrize("changed", [False, True])
 def test_acquisition_binds_pages_and_preserves_metadata_only_exports(
     tmp_path, monkeypatch, changed

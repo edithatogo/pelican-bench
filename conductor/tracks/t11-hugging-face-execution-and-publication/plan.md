@@ -47,9 +47,9 @@
 The explorer is a static saved-results viewer. Canonical SVG scoring remains local.
 Its Gradio/orjson runtime was removed and the publisher validates the selected
 surface and locked Hub closure. The later OpenEnv work adds a separately locked
-official transport; compute publication remains held pending image qualification,
-eligible account runtime and actual live endpoint verification. The development
-dataset/explorer publication is now evidenced below.
+official transport and an actual hosted container qualification. Compute publication
+remains held pending eligible account runtime and live endpoint verification. The
+development dataset and repaired explorer publication are evidenced below.
 
 Implementation and validation receipts are recorded in
 [the consolidated completion plan](../../../docs/remaining-work-completion-2026-12-15.md).
@@ -59,14 +59,21 @@ Implementation and validation receipts are recorded in
 - [x] Implement the bounded engineering changes described in `docs/tracks-t00-t20-review-2026-12-15.md`. Evidence: `src/pelicanbench/hub_publication.py`, `tests/test_hub_publication.py`, `tests/integration/test_hub_publication_preflight.py`.
 - [~] Complete receiving validation and retain actual remote receipts in the consolidated review.
 
-The public development dataset and static explorer are published from source 53efee37 with all 13 files verified at immutable Hub revisions. OpenEnv transport qualification and the governed participant runtime/private store remain outstanding.
+The initial public development dataset and static explorer publication from source
+`53efee37` verified all 13 files at immutable Hub revisions. The repaired explorer
+was subsequently published from `f86eec47` at
+`38870c9bbbc083b9d4fe5641b5e7ec88b603ba23`, with all five files verified and live
+delivery checked. The official OpenEnv transport and isolated default-server
+container passed the hosted qualification recorded below. Live public environment
+publication and the governed participant runtime/private store remain outstanding.
 
 - [x] Publish and verify the development dataset at `bae6bd8cbb1f87894e4e17860f5c8109c672fbb7` (eight files) and static explorer at `29ee79665330ca4c96755f9592d8213d7cd1d6ab` (five files), both bound to source `53efee37`. This does not deploy the participant service.
+- [x] Publish and verify the repaired static explorer at `38870c9bbbc083b9d4fe5641b5e7ec88b603ba23` (five files), bound to source `f86eec47`. Evidence: `benchmark/evidence/track-completion-2026-12-15/hf-explorer-38870c9bbbc083b9d4fe5641b5e7ec88b603ba23-receipt.json` and `benchmark/evidence/track-completion-2026-12-15/hf-explorer-repaired-live-delivery.json`.
 
 - [x] Implement the official OpenEnv 1.0.0 typed transport in its own locked leaf and verify two concurrent sessions, bounded actions/messages, restricted routes and real idle/absolute expiry with empty-state recovery. Eighteen SDK/export tests, seventeen core tests and seventeen actual client/server checks passed.
 - [x] Preserve the original four-advisory dependency audit and qualify the documented MeteorJSON replacement: 107 exact third-party distributions, no ignored or skipped findings. The core runner and static explorer dependency closure is unchanged.
 - [x] Prepare a 27-file explicit Docker source export with immutable Python/uv pins and an actual default-server replay command. The Actions lane performs the real image build and isolated replay; local Docker execution is not claimed.
-- [~] Complete the actual container and public environment surface receiving checks. The current account is not PRO and no existing usable target Space is available; current Hugging Face policy requires a qualifying plan to create a Docker Space. No billing or hardware upgrade was activated. The guarded publisher remains closed for this target.
+- [~] Complete public environment publication and live endpoint receiving checks. Actual hosted container qualification passed as recorded below. The current account is not PRO and no existing usable target Space is available; current Hugging Face policy requires a qualifying plan to create a Docker Space. No billing or hardware upgrade was activated. The guarded publisher remains closed for this target.
 
 Evidence: `hf/openenv/evidence/2026-12-15/receipt.json`,
 `benchmark/evidence/track-completion-2026-12-15/hf-openenv-deployment-preflight.json`.

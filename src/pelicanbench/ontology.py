@@ -318,7 +318,8 @@ def evaluate_competency_cases(
     """Execute ontology compatibility competency cases.
 
     The function validates logical compatibility only. The natural-language question list
-    remains a review aid and does not affect the observed result.
+    remains a review aid and does not affect the observed result. Unknown references
+    are invalid cases, not evidence of logical incompatibility.
     """
 
     output: list[CompetencyCaseResult] = []
@@ -338,6 +339,13 @@ def evaluate_competency_cases(
         animal_id = _identifier(case.get("animal"), "animal")
         mobile_id = _identifier(case.get("mobile_object"), "mobile object")
         relation_id = _identifier(case.get("relation"), "relation")
+        for label, identifier, definitions in (
+            ("animal", animal_id, animal.concepts),
+            ("mobile object", mobile_id, mobile.concepts),
+            ("relation", relation_id, interface.relations),
+        ):
+            if identifier not in definitions:
+                raise ValueError(f"unknown {label} identifier {identifier!r}")
         error: str | None = None
         try:
             compose_scene(
@@ -349,7 +357,7 @@ def evaluate_competency_cases(
                 relation_id=relation_id,
             )
             observed = True
-        except (KeyError, ValueError) as exc:
+        except ValueError as exc:
             observed = False
             error = str(exc)
         output.append(

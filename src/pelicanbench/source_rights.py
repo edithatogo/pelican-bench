@@ -170,6 +170,59 @@ def _ledger_decisions(project: Path, policy: RightsAuditPolicy) -> dict[str, str
     return decisions
 
 
+def _plain_bibliographic_text(value: object, byte_limit: int) -> bool:
+    """Bound metadata shape without claiming to determine source permissions."""
+    if not isinstance(value, str):
+        return False
+    try:
+        if len(value.encode("utf-8")) > byte_limit:
+            return False
+    except UnicodeEncodeError:
+        return False
+    return not (
+        any(ord(char) < 32 or ord(char) == 127 for char in value)
+        or re.search(r"<(?:[!?]|/?[A-Za-z])[^>]*>", value)
+        or re.search(r"(?:^|\s)(?:data:[^\s,]*,|javascript:\S)", value, flags=re.IGNORECASE)
+    )
+
+
+def _bibliographic_scalar(name: str, value: object) -> bool:
+    if value is None:
+        return True
+    byte_limit = {
+        "title": 512,
+        "author": 256,
+        "url": 2048,
+        "entry_id": 2048,
+    }.get(name, 128)
+    if not _plain_bibliographic_text(value, byte_limit):
+        return False
+    text = cast(str, value)
+    if name == "content_sha256":
+        return re.fullmatch(r"sha256:[0-9a-f]{64}", text) is not None
+    if name == "url" and text:
+        try:
+            parsed = urlsplit(text)
+            return (
+                parsed.scheme in {"http", "https"}
+                and bool(parsed.hostname)
+                and parsed.username is None
+                and parsed.password is None
+                and not any(char.isspace() for char in text)
+            )
+        except ValueError:
+            return False
+    if name in {"published_at", "updated_at"}:
+        try:
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+                date.fromisoformat(text)
+                return True
+            return datetime.fromisoformat(text).tzinfo is not None
+        except ValueError:
+            return False
+    return True
+
+
 def _metadata_only(record: dict[str, object]) -> bool:
     if set(record) - METADATA_FIELDS or record.get("content_text") is not None:
         return False
@@ -177,14 +230,18 @@ def _metadata_only(record: dict[str, object]) -> bool:
         return False
     for name, value in record.items():
         if name == "categories":
-            if not isinstance(value, list) or any(
-                not isinstance(item, str) for item in cast(list[object], value)
+            if (
+                not isinstance(value, list)
+                or len(cast(list[object], value)) > 64
+                or any(
+                    not _plain_bibliographic_text(item, 128) for item in cast(list[object], value)
+                )
             ):
                 return False
         elif name == "content_present":
             if not isinstance(value, bool):
                 return False
-        elif value is not None and not isinstance(value, str):
+        elif not _bibliographic_scalar(name, value):
             return False
     return True
 

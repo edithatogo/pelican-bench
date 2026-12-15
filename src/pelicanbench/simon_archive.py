@@ -125,7 +125,10 @@ def compare_archive_feed(
         raise ValueError("archive pagination or advertised population changed during retrieval")
     archive_counts = Counter(url for page in values for url in page.entry_urls)
     archive_urls = set(archive_counts)
-    feed_counts = Counter(_entry_url(entry.url) for entry in deduplicate_entries(corpus.entries))
+    # Validate conflicting repeated IDs without erasing duplicate source records
+    # before the coverage report's duplicate gate can inspect them.
+    deduplicate_entries(corpus.entries)
+    feed_counts = Counter(_entry_url(entry.url) for entry in corpus.entries)
     feed_urls = set(feed_counts)
     missing_pages = sorted(set(range(1, expected.page_count + 1)) - {p.page_number for p in values})
     duplicates = sorted(url for url, count in archive_counts.items() if count > 1)
