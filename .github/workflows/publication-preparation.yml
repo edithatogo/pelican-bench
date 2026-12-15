@@ -69,4 +69,5 @@ jobs:
             artifacts/publication-provider/publishing/arxiv/build/
             artifacts/publication-reference-review/
           if-no-files-found: warn
+          include-hidden-files: true
           retention-days: 90

@@ -1,0 +1,67 @@
+{
+  "actual_github_job_conclusion": "success",
+  "artifact": {
+    "bytes": 176741,
+    "crc_verified": true,
+    "created_at": "2026-12-15T11:49:34Z",
+    "expires_at": "2027-03-15T11:48:13Z",
+    "id": 16876250980,
+    "name": "publication-preparation-evidence",
+    "sha256": "43e85d614998a51441c67b09024b073b3124b28c1ea6f9a022bfd92077d9281c",
+    "zip_member_count": 62
+  },
+  "build": {
+    "actual_methods_pdf_built": true,
+    "pdf_bytes": 82780,
+    "pdf_pages": 2,
+    "pdf_sha256": "7aa73f11b44a1898d2c01e374ba66ca76059c16ed5ebfac16b47fef0bf0395ca",
+    "provider_quality_step": "success"
+  },
+  "bundle_readback": {
+    "bundle_hash": "sha256:b378d8ca73306522ad9e7de77652f1979ed7426c1bf26fe18cd07646820f1cd7",
+    "complete_immutable_bundle_retained": false,
+    "manifest_files": 48,
+    "missing_paths": [
+      ".sourceright/references.csl.json",
+      ".sourceright/references.verification.json"
+    ],
+    "present_and_hash_size_verified": 46,
+    "present_hash_or_size_mismatches": []
+  },
+  "conclusion": "success-with-artifact-retention-defect",
+  "correction": "The next revision enables include-hidden-files only within the existing explicit trusted artifact paths; receiving readback of that revision is required.",
+  "defect": "actions/upload-artifact omitted hidden .sourceright files by default, although the bundle manifest declares them.",
+  "external_publication_performed": false,
+  "human_review_performed": false,
+  "job_id": 152501712670,
+  "observed_at": "2026-12-15T11:59:26.584213+00:00",
+  "observer": "/root/remaining_t04_t05",
+  "rights_promoted": false,
+  "run_id": 49532940743,
+  "schema_version": "pelicanbench.t19-hosted-preparation-observation.v1",
+  "scientific_acceptance": false,
+  "source_commit": "e74ccb020bb610ddb0ef9d892e243caa38d2113f",
+  "source_tree": "7ee51d121191e2d8eeb83ec2985edf24bcb771e3",
+  "sourceright": {
+    "binary_sha256_verified_in_job": "9c4379be86a96cc8dc266b4011a6f8fcee3cd00b1e9720a87981ed31e9e5bc36",
+    "remaining_warnings": "Five missing DOI warnings; all five records remain queued for human bibliographic review.",
+    "report_identical_to_local_execution": true,
+    "report_sha256": "6d2ffe5ce5e8d8b7b94fe190ad215151b9faae00d2ea32c6f1a8fc3fb3b466b7",
+    "summary": {
+      "ai_risk_issue_count": 5,
+      "conflict_count": 0,
+      "error_count": 0,
+      "info_count": 5,
+      "review_queue_count": 5,
+      "total_references": 5,
+      "unresolved_count": 0,
+      "verified_references": 5,
+      "warning_count": 5
+    },
+    "validation_diagnostics": [],
+    "validation_ok": true,
+    "validation_sha256": "a0a1b76617f52debe9cc6fa0df93972527a196a820c21c4720dd6eac7a0a7c81",
+    "version": "0.1.20"
+  },
+  "workflow": "Publication preparation"
+}

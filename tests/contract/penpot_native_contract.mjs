@@ -3,9 +3,10 @@ import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, stat } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { Readable } from "node:stream";
 import test from "node:test";
 import { assertColourEdit, assertSameScene, checkpointFrom, decodeNative, decodeToolValue,
-  EvidenceWriter, parseMcpReply, redact, sha256 } from "../../adapters/penpot/qualification/native.mjs";
+  EvidenceWriter, parseMcpReply, readNativeDownload, redact, sha256 } from "../../adapters/penpot/qualification/native.mjs";
 
 const reply = (id = 1) => ({ jsonrpc: "2.0", id, result: { content: [] } });
 const state = () => ({ schema_version: "0.1.0", condition_id: "penpot-app", attempt_id: "contract-only",
@@ -63,6 +64,77 @@ test("native byte envelopes reject malformed base64, non-project content and ove
   assert.throws(() => decodeNative({ __type: "base64", data: "%%%" }));
   assert.throws(() => decodeNative({ __type: "base64", data: Buffer.alloc(64).toString("base64") }), /ZIP archive/);
   assert.throws(() => decodeNative({ __type: "base64", data: Buffer.alloc(16 * 1024 * 1024 + 1).toString("base64") }), /size bound/);
+});
+
+function fakeDownload(chunks, { url = "http://127.0.0.1:9001/assets/tmpfile/project", failure = null } = {}) {
+  const calls = { stream: 0, cancelled: 0, deleted: 0 };
+  return { calls, url: () => url, createReadStream: async () => { calls.stream++; return Readable.from(chunks); },
+    failure: async () => failure, cancel: async () => { calls.cancelled++; }, delete: async () => { calls.deleted++; } };
+}
+
+test("native UI downloads preserve real archive bytes and remove the temporary browser file", async () => {
+  const bytes = Buffer.alloc(80);
+  bytes.set([80, 75, 3, 4]);
+  const download = fakeDownload([bytes.subarray(0, 17), bytes.subarray(17)]);
+  assert.deepEqual(await readNativeDownload(download), bytes);
+  assert.deepEqual(download.calls, { stream: 1, cancelled: 0, deleted: 1 });
+});
+
+test("native UI downloads reject other origins, failed downloads, invalid archives and oversize", async () => {
+  const bytes = Buffer.alloc(80);
+  bytes.set([80, 75, 3, 4]);
+  for (const [download, message] of [
+    [fakeDownload([bytes], { url: "https://outside.example/project.penpot" }), /fixed loopback origin/],
+    [fakeDownload([bytes], { failure: "cancelled by browser" }), /native download failed/],
+    [fakeDownload([Buffer.alloc(80)]), /ZIP archive/],
+    [fakeDownload([Buffer.alloc(16 * 1024 * 1024 + 1)]), /size bound/],
+  ]) {
+    await assert.rejects(readNativeDownload(download), message);
+    assert.equal(download.calls.cancelled, 1);
+    assert.equal(download.calls.deleted, 1);
+  }
+});
+
+test("native UI download deadline cancels an unfinished stream and deletes temporary bytes", async () => {
+  const download = fakeDownload([]);
+  const stalled = new Readable({ read() {} });
+  download.createReadStream = async () => stalled;
+  await assert.rejects(readNativeDownload(download, { timeoutMs: 20 }), /download deadline/);
+  assert.equal(stalled.destroyed, true);
+  assert.equal(download.calls.cancelled, 1);
+  assert.equal(download.calls.deleted, 1);
+});
+
+test("native UI cleanup deadlines still attempt deletion when cancellation stalls", async () => {
+  const download = fakeDownload([]);
+  const stalled = new Readable({ read() {} });
+  download.createReadStream = async () => stalled;
+  download.cancel = () => { download.calls.cancelled++; return new Promise(() => {}); };
+  const outcome = await Promise.race([
+    readNativeDownload(download, { timeoutMs: 20, cleanupTimeoutMs: 20 })
+      .then(() => "unexpected success", (error) => error),
+    new Promise((resolve) => setTimeout(() => resolve("cleanup remained pending"), 1000)),
+  ]);
+  assert.ok(outcome instanceof Error, String(outcome));
+  assert.match(String(outcome), /cancel cleanup deadline/);
+  assert.equal(download.calls.cancelled, 1);
+  assert.equal(download.calls.deleted, 1);
+  assert.equal(stalled.destroyed, true);
+});
+
+test("native UI cleanup cannot claim success when deleting a completed download stalls", async () => {
+  const bytes = Buffer.alloc(80);
+  bytes.set([80, 75, 3, 4]);
+  const download = fakeDownload([bytes]);
+  download.delete = () => { download.calls.deleted++; return new Promise(() => {}); };
+  const outcome = await Promise.race([
+    readNativeDownload(download, { cleanupTimeoutMs: 20 })
+      .then(() => "unexpected success", (error) => error),
+    new Promise((resolve) => setTimeout(() => resolve("cleanup remained pending"), 1000)),
+  ]);
+  assert.ok(outcome instanceof Error, String(outcome));
+  assert.match(String(outcome), /delete cleanup deadline/);
+  assert.equal(download.calls.deleted, 1);
 });
 
 test("text retention redacts exact credentials, query keys and bearer headers before hashing", async () => {

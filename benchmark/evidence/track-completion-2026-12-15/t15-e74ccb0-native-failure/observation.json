@@ -1,0 +1,50 @@
+{
+  "application_qualified": false,
+  "artifact": {
+    "bytes": 179119,
+    "crc_verified": true,
+    "id": 16876880987,
+    "member_count": 42,
+    "sha256": "53b9b061af7c80feaf3fe6ddb4698f60d7c83ee21036ce6b65223f633fdfe147"
+  },
+  "conclusion": "failure",
+  "diagnosis": {
+    "call_matches_live_api_declaration": true,
+    "classification": "Observed pinned upstream plugin-export incompatibility; UI alternative requires a fresh full replay.",
+    "current_native_ui_route": "create-export-binfile-job",
+    "current_native_ui_source": "frontend/src/app/main/data/exports/files.cljs",
+    "current_worker_source": "frontend/src/app/worker/exports.cljs",
+    "obsolete_worker_command": ":export-files",
+    "pinned_upstream_commit": "4651a5962ffe83925d775d1b80af4e702e9fab81",
+    "plugin_file_source": "frontend/src/app/plugins/file.cljs"
+  },
+  "github_job_id": 152501713490,
+  "github_run_id": 49532940765,
+  "model_calls": 0,
+  "observations": {
+    "container_cleanup_succeeded": true,
+    "contexts_passed": 0,
+    "failure": "File.export plugin call returns No matching clause after first native scene and SVG creation.",
+    "http_200_readiness": true,
+    "mcp_calls": 8,
+    "readiness_seconds": 24.025,
+    "relay_peak_connections": 9,
+    "relay_reserved_bytes": 12493957,
+    "relay_shutdown_succeeded": true,
+    "relay_transport_errors": 0
+  },
+  "observed_at": "2026-12-15T11:55:54.289575+00:00",
+  "production_deployment": false,
+  "retained_files": {
+    "mcp-004.json": "9e6f6b614e87d8e267b18f224e3e44b12aaa32dd063e33df6c8cc50588d94a95",
+    "mcp-008-request.json": "754c0319a473148b758f330b095a95f56b93e018b1c812a8f626e5be1c823d4d",
+    "mcp-008.json": "73c57eaefee6d50475feea6e3cf720a4953fc4f78f4eb30d90c89f9ca4d4811a",
+    "native-qualification.json": "30318046c6e00305e3257a6f5ca69cea6bba42d859a0e405ee77a944bb9c18c9",
+    "native-replay.log": "d163ec934555d59f4173e88e6ecb05d12ebf048dccb8f7728ee3b374edf444bd",
+    "runtime-qualification.json": "c5480e9ab94cd63efe08d7910d0b19f6a5134e09c4325d24ed373c55f46be9bf"
+  },
+  "schema_version": "pelicanbench.t15-native-failure-observation.v1",
+  "scientific_acceptance": false,
+  "source_commit": "e74ccb020bb610ddb0ef9d892e243caa38d2113f",
+  "source_tree": "7ee51d121191e2d8eeb83ec2985edf24bcb771e3"
+}

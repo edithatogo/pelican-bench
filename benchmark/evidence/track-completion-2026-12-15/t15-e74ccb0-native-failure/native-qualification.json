@@ -1,0 +1,239 @@
+{
+  "schema_version": "0.1.0",
+  "condition_id": "penpot-app",
+  "evidence_level": "E2",
+  "evidence_kind": "actual-native-reference-fixture",
+  "application_qualified": false,
+  "model_calls": 0,
+  "independent_reproduction": false,
+  "production_qualified": false,
+  "scientific_acceptance": false,
+  "runtime": {
+    "schema_version": "0.1.0",
+    "condition_id": "penpot-app",
+    "application_version": "2.20.0",
+    "upstream_commit": "4651a5962ffe83925d775d1b80af4e702e9fab81",
+    "upstream_url": "https://github.com/penpot/penpot/tree/4651a5962ffe83925d775d1b80af4e702e9fab81",
+    "image_platform": "linux/amd64",
+    "image_digests_observed_date": "2026-12-15",
+    "image_digest_source": "Docker Hub registry v2 manifests (authenticated public pull, no image layers downloaded)",
+    "images": {
+      "penpot-frontend": "penpotapp/frontend@sha256:5b4669098f62e3d4dffc1fb692322bb3a2e9ba2c9c8f314ae093e45841e2306e",
+      "penpot-backend": "penpotapp/backend@sha256:0a851b670861bc58386c352bfa3b951af3b55842510951cb44a2c8019f7e5291",
+      "penpot-mcp": "penpotapp/mcp@sha256:b47fb79fb8db9c2a15a4be6325a758f9d0c0ea6683967c73229266ba37b75f55",
+      "penpot-exporter": "penpotapp/exporter@sha256:0f9594701fbdf085a1c143baf3660ff0c17db864201b4c2a7657651a29a5fe75",
+      "penpot-postgres": "postgres@sha256:868b5ee219026c0f34c99d696d4494ccb3705cf1a18bed1e0b9de64d9c011ccd",
+      "penpot-valkey": "valkey/valkey@sha256:d7fbb828d41b0d6859be1f33d53f65b5f7c3f07a4052e6b83b3b3664d2f147cd"
+    },
+    "platform_manifest_digests": {
+      "penpot-frontend": "sha256:a8dbddd09a181eaa0c65e3f644d414c266c06174afd43567759a2076b9c6e5d2",
+      "penpot-backend": "sha256:a2d70713267e46a8d196b2993ef94d194335ef3eb9c81266640a0142a3defaa9",
+      "penpot-mcp": "sha256:1617ea99f7686fb0a4806e03085a132aba01cbba60fceb4dae4eb3772fcf1677",
+      "penpot-exporter": "sha256:7a7374a251c9401371aa720c28ab5e150a94ad0a00201eeda53b012864459af2",
+      "penpot-postgres": "sha256:b14fdb40f71c4ccdaf0f01afb3207f1f7e50fe281ad7480fe24e9974632bd892",
+      "penpot-valkey": "sha256:714a930c76d0122f7233ef9a8a86341156e08db5cbeecb3ba8ca745d4e41d7cf"
+    },
+    "mcp_protocol_version": "2026-07-28",
+    "playwright_version": "1.66.0",
+    "playwright_lock": "web/scene-renderer/package-lock.json",
+    "scenario_ids": [
+      "beach-footpath",
+      "velodrome",
+      "enduro-world-championships",
+      "belgian-cobbled-classic"
+    ],
+    "model_calls": 0,
+    "maximum_mcp_calls": 160,
+    "maximum_response_bytes": 16777216,
+    "maximum_artifact_bytes": 16777216,
+    "maximum_total_artifact_bytes": 134217728,
+    "maximum_trajectory_seconds": 1200,
+    "qualification_scope": "Trusted static native reference fixtures only; no model, human, semantic validity, animation, independent replay, or production qualification."
+  },
+  "scenarios": [
+    {
+      "scenario_id": "beach-footpath",
+      "attempt_id": "native-beach-footpath",
+      "artifact_prefix": "context-1",
+      "status": "failed",
+      "passed": false,
+      "file_id": "4c22edd2-5949-8155-8009-19a69888eaf5"
+    },
+    {
+      "scenario_id": "velodrome",
+      "attempt_id": "native-velodrome",
+      "artifact_prefix": "context-2",
+      "status": "not_started",
+      "passed": false
+    },
+    {
+      "scenario_id": "enduro-world-championships",
+      "attempt_id": "native-enduro-world-championships",
+      "artifact_prefix": "context-3",
+      "status": "not_started",
+      "passed": false
+    },
+    {
+      "scenario_id": "belgian-cobbled-classic",
+      "attempt_id": "native-belgian-cobbled-classic",
+      "artifact_prefix": "context-4",
+      "status": "not_started",
+      "passed": false
+    }
+  ],
+  "checks": [],
+  "mcp_calls": 8,
+  "expected_tool_failures": 0,
+  "unexpected_failures": [
+    "AssertionError [ERR_ASSERTION]: Tool execution failed: PluginTaskError: Error handling task: No matching clause: \n    at decodeToolValue (file:///home/runner/work/pelican-bench/pelican-bench/adapters/penpot/qualification/native.mjs:70:10)\n    at execute (file:///home/runner/work/pelican-bench/pelican-bench/adapters/penpot/qualification/native.mjs:228:35)\n    at async retainState (file:///home/runner/work/pelican-bench/pelican-bench/adapters/penpot/qualification/native.mjs:264:54)\n    at async main (file:///home/runner/work/pelican-bench/pelican-bench/adapters/penpot/qualification/native.mjs:353:7)"
+  ],
+  "observation_method": "official Plugin API state, official exports and actual browser screenshots",
+  "control_method": "official integrated MCP/Plugin API; native browser undo and reload",
+  "browser": {
+    "version": "160.0.8195.19",
+    "playwright": "1.66.0",
+    "executable_sha256": "eee6647fcd39aee31cbc3e343fc9bf36193baf72d7d984bd6cbf4d131711fcf9"
+  },
+  "bootstrap": {
+    "method": "official create-demo-profile",
+    "real_account": false,
+    "email_sent": false,
+    "requested_profile_lifetime": "1h",
+    "credential_retention": false,
+    "renderer": "svg"
+  },
+  "plugin_assets": [
+    {
+      "path": "/plugins/mcp/",
+      "bytes": 4707,
+      "sha256": "60cdeedc4e4c5a71f11574fa8d30c3f4f4eb5dba34f5d39b61b2bbfc0654db0a"
+    },
+    {
+      "path": "/plugins/mcp/assets/index-Bjc5nHZc.css",
+      "bytes": 22475,
+      "sha256": "3130e14bb43ac418e106e8fa0940e30db85f1fb4a2277b9f51d4c52b2a5f71af"
+    },
+    {
+      "path": "/plugins/mcp/assets/index-CLR3YHSN.js",
+      "bytes": 6931,
+      "sha256": "a21487aa53a211d808d9bd38d7dbd0bd982b958e3c654813b7f7e663c31b571d"
+    },
+    {
+      "path": "/plugins/mcp/plugin.js",
+      "bytes": 14605,
+      "sha256": "f6e85e4b07cefac623e922e5eb66a44a7d7e4ee64626bfda7aa3b5f81cc11681"
+    }
+  ],
+  "browser_errors": [],
+  "source_hashes": {
+    "adapters/penpot/qualification/native.mjs": "099d60a0dd6462735e780f1107c012a2128be6476a428407f90750d4fdbff6d4",
+    "adapters/penpot/qualification/reference.mjs": "33679fbedf61a4e93aa25c8cb226eda078a910c3de77cbc117a4c1562a176ea6",
+    "adapters/penpot/qualification/runtime.json": "28579822426e6f773267be7dfe4fec77458be3c20cc2c056e04342ec92d93bca",
+    "adapters/penpot/qualification/compose.json": "c3b60a783bed67f2aa561e06e686b9e0afb59042ac66ec828f00b54db997363a",
+    "benchmark/experiments/cycling-context-v1.json": "26e52b118fe04dd06e95817bfbe4f200a55d1ce29c420f7b2d3964ee1d21493d",
+    "web/scene-renderer/package-lock.json": "c48ee29e9aa26ef0c70504c51c9099eaef6f919021361e8f5ec41d6f1318752c"
+  },
+  "artifacts": [
+    {
+      "path": "mcp-001-request.json",
+      "bytes": 479,
+      "sha256": "ce138903eee0ef6972b42ca21ddf31ac444490978c024d21bd20081fffcd45ca"
+    },
+    {
+      "path": "mcp-001.json",
+      "bytes": 4972,
+      "sha256": "471f6609ac77dd9b730fba99d7a18ed8bf859acb33c0bce7c4741e5c0a46465b"
+    },
+    {
+      "path": "tool-definitions.json",
+      "bytes": 5212,
+      "sha256": "d30619966607feb5b28e44a2dc9785123357ecfb8ebbf012cca17e6442ffb79a"
+    },
+    {
+      "path": "mcp-002-request.json",
+      "bytes": 539,
+      "sha256": "d29342d45e8d0148a70f9ca62ba070a32d12621ac17e8114ce9ac8d550e0ed9d"
+    },
+    {
+      "path": "mcp-002.json",
+      "bytes": 41066,
+      "sha256": "32e8dff2589ce5be78138bdcaa3a673c2acf4e9de234199536b1cb49cf1bbf07"
+    },
+    {
+      "path": "mcp-003-request.json",
+      "bytes": 594,
+      "sha256": "254c0c1cb0c601a308881eb2a53d979f3e96aa4c2751b54a61fa82311a26cebd"
+    },
+    {
+      "path": "mcp-003.json",
+      "bytes": 1301,
+      "sha256": "b658576dbde65760354530e3362983773712dde36b9b7f1ca69d48cef1144038"
+    },
+    {
+      "path": "mcp-004-request.json",
+      "bytes": 593,
+      "sha256": "318fb586b438c8894f532b602f1830f369ed10b06887ed3574b8f8941cf682ec"
+    },
+    {
+      "path": "mcp-004.json",
+      "bytes": 1549,
+      "sha256": "9e6f6b614e87d8e267b18f224e3e44b12aaa32dd063e33df6c8cc50588d94a95"
+    },
+    {
+      "path": "mcp-005-request.json",
+      "bytes": 601,
+      "sha256": "bdd16bfe8f6d3cf0f0f4410eb94a8d37756534c70a5dde68d9b58bb80f9e80d9"
+    },
+    {
+      "path": "mcp-005.json",
+      "bytes": 1394,
+      "sha256": "ecb8d27ba47bc34fd3961d73bee5d8ffacda25bf3ae95130629122b569b6e909"
+    },
+    {
+      "path": "mcp-006-request.json",
+      "bytes": 1019,
+      "sha256": "54c1341f9d81d4163a7f0b981aaf3dba00357b0b249af34607ba1726a3f47873"
+    },
+    {
+      "path": "mcp-006.json",
+      "bytes": 1555,
+      "sha256": "dabcd8f6ac48560bab326918287509f403f596790e28c931c50b1656de73c0e2"
+    },
+    {
+      "path": "mcp-007-request.json",
+      "bytes": 11386,
+      "sha256": "5464cc7b05546379d6f4e54018ae6b1aa5e58411013e797955f567ef9ef51e25"
+    },
+    {
+      "path": "mcp-007.json",
+      "bytes": 61052,
+      "sha256": "138b2bca4b6969adf9a048018705a639de8dbad001679b8ab0e5f5ce015b882c"
+    },
+    {
+      "path": "context-1-initial.json",
+      "bytes": 37638,
+      "sha256": "c9dd6f00b78b1bf5890415419d615f16e1276143b789ca131e15a615eec3dd2e"
+    },
+    {
+      "path": "context-1-initial.svg",
+      "bytes": 21330,
+      "sha256": "df639d5871df3de1ac1427c84e621e74543836db026e925ee37dc9d11574088c"
+    },
+    {
+      "path": "mcp-008-request.json",
+      "bytes": 661,
+      "sha256": "754c0319a473148b758f330b095a95f56b93e018b1c812a8f626e5be1c823d4d"
+    },
+    {
+      "path": "mcp-008.json",
+      "bytes": 1041,
+      "sha256": "73c57eaefee6d50475feea6e3cf720a4953fc4f78f4eb30d90c89f9ca4d4811a"
+    },
+    {
+      "path": "failure-browser.png",
+      "bytes": 92141,
+      "sha256": "a62f8a63ec3038eb63ab74b9fe13165c882a0695ffc10df2ecaa70607fd5008c"
+    }
+  ],
+  "artifact_bytes": 286123
+}
