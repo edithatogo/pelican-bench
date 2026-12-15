@@ -88,7 +88,56 @@ def test_renovate_dashboard_schema_migration_preserves_enabled_gate(
 )
 def test_dashboard_missing_or_nonboolean_enablement_is_rejected(tmp_path: Path, dashboard) -> None:
     (tmp_path / "renovate.json").write_text(
-        json.dumps({"enabled": True, "dependencyDashboard": dashboard})
+        json.dumps(
+            {
+                "enabled": True,
+                "extends": [":dependencyDashboard"],
+                "dependencyDashboard": dashboard,
+            }
+        )
+    )
+    assert any(
+        item.code == "renovate-disabled" for item in _validate_quality_configuration(tmp_path)
+    )
+
+
+@pytest.mark.parametrize(
+    ("presets", "enabled"),
+    [
+        ([":dependencyDashboard"], True),
+        ([":disableDependencyDashboard", ":dependencyDashboard"], True),
+        ([":dependencyDashboard", ":disableDependencyDashboard"], False),
+        ([":dependencyDashboard", "unknown:preset"], False),
+        ([], False),
+        (":dependencyDashboard", False),
+        ({":dependencyDashboard": True}, False),
+        ([None, ":dependencyDashboard"], False),
+    ],
+)
+def test_dashboard_preset_must_be_well_formed_and_last(
+    tmp_path: Path, presets, enabled: bool
+) -> None:
+    (tmp_path / "renovate.json").write_text(json.dumps({"enabled": True, "extends": presets}))
+    rejected = any(
+        item.code == "renovate-disabled" for item in _validate_quality_configuration(tmp_path)
+    )
+    assert rejected is not enabled
+
+
+@pytest.mark.parametrize(
+    "ignored_presets", [[":dependencyDashboard"], ":dependencyDashboard", [None], None]
+)
+def test_ignored_or_malformed_dashboard_preset_cannot_enable_dashboard(
+    tmp_path: Path, ignored_presets
+) -> None:
+    (tmp_path / "renovate.json").write_text(
+        json.dumps(
+            {
+                "enabled": True,
+                "extends": [":dependencyDashboard"],
+                "ignorePresets": ignored_presets,
+            }
+        )
     )
     assert any(
         item.code == "renovate-disabled" for item in _validate_quality_configuration(tmp_path)

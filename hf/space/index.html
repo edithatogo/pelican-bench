@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>PelicanBench Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">PelicanBench · artifact inspection</p>
+    <h1>Explore recorded scorecards</h1>
+    <p>Open local scorecard JSON or runner results JSONL. Files stay in your browser.</p>
+  </header>
+  <aside>Evidence levels and scores are reported by the imported file. This viewer does
+    not verify provenance, run a scorer, qualify a model or collect study responses.</aside>
+  <section aria-labelledby="import-heading">
+    <h2 id="import-heading">Choose artifacts</h2>
+    <label for="files">JSON or JSONL files (2 MB and 1,000 records per import)</label>
+    <input id="files" type="file" accept=".json,.jsonl,application/json" multiple>
+    <button id="clear" type="button">Clear view</button>
+    <p id="error" role="alert"></p>
+  </section>
+  <section aria-labelledby="records-heading">
+    <h2 id="records-heading">Recorded results</h2>
+    <div class="filters">
+      <label>Task or model <input id="query" type="search" placeholder="Filter imported records"></label>
+      <label>Model <select id="model"><option value="">All models</option></select></label>
+      <label>Outcome <select id="outcome">
+        <option value="">All outcomes</option>
+        <option value="passed">Passed recorded gates</option>
+        <option value="failed">Failed recorded gates</option>
+        <option value="unscored">Unscored trial</option>
+      </select></label>
+    </div>
+    <p id="count" role="status">No artifacts loaded.</p>
+    <div class="table-scroll">
+      <table>
+        <caption>Imported records, in source order</caption>
+        <thead><tr><th scope="col">Task</th><th scope="col">Model</th><th scope="col">Outcome</th><th scope="col">Aggregate</th><th scope="col">Reported level</th><th scope="col">Details</th></tr></thead>
+        <tbody id="records"></tbody>
+      </table>
+    </div>
+  </section>
+  <section aria-labelledby="details-heading">
+    <h2 id="details-heading" tabindex="-1">Record details</h2>
+    <pre id="details" tabindex="0">Choose a record to inspect its original JSON.</pre>
+  </section>
+  <details>
+    <summary>Inspect an SVG with the canonical local scorer</summary>
+    <p>The former hosted SVG evaluation is now local. In an installed PelicanBench
+      Python environment, use the existing API and then open its saved scorecard here:</p>
+    <pre>from pathlib import Path
+from pelicanbench.explorer import evaluate
+
+summary, scorecard = evaluate(Path("submission.svg").read_text(encoding="utf-8"))
+Path("scorecard.json").write_text(scorecard + "\n", encoding="utf-8")
+print(summary)</pre>
+    <p>This structural check supplies no semantic judge or empirical calibration.
+      SVG source is never executed or rendered by this viewer.</p>
+  </details>
+</main>
+<script type="module" src="explorer.mjs"></script>
+</body>
+</html>

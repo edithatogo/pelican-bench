@@ -4,7 +4,12 @@ import hashlib
 import json
 from pathlib import Path
 
+import pytest
+
+from pelicanbench.io import content_hash, file_hash, write_json
 from pelicanbench.release_packaging import (
+    _validate_clean_clone_receipt,
+    compare_clean_clone_receipts,
     create_deterministic_tar_gz,
     create_deterministic_zip,
 )
@@ -13,6 +18,228 @@ from pelicanbench.release_records import PackagedArtifact, ReleasePackageReceipt
 
 def _digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _clean_clone_evidence(root: Path, receipt: Path) -> dict[str, object]:
+    (root / "pyproject.toml").write_text("fixture project\n", encoding="utf-8")
+    (root / "uv.lock").write_text("fixture lock\n", encoding="utf-8")
+    log = receipt.with_name(receipt.name + ".log")
+    log.write_text("fixture checks\nHARNESS_OK\n", encoding="utf-8")
+    environment = {
+        "python": "3.14",
+        "platform": "test fixture",
+        "packages": [{"name": "pelicanbench", "version": "0.4.0a1"}],
+    }
+    value = {
+        "schema_version": "1.1.0",
+        "verification": "local-clean-clone",
+        "evidence_level": "E2",
+        "empirical_claim": False,
+        "independent_reproduction": False,
+        "commit": "a" * 40,
+        "tree": "b" * 40,
+        "harness_result": "HARNESS_OK",
+        "harness_log": log.name,
+        "harness_log_sha256": file_hash(log),
+        "dependency_install": "uv-sync-locked-dev",
+        "pyproject_sha256": file_hash(root / "pyproject.toml"),
+        "lock_sha256": file_hash(root / "uv.lock"),
+        "environment": environment,
+        "environment_digest": content_hash(environment),
+    }
+    write_json(receipt, value)
+    return value
+
+
+@pytest.mark.parametrize(
+    ("field", "replacement"),
+    [
+        ("schema_version", "1.0.0"),
+        ("verification", "self-asserted"),
+        ("commit", "c" * 40),
+        ("tree", "d" * 40),
+        ("harness_result", "failed"),
+        ("dependency_install", "ambient-environment"),
+        ("pyproject_sha256", "sha256:" + "0" * 64),
+        ("lock_sha256", "sha256:" + "0" * 64),
+        ("environment_digest", "sha256:" + "0" * 64),
+        ("environment", {}),
+        ("evidence_level", "E4"),
+        ("empirical_claim", True),
+        ("empirical_claim", 0),
+        ("independent_reproduction", True),
+        ("harness_log", "../outside.log"),
+        ("harness_log", "receipt.json"),
+        ("harness_log_sha256", "sha256:" + "0" * 64),
+    ],
+)
+def test_clean_clone_rejects_mismatched_or_promoted_evidence(
+    tmp_path: Path, field: str, replacement: object
+):
+    receipt = tmp_path / "receipt.json"
+    value = _clean_clone_evidence(tmp_path, receipt)
+    value[field] = replacement
+    write_json(receipt, value)
+    with pytest.raises(ValueError, match="clean-clone"):
+        _validate_clean_clone_receipt(tmp_path, receipt, commit="a" * 40, tree="b" * 40)
+
+
+def test_clean_clone_requires_retained_successful_log(tmp_path: Path):
+    receipt = tmp_path / "receipt.json"
+    value = _clean_clone_evidence(tmp_path, receipt)
+    accepted, log = _validate_clean_clone_receipt(tmp_path, receipt, commit="a" * 40, tree="b" * 40)
+    assert accepted == value
+    log.write_text("HARNESS_OK\nsubsequent failure\n", encoding="utf-8")
+    value["harness_log_sha256"] = file_hash(log)
+    write_json(receipt, value)
+    with pytest.raises(ValueError, match="successful completion"):
+        _validate_clean_clone_receipt(tmp_path, receipt, commit="a" * 40, tree="b" * 40)
+    log.unlink()
+    with pytest.raises(ValueError, match="missing, unsafe or changed"):
+        _validate_clean_clone_receipt(tmp_path, receipt, commit="a" * 40, tree="b" * 40)
+
+
+def _comparison_evidence(tmp_path: Path, monkeypatch) -> list[Path]:
+    from pelicanbench import release_packaging as rp
+
+    monkeypatch.setattr(
+        rp, "_run", lambda _root, *_args: "b" * 40 if _args[-1] == "HEAD^{tree}" else "a" * 40
+    )
+    paths = [tmp_path / "linux.json", tmp_path / "macos.json"]
+    for path, platform in zip(paths, ("Linux", "Darwin"), strict=True):
+        value = _clean_clone_evidence(tmp_path, path)
+        environment = value["environment"]
+        assert isinstance(environment, dict)
+        environment["platform"] = platform
+        replay = path.with_name(path.name + ".replay")
+        replay.mkdir()
+        artifact = replay / "fixture.svg"
+        artifact.write_text("<svg/>\n", encoding="utf-8")
+        value.update(
+            environment_digest=content_hash(environment),
+            source_date_epoch=1785628800,
+            replay_result_hash="sha256:" + "d" * 64,
+            replay_directory=replay.name,
+            replay_artifacts=[
+                {
+                    "path": "fixture.svg",
+                    "media_type": "image/svg+xml",
+                    "sha256": file_hash(artifact),
+                    "bytes": artifact.stat().st_size,
+                }
+            ],
+        )
+        manifest = replay / "run-manifest.json"
+        write_json(
+            manifest,
+            {"result_hash": value["replay_result_hash"], "artifacts": value["replay_artifacts"]},
+        )
+        value["replay_manifest_sha256"] = file_hash(manifest)
+        write_json(path, value)
+    return paths
+
+
+def test_compare_clean_clones_preserves_technical_evidence_boundary(tmp_path: Path, monkeypatch):
+    paths = _comparison_evidence(tmp_path, monkeypatch)
+    report = compare_clean_clone_receipts(tmp_path, paths)
+    assert report["passed"] is True
+    assert report["evidence_level"] == "E2"
+    assert report["independent_reproduction"] is False
+    assert report["empirical_claim"] is False
+    assert len(report["receipts"]) == 2
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "duplicate",
+        "single",
+        "same-platform",
+        "replay",
+        "artifacts",
+        "epoch",
+        "missing",
+        "invalid-artifact",
+    ],
+)
+def test_compare_clean_clones_rejects_incomplete_or_incompatible_receipts(
+    tmp_path: Path, monkeypatch, mutation: str
+):
+    paths = _comparison_evidence(tmp_path, monkeypatch)
+    value = json.loads(paths[1].read_text())
+    if mutation == "duplicate":
+        paths[1] = paths[0]
+    elif mutation == "single":
+        paths.pop()
+    elif mutation == "same-platform":
+        value["environment"]["platform"] = "Linux"
+        value["environment_digest"] = content_hash(value["environment"])
+    elif mutation == "replay":
+        value["replay_result_hash"] = "sha256:" + "f" * 64
+    elif mutation == "artifacts":
+        value["replay_artifacts"][0]["bytes"] = 101
+    elif mutation == "epoch":
+        value["source_date_epoch"] += 1
+    elif mutation == "missing":
+        del value["replay_result_hash"]
+    else:
+        value["replay_artifacts"][0]["sha256"] = "not-a-digest"
+    if mutation not in {"duplicate", "single"}:
+        write_json(paths[1], value)
+    with pytest.raises(ValueError):
+        compare_clean_clone_receipts(tmp_path, paths)
+
+
+def test_clean_clone_rejects_log_escape_and_metadata_only_success(tmp_path: Path):
+    root = tmp_path / "repo"
+    root.mkdir()
+    receipt = root / "receipt.json"
+    value = _clean_clone_evidence(root, receipt)
+    log = root / str(value["harness_log"])
+    outside = tmp_path / "outside.log"
+    outside.write_bytes(log.read_bytes())
+    log.unlink()
+    log.symlink_to(outside)
+    with pytest.raises(ValueError, match="unsafe"):
+        _validate_clean_clone_receipt(root, receipt, commit="a" * 40, tree="b" * 40)
+    write_json(receipt, {"harness_result": "HARNESS_OK"})
+    with pytest.raises(ValueError, match="schema_version"):
+        _validate_clean_clone_receipt(root, receipt, commit="a" * 40, tree="b" * 40)
+    write_json(receipt, ["HARNESS_OK"])
+    with pytest.raises(ValueError, match="JSON object"):
+        _validate_clean_clone_receipt(root, receipt, commit="a" * 40, tree="b" * 40)
+
+
+def test_rejected_verification_preserves_existing_release(tmp_path: Path, monkeypatch):
+    from types import SimpleNamespace
+
+    from pelicanbench import release_packaging as rp
+
+    root = tmp_path / "repo"
+    root.mkdir()
+    output = tmp_path / "release"
+    output.mkdir()
+    previous = output / "previous.txt"
+    previous.write_text("retained", encoding="utf-8")
+    receipt = root / "receipt.json"
+    value = _clean_clone_evidence(root, receipt)
+    value["commit"] = "c" * 40
+    write_json(receipt, value)
+
+    def current_revision(_root: Path, *args: str) -> str:
+        if "status" in args:
+            return ""
+        return "b" * 40 if "HEAD^{tree}" in args else "a" * 40
+
+    monkeypatch.setattr(rp, "_run", current_revision)
+    monkeypatch.setattr(
+        rp, "evaluate_release_readiness", lambda *_args, **_kw: SimpleNamespace(ready=True)
+    )
+    with pytest.raises(ValueError, match="commit"):
+        rp.build_release_package(
+            root, output, version="0.4", tag="v0.4", clean_clone_receipt=receipt, overwrite=True
+        )
+    assert previous.read_text(encoding="utf-8") == "retained"
 
 
 def test_deterministic_archive_helpers(tmp_path: Path, monkeypatch):
@@ -195,7 +422,32 @@ def test_build_release_package_happy_path(tmp_path: Path, monkeypatch):
     # Leave the fuzz report absent to exercise optional evidence handling.
     (artifacts / "renderer-bridge.json").write_text('{"passed":true}\n', encoding="utf-8")
     clean_receipt = artifacts / "clean-clone-receipt.json"
-    clean_receipt.write_text('{"harness_result":"HARNESS_OK"}\n', encoding="utf-8")
+    clean_value = _clean_clone_evidence(root, clean_receipt)
+    replay = artifacts / "original-receipt.json.replay"
+    replay.mkdir()
+    replay_file = replay / "fixture.svg"
+    replay_file.write_text("<svg/>\n", encoding="utf-8")
+    (replay / "unlisted.txt").write_text("not release evidence", encoding="utf-8")
+    replay_artifacts = [
+        {
+            "path": "fixture.svg",
+            "media_type": "image/svg+xml",
+            "sha256": file_hash(replay_file),
+            "bytes": replay_file.stat().st_size,
+        }
+    ]
+    write_json(
+        replay / "run-manifest.json",
+        {"result_hash": "sha256:" + "d" * 64, "artifacts": replay_artifacts},
+    )
+    clean_value.update(
+        replay_directory=replay.name,
+        replay_manifest_sha256=file_hash(replay / "run-manifest.json"),
+        replay_result_hash="sha256:" + "d" * 64,
+        replay_artifacts=replay_artifacts,
+        source_date_epoch=1785628800,
+    )
+    write_json(clean_receipt, clean_value)
     (root / "coverage.xml").write_text(
         '<?xml version="1.0"?><coverage line-rate="0.95" branch-rate="0.91"/>',
         encoding="utf-8",
@@ -306,7 +558,75 @@ def test_build_release_package_happy_path(tmp_path: Path, monkeypatch):
     assert receipt.pilot_cells == 3
     assert receipt.publication_bundle_hash == publication_hash
     assert receipt.external_writes_executed is False
+    assert (output / replay.name / "fixture.svg").read_bytes() == replay_file.read_bytes()
+    assert not (output / replay.name / "unlisted.txt").exists()
+    assert (output / "clean-clone-replay.zip").is_file()
+    assert any(item.path == "clean-clone-replay.zip" for item in receipt.artifacts)
     assert (output / "release-qa-receipt.json").is_file()
     assert (output / "SHA256SUMS").is_file()
     assert (output / "pelican-bench-0.3.0-alpha.1.bundle").read_bytes() == b"bundle"
     assert "release-qa-receipt.json" in (output / "SHA256SUMS").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("destination", ["checkout", "parent", "git"])
+def test_release_destination_cannot_delete_repository(tmp_path: Path, destination: str):
+    from pelicanbench.release_packaging import build_release_package
+
+    project = tmp_path / "repo"
+    project.mkdir()
+    sentinel = project / "source.txt"
+    sentinel.write_text("preserved", encoding="utf-8")
+    output = {"checkout": project, "parent": tmp_path, "git": project / ".git"}[destination]
+    with pytest.raises(ValueError, match="checkout or Git metadata"):
+        build_release_package(project, output, version="test", tag="test", overwrite=True)
+    assert sentinel.read_text() == "preserved"
+
+
+def test_release_destination_cannot_overwrite_tracked_source(tmp_path: Path, monkeypatch):
+    from types import SimpleNamespace
+
+    from pelicanbench import release_packaging as rp
+
+    project = tmp_path / "repo"
+    source = project / "src"
+    source.mkdir(parents=True)
+    sentinel = source / "tracked.py"
+    sentinel.write_text("preserved", encoding="utf-8")
+    monkeypatch.setattr(rp, "_run", lambda _root, *args: "" if "status" in args else "a" * 40)
+    monkeypatch.setattr(rp, "_tracked_paths", lambda _root: [sentinel])
+    monkeypatch.setattr(
+        rp, "evaluate_release_readiness", lambda *_args, **_kwargs: SimpleNamespace(ready=True)
+    )
+    with pytest.raises(ValueError, match="tracked source"):
+        rp.build_release_package(project, source, version="test", tag="test", overwrite=True)
+    assert sentinel.read_text() == "preserved"
+
+
+def test_release_destination_preserves_retained_replay(tmp_path: Path, monkeypatch):
+    from types import SimpleNamespace
+
+    from pelicanbench import release_packaging as rp
+
+    paths = _comparison_evidence(tmp_path, monkeypatch)
+    monkeypatch.setattr(
+        rp,
+        "_run",
+        lambda _root, *args: (
+            "" if "status" in args else "b" * 40 if args[-1] == "HEAD^{tree}" else "a" * 40
+        ),
+    )
+    monkeypatch.setattr(rp, "_tracked_paths", lambda _root: [])
+    monkeypatch.setattr(
+        rp, "evaluate_release_readiness", lambda *_args, **_kwargs: SimpleNamespace(ready=True)
+    )
+    replay = paths[0].with_name(paths[0].name + ".replay")
+    with pytest.raises(ValueError, match="retained evidence"):
+        rp.build_release_package(
+            tmp_path,
+            replay,
+            version="test",
+            tag="test",
+            clean_clone_receipt=paths[0],
+            overwrite=True,
+        )
+    assert (replay / "fixture.svg").read_text() == "<svg/>\n"

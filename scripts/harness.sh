@@ -5,7 +5,28 @@ export PYTHONPATH=src
 export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1785628800}"
 if [[ "$(uname -s)" == "Darwin" ]]; then
   PB_DYLD_PATHS="/opt/homebrew/opt/cairo/lib:/opt/homebrew/lib:/usr/local/opt/cairo/lib:/usr/local/lib:/usr/lib"
+  if [[ -n "${PB_CAIRO_LIBRARY_DIR:-}" ]]; then
+    if [[ "$PB_CAIRO_LIBRARY_DIR" != /* || ! -f "$PB_CAIRO_LIBRARY_DIR/libcairo.2.dylib" ]]; then
+      printf '%s\n' 'PB_CAIRO_LIBRARY_DIR must contain the isolated Cairo library.' >&2
+      exit 1
+    fi
+    PB_DYLD_PATHS="$PB_CAIRO_LIBRARY_DIR:$PB_DYLD_PATHS"
+  fi
+  # Reconstruct after macOS strips DYLD_* when launching a system shell.
   export DYLD_FALLBACK_LIBRARY_PATH="${PB_DYLD_PATHS}${DYLD_FALLBACK_LIBRARY_PATH:+:${DYLD_FALLBACK_LIBRARY_PATH}}"
+fi
+if [[ -n "${PB_EXPECTED_CAIRO_VERSION:-}" ]]; then
+  python - <<'PYCAIRO'
+import os
+
+import cairocffi
+
+actual = cairocffi.cairo_version_string()
+expected = os.environ['PB_EXPECTED_CAIRO_VERSION']
+if actual != expected:
+    raise SystemExit(f'Cairo runtime mismatch: expected {expected}, loaded {actual}')
+print(f'Native Cairo runtime: {actual}')
+PYCAIRO
 fi
 
 cleanup() {
@@ -199,10 +220,11 @@ python -m pelicanbench.cli verification-receipt \
 printf '%s\n' '== Dependency-free quality, prose, toolchain, mutation, and taxonomy gates =='
 python scripts/static_audit.py --output artifacts/static-audit.json
 python scripts/prose_audit.py --output artifacts/prose-audit.json
-python scripts/toolchain_preflight.py --output artifacts/toolchain-preflight.json >/dev/null
-python scripts/mutation_smoke.py --output artifacts/mutation-smoke.json >/dev/null
-python scripts/run_test_matrix.py --output artifacts/test-taxonomy.json >/dev/null
-python scripts/quality_gate.py --output artifacts/quality-gate.json --coverage coverage.xml >/dev/null
+# Keep each gate's structured result in the retained harness log, including failures.
+python scripts/toolchain_preflight.py --output artifacts/toolchain-preflight.json
+python scripts/mutation_smoke.py --output artifacts/mutation-smoke.json
+python scripts/run_test_matrix.py --output artifacts/test-taxonomy.json
+python scripts/quality_gate.py --output artifacts/quality-gate.json --coverage coverage.xml
 
 if command -v ruff >/dev/null 2>&1; then
   printf '%s\n' '== Ruff =='

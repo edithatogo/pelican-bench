@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import runpy
+import subprocess
 import tomllib
 from pathlib import Path
 
@@ -56,6 +58,22 @@ def test_harness_optional_conformance_lanes_are_conditional(root: Path) -> None:
     assert "\n  entire status\n" not in harness
 
 
-def test_test_taxonomy_allows_concurrent_unit_execution(root: Path) -> None:
-    runner = (root / "scripts/run_test_matrix.py").read_text(encoding="utf-8")
-    assert 'CATEGORY_TIMEOUT_SECONDS = {"unit": 600}' in runner
+@pytest.mark.parametrize("category,limit", [("unit", 600), ("e2e", 180), ("integration", 60)])
+def test_taxonomy_watchdogs_remain_finite_and_fail_closed(
+    root: Path, monkeypatch: pytest.MonkeyPatch, category: str, limit: int
+) -> None:
+    runner = runpy.run_path(str(root / "scripts/run_test_matrix.py"))
+
+    def expired(command: list[str], **kwargs: object) -> None:
+        assert kwargs["timeout"] == limit
+        raise subprocess.TimeoutExpired(
+            command, limit, output=b"unfinished test\n", stderr=b"pending operation\n"
+        )
+
+    monkeypatch.setattr(subprocess, "run", expired)
+    result = runner["run_category"](root, category)
+    assert result.returncode == 124
+    assert result.passed is False
+    assert f"timed out after {limit}s" in result.output_tail
+    assert "unfinished test" in result.output_tail
+    assert "pending operation" in result.output_tail

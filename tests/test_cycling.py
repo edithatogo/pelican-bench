@@ -547,6 +547,43 @@ def test_probe_must_bind_movie_and_fixed_profile(tmp_path: Path, failure: str) -
     assert not verify_cycling_bundle(root).valid
 
 
+@pytest.mark.parametrize("reported", [48, "48", "48.0", "48/1", "+48"])
+def test_probe_accepts_bounded_native_number_forms(tmp_path: Path, reported: int | str) -> None:
+    root, value = _bundle(tmp_path)
+    record_cycling_bundle(root, value)
+    report = json.loads((root / "ffprobe-report.json").read_text())
+    report["report"]["streams"][0]["nb_read_frames"] = reported
+    _write_json(root / "ffprobe-report.json", report)
+    _refresh(root)
+    receipt = verify_cycling_bundle(root)
+    assert receipt.valid, receipt.errors
+    assert receipt.ffprobe_report_status == "reported-pass"
+
+
+@pytest.mark.parametrize(
+    "reported",
+    ["1e1000000000", "1e-1000000000", "48e0", "4_8", " 48 ", "0" * 65],
+)
+def test_probe_rejects_unbounded_numbers_before_fraction(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, reported: str
+) -> None:
+    root, value = _bundle(tmp_path)
+    record_cycling_bundle(root, value)
+    report = json.loads((root / "ffprobe-report.json").read_text())
+    report["report"]["streams"][0]["nb_read_frames"] = reported
+    _write_json(root / "ffprobe-report.json", report)
+    _refresh(root)
+
+    def unexpected_fraction(_value: object) -> None:
+        pytest.fail("untrusted numerical syntax reached Fraction before validation")
+
+    monkeypatch.setattr(cycling, "Fraction", unexpected_fraction)
+    receipt = verify_cycling_bundle(root)
+    assert not receipt.valid
+    assert receipt.ffprobe_report_status == "reported-fail"
+    assert "ffprobe numerical fields must be bounded" in receipt.errors[0]
+
+
 def test_failed_probe_and_incomplete_sequence_stay_in_denominator(tmp_path: Path) -> None:
     root = tmp_path / "failed"
     root.mkdir()

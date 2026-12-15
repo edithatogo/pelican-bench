@@ -1,5 +1,5 @@
 {
-  "blocker": "Source-independent assessment, staged blind-first human calibration, deterministic sampling, privacy-minimised exchange and judge qualification planning are E2 fixture-verified; participant governance, recruitment and empirical judge calibration remain outstanding.",
+  "blocker": "Source-independent assessment, staged blind-first human calibration, deterministic sampling, privacy-minimised exchange and judge qualification planning are E2 fixture-verified. Scoped calibration governance determinations are recorded; recruitment, consent execution, qualification of the human-rating runtime and store, and empirical judge calibration remain outstanding. Material protocol changes require re-determination.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/semantic.py",
@@ -17,7 +17,10 @@
     "tests/test_calibration.py",
     "tests/test_human_eval_exchange.py",
     "tests/integration/test_human_study.py",
-    "tests/integration/test_qualification.py"
+    "tests/integration/test_qualification.py",
+    "src/pelicanbench/human_study_exchange.py",
+    "tests/integration/test_human_study_exchange.py",
+    "docs/human-calibration-preparation.md"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -42,5 +45,5 @@
   "title": "Semantic judges and human calibration",
   "track_id": "T07",
   "type": "programme",
-  "updated_at": "2026-08-02T00:00:00Z"
+  "updated_at": "2026-12-15T00:00:00Z"
 }

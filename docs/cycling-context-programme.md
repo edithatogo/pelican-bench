@@ -10,6 +10,12 @@ the [four-stage programme](four-stage-programme.md). Its machine-readable source
 The heritage prompt, frozen SVG V1 study, r5 reference evidence and earlier
 `pelican-four-stage/0.1` catalogue retain their existing meanings and bytes.
 
+The receiving branch includes the SVG protocol amendments on main, including
+`PB-PROTOCOL-2026.08-r6`. References to r5 below identify the historical static
+evidence, not the current protocol revision. Current SVG preparation changes are
+recorded prospectively in the amendment ledger; they do not relabel or regenerate
+the archived cycling or static-scene receipts.
+
 ## Four paired semantic briefs
 
 Each row supplies one medium-independent brief. The condition adds the requested

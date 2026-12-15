@@ -6,6 +6,11 @@ It turns a memorable model demonstration into a reproducible research programme.
 
 > **Status:** `v0.4.0-alpha.1` is the prospective-pilot and quality-engineering alpha. It retains the measurement-validity repair and ecosystem contracts, then adds a committed 113-prompt candidate benchmark, an exact 48-prompt empirical replication bridge, deterministic 2,178-cell multi-model planning, staged human calibration, rights-aware corpus ingestion, eleven independent test classes, branch-aware coverage above 90%, mutation sentinels, Codecov, Renovate, Vale, and strict linting and typing gates. It is E2 fixture-verified, not yet prospectively executed, human-calibrated, remotely published or independently reproduced.
 
+The current execution handoffs are [SVG qualification in GitHub Actions](docs/qualification-actions.md)
+and [staged human-study preparation and return validation](docs/human-calibration-preparation.md).
+They expose missing runtime and collection controls while retaining actual source,
+artifact and response-integrity bindings.
+
 ## Why this exists
 
 Simon Willison has repeatedly used “a pelican riding a bicycle” as a compact test of LLM-generated SVG capability. Dylan Mordaunt subsequently explored the same problem through agentic drawing and argued that the attempts, feedback loops and contact sheets reveal more than a single selected image. PelicanBench preserves that history while expanding it into a dynamic benchmark that can ask whether systems:

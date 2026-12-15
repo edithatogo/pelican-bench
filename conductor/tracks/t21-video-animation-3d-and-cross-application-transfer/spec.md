@@ -23,6 +23,10 @@ unqualified by trusted references. New contextual and temporal work is partial;
 frozen SVG V1 and r5 commitments retain their meaning and bytes. See
 [`docs/cycling-context-programme.md`](../../../docs/cycling-context-programme.md).
 
+Here r5 identifies historical reference evidence. The receiving branch preserves
+the later current SVG protocol and append-only amendments from main; it does not
+restore the old r5 protocol as the current execution contract.
+
 ## MoSCoW requirements
 
 ### Must

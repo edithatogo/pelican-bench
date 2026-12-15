@@ -125,9 +125,44 @@ def test_judge_technical_and_human_calibration_gates_are_separate() -> None:
     }
 
     calibrated = [replace(item, human_agreement=0.9) for item in outcomes]
-    empirical = evaluate_judge_qualification(cells, calibrated, panel["qualification_gates"])
-    assert all(item.empirical_gate_passed for item in empirical)
-    assert {item.evidence_status for item in empirical} == {"E3-human-calibrated"}
+    unverified = evaluate_judge_qualification(cells, calibrated, panel["qualification_gates"])
+    assert all(not item.empirical_gate_passed for item in unverified)
+    assert all(item.human_agreement_threshold_met for item in unverified)
+    assert {item.evidence_status for item in unverified} == {
+        "E2-technical-qualified-human-calibration-required"
+    }
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"human_agreement": True},
+        {"human_agreement": "0.9"},
+        {"human_agreement": float("nan")},
+        {"schema_valid": "false"},
+        {"prompt_leakage": "false"},
+    ],
+)
+def test_judge_outcomes_reject_truthy_strings_and_nonprobabilities(changes):
+    values = {
+        "cell_id": "cell",
+        "schema_valid": True,
+        "output_complete": True,
+        "source_independent": True,
+        "prompt_leakage": False,
+        "task_correct": True,
+        **changes,
+    }
+    with pytest.raises(ValueError):
+        JudgeQualificationOutcome(**values)
+
+
+def test_judge_qualification_rejects_empty_and_duplicate_plans():
+    _, cells = load_default_judge_qualification_plan(ROOT)
+    with pytest.raises(ValueError, match="cannot be empty"):
+        evaluate_judge_qualification([], [], {})
+    with pytest.raises(ValueError, match="unique cell identifiers"):
+        evaluate_judge_qualification([cells[0], cells[0]], [], {})
 
 
 def test_judge_qualification_fails_closed_for_missing_or_duplicate_cells() -> None:

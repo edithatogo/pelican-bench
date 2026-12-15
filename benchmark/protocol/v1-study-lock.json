@@ -1,7 +1,12 @@
 {
-  "amendment_ledger_hash": "sha256:e697388bcc9c516d1af7b44a1b891c9c5fd70954c5dd847967bf73e912dadc0f",
+  "amendment_ledger_hash": "sha256:e4668b595e0a4c7ee63548147b9bbe732dd089353133e5318baf293ce627a5d7",
   "candidate_release": "PB-2026.08-v1-candidate",
   "files": [
+    {
+      "bytes": 3382,
+      "path": ".github/workflows/model-qualification.yml",
+      "sha256": "sha256:949b689fe9cc3136850964f074990f82a60a6d11e994141c437b24f305888b89"
+    },
     {
       "bytes": 581,
       "path": "benchmark/campaign/policy.json",
@@ -43,9 +48,9 @@
       "sha256": "sha256:4da4af3acdad0a786fafa88455a96d21a3c7a67b2e0e04e871575f1dd509bc2d"
     },
     {
-      "bytes": 1817,
+      "bytes": 2328,
       "path": "benchmark/protocol/lock-spec.json",
-      "sha256": "sha256:9c865821d75557a26cc9bc595a0c0f294cbe41a374cf2c8236d0630349935ba7"
+      "sha256": "sha256:21b42ab15923744b31b645fc38cb4647633ea54e9d039a3f736d9dbec61235c0"
     },
     {
       "bytes": 816,
@@ -68,6 +73,11 @@
       "sha256": "sha256:9cf4c0d87c21f86bc4fca7ef0f43d82f25238d42d476a33ed12768217d436f18"
     },
     {
+      "bytes": 7495,
+      "path": "docs/human-calibration-preparation.md",
+      "sha256": "sha256:3230cb486eeef190cce6e1c0e9408166bef596fde2cc20b6511710e701356296"
+    },
+    {
       "bytes": 6206,
       "path": "docs/human-evaluation-protocol.md",
       "sha256": "sha256:b1d666083e925f105f4c59cf0516b1fa00ecf80a2a9dbe1dc8d74ee4cec6f6be"
@@ -76,6 +86,11 @@
       "bytes": 5113,
       "path": "docs/power-simulation.md",
       "sha256": "sha256:bd6774b2d6228104e48ac637246584306c09ed4009202eb0d04811053c0210d1"
+    },
+    {
+      "bytes": 4790,
+      "path": "docs/qualification-actions.md",
+      "sha256": "sha256:b41a07df7ea4dfe801ce2b804f8ab2a58ca958af4918b89aa655cddc86e6574e"
     },
     {
       "bytes": 1557,
@@ -93,14 +108,34 @@
       "sha256": "sha256:4e9437ae1d7f5296e643bc851d4ec45fb2f4f10105610df42f039d32bae456d2"
     },
     {
+      "bytes": 2817,
+      "path": "docs/v1-pilot-amendment-006.md",
+      "sha256": "sha256:b1cea9694ed22766961f1f0366ba82876202239aa21ef37af2d51aa1b01cc380"
+    },
+    {
+      "bytes": 3063,
+      "path": "docs/v1-pilot-amendment-007.md",
+      "sha256": "sha256:80c98f6bdae3bc34896e6d695b187e85d3b8b1e98f0c155864b4cbf514aaf689"
+    },
+    {
       "bytes": 10918,
       "path": "docs/v1-pilot-analysis-plan.md",
       "sha256": "sha256:5d5a393ea239fdf1b3a9f73bc1ca0903544bd85b2d180360778877fa7d19a36e"
     },
     {
+      "bytes": 10593,
+      "path": "scripts/run_model_qualification_actions.py",
+      "sha256": "sha256:556d716cebd758f81afd414d0f005b026e977dde42048d8e7fd9638f7912ac3b"
+    },
+    {
       "bytes": 20890,
       "path": "src/pelicanbench/adapters.py",
       "sha256": "sha256:b75d780a0317ea89bfe3eba745b7e71a64b3aec6e027468b31b1b9cb6925c40a"
+    },
+    {
+      "bytes": 9081,
+      "path": "src/pelicanbench/calibration.py",
+      "sha256": "sha256:146bc231c9e738f217e235808cf3d28b27aca038687102768f129e175e7fd8b1"
     },
     {
       "bytes": 7706,
@@ -113,9 +148,9 @@
       "sha256": "sha256:89697246994d6041401727fa5f4e769fee05336c3bb75251f4142512b0dfe1da"
     },
     {
-      "bytes": 51729,
+      "bytes": 56460,
       "path": "src/pelicanbench/cli.py",
-      "sha256": "sha256:5b860573eb55930506796139f487f40591d09590e12ae86df2a1a3a9e6aa8fe0"
+      "sha256": "sha256:d0444e7c8525e370573bad0f67b15160801925a4c8eaa5b0cab3af784ca77030"
     },
     {
       "bytes": 977,
@@ -128,9 +163,19 @@
       "sha256": "sha256:8809b4ff0336d498e25aceb2d527d995369813e0d2eebb82b916e91425a59d8d"
     },
     {
-      "bytes": 4571,
+      "bytes": 14176,
+      "path": "src/pelicanbench/human_study.py",
+      "sha256": "sha256:5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9"
+    },
+    {
+      "bytes": 38864,
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "sha256": "sha256:bbf38bd6eae2e500bdabce990a450c435c15c579188119e37883199faf01991c"
+    },
+    {
+      "bytes": 22432,
       "path": "src/pelicanbench/judge_calibration.py",
-      "sha256": "sha256:5cf0e4cddc2fb8609873dbeae0aa725ea9a3743db5398f1c8046ea4272851603"
+      "sha256": "sha256:d36f6815c993a345c437a0d33e55426feaf629a80761a554148f82b03285d855"
     },
     {
       "bytes": 6244,
@@ -158,14 +203,29 @@
       "sha256": "sha256:2b78a23c7dff8f0a90eb43dbd012e2db1b2ee70c5d89a35eea7df12b10c840d7"
     },
     {
-      "bytes": 14384,
+      "bytes": 15314,
+      "path": "src/pelicanbench/qualification.py",
+      "sha256": "sha256:67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e"
+    },
+    {
+      "bytes": 30143,
+      "path": "src/pelicanbench/qualification_readiness.py",
+      "sha256": "sha256:22e14866e57f62756252a0832d73a689ab8d519dea0e343a12186acd7ffc938f"
+    },
+    {
+      "bytes": 20125,
       "path": "src/pelicanbench/qualification_runner.py",
-      "sha256": "sha256:bf2d1d887ef235e92d96b31ce9935e3d1ed7f0ca438409aceceacf61569086be"
+      "sha256": "sha256:3377d540a269159289ead55ce87b0e3b28d18c0b35a61f11b05f167776194621"
     },
     {
       "bytes": 11192,
       "path": "src/pelicanbench/reassessment.py",
       "sha256": "sha256:21543dcf8866d0b2fcdf3997d445f1308d6929dbfd6fa9c6c5feb4ab512e7ca8"
+    },
+    {
+      "bytes": 4441,
+      "path": "src/pelicanbench/registry.py",
+      "sha256": "sha256:f009c3839bac34b61d292f023ab70ee7c82529aac9184f62831229bafb9c3b0b"
     },
     {
       "bytes": 13665,
@@ -183,9 +243,9 @@
       "sha256": "sha256:20669b902b91fe09579af02d2a18eb04b549fc37c1c2a182208e5f2637d96339"
     }
   ],
-  "generated_at": "2026-12-14T14:49:53Z",
+  "generated_at": "2026-12-15T01:32:29Z",
   "protocol_id": "pelicanbench-v1-study-protocol",
-  "protocol_revision": "PB-PROTOCOL-2026.08-r5",
+  "protocol_revision": "PB-PROTOCOL-2026.08-r7",
   "schema_version": "1.0.0",
   "task_identity_commitment": "sha256:757e79a0bcd143214268e43c4f42abb273955d9c164b952dca0d6ca123f0bcb8"
 }

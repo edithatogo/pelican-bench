@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import struct
 from collections.abc import Mapping
 from fractions import Fraction
@@ -461,8 +462,17 @@ def _khronos_status(raw: bytes, scene_hash: str | None) -> ValidatorStatus:
 
 
 def _reported_number(value: Any) -> Fraction:
-    if type(value) not in (str, int) or len(str(value)) > 64:
-        raise ValueError("ffprobe numerical fields must be bounded numbers or rational strings")
+    # ffprobe uses integers, decimals and ratios. Exponents let short strings
+    # trigger arbitrarily large powers of ten inside Fraction before comparison.
+    if (
+        type(value) not in (str, int)
+        or len(str(value)) > 64
+        or (
+            isinstance(value, str)
+            and re.fullmatch(r"[+-]?[0-9]+(?:\.[0-9]+|/[0-9]+)?", value) is None
+        )
+    ):
+        raise ValueError("ffprobe numerical fields must be bounded integers, decimals or ratios")
     try:
         return Fraction(value)
     except (ValueError, ZeroDivisionError) as exc:

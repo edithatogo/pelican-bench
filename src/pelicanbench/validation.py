@@ -1313,6 +1313,17 @@ def _validate_quality_configuration(project: Path) -> list[ValidationFinding]:
             pass
         else:
             dashboard = renovate.get("dependencyDashboard")
+            if "dependencyDashboard" not in renovate:
+                presets = renovate.get("extends", [])
+                ignored_presets = renovate.get("ignorePresets", [])
+                dashboard = (
+                    isinstance(presets, list)
+                    and all(isinstance(preset, str) for preset in presets)
+                    and presets[-1:] == [":dependencyDashboard"]
+                    and isinstance(ignored_presets, list)
+                    and all(isinstance(preset, str) for preset in ignored_presets)
+                    and ":dependencyDashboard" not in ignored_presets
+                )
             dashboard_enabled = (
                 dashboard.get("enabled") if isinstance(dashboard, dict) else dashboard
             )

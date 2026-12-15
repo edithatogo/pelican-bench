@@ -47,6 +47,12 @@
 
 ## 7 December 2026 — single dependency-update authority (#84)
 
+**Superseded 15 December 2026:** The historical instructions below to preserve
+`renovate.json` exactly and review #194 separately are superseded by the
+consolidated completion plan and PR #206. Both reviewed validator generations
+accepted the revised configuration; #194 is scheduled for closure as superseded
+after successful integration. Release and evidence requirements remain unchanged.
+
 - [~] Replace the known failing scheduled self-hosted writer with the shared immutable read-only Renovate validator, and forbid competing Dependabot configuration in the repository contract. The existing hosted bot dashboard #178 (6 December) shows actual GitHub Actions, pep621 and git-submodule discovery; self-hosted run 47723817704/job 146317359719 failed at its missing action entry point. Preserve existing `renovate.json` exactly.
 - [~] Nine isolated synthetic caller contract cases: reproduced the old gate failure; proposed helper passed all nine locally. Full Python 3.14 harness, formatting/type checks, actual reusable workflow invocation and receiving checks pending.
 - [ ] Integrate only after edithatogo/renovate-config#15 is received with exact workflow bytes, full checks pass, and current hosted provider scope and applicable manager coverage are confirmed. Review #194 separately; its dashboard-shape migration conflicts with current explicit configuration contract. Reconcile overlapping StepSecurity #192 without adding Dependabot. No historical Dependabot PR closure, publication, release, benchmark or evidence-level promotion.
@@ -56,3 +62,10 @@ Codecov evidence remains independently recorded on #84: current receiving commit
 ## Approved repository review remediation — 15 December 2026
 
 - [x] Implement and validate the applicable correctness, provenance and engineering repairs in [the consolidated review plan](../../../docs/review-remediation-2026-12-15.md). The complete local and hosted harnesses passed on the recorded implementation tree. Final reception requires the enforced PR checks; empirical, independent and frozen-evidence gates remain unchanged.
+
+## Remaining-work completion — 15 December 2026
+
+Current Action majors, locked scene CI and a Renovate configuration accepted by both validator generations are consolidated. Release packaging now validates source-bound clean-clone evidence before writing archives. The SPDX dependency inventory follows the reviewed universal lock; actual installed packages remain in execution receipts. Authorized release attestations, Entire execution and independent published-release verification remain open.
+
+Implementation and validation receipts are recorded in
+[the consolidated completion plan](../../../docs/remaining-work-completion-2026-12-15.md).

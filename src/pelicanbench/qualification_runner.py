@@ -104,8 +104,7 @@ def _write_receipt(
     write_json(path, {**payload, "record_hash": content_hash(payload)})
 
 
-def _report(
-    root: Path,
+def _report_payload(
     plan: Mapping[str, Any],
     identity: Mapping[str, Any],
     outcomes: list[ModelQualificationOutcome],
@@ -113,7 +112,7 @@ def _report(
     executed: int,
     resumed: int,
 ) -> dict[str, Any]:
-    payload = {
+    return {
         "schema_version": "1.1.0",
         "model_id": identity["model_id"],
         "identity_hash": content_hash(identity),
@@ -126,6 +125,18 @@ def _report(
         "results": [item.as_dict() for item in evaluate_model_qualification(plan, outcomes)],
         "outcome_hash": content_hash([asdict(item) for item in outcomes]),
     }
+
+
+def _report(
+    root: Path,
+    plan: Mapping[str, Any],
+    identity: Mapping[str, Any],
+    outcomes: list[ModelQualificationOutcome],
+    *,
+    executed: int,
+    resumed: int,
+) -> dict[str, Any]:
+    payload = _report_payload(plan, identity, outcomes, executed=executed, resumed=resumed)
     write_json(root / "qualification-report.json", payload)
     return payload
 
@@ -238,6 +249,78 @@ def _retained_outcome(
     )
 
 
+def _qualification_inputs(
+    plan: Mapping[str, Any],
+    tasks: Iterable[BenchmarkTask],
+    *,
+    model_id: str,
+    model_revision: str,
+    adapter_id: str,
+    benchmark_commit: str,
+    environment_digest: str,
+    adapter_configuration_hash: str,
+    judge_policy: JudgeFirewallPolicy | None,
+    evidence_context: Literal["operational-canary", "synthetic-fixture"],
+) -> tuple[dict[str, Any], dict[str, BenchmarkTask], dict[str, Any]]:
+    if evidence_context not in {"operational-canary", "synthetic-fixture"}:
+        raise ValueError("unsupported qualification evidence context")
+    if not re.fullmatch(r"sha256:[0-9a-f]{64}", adapter_configuration_hash):
+        raise ValueError("adapter_configuration_hash must be a prefixed SHA-256 digest")
+    for field, value in (
+        ("model_revision", model_revision),
+        ("benchmark_commit", benchmark_commit),
+        ("environment_digest", environment_digest),
+    ):
+        if not value.strip() or value.casefold() in {"unknown", "latest", "main", "working-tree"}:
+            raise ValueError(f"qualification requires an explicit immutable {field}")
+    selected = _selected_plan(plan, model_id)
+    task_values = tuple(tasks)
+    task_map = {task.task_id: task for task in task_values}
+    if len(task_map) != len(task_values):
+        raise ValueError("qualification tasks must have unique identifiers")
+    needed = {str(cell["task_id"]) for cell in selected["cells"]}
+    if not needed.issubset(task_map):
+        raise ValueError("qualification plan references a missing task")
+    if any(task_map[key].benchmark_release != plan["benchmark_release"] for key in needed):
+        raise ValueError("qualification task release does not match the plan")
+    identity = {
+        "schema_version": "1.1.0",
+        "evidence_context": evidence_context,
+        "plan_hash": content_hash(plan),
+        "task_set_hash": content_hash(
+            [task_map[key].model_dump(mode="json") for key in sorted(needed)]
+        ),
+        "model_id": model_id,
+        "model_revision": model_revision,
+        "adapter_id": adapter_id,
+        "adapter_configuration_hash": adapter_configuration_hash,
+        "benchmark_commit": benchmark_commit,
+        "environment_digest": environment_digest,
+        "judge_policy_hash": (judge_policy or JudgeFirewallPolicy()).policy_hash,
+    }
+    return selected, task_map, identity
+
+
+def _verified_retained_cell(
+    root: Path,
+    *,
+    cell: Mapping[str, Any],
+    identity: Mapping[str, Any],
+    identity_hash: str,
+) -> ModelQualificationOutcome:
+    receipt = _read_receipt(
+        root / "cells" / f"{cell['cell_id']}.json", identity_hash=identity_hash, cell=cell
+    )
+    expected_manifest = f"runs/{cell['cell_id']}/run-manifest.json"
+    if receipt["run_manifest"]["path"] != expected_manifest:
+        raise ValueError("qualification receipt references another run manifest")
+    _verified_file(root, receipt["run_manifest"])
+    outcome = _retained_outcome(root / "runs" / str(cell["cell_id"]), cell=cell, identity=identity)
+    if asdict(outcome) != receipt["outcome"]:
+        raise ValueError("qualification outcome does not match retained run evidence")
+    return outcome
+
+
 def run_model_qualification(
     plan: Mapping[str, Any],
     tasks: Iterable[BenchmarkTask],
@@ -256,42 +339,18 @@ def run_model_qualification(
     Completed receipts resume only against identical inputs and intact artifacts.
     A partial run without a receipt is preserved and requires explicit recovery.
     """
-    if evidence_context not in {"operational-canary", "synthetic-fixture"}:
-        raise ValueError("unsupported qualification evidence context")
-    if not re.fullmatch(r"sha256:[0-9a-f]{64}", adapter_configuration_hash):
-        raise ValueError("adapter_configuration_hash must be a prefixed SHA-256 digest")
-    for field, value in (
-        ("model_revision", adapter.model_revision),
-        ("benchmark_commit", benchmark_commit),
-        ("environment_digest", environment_digest),
-    ):
-        if not value.strip() or value.casefold() in {"unknown", "latest", "main", "working-tree"}:
-            raise ValueError(f"qualification requires an explicit immutable {field}")
-    selected = _selected_plan(plan, adapter.model_id)
-    task_values = tuple(tasks)
-    task_map = {task.task_id: task for task in task_values}
-    if len(task_map) != len(task_values):
-        raise ValueError("qualification tasks must have unique identifiers")
-    needed = {str(cell["task_id"]) for cell in selected["cells"]}
-    if not needed.issubset(task_map):
-        raise ValueError("qualification plan references a missing task")
-    if any(task_map[key].benchmark_release != plan["benchmark_release"] for key in needed):
-        raise ValueError("qualification task release does not match the plan")
-    identity = {
-        "schema_version": "1.1.0",
-        "evidence_context": evidence_context,
-        "plan_hash": content_hash(plan),
-        "task_set_hash": content_hash(
-            [task_map[key].model_dump(mode="json") for key in sorted(needed)]
-        ),
-        "model_id": adapter.model_id,
-        "model_revision": adapter.model_revision,
-        "adapter_id": adapter.adapter_id,
-        "adapter_configuration_hash": adapter_configuration_hash,
-        "benchmark_commit": benchmark_commit,
-        "environment_digest": environment_digest,
-        "judge_policy_hash": (judge_policy or JudgeFirewallPolicy()).policy_hash,
-    }
+    selected, task_map, identity = _qualification_inputs(
+        plan,
+        tasks,
+        model_id=adapter.model_id,
+        model_revision=adapter.model_revision,
+        adapter_id=adapter.adapter_id,
+        benchmark_commit=benchmark_commit,
+        environment_digest=environment_digest,
+        adapter_configuration_hash=adapter_configuration_hash,
+        judge_policy=judge_policy,
+        evidence_context=evidence_context,
+    )
     root = Path(output)
     identity_hash = _prepare_identity(root, identity)
     outcomes: list[ModelQualificationOutcome] = []
@@ -301,11 +360,9 @@ def run_model_qualification(
         receipt_path = root / "cells" / f"{cell['cell_id']}.json"
         run_path = root / "runs" / str(cell["cell_id"])
         if receipt_path.exists():
-            receipt = _read_receipt(receipt_path, identity_hash=identity_hash, cell=cell)
-            _verified_file(root, receipt["run_manifest"])
-            outcome = _retained_outcome(run_path, cell=cell, identity=identity)
-            if asdict(outcome) != receipt["outcome"]:
-                raise ValueError("qualification outcome does not match retained run evidence")
+            outcome = _verified_retained_cell(
+                root, cell=cell, identity=identity, identity_hash=identity_hash
+            )
             resumed += 1
         else:
             if run_path.exists():
@@ -341,4 +398,95 @@ def run_model_qualification(
     return _report(root, selected, identity, outcomes, executed=executed, resumed=resumed)
 
 
-__all__ = ["run_fixture_model_qualification", "run_model_qualification"]
+def verify_retained_model_qualification(
+    plan: Mapping[str, Any],
+    tasks: Iterable[BenchmarkTask],
+    *,
+    output: str | Path,
+    model_id: str,
+    model_revision: str,
+    adapter_id: str,
+    benchmark_commit: str,
+    environment_digest: str,
+    adapter_configuration_hash: str,
+    judge_policy: JudgeFirewallPolicy | None = None,
+    expected_executed_cells: int | None = None,
+    expected_resumed_cells: int | None = None,
+) -> dict[str, Any]:
+    """Verify nine retained operational cells without execution or filesystem writes.
+
+    The caller supplies the expected source, runtime and adapter identities. Report
+    flags alone cannot satisfy verification. Fresh callers should require nine
+    executed cells and zero resumes; retained bytes cannot establish when a prior
+    cell was resumed. Valid failure evidence may still report an unqualified model.
+    """
+    selected, _, identity = _qualification_inputs(
+        plan,
+        tasks,
+        model_id=model_id,
+        model_revision=model_revision,
+        adapter_id=adapter_id,
+        benchmark_commit=benchmark_commit,
+        environment_digest=environment_digest,
+        adapter_configuration_hash=adapter_configuration_hash,
+        judge_policy=judge_policy,
+        evidence_context="operational-canary",
+    )
+    if len(selected["cells"]) != 9:
+        raise ValueError("retained qualification must contain exactly nine cells")
+    root = Path(output)
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError("retained qualification must be a real directory")
+    try:
+        record_paths = [root / "qualification-identity.json", root / "qualification-report.json"]
+        for cell in selected["cells"]:
+            record_paths.extend(
+                (
+                    root / "cells" / f"{cell['cell_id']}.json",
+                    root / "runs" / str(cell["cell_id"]) / "run-manifest.json",
+                )
+            )
+        for path in record_paths:
+            if (
+                not path.resolve().is_relative_to(root.resolve())
+                or path.is_symlink()
+                or not path.is_file()
+                or not 0 < path.stat().st_size <= 2 * 1024 * 1024
+            ):
+                raise ValueError("retained qualification records must be bounded internal files")
+        if read_json(root / "qualification-identity.json") != identity:
+            raise ValueError("retained qualification identity differs from expected inputs")
+        raw_report = read_json(root / "qualification-report.json")
+        if not isinstance(raw_report, dict):
+            raise ValueError("retained qualification report must be an object")
+        report = cast("dict[str, Any]", raw_report)
+        executed, resumed = report.get("executed_cells"), report.get("resumed_cells")
+        if (
+            type(executed) is not int
+            or type(resumed) is not int
+            or executed < 0
+            or resumed < 0
+            or executed + resumed != 9
+            or (expected_executed_cells is not None and executed != expected_executed_cells)
+            or (expected_resumed_cells is not None and resumed != expected_resumed_cells)
+        ):
+            raise ValueError("retained qualification execution totals do not match")
+        outcomes = [
+            _verified_retained_cell(
+                root, cell=cell, identity=identity, identity_hash=content_hash(identity)
+            )
+            for cell in selected["cells"]
+        ]
+        expected = _report_payload(selected, identity, outcomes, executed=executed, resumed=resumed)
+        if content_hash(report) != content_hash(expected):
+            raise ValueError("retained qualification report differs from verified outcomes")
+        return report
+    except (KeyError, TypeError, IndexError, AttributeError, RecursionError) as exc:
+        raise ValueError("retained qualification evidence is malformed") from exc
+
+
+__all__ = [
+    "run_fixture_model_qualification",
+    "run_model_qualification",
+    "verify_retained_model_qualification",
+]

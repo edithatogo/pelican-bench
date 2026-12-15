@@ -44,3 +44,10 @@
 ## Approved repository review remediation — 15 December 2026
 
 - [x] Implement and validate the applicable correctness, provenance and engineering repairs in [the consolidated review plan](../../../docs/review-remediation-2026-12-15.md). The complete local and hosted harnesses passed on the recorded implementation tree. Final reception requires the enforced PR checks; empirical, independent and frozen-evidence gates remain unchanged.
+
+## Remaining-work completion — 15 December 2026
+
+The obsolete automatic offline-security caller is replaced by a concrete qualification handoff at docs/offline-security-qualification.md. T17 and P3 remain open for actual image controls, isolated runner, scanner coverage and consumer execution. No hosted-provider guard is bypassed.
+
+Implementation and validation receipts are recorded in
+[the consolidated completion plan](../../../docs/remaining-work-completion-2026-12-15.md).

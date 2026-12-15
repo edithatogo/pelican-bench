@@ -1,0 +1,82 @@
+name: SVG model qualification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/model-qualification.yml'
+      - 'src/pelicanbench/qualification*.py'
+      - 'src/pelicanbench/cli.py'
+      - 'scripts/run_model_qualification_actions.py'
+      - 'benchmark/models/**'
+      - 'benchmark/protocol/**'
+      - 'hf/runtime-profiles.json'
+      - 'pyproject.toml'
+      - 'uv.lock'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/model-qualification.yml'
+      - 'src/pelicanbench/qualification*.py'
+      - 'src/pelicanbench/cli.py'
+      - 'scripts/run_model_qualification_actions.py'
+      - 'benchmark/models/**'
+      - 'benchmark/protocol/**'
+      - 'hf/runtime-profiles.json'
+      - 'pyproject.toml'
+      - 'uv.lock'
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: Execute one configured and authorised nine-task SVG canary
+        type: boolean
+        default: false
+      model_id:
+        description: Exact registered model ID; leave empty to report all candidates
+        type: string
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: model-qualification-${{ github.ref }}
+  # Retain an in-progress paid call and its failure evidence rather than superseding it.
+  cancel-in-progress: false
+jobs:
+  readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14'
+      - run: python -m pip install uv==0.11.8
+      - name: Install reviewed runtime
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-env
+        run: |
+          uv sync --locked --python "$(command -v python)"
+          echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
+      - name: Check readiness and honour an explicit main-branch execution request
+        env:
+          # PRs never receive configuration or credentials, including same-repository PRs.
+          PB_CANARY_CONFIG: ${{ github.event_name != 'pull_request' && vars.PB_CANARY_CONFIG || '' }}
+          PB_CANARY_AUTHORIZATIONS: ${{ github.event_name != 'pull_request' && vars.PB_CANARY_AUTHORIZATIONS || '' }}
+          PB_CANARY_RUNTIME_PROFILES: ${{ github.event_name != 'pull_request' && vars.PB_CANARY_RUNTIME_PROFILES || '' }}
+          PB_PROVIDER_KEY: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && secrets.PB_PROVIDER_KEY || '' }}
+          PB_CANARY_EXECUTE: ${{ github.event_name == 'workflow_dispatch' && inputs.execute && 'true' || 'false' }}
+          PB_CANARY_MODEL: ${{ inputs.model_id || '' }}
+        run: python scripts/run_model_qualification_actions.py
+      - name: Retain the human-readable readiness summary
+        if: always()
+        run: |
+          if test -f artifacts/model-qualification-actions/summary.md; then
+            cat artifacts/model-qualification-actions/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: model-qualification-evidence
+          path: artifacts/model-qualification-actions/
+          if-no-files-found: warn
+          retention-days: 14

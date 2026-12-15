@@ -13,7 +13,7 @@ from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import asdict, dataclass, field
 from math import isfinite
-from typing import Any
+from typing import Any, cast
 
 STAGE_ORDER = ("blind-recognition", "prompt-aware-criteria", "pairwise-preference")
 SENSITIVE_FIELDS = frozenset(
@@ -157,13 +157,15 @@ class CalibrationSession:
 
 
 def _missing(value: Any) -> bool:
-    return value is None or value == "" or value == []
+    return value is None or (isinstance(value, str) and not value.strip()) or value == []
 
 
 def _number(value: Any) -> float | None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
     try:
         result = float(value)
-    except (TypeError, ValueError):
+    except OverflowError:
         return None
     return result if isfinite(result) else None
 
@@ -172,10 +174,21 @@ def validate_calibration_response(stage: str, response: Mapping[str, Any]) -> Re
     if stage not in STAGE_REQUIRED_FIELDS:
         raise ValueError(f"unknown calibration stage: {stage}")
     normalized_keys = {str(key).strip().lower() for key in response}
-    prohibited = tuple(sorted(normalized_keys & SENSITIVE_FIELDS))
     required = STAGE_REQUIRED_FIELDS[stage]
+    prohibited = tuple(sorted(normalized_keys & SENSITIVE_FIELDS))
     missing = tuple(field for field in required if _missing(response.get(field)))
-    invalid: list[str] = []
+    invalid = [
+        str(key)
+        for key in response
+        if key not in required and str(key).strip().lower() not in SENSITIVE_FIELDS
+    ]
+    for field_name in required:
+        if field_name.endswith(("_open_text", "_defects")) and not _missing(
+            response.get(field_name)
+        ):
+            value = response[field_name]
+            if not isinstance(value, str) or len(value) > 2_000:
+                invalid.append(field_name)
 
     confidence_field = {
         "blind-recognition": "recognition_confidence",
@@ -197,10 +210,10 @@ def validate_calibration_response(stage: str, response: Mapping[str, Any]) -> Re
             value = _number(response.get(field_name))
             if value is None or not 1 <= value <= 5 or not value.is_integer():
                 invalid.append(field_name)
-    elif stage == "pairwise-preference" and str(
-        response.get("pairwise_winner", "")
-    ).strip().lower() not in {"a", "b", "tie"}:
-        invalid.append("pairwise_winner")
+    elif stage == "pairwise-preference":
+        winner = response.get("pairwise_winner")
+        if not isinstance(winner, str) or winner not in {"A", "B", "a", "b", "tie"}:
+            invalid.append("pairwise_winner")
 
     return ResponseValidation(
         stage=stage,
@@ -251,6 +264,7 @@ def analyse_calibration_responses(rows: Iterable[Mapping[str, Any]]) -> dict[str
         if not isinstance(response, Mapping):
             invalid_count += 1
             continue
+        response = cast("Mapping[str, Any]", response)
         try:
             validation = validate_calibration_response(stage, response)
         except ValueError:

@@ -30,7 +30,7 @@ dependencies = [
 [project.optional-dependencies]
 analysis = []  # Retained as an empty compatibility extra.
 hub = ["huggingface-hub>=1.28"]
-explorer = ["gradio>=6.25"]
+explorer = []  # Static viewer; retained as an empty compatibility extra.
 image = []
 dev = [
   "coverage[toml]>=7.15",

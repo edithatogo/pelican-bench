@@ -4,4 +4,5 @@
 - [Implementation plan](./plan.md)
 - [Metadata](./metadata.json)
 
-Provide side-by-side outputs, overlays, contact sheets, timelines, score explanations and blinded voting.
+Static artifact inspection and canonical local SVG evaluation; broader visual
+explanation and blinded voting remain prospective.

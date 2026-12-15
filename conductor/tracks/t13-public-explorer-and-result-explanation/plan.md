@@ -7,7 +7,7 @@
 - [x] Task: Define scope, MoSCoW requirements and acceptance criteria.
 - [x] Task: Record architecture, dependencies, risks and score-compatibility class.
 - [x] Task: Create remote-ready parent and phase issue definitions.
-- [x] Task: Phase verification and checkpoint. Evidence: `hf/space/app.py`, `web/pelican-canvas`.
+- [x] Task: Phase verification and checkpoint. Evidence: `hf/space/README.md`, `src/pelicanbench/explorer.py`, `web/pelican-canvas`.
 
 ## P1 Prototype
 
@@ -16,7 +16,7 @@
 - [x] Task: Implement the smallest end-to-end vertical slice.
 - [x] Task: Add deterministic fixtures and documented failure cases.
 - [x] Task: Integrate schemas, provenance and a CLI or adapter boundary.
-- [x] Task: Phase verification and checkpoint. Evidence: `hf/space/app.py`, `web/pelican-canvas`.
+- [x] Task: Phase verification and checkpoint. Evidence: `hf/space/index.html`, `hf/space/explorer.mjs`, `src/pelicanbench/explorer.py`, `web/pelican-canvas`.
 
 ## P2 Validated
 
@@ -27,7 +27,14 @@
 - [ ] Task: Reproduce through the project harness and update evidence.
 - [ ] Task: Phase verification and validated checkpoint.
 
-**Current limitation:** Explorer prototypes exist; deployment and usability validation remain outstanding.
+**Current limitation:** Static artifact inspection and local scoring have technical checks; hosted deployment and human usability validation remain outstanding.
+
+**2026-12-15 engineering update:** Replace the hosted Gradio callback with bounded
+static artifact inspection, preserving the existing local SVG evaluator. Native
+contract checks exercise canonical scorecards, failures, filtering and invalid
+inputs. Browser interaction qualification reuses the locked Playwright installation
+in the scene-fixtures workflow. Its receipt is technical E2 evidence only and must
+pass in CI; no hosted publication or human usability observation is inferred.
 
 ## P3 Hardened
 

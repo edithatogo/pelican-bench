@@ -41,3 +41,10 @@
 - [ ] Task: Complete bridge, migration and deprecation policy.
 - [ ] Task: Validate operational ownership, incident response and archival.
 - [ ] Task: Phase verification and stable-release checkpoint.
+
+## Remaining-work completion — 15 December 2026
+
+The explorer is a static saved-results viewer. Canonical SVG scoring remains local. Its Gradio/orjson runtime was removed and the publisher validates the selected surface and locked Hub closure. OpenEnv remains explicitly unimplemented and held before authentication. External publication remains a separate action.
+
+Implementation and validation receipts are recorded in
+[the consolidated completion plan](../../../docs/remaining-work-completion-2026-12-15.md).

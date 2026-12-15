@@ -1,5 +1,14 @@
 # Human-calibration operations
 
+## Preparation and governed collection
+
+Use the [current preparation and return-validation guide](human-calibration-preparation.md)
+for the staged exchange, actual artifact bindings and production handoff. The
+scoped steward determination is already recorded; recruitment and consent
+execution, an approved store, accessibility and empirical calibration remain open.
+The guide reconciles the historical protocol's status and workload statements
+without changing its governed bytes.
+
 ## Adjudication
 
 Original ratings are immutable. The adjudication queue identifies records requiring expert or consensus review without replacing the source observations.
@@ -36,4 +45,6 @@ pelicanbench evaluate-calibration-stopping \
   --output artifacts/calibration-stopping.json
 ```
 
-These tools are E2 operational contracts. Governance approval, recruitment, participant data and empirical reliability remain required for E3 calibration.
+These tools are E2 operational contracts. Execution of the scoped governance
+conditions, recruitment, participant data and empirical reliability remain required
+for E3 calibration. Material study changes require re-determination.

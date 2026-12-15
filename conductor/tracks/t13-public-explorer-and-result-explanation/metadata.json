@@ -1,8 +1,12 @@
 {
-  "blocker": "Explorer prototypes exist; deployment and usability validation remain outstanding.",
+  "blocker": "Static artifact inspection and local scoring have technical checks; hosted deployment and human usability validation remain outstanding.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
-    "hf/space/app.py",
+    "hf/space/index.html",
+    "hf/space/explorer.mjs",
+    "src/pelicanbench/explorer.py",
+    "tests/contract/test_static_explorer.py",
+    "web/scene-renderer/explorer-smoke.mjs",
     "web/pelican-canvas"
   ],
   "evidence_definition": "implemented",
@@ -28,5 +32,5 @@
   "title": "Public explorer and result explanation",
   "track_id": "T13",
   "type": "programme",
-  "updated_at": "2026-08-01T00:00:00Z"
+  "updated_at": "2026-12-15T00:00:00Z"
 }
