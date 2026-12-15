@@ -1,0 +1,178 @@
+{
+  "baseline_commit": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "completed_packages": [
+    {
+      "after": "complete",
+      "before": "partial",
+      "criteria": [
+        "Every analyzer succeeds remotely."
+      ],
+      "criteria_unchanged": true,
+      "evidence_level": "E2",
+      "id": "T12-P2-W02",
+      "old_evidence_preserved": true
+    },
+    {
+      "after": "complete",
+      "before": "partial",
+      "criteria": [
+        "Codecov and Renovate report remotely."
+      ],
+      "criteria_unchanged": true,
+      "evidence_level": "E2",
+      "id": "T12-P2-W03",
+      "old_evidence_preserved": true
+    },
+    {
+      "after": "complete",
+      "before": "partial",
+      "criteria": [
+        "Four generic setting briefs retain independent condition and semantic-pair identities.",
+        "Actual SVG/native outputs, source, renders and failures have runtime-bound reference evidence.",
+        "Supplementary animated 2D output has separate timing and artifact evidence without inflating the primary matrix.",
+        "Scripted references do not qualify a live Penpot application or a model generation run."
+      ],
+      "criteria_unchanged": true,
+      "evidence_level": "E2",
+      "id": "T15-P1-W01",
+      "old_evidence_preserved": true
+    }
+  ],
+  "criteria_assessment_passed": true,
+  "criteria_blockers": [],
+  "documentation_ready": false,
+  "evidence_bindings": [
+    {
+      "bytes": 14930,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/receiving-assessment.json",
+      "sha256": "sha256:83c9e27259ed8aace9b2eca40a074395448a992eefd26c7f0e3f35e09a1868d9"
+    },
+    {
+      "bytes": 27943,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/provider-observations.json",
+      "sha256": "sha256:154d48b51a1f680e819c4161df7bd40a549bdbf18bfa590a22ddb03ce2740441"
+    },
+    {
+      "bytes": 1659,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/codecov-yaml-validation.json",
+      "sha256": "sha256:2dbb191950028c32edacbdb321cd207e12c72674a829c36b9ddc1175cf4c4a4d"
+    },
+    {
+      "bytes": 5477,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/native-penpot-independent-readback.json",
+      "sha256": "sha256:707196cafde98d027bf082a61c8a3cc34ee941131f413cae2b7396e6ee385dff"
+    },
+    {
+      "bytes": 6708,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/native-export-semantic-readback.json",
+      "sha256": "sha256:7ea5f11fa140a981d11764497b4710bec7c2d8387df7190efa6d4da6816d37f9"
+    },
+    {
+      "bytes": 8925,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t15-svg-animation-independent-readback.json",
+      "sha256": "sha256:e14d8ae7b4af2518d92cd0e23830d9396fa73e7d61bdfab281707fc1f784d980"
+    },
+    {
+      "bytes": 4028,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t15-animation-guard-review.json",
+      "sha256": "sha256:e62f62b21a0743a91e68ef6137d64f3287b6f3120587fc8a5f63d9c02274782d"
+    },
+    {
+      "bytes": 226739,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/final-integrated-harness-inputs.json",
+      "sha256": "sha256:f0e765a6e7c8d839fa10aad18c5292a594b552f389a4bb0b3f0a2572cc13f24b"
+    }
+  ],
+  "existing_transfer_registry_unchanged": true,
+  "findings": [
+    {
+      "id": "T15-P1-source-wording",
+      "observation": "The phrase execution with verified unchanged source is broader than the retained evidence. Five renderer/runtime inputs are unchanged, while the captured producer df074c77 differs from the reviewed current producer 30a87d1b by two explicit guard replacements. All eight regenerated SVG/source-parent outputs are byte-identical; later tests are separately bound.",
+      "path": "conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md",
+      "severity": "documentation-correction-before-publication",
+      "suggested_text": "The SVG capture is an earlier recorded execution with unchanged renderer/runtime inputs and byte-identical regenerated SVGs; the two producer guard changes are separately qualified. It is not a new native Penpot temporal run."
+    }
+  ],
+  "fresh_macos_or_comparison_accepted": false,
+  "issue_mapping": {
+    "T12-P2-W02": 83,
+    "T12-P2-W03": 84,
+    "T15-P1-W01": 208
+  },
+  "new_archive_applied": false,
+  "reconciliation": {
+    "bytes": 3245,
+    "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/package-reconciliation.json",
+    "sha256": "sha256:2d220fbf2639ee064ea98e61ef0256d014b8a05e9523485762d5b24fe98ce563"
+  },
+  "repo_or_remote_mutations": false,
+  "review_date": "2026-12-15",
+  "review_method": "Read-only source, criterion, source-hash and retained-receipt comparison. No new test, browser, native application, media decoding or hosted execution campaign.",
+  "reviewer": "receiving_checks",
+  "schema_version": "pelicanbench.package-reconciliation-independent-review.v1",
+  "scientific_semantic_physical_or_production_acceptance": false,
+  "source_inputs": [
+    {
+      "bytes": 21109,
+      "path": "conductor/work-packages.json",
+      "sha256": "sha256:2ffcf52cab36fd304216167870bd9b80ec5a515cfdf866f0a8975fc51273354b"
+    },
+    {
+      "bytes": 4668,
+      "path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/metadata.json",
+      "sha256": "sha256:0669a1c0ad0cc5d677e5bc1bfd468828a1e1d27a782f3356165cccac82a573c9"
+    },
+    {
+      "bytes": 6187,
+      "path": "conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/metadata.json",
+      "sha256": "sha256:5f454934a324a527ff4a5e41c64b35d57bf12d386efefab8013f338b7850c418"
+    },
+    {
+      "bytes": 8904,
+      "path": "conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md",
+      "sha256": "sha256:600ba83126304181d82ad322eaf47924da79b2f9512ee7bca62e25e9c77b745f"
+    },
+    {
+      "bytes": 250600,
+      "path": ".github/issues/manifest.json",
+      "sha256": "sha256:74d7c490037b2ce96a5e5ee9c2b493365be41f66690375b181d1ebac47c52e7a"
+    }
+  ],
+  "t12_assessment": {
+    "analyzers_actual_remote_success": true,
+    "codecov_90_percent_policy_unchanged": true,
+    "codecov_current_head_upload_and_patch_report": true,
+    "fresh_exact_head_renovate_writer_scan_claimed": false,
+    "phase_p2": "partial",
+    "phase_p3": "planned",
+    "renovate_bot_activation_historical_dashboard_only": true,
+    "renovate_strict_current_config_validation": true,
+    "separate_enforcing_vale_passed": true,
+    "vale_annotation_helper_failure_retained": true
+  },
+  "t15_assessment": {
+    "byte_identical_regenerated_svg_and_parent_files": 8,
+    "capture_inventory_entries": 661,
+    "captured_producer_sha256": "sha256:df074c773f0bdd40cc6bbada59f7f234ac413b3c9dd63b3e4247df2edc7b1a66",
+    "current_producer_sha256": "sha256:30a87d1bb75d7286f4427ca68b96d927ea1b128de5a375a736e8454e7022d6fd",
+    "current_tests_bound_to_retained_full_harness": true,
+    "current_tests_sha256": "sha256:77a1b20a6667b32efc8835c946ffb588ec35e30bc064cc66682ec629e78332ac",
+    "editable_native_exports": 8,
+    "four_contexts_and_static_native_reference_accepted": true,
+    "historical_guard_test_sha256": "sha256:3ca9c455789d6ba6a35d6984aa05301bb184c851dfeb9fc555a570553b7676c5",
+    "historical_optimized_negative_controls": 6,
+    "historical_test_source_relabeled_as_current": false,
+    "native_declared_artifacts": 267,
+    "native_run_id": 49578264253,
+    "phase_p1": "complete",
+    "phase_p2": "partial",
+    "phase_p3": "planned",
+    "primary_cells": 24,
+    "producer_guard_difference_disclosed": true,
+    "retained_decoded_frames": 240,
+    "retained_videos": 5,
+    "supplementary_svg_capture_accepted": true,
+    "unchanged_renderer_runtime_inputs": 5
+  },
+  "whole_tracks_completed": false
+}

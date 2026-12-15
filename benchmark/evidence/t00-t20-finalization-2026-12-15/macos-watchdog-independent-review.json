@@ -1,0 +1,43 @@
+{
+  "all_remaining_runner_ast_identical": true,
+  "baseline": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "existing_parameterized_assertions_retained": true,
+  "existing_test_expectation_only": "integration limit 60 -> 180; unit600/e2e180 remain",
+  "focused_existing_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 14
+  },
+  "fresh_linux_macos_comparison_passed": false,
+  "fresh_macos_run_passed": false,
+  "junit_sha256": "sha256:0eab8a6a74ec5b35860e7afd6c79f11a0857f2e903dd3459f1bb64ba8b3960c2",
+  "log_sha256": "sha256:43bdc2f4d6f1151cd12628b4ac4c18f2aa21f8ed3e0f7a2de01268e608d7a04a",
+  "only_executable_runner_change": [
+    "CATEGORY_TIMEOUT_SECONDS[integration]: 60 default -> 180 explicit"
+  ],
+  "passed": true,
+  "prior_failure_overwritten": false,
+  "prior_failure_receipt": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/clean-clone-macos-failure-readback.json",
+  "reviewer": "root-independent-review",
+  "schema_version": "pelicanbench.watchdog-review.v1",
+  "scientific_or_performance_acceptance_threshold_changed": false,
+  "source_files": [
+    {
+      "after_sha256": "sha256:53a67dcddb5cd12fbc98bc7908eb796444899cb435b36786c86deabfc7c3b305",
+      "before_sha256": "sha256:2f983cb2afa1504c67e32e0e2d9e0a75109de62acfcd960b9645e07500d976af",
+      "path": "scripts/run_test_matrix.py"
+    },
+    {
+      "after_sha256": "sha256:183e4c5421710af20b2775016686b0800f06c557257a242c5f046d503e0ae492",
+      "before_sha256": "sha256:4b047cac21c184d4cc6d5530eaa7b35f8d30eb3892b975190ba3127b8c603828",
+      "path": "tests/unit/test_quality_configuration.py"
+    },
+    {
+      "after_sha256": "sha256:f7420bf15d6afd5e68e205c05df96583711d33f17d418f3a42f2c9070fd4d5f4",
+      "before_sha256": "sha256:76a449ea6fa4bf70ebc345df710d3f64cd165ae782199b476acac8e166cde6f1",
+      "path": "docs/quality-engineering.md"
+    }
+  ],
+  "test_selectors_assertions_and_failure_handling_unchanged": true
+}

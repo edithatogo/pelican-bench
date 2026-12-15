@@ -1,0 +1,14 @@
+{
+  "body": "Valid!\n\n{\n  \"codecov\": {\n    \"require_ci_to_pass\": true,\n    \"notify\": {\n      \"wait_for_ci\": true\n    }\n  },\n  \"coverage\": {\n    \"precision\": 2,\n    \"round\": \"down\",\n    \"range\": [\n      90.0,\n      100.0\n    ],\n    \"status\": {\n      \"project\": {\n        \"default\": {\n          \"target\": 90.0,\n          \"threshold\": 0.25,\n          \"informational\": false\n        }\n      },\n      \"patch\": {\n        \"default\": {\n          \"target\": 90.0,\n          \"threshold\": 1.0,\n          \"informational\": false\n        }\n      }\n    }\n  },\n  \"flags\": {\n    \"python-3.13\": {\n      \"paths\": [\n        \"^src/pelicanbench/.*\"\n      ]\n    },\n    \"python-3.14\": {\n      \"paths\": [\n        \"^src/pelicanbench/.*\"\n      ]\n    }\n  },\n  \"comment\": {\n    \"layout\": \"reach,diff,flags,tree\",\n    \"behavior\": \"default\",\n    \"require_changes\": [\n      0\n    ]\n  },\n  \"ignore\": [\n    \"(?s:tests/.*)\\\\Z\",\n    \"(?s:scripts/.*)\\\\Z\",\n    \"(?s:hf/.*)\\\\Z\",\n    \"(?s:envs/.*)\\\\Z\"\n  ]\n}\n",
+  "documentation": "https://docs.codecov.com/docs/codecov-yaml",
+  "head_sha": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "method": "POST",
+  "observed_at": "2026-12-15T15:47:00.176613+00:00",
+  "passed": true,
+  "path": "codecov.yml",
+  "response_sha256": "sha256:ff4fcc9439df8c9a1601ac59855f899bcc3e1303175fa973806fbfa830efb5d6",
+  "schema_version": "pelicanbench.codecov-yaml-validation.v1",
+  "sha256": "sha256:e6bd15fab80edc2417e28175bf96ee3b62d56e6c6947eb0d2406a57bcf738308",
+  "status": 200,
+  "url": "https://api.codecov.io/validate"
+}

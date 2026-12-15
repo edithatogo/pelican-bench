@@ -116,3 +116,22 @@ Evidence: `benchmark/evidence/track-completion-2026-12-15/initial-hosted-enginee
 ## Consolidated finalization — 15 December 2026
 
 - [~] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.
+
+## Hosted analyzer and provider receiving — 15 December 2026
+
+At source `ef77d632c81f6f14802b7234f79552ef8c8dd7da`, the configured
+locked analyzers and security checks passed. Codecov accepted the explicitly
+targeted upload and issued a successful patch check; its official YAML validator
+accepted the unchanged 90-percent policy. Renovate 44.166.0 accepted the current
+configuration in strict hosted validation. This completes only `T12-P2-W02` and
+`T12-P2-W03` at E2. Exact run, job, source and artifact identities are retained in
+`benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/`.
+
+The hosted Linux harness passed 2,469 tests and 58 subtests with 12 explicit skips
+and 92.24-percent combined coverage. The separate Mac primary suite passed
+2,464 tests and 58 subtests with 17 skips, then its repeated integration taxonomy
+exceeded the 60-second watchdog. That failure is retained. A finite reviewed
+repair and successful actual Mac/Linux comparison remain required. Release
+attestations, a real authorized supported-agent Entire session and independent
+published-release verification remain open; these two package closures do not
+close P2, P3 or the programme.

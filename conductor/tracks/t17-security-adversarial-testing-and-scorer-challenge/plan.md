@@ -115,3 +115,26 @@ not establish exhaustive adequacy or replace the original native campaign.
 ## Consolidated finalization — 15 December 2026
 
 - [~] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.
+
+## Native receiving — 15 December 2026
+
+Actual run `49578264115`, job `152662626596`, completed at implementation
+head `ef77d632c81f6f14802b7234f79552ef8c8dd7da`. Its executed merge tree is
+identical to that head. Independent readback verified all fourteen native module
+metadata files and 191 staged test files: **5,122 total, 3,677 killed and 1,445
+surviving mutants**, with no reported native or provider infrastructure failure.
+
+Both required SVG regression mutants, `x__is_external_reference__mutmut_2` and
+`x__view_box__mutmut_9`, are killed. Their actual generated function ASTs equal
+the previously retained functions that survived; their native exits changed from
+zero to one. Aggregate campaign differences are descriptive across snapshots.
+Every remaining mutant identity and original outcome, full survivor export,
+member inventory, provider observation and job log is retained under
+`benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/`.
+
+The separate source campaign remains 54 hypotheses with 51 kills and three
+bounded equivalent outcomes. No broader native survivor is reclassified.
+Consequential survivor triage, OCR specificity/human adjudication and empirical
+or independent challenge requirements remain open; this does not close P2/P3
+or promote scientific acceptance. Later receiving-follow-up code is not claimed
+to have executed in this native campaign.

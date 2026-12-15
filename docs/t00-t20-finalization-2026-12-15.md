@@ -212,3 +212,111 @@ proposal JSON; the earlier 36-file aggregate identifies track sources only. No s
 track is created by this continuation; the strict archive validator remains in
 force. This engineering work changes no normative score, frozen study protocol,
 rights decision, participant permission, model eligibility or scientific acceptance.
+
+## Hosted receiving at ef77d632
+
+The [retention manifest](../benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/retention.json)
+binds exact provider observations and independent readbacks for implementation
+commit `ef77d632c81f6f14802b7234f79552ef8c8dd7da`. Its hosted PR execution
+checkout `6c94651937916015199a8e5e911d613bb6cac5ca` has the same source tree;
+the native Penpot job checked out the implementation commit directly. These
+receipts qualify those executions and do not identify later follow-up changes
+as having run in them.
+
+- **Privacy:** the actual paired provider at `44d047c` found zero blocking
+  findings or unreviewed secrets. The six selected ZIPs yielded 843 verified
+  members, 850 text chunks and 843 member-metadata files. Their 1,693 reconstructed
+  files and exact snapshot identity were independently checked. The baseline
+  selected 375 files against its recorded PR-event base, including seven binary
+  skips; the SVG-animation media TAR remains outside that text scan.
+- **T12:** configured locked analyzers passed. Codecov accepted the explicitly
+  targeted upload and issued a successful patch check. Its official configuration
+  validation and strict Renovate validation passed. This closes `T12-P2-W02`
+  and `T12-P2-W03` at E2, with their existing issue numbers and criteria.
+- **T15:** current static Penpot receiving verified 267 artifacts, eight editable
+  native exports, twenty decoded PNGs, four contexts, 36 checks, 89 MCP calls and
+  twelve expected negative controls. Together with separately retained SVG
+  animation evidence, this closes `T15-P1-W01` and P1 at E2. The current producer
+  matches its separate guard-review receipt; unchanged renderer/runtime inputs
+  and regenerated SVG bytes match the earlier capture. Later test additions passed
+  the retained full harness; the earlier negative-control receipt keeps its
+  original test-source hash. Native Penpot temporal capability, semantic
+  calibration, independent reproduction and production remain open.
+- **Scene references:** five scene and twelve cycling receipts bind 577
+  verified artifacts. Two retained replays match in all 106 compared files.
+  These fixture references do not establish model performance or physical motion
+  validity.
+- **Supplementary source mutation:** all 98 input bindings and 92 trials,
+  witnesses and logs were verified. The diagnostic campaign reports 54
+  hypotheses: 51 kills and three expected domain-equivalent outcomes. It is
+  separate from the native mutmut campaign and broader survivor triage.
+
+The [package reconciliation](../benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/package-reconciliation.json)
+records the three narrow closures. Both T12 and T15 retain incomplete P2/P3
+requirements. No additional original track has been archived, and all five
+release blockers and 44 protected prior-transfer files are unchanged.
+
+### Preserved macOS failure and finite repair
+
+The Ubuntu clean clone produced a verified receipt and eleven replay artifacts
+after its 2,469-test, 58-subtest harness passed. The Mac primary suite passed
+2,464 tests and 58 subtests, but its repeated integration taxonomy exceeded
+the existing 60-second watchdog. The actual failed log and
+[failure readback](../benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/clean-clone-macos-failure-readback.json)
+remain retained. Its missing clean-clone receipt and skipped platform comparison
+are not passes.
+
+The [independent repair review](../benchmark/evidence/t00-t20-finalization-2026-12-15/macos-watchdog-independent-review.json)
+confirms that the only executable runner change is an explicit finite
+180-second integration allowance, matching e2e. Test selection, assertions,
+other limits and fail-closed behavior are unchanged. All fourteen existing
+focused tests passed. Actual repaired-source Mac execution and the Linux/Mac
+comparison remain required before that receiving acceptance closes.
+
+### Receiving follow-up local gate
+
+The [follow-up harness retention](../benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-followup-harness-retention.json)
+binds the frozen watchdog and approved-transfer guard implementation. The full
+locked harness returned `HARNESS_OK` in 177.854 seconds: **2,500 tests and 58
+subtests passed**, eight optional cases skipped, **92.32% combined coverage**
+and **92.7% public-API type completeness**. All 1,710 captured inputs remained
+unchanged. The original exact log, input manifest and execution receipt are
+retained. The optional local tool limitations remain explicitly recorded; fresh
+protected hosted checks and actual Mac/Linux receiving are still required.
+
+The [issue-transfer review](../benchmark/evidence/t00-t20-finalization-2026-12-15/issue-reparent-independent-review.json)
+verified all 52 focused cases and the unchanged ordinary attachment path. The
+current authoritative 28-track registry grants no new replacement authority.
+D058 defines the capability; no additional owner scope decision, successor
+creation or native-parent move has occurred.
+
+### Publication evidence after parallel standards changes
+
+The [current source comparison](../benchmark/evidence/t00-t20-finalization-2026-12-15/t19-ef77-publication-source-review.json)
+found three changed inputs relative to the old f646 publication receipt. The
+[separate PR #249 artifact readback](../benchmark/evidence/t00-t20-finalization-2026-12-15/t19-pr249-current-publication-artifact-readback.json)
+verifies an actual successful publication-preparation execution using all 49
+current input bytes. Its 48-file bundle, checksum set, source archive, two-page
+PDF with six embedded fonts and SourceRight results passed the recorded checks.
+This is declared-input equivalence to that historical execution, not a new
+provider run at ef77 or whole-tree equivalence. All five references and the
+six human publication gates remain pending; no external publication occurred.
+
+### Native campaign received and implementation merged
+
+The [complete native receiving record](../benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/retention.json)
+qualifies actual run `49578264115`: **5,122 native mutants, 3,677 killed and
+1,445 retained survivors**. All fourteen module metadata files and 191 staged
+tests match the declared source. Both selected SVG regression mutants are
+killed, with generated function ASTs identical to their earlier surviving
+versions. Full outcome identities and original exit codes, the survivor export,
+member hashes, provider observation and complete job log are preserved. The
+other survivors retain their actual outcomes and remain available for triage.
+
+PR #248 merged normally at `0635d69d874c9418b635fb47e73ee9600a4f2093` after
+all eight protected checks and native receiving passed. Its tree equals the
+reviewed head exactly. The [merge receipt](../benchmark/evidence/t00-t20-finalization-2026-12-15/implementation-pr248-merge.json)
+records the expected-head guard and the separately retained Mac failure. The
+reviewed Mac repair and current evidence are carried by the receiving follow-up;
+actual repaired-source Mac/Linux comparison remains pending. No additional
+archive approval or scientific acceptance is implied by that merge.

@@ -1,0 +1,84 @@
+{
+  "animation_test_source": {
+    "ef77_current_sha256": "sha256:77a1b20a6667b32efc8835c946ffb588ec35e30bc064cc66682ec629e78332ac",
+    "historical_guard_receipt_sha256": "sha256:3ca9c455789d6ba6a35d6984aa05301bb184c851dfeb9fc555a570553b7676c5",
+    "identical_to_historical_guard_tests": false,
+    "interpretation": "Later test additions, including child-process cleanup, were exercised by the retained ef77 local and hosted harnesses. Historical six optimized negative-control execution remains separately bound; this does not re-label that older test source."
+  },
+  "baseline_commit": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "completed_packages": [
+    {
+      "after_status": "complete",
+      "before_status": "partial",
+      "criteria_unchanged": true,
+      "evidence_level": "E2",
+      "id": "T12-P2-W02"
+    },
+    {
+      "after_status": "complete",
+      "before_status": "partial",
+      "criteria_unchanged": true,
+      "evidence_level": "E2",
+      "id": "T12-P2-W03"
+    },
+    {
+      "after_status": "complete",
+      "before_status": "partial",
+      "criteria_unchanged": true,
+      "evidence_level": "E2",
+      "id": "T15-P1-W01"
+    }
+  ],
+  "current_macos_clean_clone_or_comparison_accepted": false,
+  "current_svg_animation_runtime_and_producer_bindings_verified": [
+    {
+      "matches_retained_bytes_and_declarations": true,
+      "path": "web/scene-renderer/svg-animation-cli.mjs",
+      "sha256": "sha256:120ad7c59de8e05a4107e4e2293f40efd8b39a641a17a56931b74646b15647ef"
+    },
+    {
+      "matches_retained_bytes_and_declarations": true,
+      "path": "scripts/build_cycling_svg_fixtures.py",
+      "sha256": "sha256:6038340c89ce3fca24df9f3ce88358dff6ab5b7d66ec09f1c38d6f5aa888b433"
+    },
+    {
+      "matches_retained_bytes_and_declarations": true,
+      "path": "benchmark/experiments/cycling-context-v1.json",
+      "sha256": "sha256:26e52b118fe04dd06e95817bfbe4f200a55d1ce29c420f7b2d3964ee1d21493d"
+    },
+    {
+      "matches_retained_bytes_and_declarations": true,
+      "path": "benchmark/fixtures/svg/pelican-bicycle-valid.svg",
+      "sha256": "sha256:45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a"
+    },
+    {
+      "matches_retained_bytes_and_declarations": true,
+      "path": "web/scene-renderer/package-lock.json",
+      "sha256": "sha256:c48ee29e9aa26ef0c70504c51c9099eaef6f919021361e8f5ec41d6f1318752c"
+    },
+    {
+      "path": "scripts/build_cycling_svg_animation.py",
+      "sha256": "sha256:30a87d1bb75d7286f4427ca68b96d927ea1b128de5a375a736e8454e7022d6fd"
+    }
+  ],
+  "github_issue_numbers_preserved": [
+    83,
+    84,
+    208
+  ],
+  "new_archive_applied": false,
+  "only_phase_completion": "T15-P1",
+  "passed": true,
+  "prior_44_transfer_files_unchanged": true,
+  "release_blocker_registry_unchanged": true,
+  "schema_version": "pelicanbench.package-receiving-reconciliation.v1",
+  "scientific_acceptance": false,
+  "static_penpot_new_hosted_execution_run": 49578264253,
+  "static_penpot_receipt": "native-penpot-independent-readback.json",
+  "svg_animation_new_capture": false,
+  "t12_phase_p2": "partial",
+  "t12_phase_p3": "planned",
+  "t12_receiving_assessment": "receiving-assessment.json",
+  "t15_phase_p2": "partial",
+  "t15_phase_p3": "planned"
+}

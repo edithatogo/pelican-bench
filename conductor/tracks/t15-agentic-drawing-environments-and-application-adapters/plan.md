@@ -56,7 +56,7 @@ acceptance and independent/scientific gates below remain unchanged.
 
 ## P1 Prototype
 
-**Phase state:** `partial`
+**Phase state:** `complete`
 
 - [x] Historical foundation: Canvas, simulation, consumer contracts and a bounded autonomous reference agent.
 - [x] Historical fixture evidence: `tests/dst`, `tests/agent`, `tests/autonomous`, `tests/integration/test_consumer_contracts.py`.
@@ -67,7 +67,7 @@ acceptance and independent/scientific gates below remain unchanged.
 - [x] `T15-P1-W01`: prepare four original contextual SVG/Penpot references with setting and equipment cues. Source SVGs and the four actual native application contexts are retained; this does not claim semantic calibration or real event participation.
 - [x] Render four contextual SVG outputs and retain source, runtime and integrity evidence.
 - [x] Exercise contextual Penpot native save/reopen and retain actual application evidence. Actual static fixture receipt: `t15-406c011-native-qualified/observation.json`; the current consolidated source retains its full-harness receiving gate.
-- [ ] Qualify any supplementary SVG animation separately; leave Penpot temporal capability pending its upstream path and live evidence.
+- [x] Qualify the bounded supplementary SVG animation reference separately. Its retained source, 240 decoded frames, five videos, timing/inventory evidence and six negative controls are recorded in `t15-svg-animation-independent-readback.json` and `t15-animation-guard-review.json`; native Penpot temporal capability remains pending its upstream path and live evidence.
 
 ## P2 Validated
 
@@ -97,3 +97,23 @@ Configured examples and Canvas tests do not satisfy application acceptance.
 ## Consolidated finalization — 15 December 2026
 
 - [~] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.
+
+## Static native and supplementary SVG receiving — 15 December 2026
+
+Actual Penpot run `49578264253`, job `152662221863`, executed source
+`ef77d632c81f6f14802b7234f79552ef8c8dd7da`. Independent readback verified
+267 declared artifacts, eight editable native initial/final projects, twenty
+decoded PNGs, four contexts, 36 checks, 89 MCP calls, twelve expected negative
+controls and successful cleanup. Geometry, paths, styles, hierarchy and the
+intended frame-only colour edit match the retained application state. The
+declared UI export path is qualified; the upstream Plugin API `File.export`
+remains unqualified.
+
+This receiving evidence and the separately retained supplementary SVG animation
+capture close `T15-P1-W01` and P1 at E2. The SVG capture is an earlier recorded
+execution with unchanged renderer/runtime inputs and byte-identical regenerated
+SVGs; the two producer guard changes are separately qualified. It is not a new
+native Penpot temporal run. Semantic calibration, application of contextual comparative criteria,
+independent reproduction and production acceptance remain open in P2/P3.
+Exact source and artifact identities are in
+`benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/`.

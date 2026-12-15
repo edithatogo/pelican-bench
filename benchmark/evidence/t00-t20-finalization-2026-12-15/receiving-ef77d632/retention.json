@@ -1,0 +1,90 @@
+{
+  "cross_platform_comparison_passed": false,
+  "exact_provider_json_eof_note": "Four original API-observation JSON files retain their exact trailing blank line. Git diff whitespace inspection excluding only those four retained raw-provider files passes; no source, assertion or receipt bytes are normalized to silence those EOF-only notices.",
+  "head_commit": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "macos_clean_clone_passed": false,
+  "native_mutation_receiving": "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/retention.json",
+  "native_mutation_receiving_pending": false,
+  "owner_archive_decision_requested": false,
+  "retained": [
+    {
+      "bytes": 32538,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/clean-clone-api-observation.json",
+      "sha256": "sha256:55b257e4f1b515904cde41a0be0f66610e987f96e2ccc77ab656062fdb94af64"
+    },
+    {
+      "bytes": 7629,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/clean-clone-macos-failure-readback.json",
+      "sha256": "sha256:8e8d8eb554b34b02626775e8f1924a6cff807b0f9bbe33644996c823528ce6f8"
+    },
+    {
+      "bytes": 7600,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/clean-clone-ubuntu-independent-readback.json",
+      "sha256": "sha256:ccbffa4dcdf753046fc2d7bdb14a843e951efdce16196aa74608dacbbaef4ccc"
+    },
+    {
+      "bytes": 21645,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/native-api-observation.json",
+      "sha256": "sha256:797f271b3a493e34415d3e62c6fc984d45dcddd1d15fd1751ccdb058666383f0"
+    },
+    {
+      "bytes": 6708,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/native-export-semantic-readback.json",
+      "sha256": "sha256:7ea5f11fa140a981d11764497b4710bec7c2d8387df7190efa6d4da6816d37f9"
+    },
+    {
+      "bytes": 5477,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/native-penpot-independent-readback.json",
+      "sha256": "sha256:707196cafde98d027bf082a61c8a3cc34ee941131f413cae2b7396e6ee385dff"
+    },
+    {
+      "bytes": 23945,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/privacy-api-observation.json",
+      "sha256": "sha256:a58b0223b07aa580de19623ecb74fd5184126f34fbfa35184f1ebfb12b11a99a"
+    },
+    {
+      "bytes": 3807,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/privacy-independent-readback.json",
+      "sha256": "sha256:5a5879996428c36ca4383ef05374e218618242dede6143b1255d4044ef9e7b8e"
+    },
+    {
+      "bytes": 26728,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/scene-api-observation.json",
+      "sha256": "sha256:97ed3bb9375f19ec7ed0ce134d7f4991d0c15dca8114f38fa5f50a89a8bc4ca0"
+    },
+    {
+      "bytes": 12474,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/scene-reference-independent-readback.json",
+      "sha256": "sha256:b90f7725a4518292757d4b1315f40a81a6f22438e23ceea3d22cf414ab49dc7a"
+    },
+    {
+      "bytes": 1659,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/codecov-yaml-validation.json",
+      "sha256": "sha256:2dbb191950028c32edacbdb321cd207e12c72674a829c36b9ddc1175cf4c4a4d"
+    },
+    {
+      "bytes": 27943,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/provider-observations.json",
+      "sha256": "sha256:154d48b51a1f680e819c4161df7bd40a549bdbf18bfa590a22ddb03ce2740441"
+    },
+    {
+      "bytes": 14930,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/receiving-assessment.json",
+      "sha256": "sha256:83c9e27259ed8aace9b2eca40a074395448a992eefd26c7f0e3f35e09a1868d9"
+    },
+    {
+      "bytes": 11096,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/source-mutation-readback.json",
+      "sha256": "sha256:4b1a48bab33d0cfc41699ad0ee1e93d7af1da55925ecaa9ae3c6e59371de559f"
+    },
+    {
+      "bytes": 47131,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/clean-clone-macos-failed.harness.log",
+      "sha256": "sha256:2217eed8b40f431c8af058206366b32f27eb3047e21990cc27d0c7a499554223"
+    }
+  ],
+  "retention_scope": "Exact independent readback and provider-observation bytes. Original artifact identities and digest/CRC/source checks are retained in these receipts; this is not a new execution and does not claim that all original artifact bytes have been committed.",
+  "schema_version": "pelicanbench.hosted-receiving-retention.v1",
+  "scientific_acceptance": false,
+  "source_tree": "2998767ea908df680d7a61d245a013e48cd17560"
+}

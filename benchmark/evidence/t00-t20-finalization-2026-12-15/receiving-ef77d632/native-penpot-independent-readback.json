@@ -1,0 +1,200 @@
+{
+  "animation_or_physical_motion_qualified": false,
+  "application_version": "2.20.0",
+  "artifact_id": 16898513330,
+  "artifact_sha256": "sha256:8989831124e2864c35844a3fefbec67a48e6dae82990625a64b43f451a1b818d",
+  "checks_passed": 36,
+  "cleanup_verified": true,
+  "declared_artifact_bytes_verified": 10464440,
+  "declared_artifacts_verified": 267,
+  "editable_native_exports_verified": 8,
+  "evidence_level": "E2",
+  "expected_negative_controls": 12,
+  "export_readback_sha256": "sha256:7ea5f11fa140a981d11764497b4710bec7c2d8387df7190efa6d4da6816d37f9",
+  "head_commit": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "identity_geometry_paths_styles_hierarchy_and_frame_only_colour_change_verified": true,
+  "immutable_images_verified": 6,
+  "independent_reproduction": false,
+  "job_id": 152662221863,
+  "kind": "independent-hosted-native-penpot-artifact-readback",
+  "limitations": [
+    "This reviews the actual hosted four-context static reference execution and its editable exports.",
+    "The official visible file-download path is qualified; the previously failing Plugin File.export path remains unqualified.",
+    "Technical correspondence of native data to observed state does not establish semantic quality or human/scientific acceptance."
+  ],
+  "mcp_calls": 89,
+  "native_receipt_sha256": "sha256:41144d63110b673ed2105908d79db4e688a9bc714569075e8188c1a5d2b8ad3d",
+  "native_reference_application_qualified": true,
+  "new_application_replay_by_reviewer": false,
+  "observed_checkout_commit": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "official_plugin_File_export_qualified": false,
+  "passed": true,
+  "pngs_fully_decoded": [
+    {
+      "dimensions": [
+        640,
+        480
+      ],
+      "path": "context-1-initial.png"
+    },
+    {
+      "dimensions": [
+        804,
+        1080
+      ],
+      "path": "context-1-initial-browser.png"
+    },
+    {
+      "dimensions": [
+        640,
+        480
+      ],
+      "path": "context-1-final.png"
+    },
+    {
+      "dimensions": [
+        804,
+        1080
+      ],
+      "path": "context-1-final-browser.png"
+    },
+    {
+      "dimensions": [
+        804,
+        1080
+      ],
+      "path": "context-1-reopened-browser.png"
+    },
+    {
+      "dimensions": [
+        640,
+        480
+      ],
+      "path": "context-2-initial.png"
+    },
+    {
+      "dimensions": [
+        804,
+        1080
+      ],
+      "path": "context-2-initial-browser.png"
+    },
+    {
+      "dimensions": [
+        640,
+        480
+      ],
+      "path": "context-2-final.png"
+    },
+    {
+      "dimensions": [
+        804,
+        1080
+      ],
+      "path": "context-2-final-browser.png"
+    },
+    {
+      "dimensions": [
+        804,
+        1080
+      ],
+      "path": "context-2-reopened-browser.png"
+    },
+    {
+      "dimensions": [
+        640,
+        480
+      ],
+      "path": "context-3-initial.png"
+    },
+    {
+      "dimensions": [
+        804,
+        1080
+      ],
+      "path": "context-3-initial-browser.png"
+    },
+    {
+      "dimensions": [
+        640,
+        480
+      ],
+      "path": "context-3-final.png"
+    },
+    {
+      "dimensions": [
+        804,
+        1080
+      ],
+      "path": "context-3-final-browser.png"
+    },
+    {
+      "dimensions": [
+        804,
+        1080
+      ],
+      "path": "context-3-reopened-browser.png"
+    },
+    {
+      "dimensions": [
+        640,
+        480
+      ],
+      "path": "context-4-initial.png"
+    },
+    {
+      "dimensions": [
+        804,
+        1080
+      ],
+      "path": "context-4-initial-browser.png"
+    },
+    {
+      "dimensions": [
+        640,
+        480
+      ],
+      "path": "context-4-final.png"
+    },
+    {
+      "dimensions": [
+        804,
+        1080
+      ],
+      "path": "context-4-final-browser.png"
+    },
+    {
+      "dimensions": [
+        804,
+        1080
+      ],
+      "path": "context-4-reopened-browser.png"
+    }
+  ],
+  "production_qualified": false,
+  "run_attempt": 1,
+  "run_id": 49578264253,
+  "runtime_receipt_sha256": "sha256:fc2038be6357e4d69cb7d562898cf60ecc02e637f64227891cda9c759610e0cb",
+  "scenarios_passed": [
+    "beach-footpath",
+    "velodrome",
+    "enduro-world-championships",
+    "belgian-cobbled-classic"
+  ],
+  "schema_version": "1.0.0",
+  "scientific_acceptance": false,
+  "semantic_quality_assessed": false,
+  "source_hashes_verified": {
+    ".github/workflows/penpot-native.yml": "sha256:b02cbd671716006e42330a71216bb96a0b310e4c6ebe710d4ca7211e7a57512e",
+    "adapters/penpot/qualification/compose.json": "sha256:c3b60a783bed67f2aa561e06e686b9e0afb59042ac66ec828f00b54db997363a",
+    "adapters/penpot/qualification/native.mjs": "sha256:662a318aac0048de6fc4bdde8c1cbc55b8253fc004e1615f02f883a757df4ad9",
+    "adapters/penpot/qualification/reference.mjs": "sha256:33679fbedf61a4e93aa25c8cb226eda078a910c3de77cbc117a4c1562a176ea6",
+    "adapters/penpot/qualification/run_native.py": "sha256:c0de2bd57aca6c80092caec055ee7b18f752a1d95c858c503a0f5de8080c8855",
+    "adapters/penpot/qualification/runtime.json": "sha256:28579822426e6f773267be7dfe4fec77458be3c20cc2c056e04342ec92d93bca",
+    "benchmark/experiments/cycling-context-v1.json": "sha256:26e52b118fe04dd06e95817bfbe4f200a55d1ce29c420f7b2d3964ee1d21493d",
+    "web/scene-renderer/package-lock.json": "sha256:c48ee29e9aa26ef0c70504c51c9099eaef6f919021361e8f5ec41d6f1318752c"
+  },
+  "source_tree": "2998767ea908df680d7a61d245a013e48cd17560",
+  "unexpected_failures": 0,
+  "upstream_commit": "4651a5962ffe83925d775d1b80af4e702e9fab81"
+}

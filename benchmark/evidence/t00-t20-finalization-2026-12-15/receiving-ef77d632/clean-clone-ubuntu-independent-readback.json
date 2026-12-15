@@ -1,0 +1,246 @@
+{
+  "artifact_sha256": "sha256:26b42edc73a6e647b1265fa9495b984109f2c865bb909ca6af4fe778525e3b64",
+  "cross_platform_comparison_claimed": false,
+  "empirical_claim": false,
+  "environment": {
+    "implementation": "CPython",
+    "native": {
+      "cairo": "1.18.0"
+    },
+    "packages": [
+      {
+        "name": "annotated-doc",
+        "version": "0.0.5"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0"
+      },
+      {
+        "name": "attrs",
+        "version": "26.1.0"
+      },
+      {
+        "name": "basedpyright",
+        "version": "1.39.10"
+      },
+      {
+        "name": "cairocffi",
+        "version": "1.7.1"
+      },
+      {
+        "name": "CairoSVG",
+        "version": "2.9.1"
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1"
+      },
+      {
+        "name": "coverage",
+        "version": "7.15.4"
+      },
+      {
+        "name": "cssselect2",
+        "version": "0.9.0"
+      },
+      {
+        "name": "defusedxml",
+        "version": "0.7.1"
+      },
+      {
+        "name": "execnet",
+        "version": "2.1.2"
+      },
+      {
+        "name": "hypothesis",
+        "version": "6.165.10"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.0"
+      },
+      {
+        "name": "jsonschema",
+        "version": "4.26.0"
+      },
+      {
+        "name": "jsonschema-specifications",
+        "version": "2025.9.1"
+      },
+      {
+        "name": "markdown-it-py",
+        "version": "4.2.0"
+      },
+      {
+        "name": "mdurl",
+        "version": "0.1.2"
+      },
+      {
+        "name": "nodejs-wheel-binaries",
+        "version": "24.19.0"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.2"
+      },
+      {
+        "name": "packaging",
+        "version": "26.3"
+      },
+      {
+        "name": "pelicanbench",
+        "version": "0.4.0a1"
+      },
+      {
+        "name": "pillow",
+        "version": "13.0.0"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.6.0"
+      },
+      {
+        "name": "pycparser",
+        "version": "3.0"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.13.4"
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.46.4"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0"
+      },
+      {
+        "name": "pytest",
+        "version": "9.1.1"
+      },
+      {
+        "name": "pytest-cov",
+        "version": "7.1.0"
+      },
+      {
+        "name": "pytest-randomly",
+        "version": "4.1.0"
+      },
+      {
+        "name": "pytest-timeout",
+        "version": "2.4.0"
+      },
+      {
+        "name": "pytest-xdist",
+        "version": "3.8.0"
+      },
+      {
+        "name": "referencing",
+        "version": "0.37.0"
+      },
+      {
+        "name": "rich",
+        "version": "15.0.0"
+      },
+      {
+        "name": "rpds-py",
+        "version": "2026.6.3"
+      },
+      {
+        "name": "ruff",
+        "version": "0.16.4"
+      },
+      {
+        "name": "shellingham",
+        "version": "1.5.4"
+      },
+      {
+        "name": "sortedcontainers",
+        "version": "2.4.0"
+      },
+      {
+        "name": "tinycss2",
+        "version": "1.5.1"
+      },
+      {
+        "name": "ty",
+        "version": "0.0.74"
+      },
+      {
+        "name": "typer",
+        "version": "0.27.1"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.4"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "name": "webencodings",
+        "version": "0.6.1"
+      }
+    ],
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.14.10"
+  },
+  "environment_digest": "sha256:43e6c03d61cdda742976620a241933f9bf8f1f73d8305bdaafe077477511a146",
+  "evidence_level": "E2",
+  "explicit_skip_lines": [
+    "SKIPPED [1] tests/contract/test_evidence_archive_privacy.py:506: Explicit qualified provider/runtime settings required for this live lane",
+    "SKIPPED [1] tests/contract/test_ontology_shacl_runner.py:62: optional genuine SHACL engine unavailable; not SHACL success",
+    "SKIPPED [1] tests/contract/test_repository_maintenance.py:437: Pinned source is exercised in the dedicated maintenance validation job",
+    "SKIPPED [1] tests/contract/test_repository_maintenance.py:467: Pinned source is exercised in the dedicated maintenance validation job",
+    "SKIPPED [1] tests/contract/test_repository_maintenance.py:484: Pinned source is exercised in the dedicated maintenance validation job",
+    "SKIPPED [1] tests/contract/test_repository_maintenance.py:501: Pinned source is exercised in the dedicated maintenance validation job",
+    "SKIPPED [1] tests/contract/test_repository_maintenance.py:513: Pinned source is exercised in the dedicated maintenance validation job",
+    "SKIPPED [1] tests/contract/test_repository_maintenance.py:527: Pinned source is exercised in the dedicated maintenance validation job",
+    "SKIPPED [1] tests/test_assurance_render_bridge.py:39: Inkscape not installed",
+    "SKIPPED [1] tests/test_cli_extended.py:151: Inkscape not installed",
+    "SKIPPED [1] tests/unit/test_mutation_workspace.py:143: requires the lock-pinned optional mutation extra",
+    "SKIPPED [1] tests/unit/test_rendered_text_audit.py:214: actual OCR qualification runs in its dedicated receiving workflow"
+  ],
+  "harness_log_sha256": "sha256:83a3f33ad0f29fdcdbaf0ff0ec00fe747c290deaf0957f62e74caa59a42ff9a7",
+  "harness_result": "HARNESS_OK",
+  "head_commit": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "independent_reproduction": false,
+  "job_id": 152662220787,
+  "kind": "independent-hosted-clean-clone-artifact-readback",
+  "limitations": [
+    "This receipt qualifies one actual hosted fresh-clone execution and all retained replay artifacts.",
+    "Cross-platform acceptance requires the separately retained macOS/Linux comparison.",
+    "Conditional skips remain explicit; a successful harness does not promote skipped external or optional gates."
+  ],
+  "merge_tree_equals_head_tree": true,
+  "observed_checkout_commit": "6c94651937916015199a8e5e911d613bb6cac5ca",
+  "passed": true,
+  "platform": "ubuntu-24.04",
+  "primary_tests_passed": 2469,
+  "primary_tests_skipped": 12,
+  "python": "3.14.10",
+  "receipt_filename": "clean-clone-ubuntu-24.04.json",
+  "receipt_sha256": "sha256:118a64b6780d71e55256a605442e243c62ad2b8157ca62629cb14b795e10549b",
+  "replay_artifact_bytes_verified": 42003,
+  "replay_artifacts_verified": 11,
+  "replay_manifest_sha256": "sha256:d1b5b5fe44d34e438029b24d65c70c31bfa9ecd416f2dcd6da56d907e49d9b2a",
+  "replay_result_hash": "sha256:c8f92d7ea27e78d5e99b48308e1b5aeb5fe1ee920910ac23de1c55ed34db7e85",
+  "reported_test_duration": "79.98s (0:01:19)",
+  "run_attempt": 1,
+  "run_id": 49578264062,
+  "schema_version": "1.0.0",
+  "source_date_epoch": 1785628800,
+  "source_hashes_verified": {
+    ".github/workflows/clean-clone.yml": "sha256:dc08cc796d78143c92908956935f4c0d6c6cb7ee17aad1f51b384887161aa620",
+    "pyproject.toml": "sha256:65341d5ed17f2bd9f3c165463fe22ba1f9c3a4f594ef2205691b90e794ff97c3",
+    "scripts/compare_clean_clones.py": "sha256:c04923e6ee077bfc0e8b1b0c0ec48272502cbf30539add63c86220947645b417",
+    "scripts/verify_clean_clone.sh": "sha256:eb02c2ae238cf15c32d041761972d8de4f106b0f9b01111154a0a2d7a2990444",
+    "src/pelicanbench/release_packaging.py": "sha256:6a5444570c93e3bf1b8d8684c85de8923430da4befceea95d96de6eea4ac6b81",
+    "uv.lock": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064"
+  },
+  "source_tree": "2998767ea908df680d7a61d245a013e48cd17560",
+  "subtests_passed": 58
+}

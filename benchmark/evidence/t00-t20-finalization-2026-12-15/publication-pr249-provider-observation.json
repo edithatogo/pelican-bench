@@ -1,0 +1,527 @@
+{
+  "schema_version": "pelicanbench.publication-provider-observation.v1",
+  "repository": "edithatogo/pelican-bench",
+  "run": {
+    "id": 49569443046,
+    "head_sha": "6a7cfcf449f6fe29207fc9b9cfd506683913c816",
+    "head_branch": "docs/homepage-community-assurance",
+    "run_attempt": 1,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "path": ".github/workflows/publication-preparation.yml",
+    "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49569443046",
+    "created_at": "2026-12-15T14:57:29Z",
+    "updated_at": "2026-12-15T15:05:33Z"
+  },
+  "jobs": [
+    {
+      "id": 152630642391,
+      "name": "prepare",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install --yes --no-install-recommends texlive-latex-base texlive-latex-recommended latexmk qpdf poppler-utils",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run python -m pip install uv==0.11.8",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Install the locked exporter",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Prepare the actual methods draft",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify references with the pinned SourceRight release",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16895348137,
+      "name": "publication-preparation-evidence",
+      "size_in_bytes": 180799,
+      "digest": "sha256:9512607d458b6236f326cce7ef2cf4ce459d099216350dfd9cf3fa21f42c4ca8",
+      "expired": false,
+      "created_at": "2026-12-15T15:05:29Z",
+      "updated_at": "2026-12-15T15:05:29Z",
+      "expires_at": "2027-03-15T14:57:29Z"
+    }
+  ],
+  "executed_checkout": {
+    "sha": "cba84212a45c11feccd3bc647c8662fba854d33e",
+    "tree": "1880a25c539d274db0f8edc4c3caebec77befd23",
+    "parents": [
+      "d7f128830a7f5c89248ce22fcb6e300b773ed187",
+      "6a7cfcf449f6fe29207fc9b9cfd506683913c816"
+    ],
+    "source": "checkout job log and GitHub commit/tree API",
+    "tree_truncated": false,
+    "selected_files": [
+      {
+        "path": ".github/workflows/publication-preparation.yml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "66b57b2f1c3f2bf46c12603638f085cae7cd09a2",
+        "size": 3657,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/66b57b2f1c3f2bf46c12603638f085cae7cd09a2"
+      },
+      {
+        "path": "CITATION.cff",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1bbf6171b98d3a0a72ccc758ab5b960a7967ea9b",
+        "size": 970,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/1bbf6171b98d3a0a72ccc758ab5b960a7967ea9b"
+      },
+      {
+        "path": "benchmark/assurance-case.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c763b80da4b10f0e3fd2907c9c6e90a695ea5420",
+        "size": 34128,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/c763b80da4b10f0e3fd2907c9c6e90a695ea5420"
+      },
+      {
+        "path": "benchmark/evidence/snapshots/castillo-2026-design-coverage.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "adcedac7d6063be15cc0b9aa6c96215f924dcdcb",
+        "size": 972,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/adcedac7d6063be15cc0b9aa6c96215f924dcdcb"
+      },
+      {
+        "path": "benchmark/evidence/snapshots/castillo-2026-empirical-nlp-report.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e0e2002ec7ed4be1edac895b9ceb7a037a870f37",
+        "size": 727,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/e0e2002ec7ed4be1edac895b9ceb7a037a870f37"
+      },
+      {
+        "path": "benchmark/evidence/snapshots/judge-qualification-plan.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "118e17e1009cdad7614d7df370bfff5a3f7f9cfc",
+        "size": 575,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/118e17e1009cdad7614d7df370bfff5a3f7f9cfc"
+      },
+      {
+        "path": "benchmark/evidence/snapshots/model-qualification-plan.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "88b658c71cb7c79aae7f4d1aaf1a53357886ffce",
+        "size": 16279,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/88b658c71cb7c79aae7f4d1aaf1a53357886ffce"
+      },
+      {
+        "path": "benchmark/evidence/snapshots/prospective-pilot-plan.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4534e540fcdaa472058f83fd7ccafb678f996c4d",
+        "size": 1487,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/4534e540fcdaa472058f83fd7ccafb678f996c4d"
+      },
+      {
+        "path": "benchmark/human-calibration/study-spec.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0c5942bafc2d4820091fc667bfe7b78de9eb91e6",
+        "size": 2130,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/0c5942bafc2d4820091fc667bfe7b78de9eb91e6"
+      },
+      {
+        "path": "benchmark/integrations/ecosystem-registry.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "eb2356e13f09a4e14143b93e4d163cda4beeb192",
+        "size": 44890,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/eb2356e13f09a4e14143b93e4d163cda4beeb192"
+      },
+      {
+        "path": "benchmark/judges/canary-manifest.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cc52758dfbf5ce032719945ef415021cf39fe86f",
+        "size": 3078,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/cc52758dfbf5ce032719945ef415021cf39fe86f"
+      },
+      {
+        "path": "benchmark/judges/prospective-panel.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c2c5a8ebb69a6481af22cbf106abfe3aa2761256",
+        "size": 1729,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/c2c5a8ebb69a6481af22cbf106abfe3aa2761256"
+      },
+      {
+        "path": "benchmark/models/prospective-panel.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d09b1dc47e11a49caec68eca90b8654510106800",
+        "size": 3094,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/d09b1dc47e11a49caec68eca90b8654510106800"
+      },
+      {
+        "path": "benchmark/ontologies/interoperability-profile.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "62c0860d1f2972f97135e1a2d2ec07daf0cbac4f",
+        "size": 2240,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/62c0860d1f2972f97135e1a2d2ec07daf0cbac4f"
+      },
+      {
+        "path": "benchmark/tasks/v1-candidate-canary.jsonl",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ef0200d6f551a0d4ee69a2a1db024db0440e3b67",
+        "size": 15949,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/ef0200d6f551a0d4ee69a2a1db024db0440e3b67"
+      },
+      {
+        "path": "benchmark/tasks/v1-candidate-commitment.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "20dcc778ce1069dbc7b35e90439a64d27758a9e4",
+        "size": 467,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/20dcc778ce1069dbc7b35e90439a64d27758a9e4"
+      },
+      {
+        "path": "benchmark/tasks/v1-candidate-design.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2ec90af76715b299532d29d7e0a2c7b1466136d8",
+        "size": 3802,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/2ec90af76715b299532d29d7e0a2c7b1466136d8"
+      },
+      {
+        "path": "benchmark/tasks/v1-candidate.jsonl",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3159d8c1acd7793dcb5d5fc4d17512fce4f61b57",
+        "size": 191520,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/3159d8c1acd7793dcb5d5fc4d17512fce4f61b57"
+      },
+      {
+        "path": "benchmark/tasks/v1-pilot-commitment.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "354e1ef86146461d3fc2bc06b4606046d013e4c6",
+        "size": 225,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/354e1ef86146461d3fc2bc06b4606046d013e4c6"
+      },
+      {
+        "path": "data/sources/rights-ledger.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9efe55ebd4491ca9758e3612efbe83a8c669fe7b",
+        "size": 3019,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/9efe55ebd4491ca9758e3612efbe83a8c669fe7b"
+      },
+      {
+        "path": "data/sources/source-registry.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "870226fbbd2a48fbd6a4826dd542715fd26a6cf3",
+        "size": 3023,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/870226fbbd2a48fbd6a4826dd542715fd26a6cf3"
+      },
+      {
+        "path": "docs/benchmark-card.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5f8e914236e54621d2128d341c2a049124287e1c",
+        "size": 2112,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/5f8e914236e54621d2128d341c2a049124287e1c"
+      },
+      {
+        "path": "docs/data-card.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7ffed9e5958dca3f07d9020128dad47e4d449fe2",
+        "size": 1975,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/7ffed9e5958dca3f07d9020128dad47e4d449fe2"
+      },
+      {
+        "path": "docs/empirical-basis.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "df35777cad0a8f3758def55243e61212b5c330df",
+        "size": 4107,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/df35777cad0a8f3758def55243e61212b5c330df"
+      },
+      {
+        "path": "docs/human-evaluation-protocol.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "220082720fa7b7237202c7ba9bb0a2eea92674c0",
+        "size": 6206,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/220082720fa7b7237202c7ba9bb0a2eea92674c0"
+      },
+      {
+        "path": "docs/scorer-card.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5dfa7491b31cac3fcc7e6f5b71c9711fbcd20e51",
+        "size": 2852,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/5dfa7491b31cac3fcc7e6f5b71c9711fbcd20e51"
+      },
+      {
+        "path": "docs/v1-pilot-amendment-001.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e6bff02574a061a3089174ac26864e8f2985d0aa",
+        "size": 1557,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/e6bff02574a061a3089174ac26864e8f2985d0aa"
+      },
+      {
+        "path": "docs/v1-pilot-analysis-plan.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f8f0e322dc86e4c0aea3958f86862ae3a1e9ebeb",
+        "size": 10918,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/f8f0e322dc86e4c0aea3958f86862ae3a1e9ebeb"
+      },
+      {
+        "path": "publications/arxiv/main.tex",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7e4a447163e57e7bc11dd26127025ad780f8f357",
+        "size": 2183,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/7e4a447163e57e7bc11dd26127025ad780f8f357"
+      },
+      {
+        "path": "publications/arxiv/metadata.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a4846a0d0c77ed0c7fd52ae8d1dd84b87bde0735",
+        "size": 728,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/a4846a0d0c77ed0c7fd52ae8d1dd84b87bde0735"
+      },
+      {
+        "path": "publications/arxiv/reference-evidence/bbinwang-pelican-bicycle.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d139dbdc769a38ae4d270ccc8e29b3642071b95d",
+        "size": 1379,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/d139dbdc769a38ae4d270ccc8e29b3642071b95d"
+      },
+      {
+        "path": "publications/arxiv/reference-evidence/krita-cli.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5be099275fdccd0f7f8b2ba1db4a7ad9079f7bab",
+        "size": 1050,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/5be099275fdccd0f7f8b2ba1db4a7ad9079f7bab"
+      },
+      {
+        "path": "publications/arxiv/reference-evidence/rareinsights-agentic.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "57a4ab359285326e93a5c4dbb60bb033eaab2dd4",
+        "size": 1213,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/57a4ab359285326e93a5c4dbb60bb033eaab2dd4"
+      },
+      {
+        "path": "publications/arxiv/reference-evidence/sergio-hf-post.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d36286fb467428f2f6692eec162dc8c128a22b74",
+        "size": 1306,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/d36286fb467428f2f6692eec162dc8c128a22b74"
+      },
+      {
+        "path": "publications/arxiv/reference-evidence/simon-tag-archive.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "db2c52a42803f0f8fb4d97fdb0b263b7e672c3b5",
+        "size": 1015,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/db2c52a42803f0f8fb4d97fdb0b263b7e672c3b5"
+      },
+      {
+        "path": "publications/arxiv/reference-metadata-corrections.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0d37779729ecee1e8037cc45c9eae3392d810c14",
+        "size": 3138,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/0d37779729ecee1e8037cc45c9eae3392d810c14"
+      },
+      {
+        "path": "publications/arxiv/reference-verification.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "42dd569c8f0e337e78f9e3c1b16317ee10d24384",
+        "size": 1804,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/42dd569c8f0e337e78f9e3c1b16317ee10d24384"
+      },
+      {
+        "path": "publications/arxiv/references.bib",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d63585e7d3f60af37c36acfe82f520a5cb5ccea0",
+        "size": 678,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/d63585e7d3f60af37c36acfe82f520a5cb5ccea0"
+      },
+      {
+        "path": "publications/substack/post-01-draft.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3b94bd38af2898daf7f00dc8a57077e57570c6c8",
+        "size": 1042,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/3b94bd38af2898daf7f00dc8a57077e57570c6c8"
+      },
+      {
+        "path": "publications/substack/series-outline.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b91570cfe2e18f62d3fbd7e4751b05a315f743ed",
+        "size": 718,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/b91570cfe2e18f62d3fbd7e4751b05a315f743ed"
+      },
+      {
+        "path": "pyproject.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6dd4ac23ee4063bf38d179ca039e2e3d69796bce",
+        "size": 5303,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/6dd4ac23ee4063bf38d179ca039e2e3d69796bce"
+      },
+      {
+        "path": "scripts/build_publication_bundle.py",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "c84137059aab0d019a698c06df3062d04a6d52b7",
+        "size": 873,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/c84137059aab0d019a698c06df3062d04a6d52b7"
+      },
+      {
+        "path": "scripts/prepare_publication_provider.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "78bfd0920d53c688cb2afd0485acf2546b0095c6",
+        "size": 3194,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/78bfd0920d53c688cb2afd0485acf2546b0095c6"
+      },
+      {
+        "path": "src/pelicanbench/__init__.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e64b4e6b4c615e2f035a4eda91f4871dbdbf1622",
+        "size": 171,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/e64b4e6b4c615e2f035a4eda91f4871dbdbf1622"
+      },
+      {
+        "path": "src/pelicanbench/io.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f89c6af8e5f063a720162900978c43feeb2d1187",
+        "size": 2643,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/f89c6af8e5f063a720162900978c43feeb2d1187"
+      },
+      {
+        "path": "src/pelicanbench/publication.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d71728568f6bf30db2f7fe08cf7b107684fb4ce5",
+        "size": 26121,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/d71728568f6bf30db2f7fe08cf7b107684fb4ce5"
+      },
+      {
+        "path": "src/pelicanbench/publication_references.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dd20c3104ea9018cc6963856d3d999a309d5c6bd",
+        "size": 7724,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/dd20c3104ea9018cc6963856d3d999a309d5c6bd"
+      },
+      {
+        "path": "src/pelicanbench/timeutil.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cbab9ab59aa590f830e7fdc83bf5c13cdc71b12e",
+        "size": 403,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/cbab9ab59aa590f830e7fdc83bf5c13cdc71b12e"
+      },
+      {
+        "path": "uv.lock",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9666f5c8ef4071085cdaa6c4f5a080a2536568be",
+        "size": 192584,
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/git/blobs/9666f5c8ef4071085cdaa6c4f5a080a2536568be"
+      }
+    ]
+  }
+}

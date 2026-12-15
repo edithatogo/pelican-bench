@@ -1,0 +1,82 @@
+{
+  "actual_base": "d7f128830a7f5c89248ce22fcb6e300b773ed187",
+  "archive_advisory_observations": 15508,
+  "archive_blocking_findings": 0,
+  "archive_secret_findings": 0,
+  "archives": [
+    {
+      "git_blob": "33c07fb18e31e9304a854050653f99aac582806e",
+      "members": 8,
+      "path": "benchmark/evidence/advisory/t09/crossed-candidates-pre-review-source.zip",
+      "sha256": "sha256:f961d63427e27b741d6056e9e18ae9d34ec4643e5c9a7c35aef1429b2b0a5be7"
+    },
+    {
+      "git_blob": "57203dea63b9cc766a4a8bf0946f7800ea341ecb",
+      "members": 8,
+      "path": "benchmark/evidence/advisory/t09/crossed-reml-executed-source.zip",
+      "sha256": "sha256:62c466ede2180053a91e39ead7a83267cf47e5752cc697814b872b69a2ab9852"
+    },
+    {
+      "git_blob": "f4b76637c118f40c4ea1b1cdab5dd916691a1e7f",
+      "members": 2,
+      "path": "benchmark/evidence/advisory/t09/crossed-reml-reviewed-execution.zip",
+      "sha256": "sha256:badebdc45e78e6301aa3af977fb752581eaa1a923268ed01ac0d764f15125662"
+    },
+    {
+      "git_blob": "f25b23703914aea541c3c6c45ce6c9bfbc56926c",
+      "members": 196,
+      "path": "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r1/execution.zip",
+      "sha256": "sha256:dfeac125c41cbee23c126687bc684b78ba55cb442541c6c980da2ebd4f972558"
+    },
+    {
+      "git_blob": "0a3ea4dd38639874bb2f38af1a66eeb51a2906f5",
+      "members": 196,
+      "path": "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r2/execution.zip",
+      "sha256": "sha256:7b4f7c5f1abf364acfadba9978299b359e5055ab45881d8269952d24fa7300a7"
+    },
+    {
+      "git_blob": "89b07f9ef4100aa9e574c7b4e6595740bf5f9aed",
+      "members": 433,
+      "path": "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-v2-r1/execution.zip",
+      "sha256": "sha256:80d23f0cadbf780694b181f4111a562ec1b0ca141399d118c74490183a611eac"
+    }
+  ],
+  "artifact_id": 16897698906,
+  "artifact_sha256": "sha256:8016df18a7f678d80ca4df4d7e470ca4903f22ff9b1bbceb3e980f436c048424",
+  "baseline_advisory_observations": 1331,
+  "baseline_binary_files_skipped": 7,
+  "baseline_blocking_findings": 0,
+  "baseline_changed_files_selected": 375,
+  "baseline_text_files_scanned": 368,
+  "binary_files_outside_text_archive_coverage": [
+    "benchmark/evidence/advisory/t15/svg-animation/reference-capture-20261215.tar.xz"
+  ],
+  "chunks_verified": 850,
+  "coverage_complete_for_selected_zips": true,
+  "head_commit": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "history_exact_prior_nonsecret_reviews": 2,
+  "history_secret_findings": 0,
+  "job_id": 152662220721,
+  "kind": "independent-hosted-privacy-artifact-readback",
+  "limitations": [
+    "No scanner rerun: this is an independent readback of actual hosted artifacts.",
+    "Binary images, video and other contents of the retained T15 TAR.XZ remain outside text privacy coverage.",
+    "Detection limitations of the pinned provider remain unchanged; this is not a privacy or scientific acceptance decision."
+  ],
+  "members_verified": 843,
+  "merge_tree_equals_head_tree": true,
+  "metadata_files_reconstructed": 843,
+  "observed_checkout_commit": "6c94651937916015199a8e5e911d613bb6cac5ca",
+  "passed": true,
+  "provider_revision": "44d047c547f64f36072c2dfef24f0e28db2ce93d",
+  "raw_receipt_sha256": "sha256:3712077619562ad33c382a1a5ba60cbf596ea0e352276403962e2e6a29baf61d",
+  "run_attempt": 1,
+  "run_id": 49578264004,
+  "scanner_sha256": "sha256:2bb53d662ec2fde55ff0f33b01cffcd749f58608e2a48d4f019bac6d473bd065",
+  "schema_version": "1.0.0",
+  "snapshot_commit_reconstructed": "a71e6a7bca8937db46480e13cac28c043107860a",
+  "snapshot_tree_reconstructed": "0dcd700e51bb65f1489cc390fe2e51a4358783e8",
+  "source_tree": "2998767ea908df680d7a61d245a013e48cd17560",
+  "staged_files_verified": 1693,
+  "uncompressed_bytes": 67269044
+}

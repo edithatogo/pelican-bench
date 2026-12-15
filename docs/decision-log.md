@@ -1232,3 +1232,35 @@ Retain the actual mutation survivors and decorated-class limitation. Profile the
 public fixture with separate timing and instrumentation passes, source/output
 binding and real resource guards; do not infer performance budgets or scientific
 acceptance from these diagnostic measurements.
+
+## D058 — Preserve issue identity during explicitly approved acceptance transfers
+
+**Date:** 15 December 2026. **Authority:** the owner's implementation, review
+and repair request. This implements a guarded capability; it does not approve
+any additional archive or acceptance-scope transfer.
+
+Existing unfinished work-package issues must retain their issue numbers and
+discussions when their authoritative owner changes. GitHub's ordinary native
+sub-issue attachment cannot replace an existing parent. Enable replacement only
+for a separately approved successor whose metadata binds the exact registry,
+complete proposal and owner-decision JSON hashes. Preserve the original package
+criteria, status, evidence level, issue number and predecessor phase records.
+Preview relation fields and unapproved records grant no replacement authority.
+
+Before replacement, verify the same child issue identity and actual predecessor
+phase. An already-correct successor parent is idempotent. After the API operation,
+read back both unchanged child identity and the new parent. Unavailable or
+unexpected parentage and failed post-write verification stop the approved move
+path. Ordinary attachments and the already approved T22–T27 registry retain
+their existing behavior and bytes.
+
+The additional archival proposal remains unapproved. All five release blockers,
+scientific gates, original acceptance criteria and the strict archive validator
+remain intact. Actual issue creation and replacement require the eventual
+owner decision and receiving checks; this implementation performs neither.
+
+**Evidence:** `scripts/sync_github_issues.py`, its existing integration test
+module, and the source-bound review and receiving records under
+`benchmark/evidence/t00-t20-finalization-2026-12-15/`. The live predecessor
+readback confirms all seven proposed package moves currently start from their
+registered original phases.

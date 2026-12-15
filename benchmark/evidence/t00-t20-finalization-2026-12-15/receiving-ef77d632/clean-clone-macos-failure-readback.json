@@ -1,0 +1,131 @@
+{
+  "artifact_id": 16899333895,
+  "artifact_sha256": "sha256:6c955ac7a74a85e9f28ac0244d2ab25f408ef46550bdb568511d00e12c4f8ab9",
+  "cairo_build_version_observed": "1.18.4",
+  "cross_platform_comparison": "skipped-after-macos-failure",
+  "diagnosis": "The primary full suite passed. The repeated integration taxonomy category exhausted its finite 60-second watchdog. All ten other taxonomy categories passed. No successful clean-clone receipt or retained replay was produced for macOS.",
+  "exact_active_test_at_timeout_retained": false,
+  "failed_category": {
+    "category": "integration",
+    "duration_seconds": 60.015,
+    "output_tail": "category timed out after 60s\n........................................................................ [ 14%]\n........................................................................ [ 28%]\n........................................................................ [ 42%]\n........................................................................ [ 56%]\n........................................................................ [ 71%]\n.........................................",
+    "passed": false,
+    "returncode": 124
+  },
+  "follow_up": [
+    "Review a finite integration-category time budget against the observed macOS workload, preserving test selectors, assertions and fail-closed timeout handling.",
+    "Require a fresh successful macOS clean-clone run and actual Linux/macOS retained-byte comparison on the corrected receiving source."
+  ],
+  "head_commit": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "hosted_clean_clone_accepted": false,
+  "integration_timeout_seconds": 60,
+  "job_id": 152662221526,
+  "job_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49578264062/job/152662221526",
+  "kind": "independent-hosted-clean-clone-failure-readback",
+  "matrix_runner_sha256": "sha256:2f983cb2afa1504c67e32e0e2d9e0a75109de62acfcd960b9645e07500d976af",
+  "merge_tree_equals_head_tree": true,
+  "observed_checkout_commit": "6c94651937916015199a8e5e911d613bb6cac5ca",
+  "platform": "macos-15",
+  "primary_duration_seconds": 226.26,
+  "primary_tests_passed": 2464,
+  "primary_tests_skipped": 17,
+  "python": "3.14.10",
+  "readback_passed": true,
+  "replay_artifacts_retained": false,
+  "retained_harness_log_bytes": 47131,
+  "retained_harness_log_sha256": "sha256:2217eed8b40f431c8af058206366b32f27eb3047e21990cc27d0c7a499554223",
+  "run_attempt": 1,
+  "run_id": 49578264062,
+  "schema_version": "1.0.0",
+  "scope": "Failure evidence only; no cross-platform, independent-study, publication or release acceptance.",
+  "source_tree": "2998767ea908df680d7a61d245a013e48cd17560",
+  "subtests_passed": 58,
+  "successful_receipt_retained": false,
+  "taxonomy": {
+    "categories": [
+      {
+        "category": "unit",
+        "duration_seconds": 108.901,
+        "output_tail": "SKIPPED [1] tests/unit/test_rendered_text_audit.py:214: actual OCR qualification runs in its dedicated receiving workflow\nSKIPPED [1] tests/test_assurance_render_bridge.py:39: Inkscape not installed\nSKIPPED [1] tests/unit/test_mutation_workspace.py:143: requires the lock-pinned optional mutation extra\nSKIPPED [1] tests/contract/test_repository_maintenance.py:501: Pinned source is exercised in the dedicated maintenance validation job\nSKIPPED [1] tests/contract/test_repository_maintenance.py:467: Pinned source is exercised in the dedicated maintenance validation job\nSKIPPED [1] tests/contract/test_repository_maintenance.py:437: Pinned source is exercised in the dedicated maintenance validation job\nSKIPPED [1] tests/contract/test_repository_maintenance.py:484: Pinned source is exercised in the dedicated maintenance validation job\nSKIPPED [1] tests/contract/test_repository_maintenance.py:513: Pinned source is exercised in the dedicated maintenance validation job\nSKIPPED [1] tests/contract/test_repository_maintenance.py:527: Pinned source is exercised in the dedicated maintenance validation job\nSKIPPED [1] tests/contract/test_ontology_shacl_runner.py:62: optional genuine SHACL engine unavailable; not SHACL success\nSKIPPED [1] tests/test_cli_extended.py:151: Inkscape not installed\n1345 passed, 16 skipped, 1120 deselected, 58 subtests passed in 107.76s (0:01:47)",
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "integration",
+        "duration_seconds": 60.015,
+        "output_tail": "category timed out after 60s\n........................................................................ [ 14%]\n........................................................................ [ 28%]\n........................................................................ [ 42%]\n........................................................................ [ 56%]\n........................................................................ [ 71%]\n.........................................",
+        "passed": false,
+        "returncode": 124
+      },
+      {
+        "category": "e2e",
+        "duration_seconds": 85.3,
+        "output_tail": "................................                                         [100%]\n32 passed in 84.46s (0:01:24)",
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "property",
+        "duration_seconds": 1.209,
+        "output_tail": ".............                                                            [100%]\n13 passed in 0.61s",
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "mutation",
+        "duration_seconds": 0.847,
+        "output_tail": "..........................................                               [100%]\n42 passed in 0.30s",
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "edge",
+        "duration_seconds": 3.251,
+        "output_tail": "........................................................................ [ 35%]\n........................................................................ [ 70%]\n.............................................................            [100%]\n205 passed in 2.71s",
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "dst",
+        "duration_seconds": 0.707,
+        "output_tail": "...                                                                      [100%]\n3 passed in 0.11s",
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "contract",
+        "duration_seconds": 36.545,
+        "output_tail": "......                                                                   [100%]\n6 passed in 35.74s",
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "metamorphic",
+        "duration_seconds": 1.051,
+        "output_tail": "..                                                                       [100%]\n2 passed in 0.43s",
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "agent",
+        "duration_seconds": 0.599,
+        "output_tail": "....                                                                     [100%]\n4 passed in 0.07s",
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "autonomous",
+        "duration_seconds": 0.554,
+        "output_tail": "..                                                                       [100%]\n2 passed in 0.06s",
+        "passed": true,
+        "returncode": 0
+      }
+    ],
+    "categories_passed": 10,
+    "categories_total": 11,
+    "passed": false,
+    "schema_version": "1.0.0"
+  },
+  "test_assertion_failure_established": false,
+  "transient_transport_failure_established": false
+}

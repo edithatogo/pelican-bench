@@ -1,5 +1,5 @@
 {
-  "blocker": "Four static Penpot contexts passed actual pinned native construction, inspection, edit, grouping, transform, undo, export, reload and reconnect checks, with all eight native projects and 374 shape snapshots verified. The declared UI export path is qualified at E2; the upstream Plugin API export remains explicitly unqualified. Current consolidated receiving, semantic calibration, independent replay and production remain open; supplementary temporal qualification is separate.",
+  "blocker": "Four static native Penpot contexts passed actual pinned receiving at ef77d632: 267 artifacts, eight editable native exports, 36 checks, 89 MCP calls and twelve expected negative controls were verified. Separately retained SVG animation source/capture and negative controls qualify that bounded supplementary reference path at E2. Plugin API File.export, native Penpot temporal capability, semantic calibration, independent reproduction and production remain unqualified.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/canvas.py",
@@ -43,7 +43,10 @@
     "benchmark/evidence/t00-t20-finalization-2026-12-15/recovery-summary.json",
     "benchmark/evidence/t00-t20-finalization-2026-12-15/t15-svg-animation-independent-readback.json",
     "benchmark/evidence/all-tracks-2026-12-15/t15/hosted-f646322-semantic-readback.json",
-    "benchmark/evidence/t00-t20-finalization-2026-12-15/t15-animation-guard-review.json"
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/t15-animation-guard-review.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/native-penpot-independent-readback.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/native-export-semantic-readback.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/native-api-observation.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -58,7 +61,7 @@
   },
   "phase_status": {
     "P0": "complete",
-    "P1": "partial",
+    "P1": "complete",
     "P2": "partial",
     "P3": "planned"
   },
@@ -68,7 +71,7 @@
   "title": "Agentic drawing environments and application adapters",
   "track_id": "T15",
   "type": "programme",
-  "updated_at": "2026-12-15T12:41:33.761420+00:00",
+  "updated_at": "2026-12-15T16:05:25.352848+00:00",
   "work_packages": [
     {
       "acceptance": [
@@ -77,7 +80,7 @@
         "Supplementary animated 2D output has separate timing and artifact evidence without inflating the primary matrix.",
         "Scripted references do not qualify a live Penpot application or a model generation run."
       ],
-      "blocker": "Four contextual SVG outputs and actual native Penpot construction, save/reopen and recovery are verified. Supplementary 2D animation evidence remains open as a separately scoped path; final consolidated receiving remains pending.",
+      "blocker": null,
       "evidence": [
         "docs/cycling-context-programme.md",
         "benchmark/experiments/cycling-context-v1.json",
@@ -95,12 +98,14 @@
         "benchmark/evidence/advisory/t15/svg-animation/reference-capture-20261215.tar.xz",
         "benchmark/evidence/t00-t20-finalization-2026-12-15/recovery-summary.json",
         "benchmark/evidence/t00-t20-finalization-2026-12-15/t15-svg-animation-independent-readback.json",
-        "benchmark/evidence/t00-t20-finalization-2026-12-15/t15-animation-guard-review.json"
+        "benchmark/evidence/t00-t20-finalization-2026-12-15/t15-animation-guard-review.json",
+        "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/native-penpot-independent-readback.json",
+        "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/native-export-semantic-readback.json"
       ],
       "evidence_level": "E2",
       "id": "T15-P1-W01",
       "phase": "P1",
-      "status": "partial",
+      "status": "complete",
       "summary": "Use four shared cycling briefs for source/native vector artifacts; keep optional SVG/Penpot animation separate from the primary 24 cells.",
       "title": "Add contextual vector references and supplementary 2D animation"
     }

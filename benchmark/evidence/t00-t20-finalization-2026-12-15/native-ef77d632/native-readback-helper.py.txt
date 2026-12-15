@@ -1,0 +1,361 @@
+#!/usr/bin/env python3
+"""Verify a native-mutmut ZIP and provider records without executing archive code.
+
+Reads explicit Git objects, never the worktree as tested source. No network,
+archive extraction, index changes or historical-receipt writes. New output only.
+Python 3.11+ standard library.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import hashlib
+import json
+import math
+import os
+from pathlib import Path, PurePosixPath
+import re
+import stat
+import subprocess
+import sys
+import tomllib
+import zipfile
+
+REPOSITORY = 'edithatogo/pelican-bench'
+PREFIX = 'mutmut-workspace/mutants/'
+STATS_PATH = PREFIX + 'mutmut-stats.json'
+WORKFLOW = '.github/workflows/mutation.yml'
+RUNNER = 'scripts/run_mutation_campaign.py'
+HEX40 = re.compile(r'[0-9a-f]{40}\Z')
+HEX64 = re.compile(r'[0-9a-f]{64}\Z')
+ANSI = re.compile(r'\x1b\[[0-?]*[ -/]*[@-~]')
+TIMESTAMP = re.compile(r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z\s*')
+META_FIELDS = {'exit_code_by_key', 'hash_by_function_name', 'type_check_error_by_key', 'durations_by_key', 'estimated_durations_by_key'}
+
+class ReadbackError(ValueError):
+    pass
+
+def require(condition, message):
+    if not condition:
+        raise ReadbackError(message)
+
+def sha256(data):
+    return 'sha256:' + hashlib.sha256(data).hexdigest()
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, f'Duplicate JSON key: {key}')
+        result[key] = value
+    return result
+
+def read_json(raw):
+    return json.loads(raw.decode('utf-8-sig'), object_pairs_hook=unique_object)
+
+def finite_nonnegative(value):
+    return type(value) in {int, float} and math.isfinite(value) and value >= 0
+
+class GitObjects:
+    def __init__(self, repository):
+        self.repository = repository.resolve(strict=True)
+        self.environment = dict(os.environ, GIT_OPTIONAL_LOCKS='0', GIT_NO_REPLACE_OBJECTS='1', GIT_PAGER='cat')
+
+    def run(self, *arguments):
+        result = subprocess.run(['git', '-c', 'core.fsmonitor=false', '--no-pager', *arguments], cwd=self.repository, env=self.environment, capture_output=True, timeout=45)
+        require(result.returncode == 0, f'Read-only Git command failed: {arguments}; required objects may need fetching before readback')
+        return result.stdout
+
+    def tree(self, commit):
+        require(isinstance(commit, str) and bool(HEX40.fullmatch(commit)), 'Full lowercase 40-hex Git commit required')
+        require(self.run('rev-parse', '--verify', commit + '^{commit}').decode().strip() == commit, 'Source did not resolve to the supplied exact commit')
+        return self.run('rev-parse', '--verify', commit + '^{tree}').decode().strip()
+
+    def inventory(self, commit):
+        result = {}
+        for record in self.run('ls-tree', '-r', '-z', '--full-tree', commit).split(b'\0'):
+            if record:
+                info, path = record.split(b'\t', 1)
+                mode, kind, oid = info.decode().split()
+                result[path.decode('utf-8')] = {'mode': mode, 'kind': kind, 'oid': oid}
+        return result
+
+    def blob(self, inventory, path):
+        require(path in inventory, f'Tracked source missing: {path}')
+        entry = inventory[path]
+        require(entry['kind'] == 'blob' and entry['mode'] in {'100644', '100755'}, f'Not a tracked regular source file: {path}')
+        require(bool(HEX40.fullmatch(entry['oid'])), 'Unsupported Git object format')
+        return self.run('cat-file', 'blob', entry['oid'])
+
+def provider_checks(args, observation):
+    run, job, artifacts = observation['run'], observation['job'], observation['artifacts']
+    require(run['id'] == args.run_id and job['id'] == args.job_id and job['run_id'] == run['id'], 'Run/job identities disagree')
+    require(run['head_sha'] == args.head, 'Provider run is not at the supplied PR head')
+    require(run['path'].split('@', 1)[0] == WORKFLOW, 'Unexpected workflow')
+    require(job['name'] == 'full-mutmut', 'Selected job is not full-mutmut')
+    for label, record in [('workflow', run), ('native job', job)]:
+        require(record['status'] == 'completed' and record['conclusion'] == 'success', f'{label} has not completed successfully')
+    steps = job.get('steps', [])
+    require(bool(steps) and all(s.get('status') == 'completed' and s.get('conclusion') in {'success', 'skipped'} for s in steps), 'Missing, incomplete or failed native job steps')
+    for name in ['Install reviewed project lock', 'Full configured mutation campaign', 'Export mutation results']:
+        matches = [s for s in steps if s['name'] == name]
+        require(len(matches) == 1 and matches[0]['conclusion'] == 'success', f'Successful required step absent: {name}')
+    matches = [a for a in artifacts if a['id'] == args.artifact_id]
+    require(len(matches) == 1, 'Expected artifact absent or duplicated')
+    artifact = matches[0]
+    require(artifact['name'] == 'mutmut-results', 'Unexpected artifact name')
+    require(artifact['workflow_run']['id'] == run['id'] and artifact['workflow_run']['head_sha'] == args.head, 'Artifact run/head differs')
+    require(artifact['url'] == f'https://api.github.com/repos/{REPOSITORY}/actions/artifacts/{args.artifact_id}', 'Artifact repository differs')
+    digest = artifact.get('digest', '')
+    require(digest.startswith('sha256:') and bool(HEX64.fullmatch(digest[7:])), 'Primary provider artifact digest missing')
+    return run, job, artifact
+
+def metadata_checks(metadata, name):
+    require(isinstance(metadata, dict) and set(metadata) == META_FIELDS, f'Unknown metadata schema: {name}')
+    require(all(isinstance(v, dict) for v in metadata.values()), f'Non-object metadata field: {name}')
+    outcomes = metadata['exit_code_by_key']
+    require(all(isinstance(k, str) and '__mutmut_' in k for k in outcomes), f'Invalid mutant ID: {name}')
+    require(all(type(v) is int and v in {0, 1} for v in outcomes.values()), f'Nonterminal, timeout, suspicious, skipped or unknown native outcome: {name}')
+    require(not metadata['type_check_error_by_key'], f'Native type-check errors: {name}')
+    for field in ['durations_by_key', 'estimated_durations_by_key']:
+        require(set(metadata[field]) == set(outcomes), f'Incomplete/extra {field}: {name}')
+        require(all(finite_nonnegative(v) for v in metadata[field].values()), f'Invalid duration: {name}')
+    require(all(isinstance(k, str) and isinstance(v, str) and re.fullmatch(r'[0-9a-f]{12}', v) for k, v in metadata['hash_by_function_name'].items()), f'Unknown function fingerprint: {name}')
+    counts = Counter(outcomes.values())
+    return {'total': len(outcomes), 'killed': counts[1], 'survived': counts[0]}
+
+def terminal_log_checks(raw, counts, executed_commit, artifact, lock):
+    clean = ANSI.sub('', raw.decode('utf-8-sig')).replace('\r', '\n')
+    lines = [TIMESTAMP.sub('', line).strip() for line in clean.splitlines()]
+    require(not any('##[error]' in line for line in lines), 'Provider job log contains an error annotation')
+    command = 'python scripts/run_mutation_campaign.py'
+    require('##[group]Run ' + command in lines and command in lines, 'Full default campaign command is not witnessed')
+    checkouts = []
+    for i, line in enumerate(lines[:-1]):
+        if re.search(r'git log -1 --format=%H\Z', line):
+            following = next((s for s in lines[i + 1:] if s), '')
+            if HEX40.fullmatch(following):
+                checkouts.append(following)
+    require(executed_commit in checkouts, 'Stats commit is not witnessed by checkout git log')
+    pattern = re.compile(r'(\d+)/(\d+)\s+🎉\ufe0f?\s*(\d+)\s+🫥\ufe0f?\s*(\d+)\s+⏰\ufe0f?\s*(\d+)\s+🤔\ufe0f?\s*(\d+)\s+🙁\ufe0f?\s*(\d+)\s+🔇\ufe0f?\s*(\d+)\s+🧙\ufe0f?\s*(\d+)')
+    progress = list(pattern.finditer(clean))
+    require(bool(progress), 'No recognized terminal native progress summary')
+    tested, total, killed, other1, other2, other3, survived, other4, other5 = map(int, progress[-1].groups())
+    require(tested == total == counts['total'] and killed == counts['killed'] and survived == counts['survived'], 'Final provider counters disagree with metadata totals')
+    require(not any([other1, other2, other3, other4, other5]), 'Provider reports non-killed/non-survived outcomes')
+    require('SHA256 digest of uploaded artifact is ' + artifact['digest'][7:] in clean, 'Uploaded artifact digest not witnessed')
+    require(any('Artifact mutmut-results successfully finalized.' in line and str(artifact['id']) in line for line in lines), 'Artifact finalization ID not witnessed')
+    packages = [p for p in lock.get('package', []) if p.get('name') == 'mutmut']
+    require(len(packages) == 1, 'Lock has no unique native engine package')
+    version = packages[0]['version']
+    require(re.search(r'\bmutmut==' + re.escape(version) + r'\b', clean) is not None, 'Lock-pinned native engine installation not witnessed')
+    python = re.findall(r'Using (CPython [\d.]+) interpreter', clean)
+    require(bool(python), 'Actual native Python version not witnessed')
+    return {'sha256': sha256(raw), 'bytes': len(raw), 'complete_provider_log_used': True, 'command': command, 'native_engine': 'mutmut ' + version, 'python': python[-1], 'checkout_commit_witnessed': True, 'terminal_progress': {'tested': tested, 'total': total, 'killed': killed, 'survived': survived, 'other_counters_all_zero': True}, 'provider_error_annotations': 0, 'uploaded_artifact_digest_and_id_witnessed': True}
+
+def verify(args):
+    observation_raw = args.provider_observation.read_bytes()
+    run, job, artifact = provider_checks(args, read_json(observation_raw))
+    zip_raw = args.artifact_zip.read_bytes()
+    require(len(zip_raw) == artifact['size_in_bytes'], 'Artifact size differs from primary provider metadata')
+    require(sha256(zip_raw) == artifact['digest'], 'Artifact SHA-256 differs from primary provider digest')
+    git = GitObjects(args.source_repository)
+    head_tree = git.tree(args.head)
+    inventory = git.inventory(args.head)
+    required_sources = []
+    for specification in args.require_source:
+        path, separator, expected = specification.partition('=')
+        require(bool(path) and separator and expected.startswith('sha256:') and bool(HEX64.fullmatch(expected[7:])), 'Required source must use PATH=sha256:HEX64')
+        actual = sha256(git.blob(inventory, path))
+        require(actual == expected, f'Required canonical source binding differs: {path}')
+        required_sources.append({'path': path, 'sha256': actual, 'matches_required_digest': True})
+    config = tomllib.loads(git.blob(inventory, 'pyproject.toml').decode())
+    targets = config['tool']['mutmut']['only_mutate']
+    require(isinstance(targets, list) and len(set(targets)) == len(targets) and bool(targets), 'Target inventory absent or duplicated')
+    require(all(isinstance(p, str) and p.startswith('src/') and p.endswith('.py') for p in targets), 'Unsupported target inventory')
+    source_bindings, members, modules = [], [], []
+    all_outcomes, all_fingerprints = {}, {}
+    with zipfile.ZipFile(args.artifact_zip) as archive:
+        infos = archive.infolist()
+        names = [i.filename for i in infos]
+        require(0 < len(infos) <= 100000 and len(names) == len(set(names)), 'Artifact member count invalid or paths duplicated')
+        require(sum(i.file_size for i in infos) <= 2 * 1024 ** 3, 'Expanded artifact exceeds 2 GiB readback bound')
+        for info in infos:
+            name, path = info.filename, PurePosixPath(info.filename)
+            require(not path.is_absolute() and '\\' not in name and '\0' not in name and '..' not in path.parts and str(path) == name.rstrip('/'), 'Unsafe artifact member path')
+            require(not (info.flag_bits & 1) and not stat.S_ISLNK(info.external_attr >> 16), 'Encrypted or symbolic-link member unsupported')
+            require(info.file_size <= 512 * 1024 ** 2, 'Single member exceeds 512 MiB readback bound')
+        require(archive.testzip() is None, 'ZIP CRC verification failed')
+        require(STATS_PATH in names and 'mutmut-results.txt' in names, 'Native stats or complete export absent')
+        stats_raw = archive.read(STATS_PATH)
+        stats = read_json(stats_raw)
+        executed_commit = stats['git_commit']
+        executed_tree = git.tree(executed_commit)
+        require(executed_tree == head_tree, 'Executed checkout tree differs from final PR head; separate source-equivalence review is required')
+        observed_meta = {n for n in names if n.endswith('.meta')}
+        require(observed_meta == {PREFIX + p + '.meta' for p in targets}, 'Metadata inventory differs from complete configured target inventory')
+        for source in targets:
+            name = PREFIX + source + '.meta'
+            raw = archive.read(name)
+            metadata = read_json(raw)
+            counts = metadata_checks(metadata, name)
+            module = source[len('src/'): -len('.py')].replace('/', '.')
+            for key, value in metadata['exit_code_by_key'].items():
+                require(key.startswith(module + '.') and key not in all_outcomes, 'Mutant ID is in wrong module or duplicated')
+                all_outcomes[key] = value
+            for function, fingerprint in metadata['hash_by_function_name'].items():
+                key = module + '.' + function
+                require(key not in all_fingerprints, 'Duplicate native function fingerprint')
+                all_fingerprints[key] = fingerprint
+            modules.append({'source': source, **counts, 'metadata_path': name, 'metadata_sha256': sha256(raw), 'head_original_source_sha256': sha256(git.blob(inventory, source)), 'original_source_binding': 'Full executed/head Git trees are identical. Instrumented source is not claimed byte-identical to original.'})
+        require(bool(all_outcomes), 'Native campaign generated no mutants')
+        outcomes = Counter(all_outcomes.values())
+        counts = {'total': len(all_outcomes), 'killed': outcomes[1], 'survived': outcomes[0]}
+        require(counts['total'] == counts['killed'] + counts['survived'], 'Native totals inconsistent')
+        for field in ['tests_by_mangled_function_name', 'duration_by_test', 'function_hashes', 'config_fingerprint', 'watched_file_hashes']:
+            require(isinstance(stats.get(field), dict) and bool(stats[field]), f'Missing native statistics field: {field}')
+        require(finite_nonnegative(stats['stats_time']) and all(finite_nonnegative(v) for v in stats['duration_by_test'].values()), 'Invalid native statistics duration')
+        require(set(stats['tests_by_mangled_function_name']) == set(stats['function_hashes']), 'Covered function and fingerprint inventories differ')
+        for key, value in stats['function_hashes'].items():
+            require(all_fingerprints.get(key) == value, f'Stats and metadata fingerprints disagree: {key}')
+        watched = []
+        for path, short_hash in stats['watched_file_hashes'].items():
+            require(isinstance(short_hash, str) and re.fullmatch(r'[0-9a-f]{12}', short_hash), 'Unknown watched-file hash format')
+            raw = git.blob(inventory, path)
+            require(PREFIX + path in names and archive.read(PREFIX + path) == raw, f'Watched file differs from final head: {path}')
+            require(hashlib.sha256(raw).hexdigest().startswith(short_hash), f'Watched-file fingerprint mismatch: {path}')
+            watched.append({'path': path, 'sha256': sha256(raw), 'recorded_sha256_prefix': 'sha256-prefix:' + short_hash, 'matches_head_and_archive': True})
+        require({'pyproject.toml', 'uv.lock'}.issubset(stats['watched_file_hashes']), 'Config/lock watched hashes absent')
+        test_paths = [p for p, row in inventory.items() if p.startswith('tests/') and row['kind'] == 'blob' and row['mode'] in {'100644', '100755'}]
+        require(bool(test_paths), 'Tracked test inventory empty')
+        archive_tests = {p[len(PREFIX):] for p in names if p.startswith(PREFIX + 'tests/') and not p.endswith('/')}
+        missing, extras = set(test_paths) - archive_tests, archive_tests - set(test_paths)
+        require(not missing, f'Tracked tests absent from artifact: {sorted(missing)}')
+        require(all('__pycache__' in PurePosixPath(p).parts and p.endswith('.pyc') for p in extras), f'Unexpected untracked test source in artifact: {sorted(extras)}')
+        test_bindings = []
+        for path in test_paths:
+            raw = git.blob(inventory, path)
+            require(archive.read(PREFIX + path) == raw, f'Original test differs from final head: {path}')
+            test_bindings.append({'path': path, 'sha256': sha256(raw), 'artifact_copy_matches_head': True})
+        for path in [WORKFLOW, RUNNER, 'pyproject.toml', 'uv.lock', 'tests/unit/test_mutation_workspace.py', 'tests/unit/test_scoring_range.py']:
+            raw = git.blob(inventory, path)
+            present = PREFIX + path in names
+            require(present or path == WORKFLOW, f'Runner/configuration artifact copy absent: {path}')
+            require(not present or archive.read(PREFIX + path) == raw, f'Runner/configuration differs from head: {path}')
+            source_bindings.append({'path': path, 'sha256': sha256(raw), 'artifact_copy_present': present, 'artifact_copy_matches_head': True if present else None, 'head_and_executed_tree_identical': True})
+        survivor_raw = archive.read('mutmut-results.txt')
+        exported = []
+        for line in survivor_raw.decode('utf-8').splitlines():
+            if not line.strip():
+                continue
+            match = re.fullmatch(r'\s+(.+): survived', line)
+            require(match is not None, 'Export contains a non-survivor, unknown status or malformed line')
+            exported.append(match[1])
+        require(len(exported) == len(set(exported)), 'Duplicate exported survivor')
+        require(set(exported) == {k for k, v in all_outcomes.items() if v == 0} and len(exported) == counts['survived'], 'Export is not exactly every native exit-zero key')
+        for info in infos:
+            if not info.is_dir():
+                raw = archive.read(info)
+                members.append({'path': info.filename, 'bytes': len(raw), 'sha256': sha256(raw)})
+        lock = tomllib.loads(git.blob(inventory, 'uv.lock').decode())
+        log_check = terminal_log_checks(args.job_log.read_bytes(), counts, executed_commit, artifact, lock)
+    required, findings = [], []
+    for key in args.require_killed:
+        value = all_outcomes.get(key)
+        outcome = 'killed' if value == 1 else 'survived' if value == 0 else 'absent'
+        required.append({'mutant_id': key, 'observed_outcome': outcome, 'required_outcome': 'killed', 'passed': value == 1})
+        if value != 1:
+            findings.append(f'Required regression mutant {key} is {outcome}, not killed.')
+    test_inventory = ''.join(f"{row['sha256']}  {row['path']}\n" for row in test_bindings).encode()
+    receipt = {
+        'schema_version': 'pelicanbench.native-mutation-readback.v3', 'observed_on': args.observed_on,
+        'status': 'passed' if not findings else 'failed_required_mutant_check', 'passed': not findings, 'evidence_level': 'E2',
+        'scope': 'Complete native engine artifact and source-bound hosted execution readback. No artifact source is executed by this verifier.',
+        'github': {'repository': REPOSITORY, 'run_id': run['id'], 'run_attempt': run.get('run_attempt'), 'job_id': job['id'], 'url': f'https://github.com/{REPOSITORY}/actions/runs/{run["id"]}/job/{job["id"]}', 'event': run['event'], 'workflow': WORKFLOW, 'workflow_conclusion': run['conclusion'], 'job_conclusion': job['conclusion'], 'head_commit': 'git-sha1:' + args.head, 'head_tree': 'git-sha1:' + head_tree, 'executed_commit': 'git-sha1:' + executed_commit, 'executed_tree': 'git-sha1:' + executed_tree, 'head_and_executed_trees_identical': True},
+        'provider_observation': {'sha256': sha256(observation_raw), 'bytes': len(observation_raw)},
+        'artifact': {'id': artifact['id'], 'name': artifact['name'], 'bytes': len(zip_raw), 'sha256': sha256(zip_raw), 'github_digest_verified': True, 'zip_crc_verified': True, 'files': len(members), 'uncompressed_bytes': sum(m['bytes'] for m in members)},
+        'execution': {**counts, 'complete_native_campaign': True, 'all_recorded_outcomes_terminal_killed_or_survived': True, 'metadata_files': len(modules), 'configured_targets': len(targets), 'targets_with_generated_mutants': sum(m['total'] > 0 for m in modules), 'zero_generated_mutant_sources': [m['source'] for m in modules if m['total'] == 0], 'type_check_error_entries': 0, 'all_mutants_have_valid_duration_records': True, 'no_infrastructure_failure_reported_by_native_engine_or_provider': True, 'native_engine': log_check['native_engine'], 'python': log_check['python'], 'command': log_check['command']},
+        'statistics': {'archive_path': STATS_PATH, 'sha256': sha256(stats_raw), 'executed_commit': 'git-sha1:' + executed_commit, 'tested_functions': len(stats['tests_by_mangled_function_name']), 'timed_tests': len(stats['duration_by_test']), 'stats_time_seconds': stats['stats_time'], 'config_fingerprint': {k: 'mutmut-fingerprint:' + v for k, v in stats['config_fingerprint'].items()}, 'watched_files': watched, 'covered_function_fingerprints_match_metadata': True},
+        'modules': modules, 'source_bindings': source_bindings,
+        'test_snapshot': {'tracked_test_files': len(test_bindings), 'all_archive_copies_match_head': True, 'source_test_files_missing_or_mismatched': 0, 'generated_test_bytecode_files_ignored': len(extras), 'bindings': test_bindings, 'inventory_sha256': sha256(test_inventory), 'inventory_encoding': 'UTF-8 in git ls-tree order; sha256-prefixed blob digest, two spaces, path, LF.'},
+        'survivor_inventory': {'output_file': 'native-survivors.txt', 'bytes': len(survivor_raw), 'sha256': sha256(survivor_raw), 'entries': len(exported), 'complete_verbatim_export_retained': True, 'equals_all_metadata_exit_zero_keys': True, 'survivors_reclassified': False},
+        'job_log': log_check, 'required_regression_mutants': required, 'required_source_bindings': required_sources, 'findings': findings,
+        'limitations': ['Successful infrastructure does not establish zero survivors, a mutation threshold, scientific acceptance or human review.', 'Zero generated-mutant modules and native decorator coverage limits remain explicit; separate intact-decorator counts are not merged.', 'All original native survivors remain unreclassified for consequential behavioral triage.', 'Only the supplied immutable PR head and identical executed checkout are bound; uncommitted or later changes are not tested.'],
+        'scientific_acceptance': False, 'independent_human_review': False, 'current_worktree_tested': False,
+    }
+    member_index = {m['path']: m for m in members}
+    outcome_modules = []
+    for module in modules:
+        namespace = module['source'][len('src/'): -len('.py')].replace('/', '.')
+        native_codes = {k: v for k, v in all_outcomes.items() if k.startswith(namespace + '.')}
+        require(len(native_codes) == module['total'], 'Grouped outcome inventory differs from metadata')
+        instrumented_path = PREFIX + module['source']
+        require(instrumented_path in member_index, 'Instrumented source absent from native artifact')
+        outcome_modules.append({
+            'module': namespace, 'original_source_path': module['source'],
+            'original_head_source_sha256': module['head_original_source_sha256'],
+            'metadata_path': module['metadata_path'], 'metadata_sha256': module['metadata_sha256'],
+            'instrumented_source': member_index[instrumented_path],
+            'total': module['total'], 'killed': module['killed'], 'survived': module['survived'],
+            'native_exit_code_by_mutant_id': native_codes,
+        })
+    outcome_inventory = {
+        'schema_version': 'pelicanbench.complete-native-mutation-outcomes.v1',
+        'head_commit': receipt['github']['head_commit'], 'head_tree': receipt['github']['head_tree'],
+        'executed_commit': receipt['github']['executed_commit'], 'executed_tree': receipt['github']['executed_tree'],
+        'artifact_id': artifact['id'], 'artifact_sha256': receipt['artifact']['sha256'],
+        'native_exit_code_meanings': {'0': 'survived', '1': 'killed'},
+        'counts': counts, 'all_native_ids_and_outcomes_preserved': True,
+        'survivors_reclassified': False, 'modules': outcome_modules,
+    }
+    require(sum(len(m['native_exit_code_by_mutant_id']) for m in outcome_modules) == counts['total'], 'Complete outcome inventory count differs')
+    return receipt, survivor_raw, members, outcome_inventory
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--artifact-zip', type=Path, required=True)
+    parser.add_argument('--provider-observation', type=Path, required=True, help='JSON with complete primary-provider run, artifacts and job objects.')
+    parser.add_argument('--job-log', type=Path, required=True, help='Complete native job log; excerpts are insufficient.')
+    parser.add_argument('--source-repository', type=Path, required=True)
+    parser.add_argument('--head', required=True, help='Full PR head object ID; never inferred from worktree.')
+    parser.add_argument('--run-id', type=int, required=True)
+    parser.add_argument('--job-id', type=int, required=True)
+    parser.add_argument('--artifact-id', type=int, required=True)
+    parser.add_argument('--observed-on', required=True, help='User-context YYYY-MM-DD observation date.')
+    parser.add_argument('--output-dir', type=Path, required=True, help='New directory outside repository. Existing directories are rejected.')
+    parser.add_argument('--require-killed', action='append', default=[], metavar='MUTANT_ID')
+    parser.add_argument('--require-source', action='append', default=[], metavar='PATH=sha256:HEX64', help='Optional canonical source identity for interpreting stable mutant IDs.')
+    args = parser.parse_args()
+    created = False
+    try:
+        require(bool(HEX40.fullmatch(args.head)), '--head must be full lowercase 40-hex commit')
+        require(re.fullmatch(r'\d{4}-\d\d-\d\d', args.observed_on) is not None, '--observed-on must be YYYY-MM-DD')
+        require(len(args.require_killed) == len(set(args.require_killed)), 'Required mutant ID duplicated')
+        repository = args.source_repository.resolve(strict=True)
+        destination = args.output_dir.resolve()
+        require(not destination.is_relative_to(repository), 'Output must be outside source repository')
+        require(not destination.exists(), 'Output already exists; historical output is never overwritten')
+        destination.mkdir(parents=True, exist_ok=False)
+        created = True
+        for path in [args.artifact_zip, args.provider_observation, args.job_log]:
+            require(path.is_file(), f'Required input missing: {path}')
+        receipt, survivors, members, outcomes = verify(args)
+        inventory_raw = (json.dumps(members, indent=2, ensure_ascii=False) + '\n').encode()
+        outcomes_raw = (json.dumps(outcomes, indent=2, ensure_ascii=False) + '\n').encode()
+        receipt['artifact_member_inventory'] = {'output_file': 'native-member-inventory.json', 'entries': len(members), 'sha256': sha256(inventory_raw)}
+        receipt['complete_native_outcomes'] = {'output_file': 'native-outcomes.json', 'entries': receipt['execution']['total'], 'sha256': sha256(outcomes_raw), 'bytes': len(outcomes_raw), 'all_ids_outcomes_and_module_source_bindings_retained': True, 'survivors_reclassified': False}
+        receipt['readback_helper_sha256'] = sha256(Path(__file__).read_bytes())
+        (destination / 'native-member-inventory.json').write_bytes(inventory_raw)
+        (destination / 'native-outcomes.json').write_bytes(outcomes_raw)
+        (destination / 'native-survivors.txt').write_bytes(survivors)
+        (destination / 'native-receipt.json').write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + '\n')
+        print(json.dumps({'passed': receipt['passed'], 'output_directory': str(destination), 'counts': {k: receipt['execution'][k] for k in ['total', 'killed', 'survived']}, 'metadata_files': receipt['execution']['metadata_files'], 'tracked_test_files_verified': receipt['test_snapshot']['tracked_test_files'], 'required_regression_mutants': receipt['required_regression_mutants']}, ensure_ascii=False))
+        return 0 if receipt['passed'] else 1
+    except (ReadbackError, KeyError, TypeError, ValueError, OSError, zipfile.BadZipFile, subprocess.TimeoutExpired) as error:
+        failure = {'schema_version': 'pelicanbench.native-mutation-readback-failure.v1', 'passed': False, 'reason': str(error), 'historical_receipts_modified': False, 'production_source_modified': False}
+        if created:
+            (destination / 'readback-failure.json').write_text(json.dumps(failure, indent=2) + '\n')
+        print(json.dumps(failure), file=sys.stderr)
+        return 1
+
+if __name__ == '__main__':
+    raise SystemExit(main())

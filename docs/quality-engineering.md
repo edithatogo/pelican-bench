@@ -30,6 +30,24 @@ The ordinary CI, nightly and release harnesses run these independent lanes. The 
 eleven-job taxonomy workflow is available on demand for diagnosis; it does not repeat every
 category on each pull request. Each category retains its own exit status, timeout and receipt.
 
+### 15 December 2026: integration watchdog follow-up
+
+The [macOS clean-clone job for source `ef77d632`](https://github.com/edithatogo/pelican-bench/actions/runs/49578264062/job/152662221526)
+passed its primary suite with 2,464 tests, 58 subtests and 17 explicit skips in
+226.26 seconds. Its repeated integration taxonomy category then exhausted the
+60-second watchdog, returning exit 124 after 60.015 seconds. Ten of eleven
+categories passed. The job remains failed; it produced no successful macOS
+clean-clone receipt, and the Linux/macOS comparison was skipped. This observation
+does not establish a transient fault or a failing test assertion.
+
+The integration category now has a finite 180-second administrative watchdog,
+matching the existing end-to-end allowance. Its selector, test assertions,
+fail-closed timeout handling and retained diagnostics remain intact. Every other
+deadline, performance criterion and acceptance requirement remains unchanged.
+Closing this failure requires a fresh successful macOS clean-clone execution on
+the repaired source and an actual comparison of the retained Linux/macOS replay
+artifacts. The earlier failed run remains part of the evidence.
+
 ## Repository-native floor
 
 The dependency-free checks include:

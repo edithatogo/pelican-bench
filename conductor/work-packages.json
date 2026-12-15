@@ -213,16 +213,18 @@
       "acceptance_criteria": [
         "Every analyzer succeeds remotely."
       ],
-      "blocker": "Fresh exact-head analyzer checks remain required for the current revision.",
-      "description": "Historical native CI and configured external analyzers have run; qualify the current remediation revision with locked dependencies.",
+      "blocker": null,
+      "description": "The configured locked external analyzers succeeded remotely at ef77d632; the exact hosted execution and scope are retained. Release, supported-agent Entire and independent published-release acceptance remain separately open.",
       "evidence": [
         ".github/workflows/quality.yml",
-        "docs/review-remediation-2026-12-15.md"
+        "docs/review-remediation-2026-12-15.md",
+        "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/receiving-assessment.json",
+        "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/provider-observations.json"
       ],
       "evidence_level": "E2",
       "id": "T12-P2-W02",
       "phase": "P2",
-      "status": "partial",
+      "status": "complete",
       "title": "Execute strict external analyzers in remote CI",
       "track_id": "T12"
     },
@@ -230,17 +232,20 @@
       "acceptance_criteria": [
         "Codecov and Renovate report remotely."
       ],
-      "blocker": "Current-head provider readback and Renovate schema acceptance remain to be verified.",
-      "description": "Hosted Renovate and Codecov evidence exists, recorded in T12; verify the current locked CI and configuration migration.",
+      "blocker": null,
+      "description": "Codecov upload and provider patch status succeeded for ef77d632; the unchanged 90-percent policy validates with the official service, and the current Renovate configuration passed strict hosted validation. Existing dashboard activation is retained separately.",
       "evidence": [
         "codecov.yml",
         "renovate.json",
-        "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md"
+        "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md",
+        "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/receiving-assessment.json",
+        "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/provider-observations.json",
+        "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/codecov-yaml-validation.json"
       ],
       "evidence_level": "E2",
       "id": "T12-P2-W03",
       "phase": "P2",
-      "status": "partial",
+      "status": "complete",
       "title": "Activate Codecov and Renovate evidence",
       "track_id": "T12"
     },

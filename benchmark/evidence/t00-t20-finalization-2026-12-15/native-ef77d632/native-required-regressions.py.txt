@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+"""Invoke the read-only artifact verifier with the reviewed T17 requirements.
+
+Pass the actual final head, run/job/artifact IDs, provider observation, complete
+job log, ZIP, observation date and a new output directory. No totals are fixed.
+"""
+import os
+from pathlib import Path
+import sys
+
+helper = Path('/tmp/pelican-native-artifact-readback-0312.py')
+if not helper.is_file():
+    raise SystemExit('Readback helper is unavailable; restore its reviewed bytes first.')
+required = [
+    '--require-killed', 'pelicanbench.svg.x__is_external_reference__mutmut_2',
+    '--require-killed', 'pelicanbench.svg.x__view_box__mutmut_9',
+    '--require-source', 'src/pelicanbench/svg.py=sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f',
+    '--require-source', 'tests/unit/test_svg_survivor_regressions.py=sha256:833945398f0f5b3e0e9826be6522904b9645047f0066f153ff6a50c6c9b9280b',
+]
+os.execv(sys.executable, [sys.executable, str(helper), *sys.argv[1:], *required])
