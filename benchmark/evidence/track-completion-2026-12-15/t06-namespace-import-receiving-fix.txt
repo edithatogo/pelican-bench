@@ -1,0 +1,28 @@
+[tester]	WARNING	nosec encountered (B603), but no failed test on file scripts/create_github_project.py:17
+[tester]	WARNING	nosec encountered (B607), but no failed test on file scripts/prepare_publication_provider.py:21
+[tester]	WARNING	nosec encountered (B603), but no failed test on file scripts/prepare_publication_provider.py:21
+[tester]	WARNING	nosec encountered (B324), but no failed test on file scripts/rehearse_contract_recovery.py:85
+[tester]	WARNING	nosec encountered (B324), but no failed test on file scripts/rehearse_contract_recovery.py:85
+[tester]	WARNING	nosec encountered (B607), but no failed test on file scripts/run_local_cpu_canary.py:299
+[tester]	WARNING	nosec encountered (B603), but no failed test on file scripts/run_local_cpu_canary.py:299
+[tester]	WARNING	nosec encountered (B607), but no failed test on file scripts/run_model_qualification_actions.py:81
+[tester]	WARNING	nosec encountered (B603), but no failed test on file scripts/run_model_qualification_actions.py:81
+[manager]	WARNING	Test in comment: fixed is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: Git is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: inventory is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: command is not a test name or id, ignoring
+[tester]	WARNING	nosec encountered (B603), but no failed test on file scripts/setup_huggingface.py:127
+[tester]	WARNING	nosec encountered (B603), but no failed test on file scripts/setup_huggingface.py:136
+[tester]	WARNING	nosec encountered (B603), but no failed test on file scripts/sync_conductor_install.py:35
+[tester]	WARNING	nosec encountered (B607), but no failed test on file scripts/sync_github_issues.py:70
+[tester]	WARNING	nosec encountered (B608), but no failed test on file src/pelicanbench/campaign_store.py:582
+[manager]	WARNING	Test in comment: reproducible is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: statistical is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: resampling is not a test name or id, ignoring
+[tester]	WARNING	nosec encountered (B607), but no failed test on file src/pelicanbench/release_packaging.py:462
+[tester]	WARNING	nosec encountered (B603), but no failed test on file src/pelicanbench/release_packaging.py:462
+[manager]	WARNING	Test in comment: configured is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: local is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: executable is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: no is not a test name or id, ignoring
+[manager]	WARNING	Test in comment: shell is not a test name or id, ignoring

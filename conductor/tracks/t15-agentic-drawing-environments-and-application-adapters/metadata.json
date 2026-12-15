@@ -24,7 +24,8 @@
     "tests/contract/test_penpot_native.py",
     "docs/cycling-context-programme.md",
     "benchmark/experiments/cycling-context-v1.json",
-    "benchmark/evidence/advisory/t21/cycling-context/verification.json"
+    "benchmark/evidence/advisory/t21/cycling-context/verification.json",
+    "benchmark/evidence/track-completion-2026-12-15/t15-native-5b2bfe5-startup-correction.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -49,7 +50,7 @@
   "title": "Agentic drawing environments and application adapters",
   "track_id": "T15",
   "type": "programme",
-  "updated_at": "2026-12-15T06:54:22Z",
+  "updated_at": "2026-12-15T07:34:21.557813+00:00",
   "work_packages": [
     {
       "acceptance": [

@@ -36,7 +36,7 @@ criteria. An agent code review does not establish independent human evidence.
 | T14 | Preserve governed protocol and D044 frozen inputs; re-run existing integrity and synthetic storage/allocation contracts. | Actual human calibration, external challenge, witnessed recovery and the separately held promotion/release/publication/unblinding decisions. |
 | T15 | Harden the existing four-context helper and add a pinned disposable official Penpot application/MCP/plugin driver requiring native create/group/edit/undo/export/reopen and retained failures. Review cleanup and fixed-origin readiness boundaries. | Actual hosted native trajectory result, semantic calibration, independent replay, empirical agent evaluation and sustained operations. Local mocks/contracts are not live Penpot qualification. |
 | T16 | Reject duplicate/out-of-order/unbounded trajectory steps and invalid utility inputs, preserving the existing mean-score proxy. | Empirical cross-task transfer studies and governed validation of acquired skills. |
-| T17 | Retain adversarial/leakage checks and repair actual native mutation failures in tracked inputs, extension reload, coverage paths and test routing. Preserve every configured target/test and prove generated-code execution. Add a bounded optional native OCR advisory; retain imperfect path-letter transcription and a clean-control false positive. | Final hosted full campaign, sustained independent fuzzing, rendered prompt-injection adjudication and external submissions. |
+| T17 | Complete the actual 9d native mutation campaign: 5,103 tested, 3,577 killed, 1,526 survived. Retain all module results and repair infrastructure. Native OCR controls preserve imperfect transcription and a clean-control false positive. | Consequential survivor review; native generation excludes decorated classes, leaving Canvas without mutations. Final source qualification, detector specificity, sustained independent fuzzing, human adjudication and external challenge remain open. |
 | T18 | Separate reference v2 from governed v1; verify keyboard flow, staged disclosure, empty initial ratings, resets, practice separation, session isolation and small-screen/reduced-motion behaviour in Chromium. Lock and audit its 67-package optional closure; verify the JSON replacement before UI imports and repeat all eight browser groups. | Participant co-design, native assistive-technology evaluation, production consent/store qualification and real human-in-the-loop studies. |
 | T19 | Execute SourceRight and Authentext, correct unsupported claims and the primary-page Substack title/date, and pass the actual hosted central-provider build: eight tests, two-page PDF, qpdf audit and six embedded fonts. | Formal reference verification coverage, empirical results, authorship/category/licence review and actual scholarly publication. Separate TeX Live 2024/2026 compatibility is not established by the observed 2023 runtime. |
 | T20 | Reject release-asset collisions/replacement. Verify detached Linux/macOS clean-clone harnesses and matching replay artifacts at the recorded implementation sources, including the actual 9d comparison. | Final receiving checks, actual tagged release/attestation history, independent study reproduction and sustained operational drift evidence. |
@@ -253,6 +253,25 @@ mutation sentinels, Ruff/Ty/Pyright and 93.8% public-API type completeness.
 this later receipt/status reconciliation. This pass does not turn the negative
 statistical verification into qualified inference or replace live application,
 full native mutation and protected receiving checks.
+
+### Hosted campaign and security follow-up
+
+The completed native run 49479664471 binds 9d's executed merge source and reports
+5,103 mutations: 3,577 killed and 1,526 survived, with zero timeout, suspicious or
+unattempted result. Its archive and all 14 metadata inventories were downloaded and
+verified; all survivors remain retained. Fourteen files were configured but only
+thirteen generated mutations. The pinned engine skips decorated classes, so the
+substantive CanvasEnvironment and decorated methods elsewhere remain outside that
+native generation path. Successful process completion does not qualify those
+omissions or the surviving mutations. Focused survivor review and receiving-source
+qualification are separate next steps.
+
+The new namespace diagnostic's standard-library ParseError import triggered the
+protected Bandit lane on 5b. Parsing already used the defensive parser with DTD,
+entity and external access forbidden. Importing the same exception from its
+existing defusedxml export resolves the warning without changing behavior or
+scanner rules. All 17 focused tests, lint/types and the full existing Bandit-baseline
+command passed locally; the failed hosted run and correction are separately bound.
 
 ## Archival rule
 

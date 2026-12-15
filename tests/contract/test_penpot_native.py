@@ -69,6 +69,11 @@ def test_penpot_stack_is_pinned_internal_and_without_host_files_or_unbounded_ser
             ["127.0.0.1:9001:8080"] if name == "penpot-frontend" else []
         )
     mcp = compose["services"]["penpot-mcp"]["environment"]
+    frontend = compose["services"]["penpot-frontend"]["environment"]
+    # Without the upstream air-gapped mode, Nginx resolves external proxy hosts
+    # at startup even when the frontend font/template UI features are disabled.
+    # The first actual hosted replay failed at precisely that boundary.
+    assert "enable-air-gapped-conf" in frontend["PENPOT_FLAGS"].split()
     assert mcp["PENPOT_MCP_REMOTE_MODE"] == "true"
     assert mcp["PENPOT_MCP_DEVENV"] == "false"
     assert mcp["PENPOT_MCP_REPL_ENABLE"] == "false"

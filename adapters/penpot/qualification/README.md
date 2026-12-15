@@ -31,7 +31,10 @@ retain their upstream writable runtime filesystems; read-only-root compatibility
 not claimed.
 
 Registration, mail, telemetry, external fonts/templates, developer REPLs, webhooks and
-the administration console are disabled. MCP remote/multi-user mode removes local
+the administration console are disabled. The frontend enables the upstream
+`enable-air-gapped-conf` entrypoint mode to remove external Nginx proxy locations;
+disabling the font/template UI alone still leaves startup-time external DNS resolution.
+MCP remote/multi-user mode removes local
 filesystem tools. The actual tool list must be exactly the four ordinary upstream tools,
 and `export_shape` must not expose `filePath`. Browser HTTP/WebSocket traffic is restricted
 to the loopback application. Containers cannot reach external services during replay;
@@ -100,6 +103,20 @@ operation and independent replay remain separate acceptance gates.
 
 ## Local checks and actual replay
 
+The [first actual hosted attempt](https://github.com/edithatogo/pelican-bench/actions/runs/49487230723),
+attempt 1 at source `5b2bfe53947f169c96c5dc82fa7726fadf5f0970`, failed before native
+replay. All six pinned images were pulled and verified, but the frontend Nginx process
+exited because its default external proxy configuration could not resolve
+`raw.githubusercontent.com` on the internal network. The other five services ran,
+and teardown removed all six containers, both temporary volumes and the network.
+Artifact `16854073493` retains that failed receipt and logs (archive SHA-256
+`345dc7da9f08ed33196cdb422b1b147f7427922cdf201cfd57767bab3689bded`);
+the runtime receipt has `application_qualified: false` and `cleanup_succeeded: true`.
+The supported frontend air-gapped mode corrects this configuration defect without
+changing image pins, allowing egress or relaxing the trajectory. A fresh hosted replay
+must establish whether the corrected revision passes; no native context passed in the
+first attempt.
+
 ```sh
 node --test tests/contract/penpot_native_contract.mjs
 python -m pytest tests/contract/test_penpot_native.py tests/contract/test_penpot_reference.py
@@ -121,6 +138,7 @@ python3 -B adapters/penpot/qualification/run_native.py --output artifacts/penpot
 
 - [Release source and bundled MCP/plugin](https://github.com/penpot/penpot/tree/4651a5962ffe83925d775d1b80af4e702e9fab81/mcp)
 - [Official Compose topology](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/docker/images/docker-compose.yaml)
+- [Upstream frontend air-gapped entrypoint mode](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/docker/images/files/nginx-entrypoint.sh)
 - [Demo bootstrap used by upstream E2E tests](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/backend/test/e2e/helpers/auth.mjs)
 - [Native file export, grouping, save and file management API](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/plugins/libs/plugin-types/index.d.ts)
 - [Upstream stateless MCP wire test/protocol pin](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/mcp/packages/server/src/PenpotMcpServer.http.test.ts)

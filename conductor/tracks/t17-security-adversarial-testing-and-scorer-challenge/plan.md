@@ -83,3 +83,20 @@ injection adjudication and external submissions remain open.
 Evidence: `docs/rendered-text-advisory.md`,
 `benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-controls.json`.
 This is partial E2 execution evidence, not an empirical security qualification.
+
+### Completed native execution and retained coverage limits
+
+- [x] Retain the actual full native run 49479664471 on 9d source: 5,103 tested,
+  3,577 killed and 1,526 survived, with no timeout/suspicious/unattempted result.
+  Download and verify its archive digest and all 14 module result inventories.
+- [ ] Review consequential surviving mutations and add missing behavior assertions.
+  Preserve the complete survivor inventory and distinguish equivalent/diagnostic
+  mutations from actual missing-contract coverage.
+- [ ] Qualify decorated-class method mutation. The pinned engine skips decorated
+  classes; CanvasEnvironment therefore has no generated mutants, and decorated
+  classes inside other target files are also outside that native generation path.
+- [ ] Complete final-source receiving qualification and sustained/external studies.
+
+The process completed successfully without supplying a zero-survivor claim or
+unqualified coverage of all configured methods. The earlier interrupted/failed
+attempts remain historical evidence, and the current source needs its own result.

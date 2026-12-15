@@ -1,5 +1,5 @@
 {
-  "blocker": "Known exploit protection, bounded fuzzing and mutation sentinels remain E2 verified. Native mutation infrastructure defects are repaired; the final local generation was interrupted without completed statistics, and hosted full-campaign qualification remains open. The optional rendered-text advisory ran on original controls, retaining imperfect transcription and a clean-graphic false positive; it never grants judge eligibility. OCR specificity, rendered injection adjudication, sustained independent fuzzing and external challenges remain outstanding.",
+  "blocker": "The 9d native mutation campaign completed 5,103 mutations (3,577 killed,1,526 survived), with 14 targets configured but only 13 producing mutants. The pinned engine skips decorated classes, including CanvasEnvironment; that generation gap and consequential survivor review remain open. Final receiving-source execution is separate. Native OCR controls retain an imperfect transcription and a clean-control false positive. Detector specificity, human rendered-injection adjudication, sustained independent fuzzing and external challenge remain outstanding.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/svg.py",
@@ -27,7 +27,9 @@
     "benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-controls.json",
     "benchmark/evidence/track-completion-2026-12-15/mutation-local-interrupted.json",
     "benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-hosted-receipt.json",
-    "benchmark/evidence/track-completion-2026-12-15/receiving-correction-review.json"
+    "benchmark/evidence/track-completion-2026-12-15/receiving-correction-review.json",
+    "benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-9d68ddf-receipt.json",
+    "benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-survivors-9d68ddf.txt"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -54,5 +56,5 @@
   "title": "Security, adversarial testing and scorer challenge",
   "track_id": "T17",
   "type": "programme",
-  "updated_at": "2026-12-15T06:28:54.134073+00:00"
+  "updated_at": "2026-12-15T07:30:54.796014+00:00"
 }

@@ -8,10 +8,10 @@ from __future__ import annotations
 
 from io import StringIO
 from typing import Any
-from xml.etree.ElementTree import ParseError
 
 from defusedxml import ElementTree as DefusedET
 from defusedxml.common import DefusedXmlException
+from defusedxml.ElementTree import ParseError
 
 from .io import content_hash
 

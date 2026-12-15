@@ -1,0 +1,45 @@
+{
+  "artifact": {
+    "bytes": 39993,
+    "digest_verified": true,
+    "files": 17,
+    "id": 16854073493,
+    "sha256": "sha256:345dc7da9f08ed33196cdb422b1b147f7427922cdf201cfd57767bab3689bded"
+  },
+  "correction": "Enable the pinned upstream entrypoint air-gapped mode on the frontend, which removes external-locations.conf. All image pins, resources, isolation and four-context trajectory requirements remain unchanged.",
+  "github": {
+    "conclusion": "failure",
+    "head_commit": "5b2bfe53947f169c96c5dc82fa7726fadf5f0970",
+    "job_id": 152344827302,
+    "run_id": 49487230723,
+    "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49487230723"
+  },
+  "new_live_replay": "pending",
+  "observations": {
+    "application_qualified": false,
+    "cleanup_succeeded": true,
+    "images_and_upstream_source_labels_verified": 6,
+    "internal_network_observed": true,
+    "native_contexts_attempted": 0,
+    "native_contexts_passed": 0,
+    "observation_failures": 0
+  },
+  "recorded_at": "2026-12-15T07:34:21.555960+00:00",
+  "retained_runtime_report": {
+    "all_six_source_hashes_verified_against_executed_head": true,
+    "path": "benchmark/evidence/track-completion-2026-12-15/t15-native-5b2bfe5-failed-runtime.json",
+    "sha256": "sha256:f08c12b5900e7875b27654b9f195c567351a530d891f5d9d63a19f0c69f4e65b"
+  },
+  "root_cause": "The default frontend Nginx external-proxy configuration resolves raw.githubusercontent.com during startup; it cannot resolve it on the deliberately internal network.",
+  "schema_version": "pelicanbench.native-penpot-startup-correction.v1",
+  "scientific_acceptance": false,
+  "upstream": "https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/docker/images/files/nginx-entrypoint.sh",
+  "validation": {
+    "author_targeted_tests_passed": 14,
+    "parsed_compose_diff_contains_only_airgapped_flag": true,
+    "regression_failed_before_flag": true,
+    "root_combined_namespace_penpot_tests_passed": 31,
+    "ruff": "passed",
+    "ty": "passed by author"
+  }
+}

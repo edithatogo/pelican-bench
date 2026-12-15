@@ -17,7 +17,8 @@
     "src/pelicanbench/svg_namespace_audit.py",
     "tests/unit/test_svg_namespace_audit.py",
     "docs/svg-namespace-candidate.md",
-    "benchmark/evidence/track-completion-2026-12-15/t06-namespace-candidate-c8003b8.json"
+    "benchmark/evidence/track-completion-2026-12-15/t06-namespace-candidate-c8003b8.json",
+    "benchmark/evidence/track-completion-2026-12-15/t06-namespace-import-receiving-fix.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -44,5 +45,5 @@
   "title": "Deterministic SVG integrity and structural scoring",
   "track_id": "T06",
   "type": "programme",
-  "updated_at": "2026-12-15T07:06:48.411920+00:00"
+  "updated_at": "2026-12-15T07:34:21.556934+00:00"
 }

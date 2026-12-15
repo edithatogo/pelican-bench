@@ -36,7 +36,7 @@
         "penpot-exporter"
       ],
       "environment": {
-        "PENPOT_FLAGS": "enable-demo-users enable-mcp enable-login-with-password enable-export-file-v3 disable-registration disable-email-verification disable-secure-session-cookies disable-onboarding disable-admin-console disable-telemetry disable-smtp disable-prepl-server disable-error-reporting disable-webhooks disable-google-fonts-provider disable-dashboard-templates-section",
+        "PENPOT_FLAGS": "enable-air-gapped-conf enable-demo-users enable-mcp enable-login-with-password enable-export-file-v3 disable-registration disable-email-verification disable-secure-session-cookies disable-onboarding disable-admin-console disable-telemetry disable-smtp disable-prepl-server disable-error-reporting disable-webhooks disable-google-fonts-provider disable-dashboard-templates-section",
         "PENPOT_PUBLIC_URI": "http://127.0.0.1:9001",
         "PENPOT_HTTP_SERVER_MAX_BODY_SIZE": "16777216",
         "PENPOT_HTTP_SERVER_WORKER_PROCESSES": "1",
