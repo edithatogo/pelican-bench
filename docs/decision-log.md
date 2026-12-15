@@ -914,7 +914,9 @@ explorer evidence while preserving the live endpoint gate.
 ## D052 — Receive engineering repairs and preserve acceptance in linked tracks
 
 **Date:** 15 December 2026. **Status:** steward-approved scope and source decisions;
-implementation and independent review complete, protected reception pending.
+implementation and independent review complete; all eight protected checks and
+the full Python 3.14 harness passed on `975abbc221e7b29b3e9617d594a30fef1d432f45`.
+PR #245 records integration and the later receiving-main verification.
 
 Start from the verified receiving main for PR #211 and check open PRs before
 implementing further work. The six requested tracks still contained executable
@@ -978,3 +980,9 @@ acceptance.
 `conductor/acceptance-transfers.json`, the approved decision receipts and independent
 reviews in `benchmark/evidence/requested-track-followup-2026-12-15/`, and
 `benchmark/evidence/human-http-v2-2026-12-15/`.
+
+The protected receiving receipt records 1,992 passing tests, five declared optional
+skips, 11 passing subtests and 92.30% combined coverage. Actual synthetic HTTP,
+Chromium media-failure recovery and isolated container qualification also passed.
+These observations retain E2 engineering evidence and all acceptance boundaries;
+the final evidence-only head remains subject to the same protected merge checks.

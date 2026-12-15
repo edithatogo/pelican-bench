@@ -1,0 +1,728 @@
+{
+  "schema_version": "cross-platform-receiving-verification-v1",
+  "observed_at_utc": "2026-12-15T10:44:45Z",
+  "repository": "edithatogo/pelican-bench",
+  "pull_request": 245,
+  "evidence_level": "E2",
+  "result": "all-observed-cross-platform-engineering-checks-passed",
+  "source_identity": {
+    "pull_request_head": "975abbc221e7b29b3e9617d594a30fef1d432f45",
+    "pull_request_head_tree": "fd5f8c357b93a151773629347828973796c7a3e5",
+    "github_actions_checkout_commit": "c253ac7bdf8595213a40b7bf2c1fab7753328ad1",
+    "github_actions_checkout_tree": "fd5f8c357b93a151773629347828973796c7a3e5",
+    "github_actions_checkout_parents": [
+      "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+      "975abbc221e7b29b3e9617d594a30fef1d432f45"
+    ],
+    "checkout_tree_equals_reviewed_head_tree": true,
+    "receiving_method": "GitHub connector job-status, completed-log and artifact-metadata reads; comparison ZIP downloaded and SHA256 verified before inspecting its JSON member."
+  },
+  "clean_clone": {
+    "run_id": 49519383844,
+    "attempt": 1,
+    "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383844",
+    "jobs": [
+      {
+        "operating_system": "ubuntu-24.04",
+        "job_id": 152454510080,
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383844/job/152454510080",
+        "status": "completed",
+        "conclusion": "success",
+        "actual_completed_log_inspected": true,
+        "harness_terminal_marker": "HARNESS_OK",
+        "test_results": {
+          "passed": 1992,
+          "skipped": 5,
+          "subtests_passed": 11,
+          "duration_seconds": 59.31
+        },
+        "coverage": {
+          "branch_percent": 86.05,
+          "branches_covered": 3881,
+          "branches_valid": 4510,
+          "combined_percent": 92.3,
+          "line_percent": 94.39,
+          "lines_covered": 12748,
+          "lines_valid": 13506
+        },
+        "quality_gate_passed": true,
+        "test_taxonomy": {
+          "categories_passed": 11,
+          "passed": true
+        },
+        "static_audit": {
+          "files": 923,
+          "errors": 0,
+          "warnings": 71
+        },
+        "artifact": {
+          "id": 16869375058,
+          "name": "clean-clone-ubuntu-24.04",
+          "size_in_bytes": 47415,
+          "digest": "sha256:09938d51ea1b7a69ebf49d6254308d7bbb8609a9e4514d9bbf59db86500d166b",
+          "expired": false,
+          "created_at": "2026-12-15T10:34:30Z",
+          "expires_at": "2027-03-15T10:31:15Z",
+          "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383844/artifacts/16869375058",
+          "head_sha": "975abbc221e7b29b3e9617d594a30fef1d432f45"
+        }
+      },
+      {
+        "operating_system": "macos-15",
+        "job_id": 152454510570,
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383844/job/152454510570",
+        "status": "completed",
+        "conclusion": "success",
+        "actual_completed_log_inspected": true,
+        "harness_terminal_marker": "HARNESS_OK",
+        "test_results": {
+          "passed": 1992,
+          "skipped": 5,
+          "subtests_passed": 11,
+          "duration_seconds": 184.02
+        },
+        "coverage": {
+          "branch_percent": 86.05,
+          "branches_covered": 3881,
+          "branches_valid": 4510,
+          "combined_percent": 92.3,
+          "line_percent": 94.39,
+          "lines_covered": 12748,
+          "lines_valid": 13506
+        },
+        "quality_gate_passed": true,
+        "test_taxonomy": {
+          "categories_passed": 11,
+          "passed": true
+        },
+        "static_audit": {
+          "files": 923,
+          "errors": 0,
+          "warnings": 71
+        },
+        "artifact": {
+          "id": 16867419124,
+          "name": "clean-clone-macos-15",
+          "size_in_bytes": 47603,
+          "digest": "sha256:127b40fcbf5c1ac5a9b2de3e03979a24c8dd630f282b3a3544cbe1612cfdef51",
+          "expired": false,
+          "created_at": "2026-12-15T10:41:28Z",
+          "expires_at": "2027-03-15T10:31:15Z",
+          "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383844/artifacts/16867419124",
+          "head_sha": "975abbc221e7b29b3e9617d594a30fef1d432f45"
+        }
+      }
+    ],
+    "comparison": {
+      "job_id": 152461019879,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383844/job/152461019879",
+      "actual_completed_log_inspected": true,
+      "actual_artifact_json_inspected": true,
+      "artifact": {
+        "id": 16867544912,
+        "name": "clean-clone-comparison",
+        "size_in_bytes": 1692,
+        "digest": "sha256:60321e24bc531ddee4edb68c79e75b586b9233948e31130d6a4e43d5f6086810",
+        "expired": false,
+        "created_at": "2026-12-15T10:41:47Z",
+        "expires_at": "2027-03-15T10:31:15Z",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383844/artifacts/16867544912",
+        "head_sha": "975abbc221e7b29b3e9617d594a30fef1d432f45"
+      },
+      "downloaded_archive_sha256": "60321e24bc531ddee4edb68c79e75b586b9233948e31130d6a4e43d5f6086810",
+      "downloaded_archive_size": 1692,
+      "downloaded_digest_matches_artifact_api": true,
+      "archive_member": "clean-clone-comparison.json",
+      "archive_member_sha256": "9961d2e87c93b13987b29a79dec619a4ff8daa35f3f7b9ff47132e2414aeb48a",
+      "actual_json": {
+        "commit": "c253ac7bdf8595213a40b7bf2c1fab7753328ad1",
+        "empirical_claim": false,
+        "evidence_level": "E2",
+        "independent_reproduction": false,
+        "limitations": [
+          "Technical fixture reproduction on observed platforms; not independent study evidence.",
+          "Native operating systems are observed runner images, not immutable release images."
+        ],
+        "passed": true,
+        "receipts": [
+          {
+            "environment": {
+              "implementation": "CPython",
+              "native": {
+                "cairo": "1.18.4",
+                "configured_cairo_binary_sha256": "sha256:cc18a6634dafed3ef3a070a7b25699a43a4113b89d47af8f7c56c15652074b3e"
+              },
+              "packages": [
+                {
+                  "name": "annotated-doc",
+                  "version": "0.0.5"
+                },
+                {
+                  "name": "annotated-types",
+                  "version": "0.8.0"
+                },
+                {
+                  "name": "attrs",
+                  "version": "26.1.0"
+                },
+                {
+                  "name": "basedpyright",
+                  "version": "1.39.10"
+                },
+                {
+                  "name": "cairocffi",
+                  "version": "1.7.1"
+                },
+                {
+                  "name": "CairoSVG",
+                  "version": "2.9.1"
+                },
+                {
+                  "name": "cffi",
+                  "version": "2.1.1"
+                },
+                {
+                  "name": "coverage",
+                  "version": "7.15.4"
+                },
+                {
+                  "name": "cssselect2",
+                  "version": "0.9.0"
+                },
+                {
+                  "name": "defusedxml",
+                  "version": "0.7.1"
+                },
+                {
+                  "name": "execnet",
+                  "version": "2.1.2"
+                },
+                {
+                  "name": "hypothesis",
+                  "version": "6.165.10"
+                },
+                {
+                  "name": "iniconfig",
+                  "version": "2.3.0"
+                },
+                {
+                  "name": "jsonschema",
+                  "version": "4.26.0"
+                },
+                {
+                  "name": "jsonschema-specifications",
+                  "version": "2025.9.1"
+                },
+                {
+                  "name": "markdown-it-py",
+                  "version": "4.2.0"
+                },
+                {
+                  "name": "mdurl",
+                  "version": "0.1.2"
+                },
+                {
+                  "name": "nodejs-wheel-binaries",
+                  "version": "24.19.0"
+                },
+                {
+                  "name": "numpy",
+                  "version": "2.5.2"
+                },
+                {
+                  "name": "packaging",
+                  "version": "26.3"
+                },
+                {
+                  "name": "pelicanbench",
+                  "version": "0.4.0a1"
+                },
+                {
+                  "name": "pillow",
+                  "version": "13.0.0"
+                },
+                {
+                  "name": "pluggy",
+                  "version": "1.6.0"
+                },
+                {
+                  "name": "pycparser",
+                  "version": "3.0"
+                },
+                {
+                  "name": "pydantic",
+                  "version": "2.13.4"
+                },
+                {
+                  "name": "pydantic_core",
+                  "version": "2.46.4"
+                },
+                {
+                  "name": "Pygments",
+                  "version": "2.21.0"
+                },
+                {
+                  "name": "pytest",
+                  "version": "9.1.1"
+                },
+                {
+                  "name": "pytest-cov",
+                  "version": "7.1.0"
+                },
+                {
+                  "name": "pytest-randomly",
+                  "version": "4.1.0"
+                },
+                {
+                  "name": "pytest-timeout",
+                  "version": "2.4.0"
+                },
+                {
+                  "name": "pytest-xdist",
+                  "version": "3.8.0"
+                },
+                {
+                  "name": "referencing",
+                  "version": "0.37.0"
+                },
+                {
+                  "name": "rich",
+                  "version": "15.0.0"
+                },
+                {
+                  "name": "rpds-py",
+                  "version": "2026.6.3"
+                },
+                {
+                  "name": "ruff",
+                  "version": "0.16.4"
+                },
+                {
+                  "name": "shellingham",
+                  "version": "1.5.4"
+                },
+                {
+                  "name": "sortedcontainers",
+                  "version": "2.4.0"
+                },
+                {
+                  "name": "tinycss2",
+                  "version": "1.5.1"
+                },
+                {
+                  "name": "ty",
+                  "version": "0.0.74"
+                },
+                {
+                  "name": "typer",
+                  "version": "0.27.1"
+                },
+                {
+                  "name": "typing-inspection",
+                  "version": "0.4.4"
+                },
+                {
+                  "name": "typing_extensions",
+                  "version": "4.16.0"
+                },
+                {
+                  "name": "webencodings",
+                  "version": "0.6.1"
+                }
+              ],
+              "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+              "python": "3.14.10"
+            },
+            "environment_digest": "sha256:4bcd9239b0b3b3fdb9eebd1cab78c5b8397862758a1dff4bd914d0e27f7a8afc",
+            "file": "clean-clone-macos-15.json",
+            "replay_manifest_sha256": "sha256:783859745217508684f8ff464ea791125852694e7fed953a196b75c3b7f30407",
+            "sha256": "sha256:24746373e6498db547b6b33e5d20289cbc08d63616a033f0c7427be6ffa392df"
+          },
+          {
+            "environment": {
+              "implementation": "CPython",
+              "native": {
+                "cairo": "1.18.0"
+              },
+              "packages": [
+                {
+                  "name": "annotated-doc",
+                  "version": "0.0.5"
+                },
+                {
+                  "name": "annotated-types",
+                  "version": "0.8.0"
+                },
+                {
+                  "name": "attrs",
+                  "version": "26.1.0"
+                },
+                {
+                  "name": "basedpyright",
+                  "version": "1.39.10"
+                },
+                {
+                  "name": "cairocffi",
+                  "version": "1.7.1"
+                },
+                {
+                  "name": "CairoSVG",
+                  "version": "2.9.1"
+                },
+                {
+                  "name": "cffi",
+                  "version": "2.1.1"
+                },
+                {
+                  "name": "coverage",
+                  "version": "7.15.4"
+                },
+                {
+                  "name": "cssselect2",
+                  "version": "0.9.0"
+                },
+                {
+                  "name": "defusedxml",
+                  "version": "0.7.1"
+                },
+                {
+                  "name": "execnet",
+                  "version": "2.1.2"
+                },
+                {
+                  "name": "hypothesis",
+                  "version": "6.165.10"
+                },
+                {
+                  "name": "iniconfig",
+                  "version": "2.3.0"
+                },
+                {
+                  "name": "jsonschema",
+                  "version": "4.26.0"
+                },
+                {
+                  "name": "jsonschema-specifications",
+                  "version": "2025.9.1"
+                },
+                {
+                  "name": "markdown-it-py",
+                  "version": "4.2.0"
+                },
+                {
+                  "name": "mdurl",
+                  "version": "0.1.2"
+                },
+                {
+                  "name": "nodejs-wheel-binaries",
+                  "version": "24.19.0"
+                },
+                {
+                  "name": "numpy",
+                  "version": "2.5.2"
+                },
+                {
+                  "name": "packaging",
+                  "version": "26.3"
+                },
+                {
+                  "name": "pelicanbench",
+                  "version": "0.4.0a1"
+                },
+                {
+                  "name": "pillow",
+                  "version": "13.0.0"
+                },
+                {
+                  "name": "pluggy",
+                  "version": "1.6.0"
+                },
+                {
+                  "name": "pycparser",
+                  "version": "3.0"
+                },
+                {
+                  "name": "pydantic",
+                  "version": "2.13.4"
+                },
+                {
+                  "name": "pydantic_core",
+                  "version": "2.46.4"
+                },
+                {
+                  "name": "Pygments",
+                  "version": "2.21.0"
+                },
+                {
+                  "name": "pytest",
+                  "version": "9.1.1"
+                },
+                {
+                  "name": "pytest-cov",
+                  "version": "7.1.0"
+                },
+                {
+                  "name": "pytest-randomly",
+                  "version": "4.1.0"
+                },
+                {
+                  "name": "pytest-timeout",
+                  "version": "2.4.0"
+                },
+                {
+                  "name": "pytest-xdist",
+                  "version": "3.8.0"
+                },
+                {
+                  "name": "referencing",
+                  "version": "0.37.0"
+                },
+                {
+                  "name": "rich",
+                  "version": "15.0.0"
+                },
+                {
+                  "name": "rpds-py",
+                  "version": "2026.6.3"
+                },
+                {
+                  "name": "ruff",
+                  "version": "0.16.4"
+                },
+                {
+                  "name": "shellingham",
+                  "version": "1.5.4"
+                },
+                {
+                  "name": "sortedcontainers",
+                  "version": "2.4.0"
+                },
+                {
+                  "name": "tinycss2",
+                  "version": "1.5.1"
+                },
+                {
+                  "name": "ty",
+                  "version": "0.0.74"
+                },
+                {
+                  "name": "typer",
+                  "version": "0.27.1"
+                },
+                {
+                  "name": "typing-inspection",
+                  "version": "0.4.4"
+                },
+                {
+                  "name": "typing_extensions",
+                  "version": "4.16.0"
+                },
+                {
+                  "name": "webencodings",
+                  "version": "0.6.1"
+                }
+              ],
+              "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+              "python": "3.14.10"
+            },
+            "environment_digest": "sha256:43e6c03d61cdda742976620a241933f9bf8f1f73d8305bdaafe077477511a146",
+            "file": "clean-clone-ubuntu-24.04.json",
+            "replay_manifest_sha256": "sha256:783859745217508684f8ff464ea791125852694e7fed953a196b75c3b7f30407",
+            "sha256": "sha256:5cd29fc55f7b1b9f864befa0b84ee96d14a482427bde84ac32be16fe76fafe53"
+          }
+        ],
+        "replay_artifacts_verified": true,
+        "replay_result_hash": "sha256:b51bae2a88d3c00459a979bed9ba9236e565bc20409a2ee7c51499dd63824947",
+        "schema_version": "1.0.0",
+        "tree": "fd5f8c357b93a151773629347828973796c7a3e5",
+        "verification": "cross-environment-clean-clone"
+      }
+    },
+    "macos_native_cairo_build_artifact": {
+      "id": 16869001937,
+      "name": "cairo-build-macos-15",
+      "size_in_bytes": 34820,
+      "digest": "sha256:01bf83e7180e34deb49eb0004c5d0e3c7db23091e6a052eb27bde6dc61907491",
+      "expired": false,
+      "created_at": "2026-12-15T10:41:29Z",
+      "expires_at": "2027-03-15T10:31:15Z",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383844/artifacts/16869001937",
+      "head_sha": "975abbc221e7b29b3e9617d594a30fef1d432f45"
+    },
+    "skip_scope": "Five explicitly skipped optional tests are retained as skips, not counted as passing qualifications. Optional Inkscape, Vale, Mojo, nightly Rust, free-threaded Python and Entire CLI lanes were not claimed as executed by this receipt."
+  },
+  "tagged_source_recovery": {
+    "run_id": 49519383831,
+    "attempt": 1,
+    "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383831",
+    "jobs": [
+      {
+        "operating_system": "ubuntu-24.04",
+        "job_id": 152454510020,
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383831/job/152454510020",
+        "status": "completed",
+        "conclusion": "success",
+        "actual_completed_log_inspected": true,
+        "comparison": {
+          "archive_sha256": "12a494fa9d024f60bea42da1f45ddb4be350f4697ca0d48ccfa6c718a0165bdd",
+          "commit": "9495e8b1890f48632c52ed732bd0fbe73ac300dd",
+          "evidence_level": "E2",
+          "execution_context": {
+            "GITHUB_REPOSITORY": "edithatogo/pelican-bench",
+            "GITHUB_RUN_ATTEMPT": "1",
+            "GITHUB_RUN_ID": "49519383831",
+            "GITHUB_SHA": "c253ac7bdf8595213a40b7bf2c1fab7753328ad1",
+            "GITHUB_WORKFLOW_REF": "edithatogo/pelican-bench/.github/workflows/tagged-contract-recovery.yml@refs/pull/245/merge",
+            "RUNNER_OS": "Linux"
+          },
+          "files_verified": 19,
+          "identity_fields_compared": [
+            "schema_version",
+            "status",
+            "evidence_level",
+            "tag",
+            "tag_object",
+            "commit",
+            "tree",
+            "archive_sha256",
+            "script_sha256",
+            "files",
+            "validation",
+            "independent_operator",
+            "published_release_package_recovered"
+          ],
+          "independent_human_acceptance": false,
+          "limitations": [
+            "Reproduces the existing tagged-source rehearsal, not a prior published package.",
+            "A hosted run does not appoint a backup steward or supply a human recovery witness.",
+            "No operational acceptance, release promotion or normative content change."
+          ],
+          "malformed_records_rejected": 33,
+          "observed_environment": {
+            "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+            "python": "3.14.10"
+          },
+          "observed_receipt_sha256": "e4d51f920770e51c775d753d54204633fa658fd1c4fb689d6d7f8142cea4e23a",
+          "published_release_package_recovered": false,
+          "records_accepted": 33,
+          "reference_environment": {
+            "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+            "python": "3.14.11"
+          },
+          "reference_receipt_sha256": "0484b777a8ed0e71ce94b6df9c8fd37700809973fba82685c7432908357cf783",
+          "schema_version": "contract-source-recovery-comparison-v1",
+          "schemas_validated": 16,
+          "status": "tagged-source-recovery-matches-reference",
+          "tag": "v0.6.0-alpha.1"
+        },
+        "artifact": {
+          "id": 16867687293,
+          "name": "tagged-contract-recovery-ubuntu-24.04-49519383831-1",
+          "size_in_bytes": 43162,
+          "digest": "sha256:d4c55632c7ce3241236e93cd303d56922c88bad3c5e0f69249db77b257b177c3",
+          "expired": false,
+          "created_at": "2026-12-15T10:31:37Z",
+          "expires_at": "2027-03-15T10:31:15Z",
+          "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383831/artifacts/16867687293",
+          "head_sha": "975abbc221e7b29b3e9617d594a30fef1d432f45"
+        }
+      },
+      {
+        "operating_system": "macos-15",
+        "job_id": 152454510666,
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383831/job/152454510666",
+        "status": "completed",
+        "conclusion": "success",
+        "actual_completed_log_inspected": true,
+        "comparison": {
+          "archive_sha256": "12a494fa9d024f60bea42da1f45ddb4be350f4697ca0d48ccfa6c718a0165bdd",
+          "commit": "9495e8b1890f48632c52ed732bd0fbe73ac300dd",
+          "evidence_level": "E2",
+          "execution_context": {
+            "GITHUB_REPOSITORY": "edithatogo/pelican-bench",
+            "GITHUB_RUN_ATTEMPT": "1",
+            "GITHUB_RUN_ID": "49519383831",
+            "GITHUB_SHA": "c253ac7bdf8595213a40b7bf2c1fab7753328ad1",
+            "GITHUB_WORKFLOW_REF": "edithatogo/pelican-bench/.github/workflows/tagged-contract-recovery.yml@refs/pull/245/merge",
+            "RUNNER_OS": "macOS"
+          },
+          "files_verified": 19,
+          "identity_fields_compared": [
+            "schema_version",
+            "status",
+            "evidence_level",
+            "tag",
+            "tag_object",
+            "commit",
+            "tree",
+            "archive_sha256",
+            "script_sha256",
+            "files",
+            "validation",
+            "independent_operator",
+            "published_release_package_recovered"
+          ],
+          "independent_human_acceptance": false,
+          "limitations": [
+            "Reproduces the existing tagged-source rehearsal, not a prior published package.",
+            "A hosted run does not appoint a backup steward or supply a human recovery witness.",
+            "No operational acceptance, release promotion or normative content change."
+          ],
+          "malformed_records_rejected": 33,
+          "observed_environment": {
+            "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+            "python": "3.14.10"
+          },
+          "observed_receipt_sha256": "a9a50a563c02efd78f1544649f00782ee91439cd1acd00b9afdae27114d5edc1",
+          "published_release_package_recovered": false,
+          "records_accepted": 33,
+          "reference_environment": {
+            "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+            "python": "3.14.11"
+          },
+          "reference_receipt_sha256": "0484b777a8ed0e71ce94b6df9c8fd37700809973fba82685c7432908357cf783",
+          "schema_version": "contract-source-recovery-comparison-v1",
+          "schemas_validated": 16,
+          "status": "tagged-source-recovery-matches-reference",
+          "tag": "v0.6.0-alpha.1"
+        },
+        "artifact": {
+          "id": 16868002876,
+          "name": "tagged-contract-recovery-macos-15-49519383831-1",
+          "size_in_bytes": 43168,
+          "digest": "sha256:ab017fc22034ab3fba2743b64bd17976f81c7e0d5a9f00a6681975444666f25a",
+          "expired": false,
+          "created_at": "2026-12-15T10:31:32Z",
+          "expires_at": "2027-03-15T10:31:15Z",
+          "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383831/artifacts/16868002876",
+          "head_sha": "975abbc221e7b29b3e9617d594a30fef1d432f45"
+        }
+      }
+    ]
+  },
+  "scope_boundaries": {
+    "engineering_fixture_evidence_only": true,
+    "empirical_claim": false,
+    "independent_human_acceptance": false,
+    "independent_study_reproduction": false,
+    "published_release_package_recovered": false,
+    "production_human_collection_qualified": false,
+    "original_acceptance_successors_remain_open": [
+      "T22",
+      "T23",
+      "T24",
+      "T25",
+      "T26",
+      "T27"
+    ],
+    "local_full_harness_attempt_3_outcome": "Unknown after workspace disconnect; no local success claim is inferred.",
+    "limitations": [
+      "Linux and macOS executions are hosted technical fixtures on observed runner images, not immutable release images or independent study evidence.",
+      "Tagged recovery verifies tagged source bytes and schema fixtures; it does not prove recovery of an already published distribution package or supply a named independent human witness.",
+      "The receipt binds implementation head 975abbc221e7b29b3e9617d594a30fef1d432f45. Later evidence-only commits require their own protected-check receiving result."
+    ]
+  },
+  "unresolved_concrete_findings": []
+}

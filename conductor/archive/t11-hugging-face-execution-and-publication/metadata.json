@@ -58,12 +58,17 @@
     "P2": "complete",
     "P3": "complete"
   },
-  "receiving_verification": "pending-full-harness-and-protected-ci",
+  "receiving_evidence": {
+    "pr": 245,
+    "receipt": "benchmark/evidence/requested-track-followup-2026-12-15/protected-receiving-verification.json",
+    "revision": "975abbc221e7b29b3e9617d594a30fef1d432f45"
+  },
+  "receiving_verification": "passed-for-implementation-revision",
   "score_compatibility": "none-until-normative-release",
   "slug": "t11-hugging-face-execution-and-publication",
   "status": "complete",
   "title": "Hugging Face execution and publication \u2014 engineering scope",
   "track_id": "T11",
   "type": "programme",
-  "updated_at": "2026-12-15T10:02:13Z"
+  "updated_at": "2026-12-15T10:40:19Z"
 }

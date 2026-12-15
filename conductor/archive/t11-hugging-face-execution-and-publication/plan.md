@@ -24,4 +24,4 @@ The steward approved the completed engineering scope and a linked active accepta
 
 ## Receiving status
 
-Full local harness and protected receiving CI are required before this engineering archive is accepted on main. Their pending execution is a receiving condition, not a scientific or production acceptance assertion. The active successor P3 remains incomplete. Source, participant, deployment and normative-release decisions retain their independent requirements.
+The complete supported Python 3.14 harness and all eight protected checks passed for implementation revision `975abbc221e7b29b3e9617d594a30fef1d432f45`, as recorded in [the receiving receipt](../../../benchmark/evidence/requested-track-followup-2026-12-15/protected-receiving-verification.json). The final evidence-only head must pass the same protected checks before receipt on main through PR #245. The active successor P3 remains incomplete. Source, participant, deployment, scientific and normative-release decisions retain their independent requirements.

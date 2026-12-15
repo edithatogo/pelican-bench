@@ -1,0 +1,389 @@
+{
+  "schema_version": "1.0.0",
+  "recorded_date": "2026-12-15",
+  "reviewer": "/root/remaining_t04_t05",
+  "status": "passed",
+  "review_scope": "Read back the actual hosted HTTP, native Chromium, browser tooling and container qualification for the receiving-fix commit. Verify every printed HTTP/browser source digest against the reviewed local bytes and published Git tree.",
+  "independence": "The reviewer authored the media-failure UI fix and browser regression and verifies their receiving evidence here; separate independent source review is recorded in ui-failed-media-independent-review.json. This record is not an independent authorship claim for those changes.",
+  "pr": 245,
+  "head_sha": "975abbc221e7b29b3e9617d594a30fef1d432f45",
+  "tree_sha": "fd5f8c357b93a151773629347828973796c7a3e5",
+  "workflow_run": {
+    "id": 49519383795,
+    "job_id": 152454508516,
+    "event": "pull_request",
+    "attempt": 1,
+    "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383795",
+    "workflow_path": ".github/workflows/openenv-transport.yml",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-15T10:31:14Z",
+    "updated_at": "2026-12-15T10:37:17Z",
+    "steps": [
+      {
+        "number": 6,
+        "name": "Audit the exact isolated dependency closure",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 7,
+        "name": "Install the optional runtime into its own environment",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 8,
+        "name": "Check the isolated surface for static security findings",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 9,
+        "name": "Verify bounded actions and the real JSON compatibility package",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 10,
+        "name": "Replay the official client against an isolated loopback server",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 11,
+        "name": "Replay the synthetic collection interface over real loopback HTTP",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 12,
+        "name": "Install and audit separate pinned browser tooling",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 13,
+        "name": "Exercise the real browser and failed-media recovery",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 14,
+        "name": "Retain only the sanitized browser receipt",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 15,
+        "name": "Prepare the exact unpublished Docker source snapshot",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 16,
+        "name": "Build the pinned container without publishing an image",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 17,
+        "name": "Qualify the actual default server in the isolated image",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 18,
+        "name": "Retain container evidence",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 19,
+        "name": "Remove the local test container",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "number": 20,
+        "name": "Retain success and failure evidence",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "verification": {
+    "published_tree_truncated": false,
+    "published_git_blob_and_size_comparisons": 9,
+    "printed_source_sha256_comparisons": 15,
+    "distinct_http_browser_source_files": 8,
+    "source_comparisons_passed": true,
+    "failed_media_regression_check": "failed-next-media-cannot-submit-stale-answers-and-reloads-empty",
+    "failed_media_regression_passed": true,
+    "original_code_review_comment": "https://github.com/edithatogo/pelican-bench/pull/245#discussion_r4927618914",
+    "printed_json_receipts_read_in_full": true,
+    "private_store_or_handoff_read_or_uploaded_by_this_review": false
+  },
+  "source_bindings": [
+    {
+      "path": "src/pelicanbench/human_collection_http_v2.py",
+      "sha256": "sha256:af93c12ef309d2491cbe903ef54109416460d63ad547833029fbe0d0acaaa4d3",
+      "git_blob_sha": "4a6993439423115154b4f7b2d75cee70101c4f45",
+      "bytes": 20763
+    },
+    {
+      "path": "src/pelicanbench/human_collection_v2.py",
+      "sha256": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7",
+      "git_blob_sha": "727da782589a994fd07a9005fc581b8993efa70e",
+      "bytes": 40858
+    },
+    {
+      "path": "hf/human-calibration/collection-v2/index.html",
+      "sha256": "sha256:c4d97a8980f2b02ee6bed1fe46d8dc8ae89e817c3b3beed83d5c9d95a30314dd",
+      "git_blob_sha": "5ddc92dff3b35f2f238cb48f379e0dbe93e0ba56",
+      "bytes": 4835
+    },
+    {
+      "path": "hf/human-calibration/collection-v2/app.js",
+      "sha256": "sha256:7ac23bdca0285f340b1759f945126c4833d9daa92fa21508e80ee48052e56b3c",
+      "git_blob_sha": "9edd428932fe5edeefae2847a0390fd79c8eef0d",
+      "bytes": 11233
+    },
+    {
+      "path": "hf/human-calibration/collection-v2/style.css",
+      "sha256": "sha256:2a1fd3bcb7e1e23d9c15fc89f0b237d660528186eac1b1443c52d64317653b17",
+      "git_blob_sha": "5a4acecdc2c751541bdfff8b07231fff35990778",
+      "bytes": 1482
+    },
+    {
+      "path": "scripts/qualify_human_collection_http_v2.py",
+      "sha256": "sha256:b93dd81986dfd58f7791ece066ef81c9f614bfbeb9782d6e18e05899ace554dd",
+      "git_blob_sha": "3a1c4d052d22a49530eaaaaccc2b4d86d57b6068",
+      "bytes": 15922
+    },
+    {
+      "path": "scripts/check_human_collection_http_browser.py",
+      "sha256": "sha256:9854ebe10fb45e650243f02f7cda28d086fda69718c018ccd3f1dd7cfaa1bd61",
+      "git_blob_sha": "42ff257229efb5d1d626145c2d989c5b3b64c954",
+      "bytes": 13403
+    },
+    {
+      "path": "scripts/qualification_checks.py",
+      "sha256": "sha256:462010c7d124a61db1d6eea106ece7c43d60334fdbc5a2af39c2e2e07e82852f",
+      "git_blob_sha": "860f5f34af67c40b2f4d3e5108af8dd175d0b3ba",
+      "bytes": 337
+    },
+    {
+      "path": ".github/workflows/openenv-transport.yml",
+      "sha256": "sha256:b36fd72f50e17671d5b3ffe0969e8e96a59f7f9bdcba4e0b2250f1ae5cfd2b01",
+      "git_blob_sha": "6c0d232a8654e2aafa8068393c02385006b564d4",
+      "bytes": 12576
+    }
+  ],
+  "printed_receipts": {
+    "http": {
+      "checks": [
+        "real-HTTP-consent-and-canonical-return-validation",
+        "owned-media-and-session-isolation",
+        "blind-prompt-boundary",
+        "cross-origin-rejection",
+        "query-credential-rejection",
+        "operator-HTTP-routes-absent",
+        "clock-controlled-expiry-over-HTTP",
+        "withdrawal-after-session-expiry",
+        "idempotent-withdrawal",
+        "other-owner-preserved"
+      ],
+      "collection_authorized": false,
+      "evidence_level": "E2",
+      "json_runtime": {
+        "compatibility_version": "0.1.0",
+        "key_cache_regression_passed": true,
+        "maintenance_end": "2027-05-31",
+        "meteorjson_version": "3.13.0",
+        "orjson_distribution_absent": true,
+        "orjson_import_is_meteorjson": true
+      },
+      "model_calls": 0,
+      "native_assistive_technology_qualified": false,
+      "owned_png_reads": 4,
+      "passed": true,
+      "production_qualified": false,
+      "real_http_loopback": true,
+      "real_participants": 0,
+      "remaining_other_owner_rows": 9,
+      "runtime": {
+        "python": "3.14.10",
+        "uvicorn": "0.57.0"
+      },
+      "schema_version": "pelicanbench.human-http-qualification.v2",
+      "source_files": [
+        {
+          "path": "src/pelicanbench/human_collection_http_v2.py",
+          "sha256": "sha256:af93c12ef309d2491cbe903ef54109416460d63ad547833029fbe0d0acaaa4d3"
+        },
+        {
+          "path": "src/pelicanbench/human_collection_v2.py",
+          "sha256": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7"
+        },
+        {
+          "path": "hf/human-calibration/collection-v2/index.html",
+          "sha256": "sha256:c4d97a8980f2b02ee6bed1fe46d8dc8ae89e817c3b3beed83d5c9d95a30314dd"
+        },
+        {
+          "path": "hf/human-calibration/collection-v2/app.js",
+          "sha256": "sha256:7ac23bdca0285f340b1759f945126c4833d9daa92fa21508e80ee48052e56b3c"
+        },
+        {
+          "path": "hf/human-calibration/collection-v2/style.css",
+          "sha256": "sha256:2a1fd3bcb7e1e23d9c15fc89f0b237d660528186eac1b1443c52d64317653b17"
+        },
+        {
+          "path": "scripts/qualify_human_collection_http_v2.py",
+          "sha256": "sha256:b93dd81986dfd58f7791ece066ef81c9f614bfbeb9782d6e18e05899ace554dd"
+        },
+        {
+          "path": "scripts/qualification_checks.py",
+          "sha256": "sha256:462010c7d124a61db1d6eea106ece7c43d60334fdbc5a2af39c2e2e07e82852f"
+        }
+      ],
+      "synthetic_only": true,
+      "synthetic_response_count": 18
+    },
+    "browser": {
+      "browser_version": "151.0.7922.34",
+      "checks": [
+        "keyboard-invitation-and-explicit-consent",
+        "initial-prompt-undisclosed",
+        "fresh-browser-context-has-no-session",
+        "320-pixel-reflow-and-reduced-motion",
+        "failed-next-media-cannot-submit-stale-answers-and-reloads-empty",
+        "all-stages-submitted-with-keyboard-and-empty-defaults",
+        "no-cookies-web-storage-remote-requests-or-URL-capabilities",
+        "reload-forgets-browser-codes",
+        "saved-code-withdrawal-after-reload-clears-active-store"
+      ],
+      "collection_authorized": false,
+      "evidence_level": "E2",
+      "injected_media_failures": 1,
+      "javascript_errors": 0,
+      "model_calls": 0,
+      "native_assistive_technology_qualified": false,
+      "network_request_count": 101,
+      "passed": true,
+      "production_qualified": false,
+      "real_participants": 0,
+      "schema_version": "pelicanbench.human-http-browser.v2",
+      "server_error_bytes": 0,
+      "server_exit_code": 0,
+      "source_files": [
+        {
+          "path": "src/pelicanbench/human_collection_http_v2.py",
+          "sha256": "sha256:af93c12ef309d2491cbe903ef54109416460d63ad547833029fbe0d0acaaa4d3"
+        },
+        {
+          "path": "src/pelicanbench/human_collection_v2.py",
+          "sha256": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7"
+        },
+        {
+          "path": "hf/human-calibration/collection-v2/index.html",
+          "sha256": "sha256:c4d97a8980f2b02ee6bed1fe46d8dc8ae89e817c3b3beed83d5c9d95a30314dd"
+        },
+        {
+          "path": "hf/human-calibration/collection-v2/app.js",
+          "sha256": "sha256:7ac23bdca0285f340b1759f945126c4833d9daa92fa21508e80ee48052e56b3c"
+        },
+        {
+          "path": "hf/human-calibration/collection-v2/style.css",
+          "sha256": "sha256:2a1fd3bcb7e1e23d9c15fc89f0b237d660528186eac1b1443c52d64317653b17"
+        },
+        {
+          "path": "scripts/qualify_human_collection_http_v2.py",
+          "sha256": "sha256:b93dd81986dfd58f7791ece066ef81c9f614bfbeb9782d6e18e05899ace554dd"
+        },
+        {
+          "path": "scripts/check_human_collection_http_browser.py",
+          "sha256": "sha256:9854ebe10fb45e650243f02f7cda28d086fda69718c018ccd3f1dd7cfaa1bd61"
+        },
+        {
+          "path": "scripts/qualification_checks.py",
+          "sha256": "sha256:462010c7d124a61db1d6eea106ece7c43d60334fdbc5a2af39c2e2e07e82852f"
+        }
+      ],
+      "synthetic_only": true,
+      "synthetic_stage_submissions": 9
+    },
+    "browser_tooling": {
+      "dependency_audit": {
+        "audited_packages": {
+          "greenlet": "3.5.5",
+          "playwright": "1.62.0",
+          "pyee": "13.0.1",
+          "typing-extensions": "4.16.0"
+        },
+        "passed": true,
+        "sha256": "sha256:25a98c2b17e5188e7b24437d9b97048bf5e131a9ffe051e9826060980eb619f8",
+        "tool": "pip-audit==2.10.1"
+      },
+      "packages": {
+        "greenlet": "3.5.5",
+        "playwright": "1.62.0",
+        "pyee": "13.0.1",
+        "typing-extensions": "4.16.0"
+      },
+      "python": "3.14.10",
+      "requirements_sha256": "sha256:afc63ada521c1d0aca17942bd0245cad9767b6cd3c620f229eca46a243f6de4c",
+      "schema_version": "pelicanbench.browser-tooling-runtime.v1",
+      "separate_from_app_runtime": true
+    }
+  },
+  "official_sdk_log_result": {
+    "checks": [
+      "official-sdk-client-round-trip",
+      "typed-schema-validation",
+      "canonical-state-hash-preserved",
+      "concurrent-session-isolation",
+      "two-session-capacity",
+      "invalid-group-atomicity",
+      "group-and-undo",
+      "episode-action-limit",
+      "reset-limit",
+      "capacity-reuse-after-close",
+      "malformed-wire-rejection",
+      "message-byte-limit",
+      "message-count-limit",
+      "browser-origin-rejection",
+      "unreviewed-wire-capability-rejection",
+      "idle-expiry-and-empty-capacity-recovery",
+      "absolute-expiry-with-activity-and-empty-capacity-recovery"
+    ],
+    "elapsed_seconds": 132.737150079,
+    "error": null,
+    "evidence_level": "E2",
+    "model_calls": 0,
+    "passed": true,
+    "remote_deployment_performed": false
+  },
+  "container_log_result": {
+    "passed": true,
+    "error": null
+  },
+  "retained_artifact": {
+    "id": 16868478341,
+    "name": "openenv-transport-49519383795-1",
+    "size_in_bytes": 183864,
+    "digest": "sha256:eabb5acf65547923d889aae7b4c1ae8df031b016a8cff0049767574658d8946e",
+    "expired": false,
+    "created_at": "2026-12-15T10:37:15Z",
+    "expires_at": "2027-03-15T10:31:14Z",
+    "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383795/artifacts/16868478341",
+    "head_sha": "975abbc221e7b29b3e9617d594a30fef1d432f45"
+  },
+  "limitations": [
+    "The qualification is synthetic E2 evidence: zero real participants or model calls. Collection authorization, production qualification and native assistive-technology qualification remain false.",
+    "The Chromium check establishes the tested keyboard, media-failure, storage, isolation, reload and withdrawal behavior for Chromium 151.0.7922.34. It is not a claim of multi-browser or assistive-technology coverage.",
+    "The complete sanitized HTTP, browser and browser-tooling JSON was read from completed GitHub job logs. Artifact ZIP contents were not downloaded or inspected; artifact identity, digest, size and expiration were verified through the GitHub API.",
+    "The container check was confirmed by its successful job step and printed passed/error result. The complete retained container receipt was not printed and is not represented as independently read here.",
+    "This record binds commit 975abbc221e7b29b3e9617d594a30fef1d432f45. Subsequent evidence-only commits require an unchanged executable-source comparison rather than an unsupported new execution claim."
+  ]
+}

@@ -3,7 +3,9 @@
 **Date:** 15 December 2026. **Base:** main
 `45fc51bb759ecf2890752fc13de6a6e7db8008a9`, received through PR #211.
 **Requested tracks:** T02, T03, T04, T05, T11 and T18.
-**State:** implementation and independent review; consolidated receiving checks pending.
+**State:** implementation, independent review and protected verification passed for
+`975abbc221e7b29b3e9617d594a30fef1d432f45`. Integration and issue reconciliation are
+tracked by [PR #245](https://github.com/edithatogo/pelican-bench/pull/245).
 
 ## PR-first check
 
@@ -127,6 +129,45 @@ media and empty fields are ready. Its regression is part of hosted Chromium
 qualification. See `initial-receiving-findings.json` and the follow-up review
 receipts in the evidence directory.
 
-The consolidated harness and receiving-CI results are recorded after execution.
+## Protected receiving verification
+
+All eight required checks passed for implementation commit
+`975abbc221e7b29b3e9617d594a30fef1d432f45`: Python 3.14, Python quality, installed
+wheel, privacy and secrets, renderer bridge, Rust, security audit and ontology
+SHACL. The full hosted `scripts/harness.sh` completed with `HARNESS_OK`, **1,992
+passing tests, five explicit optional skips and 11 passing subtests**. Combined
+coverage is **92.30%**, above the unchanged 90% gate; line coverage is 94.39% and
+branch coverage is 86.05%. The separate required renderer and SHACL jobs passed
+their actual-engine checks. The optional mutation extra and dedicated OCR lane
+are not inferred from their full-suite skips.
+
+The [protected verification receipt](../benchmark/evidence/requested-track-followup-2026-12-15/protected-receiving-verification.json)
+binds the exact tested tree, required check identities, full-harness results and
+retained artifact metadata. This supersedes the initial failed receiving attempt
+as current implementation evidence without rewriting its historical record.
+
+Fresh Ubuntu and macOS clones both passed the same complete 1,992-test harness
+with 92.30% combined coverage. Their actual replay artifacts agree on the source
+tree and deterministic result hash. The separate tagged-source recovery also
+passed on both systems: 19 files, 16 schemas, 33 accepted fixtures and 33 rejected
+malformed fixtures. The [cross-platform receipt](../benchmark/evidence/requested-track-followup-2026-12-15/cross-platform-receiving-verification.json)
+includes the downloaded comparison result and its verified artifact digest.
+These runs remain source-reproduction evidence; they do not substitute for an
+appointed backup steward or independently witnessed published-package recovery.
+
+The [HTTP and browser receiving receipt](../benchmark/evidence/requested-track-followup-2026-12-15/t11-t18-http-browser-receiving.json)
+records 18 synthetic HTTP responses, nine actual Chromium stages, one deliberately
+failed media request, no JavaScript errors and a clean server exit. The failed-media
+regression confirms that stale answers cannot be submitted under the next
+assignment and that reloading produces empty fields. The isolated browser tooling
+audit, official SDK replay and container qualification also passed. Source hashes
+and Git blob identities match the tested implementation. The corresponding PR
+review thread is resolved after independent review and the hosted regression.
+
+The subsequent evidence and metadata commit changes no runtime source or gate.
+It must satisfy the same protected checks before merging. Main reception and the
+native GitHub issue relationships are verified after the protected merge; the
+source-bound receipts do not claim those later events in advance.
+
 No normative score, ontology source, frozen study protocol or historical receipt
 is changed by these engineering repairs.

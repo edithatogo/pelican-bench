@@ -5,6 +5,14 @@
   "evidence_levels_promoted": false,
   "proposal": "benchmark/evidence/requested-track-followup-2026-12-15/archive-handoff-proposal.json",
   "proposal_sha256": "sha256:8b7e264e143e7c288a4d291fc9f38724ec30c6e06250a30954c2c240e48665b8",
+  "receiving_verification": {
+    "final_head_protected_checks_required": true,
+    "main_reception_evidence_source": "https://github.com/edithatogo/pelican-bench/pull/245",
+    "main_reception_status_at_recording": "pending",
+    "pr": 245,
+    "receipt": "benchmark/evidence/requested-track-followup-2026-12-15/protected-receiving-verification.json",
+    "revision": "975abbc221e7b29b3e9617d594a30fef1d432f45"
+  },
   "recorded_on": "2026-12-15",
   "release_blocker_baseline": [
     {
@@ -413,7 +421,7 @@
   "requirements_waived": false,
   "schema_version": "acceptance-transfer-v1",
   "source_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
-  "status": "engineering-archive-implemented-awaiting-receiving-checks",
+  "status": "engineering-archive-qualified-for-specified-implementation-revision",
   "transfers": [
     {
       "archived_path": "conductor/archive/t02-benchmark-constitution-schemas-and-provenance",

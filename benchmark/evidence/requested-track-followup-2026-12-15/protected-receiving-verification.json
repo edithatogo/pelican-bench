@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0.0",
+  "recorded_at": "2026-12-15T10:40:19Z",
+  "status": "passed-for-specified-implementation-revision",
+  "pr": 245,
+  "pr_url": "https://github.com/edithatogo/pelican-bench/pull/245",
+  "tested_head_sha": "975abbc221e7b29b3e9617d594a30fef1d432f45",
+  "tested_tree_sha": "fd5f8c357b93a151773629347828973796c7a3e5",
+  "base_sha": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+  "github_test_merge_sha": "c253ac7bdf8595213a40b7bf2c1fab7753328ad1",
+  "ruleset": {
+    "id": 29489015,
+    "enforcement": "active",
+    "strict": true,
+    "bypass_actors": [],
+    "required_checks": [
+      {
+        "name": "python (3.14)",
+        "id": 152454509659,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383963/job/152454509659"
+      },
+      {
+        "name": "python-quality",
+        "id": 152454510453,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383837/job/152454510453"
+      },
+      {
+        "name": "installed-wheel",
+        "id": 152454509716,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383963/job/152454509716"
+      },
+      {
+        "name": "privacy-and-secrets",
+        "id": 152454510171,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383871/job/152454510171"
+      },
+      {
+        "name": "renderer-bridge",
+        "id": 152454509463,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383963/job/152454509463"
+      },
+      {
+        "name": "rust",
+        "id": 152454509621,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383963/job/152454509621"
+      },
+      {
+        "name": "audit",
+        "id": 152454509705,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383833/job/152454509705"
+      },
+      {
+        "name": "ontology-shacl",
+        "id": 152454509097,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383963/job/152454509097"
+      }
+    ]
+  },
+  "full_harness": {
+    "run_id": 49519383963,
+    "job_id": 152454509659,
+    "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49519383963/job/152454509659",
+    "command": "bash scripts/harness.sh",
+    "python": "3.14.10",
+    "conclusion": "success",
+    "marker": "HARNESS_OK",
+    "tests_passed": 1992,
+    "tests_skipped": 5,
+    "subtests_passed": 11,
+    "pytest_seconds": 93.86,
+    "coverage": {
+      "line_percent": 94.39,
+      "branch_percent": 86.05,
+      "combined_percent": 92.3,
+      "required_combined_percent": 90
+    },
+    "skips": [
+      {
+        "test": "tests/unit/test_mutation_workspace.py",
+        "reason": "lock-pinned optional mutation extra absent"
+      },
+      {
+        "test": "tests/test_assurance_render_bridge.py",
+        "reason": "Inkscape absent in this Python job; separate required renderer-bridge job passed"
+      },
+      {
+        "test": "tests/unit/test_rendered_text_audit.py",
+        "reason": "actual OCR qualification belongs to its dedicated receiving workflow"
+      },
+      {
+        "test": "tests/test_cli_extended.py",
+        "reason": "Inkscape absent in this Python job"
+      },
+      {
+        "test": "tests/contract/test_ontology_shacl_runner.py",
+        "reason": "optional genuine SHACL engine absent in this Python job; separate required ontology-shacl job passed"
+      }
+    ],
+    "log_assertions": [
+      "1992 passed, 5 skipped, 11 subtests passed in 93.86s (0:01:33)",
+      "TOTAL 13506 758 4510 593 92.30%",
+      "HARNESS_OK"
+    ],
+    "artifacts": [
+      {
+        "id": 16868850702,
+        "name": "ontology-shacl-evidence",
+        "size_in_bytes": 1431,
+        "digest": "sha256:e1aba50c62f7d10dbe36af047e018128045b2189823965a96b52f53418abc3a1",
+        "expired": false,
+        "expires_at": "2027-03-15T10:31:14Z"
+      },
+      {
+        "id": 16868042335,
+        "name": "pelicanbench-ci-3.14",
+        "size_in_bytes": 531138,
+        "digest": "sha256:19c66e8ef0b1780216e4e00976ca6880febc37465bf2981f2b9b956d83d145f7",
+        "expired": false,
+        "expires_at": "2027-03-15T10:31:14Z"
+      }
+    ]
+  },
+  "review_fix": {
+    "comment_url": "https://github.com/edithatogo/pelican-bench/pull/245#discussion_r4927618914",
+    "resolution": "Clear stale response state before loading; enable assignment only after media and new empty fields. Independent reproduction and real Chromium failed-media regression both passed.",
+    "thread_id": "PRRT_kwDOTpzseM7EUjqK",
+    "thread_resolved": true
+  },
+  "related_receipts": [
+    "t04-corpus-cli-independent-review.json",
+    "t04-corpus-cli-receiving-fix.json",
+    "t11-t18-http-browser-receiving.json",
+    "ui-failed-media-independent-review.json",
+    "qualification-explicit-check-review.json"
+  ],
+  "evidence_level": "E2",
+  "evidence_level_promoted": false,
+  "requirements_waived": false,
+  "release_blockers_unchanged": true,
+  "limits": [
+    "This receipt binds the specified tested implementation revision, not an unknown future commit.",
+    "A later evidence-only commit must pass its own protected checks before merge. Actual receiving-main verification and issue reconciliation follow the merge.",
+    "The interrupted local full attempts are not passes. The complete supported-runtime result is the actual hosted Python 3.14 harness.",
+    "Optional test skips are explicit; they do not create evidence for unexecuted lanes.",
+    "Synthetic HTTP/browser and hosted source recovery do not establish real participant, expert, operational, production, scientific or release acceptance.",
+    "GitHub artifact metadata was read; binary artifact ZIP contents were not downloaded."
+  ]
+}
