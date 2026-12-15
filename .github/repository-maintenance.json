@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/pelican-bench",
+  "repository_id": 1318907000,
+  "default_branch": "main",
+  "standards": {
+    "repository": "edithatogo/repository-standards",
+    "revision": "6b9674be130517fcad26ee6225bb2f9c1c6fe5af"
+  },
+  "agent": {
+    "mode": "handoff_only",
+    "max_prs_per_run": 2,
+    "max_repair_iterations": 2,
+    "track": "t20-maturity-drift-releases-and-maintenance"
+  },
+  "dependency_updates": {
+    "owner": "renovate",
+    "preset": "github>edithatogo/renovate-config",
+    "automerge_scope": "allowlisted_python_quality_tool_patches_and_pins",
+    "native_required_checks": true
+  },
+  "required_checks": [
+    "python (3.14)",
+    "python-quality",
+    "installed-wheel",
+    "privacy-and-secrets",
+    "renderer-bridge",
+    "rust",
+    "audit",
+    "ontology-shacl"
+  ]
+}

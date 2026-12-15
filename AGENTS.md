@@ -17,3 +17,14 @@ Read `conductor/index.md` before modifying the repository. Follow the active tra
 ## Commit discipline
 
 Use conventional commits. Conductor setup, tracks and phase completion should be separately reviewable. Entire should be enabled locally so development-session provenance is checkpointed independently of benchmark run manifests.
+
+## Repository maintenance
+
+Use [the maintenance runbook](docs/repository-maintenance.md) and
+[repository-maintenance skill](.agents/skills/repository-maintenance/SKILL.md)
+for dependency PRs, CI diagnosis and agent work queues. The shared source is
+locked in `.github/repository-maintenance.json`. Refresh every queued PR's head,
+base, checks and holds before acting. Keep one writer per overlapping path,
+independent agent review for material changes, and at most two repair iterations.
+Existing authorization applies; ordinary engineering work does not require a
+second human maintainer. Benchmark promotion retains its explicit human decision.

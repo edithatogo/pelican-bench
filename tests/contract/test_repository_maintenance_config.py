@@ -1,0 +1,107 @@
+"""Guard maintenance authority and coupled source pins in the deployed files."""
+
+import json
+import re
+import tomllib
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class MaintenanceConfigurationTests(unittest.TestCase):
+    def test_all_central_source_references_match_the_reviewed_lock(self):
+        lock = json.loads((ROOT / ".github/repository-maintenance.json").read_text())
+        revision = lock["standards"]["revision"]
+        self.assertRegex(revision, r"^[0-9a-f]{40}$")
+        self.assertEqual(lock["repository"], "edithatogo/pelican-bench")
+        self.assertEqual(lock["repository_id"], 1318907000)
+        self.assertEqual(lock["standards"]["repository"], "edithatogo/repository-standards")
+        conflict = (ROOT / ".github/workflows/merge-conflict-reconcile.yml").read_text()
+        calls = re.findall(r"reusable-merge-conflict-reconcile\.yml@([a-z0-9]+)", conflict)
+        inputs = re.findall(r"standards_revision: ([a-z0-9]+)", conflict)
+        self.assertEqual(calls, [revision])
+        self.assertEqual(inputs, [revision])
+        workflow = (ROOT / ".github/workflows/repository-maintenance.yml").read_text()
+        checkouts = re.findall(
+            r"repository: edithatogo/repository-standards\s+ref: ['\"]?([a-z0-9]+)",
+            workflow,
+        )
+        self.assertEqual(checkouts, [revision, revision])
+
+    def test_observers_do_not_wake_each_other_or_request_write_permissions(self):
+        names = {"Repository maintenance", "Merge conflict reconciliation"}
+        for filename in ("repository-maintenance.yml", "merge-conflict-reconcile.yml"):
+            text = (ROOT / ".github/workflows" / filename).read_text()
+            self.assertNotRegex(text, r"(?m)^\s+pull_request_target:")
+            self.assertNotIn("secrets:", text)
+            self.assertNotIn("secrets.", text)
+            self.assertNotRegex(text, r"(?m)^\s+[a-z-]+: write\s*(?:#.*)?$")
+            wakeup = re.search(r"(?ms)^  workflow_run:.*?(?=^  \w|^\w|\Z)", text)
+            self.assertIsNotNone(wakeup)
+            for name in names:
+                self.assertNotIn(name, wakeup.group())
+            self.assertNotRegex(wakeup.group(), r"workflows:\s*\[\s*['\"]\*['\"]")
+
+    def test_agent_lane_is_bounded_and_does_not_claim_execution(self):
+        lock = json.loads((ROOT / ".github/repository-maintenance.json").read_text())
+        self.assertEqual(lock["agent"]["mode"], "handoff_only")
+        self.assertEqual(lock["agent"]["max_prs_per_run"], 2)
+        self.assertEqual(lock["agent"]["max_repair_iterations"], 2)
+        self.assertEqual(lock["dependency_updates"]["owner"], "renovate")
+
+    def test_renovate_merges_only_quality_tool_patches_and_pins(self):
+        config = json.loads((ROOT / "renovate.json").read_text())
+        project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+        quality = {
+            "coverage",
+            "hypothesis",
+            "basedpyright",
+            "mutmut",
+            "pytest",
+            "pytest-cov",
+            "pytest-randomly",
+            "pytest-timeout",
+            "pytest-xdist",
+            "ruff",
+            "ty",
+        }
+        runtime = {re.split(r"[\[<>=!~; ]", item)[0] for item in project["dependencies"]}
+        self.assertTrue(quality.isdisjoint(runtime))
+        self.assertIn("github>edithatogo/renovate-config", config["extends"])
+        self.assertFalse(config["automerge"])
+        self.assertFalse(config["lockFileMaintenance"]["automerge"])
+        self.assertEqual(config["rebaseWhen"], "behind-base-branch")
+        rules = config["packageRules"]
+        self.assertEqual(rules[0]["matchPackageNames"], ["*"])
+        self.assertIs(rules[0]["automerge"], False)
+        eligible = [rule for rule in rules if rule.get("automerge") is True]
+        self.assertEqual(len(eligible), 1)
+        self.assertEqual(set(eligible[0]["matchPackageNames"]), quality)
+        self.assertEqual(eligible[0]["matchManagers"], ["pep621"])
+        self.assertEqual(eligible[0]["matchFileNames"], ["pyproject.toml"])
+        self.assertEqual(eligible[0]["matchDepTypes"], ["project.optional-dependencies"])
+        self.assertEqual(set(eligible[0]["matchUpdateTypes"]), {"patch", "pin"})
+        self.assertEqual(eligible[0]["automergeType"], "pr")
+        self.assertIs(eligible[0]["platformAutomerge"], True)
+
+    def test_coupled_pin_is_excluded_from_single_field_bot_updates(self):
+        config = json.loads((ROOT / "renovate.json").read_text())
+        controls = [
+            rule
+            for rule in config["packageRules"]
+            if rule.get("matchPackageNames") == ["edithatogo/repository-standards"]
+        ]
+        self.assertEqual(len(controls), 1)
+        self.assertIs(controls[0]["enabled"], False)
+        self.assertEqual(
+            set(controls[0]["matchFileNames"]),
+            {
+                ".github/workflows/repository-maintenance.yml",
+                ".github/workflows/merge-conflict-reconcile.yml",
+            },
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

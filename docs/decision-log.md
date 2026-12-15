@@ -1,5 +1,35 @@
 # Decision log
 
+## 15 December 2026 — Adopt shared repository maintenance
+
+The owner requested the repository-standards self-maintenance setup, including
+deterministic and agentic PR management. Reuse the reviewed central PR planner,
+public CI intake and reusable conflict observer at
+`6b9674be130517fcad26ee6225bb2f9c1c6fe5af`. Keep the paired source references in
+one lock and reject drift. The local adapter only bounds observations, verifies
+their identities and prepares sanitized work items.
+
+Adopt the shared Renovate provider preset while limiting native automatic merges
+to patch/pin updates for an explicit quality-tool allowlist in root optional
+dependencies. Runtime, renderer, action, submodule, major and lockfile-only updates
+remain reviewed. Existing strict required checks and zero required human
+approvals remain. Enable conversation resolution in the existing native ruleset;
+held dependency PRs must also have native auto-merge disabled and be converted to
+draft, because a label alone does not block native merging.
+
+Use the installed Conductor protocols and a repository-maintenance skill for
+authorized agent implementation and independent review. The shared unattended
+local model lane is still shadow-only and has no admitted worker. The scheduled
+queue therefore records `not_executed`; it does not claim model inference or
+grant new write authority. This integration changes maintenance orchestration,
+not normative benchmark contracts or scientific evidence levels.
+
+The PR-target observer's repeated startup failures were traced to GitHub's public
+event policy before any job executed. Supported main-push, completed-CI, schedule
+and dispatch events provide the wakeups without changing that policy. Both
+observer event lists exclude each other. Evidence and operating instructions:
+`docs/repository-maintenance.md` and the owning T20 plan.
+
 ## 15 December 2026 — Implement the approved repository review
 
 The owner authorized the review recommendations and remaining engineering work.
