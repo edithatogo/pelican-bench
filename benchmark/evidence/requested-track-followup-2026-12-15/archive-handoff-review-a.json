@@ -1,0 +1,118 @@
+{
+  "accepted": false,
+  "archive_applied": false,
+  "conditions_before_transfer": [
+    "Refresh exact source bindings after follow-up engineering is received; do not silently reuse the older receiving-main hashes.",
+    "Create and verify active successor tracks/issues containing every transferred original requirement before archiving the completed engineering scopes.",
+    "T04 must retain100 actual double-annotated documents stratified over time, model family, post length and commentary type; exact/relaxed span and relation precision, recall and F1; per-class support; adjudication; agreement; held-out errors; human-reviewed source-span/idea/requirement mapping; compatible raw/derived permissions; and backup corpus custody.",
+    "T05 must retain artifact-scoped source admission, authentic model execution/generation provenance, calibrated semantic annotations, empirical temporal validation and operational acceptance; publication timestamps and a convenience MIT sample cannot substitute for those criteria.",
+    "Maintain explicit E2 scope for synthetic and fixture checks and retain independent operational/human requirements for the relevant successors.",
+    "Preserve original historical plan/specification evidence and record a dated scope addendum; archival must not retroactively assert that the original empirical or deployment requirements were completed.",
+    "Do not treat approval of this scope split as approval of the separate T05 source decision or other excluded actions."
+  ],
+  "detailed_t04_t05_acceptance_sources": [
+    {
+      "path": "docs/simon-corpus-method.md",
+      "sha256": "sha256:859d1284b66944e02d8c468bd8aceef9339768e64457075d851390bd9ceb461d",
+      "source_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9"
+    },
+    {
+      "path": "docs/empirical-basis.md",
+      "sha256": "sha256:56573e11861f299369440ad65cdc8165474783323dd8feab57483d40b8731384",
+      "source_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9"
+    },
+    {
+      "path": "docs/longitudinal-image-analysis.md",
+      "sha256": "sha256:79ce8c995c11c6210232ddec1830bf355a16b0ef6d8816513be66198f53cac44",
+      "source_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9"
+    },
+    {
+      "path": "docs/simon-corpus-incident-runbook.md",
+      "sha256": "sha256:d21730906007245dae42958690dad2a5dec05d01aa7c0bcec2c9f06238915610",
+      "source_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9"
+    },
+    {
+      "path": "benchmark/evidence/snapshots/simon-corpus-operations.json",
+      "sha256": "sha256:afb7de2f4d9f08a4c2c6a99faf0eddbd00cf75df33788fd9d533827ab47a235b",
+      "source_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9"
+    },
+    {
+      "path": "docs/independent-rights-review-packet.md",
+      "sha256": "sha256:024c39ec67a9efb78d9b107b9b24a1b0f306d333bc1d210c114ba2560cc18be5",
+      "source_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9"
+    },
+    {
+      "path": "docs/source-rights-incident-runbook.md",
+      "sha256": "sha256:9756193301279d205ea63edcd3256364c94e4c9a5aa419841aa34035230d9ab8",
+      "source_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9"
+    }
+  ],
+  "limitations": [
+    "This reviews the proposed transfer contract, not an executed migration or final acceptance of any track.",
+    "Detailed T02/T03/T11/T18 domain evidence is delegated to their owning reviewers; this check verifies their exact original task/work-package transfer and authority language."
+  ],
+  "prepared_by": "/root",
+  "receipt_payload_sha256": "sha256:345bd259eb99af0154fdf306f0832e6e094c19f6777673a252ec598d5affb8a5",
+  "recorded_at": "2026-12-15T09:44:11.491409+00:00",
+  "release_blockers_source_sha256": "sha256:12b1c128000e6def2f3a614dfe35ff5ee334623deb1b1d132eb99856f94c2b9b",
+  "review_findings": [
+    "All18 original spec/plan/metadata bindings match the stated receiving revision.",
+    "All22 incomplete plan tasks and all3 incomplete work packages are retained verbatim; their existing evidence and acceptance criteria are preserved.",
+    "The proposal explicitly remains unapplied, leaves evidence levels and release blockers unchanged, requires active linked successors before original issue closure, and does not authorize acquisition, billing, participant work or scientific release.",
+    "No misleading completion or delegated-authority claim was found in the proposal.",
+    "The short successor table is not the entire acceptance contract: detailed method/protocol requirements cited by original plans must also be preserved. This review binds the T04/T05 detailed sources explicitly."
+  ],
+  "reviewed_proposal": {
+    "path": "benchmark/evidence/requested-track-followup-2026-12-15/archive-handoff-proposal.json",
+    "sha256": "sha256:8b7e264e143e7c288a4d291fc9f38724ec30c6e06250a30954c2c240e48665b8"
+  },
+  "reviewed_prose": {
+    "path": "docs/track-archive-handoff-proposal-2026-12-15.md",
+    "sha256": "sha256:bdcfc2650c184892201e2db7728a8e5f26956d9212c64f27bade7ac4d104b84f"
+  },
+  "reviewed_source_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+  "reviewer": "/root/remaining_t04_t05",
+  "role": "independent-proposal-reviewer",
+  "schema_version": "archive-handoff-review-v1",
+  "scope_decision": null,
+  "source_checks": [
+    {
+      "incomplete_plan_tasks_exact": 2,
+      "incomplete_work_packages_exact": 0,
+      "original_sources_exact": 3,
+      "track": "T02"
+    },
+    {
+      "incomplete_plan_tasks_exact": 5,
+      "incomplete_work_packages_exact": 0,
+      "original_sources_exact": 3,
+      "track": "T03"
+    },
+    {
+      "incomplete_plan_tasks_exact": 1,
+      "incomplete_work_packages_exact": 0,
+      "original_sources_exact": 3,
+      "track": "T04"
+    },
+    {
+      "incomplete_plan_tasks_exact": 2,
+      "incomplete_work_packages_exact": 0,
+      "original_sources_exact": 3,
+      "track": "T05"
+    },
+    {
+      "incomplete_plan_tasks_exact": 7,
+      "incomplete_work_packages_exact": 2,
+      "original_sources_exact": 3,
+      "track": "T11"
+    },
+    {
+      "incomplete_plan_tasks_exact": 5,
+      "incomplete_work_packages_exact": 1,
+      "original_sources_exact": 3,
+      "track": "T18"
+    }
+  ],
+  "status": "ready-for-steward-scope-decision-with-preserved-acceptance",
+  "work_packages_source_sha256": "sha256:8c76e1953873799d86bcbfc39f3d8cb12d447b0f8197ce33892533e3bb807958"
+}

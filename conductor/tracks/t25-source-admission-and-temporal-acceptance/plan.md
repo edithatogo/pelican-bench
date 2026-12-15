@@ -1,0 +1,28 @@
+# T25: Acceptance plan
+
+## Scope and evidence
+
+This is the active acceptance successor of T05. The complete original sources are retained beside this plan with immutable hashes. This transfer preserves requirements and evidence; it does not claim new scientific or production qualification. The original phase states are carried forward, including every incomplete phase. Prior complete P0–P2 records describe inherited engineering evidence only.
+
+## Remaining acceptance
+
+Keep all unapproved artifacts and revisions out of the admitted inventory. Obtain authentic execution and generation provenance, calibrated semantic annotations, empirical temporal validation and operational acceptance; source permission and an authored artifact date cannot establish those facts.
+
+## Preserved original unfinished plan tasks
+
+The task text below is reproduced verbatim from the approved baseline. Historical statements remain visible; any later resolution must have a separately dated receipt and cannot erase the original obligation.
+
+- [~] Task: Validate operational ownership, incident response and archival. The same document reuses the source-rights incident process; the rights auditor validates any future raw candidate against a recorded redistributable decision and exact inventory. `scripts/analyse_licensed_history.py` refuses the current metadata-only inventory. Independent candidate admission and an empirical operations run remain outstanding.
+- [ ] Task: Phase verification and stable-release checkpoint.
+
+## Dated source-admission resolution: 15 December 2026
+
+The historical metadata-only/admission task above is retained verbatim. The steward separately approved only the exact six-artifact MIT inventory in [`t05-source-steward-decision.json`](../../../benchmark/evidence/requested-track-followup-2026-12-15/t05-source-steward-decision.json), following the two retained rights-panel reviews. Those exact bytes were admitted and descriptively replayed. This satisfies that bounded source-permission/admission subrequirement. It does not cover different revisions or artifacts, authenticate model execution/generation dates, calibrate semantic measurements, establish temporal validity or complete an independent empirical operations run. Those gates stay open.
+
+## Receiving and closure
+
+- [ ] Retain independent acceptance evidence for every applicable outstanding requirement above.
+- [ ] Run the complete repository harness and protected receiving checks for the actual revision; retain the receipts.
+- [ ] Verify original package criteria, detailed protocols and release-blocker criteria before proposing P3 closure.
+
+No successor P3 is complete. Future closure requires its own evidence and authorized decisions. The engineering archive is received only after the approved implementation, independent review, full harness and protected CI gates pass.

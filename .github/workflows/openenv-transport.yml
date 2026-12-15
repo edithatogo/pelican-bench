@@ -11,6 +11,13 @@ on:
       - 'src/pelicanbench/environments.py'
       - 'src/pelicanbench/io.py'
       - 'src/pelicanbench/optional_runtime.py'
+      - 'src/pelicanbench/human_collection_http_v2.py'
+      - 'src/pelicanbench/human_collection_v2.py'
+      - 'src/pelicanbench/human_study.py'
+      - 'src/pelicanbench/human_study_exchange.py'
+      - 'hf/human-calibration/collection-v2/**'
+      - 'scripts/qualify_human_collection_http_v2.py'
+      - 'tests/integration/test_human_collection_http_v2.py'
       - 'tests/test_canvas_environment.py'
       - 'tests/unit/test_canvas_atomicity.py'
       - 'tests/integration/test_consumer_contracts.py'
@@ -60,6 +67,7 @@ jobs:
             hf/openenv/verify_session_lifetimes.py hf/openenv/build_deployment.py \
             hf/openenv/verify_container.py \
             src/pelicanbench/optional_runtime.py \
+            src/pelicanbench/human_collection_http_v2.py \
             --format json --output artifacts/openenv-transport/static-analysis.json
       - name: Verify bounded actions and the real JSON compatibility package
         run: |
@@ -71,6 +79,12 @@ jobs:
         run: |
           "$UV_PROJECT_ENVIRONMENT/bin/python" -B hf/openenv/verify_transport.py \
             --output artifacts/openenv-transport/replay
+      - name: Replay the synthetic collection interface over real loopback HTTP
+        run: |
+          "$UV_PROJECT_ENVIRONMENT/bin/python" -B scripts/qualify_human_collection_http_v2.py \
+            --output "$RUNNER_TEMP/human-http-qualification" --enable-synthetic-loopback
+          cp "$RUNNER_TEMP/human-http-qualification/receipt.json" \
+            artifacts/openenv-transport/human-http-receipt.json
       - name: Prepare the exact unpublished Docker source snapshot
         run: |
           python -B hf/openenv/build_deployment.py \

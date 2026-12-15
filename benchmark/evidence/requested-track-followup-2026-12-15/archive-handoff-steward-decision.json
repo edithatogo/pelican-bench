@@ -1,0 +1,37 @@
+{
+  "approved_original_tracks": [
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T11",
+    "T18"
+  ],
+  "approved_successor_tracks": [
+    "T22",
+    "T23",
+    "T24",
+    "T25",
+    "T26",
+    "T27"
+  ],
+  "archive_validator_relaxed": false,
+  "authority": "repository steward, explicit reply in the current task",
+  "conditions": [
+    "Complete implementation and independent review and pass receiving checks before the engineering scopes are received as archived.",
+    "Carry every unchanged outstanding requirement into linked active acceptance tracks before closing the original issues.",
+    "Preserve original specifications, plans, detailed protocols, conditional requirements, evidence levels and release-blocker criteria.",
+    "Do not infer scientific validation, production deployment, participant recruitment, a paid-plan decision or a normative release from engineering archival.",
+    "Keep the separately approved exact six-artifact MIT source decision independently bound to its own review packet and receipt."
+  ],
+  "decision": "Approve the engineering archives and linked acceptance tracks (recommended)",
+  "evidence_levels_promoted": false,
+  "proposal": "docs/track-archive-handoff-proposal-2026-12-15.md",
+  "proposal_manifest": "benchmark/evidence/requested-track-followup-2026-12-15/archive-handoff-proposal.json",
+  "proposal_manifest_sha256": "sha256:8b7e264e143e7c288a4d291fc9f38724ec30c6e06250a30954c2c240e48665b8",
+  "proposal_sha256": "sha256:bdcfc2650c184892201e2db7728a8e5f26956d9212c64f27bade7ac4d104b84f",
+  "recorded_at": "2026-12-15T09:53:26Z",
+  "requirements_waived": false,
+  "schema_version": "archive-scope-decision-v1",
+  "status": "approved-pending-implementation-review-and-receiving-checks"
+}

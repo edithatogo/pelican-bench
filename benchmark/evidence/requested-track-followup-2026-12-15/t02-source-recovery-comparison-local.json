@@ -1,0 +1,52 @@
+{
+  "archive_sha256": "12a494fa9d024f60bea42da1f45ddb4be350f4697ca0d48ccfa6c718a0165bdd",
+  "commit": "9495e8b1890f48632c52ed732bd0fbe73ac300dd",
+  "evidence_level": "E2",
+  "execution_context": {
+    "GITHUB_REPOSITORY": null,
+    "GITHUB_RUN_ATTEMPT": null,
+    "GITHUB_RUN_ID": null,
+    "GITHUB_SHA": null,
+    "GITHUB_WORKFLOW_REF": null,
+    "RUNNER_OS": null
+  },
+  "files_verified": 19,
+  "identity_fields_compared": [
+    "schema_version",
+    "status",
+    "evidence_level",
+    "tag",
+    "tag_object",
+    "commit",
+    "tree",
+    "archive_sha256",
+    "script_sha256",
+    "files",
+    "validation",
+    "independent_operator",
+    "published_release_package_recovered"
+  ],
+  "independent_human_acceptance": false,
+  "limitations": [
+    "Reproduces the existing tagged-source rehearsal, not a prior published package.",
+    "A hosted run does not appoint a backup steward or supply a human recovery witness.",
+    "No operational acceptance, release promotion or normative content change."
+  ],
+  "malformed_records_rejected": 33,
+  "observed_environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.14.11"
+  },
+  "observed_receipt_sha256": "0484b777a8ed0e71ce94b6df9c8fd37700809973fba82685c7432908357cf783",
+  "published_release_package_recovered": false,
+  "records_accepted": 33,
+  "reference_environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.14.11"
+  },
+  "reference_receipt_sha256": "0484b777a8ed0e71ce94b6df9c8fd37700809973fba82685c7432908357cf783",
+  "schema_version": "contract-source-recovery-comparison-v1",
+  "schemas_validated": 16,
+  "status": "tagged-source-recovery-matches-reference",
+  "tag": "v0.6.0-alpha.1"
+}

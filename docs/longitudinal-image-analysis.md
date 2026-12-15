@@ -36,13 +36,18 @@ their input order, so their index slope must not be interpreted as temporal chan
 
 ## Licensed source candidate and reproduction
 
-The current 15 December candidate inventory is metadata-only under
-`data/candidates/licensed-history/manifest.json`. The upstream publisher expressly
-licenses its six SVGs under MIT, but the repository has no new artifact-scoped
-rights-ledger decision. The current tree retains immutable source and licence links,
-Git blob hashes, SHA-256 hashes, lengths, publication dates and former filenames.
-It does not retain the raw artwork or copied licence file. Candidate labels do not
-prevent redistribution through Git and cannot grant permission or empirical admission.
+The six-artifact inventory under `data/candidates/licensed-history/manifest.json`
+has a new, explicit steward decision following two independent agent reviews.
+The decision permits the exact six MIT SVGs and accompanying notice for attributed
+descriptive analysis and public repository copying. Their actual bytes match the
+reviewed SHA-256 values, Git blob identities and lengths. The README remains linked
+metadata. The ledger binds the exact source, manifest path and manifest byte hash;
+editing that inventory cannot silently expand the permission.
+
+See the [source admission](t05-source-admission-2026-12-15.md) and its
+[acquisition receipt](../benchmark/evidence/requested-track-followup-2026-12-15/t05-source-steward-decision.json).
+The field `admission_status: pending-independent-review` continues to describe
+empirical benchmark admission. Source permission does not grant that admission.
 
 Original commit `53efee37b0d33df01c1c3d449c1e0a56d392b67b` retained those bytes
 before this policy gap was corrected. The dated analysis at
@@ -51,17 +56,18 @@ remains unchanged and binds that original inventory. It records five accepted st
 renders and one rejected animated SVG. The correction removes current-tree bytes;
 it does not erase the earlier public commit or relabel the original report.
 
-After a separate recorded source decision and a newly verified retained inventory,
-the existing offline command can produce a new report:
+Following that recorded source decision and verified retained inventory, the
+offline command can produce a new descriptive report:
 
 ```bash
 python scripts/analyse_licensed_history.py \
   --output artifacts/licensed-history-new.json
 ```
 
-The command currently refuses the metadata-only inventory. Before any future byte
-analysis it requires a compatible ledger decision and rejects altered bytes, missing
-notices, duplicate identities, extra files and path escapes. Its regression tests use
+The command still refuses a metadata-only inventory. Before byte analysis it
+requires a compatible ledger decision and rejects altered bytes, missing notices,
+duplicate identities, extra files, path escapes and changes to an inventory-bound
+permission. Its regression tests use
 disposable project-original SVGs with generated fixity records. Dates in the retained
 acquisition report are upstream Git committer timestamps at three
 publication commits, not generation times. Model names are publisher attribution;
@@ -78,9 +84,17 @@ procedure. A fresh capture or changed analyzer receives a new report path; earli
 reports are not overwritten. A substantive score or feature change requires a
 versioned compatibility determination and paired reanalysis on rights-cleared bytes.
 
+The [new authorized analysis](../benchmark/evidence/requested-track-followup-2026-12-15/t05-authorized-history-analysis.json)
+records all six outcomes: five static-profile accepts and one animated rejection.
+It remains E2 descriptive evidence with both release and empirical claims false.
+
 The 15 December input hardening preserves the prior slope formula for valid finite
 observations; tests compare it against the previous reference implementation. It
 corrects timezone ordering and rejects previously accepted duplicate/nonfinite
 inputs. No frozen score, normative rubric, historical fixture or protocol receipt was
-changed. Independent source admission, semantic annotation and prospective temporal
-validation remain open.
+changed. The exact six-artifact source decision is now recorded; semantic annotation,
+authentic generation/model provenance and prospective temporal validation remain open.
+
+The earlier review packet, original acquisition and earlier descriptive report
+remain identifiable. The later steward decision adds a bounded source permission;
+it does not retroactively relabel earlier evidence or supply empirical validation.

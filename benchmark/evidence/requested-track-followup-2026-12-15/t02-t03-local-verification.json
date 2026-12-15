@@ -1,0 +1,101 @@
+{
+  "agent_role": "remaining_t02_t03",
+  "base_commit": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q --tb=short tests/contract/test_contract_recovery_comparison.py tests/contract/test_tagged_contract_recovery.py tests/contract/test_ontology_registration_preparation.py tests/edge/test_ontology_boundaries.py tests/test_ontology_taskgen.py tests/test_interoperability.py",
+      "exit_code": 0,
+      "passed": 119
+    },
+    {
+      "command": ".venv/bin/ruff check scripts/compare_contract_recovery.py scripts/prepare_ontology_registration.py tests/contract/test_contract_recovery_comparison.py tests/contract/test_ontology_registration_preparation.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python scripts/rehearse_contract_recovery.py --root . --tag v0.6.0-alpha.1 --expected-commit 9495e8b1890f48632c52ed732bd0fbe73ac300dd --output artifacts/t02-hosted-recovery-local",
+      "exit_code": 0,
+      "files": 19,
+      "rejected_malformed_records": 33,
+      "schemas": 16,
+      "valid_records": 33
+    },
+    {
+      "command": ".venv/bin/python scripts/compare_contract_recovery.py --reference benchmark/evidence/completion-2026-12-15/t02-tagged-source-recovery.json --reference-sha256 0484b777a8ed0e71ce94b6df9c8fd37700809973fba82685c7432908357cf783 --observed artifacts/t02-hosted-recovery-local/receipt.json --output artifacts/t02-hosted-recovery-local-comparison.json",
+      "exit_code": 0
+    },
+    {
+      "canonical_exports": 7,
+      "command": ".venv/bin/python scripts/prepare_ontology_registration.py --root . --output artifacts/t03-namespace-proposal-final",
+      "exit_code": 0,
+      "traced_identifiers": 108
+    }
+  ],
+  "date": "2026-12-15",
+  "evidence_level": "E2",
+  "files": [
+    {
+      "path": ".github/workflows/tagged-contract-recovery.yml",
+      "sha256": "9eb5eb3d74c5c762bba34d94825ba841fd734d7b7b186d8acc22b72fd70d819c"
+    },
+    {
+      "path": "scripts/compare_contract_recovery.py",
+      "sha256": "eacc49f3cea1ec2019a8bf262406e86b091a7576d2e7c1275bbf69036283c947"
+    },
+    {
+      "path": "scripts/prepare_ontology_registration.py",
+      "sha256": "3853873b77c97475a5cd74e95adc6082f98630d796be3d693ee9e03604024d25"
+    },
+    {
+      "path": "docs/t02-hosted-recovery.md",
+      "sha256": "66cd2e21f7ebf8648c429910c84af02b9d9e31fc96e06cf14a91646a63a5c461"
+    },
+    {
+      "path": "docs/namespace-registration/README.md",
+      "sha256": "68d447d851ba604e5bdd49c2d15f937c8022e51ccfc2613eaa16983e7b1f8b99"
+    },
+    {
+      "path": "docs/namespace-registration/identifier-README.md",
+      "sha256": "8a5958ec34adc3d49b62e9fb422b2c5645cf90481bbe07732fb1219fb14b7efc"
+    },
+    {
+      "path": "docs/namespace-registration/identifier.htaccess.template",
+      "sha256": "9a7f833d6caad7a411618c00ab666215db178486656298e6a694e9296e84c4a3"
+    },
+    {
+      "path": "tests/contract/test_contract_recovery_comparison.py",
+      "sha256": "e1d437c5aa18714e15cb722e8760e367d22b9809b9cfd5d365ea494273c2edd8"
+    },
+    {
+      "path": "tests/contract/test_ontology_registration_preparation.py",
+      "sha256": "e06d5bb356de9e3740169d3aa64a966f3907c29c7b77176fe1285ea4897b9cc7"
+    }
+  ],
+  "initial_failing_checks": [
+    {
+      "failed": 13,
+      "passed": 1,
+      "scope": "recovery comparison before implementation"
+    },
+    {
+      "failed": 10,
+      "scope": "namespace preparation before implementation"
+    },
+    {
+      "failed": 1,
+      "scope": "canonical export digest compatibility before canonical serializer correction"
+    }
+  ],
+  "limitations": [
+    "No remote workflow has been run by this agent; hosted evidence must be received separately.",
+    "No Apache execution, w3id submission, namespace registration or target hosting.",
+    "No expert ontology approval, actual human annotation validation or independent operational acceptance.",
+    "No steward appointment or independently witnessed published-package recovery.",
+    "No normative ontology source, task, shape or policy modification.",
+    "Full harness is a separate receiving gate handled by the root integrator."
+  ],
+  "schema_version": "t02-t03-followup-implementation-v1"
+}

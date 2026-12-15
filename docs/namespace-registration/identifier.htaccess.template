@@ -1,0 +1,9 @@
+# /pelicanbench/
+# Draft only: select and verify the versioned ontology document URL before use.
+# The content stays on the project's host; w3id.org holds redirect rules only.
+# Maintainer: Dylan Mordaunt
+# GitHub username: edithatogo
+
+RewriteEngine on
+RewriteRule ^$ https://github.com/edithatogo/pelican-bench [R=302,L]
+RewriteRule ^ontology(?:/.*)?$ @REVIEWED_ONTOLOGY_DOCUMENT_URL@ [R=303,L]

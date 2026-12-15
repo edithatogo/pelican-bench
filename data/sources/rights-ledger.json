@@ -35,6 +35,18 @@
       "decision": "licensed-adapter-use",
       "rationale": "The source registry permits adapter integration and version reference; no source archive bytes are mirrored.",
       "source_id": "krita-cli"
+    },
+    {
+      "artifact_class": "six exact MIT-licensed SVGs plus their copyright and permission notice",
+      "candidate_inventory": {
+        "manifest_path": "data/candidates/licensed-history/manifest.json",
+        "manifest_sha256": "sha256:eb3d19c127387f2b022d94d58d5e8174f766e72b68437e649b7c21c4053790f9"
+      },
+      "decision": "redistributable",
+      "decision_receipt": "benchmark/evidence/requested-track-followup-2026-12-15/t05-source-steward-decision.json",
+      "rationale": "The benchmark steward accepted the independently reviewed exact-six packet sha256:c06ecc22e4fe37884a82482f2592d3a9f546f6e03aece2785a730047fb696840 on 2026-12-15 for copying, public redistribution with the MIT notice and attributed descriptive analysis. README stays linked metadata. The animated SVG remains a static-profile rejection; scientific acceptance and model-execution provenance are not supplied. This is an incremental source decision, preserving the earlier accepted T01 scope and receipts.",
+      "scope": "exact-candidate-inventory",
+      "source_id": "bbinwang-pelican-bicycle"
     }
   ],
   "schema_version": "1.0.0"

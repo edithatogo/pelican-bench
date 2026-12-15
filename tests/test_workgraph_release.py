@@ -28,8 +28,8 @@ def test_generated_conductor_views_and_issue_graph_are_current(root: Path):
         preserve_numbers=True,
     )
     assert actual == expected
-    assert len(actual["tracks"]) == 22
-    assert sum(len(item["phases"]) for item in actual["tracks"]) == 88
+    assert len(actual["tracks"]) == 28
+    assert sum(len(item["phases"]) for item in actual["tracks"]) == 112
     assert len(actual["release_blockers"]) == 5
     archived = next(item for item in actual["tracks"] if item["track_id"] == "T00")
     assert archived["path"] == "conductor/archive/t00-foundation-governance-and-conductor"
@@ -51,7 +51,7 @@ def test_release_manifest_records_assurance_work_graph_and_artifacts(root: Path,
     )
     assert manifest["release"]["ready"] is True
     assert manifest["release"]["tag_points_at_head"] is False
-    assert manifest["work_graph"]["work_item_count"] == 115
+    assert manifest["work_graph"]["work_item_count"] == 145
     assert manifest["benchmark"]["task_count"] == 33
     assert manifest["artifacts"][0]["sha256"].startswith("sha256:")
     assert len(manifest["key_files"]) >= 6
@@ -97,16 +97,16 @@ def _copy_repository(root: Path, destination: Path) -> Path:
 def test_started_tracks_are_visible_even_when_parent_label_is_validated(root, tmp_path):
     project = _copy_repository(root, tmp_path / "repo")
     track = (
-        project / "conductor/tracks/t03-animal-mobile-object-and-interface-ontologies/metadata.json"
+        project / "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/metadata.json"
     )
     value = json.loads(track.read_text())
     value["status"] = "validated"
     value["phase_status"] = {"P0": "complete", "P1": "complete", "P2": "complete", "P3": "planned"}
     track.write_text(json.dumps(value))
-    assert "- [~] **T03:" in render_track_registry(project)
+    assert "- [~] **T23:" in render_track_registry(project)
     value["phase_status"] = dict.fromkeys(("P0", "P1", "P2", "P3"), "planned")
     track.write_text(json.dumps(value))
-    assert "- [ ] **T03:" in render_track_registry(project)
+    assert "- [ ] **T23:" in render_track_registry(project)
 
 
 @pytest.mark.parametrize("incomplete", ["phase", "work-package"])

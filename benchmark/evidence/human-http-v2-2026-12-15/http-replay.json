@@ -1,0 +1,65 @@
+{
+  "checks": [
+    "real-HTTP-consent-and-canonical-return-validation",
+    "owned-media-and-session-isolation",
+    "blind-prompt-boundary",
+    "cross-origin-rejection",
+    "query-credential-rejection",
+    "operator-HTTP-routes-absent",
+    "clock-controlled-expiry-over-HTTP",
+    "withdrawal-after-session-expiry",
+    "idempotent-withdrawal",
+    "other-owner-preserved"
+  ],
+  "collection_authorized": false,
+  "evidence_level": "E2",
+  "json_runtime": {
+    "compatibility_version": "0.1.0",
+    "key_cache_regression_passed": true,
+    "maintenance_end": "2027-05-31",
+    "meteorjson_version": "3.13.0",
+    "orjson_distribution_absent": true,
+    "orjson_import_is_meteorjson": true
+  },
+  "model_calls": 0,
+  "native_assistive_technology_qualified": false,
+  "owned_png_reads": 4,
+  "passed": true,
+  "production_qualified": false,
+  "real_http_loopback": true,
+  "real_participants": 0,
+  "remaining_other_owner_rows": 9,
+  "runtime": {
+    "python": "3.14.11",
+    "uvicorn": "0.57.0"
+  },
+  "schema_version": "pelicanbench.human-http-qualification.v2",
+  "source_files": [
+    {
+      "path": "src/pelicanbench/human_collection_http_v2.py",
+      "sha256": "sha256:af93c12ef309d2491cbe903ef54109416460d63ad547833029fbe0d0acaaa4d3"
+    },
+    {
+      "path": "src/pelicanbench/human_collection_v2.py",
+      "sha256": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7"
+    },
+    {
+      "path": "hf/human-calibration/collection-v2/index.html",
+      "sha256": "sha256:c4d97a8980f2b02ee6bed1fe46d8dc8ae89e817c3b3beed83d5c9d95a30314dd"
+    },
+    {
+      "path": "hf/human-calibration/collection-v2/app.js",
+      "sha256": "sha256:0a42b652dc34d10a39cd3dfc9e4a8e10ab3d3202f3f3779f1841b8b16ab73356"
+    },
+    {
+      "path": "hf/human-calibration/collection-v2/style.css",
+      "sha256": "sha256:2a1fd3bcb7e1e23d9c15fc89f0b237d660528186eac1b1443c52d64317653b17"
+    },
+    {
+      "path": "scripts/qualify_human_collection_http_v2.py",
+      "sha256": "sha256:e71534032581346413ae47437b556c90b66a1a76f3315a92df6d4916f789db25"
+    }
+  ],
+  "synthetic_only": true,
+  "synthetic_response_count": 18
+}

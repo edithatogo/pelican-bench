@@ -1,0 +1,212 @@
+{
+  "approved_packet": {
+    "bytes": 13060,
+    "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-rights-review-packet.json",
+    "sha256": "sha256:c06ecc22e4fe37884a82482f2592d3a9f546f6e03aece2785a730047fb696840"
+  },
+  "authority_basis": "The repository owner explicitly accepted the exact-six source decision; parent /root relayed that approval. This engineering review checks its implementation and does not itself grant new source permission.",
+  "base_commit": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+  "checks": {
+    "all_four_prior_registry_rows_unchanged": true,
+    "all_six_prior_ledger_decisions_unchanged": true,
+    "authorized_metadata_and_steward_decision_unchanged_by_review_fix": true,
+    "byte_length_matches": 7,
+    "exact_files_recomputed_against_approved_packet_and_inventory": 7,
+    "exact_retained_file_set": true,
+    "frozen_predecision_evidence_hashes_match": 6,
+    "git_blob_sha1_matches": 7,
+    "original_T01_packet_and_candidate_diagnostic_preserved": true,
+    "readme_body_retained": false,
+    "sha256_matches": 7,
+    "six_svg_and_mit_notice_present": true,
+    "three_original_T01_fixture_or_derived_inputs_byte_identical_to_base": true
+  },
+  "decision": "pass for the exact approved copying/redistribution and attributed descriptive-analysis scope after one reproduced downgrade finding was fixed",
+  "files_reviewed": [
+    {
+      "bytes": 26199,
+      "path": "src/pelicanbench/source_rights.py",
+      "sha256": "sha256:e38217cb72063a87e6a72e5289065476a7aac2ba766ee0bf7d5e83b318839d3c"
+    },
+    {
+      "bytes": 8881,
+      "path": "scripts/analyse_licensed_history.py",
+      "sha256": "sha256:1168a4ec8b498e9f32a5cebc4d453ee11168fd0954339cc5450737b1cd140cf3"
+    },
+    {
+      "bytes": 7741,
+      "path": "tests/contract/test_candidate_permission_scope.py",
+      "sha256": "sha256:30ccef81eca16c16f110ce149a8a8548b36cbe546b45f29feef81d90b8990729"
+    },
+    {
+      "bytes": 10854,
+      "path": "tests/integration/test_licensed_history.py",
+      "sha256": "sha256:d08cd6b6a9d5db2cc0d6fd8c9830d0a19c06fd9ea503cec524d488907eea5e01"
+    },
+    {
+      "bytes": 3019,
+      "path": "data/sources/rights-ledger.json",
+      "sha256": "sha256:b18303304ff8711204725845c5ccc66087e2d0a838a451337728b8d1524d49ee"
+    },
+    {
+      "bytes": 3023,
+      "path": "data/sources/source-registry.json",
+      "sha256": "sha256:cd64b01d908021cead56425339603320777f0113077a0e7d9e04f666bf670067"
+    },
+    {
+      "bytes": 5794,
+      "path": "data/candidates/licensed-history/manifest.json",
+      "sha256": "sha256:eb3d19c127387f2b022d94d58d5e8174f766e72b68437e649b7c21c4053790f9"
+    },
+    {
+      "bytes": 9654,
+      "path": "docs/t05-source-admission-2026-12-15.md",
+      "sha256": "sha256:b6381617c728d5768d9e521b5d51ba9019b27aa3d67822879c33b597ac5ae11e"
+    },
+    {
+      "bytes": 9159,
+      "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-admission-verification.json",
+      "sha256": "sha256:133c23afc229c9d57419c9ab965801f7a8c95494a9aa138c510f3218483386f2"
+    },
+    {
+      "bytes": 23188,
+      "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-authorized-history-analysis.json",
+      "sha256": "sha256:39cc326ea2815995ca6fad651a26cb39fc9288d30a628cf57db972d4522ef613"
+    }
+  ],
+  "finding": {
+    "author_test_first_result": {
+      "new_regressions_failed_before_fix": 5,
+      "source": "t05-admission-verification.json"
+    },
+    "finding": "Deleting scope and candidate_inventory from the new canonical receipt-bearing entry made the audit silently use the legacy broad decision, allowing unrelated non-bibliographic JSONL under that source.",
+    "fix": "Ledger schema1.0.0 reserves decision_receipt as a marker of the bounded candidate contract. Any of scope, candidate_inventory or decision_receipt now requires a valid exact-inventory binding; the receipt path is bounded and confined. Genuine old entries with none of the three fields keep their established behavior.",
+    "id": "SOURCE-SCOPE-REVIEW-A-1",
+    "independent_recheck": {
+      "original_canonical_bundle_passed": true,
+      "rejection": "ValueError: candidate permission scope requires an exact inventory binding",
+      "removed_scope_pair_and_unrelated_nonbibliographic_content_rejected": true,
+      "removed_scope_pair_rejected": true
+    },
+    "original_reproduction": {
+      "baseline_audit_passed": true,
+      "findings": [],
+      "method": "Disposable copy of actual canonical source ledger, registry and seven-file candidate bundle. Removed only the two scope fields, retained decision_receipt, then wrote explicitly synthetic raw_svg content to a separate data/derived JSONL.",
+      "removed_scope_pair_and_unrelated_nonbibliographic_content_audit_passed": true,
+      "removed_scope_pair_audit_passed": true
+    },
+    "status": "fixed and independently verified"
+  },
+  "guard_boundaries_verified": [
+    "Rewriting a manifest with added files or changed bytes fails its approved exact-byte hash.",
+    "Changing source identity, moving a bundle, deleting the approved manifest, or borrowing another source permission is rejected.",
+    "Missing one scope field, missing digest, invalid digest/type/path, or shared scope path is rejected.",
+    "Removing both scope fields while retaining the new decision receipt is rejected.",
+    "Scoped candidate permission does not authorize other non-bibliographic sourced JSONL.",
+    "Legitimate unscoped old entries remain supported; CRLF inventories are hashed as actual bytes, without newline normalization."
+  ],
+  "original_panel_recommendation_unchanged": {
+    "bytes": 13641,
+    "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-rights-panel-review-a.json",
+    "sha256": "sha256:ca2305bda80d076d331ea386f5a666f4d070ecb3815050e9ad4c8c88a68e0f49"
+  },
+  "remaining_limits": [
+    "The audit validates the recorded permission and bytes; replacing the entire ledger authority with a different record is a new permission decision, not an authorized metadata migration.",
+    "No broader upstream repository, commentary, README-body or other source use is authorized.",
+    "Git publication times are not generation times; publisher model labels are not authenticated execution provenance.",
+    "Descriptive diagnostics and source permission do not supply semantic calibration, empirical temporal validation, representative sampling or scientific acceptance.",
+    "The animated SVG remains a static-profile rejection in the denominator, and current evidence remains E2.",
+    "The parent agent owns the final full repository harness and archive acceptance transfer; this receipt does not claim that integration gate."
+  ],
+  "retained_artifacts": [
+    {
+      "bytes": 1065,
+      "path": "data/candidates/licensed-history/LICENSE",
+      "sha256": "sha256:54736eadb1d9dc674796816bddd4911c1d54cac262ce8e1f1f03a41bc9a99eb8",
+      "upstream_git_blob": "9c7cb5074fc8325b20e3f46c63c42b2bf896c0bf",
+      "upstream_revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61"
+    },
+    {
+      "bytes": 2926,
+      "path": "data/candidates/licensed-history/Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+      "sha256": "sha256:c55dcfab90cf81f2644e659e8927bacdae1250132688ebd09103bc4e1984b041",
+      "upstream_git_blob": "82d2109629218de6151665174c2846c0cbd414eb",
+      "upstream_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6"
+    },
+    {
+      "bytes": 3120,
+      "path": "data/candidates/licensed-history/Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+      "sha256": "sha256:ca08fa51d5132238d6e714f5f0880ca9747cfc5598c8090519aee402fb3be5fd",
+      "upstream_git_blob": "c90b3b4afe4ace30bcc58b0c4ce7bd5511079d81",
+      "upstream_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6"
+    },
+    {
+      "bytes": 7868,
+      "path": "data/candidates/licensed-history/Qwen3.6-27B-Q4KM.svg",
+      "sha256": "sha256:0174b2b40b0d7ed2fbbac13a63e97847dcb9338d15895644a3fdca2a14f8709b",
+      "upstream_git_blob": "c69db6fa32fa5e3dda4152bc76c426fadfd3b221",
+      "upstream_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6"
+    },
+    {
+      "bytes": 7297,
+      "path": "data/candidates/licensed-history/Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+      "sha256": "sha256:48344c2beafb759371b368bae698e95792da1bfed9c760fc564d49e190c58434",
+      "upstream_git_blob": "c457d1a662d28ca3912ce982768cf8dd74cdccfd",
+      "upstream_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6"
+    },
+    {
+      "bytes": 16465,
+      "path": "data/candidates/licensed-history/Qwen3.8-27B-UD-Q4_K_XL.svg",
+      "sha256": "sha256:e48736b21f0ed11c044e2ca06937a3d0dce5b0ddc4118283adc69216638b8f59",
+      "upstream_git_blob": "e5fad6e4c117df0e430e07e19003ecef58f04d36",
+      "upstream_revision": "b14acbb2ebe9d9be5f0dec3d35d8f4ae6fcaa432"
+    },
+    {
+      "bytes": 8183,
+      "path": "data/candidates/licensed-history/Qwen4-35B-A3B-NVFP4-KVFP8.svg",
+      "sha256": "sha256:0639fbe26698f9ca41a518629074b61b755bd1359b70c5f217193ff490703780",
+      "upstream_git_blob": "c94f0da6b493c1e3dd2560cfde2b5491a8b06b9d",
+      "upstream_revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61"
+    }
+  ],
+  "review_id": "t05-source-admission-independent-review-a-2026-12-15",
+  "reviewed_at_utc": "2026-12-15T10:01:00Z",
+  "reviewer": {
+    "agent_identity": "/root/remaining_t04_t05",
+    "authorship_conflict": false,
+    "human_reviewer": false,
+    "implementation_agent": "/root/remaining_t02_t03",
+    "independence_scope": "Reviewer independently reviewed upstream terms/tree metadata as panel A before the steward decision, and did not implement this source admission or its rights guard. Reviewer did implement unrelated T04 corpus identity work.",
+    "type": "separate agent in the same orchestration session"
+  },
+  "schema_version": "pelicanbench.independent-engineering-review.v1",
+  "steward_decision": {
+    "bytes": 12672,
+    "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-source-steward-decision.json",
+    "sha256": "sha256:7b67644ccc6710b60d128d678dbbbf72e4a993875bc549647685d859855cd770"
+  },
+  "unresolved_concrete_findings": [],
+  "validation": [
+    {
+      "command": ".venv/bin/python -m pytest -q --tb=short tests/contract/test_candidate_permission_scope.py tests/integration/test_licensed_history.py tests/test_source_rights.py tests/edge/test_bibliographic_rights_metadata.py",
+      "duration_seconds": 0.52,
+      "exit_code": 0,
+      "kind": "reviewer-executed targeted suite",
+      "result": "142 passed"
+    },
+    {
+      "admission_status": "pending-independent-review",
+      "artifacts": 6,
+      "empirical_release_claim_permitted": false,
+      "evidence_level": "E2",
+      "kind": "reviewer-executed actual admitted-source analysis",
+      "method": "Called unchanged analyse_licensed_history(root) on the approved retained bundle and inspected its in-memory result; no historical report overwritten.",
+      "rejected_animated_artifact_rendered": false,
+      "release_eligible": false,
+      "static_accepts": 5,
+      "static_rejections": [
+        "Qwen3.8-27B-UD-Q4_K_XL.svg"
+      ]
+    }
+  ]
+}

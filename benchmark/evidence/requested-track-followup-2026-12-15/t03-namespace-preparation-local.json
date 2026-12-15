@@ -1,0 +1,629 @@
+{
+  "apache_executed": false,
+  "evidence_level": "E2",
+  "expert_review_complete": false,
+  "files": [
+    {
+      "bytes": 396,
+      "path": "registration/ids/pelicanbench/.htaccess.template",
+      "sha256": "9a7f833d6caad7a411618c00ab666215db178486656298e6a694e9296e84c4a3"
+    },
+    {
+      "bytes": 573,
+      "path": "registration/ids/pelicanbench/README.md",
+      "sha256": "8a5958ec34adc3d49b62e9fb422b2c5645cf90481bbe07732fb1219fb14b7efc"
+    },
+    {
+      "bytes": 75376,
+      "path": "target/ontology.jsonld",
+      "sha256": "89774b4e2343efbe055694947be8e3cbc8b21c79b8a63432d4d33aa9d6217e8a"
+    }
+  ],
+  "generator_sha256": "3853873b77c97475a5cd74e95adc6082f98630d796be3d693ee9e03604024d25",
+  "licence_source_sha256": "f2d8f1adab7a4412bfbf1161a3a2e474bacef5ff8f10fa8d92a3c3c46e10b88a",
+  "namespace": "https://w3id.org/pelicanbench/ontology#",
+  "namespace_status": "registration-planned",
+  "profile_sha256": "2c675dd6a1bd924ce1b741cfba1823d12cbcf032317881547d819b3e3c394a8d",
+  "registered": false,
+  "registration_target": "github:edithatogo/w3id.org",
+  "remaining_acceptance": [
+    "Review the ontology document licence and immutable version/target policy.",
+    "Host the reviewed document and verify HTTPS, exact bytes and application/ld+json.",
+    "Replace the target placeholder, rename .htaccess.template and run upstream checks.",
+    "Exercise the redirect rules in real Apache and retain the observed responses.",
+    "Obtain upstream registration and independently verify the live resolver.",
+    "Complete expert feature-tier review, human annotation validation and operational acceptance."
+  ],
+  "schema_version": "ontology-registration-preparation-v1",
+  "source_records": [
+    {
+      "export_sha256": "f4d07dbf1c2a22c794db8fe7ab990e13dd5945549bfd4ecba43b5525aa70adfc",
+      "path": "benchmark/ontologies/animal.json",
+      "source_sha256": "7e491bea626862c472e3aeda7652538dc9af395a4b2ff57855b515f2021f64de",
+      "version": "0.1.0"
+    },
+    {
+      "export_sha256": "5b3ba0367892388fff99a8e78117dfde1d002faa77389f8ec7cafbe2e469ba4a",
+      "path": "benchmark/ontologies/bicycle.json",
+      "source_sha256": "2dbe676236e4dcafd082bbf4c3c09a7839ebaa7d9960705d9f6e9e931d721a16",
+      "version": "0.2.0"
+    },
+    {
+      "export_sha256": "2180afbaa87cfbaaeb5c63512921057802b6dd3473ca4e6c09a35adfb46e35a3",
+      "path": "benchmark/ontologies/interface.json",
+      "source_sha256": "1c4a795da83f92187e1c5feadd230ba8b16f21d872b661aa7d907b3aeab491ab",
+      "version": "0.1.0"
+    },
+    {
+      "export_sha256": "852c1c2e4607be099a1a85436cd85a09ba40cd93290274abfacc038a62d915d5",
+      "path": "benchmark/ontologies/mobile-object.json",
+      "source_sha256": "69d487850dbc51529a54356d3487abf9bc319f63abf66dd8fb880e8594276e15",
+      "version": "0.1.0"
+    },
+    {
+      "export_sha256": "dcfea41d2e234c508e2e0f5ede42d4164cbf4039dcd6b4eda1b44c475896e003",
+      "path": "benchmark/ontologies/pelican-bicycle.json",
+      "source_sha256": "db6ea54917d0794425b579a46a4203f25af24d0b1461e694ece5f825f1a1eacc",
+      "version": "0.1.0"
+    },
+    {
+      "export_sha256": "9dd8a7dd5d5328c23478dd06fc98d8c6226b2acadfeccba1ad6e4baa09e1bec3",
+      "path": "benchmark/ontologies/pelican.json",
+      "source_sha256": "c897cc075de3ce2a5aaf630fab34ed5aa05957dd71d69b8e662ddbe4300a5f7d",
+      "version": "0.2.0"
+    },
+    {
+      "export_sha256": "5d94944ca4da3b6f79d10618486f5cb688a8789a2e08d10c0f34adb12701c22c",
+      "path": "benchmark/ontologies/tuk-tuk.json",
+      "source_sha256": "3d1993e4bf6c1c479541a84d8f588e88aaa68d7cf38d75244a2827e3c4e71a43",
+      "version": "0.2.0"
+    }
+  ],
+  "status": "prepared-unsubmitted-target-review-required",
+  "target_availability_verified": false,
+  "target_media_type_verified": false,
+  "trace_cases": [
+    {
+      "status": 302,
+      "target": "https://github.com/edithatogo/pelican-bench",
+      "uri": "https://w3id.org/pelicanbench/"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology#"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal-mobile-interface"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal-mobile-interface/control-interface"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal-mobile-interface/interface"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal-mobile-interface/occupancy-interface"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal-mobile-interface/relation/drives"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal-mobile-interface/relation/operates"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal-mobile-interface/relation/passenger_in"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal-mobile-interface/relation/pilots"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal-mobile-interface/relation/pulls"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal-mobile-interface/relation/pushes"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal-mobile-interface/relation/rides_on"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal-mobile-interface/relation/tows"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal-mobile-interface/support-interface"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/animal"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/bird"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/capybara"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/cat"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/cephalopod"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/dog"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/elephant"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/emu"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/flamingo"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/heron"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/invertebrate"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/kangaroo"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/mammal"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/octopus"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/opossum"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/ostrich"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/pangolin"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/pelican"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/penguin"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/relation/has_part"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/relation/supports"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/stork"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/vertebrate"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:animal/waterbird"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:bicycle"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:bicycle/bicycle"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:bicycle/bicycle-frame"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:bicycle/crank"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:bicycle/fork"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:bicycle/front-wheel"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:bicycle/handlebar"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:bicycle/mobile-object"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:bicycle/pedal"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:bicycle/rear-wheel"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:bicycle/relation/connected_to"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:bicycle/relation/rotates_about"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:bicycle/saddle"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/aircraft"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/bicycle"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/cargo-bicycle"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/cycle"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/cycle-rickshaw"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/go-kart"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/kayak"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/mobile-object"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/motor-vehicle"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/non-living-object"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/relation/connected_to"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/relation/supports"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/scooter"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/skateboard"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/small-aircraft"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/tricycle"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/tuk-tuk"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/unicycle"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/watercraft"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/wheelchair"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:mobile-object/wheeled-object"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican-bicycle-scene"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican-bicycle-scene/bicycle-system"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican-bicycle-scene/pelican-rider"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican-bicycle-scene/relation/controls_handlebar"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican-bicycle-scene/relation/foot_on_pedal"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican-bicycle-scene/relation/rides_on"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican-bicycle-scene/riding-interface"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican-bicycle-scene/scene"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican/animal"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican/bird"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican/gular-pouch"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican/pelican"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican/pelican-bill"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican/pelican-body"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican/pelican-head"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican/pelican-leg"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican/pelican-wing"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican/relation/contacts"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican/relation/part_of"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:pelican/webbed-foot"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:tuk-tuk"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:tuk-tuk/driver-position"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:tuk-tuk/front-wheel"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:tuk-tuk/mobile-object"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:tuk-tuk/passenger-area"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:tuk-tuk/rear-wheel-pair"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:tuk-tuk/relation/controls"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:tuk-tuk/relation/inside"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:tuk-tuk/relation/supports"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:tuk-tuk/tuk-tuk"
+    },
+    {
+      "status": 303,
+      "target": "@REVIEWED_ONTOLOGY_DOCUMENT_URL@",
+      "uri": "https://w3id.org/pelicanbench/ontology/pb:tuk-tuk/tuk-tuk-cabin"
+    }
+  ],
+  "upstream_directory": "ids/pelicanbench",
+  "upstream_repository": "perma-id/w3id.org"
+}

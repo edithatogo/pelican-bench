@@ -1,0 +1,68 @@
+{
+  "acceptance_transfer": "conductor/acceptance-transfers.json",
+  "blocker": "Obtain independent source and rights review for raw and derived commentary, appoint a backup corpus custodian, complete the unchanged 100-document double-annotation protocol and retain human-reviewed held-out and normative idea mappings. URL enumeration, prompt coverage and synthetic extraction are engineering evidence only.",
+  "created_at": "2026-12-15T10:02:13Z",
+  "engineering_predecessor": {
+    "path": "conductor/archive/t04-simon-corpus-nlp-ner-and-idea-coverage",
+    "track_id": "T04"
+  },
+  "evidence": [
+    "src/pelicanbench/corpus.py",
+    "src/pelicanbench/empirical_nlp.py",
+    "src/pelicanbench/simon_corpus.py",
+    "data/fixtures/corpus.jsonl",
+    "data/derived/castillo-2026-prompt-corpus.jsonl",
+    "benchmark/evidence/snapshots/castillo-2026-empirical-nlp-report.json",
+    "benchmark/evidence/snapshots/castillo-2026-design-coverage.json",
+    "benchmark/evidence/snapshots/simon-corpus-operations.json",
+    "docs/empirical-basis.md",
+    "docs/simon-corpus-method.md",
+    "docs/simon-corpus-hardening.md",
+    "docs/simon-corpus-lifecycle.md",
+    "docs/simon-corpus-incident-runbook.md",
+    "docs/source-to-requirement-map.md",
+    "tests/integration/test_empirical_nlp_bridge.py",
+    "tests/integration/test_simon_corpus.py",
+    "tests/edge/test_simon_corpus_limits.py",
+    "tests/contract/test_simon_corpus_operations.py",
+    "src/pelicanbench/simon_archive.py",
+    "scripts/audit_simon_archive.py",
+    "data/sources/simon-archive-2026-12-15.json",
+    "data/derived/simon-archive-metadata-2026-12-15.jsonl",
+    "data/derived/simon-feed-metadata-2026-12-15.jsonl",
+    "tests/integration/test_simon_archive.py",
+    "docs/source-history-completion-2026-12-15.md",
+    "docs/requested-tracks-review-2026-12-15.md",
+    "benchmark/evidence/requested-track-review-2026-12-15/review.json",
+    "tests/edge/test_corpus_identity.py",
+    "tests/integration/test_corpus_identity_cli.py",
+    "benchmark/evidence/requested-track-followup-2026-12-15/t04-corpus-identity.json",
+    "benchmark/evidence/requested-track-followup-2026-12-15/archive-handoff-steward-decision.json",
+    "conductor/acceptance-transfers.json"
+  ],
+  "evidence_definition": "fixture-verified",
+  "evidence_level": "E2",
+  "github": {
+    "parent_issue": 226,
+    "phase_issues": {
+      "P0": 222,
+      "P1": 223,
+      "P2": 224,
+      "P3": 225
+    }
+  },
+  "phase_basis": "Original phase states retained as inherited engineering evidence; unfinished operational and scientific acceptance remains active.",
+  "phase_status": {
+    "P0": "complete",
+    "P1": "complete",
+    "P2": "complete",
+    "P3": "partial"
+  },
+  "score_compatibility": "none-until-normative-release",
+  "slug": "t24-commentary-permission-and-empirical-acceptance",
+  "status": "in_progress",
+  "title": "Commentary permission and empirical acceptance",
+  "track_id": "T24",
+  "type": "programme",
+  "updated_at": "2026-12-15T10:02:13Z"
+}

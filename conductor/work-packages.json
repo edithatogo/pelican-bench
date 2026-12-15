@@ -183,11 +183,16 @@
         "benchmark/evidence/track-completion-2026-12-15/t11-openenv-hosted-9d68ddf-receipt.json"
       ],
       "evidence_level": "E2",
-      "id": "T11-P2-W02",
+      "id": "T26-P2-W02",
       "phase": "P2",
       "status": "partial",
       "title": "Publish dataset, explorer and environment surfaces",
-      "track_id": "T11"
+      "track_id": "T26",
+      "transferred_from": {
+        "id": "T11-P2-W02",
+        "issue_number": 76,
+        "track_id": "T11"
+      }
     },
     {
       "acceptance_criteria": [
@@ -421,11 +426,16 @@
         "docs/steward-handoff-runbook.md"
       ],
       "evidence_level": "E0",
-      "id": "T11-P3-W01",
+      "id": "T26-P3-W01",
       "phase": "P3",
       "status": "blocked",
       "title": "Deploy the public calibration Space and private response dataset",
-      "track_id": "T11"
+      "track_id": "T26",
+      "transferred_from": {
+        "id": "T11-P3-W01",
+        "issue_number": 172,
+        "track_id": "T11"
+      }
     },
     {
       "acceptance_criteria": [
@@ -441,11 +451,16 @@
         "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-qualification.json"
       ],
       "evidence_level": "E2",
-      "id": "T18-P3-W01",
+      "id": "T27-P3-W01",
       "phase": "P3",
       "status": "partial",
       "title": "Co-design and audit accessibility of the public study interface",
-      "track_id": "T18"
+      "track_id": "T27",
+      "transferred_from": {
+        "id": "T18-P3-W01",
+        "issue_number": 173,
+        "track_id": "T18"
+      }
     },
     {
       "acceptance_criteria": [

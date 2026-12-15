@@ -1,0 +1,62 @@
+{
+  "acceptance_successor": {
+    "path": "conductor/tracks/t27-participant-and-accessibility-acceptance",
+    "track_id": "T27"
+  },
+  "acceptance_transfer": "conductor/acceptance-transfers.json",
+  "archive_scope": "steward-approved bounded engineering scope only",
+  "blocker": "Unchanged acceptance remains active in T27; engineering archival does not complete scientific or production gates.",
+  "created_at": "2026-08-01T00:00:00Z",
+  "evidence": [
+    "docs/accessibility-protocol.md",
+    "src/pelicanbench/human_eval.py",
+    "tests/test_human_eval_exchange.py",
+    "docs/human-evaluation-protocol.md",
+    "src/pelicanbench/human_reference.py",
+    "hf/human-calibration/reference_v2.py",
+    "tests/unit/test_human_reference.py",
+    "scripts/check_human_reference_browser.py",
+    "benchmark/evidence/track-completion-2026-12-15/t18-reference-browser-check.json",
+    "docs/human-interface-review-2026-12-15.md",
+    "src/pelicanbench/optional_runtime.py",
+    "hf/human-calibration/reference-v2-runtime",
+    "hf/human-calibration/requirements-reference-v2.txt",
+    "tests/unit/test_human_reference_runtime.py",
+    "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-qualification.json",
+    "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-audit.json",
+    "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-browser-check.json",
+    "docs/requested-tracks-review-2026-12-15.md",
+    "benchmark/evidence/requested-track-review-2026-12-15/review.json",
+    "hf/human-calibration/collection-v2",
+    "docs/human-collection-http-v2.md",
+    "benchmark/evidence/human-http-v2-2026-12-15/browser-replay.json",
+    "benchmark/evidence/requested-track-followup-2026-12-15/t11-t18-http-independent-review.json",
+    "benchmark/evidence/requested-track-followup-2026-12-15/archive-handoff-steward-decision.json",
+    "conductor/acceptance-transfers.json"
+  ],
+  "evidence_definition": "fixture-verified",
+  "evidence_level": "E2",
+  "github": {
+    "parent_issue": 122,
+    "phase_issues": {
+      "P0": 118,
+      "P1": 119,
+      "P2": 120,
+      "P3": 121
+    }
+  },
+  "phase_status": {
+    "P0": "complete",
+    "P1": "complete",
+    "P2": "complete",
+    "P3": "complete"
+  },
+  "receiving_verification": "pending-full-harness-and-protected-ci",
+  "score_compatibility": "none-until-normative-release",
+  "slug": "t18-accessibility-and-human-in-the-loop-creation",
+  "status": "complete",
+  "title": "Accessibility and human-in-the-loop creation \u2014 engineering scope",
+  "track_id": "T18",
+  "type": "programme",
+  "updated_at": "2026-12-15T10:02:13Z"
+}

@@ -1,0 +1,89 @@
+{
+  "compatibility": {
+    "canonical_fixture_count": 3,
+    "canonical_fixture_sha256": "sha256:bf9f559ef4fe467044f12adb0052730fde79fa233cc5f381cc5b786ebc9090e5",
+    "comparison_clock": "2026-12-15T10:00:00Z",
+    "legacy_full_output_equals_original_implementation": true,
+    "legacy_full_output_sha256": "sha256:2d83a23baaf8c2d7dd9e632691d779282dcc803988612047f7cbb0692aefda35",
+    "new_and_legacy_semantic_summaries_equal": true,
+    "normative_scorer_or_schema_change": false,
+    "original_annotation_ids": [
+      "ann:fixture-001",
+      "ann:fixture-002",
+      "ann:fixture-003"
+    ],
+    "original_idea_ids": [
+      "idea:54fe1907c72d",
+      "idea:7c56e17b7682",
+      "idea:c182ae03bb62"
+    ],
+    "rights_ledger_sha256": "sha256:db3e940c1939947315baabb406804fc1cb915ba14f270254ab3466127d1bf73f",
+    "source_or_rights_changes": false,
+    "source_registry_sha256": "sha256:2270abde106c3a5962f04947eb38f1d67472354456fb5e3a41d93ffd0024f793"
+  },
+  "defect": "Source-only annotation identifiers and category/relation-based idea identifiers merged distinct documents and revisions within the same source, even when record_id differed.",
+  "evidence_level": "E2",
+  "implementation": {
+    "digest": "full SHA-256",
+    "identity_fields": [
+      "source_id",
+      "record_id",
+      "text_hash",
+      "identity_basis",
+      "source_span",
+      "pipeline_version"
+    ],
+    "legacy_mapping": "Each new annotation carries the original pipeline version, annotation_id and idea_id; this mapping is explicitly many-to-one for previously colliding rows.",
+    "legacy_replay": "annotate_document(..., pipeline_version=\"0.1.0\") or analyse-corpus --pipeline-version 0.1.0",
+    "missing_record_id": "Explicit content:sha256 fallback; identity_basis source-and-text does not establish independent publication identity.",
+    "pipeline_version": "0.2.0",
+    "scope": "Document-level machine proposals only; no new empirical, semantic or human-validation claim."
+  },
+  "implementation_agent": "/root/remaining_t04_t05",
+  "input_hashes": {
+    "src/pelicanbench/cli.py": "sha256:057c26053f65c826b6acf93ca01578db3fe0780e6617c3dbcd2b0e9cca2dd0d5",
+    "src/pelicanbench/corpus.py": "sha256:619ff94f1bd770acb95ea1abc028c8735c06715e979010e143a68df23a83a796",
+    "tests/edge/test_corpus_identity.py": "sha256:7e45485ce4b924b2ad2f4115abfb951279bce3f9e6278763a83f6b0fd5db727b",
+    "tests/integration/test_corpus_identity_cli.py": "sha256:883645e2a13d930cd0f0fd23f725e01ff3da4984b5a15e210d044c529d8f0dbc"
+  },
+  "limitations": [
+    "The 0.1.0 replay intentionally retains its historical identity collisions and is unsuitable as the identity scheme for a new multi-document study.",
+    "A source plus exact text without a record_id cannot distinguish separate publications containing identical text.",
+    "Document-level source spans do not claim extraction of every independent atomic idea.",
+    "Full repository harness, independent receiving CI and final integration are separate from these focused checks.",
+    "T04 source permission, custodianship,100-document double annotation and held-out human-reviewed mapping remain unfulfilled."
+  ],
+  "receipt_payload_sha256": "sha256:48bec8622c1887b3f8795be02ef2867ed408eb4649113582a6956ac5442c38ea",
+  "recorded_at": "2026-12-15T09:42:00.129484+00:00",
+  "repository_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+  "schema_version": "corpus-identity-repair-v1",
+  "status": "implemented-focused-checks-passed-full-integration-pending",
+  "test_first": {
+    "before_implementation": {
+      "failed": 26,
+      "passed": 1,
+      "returncode": 1
+    },
+    "empty_input_regression_before_fix": {
+      "deselected": 1,
+      "failed": 1,
+      "passed": 1,
+      "returncode": 1
+    },
+    "fix": "Validate selected pipeline version at the CLI command boundary before reading or writing any rows.",
+    "initial_command": ".venv/bin/python -m pytest -q tests/edge/test_corpus_identity.py tests/integration/test_corpus_identity_cli.py",
+    "root_review_boundary": "An unsupported pipeline version was accepted by an empty CLI input because validation occurred only while iterating records."
+  },
+  "track": "T04",
+  "verification": {
+    "command": ".venv/bin/python -m pytest -q tests/edge/test_corpus_identity.py tests/integration/test_corpus_identity_cli.py tests/test_corpus_learning.py tests/test_validation_cli.py tests/integration/test_simon_corpus.py tests/integration/test_empirical_nlp_bridge.py",
+    "failed": 0,
+    "git_diff_check": "pass",
+    "passed": 47,
+    "returncode": 0,
+    "ruff_check": "pass",
+    "ruff_format": "pass",
+    "skipped": 0,
+    "ty_check": "pass"
+  }
+}

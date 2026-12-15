@@ -1,0 +1,16 @@
+{
+  "checked_on": "2026-12-15",
+  "current_track_archival_status": "T02,T03,T04,T05,T11,T18 remain active at the receiving revision",
+  "latest_pr": 211,
+  "latest_pr_merged_at": "2026-12-15T09:12:18Z",
+  "latest_pr_state": "closed",
+  "main": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+  "no_open_pr_in_recent_25": true,
+  "open_pr_collection_checked": true,
+  "open_pr_count": 0,
+  "preserved_workspace": "The prior staged checkout was left intact; follow-up uses an isolated clone with exact remote commit objects reconstructed and SHA-verified.",
+  "previous_fixes_received": true,
+  "releases": [],
+  "repository": "edithatogo/pelican-bench",
+  "tree": "4c45a95e34ec6da4c82e7caf73ad316f1f3581b9"
+}

@@ -9,6 +9,8 @@ recording a compatible rights decision.
 Candidate inventories may retain metadata without admitting their source. Actual
 files under ``data/candidates/`` require recorded redistribution permission and
 matching declared bytes; a candidate or release flag grants no exception.
+An ``exact-candidate-inventory`` decision additionally binds the source, bundle
+path and exact manifest bytes. It is not permission for other source content.
 """
 
 from __future__ import annotations
@@ -123,20 +125,78 @@ class SourceRightsReport:
     artifact_count: int = 0
 
 
-def _bounded_text(root: Path, path: Path, *, max_bytes: int, label: str) -> str:
+@dataclass(frozen=True, slots=True)
+class _CandidateInventoryScope:
+    source_id: str
+    manifest_path: str
+    manifest_sha256: str
+
+
+def _bounded_bytes(root: Path, path: Path, *, max_bytes: int, label: str) -> bytes:
     relative = path.relative_to(root)
     current = root
     for component in relative.parts:
         current /= component
         if current.is_symlink():
             raise ValueError(f"{label} must not contain a symbolic link: {current}")
-    size = path.stat().st_size
-    if size > max_bytes:
-        raise ValueError(f"{label} exceeds byte limit ({size} > {max_bytes})")
-    return path.read_text(encoding="utf-8")
+    with path.open("rb") as handle:
+        payload = handle.read(max_bytes + 1)
+    if len(payload) > max_bytes:
+        raise ValueError(f"{label} exceeds byte limit ({len(payload)} > {max_bytes})")
+    return payload
 
 
-def _ledger_decisions(project: Path, policy: RightsAuditPolicy) -> dict[str, str]:
+def _bounded_text(root: Path, path: Path, *, max_bytes: int, label: str) -> str:
+    return _bounded_bytes(root, path, max_bytes=max_bytes, label=label).decode("utf-8")
+
+
+def _candidate_scope(item: dict[str, object], source_id: str) -> _CandidateInventoryScope | None:
+    # In ledger 1.0.0, decision_receipt is reserved for the bounded candidate
+    # contract. Its presence must not let removal of the scope pair downgrade an
+    # accepted candidate decision into legacy source-wide permission.
+    if not {"scope", "candidate_inventory", "decision_receipt"} & item.keys():
+        return None  # Preserve the established unscoped ledger contract.
+    if "decision_receipt" in item:
+        receipt = item["decision_receipt"]
+        if (
+            not isinstance(receipt, str)
+            or len(receipt.encode("utf-8")) > 1024
+            or not receipt.endswith(".json")
+            or receipt.startswith("/")
+            or "\\" in receipt
+            or any(part in {"", ".", ".."} for part in receipt.split("/"))
+            or any(ord(char) < 32 or ord(char) == 127 for char in receipt)
+        ):
+            raise ValueError("candidate permission scope requires a confined JSON decision receipt")
+    raw_inventory = item.get("candidate_inventory")
+    if (
+        item.get("scope") != "exact-candidate-inventory"
+        or item.get("decision") != "redistributable"
+        or not isinstance(raw_inventory, dict)
+        or set(raw_inventory) != {"manifest_path", "manifest_sha256"}
+    ):
+        raise ValueError("candidate permission scope requires an exact inventory binding")
+    inventory = cast(dict[str, object], raw_inventory)
+    path, digest = inventory["manifest_path"], inventory["manifest_sha256"]
+    if (
+        not isinstance(path, str)
+        or len(path.encode("utf-8")) > 1024
+        or not path.startswith("data/candidates/")
+        or not path.endswith("/manifest.json")
+        or len(path.split("/")) < 4
+        or "\\" in path
+        or any(part in {"", ".", ".."} for part in path.split("/"))
+        or any(ord(char) < 32 or ord(char) == 127 for char in path)
+        or not isinstance(digest, str)
+        or re.fullmatch(r"sha256:[0-9a-f]{64}", digest) is None
+    ):
+        raise ValueError("candidate permission scope requires a confined manifest and SHA-256")
+    return _CandidateInventoryScope(source_id, path, digest)
+
+
+def _ledger_decisions(
+    project: Path, policy: RightsAuditPolicy
+) -> tuple[dict[str, str], dict[str, _CandidateInventoryScope]]:
     ledger_path = project / RIGHTS_LEDGER_PATH
     ledger: dict[str, object] = json.loads(
         _bounded_text(project, ledger_path, max_bytes=policy.max_ledger_bytes, label="ledger")
@@ -151,6 +211,8 @@ def _ledger_decisions(project: Path, policy: RightsAuditPolicy) -> dict[str, str
     if not isinstance(raw_decisions, list):
         raise ValueError(f"{RIGHTS_LEDGER_PATH} must contain a decisions list")
     decisions: dict[str, str] = {}
+    scopes: dict[str, _CandidateInventoryScope] = {}
+    scoped_paths: set[str] = set()
     decision_items = cast(list[object], raw_decisions)
     for raw_item in decision_items:
         if not isinstance(raw_item, dict):
@@ -166,8 +228,14 @@ def _ledger_decisions(project: Path, policy: RightsAuditPolicy) -> dict[str, str
             or decision not in RIGHTS_DECISIONS
         ):
             raise ValueError("rights decision requires a unique source_id and supported decision")
+        scope = _candidate_scope(item, value)
+        if scope is not None:
+            if scope.manifest_path in scoped_paths:
+                raise ValueError("candidate permission scope path must belong to one source")
+            scopes[value] = scope
+            scoped_paths.add(scope.manifest_path)
         decisions[value] = decision
-    return decisions
+    return decisions, scopes
 
 
 def _plain_bibliographic_text(value: object, byte_limit: int) -> bool:
@@ -362,22 +430,28 @@ def _candidate_scalar_metadata(record: dict[str, object], policy: RightsAuditPol
 
 
 def _candidate_byte_findings(
-    root: Path, policy: RightsAuditPolicy, decisions: dict[str, str]
+    root: Path,
+    policy: RightsAuditPolicy,
+    decisions: dict[str, str],
+    scopes: dict[str, _CandidateInventoryScope],
 ) -> tuple[list[SourceRightsFinding], int]:
     """A candidate directory is distributed by Git; its label grants no permission."""
     candidate_root = root / "data/candidates"
     for parent in (root / "data", candidate_root):
         if parent.is_symlink():
             raise ValueError("candidate source directories must not contain symbolic links")
-    if not candidate_root.exists():
+    if not candidate_root.exists() and not scopes:
         return [], 0
-    if not candidate_root.is_dir():
+    if candidate_root.exists() and not candidate_root.is_dir():
         raise ValueError("candidate inventory root must be a directory")
     paths = list(islice(candidate_root.rglob("*"), policy.max_records + 1))
     if len(paths) > policy.max_records:
         raise ValueError("candidate inventory exceeds record count limit")
     manifests: dict[Path, tuple[str, dict[str, dict[str, object]], bool]] = {}
     byte_files: list[Path] = []
+    findings: list[SourceRightsFinding] = []
+    scopes_by_path = {scope.manifest_path: scope for scope in scopes.values()}
+    observed_paths: set[str] = set()
     entry_count = 0
     for path in sorted(paths):
         if path.is_symlink():
@@ -389,9 +463,10 @@ def _candidate_byte_findings(
         if path.name != "manifest.json":
             byte_files.append(path)
             continue
-        payload: object = json.loads(
-            _bounded_text(root, path, max_bytes=policy.max_ledger_bytes, label="candidate manifest")
+        manifest_bytes = _bounded_bytes(
+            root, path, max_bytes=policy.max_ledger_bytes, label="candidate manifest"
         )
+        payload: object = json.loads(manifest_bytes.decode("utf-8"))
         if not isinstance(payload, dict):
             raise ValueError("candidate manifest must be a metadata object")
         manifest = cast(dict[str, object], payload)
@@ -405,6 +480,23 @@ def _candidate_byte_findings(
         ):
             raise ValueError("candidate manifest must contain only a bounded metadata inventory")
         _candidate_scalar_metadata(manifest, policy)
+        relative = path.relative_to(root).as_posix()
+        observed_paths.add(relative)
+        # Resolve both dimensions: relabelling an approved path to borrow another
+        # source's permission, or moving this source to a new path, must fail.
+        scope = scopes_by_path.get(relative) or scopes.get(source_id)
+        if scope is not None and (
+            scope.source_id != source_id
+            or scope.manifest_path != relative
+            or scope.manifest_sha256 != "sha256:" + hashlib.sha256(manifest_bytes).hexdigest()
+        ):
+            findings.append(
+                SourceRightsFinding(
+                    "error",
+                    "candidate-authorization-scope-mismatch",
+                    f"{relative} differs from its source's approved inventory scope",
+                )
+            )
         entry_count += len(cast(list[object], entries))
         if entry_count > policy.max_records:
             raise ValueError("candidate inventory exceeds aggregate record count limit")
@@ -432,7 +524,14 @@ def _candidate_byte_findings(
             declared,
             manifest.get("retention_status") == "metadata-only",
         )
-    findings: list[SourceRightsFinding] = []
+    for relative in sorted(set(scopes_by_path) - observed_paths):
+        findings.append(
+            SourceRightsFinding(
+                "error",
+                "candidate-authorization-scope-mismatch",
+                f"{relative} approved candidate inventory is missing",
+            )
+        )
     for path in byte_files:
         relative = path.relative_to(root).as_posix()
         source_id, declared, metadata_only = manifests.get(path.parent, ("", {}, False))
@@ -479,8 +578,8 @@ def audit_sourced_artifacts(
 ) -> SourceRightsReport:
     root = Path(project)
     selected_policy = policy or RightsAuditPolicy()
-    decisions = _ledger_decisions(root, selected_policy)
-    findings, record_count = _candidate_byte_findings(root, selected_policy, decisions)
+    decisions, scopes = _ledger_decisions(root, selected_policy)
+    findings, record_count = _candidate_byte_findings(root, selected_policy, decisions, scopes)
     for path in _data_artifacts(root):
         relative = path.relative_to(root).as_posix()
         content = _bounded_text(
@@ -520,12 +619,15 @@ def audit_sourced_artifacts(
                 )
                 continue
             if source_id in decisions:
-                if decisions[source_id] == "link-only-until-review" and not _metadata_only(record):
+                if (
+                    decisions[source_id] == "link-only-until-review" or source_id in scopes
+                ) and not _metadata_only(record):
                     findings.append(
                         SourceRightsFinding(
                             "error",
                             "rights-use-incompatible",
-                            f"{relative}:{line_number} link-only source contains non-bibliographic content",
+                            f"{relative}:{line_number} source permission does not cover this "
+                            "non-bibliographic content",
                         )
                     )
                 continue

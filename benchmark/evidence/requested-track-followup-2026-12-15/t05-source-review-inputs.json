@@ -1,0 +1,222 @@
+{
+  "schema_version": "candidate-source-review-inputs-v1",
+  "repository_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+  "reviewed_on": "2026-12-15",
+  "status": "proposed-not-accepted",
+  "source_id": "bbinwang-pelican-bicycle",
+  "verification_method": "Read immutable upstream tree metadata and the original LICENSE/README through the GitHub connector. Match path, Git blob identity and exact byte length to the existing candidate inventory; do not retrieve SVG bodies.",
+  "source_documents": [
+    {
+      "path": "LICENSE",
+      "revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+      "git_blob": "9c7cb5074fc8325b20e3f46c63c42b2bf896c0bf",
+      "url": "https://github.com/bbinwang/pelican-bicycle/blob/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/LICENSE",
+      "summary": "MIT licence; retain copyright and permission notices with copies or substantial portions. No warranty."
+    },
+    {
+      "path": "README.md",
+      "revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+      "git_blob": "8eb324851a2addebfadc62729076a6270536f451",
+      "url": "https://github.com/bbinwang/pelican-bicycle/blob/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/README.md",
+      "section": "License",
+      "summary": "The publisher explicitly applies MIT to the repository's SVG artwork and configuration files. Model attribution and output provenance remain publisher assertions."
+    }
+  ],
+  "trees": [
+    {
+      "revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6",
+      "truncated": false,
+      "files": [
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9c7cb5074fc8325b20e3f46c63c42b2bf896c0bf",
+          "size": 1065,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/9c7cb5074fc8325b20e3f46c63c42b2bf896c0bf"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a12a3b68408859abcc7bc55aeed9dc024986c03b",
+          "size": 6344,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/a12a3b68408859abcc7bc55aeed9dc024986c03b"
+        },
+        {
+          "path": "svgs/Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "82d2109629218de6151665174c2846c0cbd414eb",
+          "size": 2926,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/82d2109629218de6151665174c2846c0cbd414eb"
+        },
+        {
+          "path": "svgs/Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c90b3b4afe4ace30bcc58b0c4ce7bd5511079d81",
+          "size": 3120,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/c90b3b4afe4ace30bcc58b0c4ce7bd5511079d81"
+        },
+        {
+          "path": "svgs/Qwen3.6-27B-Q4KM.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c69db6fa32fa5e3dda4152bc76c426fadfd3b221",
+          "size": 7868,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/c69db6fa32fa5e3dda4152bc76c426fadfd3b221"
+        },
+        {
+          "path": "svgs/Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c457d1a662d28ca3912ce982768cf8dd74cdccfd",
+          "size": 7297,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/c457d1a662d28ca3912ce982768cf8dd74cdccfd"
+        }
+      ]
+    },
+    {
+      "revision": "b14acbb2ebe9d9be5f0dec3d35d8f4ae6fcaa432",
+      "truncated": false,
+      "files": [
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9c7cb5074fc8325b20e3f46c63c42b2bf896c0bf",
+          "size": 1065,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/9c7cb5074fc8325b20e3f46c63c42b2bf896c0bf"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "697a9ce59587719c973f6573513b07b11c16e8f1",
+          "size": 7323,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/697a9ce59587719c973f6573513b07b11c16e8f1"
+        },
+        {
+          "path": "svgs/Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "82d2109629218de6151665174c2846c0cbd414eb",
+          "size": 2926,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/82d2109629218de6151665174c2846c0cbd414eb"
+        },
+        {
+          "path": "svgs/Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c90b3b4afe4ace30bcc58b0c4ce7bd5511079d81",
+          "size": 3120,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/c90b3b4afe4ace30bcc58b0c4ce7bd5511079d81"
+        },
+        {
+          "path": "svgs/Qwen3.6-27B-Q4KM.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c69db6fa32fa5e3dda4152bc76c426fadfd3b221",
+          "size": 7868,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/c69db6fa32fa5e3dda4152bc76c426fadfd3b221"
+        },
+        {
+          "path": "svgs/Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c457d1a662d28ca3912ce982768cf8dd74cdccfd",
+          "size": 7297,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/c457d1a662d28ca3912ce982768cf8dd74cdccfd"
+        },
+        {
+          "path": "svgs/Qwen3.8-27B-UD-Q4_K_XL.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e5fad6e4c117df0e430e07e19003ecef58f04d36",
+          "size": 16465,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/e5fad6e4c117df0e430e07e19003ecef58f04d36"
+        }
+      ]
+    },
+    {
+      "revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+      "truncated": false,
+      "files": [
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9c7cb5074fc8325b20e3f46c63c42b2bf896c0bf",
+          "size": 1065,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/9c7cb5074fc8325b20e3f46c63c42b2bf896c0bf"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8eb324851a2addebfadc62729076a6270536f451",
+          "size": 8183,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/8eb324851a2addebfadc62729076a6270536f451"
+        },
+        {
+          "path": "svgs/Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "82d2109629218de6151665174c2846c0cbd414eb",
+          "size": 2926,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/82d2109629218de6151665174c2846c0cbd414eb"
+        },
+        {
+          "path": "svgs/Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c90b3b4afe4ace30bcc58b0c4ce7bd5511079d81",
+          "size": 3120,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/c90b3b4afe4ace30bcc58b0c4ce7bd5511079d81"
+        },
+        {
+          "path": "svgs/Qwen3.6-27B-Q4KM.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c69db6fa32fa5e3dda4152bc76c426fadfd3b221",
+          "size": 7868,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/c69db6fa32fa5e3dda4152bc76c426fadfd3b221"
+        },
+        {
+          "path": "svgs/Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c457d1a662d28ca3912ce982768cf8dd74cdccfd",
+          "size": 7297,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/c457d1a662d28ca3912ce982768cf8dd74cdccfd"
+        },
+        {
+          "path": "svgs/Qwen3.8-27B-UD-Q4_K_XL.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e5fad6e4c117df0e430e07e19003ecef58f04d36",
+          "size": 16465,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/e5fad6e4c117df0e430e07e19003ecef58f04d36"
+        },
+        {
+          "path": "svgs/Qwen4-35B-A3B-NVFP4-KVFP8.svg",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c94f0da6b493c1e3dd2560cfde2b5491a8b06b9d",
+          "size": 8183,
+          "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/blobs/c94f0da6b493c1e3dd2560cfde2b5491a8b06b9d"
+        }
+      ]
+    }
+  ],
+  "steward_decision": null,
+  "raw_svg_bytes_retrieved": false,
+  "raw_svg_bytes_added": false,
+  "limitations": [
+    "Independent panel receipt and human steward acceptance are not supplied by this input receipt.",
+    "Git blob IDs and lengths are checked against the current metadata inventory; its recorded SHA-256 values must also be rechecked against actual bytes if acquisition is authorized.",
+    "MIT scope does not establish authentic model revisions, generation dates, representative sampling, semantic correctness or temporal performance.",
+    "This bounded candidate review cannot close the Simon commentary permission or whole-track empirical gates."
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "base_commit": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+  "collection_authorized": false,
+  "decision": "pass for the bounded synthetic loopback engineering scope after three reproduced findings were fixed",
+  "evidence_level": "E2",
+  "files_reviewed": [
+    {
+      "bytes": 20763,
+      "path": "src/pelicanbench/human_collection_http_v2.py",
+      "sha256": "sha256:af93c12ef309d2491cbe903ef54109416460d63ad547833029fbe0d0acaaa4d3"
+    },
+    {
+      "bytes": 40858,
+      "path": "src/pelicanbench/human_collection_v2.py",
+      "sha256": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7"
+    },
+    {
+      "bytes": 4835,
+      "path": "hf/human-calibration/collection-v2/index.html",
+      "sha256": "sha256:c4d97a8980f2b02ee6bed1fe46d8dc8ae89e817c3b3beed83d5c9d95a30314dd"
+    },
+    {
+      "bytes": 11014,
+      "path": "hf/human-calibration/collection-v2/app.js",
+      "sha256": "sha256:0a42b652dc34d10a39cd3dfc9e4a8e10ab3d3202f3f3779f1841b8b16ab73356"
+    },
+    {
+      "bytes": 1482,
+      "path": "hf/human-calibration/collection-v2/style.css",
+      "sha256": "sha256:2a1fd3bcb7e1e23d9c15fc89f0b237d660528186eac1b1443c52d64317653b17"
+    },
+    {
+      "bytes": 25611,
+      "path": "tests/integration/test_human_collection_http_v2.py",
+      "sha256": "sha256:8859fcda824852b95ea34f6dd49746423e9505efd8c29ebcdeb9b8a6aac99cca"
+    },
+    {
+      "bytes": 37049,
+      "path": "tests/integration/test_human_collection_v2.py",
+      "sha256": "sha256:17719f521b2ebf93b765a653037ea37ddf46db27489584d9ecc5cb63db42f9c8"
+    },
+    {
+      "bytes": 15768,
+      "path": "scripts/qualify_human_collection_http_v2.py",
+      "sha256": "sha256:e71534032581346413ae47437b556c90b66a1a76f3315a92df6d4916f789db25"
+    },
+    {
+      "bytes": 9808,
+      "path": "scripts/check_human_collection_http_browser.py",
+      "sha256": "sha256:0aa6c0ffe731faf258c3c96ee310ba908c02992b17d35bb1a9951af86faa75ae"
+    }
+  ],
+  "findings": [
+    {
+      "finding": "A second cancellation while draining an unshielded thread future released the request permit before its running thread completed.",
+      "fix": "The shielded executor future owns the request permit after caller cancellation; its completion callback consumes its exception and releases the permit exactly when the service operation completes.",
+      "id": "HTTP-REVIEW-A-1",
+      "original_reproduction": {
+        "configured_capacity": 1,
+        "maximum_concurrent_service_threads": 2,
+        "method": "Two cancellation calls separated by event-loop turns, with service thread held by threading.Event and a second ASGI request."
+      },
+      "regression": "test_repeated_cancellation_cannot_release_a_running_service_thread",
+      "status": "fixed and independently verified"
+    },
+    {
+      "finding": "Losing the first consent response after durable acceptance stranded both issued capabilities because the invitation was already consumed and identical retry was denied.",
+      "fix": "A maximum-128-entry in-memory cache binds invitation hash, canonical exact consent body and a separate client-generated UUIDv4 nonce. It serializes the one acceptance, reserves capacity first, and redelivers the original grant for a fixed sixty seconds only while the underlying session validates.",
+      "id": "HTTP-REVIEW-A-2",
+      "independent_concurrency_check": {
+        "all_returned_same_grant": true,
+        "durable_consent_events_created": 1,
+        "identical_simultaneous_posts": 4
+      },
+      "limitations": "No grant is recovered from invitation alone, altered nonce/body, expired retry entry, invalid core session, withdrawal or adapter restart. An ordinary core assignments authorization may advance idle last_seen; cache TTL, absolute session expiry and withdrawal deadline do not extend. The UI states the short retry window and restart limitation.",
+      "original_reproduction": "Injected OSError from ASGI send after service consent committed; identical POST and GET consent were then denied.",
+      "regressions": [
+        "test_lost_consent_delivery_retries_exact_nonce_once_and_revokes_with_core",
+        "test_consent_delivery_capacity_precedes_consumption_and_ttl_never_extends",
+        "test_consent_delivery_cannot_survive_session_expiry_or_adapter_restart",
+        "test_concurrent_consent_retry_has_one_durable_transition"
+      ],
+      "status": "fixed and independently verified"
+    },
+    {
+      "finding": "A failure of the first assignment load after successful consent hid the only reload control inside the still-hidden assignment section.",
+      "fix": "The Reload available task control now belongs to the visible recovery section.",
+      "id": "HTTP-REVIEW-A-3",
+      "independent_browser_check": {
+        "assets": "actual checked-in HTML/JavaScript/CSS",
+        "assignment_requests": 2,
+        "browser": "Chromium 158.0.8127.0",
+        "reload_visible_after_failure": true,
+        "retry_completed_without_reconsent": true,
+        "script_CSP_preserved": true,
+        "service": "disposable synthetic HTTP endpoint; first assignments GET returns 503, second returns 200"
+      },
+      "original_reproduction": "Ran the then-current app.js against a synthetic DOM/fetch endpoint returning 503 on the first assignments request; the consent section hid, recovery showed, and the reload control remained inside the hidden assignment panel.",
+      "original_script_sha256": "sha256:45e09bd9d407ae7f7a1bd7475adbfd8055e2d9d3541dd7e52054ec0d0a2bc238",
+      "status": "fixed and independently verified"
+    }
+  ],
+  "native_assistive_technology_qualified": false,
+  "production_qualified": false,
+  "real_participants": 0,
+  "remaining_acceptance": [
+    "The engineering review does not establish real participant consent, collection approval, compensation decisions, a scientifically adequate sample, agreement or calibration.",
+    "Production/hosted deployment, identity and erasure operations, clean-consumer integration and owner acceptance remain governed by their unchanged track and successor requirements.",
+    "Keyboard and browser checks do not substitute for native screen-reader or other required assistive-technology review.",
+    "Full repository receiving harness and final archive integration are owned by the parent agent and are not claimed by this receipt."
+  ],
+  "review_id": "t11-t18-http-independent-review-a-2026-12-15",
+  "review_scope": [
+    "Capability and consent isolation; exact loopback origin and Host checks; CSRF, cookie, proxy and framing boundaries.",
+    "Request body/header/path bounds; finite JSON and bounded active workers; slow-body, cancellation and disconnected-delivery behavior.",
+    "Prompt-stage and owned-image disclosure; lack of credential cookies, browser persistence, remote requests or URL capabilities.",
+    "Consent grant delivery failures and exact nonce-bound retries, bounded memory, fixed retry deadline, core expiry and withdrawal.",
+    "Actual browser recovery after failed initial assignment load; explicit clear and delayed-response pagehide lifecycle."
+  ],
+  "reviewed_at_utc": "2026-12-15T09:55:27Z",
+  "reviewer": {
+    "agent_identity": "/root/remaining_t04_t05",
+    "authorship_conflict": false,
+    "human_reviewer": false,
+    "implementation_agent": "/root/remaining_t11_t18",
+    "independence_scope": "The reviewer did not author or modify the HTTP adapter, collection UI, service core, or their committed integration tests. The reviewer authored separate T04 corpus changes in this checkout.",
+    "type": "separate agent in the same orchestration session"
+  },
+  "schema_version": "pelicanbench.independent-engineering-review.v1",
+  "service_core_identical_to_base": true,
+  "synthetic_only": true,
+  "unresolved_concrete_findings": [],
+  "validation": [
+    {
+      "command": ".venv/bin/python -m pytest -q tests/integration/test_human_collection_http_v2.py tests/integration/test_human_collection_v2.py",
+      "duration_seconds": 1.85,
+      "exit_code": 0,
+      "kind": "reviewer-executed targeted suite",
+      "note": "Final rerun includes the author's additional concurrency, malformed-input and timeout boundary cases; an earlier reviewer run before those additions passed 77 tests.",
+      "result": "97 passed"
+    },
+    {
+      "browser": "Chromium 158.0.8127.0",
+      "delayed_grant_not_retained": true,
+      "explicit_forget_clears_displayed_codes": true,
+      "harness_note": "The first harness attempt imported expect from playwright instead of playwright/test and exited before assertions; corrected the harness import and reran successfully without modifying product code.",
+      "javascript_errors": 0,
+      "kind": "reviewer-executed browser lifecycle boundary",
+      "limits": "This deliberately exercises the actual pagehide handler; it is not evidence of browser back-forward-cache behavior, native assistive-technology behavior, real participant usability or production deployment.",
+      "method": "Loaded actual assets over a synthetic local HTTP endpoint with the adapter CSP preserved, held the first consent POST response, explicitly dispatched a persisted pagehide event in Chromium, and delivered the held grant. Then used normal controls for a new invitation, acceptance and Forget.",
+      "no_assignment_fetch_after_pagehide": true,
+      "no_cookie_or_web_storage": true,
+      "subsequent_invitation_and_acceptance_work": true
+    },
+    {
+      "bytes": 2061,
+      "kind": "author-generated browser receipt inspected, not relabeled as an independent rerun",
+      "native_assistive_technology_qualified": false,
+      "passed": true,
+      "path": "artifacts/human-http-browser-v2-nonce/browser-receipt.json",
+      "sha256": "sha256:812f52198d7eb7dfc73e89e8b79607e3e2cec6960f45b3fd36ab124d638dc33b",
+      "synthetic_stage_submissions": 9
+    }
+  ]
+}

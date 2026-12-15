@@ -1,0 +1,156 @@
+{
+  "archive_sha256": "12a494fa9d024f60bea42da1f45ddb4be350f4697ca0d48ccfa6c718a0165bdd",
+  "commit": "9495e8b1890f48632c52ed732bd0fbe73ac300dd",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.14.11"
+  },
+  "evidence_level": "E2",
+  "files": [
+    {
+      "bytes": 4127,
+      "git_blob": "0a68973fe60b8dd63343ce1f3a1d10e9a4a8f516",
+      "path": "benchmark/schemas/benchmark-task.schema.json",
+      "sha256": "33683027f0ae7914f2a00ec95ddd81e7de5b033d58029db0503ab63ee30e9d2d"
+    },
+    {
+      "bytes": 5103,
+      "git_blob": "23fa87d25a742d1e4fa187b212510b4a392fe376",
+      "path": "benchmark/schemas/ecosystem-registry.schema.json",
+      "sha256": "f42cf8201c0721447ff3c58631db1bfcf44e093464f1dd90b1d6a4750ef0881c"
+    },
+    {
+      "bytes": 1415,
+      "git_blob": "6991f4c3815a37a09bfdf935d5f26cdf8901fafd",
+      "path": "benchmark/schemas/evaluation-record.schema.json",
+      "sha256": "ace07f75fd15be8b8ec0b34de010d0d88c5b2af7782fd41f12d2334241df1fed"
+    },
+    {
+      "bytes": 2140,
+      "git_blob": "98d239b99c60bfa61832118e8f3f9fa8a898f9a2",
+      "path": "benchmark/schemas/historical-observation.schema.json",
+      "sha256": "d2cdeab809868996ade148a4e10de563d9048a2caddcef03659096a58690d3ff"
+    },
+    {
+      "bytes": 2958,
+      "git_blob": "bd978c6858dcdcbe4e93839d73b5a241c59e0d47",
+      "path": "benchmark/schemas/ontology-interoperability-profile.schema.json",
+      "sha256": "dad5d061637e0699714aafd6a658578356390566b4f6ccc80f813795cd51a421"
+    },
+    {
+      "bytes": 4105,
+      "git_blob": "105b9b156da049d1a28ca69811563d1312249155",
+      "path": "benchmark/schemas/pilot-execution-plan.schema.json",
+      "sha256": "07030f555d9e64a43e78c6296fa5176bb5c072791aef16059369c2f2d7d307e9"
+    },
+    {
+      "bytes": 1364,
+      "git_blob": "fae67bbe4488cb31c969e56cb658cabaeb435bd5",
+      "path": "benchmark/schemas/publication-bundle-manifest.schema.json",
+      "sha256": "87e5c34b84a3d1f74cfc95ae17f65bf48380161203ad82c2c6c3a7e234517f56"
+    },
+    {
+      "bytes": 2353,
+      "git_blob": "af24672e7419becff235da54ed996b8021f622be",
+      "path": "benchmark/schemas/publication-plan.schema.json",
+      "sha256": "7756341c6e25b4d8638f498f08b1b20729cf66370896107c8b443668e551b475"
+    },
+    {
+      "bytes": 3555,
+      "git_blob": "3b61fec84af032d81861c7d846327cd8225cf608",
+      "path": "benchmark/schemas/release-package-receipt.schema.json",
+      "sha256": "4349701def3eb7b660128a164aba9acc489c131ec5423d69e5014adfee969885"
+    },
+    {
+      "bytes": 3282,
+      "git_blob": "18a3e4bfea5f85d97d733703b97da3ecfb7cb1b3",
+      "path": "benchmark/schemas/repository-verification-receipt.schema.json",
+      "sha256": "cb57a0319087c0bd23db5242bf84636418b9e032f19872cd0d2aba313aa15e77"
+    },
+    {
+      "bytes": 3459,
+      "git_blob": "e4f67894b71ea4a23c6b3a53e1cd50525a5a37f3",
+      "path": "benchmark/schemas/run-manifest.schema.json",
+      "sha256": "fe63f75edc3f7b94bc73e8eeca8e43a6aace2c050e8cc411caca6cd83feff4b9"
+    },
+    {
+      "bytes": 2633,
+      "git_blob": "a036a155a8be126e652a740b87fde3ab854a8172",
+      "path": "benchmark/schemas/runtime-profile-registry.schema.json",
+      "sha256": "15675f193478c11119c8a7a7bcaecd08de07da3765b2592db490dd19ee21f428"
+    },
+    {
+      "bytes": 2894,
+      "git_blob": "d5a6aa26022786fd1fe5905e32839f2535ed7c87",
+      "path": "benchmark/schemas/scorecard.schema.json",
+      "sha256": "c84e702db096bfb10b8729dca6bbcbfb4c322ff438f4b6800572ddf415b72a9c"
+    },
+    {
+      "bytes": 2836,
+      "git_blob": "c2a47e866623776fc34075d598e2f0611a6a98bb",
+      "path": "benchmark/schemas/semantic-assessment.schema.json",
+      "sha256": "14aacf5d754af4d61f30faa9c9235d8c4fc331180ee00fbcc1bf4da1d5bbd0d5"
+    },
+    {
+      "bytes": 1610,
+      "git_blob": "b7dfb25cad413903aa9be26b61240cec5244e1d7",
+      "path": "benchmark/schemas/source-record.schema.json",
+      "sha256": "184c30165b153975a420c9dc88fef28338e11fc16e9e92f467dddda2e82e359c"
+    },
+    {
+      "bytes": 2637,
+      "git_blob": "566af2097c7087284821e3a19016ae368045481c",
+      "path": "benchmark/schemas/trial-record.schema.json",
+      "sha256": "77cd53c97294b0d5eae634e247df2538f13817bcd33539a1affa3cfe60cee60f"
+    },
+    {
+      "bytes": 43888,
+      "git_blob": "dcdfbc7600961a69d6aa9f8db4e172185265f133",
+      "path": "benchmark/tasks/public-anchor.jsonl",
+      "sha256": "4daa5cabb4550ed289975d05af01b7a92585d1714bb2bf3266dc0c9b73eec8de"
+    },
+    {
+      "bytes": 1402,
+      "git_blob": "6c043bb437e617838b7eb3393d5873a6da01a699",
+      "path": "data/fixtures/historical-observations.jsonl",
+      "sha256": "858683f52118db73da21eb4ca89edb80421c08463f6e81f9e419415090dc73b6"
+    },
+    {
+      "bytes": 2889,
+      "git_blob": "716c0a609b4e0181d8962f2df35cfa421ee4d8de",
+      "path": "docs/release-policy.md",
+      "sha256": "4a53a8eb2d5806ec4245d9d0bfe017384e8bd4974ecb70cb5d9ab54592f99f17"
+    }
+  ],
+  "independent_operator": false,
+  "limitations": [
+    "Fresh source archive from an existing tag; no previously published package receipt.",
+    "Fixture recovery only; no independent human operator or backup steward appointment.",
+    "All selected tagged schemas checked; retained task and historical fixtures replayed.",
+    "No historical code execution, release promotion, remote writes or normative changes."
+  ],
+  "published_release_package_recovered": false,
+  "schema_version": "contract-source-recovery-v1",
+  "script_sha256": "f53e879a62dd08ca814a6ff1fe94d2f746867f962c40cf5597e794d2ae921f04",
+  "status": "source-archive-fixture-verified",
+  "tag": "v0.6.0-alpha.1",
+  "tag_object": "cbfe1a592cace455ce8bc1520a44cfd84fd69b2e",
+  "tree": "ad38b8f45d2756dddd0f6b6e20ac34f03e5ff4af",
+  "validation": {
+    "fixtures": [
+      {
+        "accepted": 30,
+        "path": "benchmark/tasks/public-anchor.jsonl",
+        "rejected": 30,
+        "schema": "benchmark/schemas/benchmark-task.schema.json"
+      },
+      {
+        "accepted": 3,
+        "path": "data/fixtures/historical-observations.jsonl",
+        "rejected": 3,
+        "schema": "benchmark/schemas/historical-observation.schema.json"
+      }
+    ],
+    "schemas_validated": 16
+  }
+}

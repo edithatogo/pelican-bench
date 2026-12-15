@@ -910,3 +910,63 @@ explorer evidence while preserving the live endpoint gate.
 
 **Evidence:** `docs/requested-tracks-review-2026-12-15.md` and
 `benchmark/evidence/requested-track-review-2026-12-15/review.json`.
+
+## D052 — Receive engineering repairs and preserve acceptance in linked tracks
+
+**Date:** 15 December 2026. **Status:** steward-approved scope and source decisions;
+implementation and independent review complete, protected reception pending.
+
+Start from the verified receiving main for PR #211 and check open PRs before
+implementing further work. The six requested tracks still contained executable
+engineering gaps as well as requirements that need operational, expert or human
+evidence. Keep those requirements distinct and preserve their exact wording.
+
+T02 adds fresh Ubuntu/macOS recovery of the pinned historical source tag and an
+exact comparison against its immutable receipt. Local source recovery does not
+establish a hosted result, recovery of an actual published package, or an
+independent operator appointment. T03 prepares the unchanged ontology exports,
+resolver template and 108 local identifier traces without inventing a public
+target, namespace registration, server execution or expert review.
+
+T04 corrects document identity collisions with a versioned annotation pipeline.
+Version 0.2.0 binds source, record, exact text and source span; explicit 0.1.0
+replay retains historical outputs. Legacy identifiers may be many-to-one, and a
+content fallback does not establish a distinct publication. Empty inputs must
+not bypass version validation. Human-reviewed labels, source permission and the
+specified double-annotation study remain acceptance requirements.
+
+The steward separately accepted the exact six-SVG MIT source decision after two
+independent agent reviews. Retain only those immutable SVG bytes and their
+licence, with three fixity checks and attributed descriptive use. Bind permission
+to the source, manifest path and exact manifest bytes. A scoped decision cannot
+authorize a replacement inventory or unrelated corpus; removing its scope fields
+while retaining its receipt must fail closed. Existing unscoped historical
+decisions remain compatible. Preserve the earlier removal, analysis and panel
+receipts. The fresh analysis retains all six outcomes, including the unrendered
+animated rejection. Source permission does not prove model attribution, generation
+timing, empirical admission or temporal validity.
+
+T11/T18 add an opt-in loopback HTTP adapter and browser interface over the
+unchanged collection core. Independent review reproduced premature worker-slot
+release on repeated cancellation, lost consent-response recovery and a missing
+initial-load retry. Retain a worker slot until execution actually ends; require
+the original invitation, exact consent and a separate client nonce for bounded
+in-memory response retry; keep assignment reload available after consent. This
+does not provide durable crash recovery, public participant hosting or production
+identity and storage. Actual synthetic HTTP and Chromium observations qualify
+only their declared engineering scope.
+
+The steward approved archiving the completed engineering scopes of T02, T03,
+T04, T05, T11 and T18 after verification. Carry all unchanged outstanding
+requirements into T22–T27, respectively. Preserve byte-identical original specs,
+plans and metadata, all 22 incomplete plan tasks, conditional specification work
+and the three incomplete packages. Retain their E2 evidence and unchanged release
+blocker states and criteria. The strict archive validator remains in force.
+Close original engineering issues only after protected reception; active successor
+issues retain the unmet work, and superseded package issues do not claim completed
+acceptance.
+
+**Evidence:** `docs/requested-tracks-followup-2026-12-15.md`,
+`conductor/acceptance-transfers.json`, the approved decision receipts and independent
+reviews in `benchmark/evidence/requested-track-followup-2026-12-15/`, and
+`benchmark/evidence/human-http-v2-2026-12-15/`.

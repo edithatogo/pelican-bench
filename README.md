@@ -169,7 +169,7 @@ T15's live application and supplementary animation work remains partial.
 
 ## Conductor and agent workflow
 
-The repository pins the upstream Conductor plugin as a Git submodule at [`.agents/plugins/conductor`](.agents/plugins/conductor), keeps PelicanBench-specific callable adapters at [`.agents/skills`](.agents/skills), and stores the project context, specifications and plans under [`conductor/`](conductor/). Initialize the plugin with `git submodule update --init --recursive`. Every programme track is specified as one parent GitHub issue and four phase issues, with five cross-track release blockers. The deterministic manifest therefore defines 115 work items; authenticated synchronization creates and updates that hierarchy idempotently.
+The repository pins the upstream Conductor plugin as a Git submodule at [`.agents/plugins/conductor`](.agents/plugins/conductor), keeps PelicanBench-specific callable adapters at [`.agents/skills`](.agents/skills), and stores the project context, specifications and plans under [`conductor/`](conductor/). Initialize the plugin with `git submodule update --init --recursive`. Every programme track is specified as one parent GitHub issue and four phase issues, with five cross-track release blockers. The deterministic manifest defines 145 parent, phase and release-blocker work items (28 tracks, 112 phases and five blockers), with executable work packages nested separately. Authenticated synchronization creates and updates that hierarchy idempotently. Archived engineering scopes retain linked active acceptance tracks; their closure does not complete the original scientific, operational or production requirements.
 
 The development contract is:
 

@@ -1,0 +1,172 @@
+{
+  "acquisition_authorized": false,
+  "artifact_rows": [
+    {
+      "artifact_id": "bbinwang-pelican-bicycle:LICENSE",
+      "basis": "Publisher's explicit SVG-artwork MIT grant and pinned MIT notice support the stated copying/redistribution/descriptive use, subject to steward acceptance and byte recheck.",
+      "conditions": [
+        "No broader commentary redistribution."
+      ],
+      "content_sha256": "sha256:54736eadb1d9dc674796816bddd4911c1d54cac262ce8e1f1f03a41bc9a99eb8",
+      "effective": false,
+      "recommendation_only": true,
+      "review_decision": "retain-authorized"
+    },
+    {
+      "artifact_id": "bbinwang-pelican-bicycle:README.md",
+      "basis": "README body is outside the bounded SVG-artwork/configuration grant used for this request; retain its link and bibliographic metadata.",
+      "conditions": [
+        "No broader commentary redistribution."
+      ],
+      "content_sha256": "sha256:e9d95da113b6f29dc83f8caf09318428df33b726c04ccc03d7a665c85320df6b",
+      "effective": false,
+      "recommendation_only": true,
+      "review_decision": "defer-link-only"
+    },
+    {
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+      "basis": "Publisher's explicit SVG-artwork MIT grant and pinned MIT notice support the stated copying/redistribution/descriptive use, subject to steward acceptance and byte recheck.",
+      "conditions": [
+        "Preserve copyright and MIT permission notice.",
+        "Do not claim authentic generation/model provenance or benchmark release eligibility.",
+        "Keep animated input in rejection inventory; static evaluator must refuse it."
+      ],
+      "content_sha256": "sha256:c55dcfab90cf81f2644e659e8927bacdae1250132688ebd09103bc4e1984b041",
+      "effective": false,
+      "recommendation_only": true,
+      "review_decision": "retain-authorized"
+    },
+    {
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+      "basis": "Publisher's explicit SVG-artwork MIT grant and pinned MIT notice support the stated copying/redistribution/descriptive use, subject to steward acceptance and byte recheck.",
+      "conditions": [
+        "Preserve copyright and MIT permission notice.",
+        "Do not claim authentic generation/model provenance or benchmark release eligibility.",
+        "Keep animated input in rejection inventory; static evaluator must refuse it."
+      ],
+      "content_sha256": "sha256:ca08fa51d5132238d6e714f5f0880ca9747cfc5598c8090519aee402fb3be5fd",
+      "effective": false,
+      "recommendation_only": true,
+      "review_decision": "retain-authorized"
+    },
+    {
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen3.6-27B-Q4KM.svg",
+      "basis": "Publisher's explicit SVG-artwork MIT grant and pinned MIT notice support the stated copying/redistribution/descriptive use, subject to steward acceptance and byte recheck.",
+      "conditions": [
+        "Preserve copyright and MIT permission notice.",
+        "Do not claim authentic generation/model provenance or benchmark release eligibility.",
+        "Keep animated input in rejection inventory; static evaluator must refuse it."
+      ],
+      "content_sha256": "sha256:0174b2b40b0d7ed2fbbac13a63e97847dcb9338d15895644a3fdca2a14f8709b",
+      "effective": false,
+      "recommendation_only": true,
+      "review_decision": "retain-authorized"
+    },
+    {
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+      "basis": "Publisher's explicit SVG-artwork MIT grant and pinned MIT notice support the stated copying/redistribution/descriptive use, subject to steward acceptance and byte recheck.",
+      "conditions": [
+        "Preserve copyright and MIT permission notice.",
+        "Do not claim authentic generation/model provenance or benchmark release eligibility.",
+        "Keep animated input in rejection inventory; static evaluator must refuse it."
+      ],
+      "content_sha256": "sha256:48344c2beafb759371b368bae698e95792da1bfed9c760fc564d49e190c58434",
+      "effective": false,
+      "recommendation_only": true,
+      "review_decision": "retain-authorized"
+    },
+    {
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen3.8-27B-UD-Q4_K_XL.svg",
+      "basis": "Publisher's explicit SVG-artwork MIT grant and pinned MIT notice support the stated copying/redistribution/descriptive use, subject to steward acceptance and byte recheck.",
+      "conditions": [
+        "Preserve copyright and MIT permission notice.",
+        "Do not claim authentic generation/model provenance or benchmark release eligibility.",
+        "Keep animated input in rejection inventory; static evaluator must refuse it."
+      ],
+      "content_sha256": "sha256:e48736b21f0ed11c044e2ca06937a3d0dce5b0ddc4118283adc69216638b8f59",
+      "effective": false,
+      "recommendation_only": true,
+      "review_decision": "retain-authorized"
+    },
+    {
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen4-35B-A3B-NVFP4-KVFP8.svg",
+      "basis": "Publisher's explicit SVG-artwork MIT grant and pinned MIT notice support the stated copying/redistribution/descriptive use, subject to steward acceptance and byte recheck.",
+      "conditions": [
+        "Preserve copyright and MIT permission notice.",
+        "Do not claim authentic generation/model provenance or benchmark release eligibility.",
+        "Keep animated input in rejection inventory; static evaluator must refuse it."
+      ],
+      "content_sha256": "sha256:0639fbe26698f9ca41a518629074b61b755bd1359b70c5f217193ff490703780",
+      "effective": false,
+      "recommendation_only": true,
+      "review_decision": "retain-authorized"
+    }
+  ],
+  "conditions": [
+    "Record steward acceptance of the exact packet hash before adding source bytes or a new registry/ledger disposition.",
+    "Recompute each SVG SHA-256 on acquisition and compare it to the exact reviewed inventory before retention.",
+    "Preserve the upstream copyright and MIT permission notice with all six SVGs.",
+    "Keep the animated Qwen3.8 SVG outside the static evaluator; its retained rejection is part of the limited diagnostic scope.",
+    "Do not infer authentic model identity, model revision, run settings, generation date or sampling representativeness from filenames, README descriptions or Git publication timestamps.",
+    "No semantic calibration, empirical temporal validation, human study evidence or scientific release approval is established.",
+    "No permission for Simon Willison commentary/images or broader source use is established."
+  ],
+  "coverage_limit": "Eight rows cover this explicitly incremental candidate packet. The source is not yet admitted in the unchanged source registry/rights ledger; this receipt cannot close RB-05, T04 or T05 P3.",
+  "decision": "Recommend steward acceptance of copying and public redistribution of the six exact pinned SVGs plus their MIT notice, only for attributed bounded descriptive analysis. Retain README as link/metadata-only.",
+  "evidence_chain": [
+    {
+      "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-panel-b-source-readback.json",
+      "sha256": "sha256:8d1ded8e5d355d0c01e72bb9908bfaa4d1a515e94cfcd7a65fe9a54b7a1c691b"
+    },
+    {
+      "path": "data/sources/source-registry.json",
+      "sha256": "sha256:2270abde106c3a5962f04947eb38f1d67472354456fb5e3a41d93ffd0024f793",
+      "size_bytes": 1871
+    },
+    {
+      "path": "data/sources/rights-ledger.json",
+      "sha256": "sha256:db3e940c1939947315baabb406804fc1cb915ba14f270254ab3466127d1bf73f",
+      "size_bytes": 1923
+    },
+    {
+      "path": "data/candidates/licensed-history/manifest.json",
+      "sha256": "sha256:6a1561675f0165739cb5ca2b9dcfd30cf15a478f30b324361f12655cea622b05",
+      "size_bytes": 5615
+    },
+    {
+      "path": "benchmark/evidence/source-history-2026-12-15/candidate-history-analysis.json",
+      "sha256": "sha256:61a27f6cfe0dc42f66bf1195123643785dc184a89a74b8320810ff3bc4e76d32",
+      "size_bytes": 23197
+    },
+    {
+      "path": "docs/independent-rights-review-packet.md",
+      "sha256": "sha256:024c39ec67a9efb78d9b107b9b24a1b0f306d333bc1d210c114ba2560cc18be5",
+      "size_bytes": 6991
+    },
+    {
+      "path": "docs/source-rights-incident-runbook.md",
+      "sha256": "sha256:9756193301279d205ea63edcd3256364c94e4c9a5aa419841aa34035230d9ab8",
+      "size_bytes": 2142
+    }
+  ],
+  "packet_id": "t05-mit-candidates-2026-12-15",
+  "packet_sha256": "sha256:c06ecc22e4fe37884a82482f2592d3a9f546f6e03aece2785a730047fb696840",
+  "release_eligible": false,
+  "repository_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+  "review_id": "t05-mit-candidates-panel-b-2026-12-15",
+  "reviewer": {
+    "agent_id": "/root/remaining_t02_t03",
+    "completed_at": "2026-12-15T09:45:51Z",
+    "conflict_declaration": "none",
+    "conflict_details": null,
+    "independence_basis": "Separate subagent evidence chain; did not prepare the T05 packet, and did not read or rely on panel A. Independently reread the upstream licence, README licence section and exact revision trees.",
+    "role": "independent-rights-review-agent",
+    "scope_limit": "Same project and shared checkout; this is a separate agent review, not an independent human or external legal review.",
+    "started_at": "2026-12-15T09:44:48Z"
+  },
+  "reviewer_statement_sha256": "sha256:b8faf4294f991df634016880554f0c9029458d1dc9afa8e3bfa586d704b11efe",
+  "rights_source_registries_changed": false,
+  "schema_version": "independent-candidate-rights-review-v1",
+  "status": "recommendation-awaiting-steward-decision",
+  "steward_decision": null
+}

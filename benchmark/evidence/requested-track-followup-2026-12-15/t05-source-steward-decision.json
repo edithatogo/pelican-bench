@@ -1,0 +1,238 @@
+{
+  "actual_byte_verification": {
+    "acquisition_after_owner_approval": true,
+    "byte_length_matches": 7,
+    "files": 7,
+    "git_blob_matches": 7,
+    "immutable_revisions_only": true,
+    "readme_body_retained": false,
+    "sha256_matches": 7,
+    "svgs": 6,
+    "tool": "mcp__codex_apps__github_fetch_file"
+  },
+  "authorization_channel": "explicit owner response to the source-decision question in this task, relayed by /root",
+  "authorized_files": [
+    {
+      "actual_bytes_verified": true,
+      "connector_blob_matches": true,
+      "local_path": "data/candidates/licensed-history/LICENSE",
+      "locator": "https://github.com/bbinwang/pelican-bicycle/blob/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/LICENSE",
+      "sha256": "sha256:54736eadb1d9dc674796816bddd4911c1d54cac262ce8e1f1f03a41bc9a99eb8",
+      "size_bytes": 1065,
+      "upstream_git_blob": "9c7cb5074fc8325b20e3f46c63c42b2bf896c0bf",
+      "upstream_path": "LICENSE",
+      "upstream_revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61"
+    },
+    {
+      "actual_bytes_verified": true,
+      "connector_blob_matches": true,
+      "local_path": "data/candidates/licensed-history/Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+      "locator": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/svgs/Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+      "sha256": "sha256:c55dcfab90cf81f2644e659e8927bacdae1250132688ebd09103bc4e1984b041",
+      "size_bytes": 2926,
+      "upstream_git_blob": "82d2109629218de6151665174c2846c0cbd414eb",
+      "upstream_path": "svgs/Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+      "upstream_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6"
+    },
+    {
+      "actual_bytes_verified": true,
+      "connector_blob_matches": true,
+      "local_path": "data/candidates/licensed-history/Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+      "locator": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/svgs/Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+      "sha256": "sha256:ca08fa51d5132238d6e714f5f0880ca9747cfc5598c8090519aee402fb3be5fd",
+      "size_bytes": 3120,
+      "upstream_git_blob": "c90b3b4afe4ace30bcc58b0c4ce7bd5511079d81",
+      "upstream_path": "svgs/Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+      "upstream_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6"
+    },
+    {
+      "actual_bytes_verified": true,
+      "connector_blob_matches": true,
+      "local_path": "data/candidates/licensed-history/Qwen3.6-27B-Q4KM.svg",
+      "locator": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/svgs/Qwen3.6-27B-Q4KM.svg",
+      "sha256": "sha256:0174b2b40b0d7ed2fbbac13a63e97847dcb9338d15895644a3fdca2a14f8709b",
+      "size_bytes": 7868,
+      "upstream_git_blob": "c69db6fa32fa5e3dda4152bc76c426fadfd3b221",
+      "upstream_path": "svgs/Qwen3.6-27B-Q4KM.svg",
+      "upstream_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6"
+    },
+    {
+      "actual_bytes_verified": true,
+      "connector_blob_matches": true,
+      "local_path": "data/candidates/licensed-history/Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+      "locator": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/svgs/Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+      "sha256": "sha256:48344c2beafb759371b368bae698e95792da1bfed9c760fc564d49e190c58434",
+      "size_bytes": 7297,
+      "upstream_git_blob": "c457d1a662d28ca3912ce982768cf8dd74cdccfd",
+      "upstream_path": "svgs/Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+      "upstream_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6"
+    },
+    {
+      "actual_bytes_verified": true,
+      "connector_blob_matches": true,
+      "local_path": "data/candidates/licensed-history/Qwen3.8-27B-UD-Q4_K_XL.svg",
+      "locator": "https://github.com/bbinwang/pelican-bicycle/blob/b14acbb2ebe9d9be5f0dec3d35d8f4ae6fcaa432/svgs/Qwen3.8-27B-UD-Q4_K_XL.svg",
+      "sha256": "sha256:e48736b21f0ed11c044e2ca06937a3d0dce5b0ddc4118283adc69216638b8f59",
+      "size_bytes": 16465,
+      "upstream_git_blob": "e5fad6e4c117df0e430e07e19003ecef58f04d36",
+      "upstream_path": "svgs/Qwen3.8-27B-UD-Q4_K_XL.svg",
+      "upstream_revision": "b14acbb2ebe9d9be5f0dec3d35d8f4ae6fcaa432"
+    },
+    {
+      "actual_bytes_verified": true,
+      "connector_blob_matches": true,
+      "local_path": "data/candidates/licensed-history/Qwen4-35B-A3B-NVFP4-KVFP8.svg",
+      "locator": "https://github.com/bbinwang/pelican-bicycle/blob/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/svgs/Qwen4-35B-A3B-NVFP4-KVFP8.svg",
+      "sha256": "sha256:0639fbe26698f9ca41a518629074b61b755bd1359b70c5f217193ff490703780",
+      "size_bytes": 8183,
+      "upstream_git_blob": "c94f0da6b493c1e3dd2560cfde2b5491a8b06b9d",
+      "upstream_path": "svgs/Qwen4-35B-A3B-NVFP4-KVFP8.svg",
+      "upstream_revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61"
+    }
+  ],
+  "authorized_metadata_after": [
+    {
+      "path": "data/sources/source-registry.json",
+      "sha256": "sha256:cd64b01d908021cead56425339603320777f0113077a0e7d9e04f666bf670067",
+      "size_bytes": 3023
+    },
+    {
+      "path": "data/sources/rights-ledger.json",
+      "sha256": "sha256:b18303304ff8711204725845c5ccc66087e2d0a838a451337728b8d1524d49ee",
+      "size_bytes": 3019
+    },
+    {
+      "path": "data/candidates/licensed-history/manifest.json",
+      "sha256": "sha256:eb3d19c127387f2b022d94d58d5e8174f766e72b68437e649b7c21c4053790f9",
+      "size_bytes": 5794
+    }
+  ],
+  "authorized_uses": [
+    "copy the six exact inventory-bound SVGs and accompanying MIT notice",
+    "public redistribution of those exact bytes with the MIT notice",
+    "attributed descriptive analysis of those exact artifacts",
+    "README link and bibliographic metadata only"
+  ],
+  "candidate_inventory": {
+    "manifest_path": "data/candidates/licensed-history/manifest.json",
+    "manifest_sha256": "sha256:eb3d19c127387f2b022d94d58d5e8174f766e72b68437e649b7c21c4053790f9"
+  },
+  "decision_authority": "benchmark-steward (repository owner, single human developer)",
+  "decision_id": "t05-exact-six-source-admission-2026-12-15",
+  "empirical_admission_status": "pending-independent-review",
+  "empirical_release_claim_permitted": false,
+  "frozen_evidence_unchanged": [
+    {
+      "path": "docs/rights-review-packet-t01-2026-08-19.md",
+      "sha256": "sha256:793fe505dc46011ddad1e8d1cff89d124cd19db7cd62bb6b01a4dd58b3b63045",
+      "size_bytes": 16125
+    },
+    {
+      "path": "benchmark/evidence/source-history-2026-12-15/candidate-history-analysis.json",
+      "sha256": "sha256:61a27f6cfe0dc42f66bf1195123643785dc184a89a74b8320810ff3bc4e76d32",
+      "size_bytes": 23197
+    },
+    {
+      "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-rights-review-packet.json",
+      "sha256": "sha256:c06ecc22e4fe37884a82482f2592d3a9f546f6e03aece2785a730047fb696840",
+      "size_bytes": 13060
+    },
+    {
+      "path": "docs/t05-candidate-rights-decision-2026-12-15.md",
+      "sha256": "sha256:4f8a2bc99384f152472a317d933b6733a1b0677905c154966da422a4de921a6d",
+      "size_bytes": 3283
+    },
+    {
+      "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-rights-panel-review-a.json",
+      "sha256": "sha256:ca2305bda80d076d331ea386f5a666f4d070ecb3815050e9ad4c8c88a68e0f49",
+      "size_bytes": 13641
+    },
+    {
+      "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-rights-panel-review-b.json",
+      "sha256": "sha256:1684af16833ebc33377917b8ce35105956186ca3ae6e155d4d7b6c67e4e3b70c",
+      "size_bytes": 9614
+    }
+  ],
+  "implementation_disclosure": "Panel B reviewed the original source evidence before this approval. That reviewer then implemented the authorized admission; the admission implementation is separately reviewed by /root. Agent review is not a new human empirical or legal adjudication.",
+  "independent_panel_receipts": [
+    {
+      "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-rights-panel-review-a.json",
+      "sha256": "sha256:ca2305bda80d076d331ea386f5a666f4d070ecb3815050e9ad4c8c88a68e0f49",
+      "size_bytes": 13641
+    },
+    {
+      "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-rights-panel-review-b.json",
+      "sha256": "sha256:1684af16833ebc33377917b8ce35105956186ca3ae6e155d4d7b6c67e4e3b70c",
+      "size_bytes": 9614
+    }
+  ],
+  "linked_only": [
+    {
+      "byte_length": 8183,
+      "local_path": null,
+      "publication_commit_time": null,
+      "sha256": "sha256:e9d95da113b6f29dc83f8caf09318428df33b726c04ccc03d7a665c85320df6b",
+      "upstream_git_blob": "8eb324851a2addebfadc62729076a6270536f451",
+      "upstream_path": "README.md",
+      "upstream_revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+      "url": "https://github.com/bbinwang/pelican-bicycle/blob/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/README.md"
+    }
+  ],
+  "metadata_before": [
+    {
+      "path": "data/sources/source-registry.json",
+      "sha256": "sha256:2270abde106c3a5962f04947eb38f1d67472354456fb5e3a41d93ffd0024f793",
+      "size_bytes": 1871
+    },
+    {
+      "path": "data/sources/rights-ledger.json",
+      "sha256": "sha256:db3e940c1939947315baabb406804fc1cb915ba14f270254ab3466127d1bf73f",
+      "size_bytes": 1923
+    },
+    {
+      "path": "data/candidates/licensed-history/manifest.json",
+      "sha256": "sha256:6a1561675f0165739cb5ca2b9dcfd30cf15a478f30b324361f12655cea622b05",
+      "size_bytes": 5615
+    }
+  ],
+  "owner_question": "Do you accept the prepared T05 source decision: copy and publicly redistribute the six exact MIT-licensed SVGs from bbinwang/pelican-bicycle, with their MIT notice, in pelican-bench for attributed descriptive analysis? The packet identifies each immutable revision and hash; README stays link-only, the animated SVG remains a static-profile rejection, and scientific validation remains open. The source-rights incident runbook reserves this final decision to you after independent agent review.",
+  "owner_response": "Accept this exact six-artifact source decision (recommended)",
+  "prior_acceptance": {
+    "accepted_input_hashes": {
+      "data/derived/castillo-2026-prompt-corpus.jsonl": "sha256:58827ed65540e4bb828d5d72525fd2b2cae9a605c606f9a9224cd46036610d33",
+      "data/fixtures/corpus.jsonl": "sha256:bf9f559ef4fe467044f12adb0052730fde79fa233cc5f381cc5b786ebc9090e5",
+      "data/fixtures/historical-observations.jsonl": "sha256:858683f52118db73da21eb4ca89edb80421c08463f6e81f9e419415090dc73b6",
+      "data/sources/rights-ledger.json": "sha256:db3e940c1939947315baabb406804fc1cb915ba14f270254ab3466127d1bf73f",
+      "data/sources/source-registry.json": "sha256:2270abde106c3a5962f04947eb38f1d67472354456fb5e3a41d93ffd0024f793"
+    },
+    "effect": "The earlier accepted four-source/six-decision/five-input scope remains a historical accepted record. This decision appends one source and one bounded decision; it does not retroactively admit the original acquisition or relabel old reports. The three original fixture/derived inputs remain byte-identical.",
+    "packet": {
+      "path": "docs/rights-review-packet-t01-2026-08-19.md",
+      "sha256": "sha256:793fe505dc46011ddad1e8d1cff89d124cd19db7cd62bb6b01a4dd58b3b63045",
+      "size_bytes": 16125
+    },
+    "packet_id": "rights-review-t01-2026-08-19-1787128203",
+    "preserved_at_repository_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9"
+  },
+  "recorded_at": "2026-12-15T09:55:23Z",
+  "recorded_by": "/root/remaining_t02_t03",
+  "release_eligible": false,
+  "remaining_limits": [
+    "Qwen3.8-27B-UD-Q4_K_XL.svg remains a rejection in the static diagnostic denominator.",
+    "Publication dates are not generation dates; publisher model labels are not authenticated executions.",
+    "No model revision, run provenance, representative sample, semantic calibration or empirical temporal validation is supplied.",
+    "No Simon Willison commentary/image permission or broader upstream repository permission is granted.",
+    "No release blocker, evidence level or scientific acceptance is promoted by this source decision.",
+    "Further inventory changes require a new bounded steward decision; removing scope fields is a permission change, not a metadata migration."
+  ],
+  "reviewed_packet": {
+    "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-rights-review-packet.json",
+    "sha256": "sha256:c06ecc22e4fe37884a82482f2592d3a9f546f6e03aece2785a730047fb696840",
+    "size_bytes": 13060
+  },
+  "schema_version": "1.0.0",
+  "scope": "exact-candidate-inventory",
+  "source_id": "bbinwang-pelican-bicycle",
+  "status": "accepted-bounded-source-rights",
+  "time_basis": "UTC tool observation after the owner response; not an asserted message timestamp"
+}
