@@ -80,6 +80,127 @@ def readiness_opener() -> urllib.request.OpenerDirector:
     return urllib.request.build_opener(urllib.request.ProxyHandler({}), NoReadinessRedirect())
 
 
+def wait_for_readiness(
+    report: dict[str, Any],
+    *,
+    maximum_seconds: float = 300,
+    clock: Callable[[], float] = time.monotonic,
+    pause: Callable[[float], None] = time.sleep,
+) -> None:
+    """Retain bounded observations while requiring the original fixed-origin HTTP 200."""
+    observed: dict[str, Any] = {
+        "url": "http://127.0.0.1:9001/readyz",
+        "maximum_seconds": maximum_seconds,
+        "proxy_policy": "disabled",
+        "redirect_policy": "reject",
+        "proxy_environment_present": [
+            name
+            for name in (
+                "HTTP_PROXY",
+                "http_proxy",
+                "HTTPS_PROXY",
+                "https_proxy",
+                "ALL_PROXY",
+                "all_proxy",
+            )
+            if os.environ.get(name)
+        ],
+        "attempts": 0,
+        "observations": [],
+        "ready": False,
+    }
+    report["readiness"] = observed
+    opener = readiness_opener()
+    started = clock()
+    while True:
+        observed["attempts"] += 1
+        item: dict[str, Any] = {
+            "attempt": observed["attempts"],
+            "elapsed_seconds": round(clock() - started, 3),
+        }
+        try:
+            with opener.open("http://127.0.0.1:9001/readyz", timeout=3) as ready:
+                item["http_status"] = ready.status
+                observed["ready"] = ready.status == 200
+        except urllib.error.HTTPError as error:
+            item["http_status"] = error.code
+            item["error_type"] = type(error).__name__
+            item["redirect_location_present"] = bool(
+                error.headers and error.headers.get("Location")
+            )
+            error.close()
+        except (OSError, urllib.error.URLError) as error:
+            # Never retain arbitrary exception bodies or proxy/credential values.
+            reason = getattr(error, "reason", error)
+            item["error_type"] = type(error).__name__
+            item["reason_type"] = type(reason).__name__
+            if isinstance(getattr(reason, "errno", None), int):
+                item["errno"] = reason.errno
+        observed["observations"].append(item)
+        del observed["observations"][:-12]
+        if observed["ready"]:
+            return
+        if clock() - started >= maximum_seconds:
+            raise TimeoutError(f"Penpot did not become ready within {maximum_seconds:g} seconds")
+        pause(2)
+
+
+def collect_readiness_diagnostics(
+    report: dict[str, Any],
+    compose: list[str],
+    *,
+    save_text: Callable[[str, str], None],
+) -> None:
+    """Observe the failed boundary without changing readiness, networking or deployment."""
+    records: list[dict[str, Any]] = []
+    report["readiness_diagnostics"] = records
+    curl = [
+        *compose,
+        "exec",
+        "-T",
+        "penpot-frontend",
+        "curl",
+        "--disable",
+        "--silent",
+        "--show-error",
+        "--connect-timeout",
+        "2",
+        "--max-time",
+        "3",
+        "--max-filesize",
+        "1024",
+        "--noproxy",
+        "*",
+        "--proxy",
+        "",
+        "--proto",
+        "=http",
+        "--max-redirs",
+        "0",
+        "--write-out",
+        "\nHTTP_STATUS:%{http_code}\n",
+    ]
+    probes = (
+        ("published-port", [*compose, "port", "penpot-frontend", "8080"]),
+        ("frontend-loopback-health", [*curl, "http://127.0.0.1:8080/readyz"]),
+        ("backend-internal-health", [*curl, "http://penpot-backend:6060/readyz"]),
+    )
+    for name, command in probes:
+        record: dict[str, Any] = {"name": name}
+        records.append(record)
+        try:
+            result = execute(command, timeout=10)
+            record["returncode"] = result.returncode
+            match = re.search(r"HTTP_STATUS:([0-9]{3})\s*$", result.stdout)
+            if match:
+                record["http_status"] = int(match[1])
+            save_text(f"readiness-{name}.log", result.stdout + result.stderr)
+        except OBSERVATION_ERRORS as error:
+            record["error_type"] = type(error).__name__
+            if isinstance(error, subprocess.TimeoutExpired):
+                record["timeout_seconds"] = error.timeout
+
+
 def verify_native_exports(output: Path) -> list[dict[str, Any]]:
     """Validate CRCs of the bounded v3 project archives without extracting any member."""
     results: list[dict[str, Any]] = []
@@ -367,18 +488,13 @@ def main() -> int:
             if not json.loads(network.stdout)[0]["Internal"]:
                 raise ValueError("qualification network must actually be internal")
             # No proxy, redirect or arbitrary endpoint; the server must become ready on loopback.
-            opener = readiness_opener()
-            deadline = time.monotonic() + 300
-            while True:
-                try:
-                    with opener.open("http://127.0.0.1:9001/readyz", timeout=3) as ready:
-                        if ready.status == 200:
-                            break
-                except (OSError, urllib.error.URLError):
-                    pass
-                if time.monotonic() >= deadline:
-                    raise TimeoutError("Penpot did not become ready within 300 seconds")
-                time.sleep(2)
+            try:
+                wait_for_readiness(report)
+            except TimeoutError:
+                collect_readiness_diagnostics(report, compose, save_text=save_text)
+                raise
+            finally:
+                save_text("readiness.json", json.dumps(report["readiness"], indent=2) + "\n")
             step(
                 "native-replay",
                 [
@@ -424,6 +540,18 @@ def main() -> int:
                 owns_project=owns_project,
                 save_text=save_text,
             )
+    print(
+        json.dumps(
+            {
+                "application_qualified": report["application_qualified"],
+                "readiness": report.get("readiness"),
+                "readiness_diagnostics": report.get("readiness_diagnostics", []),
+                "failures": report["failures"],
+                "cleanup_succeeded": report["cleanup_succeeded"],
+            },
+            sort_keys=True,
+        )
+    )
     print(
         f"Penpot native qualification: {'passed' if report['application_qualified'] else 'failed'}"
     )

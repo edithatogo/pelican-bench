@@ -117,6 +117,27 @@ changing image pins, allowing egress or relaxing the trajectory. A fresh hosted 
 must establish whether the corrected revision passes; no native context passed in the
 first attempt.
 
+The later hosted attempts at `cba32800` (run `49489741435`) and `b7ee1d33`
+(run `49504475554`) also failed. The latest retained archive
+`16862190763` has SHA-256
+`148c5992213989cce0307d824f491f572b338b2ee6fa0ff7787abffa1aca2986`.
+Its runtime receipt records successful image checks, startup and internal-network
+verification; all six containers were running and PostgreSQL/Valkey were healthy.
+The backend started its HTTP server, but the host readiness request timed out
+after 300 seconds before any native trajectory ran. Cleanup succeeded.
+The pinned upstream Nginx route and backend agree on `/readyz` and HTTP 200;
+the retained evidence does not identify the host/proxy/network failure precisely.
+
+Readiness now retains the last twelve bounded HTTP-status or transport-class
+observations, together with attempt counts and the names of any configured proxy
+environment variables. It never records proxy values or arbitrary exception text.
+On timeout, three fixed diagnostics observe the published port, frontend loopback
+health and backend health from the frontend container. The internal requests disable
+curl configuration and proxies, do not follow redirects, and have finite time/body
+bounds. A diagnostic failure is retained and cannot bypass teardown. These probes do
+not change the network, timeout, fixed host origin or HTTP-200 acceptance rule.
+The next actual replay must establish whether native application qualification passes.
+
 ```sh
 node --test tests/contract/penpot_native_contract.mjs
 python -m pytest tests/contract/test_penpot_native.py tests/contract/test_penpot_reference.py
