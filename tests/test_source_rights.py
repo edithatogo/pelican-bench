@@ -139,3 +139,82 @@ def test_blank_lines_are_ignored(tmp_path: Path) -> None:
     report = audit_sourced_artifacts(project)
     assert report.passed
     assert report.artifact_count == 2
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        {"content_text": "Restricted source body"},
+        {"commentary": "Restricted source commentary"},
+        {"annotations": {"raw_svg": "<svg/>"}},
+        {"rights_status": "project-original-fixture", "text": "A copied source body"},
+    ],
+)
+def test_link_only_decision_does_not_authorize_content_or_self_declaration(tmp_path, extra):
+    fixtures = tmp_path / "data/derived"
+    fixtures.mkdir(parents=True)
+    _write_ledger(
+        tmp_path,
+        json.dumps(
+            {
+                "schema_version": "1.0.0",
+                "decisions": [
+                    {
+                        "source_id": "restricted",
+                        "decision": "link-only-until-review",
+                        "artifact_class": "post text and images",
+                        "rationale": "Only bibliographic metadata is permitted.",
+                    }
+                ],
+            }
+        ),
+    )
+    record = {"source_id": "restricted", "url": "https://example.invalid/post", **extra}
+    (fixtures / "case.jsonl").write_text(json.dumps(record) + "\n")
+    report = audit_sourced_artifacts(tmp_path)
+    assert not report.passed
+    assert {finding.code for finding in report.findings} == {"rights-use-incompatible"}
+
+
+def test_metadata_only_atom_export_remains_compatible_with_link_only_decision(tmp_path):
+    from pelicanbench.simon_corpus import parse_simon_atom, write_simon_atom_corpus
+
+    _write_ledger(
+        tmp_path,
+        json.dumps(
+            {
+                "schema_version": "1.0.0",
+                "decisions": [
+                    {
+                        "source_id": "simon-tag-archive",
+                        "decision": "link-only-until-review",
+                        "artifact_class": "post text and images",
+                        "rationale": "Only bibliographic metadata is permitted.",
+                    }
+                ],
+            }
+        ),
+    )
+    corpus = parse_simon_atom(
+        '<feed xmlns="http://www.w3.org/2005/Atom"><title>Fixture</title>'
+        "<entry><id>entry-1</id><title>Fixture title</title>"
+        "<content>Restricted fixture source body</content></entry></feed>"
+    )
+    write_simon_atom_corpus(corpus, tmp_path / "data/derived/metadata.jsonl")
+    report = audit_sourced_artifacts(tmp_path)
+    assert report.passed and report.artifact_count == 1
+
+
+@pytest.mark.parametrize("decision", ["", "unknown-policy", None])
+def test_unknown_ledger_decision_cannot_authorize_content(tmp_path, decision):
+    _write_ledger(
+        tmp_path,
+        json.dumps(
+            {
+                "schema_version": "1.0.0",
+                "decisions": [{"source_id": "unknown", "decision": decision}],
+            }
+        ),
+    )
+    with pytest.raises(ValueError, match="rights decision"):
+        audit_sourced_artifacts(tmp_path)

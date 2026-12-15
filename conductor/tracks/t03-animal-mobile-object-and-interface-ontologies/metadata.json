@@ -13,30 +13,33 @@
     "tests/test_ecosystem_publication_verification.py",
     "scripts/validate_ontology_shacl.py",
     "tests/contract/test_ontology_shacl_runner.py",
-    "docs/code-only-delivery-20260831.md"
+    "docs/code-only-delivery-20260831.md",
+    "tests/edge/test_ontology_boundaries.py",
+    "docs/ontology-operations-runbook.md",
+    "benchmark/evidence/completion-2026-12-15/t03-ontology-hardening-compatibility.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
   "github": {
-    "parent_issue": null,
+    "parent_issue": 23,
     "phase_issues": {
-      "P0": null,
-      "P1": null,
-      "P2": null,
-      "P3": null
+      "P0": 19,
+      "P1": 20,
+      "P2": 21,
+      "P3": 22
     }
   },
   "phase_status": {
     "P0": "complete",
     "P1": "complete",
     "P2": "complete",
-    "P3": "planned"
+    "P3": "partial"
   },
   "score_compatibility": "none-until-normative-release",
   "slug": "t03-animal-mobile-object-and-interface-ontologies",
-  "status": "validated",
+  "status": "in_progress",
   "title": "Animal, mobile-object and interface ontologies",
   "track_id": "T03",
   "type": "programme",
-  "updated_at": "2026-08-31T00:00:00Z"
+  "updated_at": "2026-12-15T00:00:00Z"
 }

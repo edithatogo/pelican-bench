@@ -44,3 +44,10 @@ pass in CI; no hosted publication or human usability observation is inferred.
 - [ ] Task: Complete bridge, migration and deprecation policy.
 - [ ] Task: Validate operational ownership, incident response and archival.
 - [ ] Task: Phase verification and stable-release checkpoint.
+
+## T00–T20 completion and review — 15 December 2026
+
+- [x] Implement the bounded engineering changes described in `docs/tracks-t00-t20-review-2026-12-15.md`. Evidence: `src/pelicanbench/hub_publication.py`.
+- [~] Complete receiving validation and retain actual remote receipts in the consolidated review.
+
+Static explorer parsing, filtering and browser contracts are E2 verified; remote development deployment read-back is pending. Human usability studies and sustained operational ownership remain outstanding.

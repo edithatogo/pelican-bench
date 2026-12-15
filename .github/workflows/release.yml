@@ -62,14 +62,20 @@ jobs:
             --version "${GITHUB_REF_NAME#v}" \
             --tag "$GITHUB_REF_NAME" \
             --profile "$profile" \
+            --complete-archive "dist/pelican-bench-${GITHUB_REF_NAME#v}-complete-release.zip" \
             --clean-clone-receipt artifacts/clean-clone-receipt.json
-      - name: Generate Python-distribution checksums
+      - name: Generate release distribution checksums
         shell: bash
         run: |
-          find dist -maxdepth 1 -type f -print0 \
-            | sort -z \
-            | xargs -0 sha256sum \
-            > dist/PYTHON_DISTRIBUTION_SHA256SUMS
+          python - <<'PY'
+          from pathlib import Path
+          from pelicanbench.io import file_hash
+          directory = Path('dist')
+          target = directory / 'PYTHON_DISTRIBUTION_SHA256SUMS'
+          files = sorted(path for path in directory.iterdir() if path.is_file() and path != target)
+          rows = [f"{file_hash(path).split(':', 1)[1]}  {path.name}\n" for path in files]
+          target.write_text(''.join(rows), encoding='utf-8')
+          PY
       - name: Attest build provenance
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
@@ -87,14 +93,21 @@ jobs:
         with:
           name: release-bundle
           path: dist/
-      - name: Create or update GitHub Release
+      - name: Publish immutable GitHub Release assets
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          mapfile -d '' files < <(find dist -type f -print0 | sort -z)
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" "${files[@]}" --clobber
-          else
-            gh release create "$GITHUB_REF_NAME" "${files[@]}" --verify-tag --generate-notes
-          fi
+          python scripts/publish_github_release.py \
+            --repository "$GITHUB_REPOSITORY" \
+            --tag "$GITHUB_REF_NAME" \
+            --asset-directory dist \
+            --asset-directory dist/complete-release \
+            --output artifacts/release-publication-receipt.json \
+            --execute
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: release-publication-receipt
+          path: artifacts/release-publication-receipt.json
+          if-no-files-found: warn

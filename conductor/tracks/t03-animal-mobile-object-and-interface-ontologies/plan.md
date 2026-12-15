@@ -35,9 +35,9 @@
 
 ## P3 Hardened
 
-**Phase state:** `planned`
+**Phase state:** `partial`
 
-- [ ] Task: Meet stable performance, fuzzing, security and supply-chain budgets.
-- [ ] Task: Complete bridge, migration and deprecation policy.
-- [ ] Task: Validate operational ownership, incident response and archival.
+- [~] Task: Meet stable performance, fuzzing, security and supply-chain budgets. Duplicate identifiers, malformed competency expectations, oversized/deep JSON and recursive inheritance are covered by `tests/edge/test_ontology_boundaries.py`. Targeted validation passes; full receiving harness and review remain required.
+- [~] Task: Complete bridge, migration and deprecation policy. The existing release policy is applied in `docs/ontology-operations-runbook.md`; canonical source/export compatibility is retained in `benchmark/evidence/completion-2026-12-15/t03-ontology-hardening-compatibility.json`. No normative ontology or task commitment changed.
+- [~] Task: Validate operational ownership, incident response and archival. Recovery/incident procedures are explicit in `docs/ontology-operations-runbook.md`; actual expert review, resolver registration and independent operational evidence remain outstanding.
 - [ ] Task: Phase verification and stable-release checkpoint.

@@ -1,5 +1,5 @@
 {
-  "blocker": "Hub dataset/Space publication and first-party model execution are locally specified and fixture-verified, but remote repositories remain absent and the candidate Qwen adapters have not completed an SVG canary.",
+  "blocker": "The reviewed development dataset and static explorer publisher has strict allowlists, immutable source binding and remote byte verification. Actual Hub read-back is pending. OpenEnv qualification and the governed participant runtime/private store remain outstanding.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "hf",
@@ -9,17 +9,20 @@
     "hf/runtime-profiles.json",
     "src/pelicanbench/pilot.py",
     "benchmark/integrations/ecosystem-registry.json",
-    "docs/hugging-face-architecture.md"
+    "docs/hugging-face-architecture.md",
+    "src/pelicanbench/hub_publication.py",
+    "tests/test_hub_publication.py",
+    "tests/integration/test_hub_publication_preflight.py"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
   "github": {
-    "parent_issue": null,
+    "parent_issue": 79,
     "phase_issues": {
-      "P0": null,
-      "P1": null,
-      "P2": null,
-      "P3": null
+      "P0": 73,
+      "P1": 74,
+      "P2": 77,
+      "P3": 78
     }
   },
   "phase_status": {
@@ -34,5 +37,5 @@
   "title": "Hugging Face execution and publication",
   "track_id": "T11",
   "type": "programme",
-  "updated_at": "2026-08-01T00:00:00Z"
+  "updated_at": "2026-12-15T03:47:35Z"
 }

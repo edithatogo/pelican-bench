@@ -1,7 +1,12 @@
 {
-  "amendment_ledger_hash": "sha256:e4668b595e0a4c7ee63548147b9bbe732dd089353133e5318baf293ce627a5d7",
+  "amendment_ledger_hash": "sha256:e0382cf5cb475f5179857684d65fad98f8347a688046f5d1bcd9da3cf6eb6daf",
   "candidate_release": "PB-2026.08-v1-candidate",
   "files": [
+    {
+      "bytes": 2099,
+      "path": ".github/workflows/local-cpu-canary.yml",
+      "sha256": "sha256:1c184fdfd91ff08429b9d011c605f8bc9e7a7e8e5fa0e8d0ff2234d92850e266"
+    },
     {
       "bytes": 3382,
       "path": ".github/workflows/model-qualification.yml",
@@ -43,14 +48,19 @@
       "sha256": "sha256:584b834d228b6172d2a47a87feccb8be8a2daec47f5f93f588e66e8116a48fd2"
     },
     {
+      "bytes": 2951,
+      "path": "benchmark/models/local-cpu-canary.json",
+      "sha256": "sha256:31a62dcdabf7fc962757d4304603c0f4e496ee0f4fb801a8efce81fd9c0290be"
+    },
+    {
       "bytes": 3094,
       "path": "benchmark/models/prospective-panel.json",
       "sha256": "sha256:4da4af3acdad0a786fafa88455a96d21a3c7a67b2e0e04e871575f1dd509bc2d"
     },
     {
-      "bytes": 2328,
+      "bytes": 2720,
       "path": "benchmark/protocol/lock-spec.json",
-      "sha256": "sha256:21b42ab15923744b31b645fc38cb4647633ea54e9d039a3f736d9dbec61235c0"
+      "sha256": "sha256:fd60bf00b3fcc6bd54ee7e3cc08eeb56d14535997408f4280bf7d3764e2fc12a"
     },
     {
       "bytes": 816,
@@ -81,6 +91,11 @@
       "bytes": 6206,
       "path": "docs/human-evaluation-protocol.md",
       "sha256": "sha256:b1d666083e925f105f4c59cf0516b1fa00ecf80a2a9dbe1dc8d74ee4cec6f6be"
+    },
+    {
+      "bytes": 4388,
+      "path": "docs/local-cpu-canary.md",
+      "sha256": "sha256:6f69c54fee0be981e6598456378996df9a7d60e29ed7a8d191ecfb41fe005081"
     },
     {
       "bytes": 5113,
@@ -118,9 +133,24 @@
       "sha256": "sha256:80c98f6bdae3bc34896e6d695b187e85d3b8b1e98f0c155864b4cbf514aaf689"
     },
     {
+      "bytes": 3490,
+      "path": "docs/v1-pilot-amendment-008.md",
+      "sha256": "sha256:baeb2f387996e3da20b4802ba4a0b0312071efb91b1307974c4df8f204ede3e8"
+    },
+    {
       "bytes": 10918,
       "path": "docs/v1-pilot-analysis-plan.md",
       "sha256": "sha256:5d5a393ea239fdf1b3a9f73bc1ca0903544bd85b2d180360778877fa7d19a36e"
+    },
+    {
+      "bytes": 1547,
+      "path": "hf/local-cpu-runtime-profiles.json",
+      "sha256": "sha256:d9e6b47051723d02bba28e930f6c6524041333bd9815bdf44396c1cea26e0423"
+    },
+    {
+      "bytes": 22007,
+      "path": "scripts/run_local_cpu_canary.py",
+      "sha256": "sha256:6a46a979e474bf19efe3d8434b27ce6bc83ae48b405ce733372364dd2315db71"
     },
     {
       "bytes": 10969,
@@ -161,6 +191,11 @@
       "bytes": 13165,
       "path": "src/pelicanbench/design_assurance.py",
       "sha256": "sha256:8809b4ff0336d498e25aceb2d527d995369813e0d2eebb82b916e91425a59d8d"
+    },
+    {
+      "bytes": 11663,
+      "path": "src/pelicanbench/human_eval.py",
+      "sha256": "sha256:a841f8b620449ea2fad74116757457a415a523212e80e53ee1ea04f65282e8d8"
     },
     {
       "bytes": 14176,
@@ -241,11 +276,26 @@
       "bytes": 19675,
       "path": "src/pelicanbench/semantic.py",
       "sha256": "sha256:20669b902b91fe09579af02d2a18eb04b549fc37c1c2a182208e5f2637d96339"
+    },
+    {
+      "bytes": 10519,
+      "path": "src/pelicanbench/statistics.py",
+      "sha256": "sha256:30bd67de61bb6caa384f6fdfb2222747b66e5a2fb029debdd2578eab36148f6d"
+    },
+    {
+      "bytes": 15520,
+      "path": "src/pelicanbench/taskgen.py",
+      "sha256": "sha256:a13d6ddaa70ef5de6f9d366366d2d484cfb75c36750ce7a30c70b8365e573845"
+    },
+    {
+      "bytes": 3650,
+      "path": "src/pelicanbench/trajectory.py",
+      "sha256": "sha256:e31b584c4b4ffb3bea6692af4e0768a1f8b20ab9f52585dbc0c9b8fbf1dca1be"
     }
   ],
-  "generated_at": "2026-12-15T01:32:29Z",
+  "generated_at": "2026-12-15T03:47:35Z",
   "protocol_id": "pelicanbench-v1-study-protocol",
-  "protocol_revision": "PB-PROTOCOL-2026.08-r7",
+  "protocol_revision": "PB-PROTOCOL-2026.08-r8",
   "schema_version": "1.0.0",
   "task_identity_commitment": "sha256:757e79a0bcd143214268e43c4f42abb273955d9c164b952dca0d6ca123f0bcb8"
 }

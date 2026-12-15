@@ -1,0 +1,74 @@
+{
+  "infrastructure_errors": 0,
+  "mutants": [
+    {
+      "killed": true,
+      "mutant_id": "M-CANVAS-LIMIT",
+      "output_tail": "\n    def test_kills_canvas_limit_boundary_mutant() -> None:\n        canvas = CanvasEnvironment(max_elements=1)\n        canvas.step(_circle(\"one\"))\n>       with pytest.raises(ValueError, match=\"element limit\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntests/mutation/test_mutation_sentinels.py:33: Failed\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_canvas_limit_boundary_mutant\n1 failed, 9 deselected, 1 warning in 0.24s",
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "killed": true,
+      "mutant_id": "M-PILOT-EMPTY-TASKS",
+      "output_tail": "=================================== FAILURES ===================================\n___________________ test_kills_empty_task_acceptance_mutant ____________________\n\n    def test_kills_empty_task_acceptance_mutant() -> None:\n>       with pytest.raises(ValueError, match=\"pilot tasks\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntests/mutation/test_mutation_sentinels.py:43: Failed\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_empty_task_acceptance_mutant\n1 failed, 9 deselected, 1 warning in 0.26s",
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "killed": true,
+      "mutant_id": "M-CONTRACT-ALWAYS-VALID",
+      "output_tail": "\n    def test_kills_contract_validity_mutant(root: Path) -> None:\n        contract = load_contract(root / \"benchmark/contracts/human-rating-exchange.json\")\n        result = verify_contract_payload(contract, \"event\", {\"email\": \"forbidden@example.org\"})\n>       assert not result.valid\nE       assert not True\nE        +  where True = ContractVerification(contract_id='contract:human-rating-exchange-v1', contract_digest='sha256:4e6360ecf7a15e8892a95d24...wed ('email' was unexpected)\"), payload_hash='sha256:430049d42f8f03d65bd4aba66e13d2b61435fad5836e3d523b7865aae1668e73').valid\n\ntests/mutation/test_mutation_sentinels.py:50: AssertionError\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_contract_validity_mutant\n1 failed, 9 deselected, 1 warning in 0.25s",
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "killed": true,
+      "mutant_id": "M-SIMULATION-REJECT-ZERO-SEED",
+      "output_tail": "        ``seed`` is recorded for experimental identity. The canonical environment itself has\n        no hidden randomness, so equal inputs always produce equal receipts.\n        \"\"\"\n    \n        if seed <= 0:\n>           raise ValueError(\"seed cannot be negative\")\nE           ValueError: seed cannot be negative\n\nsrc/pelicanbench/simulation.py:80: ValueError\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_zero_seed_rejection_mutant\n1 failed, 9 deselected, 1 warning in 0.25s",
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "killed": true,
+      "mutant_id": "M-AUTONOMOUS-ALLOW-ZERO-BUDGET",
+      "output_tail": "=================================== FAILURES ===================================\n___________________ test_kills_zero_budget_acceptance_mutant ___________________\n\n    def test_kills_zero_budget_acceptance_mutant() -> None:\n>       with pytest.raises(ValueError, match=\"max_steps\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntests/mutation/test_mutation_sentinels.py:60: Failed\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_zero_budget_acceptance_mutant\n1 failed, 9 deselected, 1 warning in 0.18s",
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "killed": true,
+      "mutant_id": "M-CAMPAIGN-BYPASS-HARD-BUDGET",
+      "output_tail": "________________ test_kills_campaign_hard_budget_bypass_mutant _________________\n\n    def test_kills_campaign_hard_budget_bypass_mutant() -> None:\n        manifest = _campaign_manifest(hard_budget=None, budget_gate=\"pass\")\n>       with pytest.raises(ValueError, match=\"hard budget required\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntests/mutation/test_mutation_sentinels.py:96: Failed\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_campaign_hard_budget_bypass_mutant\n1 failed, 9 deselected, 1 warning in 0.22s",
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "killed": true,
+      "mutant_id": "M-CAMPAIGN-BYPASS-BUDGET-GATE",
+      "output_tail": "________________ test_kills_campaign_budget_gate_bypass_mutant _________________\n\n    def test_kills_campaign_budget_gate_bypass_mutant() -> None:\n        manifest = _campaign_manifest(hard_budget=0.01, budget_gate=\"blocked-budget-exceeded\")\n>       with pytest.raises(ValueError, match=\"not executable\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntests/mutation/test_mutation_sentinels.py:102: Failed\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_campaign_budget_gate_bypass_mutant\n1 failed, 9 deselected, 1 warning in 0.17s",
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "killed": true,
+      "mutant_id": "M-COERCION-FALSE-AS-TRUE",
+      "output_tail": "=================================== FAILURES ===================================\n__________________ test_kills_false_string_truthiness_mutant ___________________\n\n    def test_kills_false_string_truthiness_mutant() -> None:\n>       assert parse_bool(\"false\", field=\"qualified\") is False\nE       AssertionError: assert True is False\nE        +  where True = parse_bool('false', field='qualified')\n\ntests/mutation/test_mutation_sentinels.py:107: AssertionError\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_false_string_truthiness_mutant\n1 failed, 9 deselected, 1 warning in 0.25s",
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "killed": true,
+      "mutant_id": "M-FIREWALL-ALWAYS-ELIGIBLE",
+      "output_tail": "        inspection = inspect_svg(svg)\n        rendered = render_svg(svg, inspection=inspection)\n        report = evaluate_judge_input(svg, inspection, rendered)\n        assert report.decision == \"quarantined\"\n>       assert report.eligible is False\nE       AssertionError: assert True is False\nE        +  where True = JudgeFirewallReport(schema_version='1.0.0', decision='quarantined', eligible=True, source_hash='sha256:91a677d262ca9f2...', 'score-direction'), reasons=('visible-text-not-permitted-for-v1-judging', 'instruction-like-visible-text-detected')).eligible\n\ntests/mutation/test_mutation_sentinels.py:120: AssertionError\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_judge_firewall_eligibility_mutant\n1 failed, 9 deselected, 1 warning in 0.33s",
+      "returncode": 1,
+      "status": "killed"
+    }
+  ],
+  "mutants_killed": 9,
+  "mutants_survived": 0,
+  "mutants_total": 9,
+  "mutation_score": 1.0,
+  "passed": true,
+  "schema_version": "1.1.0"
+}

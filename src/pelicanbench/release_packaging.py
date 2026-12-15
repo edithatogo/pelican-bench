@@ -652,7 +652,7 @@ def build_release_package(
     write_json(qa_path, qa.model_dump(mode="json"))
 
     checksum_paths = sorted(
-        path for path in output.rglob("*") if path.is_file() and path.name != "SHA256SUMS"
+        path for path in output.rglob("*") if path.is_file() and path != output / "SHA256SUMS"
     )
     (output / "SHA256SUMS").write_text(
         "\n".join(

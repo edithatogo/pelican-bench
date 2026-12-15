@@ -79,3 +79,10 @@ test and repository checks do not establish that publication decisions are compl
 - [x] Verify repository-standards #437 is merged; advance the provider pin to received main `18cb345a12664b9564e7c86f9b6e08ab31f8c234`, including later policy/tool updates. This supersedes the candidate-only reception requirement above.
 - [~] Integrate existing PR #197 with the approved review remediation and run current consumer checks.
 - [ ] Run the external preparation tools on the actual reviewed manuscript; retain the separate publication and scientific decisions.
+
+## T00–T20 completion and review — 15 December 2026
+
+- [x] Implement the bounded engineering changes described in `docs/tracks-t00-t20-review-2026-12-15.md`. Evidence: `scripts/prepare_publication_provider.py`, `.github/workflows/publication-preparation.yml`, `benchmark/evidence/completion-2026-12-15/t19-local-tool-execution.json`, `benchmark/evidence/completion-2026-12-15/t19-authentext-verification.json`, `benchmark/evidence/completion-2026-12-15/t19-sourceright-validation.json`, `benchmark/evidence/completion-2026-12-15/t19-sourceright-coverage.json`.
+- [~] Complete receiving validation and retain actual remote receipts in the consolidated review.
+
+Actual SourceRight validation/report and Authentext protected-literal checks have run; the revised methods draft builds with Tectonic. The pinned provider build is awaiting hosted verification because local TeX formats/qpdf are unavailable. Reference verification, empirical results, authorship/category/licence decisions and actual scholarly publication remain outstanding.

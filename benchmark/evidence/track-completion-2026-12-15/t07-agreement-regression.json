@@ -1,0 +1,132 @@
+{
+  "after_source_sha256": "a841f8b620449ea2fad74116757457a415a523212e80e53ee1ea04f65282e8d8",
+  "before_commit": "9560ca732ac055e0c0d1867c717c39feccc5116f",
+  "before_source_sha256": "e6fb8bc8cfb11cb75304f44c8c7eb79c311f21f0746c55e916d9d9591914ab7e",
+  "cases": {
+    "reversed_same_winner": {
+      "after": {
+        "report": {
+          "expected_agreement": 1.0,
+          "items": 1,
+          "kappa": 1.0,
+          "observed_agreement": 1.0,
+          "pairwise_comparisons": 1,
+          "votes": 2
+        }
+      },
+      "before": {
+        "error": "at least one item requires two or more ratings"
+      },
+      "input": [
+        {
+          "criterion": "overall",
+          "left_id": "a",
+          "rater_hash": "r1",
+          "right_id": "b",
+          "task_id": "task",
+          "winner": "a"
+        },
+        {
+          "criterion": "overall",
+          "left_id": "b",
+          "rater_hash": "r2",
+          "right_id": "a",
+          "task_id": "task",
+          "winner": "a"
+        }
+      ]
+    },
+    "same_rater_repeat": {
+      "after": {
+        "error": "the same rater cannot provide multiple votes for one agreement item"
+      },
+      "before": {
+        "report": {
+          "expected_agreement": 1.0,
+          "items": 1,
+          "kappa": 1.0,
+          "observed_agreement": 1.0,
+          "pairwise_comparisons": 1,
+          "votes": 2
+        }
+      },
+      "input": [
+        {
+          "criterion": "overall",
+          "left_id": "a",
+          "rater_hash": "r1",
+          "right_id": "b",
+          "task_id": "task",
+          "winner": "a"
+        },
+        {
+          "criterion": "overall",
+          "left_id": "a",
+          "rater_hash": "r1",
+          "right_id": "b",
+          "task_id": "task",
+          "winner": "a"
+        }
+      ]
+    },
+    "singleton_marginal": {
+      "after": {
+        "report": {
+          "expected_agreement": 0.5,
+          "items": 1,
+          "kappa": -1.0,
+          "observed_agreement": 0.0,
+          "pairwise_comparisons": 1,
+          "votes": 3
+        }
+      },
+      "before": {
+        "report": {
+          "expected_agreement": 0.5555555555555556,
+          "items": 1,
+          "kappa": -1.2500000000000002,
+          "observed_agreement": 0.0,
+          "pairwise_comparisons": 1,
+          "votes": 3
+        }
+      },
+      "input": [
+        {
+          "criterion": "overall",
+          "left_id": "a",
+          "rater_hash": "r1",
+          "right_id": "b",
+          "task_id": "task",
+          "winner": "a"
+        },
+        {
+          "criterion": "overall",
+          "left_id": "a",
+          "rater_hash": "r2",
+          "right_id": "b",
+          "task_id": "task",
+          "winner": "b"
+        },
+        {
+          "criterion": "overall",
+          "left_id": "c",
+          "rater_hash": "r1",
+          "right_id": "d",
+          "task_id": "other",
+          "winner": "c"
+        }
+      ]
+    }
+  },
+  "compatibility": {
+    "existing_results_overwritten": false,
+    "frozen_t14_changed": false,
+    "kind": "diagnostic-statistic-bugfix",
+    "note": "Recompute affected unfrozen agreement summaries and label the implementation revision. No metric validity or human calibration claim follows.",
+    "promotion_authorized": false
+  },
+  "evidence_kind": "synthetic-regression",
+  "evidence_level": "E2",
+  "participant_ratings_collected": 0,
+  "schema_version": "human-agreement-regression/1.0"
+}

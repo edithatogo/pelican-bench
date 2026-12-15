@@ -48,3 +48,10 @@ The explorer is a static saved-results viewer. Canonical SVG scoring remains loc
 
 Implementation and validation receipts are recorded in
 [the consolidated completion plan](../../../docs/remaining-work-completion-2026-12-15.md).
+
+## T00–T20 completion and review — 15 December 2026
+
+- [x] Implement the bounded engineering changes described in `docs/tracks-t00-t20-review-2026-12-15.md`. Evidence: `src/pelicanbench/hub_publication.py`, `tests/test_hub_publication.py`, `tests/integration/test_hub_publication_preflight.py`.
+- [~] Complete receiving validation and retain actual remote receipts in the consolidated review.
+
+The reviewed development dataset and static explorer publisher has strict allowlists, immutable source binding and remote byte verification. Actual Hub read-back is pending. OpenEnv qualification and the governed participant runtime/private store remain outstanding.

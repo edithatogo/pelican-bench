@@ -1,0 +1,40 @@
+{
+  "browser": "158.0.8127.0",
+  "checker_sha256": "8fcbe175638d0bea207ffb4fe64924b1ab5180cf82633cc041c828eb867afe13",
+  "checks": [
+    "Initial image loads; prompt is absent and no rating is preselected.",
+    "Visible keyboard focus; error uses a live alert and prompt stays hidden on invalid input.",
+    "First stage locks before prompt disclosure and criterion controls.",
+    "All three stages complete by keyboard; comparison starts unselected.",
+    "Stop/reset clears answers; text-supported practice is explicitly separate.",
+    "Second browser session has separate empty state.",
+    "320px reflow, 200% CSS zoom and reduced-motion checks pass.",
+    "No external browser requests, cookies or web-storage use observed."
+  ],
+  "collection_authorized": false,
+  "evidence_level": "E2",
+  "files": {
+    "benchmark/fixtures/svg/pelican-bicycle-broken.svg": "2f82c28a3c9d8d008dba1c280e30d38a5f4141dcb8126e5f6be6da624cd02487",
+    "benchmark/fixtures/svg/pelican-bicycle-valid.svg": "45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a",
+    "hf/human-calibration/reference_v2.css": "272446975238229ba8afd6c86ffd3761e750f41f9d217741f3956a8e5a3614ef",
+    "hf/human-calibration/reference_v2.py": "d9d29423f7baa0e146c5535bd4025dc2ea32b7cef254c20e44d352978f2b09f1",
+    "hf/human-calibration/requirements-reference-v2.txt": "73b922f45abf031806b3b262eaf147a25e9e6cd069a96fa97d774317a2dce9e3",
+    "src/pelicanbench/human_reference.py": "56a019b2243d3865ca4bd2f3beefdb358197c81f4bd80db93268f909e22f5dc2",
+    "src/pelicanbench/human_study.py": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9"
+  },
+  "governed_files": {
+    "docs/human-evaluation-protocol.md": "b1d666083e925f105f4c59cf0516b1fa00ecf80a2a9dbe1dc8d74ee4cec6f6be",
+    "docs/participant-governance-determination-2026-08-23.yaml": "b629d65ce1eaab4a34fa35c099b1022676913a3aa79b103a00f4a089b886d544",
+    "docs/participant-governance-exemption-addendum-2026-08-23.yaml": "28b0c68860f1e0695069cfa89f6c445e6c5cef61e32c4c55196568f24a1d6e6d",
+    "hf/human-calibration/app.py": "21c41f2ac95c6e18d1567fc55205b6aaf7c70cacfb638436f1bef7e3c70b3c7a"
+  },
+  "limits": [
+    "Automated technical practice checks; no participant co-design or usability result.",
+    "CSS zoom and live-region checks do not substitute for native zoom or screen-reader testing.",
+    "No production assignment, authentication, consent or private-store qualification."
+  ],
+  "participant_ratings_collected": 0,
+  "runtime_requirements_sha256": "f3e3f5798952feb231c5684f0b74c11159d4109e28000c84ae859534412eae53",
+  "schema_version": "human-reference-browser-check/1.0",
+  "status": "passed"
+}

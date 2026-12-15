@@ -178,6 +178,14 @@ def build_issue_manifest(
         authoritative_packages = [
             item for item in package_records if str(item.get("track_id")) == track_id
         ]
+        if directory.parent.name == "archive":
+            if any(state != "complete" for state in metadata["phase_status"].values()):
+                raise ValueError(f"archived track {track_id} has an incomplete phase")
+            if any(
+                item.get("status") != "complete"
+                for item in (*metadata.get("work_packages", []), *authoritative_packages)
+            ):
+                raise ValueError(f"archived track {track_id} has an incomplete work package")
         for package in (
             *cast(list[dict[str, Any]], metadata.get("work_packages", [])),
             *authoritative_packages,

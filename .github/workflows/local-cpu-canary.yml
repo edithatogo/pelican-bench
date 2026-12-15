@@ -1,0 +1,56 @@
+name: Local CPU SVG canary
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/local-cpu-canary.yml'
+      - 'scripts/run_local_cpu_canary.py'
+      - 'benchmark/models/local-cpu-canary.json'
+      - 'hf/local-cpu-runtime-profiles.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: local-cpu-canary-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  canary:
+    if: >-
+      github.repository == 'edithatogo/pelican-bench' &&
+      !github.event.repository.private &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.event.pull_request.base.ref == 'main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14'
+      - run: python -m pip install uv==0.11.8
+      - name: Install the locked benchmark runtime
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-env
+        run: |
+          uv sync --locked --no-dev --python "$(command -v python)"
+          echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
+      - name: Run the fixed local nine-task canary
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+        run: python scripts/run_local_cpu_canary.py --execute
+      - name: Retain the execution summary
+        if: always()
+        run: |
+          if test -f artifacts/local-cpu-canary/summary.md; then
+            cat artifacts/local-cpu-canary/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: local-cpu-canary-evidence
+          path: artifacts/local-cpu-canary/
+          if-no-files-found: warn
+          retention-days: 90

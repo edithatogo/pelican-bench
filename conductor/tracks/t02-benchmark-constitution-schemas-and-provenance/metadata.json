@@ -17,17 +17,20 @@
     "tests/test_release_packaging.py",
     "benchmark/evidence/snapshots/contract-operations.json",
     "docs/contract-operations-runbook.md",
-    "tests/contract/test_contract_operations.py"
+    "tests/contract/test_contract_operations.py",
+    "scripts/rehearse_contract_recovery.py",
+    "tests/contract/test_tagged_contract_recovery.py",
+    "benchmark/evidence/completion-2026-12-15/t02-tagged-source-recovery.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
   "github": {
-    "parent_issue": null,
+    "parent_issue": 18,
     "phase_issues": {
-      "P0": null,
-      "P1": null,
-      "P2": null,
-      "P3": null
+      "P0": 14,
+      "P1": 15,
+      "P2": 16,
+      "P3": 17
     }
   },
   "phase_status": {
@@ -42,5 +45,5 @@
   "title": "Benchmark constitution, schemas and provenance",
   "track_id": "T02",
   "type": "programme",
-  "updated_at": "2026-08-03T13:32:36Z"
+  "updated_at": "2026-12-15T00:00:00Z"
 }

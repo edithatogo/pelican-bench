@@ -20,12 +20,12 @@
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
   "github": {
-    "parent_issue": null,
+    "parent_issue": 117,
     "phase_issues": {
-      "P0": null,
-      "P1": null,
-      "P2": null,
-      "P3": null
+      "P0": 110,
+      "P1": 111,
+      "P2": 115,
+      "P3": 116
     }
   },
   "phase_status": {

@@ -18,6 +18,33 @@ PROJECT_ORIGINAL_PREFIX = "project-original"
 SOURCED_DATA_GLOBS = ("data/fixtures/*.jsonl", "data/derived/*.jsonl")
 RIGHTS_LEDGER_PATH = "data/sources/rights-ledger.json"
 RIGHTS_LEDGER_SCHEMA_VERSION = "1.0.0"
+RIGHTS_DECISIONS = frozenset(
+    {
+        "link-only-until-review",
+        "author-controlled-derived-use",
+        "redistributable",
+        "derived-analysis-permitted",
+        "licensed-adapter-use",
+    }
+)
+# Bibliographic exports may retain fixity, never an arbitrary nested payload.
+METADATA_FIELDS = frozenset(
+    {
+        "source_id",
+        "record_id",
+        "entry_id",
+        "title",
+        "author",
+        "url",
+        "published_at",
+        "updated_at",
+        "categories",
+        "content_present",
+        "content_sha256",
+        "content_text",
+        "rights_status",
+    }
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -67,7 +94,7 @@ def _bounded_text(root: Path, path: Path, *, max_bytes: int, label: str) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def _ledger_source_ids(project: Path, policy: RightsAuditPolicy) -> set[str]:
+def _ledger_decisions(project: Path, policy: RightsAuditPolicy) -> dict[str, str]:
     ledger_path = project / RIGHTS_LEDGER_PATH
     ledger: dict[str, object] = json.loads(
         _bounded_text(project, ledger_path, max_bytes=policy.max_ledger_bytes, label="ledger")
@@ -81,16 +108,43 @@ def _ledger_source_ids(project: Path, policy: RightsAuditPolicy) -> set[str]:
     raw_decisions = ledger.get("decisions")
     if not isinstance(raw_decisions, list):
         raise ValueError(f"{RIGHTS_LEDGER_PATH} must contain a decisions list")
-    source_ids: set[str] = set()
+    decisions: dict[str, str] = {}
     decision_items = cast(list[object], raw_decisions)
     for raw_item in decision_items:
         if not isinstance(raw_item, dict):
-            continue
+            raise ValueError("rights decision must be an object")
         item = cast(dict[str, object], raw_item)
         value = item.get("source_id")
-        if isinstance(value, str):
-            source_ids.add(value)
-    return source_ids
+        decision = item.get("decision")
+        if (
+            not isinstance(value, str)
+            or not value.strip()
+            or value in decisions
+            or not isinstance(decision, str)
+            or decision not in RIGHTS_DECISIONS
+        ):
+            raise ValueError("rights decision requires a unique source_id and supported decision")
+        decisions[value] = decision
+    return decisions
+
+
+def _metadata_only(record: dict[str, object]) -> bool:
+    if set(record) - METADATA_FIELDS or record.get("content_text") is not None:
+        return False
+    if record.get("rights_status") not in (None, "metadata-only", "link-only-until-review"):
+        return False
+    for name, value in record.items():
+        if name == "categories":
+            if not isinstance(value, list) or any(
+                not isinstance(item, str) for item in cast(list[object], value)
+            ):
+                return False
+        elif name == "content_present":
+            if not isinstance(value, bool):
+                return False
+        elif value is not None and not isinstance(value, str):
+            return False
+    return True
 
 
 def _data_artifacts(project: Path) -> list[Path]:
@@ -105,7 +159,7 @@ def audit_sourced_artifacts(
 ) -> SourceRightsReport:
     root = Path(project)
     selected_policy = policy or RightsAuditPolicy()
-    decisions = _ledger_source_ids(root, selected_policy)
+    decisions = _ledger_decisions(root, selected_policy)
     findings: list[SourceRightsFinding] = []
     record_count = 0
     for path in _data_artifacts(root):
@@ -147,6 +201,14 @@ def audit_sourced_artifacts(
                 )
                 continue
             if source_id in decisions:
+                if decisions[source_id] == "link-only-until-review" and not _metadata_only(record):
+                    findings.append(
+                        SourceRightsFinding(
+                            "error",
+                            "rights-use-incompatible",
+                            f"{relative}:{line_number} link-only source contains non-bibliographic content",
+                        )
+                    )
                 continue
             if isinstance(rights_status, str) and rights_status.startswith(PROJECT_ORIGINAL_PREFIX):
                 continue

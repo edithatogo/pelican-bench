@@ -24,7 +24,15 @@ The benchmark is not yet the result of a validated NLP/NER analysis of Simon's c
 
 ## Simon corpus status
 
-A rights-aware Atom importer is implemented at `pelicanbench ingest-simon-atom`. The default output contains bibliographic metadata and fixity hashes only. Raw text export and derived NLP are blocked unless the source registry records a compatible rights decision. The tag archive reported 129 posts on the 2 August 2026 audit, but the eventual corpus must also detect incomplete feed coverage, deduplicate archive pages and record source revisions.
+A rights-aware Atom importer is implemented at `pelicanbench import-simon-atom`.
+The default output contains bibliographic metadata and fixity hashes only. Raw text
+export and derived NLP require a compatible source decision. The historical 2 August
+audit counted 129 posts. The 15 December 2026 acquisition enumerated all six archive
+pages, verified 164 unique URLs against the advertised count and found only 30 in
+the feed. Its 134 missing feed entries demonstrate why feed acquisition alone is
+incomplete. `data/sources/simon-archive-2026-12-15.json` binds this dated inventory to
+the retrieved page and feed hashes. The new metadata does not supply raw-source
+permission, human annotations or evidence of complete NLP idea extraction.
 
 The next NLP milestone is:
 

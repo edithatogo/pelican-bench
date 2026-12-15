@@ -1,0 +1,90 @@
+{
+  "archived_tracks": [
+    "T00",
+    "T01"
+  ],
+  "base_commit": "9560ca732ac055e0c0d1867c717c39feccc5116f",
+  "combined_line_branch_coverage_percent": 92.18,
+  "evidence_level": "E2",
+  "full_harness": "passed",
+  "harness_log": "benchmark/evidence/track-completion-2026-12-15/local-harness.log",
+  "harness_log_sha256": "0a7c94ea94647d9509508c5e78bba601ebead33d393cef14745e2d40cd883923",
+  "invariants": {
+    "acquired_svg_bytes_equal_git_index": true,
+    "candidate_task_commitment_unchanged": true,
+    "five_accepted_rights_inputs_unchanged": true,
+    "frozen_t14_inputs_unchanged": true,
+    "governed_human_protocol_and_original_interface_unchanged": true,
+    "prospective_model_panel_unchanged": true
+  },
+  "publication_or_model_eligibility_promotion": false,
+  "recorded_at": "2026-12-15T04:00:40Z",
+  "remaining_tracks": [
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "T13",
+    "T14",
+    "T15",
+    "T16",
+    "T17",
+    "T18",
+    "T19",
+    "T20"
+  ],
+  "remote_receipts_pending": [
+    "Protected CI",
+    "Supplementary local CPU canary",
+    "Pinned publication-provider preparation",
+    "Public development Hub read-back"
+  ],
+  "reports": {
+    "mutation-smoke": {
+      "passed": true,
+      "sha256": "761ab4380909104305c63536d5a3ac975c9f53b856b737ade49e5c04a4e65bbf",
+      "status": null
+    },
+    "prose-audit": {
+      "passed": true,
+      "sha256": "91e30b4a1471635e232e6bbcdc84337a5f33ec2ce503677801c6d72006728512",
+      "status": null
+    },
+    "quality-gate": {
+      "passed": true,
+      "sha256": "d2185ef5167fa15c005d33b0fa0e9428f58b520373b2a6a6c14942d4395da8ad",
+      "status": null
+    },
+    "static-audit": {
+      "passed": true,
+      "sha256": "4cc6ce6b983065f44f83ecf7d8417c5adc46fd08afda4f34eaff76e4aa6fddfc",
+      "status": null
+    },
+    "test-taxonomy": {
+      "passed": true,
+      "sha256": "586474cabfad3e5c0bed2d8687e3b3691d7d6055d4a9c9ea65cf4d5d8e815ec6",
+      "status": null
+    }
+  },
+  "reviews": {
+    "conductor": "completed by role-separated implementation and review agents",
+    "independent_human_review_claimed": false,
+    "ponytail": "reviewed source/history, public-data flags, diagnostic estimability, Hub and release boundaries",
+    "unresolved_code_blockers": []
+  },
+  "schema_version": "1.0.0",
+  "tested_implementation_tree": "53f3536b5e7eb5e695aa9f4888a9b4feacfc236f",
+  "tests": {
+    "failed": 0,
+    "passed": 1554,
+    "skip_reason": "Optional genuine SHACL engine unavailable locally; hosted ontology-shacl is a required check.",
+    "skipped": 1
+  }
+}

@@ -25,3 +25,25 @@ Bounded parsing, deny-by-default artifact policy, offline rendering, isolated
 containers, rotating challenge tasks, family-diverse judges, bridge sets, manual
 rights gates, content hashes, immutable revisions, dry-run remote writes,
 attestations and public threats-to-validity reports.
+
+## 15 December 2026 review controls
+
+- Explicit Boolean public flags prevent string coercion from exposing sealed tasks.
+- Rights decisions govern actual record uses and nested content, not just known
+  source identifiers. Candidate MIT assets remain outside the accepted inventory.
+- Pairwise agreement uses canonical pair orientation and distinct raters; singleton
+  observations cannot distort its chance marginals. Unreplicated reliability and
+  non-finite or unordered trajectory inputs cannot manufacture valid estimates.
+- The fixed CPU canary verifies immutable model/runtime/licence bytes and records
+  every attempt. Quantisation, one model and a small public task set limit inference.
+- Development Hub exports use a fixed allowlist, explicit public flags and byte
+  read-back at an immutable remote revision. They contain no participant data.
+- Publication preparation retains missing reference verification and authorship
+  decisions. Automated protected-literal checks do not establish factual support.
+- Release uploads refuse conflicting assets and basename collisions instead of
+  overwriting previously published evidence.
+
+The detailed comparability determination is in
+`docs/v1-pilot-amendment-008.md`. Browser contracts and agent review remain technical
+evidence; human usability, expert validation and independent reproduction require
+the corresponding real observations.

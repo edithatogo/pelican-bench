@@ -1,0 +1,81 @@
+{
+  "base_commit": "9560ca732ac055e0c0d1867c717c39feccc5116f",
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.14.11"
+  },
+  "evidence_level": "E2",
+  "limitations": [
+    "No expert feature-tier approval or empirical human annotation validation.",
+    "No w3id registration or external resolver verification.",
+    "Does not constitute full-harness success or stable-release acceptance."
+  ],
+  "normative_exports_unchanged": true,
+  "normative_sources_unchanged": true,
+  "ontology_module_sha256": "a038d091d5f4339ee512ff4b28d458d5d122e123dce4ae6fdae197676b31fb41",
+  "scaling": {
+    "chain_concepts": 2001,
+    "max_milliseconds": 8.433445,
+    "median_milliseconds": 3.714013,
+    "repetitions": 20,
+    "timing_is_environment_specific": true
+  },
+  "schema_version": "ontology-hardening-compatibility-v1",
+  "sources": [
+    {
+      "feature_profiles_unchanged": true,
+      "jsonld_sha256_after": "f4d07dbf1c2a22c794db8fe7ab990e13dd5945549bfd4ecba43b5525aa70adfc",
+      "jsonld_sha256_before": "f4d07dbf1c2a22c794db8fe7ab990e13dd5945549bfd4ecba43b5525aa70adfc",
+      "path": "benchmark/ontologies/animal.json",
+      "source_sha256": "7e491bea626862c472e3aeda7652538dc9af395a4b2ff57855b515f2021f64de"
+    },
+    {
+      "feature_profiles_unchanged": true,
+      "jsonld_sha256_after": "5b3ba0367892388fff99a8e78117dfde1d002faa77389f8ec7cafbe2e469ba4a",
+      "jsonld_sha256_before": "5b3ba0367892388fff99a8e78117dfde1d002faa77389f8ec7cafbe2e469ba4a",
+      "path": "benchmark/ontologies/bicycle.json",
+      "source_sha256": "2dbe676236e4dcafd082bbf4c3c09a7839ebaa7d9960705d9f6e9e931d721a16"
+    },
+    {
+      "feature_profiles_unchanged": true,
+      "jsonld_sha256_after": "2180afbaa87cfbaaeb5c63512921057802b6dd3473ca4e6c09a35adfb46e35a3",
+      "jsonld_sha256_before": "2180afbaa87cfbaaeb5c63512921057802b6dd3473ca4e6c09a35adfb46e35a3",
+      "path": "benchmark/ontologies/interface.json",
+      "source_sha256": "1c4a795da83f92187e1c5feadd230ba8b16f21d872b661aa7d907b3aeab491ab"
+    },
+    {
+      "feature_profiles_unchanged": true,
+      "jsonld_sha256_after": "852c1c2e4607be099a1a85436cd85a09ba40cd93290274abfacc038a62d915d5",
+      "jsonld_sha256_before": "852c1c2e4607be099a1a85436cd85a09ba40cd93290274abfacc038a62d915d5",
+      "path": "benchmark/ontologies/mobile-object.json",
+      "source_sha256": "69d487850dbc51529a54356d3487abf9bc319f63abf66dd8fb880e8594276e15"
+    },
+    {
+      "feature_profiles_unchanged": true,
+      "jsonld_sha256_after": "dcfea41d2e234c508e2e0f5ede42d4164cbf4039dcd6b4eda1b44c475896e003",
+      "jsonld_sha256_before": "dcfea41d2e234c508e2e0f5ede42d4164cbf4039dcd6b4eda1b44c475896e003",
+      "path": "benchmark/ontologies/pelican-bicycle.json",
+      "source_sha256": "db6ea54917d0794425b579a46a4203f25af24d0b1461e694ece5f825f1a1eacc"
+    },
+    {
+      "feature_profiles_unchanged": true,
+      "jsonld_sha256_after": "9dd8a7dd5d5328c23478dd06fc98d8c6226b2acadfeccba1ad6e4baa09e1bec3",
+      "jsonld_sha256_before": "9dd8a7dd5d5328c23478dd06fc98d8c6226b2acadfeccba1ad6e4baa09e1bec3",
+      "path": "benchmark/ontologies/pelican.json",
+      "source_sha256": "c897cc075de3ce2a5aaf630fab34ed5aa05957dd71d69b8e662ddbe4300a5f7d"
+    },
+    {
+      "feature_profiles_unchanged": true,
+      "jsonld_sha256_after": "5d94944ca4da3b6f79d10618486f5cb688a8789a2e08d10c0f34adb12701c22c",
+      "jsonld_sha256_before": "5d94944ca4da3b6f79d10618486f5cb688a8789a2e08d10c0f34adb12701c22c",
+      "path": "benchmark/ontologies/tuk-tuk.json",
+      "source_sha256": "3d1993e4bf6c1c479541a84d8f588e88aaa68d7cf38d75244a2827e3c4e71a43"
+    }
+  ],
+  "validation": {
+    "ontology_branch_coverage_percent": 96.22,
+    "ruff": "passed",
+    "targeted_passed": 89,
+    "ty": "passed"
+  }
+}

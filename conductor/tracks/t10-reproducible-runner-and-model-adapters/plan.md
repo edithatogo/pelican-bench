@@ -66,3 +66,10 @@ report on PRs and main. Only an explicit main-branch dispatch can execute one re
 nine-cell canary; retained run receipts are verified before completion is reported.
 Preparation alone does not execute a provider, admit the full campaign or qualify
 empirical validity. Current profile coverage and operational inputs remain explicit.
+
+## T00–T20 completion and review — 15 December 2026
+
+- [x] Implement the bounded engineering changes described in `docs/tracks-t00-t20-review-2026-12-15.md`. Evidence: `scripts/run_local_cpu_canary.py`, `.github/workflows/local-cpu-canary.yml`, `benchmark/models/local-cpu-canary.json`, `docs/local-cpu-canary.md`.
+- [~] Complete receiving validation and retain actual remote receipts in the consolidated review.
+
+A fixed supplementary local CPU canary is implemented with immutable downloads, loopback-only inference and retained nine-cell verification. Hosted execution is pending; qualification of the frozen contestant/judge panels and the prospective campaign remain outstanding.

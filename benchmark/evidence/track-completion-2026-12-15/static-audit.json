@@ -1,0 +1,632 @@
+{
+  "error_count": 0,
+  "files_scanned": 768,
+  "findings": [
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 227,
+      "message": "line length is 143 characters",
+      "path": "hf/human-calibration/reference_v2.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 243,
+      "message": "line length is 126 characters",
+      "path": "hf/human-calibration/reference_v2.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 155,
+      "message": "line length is 122 characters",
+      "path": "scripts/analyse_licensed_history.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 158,
+      "message": "line length is 122 characters",
+      "path": "scripts/analyse_licensed_history.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 73,
+      "message": "line length is 127 characters",
+      "path": "scripts/audit_simon_archive.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 91,
+      "message": "line length is 123 characters",
+      "path": "scripts/build_cycling_svg_fixtures.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 179,
+      "message": "line length is 150 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 183,
+      "message": "line length is 124 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 190,
+      "message": "line length is 136 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 199,
+      "message": "line length is 159 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 204,
+      "message": "line length is 154 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 208,
+      "message": "line length is 173 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 212,
+      "message": "line length is 129 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 215,
+      "message": "line length is 158 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 216,
+      "message": "line length is 132 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 217,
+      "message": "line length is 159 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 226,
+      "message": "line length is 207 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 230,
+      "message": "line length is 166 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 234,
+      "message": "line length is 199 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 239,
+      "message": "line length is 160 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 243,
+      "message": "line length is 171 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 247,
+      "message": "line length is 172 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 251,
+      "message": "line length is 136 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 352,
+      "message": "line length is 199 characters",
+      "path": "scripts/build_t14_candidate_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 36,
+      "message": "line length is 122 characters",
+      "path": "scripts/build_t14_diagnostic_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 46,
+      "message": "line length is 130 characters",
+      "path": "scripts/build_t14_diagnostic_episodes.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 30,
+      "message": "line length is 3803 characters",
+      "path": "scripts/t14_frozen_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 100,
+      "message": "line length is 708 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 103,
+      "message": "line length is 296 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 107,
+      "message": "line length is 220 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 108,
+      "message": "line length is 221 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 109,
+      "message": "line length is 222 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 111,
+      "message": "line length is 175 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 112,
+      "message": "line length is 228 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 116,
+      "message": "line length is 536 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 118,
+      "message": "line length is 934 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 125,
+      "message": "line length is 472 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 127,
+      "message": "line length is 266 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 128,
+      "message": "line length is 1113 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 129,
+      "message": "line length is 630 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 131,
+      "message": "line length is 274 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 132,
+      "message": "line length is 281 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 133,
+      "message": "line length is 262 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 134,
+      "message": "line length is 164 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 135,
+      "message": "line length is 163 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 136,
+      "message": "line length is 297 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 138,
+      "message": "line length is 480 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 139,
+      "message": "line length is 347 characters",
+      "path": "scripts/t14_steward_app.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 117,
+      "message": "line length is 122 characters",
+      "path": "scripts/validate_ontology_shacl.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 118,
+      "message": "line length is 128 characters",
+      "path": "scripts/validate_ontology_shacl.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 574,
+      "message": "line length is 174 characters",
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 575,
+      "message": "line length is 159 characters",
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 632,
+      "message": "line length is 191 characters",
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 633,
+      "message": "line length is 131 characters",
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 634,
+      "message": "line length is 133 characters",
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 635,
+      "message": "line length is 125 characters",
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 650,
+      "message": "line length is 136 characters",
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 651,
+      "message": "line length is 143 characters",
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 652,
+      "message": "line length is 197 characters",
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 653,
+      "message": "line length is 228 characters",
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 654,
+      "message": "line length is 131 characters",
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 655,
+      "message": "line length is 158 characters",
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 656,
+      "message": "line length is 145 characters",
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 657,
+      "message": "line length is 145 characters",
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 663,
+      "message": "line length is 122 characters",
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 731,
+      "message": "line length is 166 characters",
+      "path": "src/pelicanbench/qualification_readiness.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 732,
+      "message": "line length is 134 characters",
+      "path": "src/pelicanbench/qualification_readiness.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 220,
+      "message": "line length is 159 characters",
+      "path": "src/pelicanbench/reassessment.py",
+      "severity": "warning"
+    },
+    {
+      "category": "format",
+      "code": "FMT004",
+      "column": 121,
+      "line": 446,
+      "message": "line length is 133 characters",
+      "path": "src/pelicanbench/scenes.py",
+      "severity": "warning"
+    }
+  ],
+  "passed": true,
+  "python_files": 285,
+  "schema_version": "1.0.0",
+  "structured_files": 27,
+  "warning_count": 69
+}

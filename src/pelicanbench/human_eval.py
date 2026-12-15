@@ -257,23 +257,35 @@ def load_pairwise_votes_csv(path: str | Path) -> list[PairwiseVote]:
 
 
 def inter_rater_agreement(votes: Iterable[PairwiseVote]) -> AgreementReport:
+    """Compare distinct raters on canonical artifact pairs, independent of A/B order.
+
+    Repeated observations from one rater belong in within-rater consistency
+    analysis. Singleton items do not enter either agreement or chance marginals.
+    ``votes`` in the report retains the total input count, including singletons.
+    """
     values = list(votes)
     grouped: dict[tuple[str, str, str, str], list[str]] = defaultdict(list)
+    raters: dict[tuple[str, str, str, str], set[str]] = defaultdict(set)
     for vote in values:
+        left, right = sorted((vote.left_id, vote.right_id))
+        item = vote.task_id, left, right, vote.criterion
+        if vote.rater_hash in raters[item]:
+            raise ValueError("the same rater cannot provide multiple votes for one agreement item")
+        raters[item].add(vote.rater_hash)
         category = "tie"
-        if vote.winner == vote.left_id:
+        if vote.winner == left:
             category = "left"
-        elif vote.winner == vote.right_id:
+        elif vote.winner == right:
             category = "right"
-        grouped[vote.task_id, vote.left_id, vote.right_id, vote.criterion].append(category)
+        grouped[item].append(category)
     comparisons = 0
     agreements = 0
     category_counts: Counter[str] = Counter()
     eligible_items = 0
     for ratings in grouped.values():
-        category_counts.update(ratings)
         if len(ratings) < 2:
             continue
+        category_counts.update(ratings)
         eligible_items += 1
         for index, first in enumerate(ratings):
             for second in ratings[index + 1 :]:

@@ -1,0 +1,53 @@
+name: Publication preparation
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/publication-preparation.yml'
+      - 'publications/**'
+      - 'src/pelicanbench/publication.py'
+      - 'scripts/prepare_publication_provider.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/repository-standards
+          ref: 18cb345a12664b9564e7c86f9b6e08ab31f8c234
+          path: artifacts/publication-provider
+          sparse-checkout: publishing/arxiv
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14'
+      - run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends texlive-latex-base texlive-latex-recommended latexmk qpdf poppler-utils
+      - run: python -m pip install uv==0.11.8
+      - name: Install the locked exporter
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-env
+        run: |
+          uv sync --locked --no-dev --python "$(command -v python)"
+          echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
+      - name: Prepare the actual methods draft
+        env:
+          SOURCE_DATE_EPOCH: '1797292800'
+        run: |
+          python scripts/build_publication_bundle.py --output artifacts/publication-bundle
+          python scripts/prepare_publication_provider.py --bundle artifacts/publication-bundle --provider artifacts/publication-provider
+          make -C artifacts/publication-provider/publishing/arxiv quality
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: publication-preparation-evidence
+          path: |
+            artifacts/publication-bundle/
+            artifacts/publication-provider/publishing/arxiv/build/
+          if-no-files-found: warn
+          retention-days: 90

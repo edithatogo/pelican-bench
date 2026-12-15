@@ -31,9 +31,25 @@
 
 ## P3 Hardened
 
-**Phase state:** `planned`
+**Phase state:** `partial`
 
 - [ ] Task: Meet stable performance, fuzzing, security and supply-chain budgets.
 - [ ] Task: Complete bridge, migration and deprecation policy.
 - [ ] Task: Validate operational ownership, incident response and archival.
 - [ ] Task: Phase verification and stable-release checkpoint.
+
+## Technical reference hardening — 15 December 2026
+
+- [~] Implement a separately versioned local practice interface with server-enforced
+  immutable stages, keyboard/text support, responsive layout, explicit errors and
+  clear/reset. Targeted controller tests and actual Chromium checks pass; final
+  consolidated harness and Conductor review remain required before phase sign-off.
+  Evidence: `src/pelicanbench/human_reference.py`,
+  `hf/human-calibration/reference_v2.py`, `tests/unit/test_human_reference.py`,
+  `benchmark/evidence/track-completion-2026-12-15/t18-reference-browser-check.json`.
+- [~] Document reference lifecycle, rollback, practice-state limits and the boundary
+  from governed participant operation. Evidence:
+  `docs/human-interface-review-2026-12-15.md`.
+- [!] Complete participant co-design, native assistive-technology evaluation,
+  production-runtime/store qualification and real human-in-the-loop studies before
+  whole-track archival. The local practice checks do not satisfy those requirements.

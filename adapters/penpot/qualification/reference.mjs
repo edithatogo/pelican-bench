@@ -3,17 +3,48 @@
 // These helpers neither implement an MCP server nor qualify the application.
 
 export function inspectReference(penpot, checkpoint) {
+  if (!checkpoint || typeof checkpoint !== "object" ||
+      checkpoint.schema_version !== "0.1.0" || checkpoint.condition_id !== "penpot-app" ||
+      typeof checkpoint.attempt_id !== "string" ||
+      !/^[a-zA-Z0-9_-]{1,80}$/.test(checkpoint.attempt_id) ||
+      !Array.isArray(checkpoint.shape_ids) || !checkpoint.shape_ids.length ||
+      checkpoint.shape_ids.length > 1024 ||
+      checkpoint.shape_ids.some((id) => typeof id !== "string" || !id || id.length > 128) ||
+      new Set(checkpoint.shape_ids).size !== checkpoint.shape_ids.length ||
+      !checkpoint.shape_ids.includes(checkpoint.frame_id) ||
+      checkpoint.shape_ids.includes(checkpoint.board_id)) {
+    throw new Error("Invalid or unsupported Penpot reference checkpoint");
+  }
   if (penpot.currentFile?.id !== checkpoint.file_id ||
       penpot.currentPage?.id !== checkpoint.page_id) {
     throw new Error("Open the checkpoint's original Penpot file and page");
   }
+  const board = penpot.currentPage.getShapeById(checkpoint.board_id);
+  if (!board || board.type !== "board" ||
+      board.name !== `PelicanBench-reference-${checkpoint.attempt_id}`) {
+    throw new Error("Checkpoint board is missing or does not match the attempt");
+  }
   const shapes = checkpoint.shape_ids.map((id) => {
     const shape = penpot.currentPage.getShapeById(id);
     if (!shape) throw new Error(`Checkpoint shape is missing: ${id}`);
+    // Official ShapeBase.parent permits grouping while preserving board ancestry.
+    // Bound malformed or stale graphs before exporting or mutating any shape.
+    const visited = new Set([shape.id]);
+    let parent = shape.parent;
+    while (parent && parent.id !== board.id) {
+      if (visited.has(parent.id) || visited.size >= 64) {
+        throw new Error("Checkpoint shape ancestry is cyclic or exceeds the limit");
+      }
+      visited.add(parent.id);
+      parent = parent.parent;
+    }
+    if (!parent) throw new Error(`Checkpoint shape is outside its original board: ${id}`);
+    if (id === checkpoint.frame_id &&
+        (shape.type !== "path" || shape.name !== "bicycle-frame")) {
+      throw new Error("Checkpoint frame is not the original editable bicycle frame");
+    }
     return shape;
   });
-  const board = penpot.currentPage.getShapeById(checkpoint.board_id);
-  if (!board) throw new Error("Checkpoint board is missing");
   return {
     ...checkpoint,
     application_version: String(penpot.version),

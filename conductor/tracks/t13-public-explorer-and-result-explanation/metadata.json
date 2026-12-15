@@ -1,5 +1,5 @@
 {
-  "blocker": "Static artifact inspection and local scoring have technical checks; hosted deployment and human usability validation remain outstanding.",
+  "blocker": "Static explorer parsing, filtering and browser contracts are E2 verified; remote development deployment read-back is pending. Human usability studies and sustained operational ownership remain outstanding.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "hf/space/index.html",
@@ -7,17 +7,18 @@
     "src/pelicanbench/explorer.py",
     "tests/contract/test_static_explorer.py",
     "web/scene-renderer/explorer-smoke.mjs",
-    "web/pelican-canvas"
+    "web/pelican-canvas",
+    "src/pelicanbench/hub_publication.py"
   ],
   "evidence_definition": "implemented",
   "evidence_level": "E1",
   "github": {
-    "parent_issue": null,
+    "parent_issue": 92,
     "phase_issues": {
-      "P0": null,
-      "P1": null,
-      "P2": null,
-      "P3": null
+      "P0": 88,
+      "P1": 89,
+      "P2": 90,
+      "P3": 91
     }
   },
   "phase_status": {
@@ -32,5 +33,5 @@
   "title": "Public explorer and result explanation",
   "track_id": "T13",
   "type": "programme",
-  "updated_at": "2026-12-15T00:00:00Z"
+  "updated_at": "2026-12-15T03:47:35Z"
 }

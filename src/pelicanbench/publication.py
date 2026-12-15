@@ -129,9 +129,9 @@ def default_publication_plan() -> PublicationPlan:
                 tool="sourceright",
                 mode="local-check",
                 description=(
-                    "Inspect citation verification coverage from the CSL-only SourceRight "
-                    "workspace. A degraded-coverage diagnostic is expected until provider "
-                    "verification sidecars are added."
+                    "Inspect citation verification coverage from the SourceRight workspace. "
+                    "The empty verification sidecar explicitly records that provider "
+                    "verification has not been supplied; missing coverage remains visible."
                 ),
                 command=("sourceright", "report", "--json", ".sourceright"),
                 input_paths=(".sourceright",),
@@ -367,6 +367,10 @@ def build_publication_bundle(
     # SourceRight. The two files are intentionally identical and are checked below.
     write_json(output / "references/references.csl.json", csl_records)
     write_json(output / ".sourceright/references.csl.json", csl_records)
+    write_json(
+        output / ".sourceright/references.verification.json",
+        {"schema_version": "sourceright.verification.v1", "references": {}},
+    )
     plan = default_publication_plan()
     write_json(output / "publication-plan.json", plan.model_dump(mode="json"))
 

@@ -707,3 +707,38 @@ inferred. Record prospective PB-AMD-007/r7 and preserve the r6 lock verbatim.
 `docs/v1-pilot-amendment-007.md`, the focused regression tests and the local native
 review records under `benchmark/evidence/completion-2026-12-15/pr207-local-native-review/`.
 The full harness and protected final-source Actions runs remain receiving gates.
+
+## D048 — Complete bounded engineering work and reconcile track closure
+
+**Context:** On 15 December 2026 the owner requested implementation, Conductor
+review, fixes and archival for T00–T20, using GitHub Actions and one consolidated
+change where possible. This continues the existing scoped scientific decisions.
+
+**Decision:** Implement and review the available engineering and remote technical
+work. Record AMD008 before the fixed supplementary local CPU canary. Retain actual
+failed outcomes, publish only the reviewed public development dataset and static
+explorer, and keep participant, frozen T14, empirical promotion and scientific
+release gates intact. Do not turn agent review into independent human evidence.
+
+The accepted **23 August 2026 T01 rights packet** binds five original inventory
+files and expressly closes its scoped P3 checkpoint. Its historical label `D042`
+collides with the later T14 decision of that name in this log; the dated packet
+and its exact hashes identify the rights acceptance. Preserve both historical
+records. Reconcile T01's stale planned checkpoint against that accepted E2 scope
+and archive after current verification. Its reviewers were separate agent runs,
+not independent human rights experts. Newly acquired MIT historical SVGs are
+quarantined candidates requiring their own admission; the earlier acceptance
+does not cover them. T00's existing scoped archive is retained, with the actual
+148-issue synchronization read-back replacing its stale blocked work package.
+
+**Closure rule:** Other tracks remain active wherever their phase or nested work
+package still requires actual participants, expert acceptance, independent
+reproduction, model campaigns, live application qualification or production
+history. Archiving does not waive those requirements. The work-graph validator
+now rejects archives with incomplete phases or work packages.
+
+**Compatibility and evidence:** See `docs/v1-pilot-amendment-008.md` and
+`docs/tracks-t00-t20-review-2026-12-15.md`. Candidate task identities, normative
+SVG weights and frozen T14 bytes remain unchanged. Historical diagnostic receipts
+remain available; agreement, reliability and trajectory comparisons must identify
+the corrected implementation revision.

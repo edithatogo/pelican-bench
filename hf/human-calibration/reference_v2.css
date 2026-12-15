@@ -1,0 +1,13 @@
+.gradio-container { max-width: 64rem !important; font-size: 1rem; }
+.gradio-container :focus-visible { outline: 3px solid #145da0 !important; outline-offset: 3px !important; }
+.gradio-container input, .gradio-container textarea, .gradio-container button { font-size: 1rem !important; min-height: 2.75rem; }
+.gradio-container button { white-space: normal !important; }
+.gradio-container p, .gradio-container label { overflow-wrap: anywhere; }
+#practice-status { padding: .5rem; border: 2px solid currentColor; }
+@media (max-width: 40rem) {
+  .gradio-container { padding: .75rem !important; }
+  .gradio-container .row { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

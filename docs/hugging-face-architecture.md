@@ -2,20 +2,27 @@
 
 ## Surfaces
 
-PelicanBench prepares three independently versioned Hub repositories:
+PelicanBench defines three separately versioned Hub surfaces. The reviewed
+publisher currently exports two development snapshots:
 
-1. `edithatogo/pelican-bench`, a dataset containing public tasks, schemas, cards,
-   rights-cleared artifacts, results, retired holdouts, human annotations and evaluation
-   records.
+1. `edithatogo/pelican-bench`, a dataset containing the existing public task
+   definitions, task/scorecard/manifest JSON schemas, the dataset card, evaluation
+   configuration and first-party licence. Every exported task must explicitly be
+   public and have a unique identity. The snapshot contains no historical artwork,
+   hidden tasks, model results, ratings or participant records.
 2. `edithatogo/pelican-bench-explorer`, a static HTML Space for importing local
    scorecards and runner records, filtering by task/model/outcome, and inspecting
    reported values and original JSON. It retains unscored failures and does not
    infer empirical validity from imported evidence labels.
-3. `edithatogo/pelican-bench-openenv`, a separately deployed environment boundary for
-   PelicanCanvas and later real-application adapters.
+3. `edithatogo/pelican-bench-openenv`, a proposed environment boundary for
+   PelicanCanvas and later real-application adapters. It remains an ineligible
+   transport placeholder and is not included in either development snapshot.
 
-The dataset is authoritative. Spaces consume pinned dataset revisions and must not contain
-sealed tasks, credentials or unversioned normative scores.
+The dataset and explorer include a publication manifest with the exact GitHub
+source commit and every exported file's size and SHA-256. The explorer reads only
+locally selected files; it does not fetch the dataset. Neither surface may contain
+sealed tasks, credentials or unversioned normative scores. These E2 engineering
+snapshots do not constitute an empirically qualified benchmark release.
 
 The `hub` installation extra contains only the Hub publishing client. The explorer
 has no Python or npm runtime dependencies; its `explorer` extra is empty for
@@ -29,6 +36,14 @@ SDK contract, and audits the actual locked Hub client closure before authenticat
 OpenEnv remains a transport placeholder and fails preflight rather than being
 misdeclared as a Gradio Space. The separate Gradio human-study reference remains
 unpublished and unqualified. See [the explorer migration and advisory history](reproducible-environments.md#explorer-dependency-hold).
+
+Publication refuses unmanaged files on the remote target, uses its current commit
+as the upload parent, and reads every exported byte back at the resulting immutable
+Hub revision. Successful receipts are retained as
+`<surface>-<remote-revision>-receipt.json`; re-publication of the same snapshot is
+idempotent and a conflicting receipt cannot overwrite existing evidence. A failed
+attempt creates no success receipt. A retained earlier receipt proves only its
+named revision and never the outcome of a later attempt.
 
 ## Storage and jobs
 

@@ -30,10 +30,16 @@
 
 ## P3 Hardened
 
-**Phase state:** `partial`
+**Phase state:** `complete`
 
 - [x] Task: Meet stable performance, fuzzing, security and supply-chain budgets. Evidence: `docs/rights-audit-hardening.md`, `tests/edge/test_source_rights_limits.py`, `tests/property/test_source_rights_properties.py`; full `scripts/harness.sh` (`HARNESS_OK`). Commit: `b6fdc4a`.
 - [x] Task: Complete bridge, migration and deprecation policy. Evidence: `docs/source-rights-lifecycle.md`, exact ledger schema enforcement in `src/pelicanbench/source_rights.py`, and migration fixtures in `tests/test_source_rights.py`; full `scripts/harness.sh` (`HARNESS_OK`). Commit: `6703bcd`.
 - [x] Task: Validate operational ownership, incident response and archival. Evidence: `data/sources/operations-policy.json`, `docs/source-rights-incident-runbook.md`, `tests/contract/test_source_rights_operations.py`; full `scripts/harness.sh` (`HARNESS_OK`). Commit: `20507f4`.
 - [x] Task: Review fixes. Reject symlinked parent directories as well as symlinked artifact files, with an edge regression test and full `scripts/harness.sh` (`HARNESS_OK`). Commit: `8043502`.
-- [ ] Task: Phase verification and stable-release checkpoint. Partial progress recorded: explicit V1 exclusion of restricted historical bytes committed in `data/sources/rights-ledger.json` and `docs/rights-review-packet-t01-2026-08-19.md`; backup steward recorded in `data/sources/operations-policy.json`. Under D037, agent-panel analysis is preparation only and cannot close the rights gate. RB-05-C1 remains planned until every artifact has a redacted, hash-bound permission/redistribution decision; unresolved artifacts remain link-/metadata-only or quarantined.
+- [x] Task: Reconcile the scoped phase checkpoint to the accepted 23 August five-input rights packet. D048 identifies the historical decision-label collision and preserves the exact accepted hashes; new MIT candidates remain outside the acceptance. Current verification and review evidence: `docs/tracks-t00-t20-review-2026-12-15.md`, `benchmark/evidence/source-history-2026-12-15/current-rights-audit.json`. The receipt records steward-accepted agent reviews, not independent human/legal approval.
+
+## Current implementation review — 15 December 2026
+
+- [x] Reject unknown/duplicate ledger decisions and incompatible raw or nested content for link-only sources; a record-level project-original label cannot bypass an existing restrictive decision. Evidence: `src/pelicanbench/source_rights.py`, `tests/test_source_rights.py`; focused tests pass.
+- [x] Preserve the accepted registry, ledger and three artifact hashes, and keep newly acquired licensed SVGs outside that accepted inventory. Evidence: the dated completion record and candidate manifest; the admission regression in `tests/integration/test_licensed_history.py` rejects unreviewed promotion.
+- [x] Complete scoped Conductor code review and retain full-harness receiving evidence in `docs/tracks-t00-t20-review-2026-12-15.md`. Archival implements the accepted technical scope; no new independent source approval is asserted.

@@ -1,5 +1,5 @@
 {
-  "blocker": "Drift, release and complete local packaging contracts are E2 fixture-verified; multiple remote production releases, attestations and independent reproductions are needed for operational validation.",
+  "blocker": "Drift, complete local packaging and immutable GitHub publication contracts are E2 fixture-verified; actual remote production releases, attestations and independent reproductions are still needed for operational validation.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/drift.py",
@@ -8,17 +8,20 @@
     "src/pelicanbench/release_packaging.py",
     "src/pelicanbench/release_records.py",
     "scripts/package_release.py",
-    "tests/test_release_packaging.py"
+    "tests/test_release_packaging.py",
+    "scripts/publish_github_release.py",
+    ".github/workflows/release.yml",
+    "tests/contract/test_immutable_release_publication.py"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
   "github": {
-    "parent_issue": null,
+    "parent_issue": 135,
     "phase_issues": {
-      "P0": null,
-      "P1": null,
-      "P2": null,
-      "P3": null
+      "P0": 128,
+      "P1": 129,
+      "P2": 132,
+      "P3": 134
     }
   },
   "phase_status": {
@@ -33,5 +36,5 @@
   "title": "Maturity, drift, releases and maintenance",
   "track_id": "T20",
   "type": "programme",
-  "updated_at": "2026-08-01T00:00:00Z"
+  "updated_at": "2026-12-15T00:00:00Z"
 }
