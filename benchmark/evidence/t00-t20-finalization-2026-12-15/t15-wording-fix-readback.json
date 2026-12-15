@@ -1,0 +1,17 @@
+{
+  "candidate_mutated_by_reviewer": false,
+  "current_statement": "Earlier capture with unchanged renderer/runtime inputs and byte-identical regenerated SVGs; the two producer guard changes are separately qualified; no new native Penpot temporal run.",
+  "exact_wording_replacement_only": true,
+  "finding": "T15-P1-source-wording",
+  "inverse_reconstructs_reviewed_prior_file": true,
+  "no_new_execution": true,
+  "no_source_or_test_change": true,
+  "passed": true,
+  "path": "conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md",
+  "prior_review_sha256": "sha256:e9270572971b3ed81413eadd51d263fa72ccd71a3a7849a40998e07495b4faab",
+  "repaired_sha256": "sha256:a16e04c0bd1aac36787912cd466f462bfacaf4a9be41a862f9fa66cf33bd11fb",
+  "review_date": "2026-12-15",
+  "reviewed_before_sha256": "sha256:600ba83126304181d82ad322eaf47924da79b2f9512ee7bca62e25e9c77b745f",
+  "reviewer": "receiving_checks",
+  "schema_version": "pelicanbench.t15-wording-fix-readback.v1"
+}

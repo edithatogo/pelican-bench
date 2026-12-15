@@ -1,0 +1,71 @@
+{
+  "actual_github_replacement_executed": false,
+  "additional_archive_approval_created": false,
+  "current_approved_reparent_authorizations": {},
+  "focused_junit_sha256": "sha256:b4533af2f90f8f343e9a5d88abe96612b63d28d3665a62049148d23948608cc1",
+  "focused_test_counts": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 52
+  },
+  "legacy_transfer_records_modified": false,
+  "passed": true,
+  "preview_helper_executed": false,
+  "real_current_repository_tracks": 28,
+  "review_findings": [],
+  "reviewed_boundaries": [
+    "New registry/proposal/decision digests are all syntactically valid and exact; null cannot disable digest checking.",
+    "Unapproved and preview relations grant no replacement capability.",
+    "Registry preserves original phase/package records; current package content changes only owner and ID prefix.",
+    "Every approved unfinished package is present exactly once with its existing issue number.",
+    "Live child and old/new parent identities are read before replacement; old phase cannot be reused as successor.",
+    "Replacement post-readback must preserve child identity and establish the new parent; failed/unavailable reads propagate.",
+    "Ordinary attachment fallback and existing implementation definitions other than guarded main dispatch remain AST-identical."
+  ],
+  "reviewer": "root-independent-code-review",
+  "schema_version": "pelicanbench.issue-reparent-independent-review.v1",
+  "scientific_acceptance_changed": false,
+  "source_base": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "source_files": [
+    {
+      "added_definitions": [
+        "_require_transfer",
+        "_transfer_object",
+        "approved_acceptance_reparents",
+        "attach_approved_acceptance_sub_issue"
+      ],
+      "changed_existing_definitions": [
+        "main"
+      ],
+      "path": "scripts/sync_github_issues.py",
+      "sha256": "sha256:9fc56e74560588fdd333ab4fe5c5fea99fb5a3ec85d02bd539584ac437c39653"
+    },
+    {
+      "added_definitions": [
+        "_authorization",
+        "_fake_reparent_api",
+        "approved_handoff",
+        "test_apply_uses_the_guard_and_preserves_existing_package_number",
+        "test_approved_handoff_cannot_reuse_the_predecessor_phase_as_successor",
+        "test_approved_handoff_failed_readback_is_not_swallowed",
+        "test_approved_handoff_is_idempotent_when_parent_is_already_correct",
+        "test_approved_handoff_moves_only_the_same_issue_from_registered_parent",
+        "test_approved_handoff_refuses_unexpected_parent_without_replacement",
+        "test_child_identity_changed_after_reparent_fails_readback",
+        "test_declared_successor_cannot_omit_an_approved_unfinished_package",
+        "test_missing_actual_parent_fails_without_replacement",
+        "test_null_registry_digest_cannot_disable_approval_binding",
+        "test_ordinary_and_legacy_tracks_do_not_gain_reparent_authority",
+        "test_ordinary_attachment_keeps_native_api_fallback",
+        "test_proposed_preview_relations_never_authorize_replacement",
+        "test_symlink_registry_never_authorizes_replacement",
+        "test_unapproved_or_mismatched_handoffs_never_authorize_replacement",
+        "test_unapproved_transfer_stops_apply_before_any_remote_mutation"
+      ],
+      "changed_existing_definitions": [],
+      "path": "tests/integration/test_issue_workgraph_sync.py",
+      "sha256": "sha256:ca656d613a1b5aaaea2541174484b2b2497498c29a3d8d9c3df11a3465e64b05"
+    }
+  ]
+}

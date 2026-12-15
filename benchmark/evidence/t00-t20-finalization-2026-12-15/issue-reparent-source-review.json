@@ -1,0 +1,64 @@
+{
+  "source_base": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "files": [
+    {
+      "path": "scripts/sync_github_issues.py",
+      "base_sha256": "sha256:a324670643a95618535aa6f471bc04917cd860583102b494024f6adc958838e0",
+      "sha256": "sha256:9fc56e74560588fdd333ab4fe5c5fea99fb5a3ec85d02bd539584ac437c39653",
+      "ast_sha256": "sha256:4a00db006a9eeb825e62b8494c166a568ea4b7311f20e8cb0c21e5a3ef167068",
+      "existing_definitions_changed": [
+        "main"
+      ],
+      "new_definitions": [
+        "_require_transfer",
+        "_transfer_object",
+        "approved_acceptance_reparents",
+        "attach_approved_acceptance_sub_issue"
+      ]
+    },
+    {
+      "path": "tests/integration/test_issue_workgraph_sync.py",
+      "base_sha256": "sha256:cdf655e8713c4dc50b647003f8a9d7f3b061b1347acc65f66595b1530c3f1f91",
+      "sha256": "sha256:ca656d613a1b5aaaea2541174484b2b2497498c29a3d8d9c3df11a3465e64b05",
+      "ast_sha256": "sha256:395a96ca9599698614f4df1b1c93680be9045fd33ca89800a1ec06388d69648b",
+      "existing_definitions_changed": [],
+      "new_definitions": [
+        "approved_handoff",
+        "_authorization",
+        "_fake_reparent_api",
+        "test_approved_handoff_moves_only_the_same_issue_from_registered_parent",
+        "test_approved_handoff_is_idempotent_when_parent_is_already_correct",
+        "test_approved_handoff_refuses_unexpected_parent_without_replacement",
+        "test_approved_handoff_failed_readback_is_not_swallowed",
+        "test_unapproved_or_mismatched_handoffs_never_authorize_replacement",
+        "test_ordinary_and_legacy_tracks_do_not_gain_reparent_authority",
+        "test_approved_handoff_cannot_reuse_the_predecessor_phase_as_successor",
+        "test_declared_successor_cannot_omit_an_approved_unfinished_package",
+        "test_null_registry_digest_cannot_disable_approval_binding",
+        "test_missing_actual_parent_fails_without_replacement",
+        "test_child_identity_changed_after_reparent_fails_readback",
+        "test_proposed_preview_relations_never_authorize_replacement",
+        "test_unapproved_transfer_stops_apply_before_any_remote_mutation",
+        "test_ordinary_attachment_keeps_native_api_fallback",
+        "test_apply_uses_the_guard_and_preserves_existing_package_number",
+        "test_symlink_registry_never_authorizes_replacement"
+      ]
+    }
+  ],
+  "helper": {
+    "path": "/tmp/prepare-pelican-archive-preview-0312.py",
+    "sha256": "sha256:ae686969b623365e06080fc21729f4df612bd94497d0cd5e24fa0a43690bcd31",
+    "bytes": 27223,
+    "preview_executed": false
+  },
+  "focused_tests": {
+    "path": "/tmp/pelican-issue-sync-reparent-final-0312.xml",
+    "sha256": "sha256:b4533af2f90f8f343e9a5d88abe96612b63d28d3665a62049148d23948608cc1",
+    "cases": 52,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "approval_record_created": false,
+  "remote_mutations": false
+}

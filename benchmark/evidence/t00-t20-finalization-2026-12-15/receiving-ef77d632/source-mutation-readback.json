@@ -1,0 +1,400 @@
+{
+  "all_inputs_matched": true,
+  "artifact_id": 16898238644,
+  "artifact_zip_sha256": "sha256:4f5ab0d4cc229ee473455c0b6a44ad8acb9a0e4905c64ae69ef391ff61b5237a",
+  "canonical_targets_unchanged": true,
+  "cases": [
+    {
+      "classification": "killed",
+      "failed_call_count": 3,
+      "id": "range-native-01",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "range-native-04",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 4,
+      "id": "range-native-06",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 4,
+      "id": "range-native-08",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 4,
+      "id": "range-native-09",
+      "target_witnessed": true
+    },
+    {
+      "classification": "survived",
+      "failed_call_count": 0,
+      "id": "range-native-02",
+      "target_witnessed": true
+    },
+    {
+      "classification": "survived",
+      "failed_call_count": 0,
+      "id": "range-native-03",
+      "target_witnessed": true
+    },
+    {
+      "classification": "survived",
+      "failed_call_count": 0,
+      "id": "range-native-07",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "canvas-reset-history",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "canvas-reset-checkpoints",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "canvas-reset-events",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "canvas-state-detachment",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "canvas-state-step-count",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "canvas-step-capacity",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "canvas-restore-history",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "canvas-restore-detachment",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "canvas-svg-quote-escape",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "canvas-sanitizer-javascript",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "canvas-sanitizer-url",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "canvas-sanitizer-data",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "session-completed-stages",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "session-next-stage",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "session-prompt-disclosure",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "session-submit-order",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "session-submit-lock",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "session-export-responses",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "response-validation-property",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "response-validation-export",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "model-outcome-attempts",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "model-outcome-first-attempt",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "model-outcome-secure-render",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "judge-outcome-booleans",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "judge-outcome-agreement",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "simon-policy-positive-bounds",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "contract-export-payload-binding",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "candidate-finding-error-severity",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "candidate-error-eligibility",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "candidate-export-failed-status",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "prompt-mapping-metadata-detachment",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "prompt-export-source-identity",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "entity-export-grounded-span",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "annotation-export-mentions",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "stage-receipt-predecessor",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "prospective-cell-eligibility",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "prospective-stage-required-count",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "prospective-summary-stage-gates",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "model-cell-exact-seed",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "model-result-failed-qualification",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "judge-cell-artifact-binding",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "judge-result-empirical-gate",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "metadata-entry-content-retention",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "metadata-corpus-export-status",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "simulation-step-executed-action",
+      "target_witnessed": true
+    },
+    {
+      "classification": "killed",
+      "failed_call_count": 1,
+      "id": "simulation-receipt-error-count",
+      "target_witnessed": true
+    }
+  ],
+  "complete": true,
+  "counts": {
+    "killed": 51,
+    "survived": 3
+  },
+  "declared_methods": 36,
+  "decorated_classes": 29,
+  "elapsed_seconds": 104.5885,
+  "errors": [],
+  "exclusions": [
+    {
+      "reason": "Original 5103-case counts and 1526 survivor inventory remain unchanged. Eight source replays are reported separately.",
+      "scope": "native mutmut historical results"
+    },
+    {
+      "reason": "Expected equivalent survivors only under strictly ordered finite cutoffs; no general equivalence claim for malformed or unordered cutoffs.",
+      "scope": "range-native-02, range-native-03, range-native-07"
+    },
+    {
+      "reason": "Each of the 36 declared decorated-class methods has at least one explicit fault hypothesis. This is method-body reach, not exhaustive mutations, branch coverage or a test of every decorator behavior.",
+      "scope": "mutations beyond the explicit hypotheses and modules outside the fixed inventory"
+    },
+    {
+      "reason": "No invented source mutation for generated __init__, __eq__, or other compiler-generated methods.",
+      "scope": "dataclass-generated methods without source method bodies"
+    },
+    {
+      "reason": "Public synthetic source mutations provide technical E2 evidence only; they do not substitute for human or independent studies.",
+      "scope": "empirical visual robustness and independent scorer challenges"
+    }
+  ],
+  "executed_checkout_sha": "6c94651937916015199a8e5e911d613bb6cac5ca",
+  "expectations_met": true,
+  "group_counts": {
+    "decorated-method": {
+      "killed": 46
+    },
+    "native-survivor-recheck": {
+      "killed": 5,
+      "survived": 3
+    }
+  },
+  "head_sha": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "inputs_bound_to_published_head": 98,
+  "job_id": 152662626868,
+  "native_mutmut_counts_unchanged": true,
+  "passed": true,
+  "python": "3.14.10 (main, Oct 26 2026, 14:17:03) [GCC 15.2.0]",
+  "receipt_sha256": "sha256:087716b4813047d31af6467abf2800c8a76def3f5dc8769220453467f7a1d4dd",
+  "retained_trials_and_witnesses_verified": 92,
+  "run_id": 49578264115,
+  "schema_version": "pelicanbench.hosted-source-mutation-readback.v1",
+  "scope": "54 explicit supplementary source mutation hypotheses; separate from current native mutmut run and not exhaustive mutation coverage",
+  "source_tree": "2998767ea908df680d7a61d245a013e48cd17560",
+  "survivors": [
+    {
+      "id": "range-native-02",
+      "rationale": "Under strictly ordered cutoffs, the rising ramp also evaluates to zero at low: equivalent domain boundary."
+    },
+    {
+      "id": "range-native-03",
+      "rationale": "Under strictly ordered cutoffs, the falling ramp also evaluates to zero at high: equivalent domain boundary."
+    },
+    {
+      "id": "range-native-07",
+      "rationale": "The preceding inclusive plateau already consumes ideal_low: equivalent domain branch."
+    }
+  ]
+}

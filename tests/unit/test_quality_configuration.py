@@ -58,7 +58,7 @@ def test_harness_optional_conformance_lanes_are_conditional(root: Path) -> None:
     assert "\n  entire status\n" not in harness
 
 
-@pytest.mark.parametrize("category,limit", [("unit", 600), ("e2e", 180), ("integration", 60)])
+@pytest.mark.parametrize("category,limit", [("unit", 600), ("e2e", 180), ("integration", 180)])
 def test_taxonomy_watchdogs_remain_finite_and_fail_closed(
     root: Path, monkeypatch: pytest.MonkeyPatch, category: str, limit: int
 ) -> None:

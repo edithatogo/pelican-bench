@@ -49,7 +49,10 @@ DEFAULT_CATEGORY_TIMEOUT_SECONDS = 60
 # macOS arm64 passed the full suite in 117.73s, but its isolated e2e lane hit
 # the 60s watchdog after 23 tests (Actions run 49401908661). Retain a finite
 # limit with host headroom; selectors, test assertions and other limits stay fixed.
-CATEGORY_TIMEOUT_SECONDS = {"unit": 600, "e2e": 180}
+# The macOS integration taxonomy exceeded 60s after its primary suite passed
+# (Actions run 49578264062, job 152662221526). Give this repeated category the
+# same finite administrative headroom as e2e; fresh macOS receiving is required.
+CATEGORY_TIMEOUT_SECONDS = {"unit": 600, "integration": 180, "e2e": 180}
 
 CATEGORIES = tuple(CATEGORY_SELECTORS)
 MAX_FAILURE_OUTPUT_CHARS = 65_536

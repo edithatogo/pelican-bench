@@ -1,5 +1,5 @@
 {
-  "blocker": "Received checkpoint main d7f1288 passed its configured remote checks; the shared Renovate preset at 973d9bb passed strict validation. The final reviewed continuation passes the local full harness but awaits fresh remote analyzer and provider readback. Real supported-agent Entire session provenance, release attestations and independent published-release verification remain open. The 90-percent gate is combined line/branch coverage.",
+  "blocker": "Configured locked analyzers, Codecov and Renovate passed actual hosted receiving at ef77d632. The Mac clean-clone taxonomy exhausted its original 60-second integration watchdog; its finite repair still requires a successful hosted Mac run and Linux/Mac comparison. Real supported-agent Entire session provenance, release attestations and independent published-release verification remain open. The unchanged 90-percent gate is combined line/branch coverage.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     ".github/workflows",
@@ -56,7 +56,13 @@
     "benchmark/evidence/all-tracks-2026-12-15/validation/attempt2-serialization-review.json",
     "benchmark/evidence/t00-t20-finalization-2026-12-15/privacy-archive-recovery-candidate.json",
     "benchmark/evidence/t00-t20-finalization-2026-12-15/privacy-archives-recovered-8310d10.json",
-    "benchmark/evidence/t00-t20-finalization-2026-12-15/workflow-review.json"
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/workflow-review.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/receiving-assessment.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/provider-observations.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/codecov-yaml-validation.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/privacy-independent-readback.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/clean-clone-ubuntu-independent-readback.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/clean-clone-macos-failure-readback.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -81,5 +87,5 @@
   "title": "CI/CD, supply chain and Entire provenance",
   "track_id": "T12",
   "type": "programme",
-  "updated_at": "2026-12-15T12:41:33.761420+00:00"
+  "updated_at": "2026-12-15T16:05:25.352848+00:00"
 }

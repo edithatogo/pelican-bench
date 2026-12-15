@@ -1,0 +1,95 @@
+{
+  "artifact": {
+    "bytes": 180799,
+    "expanded_bytes": 536162,
+    "id": 16895348137,
+    "members_crc_read": 64,
+    "path": "/tmp/pelican-receiving-0312/publication-pr249-49569443046.zip",
+    "sha256": "sha256:9512607d458b6236f326cce7ef2cf4ce459d099216350dfd9cf3fa21f42c4ca8"
+  },
+  "attempt": 1,
+  "bundle": {
+    "all_sizes_hashes_verified": true,
+    "bundle_hash": "sha256:1819026af815456d297a177d804caf9fa846a4ecb290ecbea4fbb6bb0bd2ca87",
+    "files": 48,
+    "hidden_sourceright_workspace_present": true,
+    "manifest_sha256": "sha256:8b896985ac8e07581f36aa466ef88f8bd4642a999b06d12c20ab1d1d4acccea8",
+    "sha256sums_entries": 49
+  },
+  "executed_checkout": "cba84212a45c11feccd3bc647c8662fba854d33e",
+  "executed_head": "6a7cfcf449f6fe29207fc9b9cfd506683913c816",
+  "executed_tree": "1880a25c539d274db0f8edc4c3caebec77befd23",
+  "external_publication_performed": false,
+  "human_gates": [
+    "confirm authorship, affiliations, ORCID, funding, and conflicts",
+    "compare canonical, cleaner, and collector outputs and review every source diff",
+    "review Textstat readability evidence without treating generic scores as scientific quality thresholds",
+    "select the arXiv category, license, and endorsement path",
+    "review the final source package and PDF",
+    "perform the authenticated arXiv upload"
+  ],
+  "human_review_performed": false,
+  "job_id": 152630642391,
+  "new_build_or_test_execution_by_reviewer": false,
+  "observer": "receiving_checks",
+  "passed": true,
+  "pdf": {
+    "embedded_fonts": 6,
+    "fresh_pdfinfo_and_pdffonts_readback": true,
+    "pages": 2,
+    "sha256": "sha256:7aa73f11b44a1898d2c01e374ba66ca76059c16ed5ebfac16b47fef0bf0395ca"
+  },
+  "provider_commit": "18cb345a12664b9564e7c86f9b6e08ab31f8c234",
+  "provider_job_log": {
+    "bytes": 83709,
+    "path": "/tmp/pelican-receiving-0312/publication-pr249-49569443046-job.log",
+    "sha256": "sha256:02bee27b9ee3953856430e0827e7b8af82a8a5df9edd3fffa9914c58ccb6a2bc"
+  },
+  "provider_observation": {
+    "bytes": 20291,
+    "path": "/tmp/pelican-receiving-0312/publication-pr249-provider-observation.json",
+    "sha256": "sha256:1ddc090eedc57bd6ef3cc4bea79d250ffcf9161796005a7182b3ba45e004627b"
+  },
+  "provider_readiness": "ready_for_human_review",
+  "qualification_scope": "Actual historical PR249 publication execution, with all 49 previously declared publication input files proved byte-identical to ef77d632. No whole-tree equivalence or new ef77 execution is claimed.",
+  "receiving_commit": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "review_date": "2026-12-15",
+  "rights_promoted": false,
+  "run_id": 49569443046,
+  "run_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49569443046",
+  "schema_version": "pelicanbench.t19-current-input-publication-readback.v1",
+  "scientific_acceptance": false,
+  "source_archive": {
+    "exact_current_manuscript_files": true,
+    "regular_files": [
+      "main.tex",
+      "references.bib"
+    ],
+    "sha256": "sha256:761885cd162ec558f6b99c559af301070ef988524f04e5f9bd0862ae4b11aa7f"
+  },
+  "source_date_epoch": 1797292800,
+  "source_inputs": {
+    "all_equal_to_ef77": true,
+    "copied_files_equal_to_ef77": 39,
+    "declared_inputs_verified": 49
+  },
+  "sourceright": {
+    "new_human_decisions": 0,
+    "references": 5,
+    "review_queue_count": 5,
+    "sidecar_sha256": "sha256:e58fde799c1ebf1a55d1dd06521af7b6a197691b5bd1014f9c931ce38ea523d1",
+    "summary": {
+      "ai_risk_issue_count": 5,
+      "conflict_count": 0,
+      "error_count": 0,
+      "info_count": 5,
+      "review_queue_count": 5,
+      "total_references": 5,
+      "unresolved_count": 0,
+      "verified_references": 5,
+      "warning_count": 5
+    },
+    "valid_csl": true,
+    "version": "0.1.20"
+  }
+}

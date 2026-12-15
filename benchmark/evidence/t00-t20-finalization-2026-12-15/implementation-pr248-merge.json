@@ -1,0 +1,35 @@
+{
+  "additional_archives_applied": false,
+  "administrative_bypass": false,
+  "base_before_merge": "e1c47a47c7599a844452dc0bea5c99e23fde0d21",
+  "expected_head_enforced": true,
+  "force_push": false,
+  "hold_labels": [],
+  "identical_tree": "2998767ea908df680d7a61d245a013e48cd17560",
+  "implementation_head": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "merge_method": "merge",
+  "merged": true,
+  "native_receiving_passed": true,
+  "preserved_mac_failure": {
+    "actual_repaired_macos_and_comparison_passed": false,
+    "followup_repair_prepared": true,
+    "job_id": 152662221526,
+    "run_id": 49578264062
+  },
+  "protected_checks_passed": [
+    "python (3.14)",
+    "python-quality",
+    "installed-wheel",
+    "privacy-and-secrets",
+    "renderer-bridge",
+    "rust",
+    "audit",
+    "ontology-shacl"
+  ],
+  "pull_request": 248,
+  "receiving_main_checks_pending": true,
+  "receiving_merge": "0635d69d874c9418b635fb47e73ee9600a4f2093",
+  "repository": "edithatogo/pelican-bench",
+  "schema_version": "pelicanbench.implementation-merge.v1",
+  "unresolved_review_threads": 0
+}

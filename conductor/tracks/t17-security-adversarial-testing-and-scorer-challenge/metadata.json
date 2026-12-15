@@ -1,5 +1,5 @@
 {
-  "blocker": "The original 5,103-case native campaign remains retained with 1,526 survivors. A separate source campaign now preserves decorators and witnesses all 36 declared method bodies in the 14-module inventory: 51 of 54 faults are killed, with three explicitly domain-equivalent survivors and no infrastructure failure. Final full native receiving execution remains required. Native OCR false positives, empirical attack discrimination, human adjudication, sustained independent fuzzing and external challenge remain outstanding.",
+  "blocker": "Actual ef77 native receiving completed 5,122 mutations: 3,677 killed and 1,445 survivors retained unchanged for triage. Both selected SVG regression mutants are killed; the 14 modules and 191 staged test files are source-bound. Separate source mutation retains 51 kills and three domain-equivalent outcomes across 54 hypotheses. Broader consequential native-survivor triage, OCR specificity, empirical attack discrimination, human adjudication, sustained independent fuzzing and external challenge remain open.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/svg.py",
@@ -58,7 +58,12 @@
     "benchmark/evidence/t00-t20-finalization-2026-12-15/privacy-provider-forward-independent-review.json",
     "benchmark/evidence/t00-t20-finalization-2026-12-15/receipt-serialization-review.json",
     "benchmark/evidence/t00-t20-finalization-2026-12-15/final-bandit-reviewed-receipt.json",
-    "benchmark/evidence/t00-t20-finalization-2026-12-15/final-bandit-reviewed.json"
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/final-bandit-reviewed.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/retention.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-receipt.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-outcomes.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-comparison.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-survivors.txt"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -85,5 +90,5 @@
   "title": "Security, adversarial testing and scorer challenge",
   "track_id": "T17",
   "type": "programme",
-  "updated_at": "2026-12-15T07:30:54.796014+00:00"
+  "updated_at": "2026-12-15T16:34:32.911390+00:00"
 }

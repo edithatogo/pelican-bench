@@ -119,3 +119,23 @@ candidate-provider checklist above remains a dated history; the received provide
 and its actual hosted manuscript build supersede its missing-execution state.
 P3 and whole-track archival remain open for scientific/reference verification,
 authorship/category/licence decisions, empirical results and publication.
+
+## Publication input receiving — 15 December 2026
+
+The historical f646 publication receipt no longer has complete input equivalence
+to the integrated source: the workflow concurrency setting, `CITATION.cff` and
+`docs/data-card.md` changed in received PR #249. Its original receipt remains
+unchanged. Actual PR #249 publication run `49569443046`, job `152630642391`,
+succeeded with all 49 declared inputs byte-identical to `ef77d632`. Independent
+readback verified its 48-file bundle, 49 checksum entries, source archive,
+two-page PDF with six embedded fonts and SourceRight results.
+
+This establishes the declared input projection, not whole-tree equivalence or a
+new provider execution at ef77. The local integrated harness separately built
+and compared two deterministic publication bundles using those current inputs;
+it did not run the hosted provider's LaTeX/PDF/SourceRight toolchain. All five
+references remain queued for human review, and the six human publication gates
+remain open. No external publication, authorship decision or empirical acceptance
+was performed. Exact source and artifact bindings are retained in
+`benchmark/evidence/t00-t20-finalization-2026-12-15/t19-ef77-publication-source-review.json`
+and `t19-pr249-current-publication-artifact-readback.json`.

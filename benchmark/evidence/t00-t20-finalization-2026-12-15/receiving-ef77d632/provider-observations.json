@@ -1,0 +1,153 @@
+{
+  "schema_version": "pelicanbench.t12-current-head-provider-observations.v1",
+  "repository": "edithatogo/pelican-bench",
+  "pull_request": 248,
+  "head_sha": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "executed_checkout_sha": "6c94651937916015199a8e5e911d613bb6cac5ca",
+  "executed_tree": "2998767ea908df680d7a61d245a013e48cd17560",
+  "requested_tree": "2998767ea908df680d7a61d245a013e48cd17560",
+  "source_binding": "Executed GitHub PR merge and requested head have identical Git trees; individual job logs also record the executed checkout.",
+  "runs": {
+    "quality": {
+      "id": 49578264034,
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49578264034",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+      "event": "pull_request",
+      "attempt": 1,
+      "started_at": "2026-12-15T15:37:10Z",
+      "updated_at": "2026-12-15T15:38:37Z"
+    },
+    "security": {
+      "id": 49578264032,
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49578264032",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+      "event": "pull_request",
+      "attempt": 1,
+      "started_at": "2026-12-15T15:37:10Z",
+      "updated_at": "2026-12-15T15:37:43Z"
+    },
+    "renovate": {
+      "id": 49578267304,
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49578267304",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+      "event": "pull_request",
+      "attempt": 1,
+      "started_at": "2026-12-15T15:37:11Z",
+      "updated_at": "2026-12-15T15:37:43Z"
+    },
+    "ci": {
+      "id": 49578264372,
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49578264372",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+      "event": "pull_request",
+      "attempt": 1,
+      "started_at": "2026-12-15T15:37:10Z",
+      "updated_at": "2026-12-15T15:42:58Z"
+    }
+  },
+  "issues": [
+    {
+      "number": 83,
+      "url": "https://github.com/edithatogo/pelican-bench/issues/83",
+      "title": "[T12-P2-W02] Execute strict external analyzers in remote CI",
+      "state_at_read": "open",
+      "updated_at": "2026-12-15T15:04:31Z",
+      "body": "## Conductor work package\n\n**Package:** T12-P2-W02 — Execute strict external analyzers in remote CI\n**Track:** T12 — CI/CD, supply chain and Entire provenance\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md`](../blob/main/conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md)\n\nHistorical native CI and configured external analyzers have run; qualify the current remediation revision with locked dependencies.\n\n## Acceptance criteria\n\n- [ ] Every analyzer succeeds remotely.\n\n## Evidence\n\n- `.github/workflows/quality.yml`\n- `docs/review-remediation-2026-12-15.md`\n\n## Current constraint\n\nFresh exact-head analyzer checks remain required for the current revision.\n\nThis issue is generated from the authoritative Conductor work-package sources.\n"
+    },
+    {
+      "number": 84,
+      "url": "https://github.com/edithatogo/pelican-bench/issues/84",
+      "title": "[T12-P2-W03] Activate Codecov and Renovate evidence",
+      "state_at_read": "open",
+      "updated_at": "2026-12-15T15:04:33Z",
+      "body": "## Conductor work package\n\n**Package:** T12-P2-W03 — Activate Codecov and Renovate evidence\n**Track:** T12 — CI/CD, supply chain and Entire provenance\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md`](../blob/main/conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md)\n\nHosted Renovate and Codecov evidence exists, recorded in T12; verify the current locked CI and configuration migration.\n\n## Acceptance criteria\n\n- [ ] Codecov and Renovate report remotely.\n\n## Evidence\n\n- `codecov.yml`\n- `renovate.json`\n- `conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md`\n\n## Current constraint\n\nCurrent-head provider readback and Renovate schema acceptance remain to be verified.\n\nThis issue is generated from the authoritative Conductor work-package sources.\n"
+    }
+  ],
+  "codecov_checks": [
+    {
+      "id": 152667463391,
+      "name": "codecov/patch",
+      "head_sha": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-15T15:43:46Z",
+      "completed_at": "2026-12-15T15:43:46Z",
+      "html_url": "https://github.com/edithatogo/pelican-bench/runs/152667463391",
+      "details_url": "https://app.codecov.io/gh/edithatogo/pelican-bench/pull/248",
+      "title": "Coverage not affected when comparing d7f1288...ef77d63",
+      "summary": "[View this Pull Request on Codecov](https://app.codecov.io/gh/edithatogo/pelican-bench/pull/248?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=checks&utm_campaign=pr+comments&utm_term=Dylan+A+Mordaunt)\n\nCoverage not affected when comparing d7f1288...ef77d63",
+      "app": {
+        "id": 254,
+        "slug": "codecov"
+      }
+    }
+  ],
+  "renovate_dashboard": {
+    "number": 178,
+    "url": "https://github.com/edithatogo/pelican-bench/issues/178",
+    "author": "renovate[bot]",
+    "updated_at": "2026-12-15T15:04:45Z",
+    "body": "This issue lists Renovate updates and detected dependencies. Read the [Dependency Dashboard](https://docs.renovatebot.com/key-concepts/dashboard/) docs to learn more.<br>[View this repository on the Mend.io Web Portal](https://developer.mend.io/github/edithatogo/pelican-bench).\n\n## Config Migration Needed\n\n - [ ] <!-- create-config-migration-pr --> Select this checkbox to let Renovate create an automated Config Migration PR.\n\n## Abandoned Dependencies\n\nThe following dependencies have not received updates for an extended period and may be unmaintained.\n\n> [!NOTE]\n> Packages are marked as abandoned when they exceed the [`abandonmentThreshold`](https://docs.renovatebot.com/configuration-options/#abandonmentthreshold) since their last release. Unlike deprecated packages with official notices, abandonment is detected by release inactivity.\n> \n<details>\n<summary>View abandoned dependencies (3)</summary>\n\n| Datasource | Package | Last Updated |\n|------------|------|-------------|\n| github-actions | [fair-software/howfairis-github-action](https://redirect.github.com/fair-software/howfairis-github-action) | `2022-03-17` |\n| npm | [gltf-validator](https://redirect.github.com/KhronosGroup/glTF-Validator) | `2024-10-22` |\n| pep621 | [defusedxml](https://redirect.github.com/tiran/defusedxml) | `2023-09-29` |\n\n</details>\n\n\n## Pending Approval\n\nThe following branches are pending approval. To create them, click on a checkbox below.\n\n - [ ] <!-- approve-branch=renovate/actions-setup-node-7.x -->chore(deps): update actions/setup-node action to v7\n - [ ] <!-- approve-branch=renovate/ubuntu-26.x -->chore(deps): update dependency ubuntu to v26\n - [ ] <!-- approve-all-pending-prs -->🔐 **Create all pending approval PRs at once** 🔐\n\n## Awaiting Schedule\n\nThe following updates are awaiting their schedule. To get an update now, click on a checkbox below.\n\n - [ ] <!-- unschedule-branch=renovate/github-actions -->chore(deps): pin dependencies (`actions/setup-node`, `actions/setup-python`, `github/codeql-action`)\n - [ ] <!-- unschedule-branch=renovate/pin-dependencies -->fix(deps): pin dependencies (`cairosvg`, `defusedxml`, `hatchling`, `huggingface-hub`, `jsonschema`, `node`, `numpy`, `pillow`, `pydantic`, `typer`)\n - [ ] <!-- unschedule-branch=renovate/python-quality-tooling-patches -->fix(deps): pin dependencies (`basedpyright`, `coverage`, `hypothesis`, `mutmut`, `pytest`, `pytest-cov`, `pytest-randomly`, `pytest-timeout`, `pytest-xdist`, `ruff`, `ty`)\n - [ ] <!-- unschedule-branch=renovate/python-3.x -->chore(deps): update python docker tag to v3.15.2\n - [ ] <!-- unschedule-branch=renovate/lock-file-maintenance -->chore(deps): lock file maintenance\n - [ ] <!-- create-all-awaiting-schedule-prs -->🔐 **Create all awaiting schedule PRs at once** 🔐\n\n## Pending Status Checks\n\nThe following updates await pending status checks. To force their creation now, click on a checkbox below.\n\n - [ ] <!-- unpend-branch=renovate/agents-plugins-conductor-digest -->chore(deps): update .agents/plugins/conductor digest to 6e8f9a8\n - [ ] <!-- unpend-branch=renovate/gradio-6.x -->fix(deps): update dependency gradio to v6.33.1\n - [ ] <!-- unpend-branch=renovate/ghcr.io-astral-sh-uv-0.x -->chore(deps): update ghcr.io/astral-sh/uv docker tag to v0.13.15\n\n\n---\n\n> [!WARNING]\n> Renovate failed to look up the following dependencies: `Could not determine new digest for update (github-tags package fair-software/howfairis-github-action)`.\n> \n> Files affected: `.github/workflows/fair-software.yml`\n\n---\n\n\n## Detected Dependencies\n\n<details><summary>dockerfile (1)</summary>\n<blockquote>\n\n<details><summary>hf/openenv/deployment/Dockerfile (2)</summary>\n\n - `ghcr.io/astral-sh/uv 0.11.8@sha256:5cbec7ab7753a6c763c6dda6a38f085c8c585ec9f53cfb4e7368b79ca30bc881` → [Updates: `0.13.15`]\n - `python 3.14.11-slim-bookworm@sha256:8113e7fe6bf6713f1db2c837e440008dee31fa8455f28f7cc9b087044436edba` → [Updates: `3.15.2-slim-bookworm`]\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>git-submodules (1)</summary>\n<blockquote>\n\n<details><summary>.gitmodules (1)</summary>\n\n - `.agents/plugins/conductor main@f06add33b598f4262a190f234828dda551db70d7` → [Updates: `main`]\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>github-actions (26)</summary>\n<blockquote>\n\n<details><summary>.github/workflows/assurance-depth.yml (5)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/ci.yml (16)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `codecov/codecov-action v7.1.1@303a32d7a59b442fa8d48b6a1cc6825c09c847a5`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `python 3.14`\n - `python 3.14`\n - `python ${{ matrix.python-version }}`\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/clean-clone.yml (11)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/download-artifact v8.0.2@9000827ccba6bdab643e8b6fd33ac0654aef8333`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `python 3.14`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/dependency-review.yml (2)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/dependency-review-action v5.0.1@bbc44d14a204704ccc493733616cd1e93a0321ec`\n\n</details>\n\n<details><summary>.github/workflows/fair-software.yml (2)</summary>\n\n - `fair-software/howfairis-github-action v0.2.1@4c11146488125aa6e1531184eed51d781bcd5871`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n\n</details>\n\n<details><summary>.github/workflows/local-cpu-canary.yml (5)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/model-qualification.yml (5)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/mutation.yml (8)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `python 3.14`\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/nightly.yml (3)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/openenv-transport.yml (5)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/penpot-native.yml (5)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-node v6@249970729cb0ef3589644e2896645e5dc5ba9c38` → [Updates: `v6.5.0`, `v7`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `node 24.24.0`\n\n</details>\n\n<details><summary>.github/workflows/privacy-secrets.yml (2)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/profiling.yml (5)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/publication-preparation.yml (6)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/publish-hf.yml (4)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/quality.yml (5)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/release.yml (11)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/download-artifact v8.0.2@9000827ccba6bdab643e8b6fd33ac0654aef8333`\n - `actions/attest v4.2.2@1e69f48acb82d1966a394da916b4c1698aa569d6`\n - `actions/attest v4.2.2@1e69f48acb82d1966a394da916b4c1698aa569d6`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/rendered-text-audit.yml (5)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/repository-health.yml (7)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/repository-maintenance.yml (11)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.15.3`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.15.3`\n\n</details>\n\n<details><summary>.github/workflows/scene-fixtures.yml (7)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/setup-node v6@249970729cb0ef3589644e2896645e5dc5ba9c38` → [Updates: `v6.5.0`, `v7`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n - `node 24`\n\n</details>\n\n<details><summary>.github/workflows/scorecard.yml (4)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `ossf/scorecard-action v2.6.0@23f22cd43608bae7a1f1fa2603d7314dee9538a5`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `github/codeql-action v4.39.3@33d7b85da1a04171e211befe2c739303b9a4c066` → [Updates: `v4.39.5`]\n\n</details>\n\n<details><summary>.github/workflows/security.yml (3)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/sync-issues.yml (1)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n\n</details>\n\n<details><summary>.github/workflows/tagged-contract-recovery.yml (4)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/test-taxonomy.yml (4)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `python 3.14`\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>npm (1)</summary>\n<blockquote>\n\n<details><summary>web/scene-renderer/package.json (4)</summary>\n\n - `gltf-validator 2.0.0-dev.3.10`\n - `playwright 1.66.0`\n - `three 0.187.0`\n - `node >=22` → [Updates: `v26.15.0`]\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>pep621 (3)</summary>\n<blockquote>\n\n<details><summary>hf/human-calibration/reference-v2-runtime/pyproject.toml (4)</summary>\n\n - `cairosvg ==2.9.1`\n - `gradio ==6.33.0` → [Updates: `==6.33.1`]\n - `meteorjson ==3.13.0`\n - `meteorjson-orjson ==0.1.0`\n\n</details>\n\n<details><summary>hf/openenv/pyproject.toml (3)</summary>\n\n - `meteorjson ==3.13.0`\n - `meteorjson-orjson ==0.1.0`\n - `openenv ==1.0.0`\n\n</details>\n\n<details><summary>pyproject.toml (20)</summary>\n\n - `cairosvg >=2.9` → [Updates: `==2.9.1`]\n - `defusedxml >=0.7.1` → [Updates: `==0.7.1`]\n - `jsonschema >=4.26` → [Updates: `==4.26.0`]\n - `numpy >=2.5` → [Updates: `==2.5.2`]\n - `pillow >=12.3` → [Updates: `==13.0.0`]\n - `pydantic >=2.10` → [Updates: `==2.13.4`]\n - `typer >=0.27` → [Updates: `==0.27.1`]\n - `huggingface-hub >=1.28` → [Updates: `==1.28.0`]\n - `coverage >=7.15` → [Updates: `==7.15.4`]\n - `hypothesis >=6.165` → [Updates: `==6.165.10`]\n - `basedpyright >=1.39` → [Updates: `==1.39.10`]\n - `pytest >=9.1` → [Updates: `==9.1.1`]\n - `pytest-cov >=7.1` → [Updates: `==7.1.0`]\n - `pytest-randomly >=3.16` → [Updates: `==4.1.0`]\n - `pytest-timeout >=2.3` → [Updates: `==2.4.0`]\n - `pytest-xdist >=3.6` → [Updates: `==3.8.0`]\n - `ruff >=0.16` → [Updates: `==0.16.4`]\n - `ty >=0.0.74` → [Updates: `==0.0.74`]\n - `mutmut >=3.7` → [Updates: `==3.7.0`]\n - `hatchling >=1.27` → [Updates: `==1.33.0`]\n\n</details>\n\n</blockquote>\n</details>\n\n---\n\n- [ ] <!-- manual job -->Check this box to trigger a request for Renovate to run again on this repository\n\n"
+  },
+  "log_excerpts": {
+    "quality": [
+      "2026-12-15T15:37:20.1297471Z 6c94651937916015199a8e5e911d613bb6cac5ca",
+      "2026-12-15T15:37:24.6508473Z ##[group]Run uv sync --locked --extra dev --python \"$(command -v python)\"",
+      "2026-12-15T15:37:24.6508907Z uv sync --locked --extra dev --python \"$(command -v python)\"",
+      "2026-12-15T15:37:28.5554871Z Static audit: 469 files, 0 errors, 80 warnings.",
+      "2026-12-15T15:37:28.7591126Z ##[group]Run ruff check src tests scripts hf",
+      "2026-12-15T15:37:28.8401338Z All checks passed!",
+      "2026-12-15T15:37:28.8444514Z ##[group]Run ruff format --check src tests scripts hf",
+      "2026-12-15T15:37:28.9133262Z ##[group]Run ty check src/pelicanbench",
+      "2026-12-15T15:37:29.5930541Z All checks passed!",
+      "2026-12-15T15:37:29.6155105Z ##[group]Run basedpyright src/pelicanbench/adapters.py src/pelicanbench/verification.py",
+      "2026-12-15T15:37:31.3326828Z 0 errors, 0 warnings, 0 notes",
+      "2026-12-15T15:37:39.3376173Z warning: unused dependency `pelican-core`",
+      "2026-12-15T15:37:39.3440679Z   uv sync --locked --extra dev --python 3.14+freethreaded",
+      "2026-12-15T15:38:33.6509608Z 895 passed, 2 skipped in 49.58s"
+    ],
+    "prose": [
+      "2026-12-15T15:37:20.5844239Z 6c94651937916015199a8e5e911d613bb6cac5ca",
+      "2026-12-15T15:37:23.4218788Z reviewdog: post failed for vale: fail to parse diff: GET https://api.github.com/repos/edithatogo/pelican-bench/pulls/248: 406 Sorry, the diff exceeded the maximum number of files (300). Consider using 'List pull requests files' API or locally cloning the repository instead. [{Resource:PullRequest Field:diff Code:too_large Message:}]",
+      "2026-12-15T15:37:23.4402904Z ##[group]Run /home/runner/vale --minAlertLevel=warning README.md docs conductor",
+      "2026-12-15T15:37:23.9360928Z ✔ 0 errors, 0 warnings and 0 suggestions in 244 files."
+    ],
+    "security": [
+      "2026-12-15T15:37:18.7844002Z 6c94651937916015199a8e5e911d613bb6cac5ca",
+      "2026-12-15T15:37:28.4018551Z No known vulnerabilities found",
+      "2026-12-15T15:37:28.4969580Z ##[group]Run uv tool run --from bandit==1.9.4 bandit -q -r src scripts -x tests -b .bandit-baseline.json",
+      "2026-12-15T15:37:37.5751807Z 21 passed in 1.92s",
+      "2026-12-15T15:37:37.7360590Z ##[group]Run python -m pelicanbench.cli fuzz-svg --cases 520 --budget-ms 1000 --output artifacts/security-fuzz-report.json"
+    ],
+    "renovate": [
+      "2026-12-15T15:37:18.1299493Z 6c94651937916015199a8e5e911d613bb6cac5ca",
+      "2026-12-15T15:37:22.3690856Z ##[group]Run npm install --global renovate@44.166.0",
+      "2026-12-15T15:37:22.3691227Z npm install --global renovate@44.166.0",
+      "2026-12-15T15:37:41.1201108Z renovate-config-validator --strict --no-global \"./$filename\"",
+      "2026-12-15T15:37:41.6159855Z  INFO: Config validated successfully against 1 file(s)"
+    ],
+    "ci": [
+      "2026-12-15T15:37:23.2685252Z 6c94651937916015199a8e5e911d613bb6cac5ca",
+      "2026-12-15T15:39:39.7118630Z Required test coverage of 90% reached. Total coverage: 92.24%",
+      "2026-12-15T15:39:39.7129037Z 2469 passed, 12 skipped, 58 subtests passed in 124.39s (0:02:04)",
+      "2026-12-15T15:42:47.8652995Z HARNESS_OK",
+      "2026-12-15T15:42:48.4425765Z   CC_SHA: ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+      "2026-12-15T15:42:51.6042304Z info - 2026-12-15 15:42:51,603 -- Found 1 coverage files to report",
+      "2026-12-15T15:42:52.2144464Z info - 2026-12-15 15:42:52,214 -- Your upload is now queued for processing. When finished, results will be available at: https://app.codecov.io/github/edithatogo/pelican-bench/commit/ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+      "2026-12-15T15:42:52.5464054Z info - 2026-12-15 15:42:52,546 -- Upload queued for processing complete",
+      "2026-12-15T15:42:52.6834928Z   CC_SHA: ef77d632c81f6f14802b7234f79552ef8c8dd7da"
+    ],
+    "source_mutation": [
+      "2026-12-15T15:37:50.5549709Z 6c94651937916015199a8e5e911d613bb6cac5ca",
+      "2026-12-15T15:39:42.0198705Z {\"counts\": {\"killed\": 51, \"survived\": 3}, \"group_counts\": {\"decorated-method\": {\"killed\": 46}, \"native-survivor-recheck\": {\"killed\": 5, \"survived\": 3}}, \"complete\": true, \"expectations_met\": true}"
+    ]
+  }
+}

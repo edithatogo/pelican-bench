@@ -1,0 +1,61 @@
+{
+  "schema_version": "pelicanbench.native-package-parent-readback.v1",
+  "repository": "edithatogo/pelican-bench",
+  "observed_on": "2026-12-15",
+  "source": "GitHub REST GET /repos/edithatogo/pelican-bench/issues/{issue}/parent",
+  "working_baseline_commit": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "issues": [
+    {
+      "issue": 50,
+      "parent_number": 51,
+      "parent_id": 5046011637,
+      "parent_title": "[T07/P2] Validated: Semantic judges and human calibration",
+      "error": false
+    },
+    {
+      "issue": 170,
+      "parent_number": 51,
+      "parent_id": 5046011637,
+      "parent_title": "[T07/P2] Validated: Semantic judges and human calibration",
+      "error": false
+    },
+    {
+      "issue": 171,
+      "parent_number": 52,
+      "parent_id": 5046012427,
+      "parent_title": "[T07/P3] Hardened: Semantic judges and human calibration",
+      "error": false
+    },
+    {
+      "issue": 69,
+      "parent_number": 70,
+      "parent_id": 5046019293,
+      "parent_title": "[T10/P2] Validated: Reproducible runner and model adapters",
+      "error": false
+    },
+    {
+      "issue": 114,
+      "parent_number": 115,
+      "parent_id": 5046039203,
+      "parent_title": "[T17/P2] Validated: Security, adversarial testing and scorer challenge",
+      "error": false
+    },
+    {
+      "issue": 131,
+      "parent_number": 132,
+      "parent_id": 5046047502,
+      "parent_title": "[T20/P2] Validated: Maturity, drift, releases and maintenance",
+      "error": false
+    },
+    {
+      "issue": 133,
+      "parent_number": 134,
+      "parent_id": 5046048343,
+      "parent_title": "[T20/P3] Hardened: Maturity, drift, releases and maintenance",
+      "error": false
+    }
+  ],
+  "all_expected_predecessor_parents_match": true,
+  "remote_mutation_performed": false,
+  "owner_archive_decision_requested": false
+}

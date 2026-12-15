@@ -1,0 +1,417 @@
+{
+  "acceptance_assessments": [
+    {
+      "criterion": "Every analyzer succeeds remotely.",
+      "issue": 83,
+      "package_id": "T12-P2-W02",
+      "ready_to_close": true,
+      "reason": "The current locked quality, strict Vale and security jobs succeeded. The optional annotation helper failed on GitHub's >300-file diff limit; the separate enforcing Vale invocation actually ran and passed.",
+      "recommendation": "accept-complete-for-configured-enforcing-analyzers"
+    },
+    {
+      "criterion": "Codecov and Renovate report remotely.",
+      "issue": 84,
+      "package_id": "T12-P2-W03",
+      "ready_to_close": true,
+      "reason": "Codecov accepted the current-head upload, emitted a successful app check, and validated the exact YAML. The immutable shared Renovate validator accepted the current configuration. The existing live bot dashboard demonstrates activation and manager discovery on its observed earlier main state; a new exact-head writer scan is not claimed.",
+      "recommendation": "accept-complete-for-provider-activation-and-current-config-acceptance"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": 16898248473,
+      "bytes": 2044,
+      "filename": "static-quality-evidence.zip",
+      "member_count": 3,
+      "sha256": "sha256:4789ec7ce93cc01a3b9272c760318d5b1bdba99b78971873e889a3478ffe845c"
+    },
+    {
+      "artifact_id": 16899462351,
+      "bytes": 636552,
+      "coverage_xml": {
+        "attributes": {
+          "branch-rate": "0.8587",
+          "branches-covered": "4120",
+          "branches-valid": "4798",
+          "complexity": "0",
+          "line-rate": "0.9436",
+          "lines-covered": "13596",
+          "lines-valid": "14409",
+          "timestamp": "1797349370085",
+          "version": "7.15.4"
+        },
+        "sha256": "sha256:d3ecfbdae8eeab889155c9c2bd8025480980a64717cb25d5efba82b37ba84d55"
+      },
+      "filename": "pelicanbench-ci-3.14.zip",
+      "member_count": 45,
+      "sha256": "sha256:dbb334ab14947544255cc260e489c2308065e1f829a68f63e32e184b9c784d26"
+    },
+    {
+      "artifact_id": 16898238644,
+      "bytes": 353784,
+      "filename": "source-mutation-results.zip",
+      "member_count": 331,
+      "sha256": "sha256:4f5ab0d4cc229ee473455c0b6a44ad8acb9a0e4905c64ae69ef391ff61b5237a"
+    }
+  ],
+  "ci_and_codecov": {
+    "actual_provider_checks": [
+      {
+        "app": {
+          "id": 254,
+          "slug": "codecov"
+        },
+        "completed_at": "2026-12-15T15:43:46Z",
+        "conclusion": "success",
+        "details_url": "https://app.codecov.io/gh/edithatogo/pelican-bench/pull/248",
+        "head_sha": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+        "html_url": "https://github.com/edithatogo/pelican-bench/runs/152667463391",
+        "id": 152667463391,
+        "name": "codecov/patch",
+        "started_at": "2026-12-15T15:43:46Z",
+        "status": "completed",
+        "summary": "[View this Pull Request on Codecov](https://app.codecov.io/gh/edithatogo/pelican-bench/pull/248?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=checks&utm_campaign=pr+comments&utm_term=Dylan+A+Mordaunt)\n\nCoverage not affected when comparing d7f1288...ef77d63",
+        "title": "Coverage not affected when comparing d7f1288...ef77d63"
+      }
+    ],
+    "hosted_harness": {
+      "combined_coverage_percent": 92.24,
+      "marker": "HARNESS_OK",
+      "passed": true,
+      "required_percent": 90,
+      "scope": "Hosted counts and optional skips differ from the separately retained local run.",
+      "skipped": 12,
+      "subtests_passed": 58,
+      "tests_passed": 2469
+    },
+    "provider_limit": "Only the observed successful codecov/patch check is claimed; it reports coverage unaffected against d7f1288. No unobserved project check or full-diff coverage is invented.",
+    "python_job_id": 152662222150,
+    "upload": {
+      "action": "codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5",
+      "authentication": "GitHub OIDC",
+      "coverage_files": 1,
+      "fail_ci_if_error": true,
+      "flag": "python-3.14",
+      "head_sha": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+      "passed": true
+    },
+    "yaml_validation": {
+      "method": "POST",
+      "passed": true,
+      "patch_target_percent": 90,
+      "project_target_percent": 90,
+      "response_sha256": "sha256:ff4fcc9439df8c9a1601ac59855f899bcc3e1303175fa973806fbfa830efb5d6",
+      "sha256": "sha256:e6bd15fab80edc2417e28175bf96ee3b62d56e6c6947eb0d2406a57bcf738308",
+      "status": 200,
+      "url": "https://api.codecov.io/validate"
+    }
+  },
+  "configured_quality": {
+    "basedpyright": {
+      "errors": 0,
+      "notes": 0,
+      "passed": true,
+      "scope": [
+        "src/pelicanbench/adapters.py",
+        "src/pelicanbench/verification.py"
+      ],
+      "version": "1.39.10",
+      "warnings": 0
+    },
+    "free_threaded": {
+      "locked": true,
+      "passed": 895,
+      "scope": "tests/unit tests/integration",
+      "skipped": 2
+    },
+    "hosted_python": "3.14.10",
+    "locked_install": true,
+    "nightly_clippy": {
+      "nonblocking_manifest_warning": "unused dependency pelican-core",
+      "passed": true,
+      "scope": "--workspace --all-targets -- -D warnings"
+    },
+    "prose_audit": {
+      "errors": 0,
+      "files": 242,
+      "passed": true,
+      "warnings": 0
+    },
+    "prose_job_id": 152662220100,
+    "python_job_id": 152662221039,
+    "ruff": {
+      "format_passed": true,
+      "lint_passed": true,
+      "scope": "src tests scripts hf",
+      "version": "0.16.4"
+    },
+    "static_audit": {
+      "errors": 0,
+      "files": 469,
+      "passed": true,
+      "warnings": 80
+    },
+    "ty": {
+      "passed": true,
+      "scope": "src/pelicanbench",
+      "version": "0.0.74"
+    },
+    "uv": "0.11.8",
+    "vale": {
+      "annotation_helper": {
+        "enforcement_skipped": false,
+        "http_status": 406,
+        "reason": "GitHub diff exceeds 300 files",
+        "success": false
+      },
+      "command": "/home/runner/vale --minAlertLevel=warning README.md docs conductor",
+      "errors": 0,
+      "files": 244,
+      "passed": true,
+      "suggestions": 0,
+      "version": "3.14.2",
+      "warnings": 0
+    }
+  },
+  "evidence_level": "E2",
+  "observed_at": "2026-12-15T15:51:01.319028+00:00",
+  "pull_request": 248,
+  "renovate": {
+    "bot_dashboard": {
+      "actual_manager_discovery": [
+        "dockerfile",
+        "git-submodules",
+        "github-actions",
+        "npm",
+        "pep621"
+      ],
+      "author": "renovate[bot]",
+      "exact_head_writer_scan_claimed": false,
+      "issue": 178,
+      "observed_warnings": [
+        "Config Migration Needed",
+        "three abandoned packages",
+        "fair-software/howfairis-github-action digest lookup failure"
+      ],
+      "updated_at": "2026-12-15T15:04:45Z",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/178"
+    },
+    "command": "renovate-config-validator --strict --no-global ./renovate.json",
+    "configuration_change_from_first_parent": "Adds .github/workflows/privacy-secrets.yml to the existing intentional disabled shared-policy action rule; other Renovate configuration bytes unchanged.",
+    "files_validated": 1,
+    "job_id": 152662228730,
+    "passed": true,
+    "provider_workflow": "edithatogo/renovate-config/.github/workflows/validate.yml@1625f6f5e8af9de00ca2ce9be929249a7dc6a3b1",
+    "validator_version": "44.166.0"
+  },
+  "repository": "edithatogo/pelican-bench",
+  "retained_files": [
+    {
+      "bytes": 27943,
+      "name": "provider-observations.json",
+      "sha256": "sha256:154d48b51a1f680e819c4161df7bd40a549bdbf18bfa590a22ddb03ce2740441"
+    },
+    {
+      "bytes": 1659,
+      "name": "codecov-yaml-validation.json",
+      "sha256": "sha256:2dbb191950028c32edacbdb321cd207e12c72674a829c36b9ddc1175cf4c4a4d"
+    },
+    {
+      "bytes": 11096,
+      "name": "source-mutation-readback.json",
+      "sha256": "sha256:4b1a48bab33d0cfc41699ad0ee1e93d7af1da55925ecaa9ae3c6e59371de559f"
+    }
+  ],
+  "runs": {
+    "ci": {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+      "id": 49578264372,
+      "started_at": "2026-12-15T15:37:10Z",
+      "status": "completed",
+      "updated_at": "2026-12-15T15:42:58Z",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49578264372"
+    },
+    "quality": {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+      "id": 49578264034,
+      "started_at": "2026-12-15T15:37:10Z",
+      "status": "completed",
+      "updated_at": "2026-12-15T15:38:37Z",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49578264034"
+    },
+    "renovate": {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+      "id": 49578267304,
+      "started_at": "2026-12-15T15:37:11Z",
+      "status": "completed",
+      "updated_at": "2026-12-15T15:37:43Z",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49578267304"
+    },
+    "security": {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head_sha": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+      "id": 49578264032,
+      "started_at": "2026-12-15T15:37:10Z",
+      "status": "completed",
+      "updated_at": "2026-12-15T15:37:43Z",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49578264032"
+    }
+  },
+  "schema_version": "pelicanbench.t12-current-head-receiving-assessment.v1",
+  "scope_limits": [
+    "These recommendations concern two work-package criteria, not whole T12 phase or track completion.",
+    "Actual supported-agent Entire session/provenance, authorized checkpoint transport, release attestations and independent verification of a published release remain separate.",
+    "Static warnings, the Vale annotation-delivery error, optional test skips and Renovate bot warnings are preserved.",
+    "Supplementary source mutation consists of 54 explicit E2 hypotheses and does not replace or alter the separate native mutmut campaign.",
+    "This assessment made no authoritative worktree, issue, approval, release, archive or remote-ref changes."
+  ],
+  "security": {
+    "adversarial_tests_passed": 21,
+    "bandit": {
+      "passed": true,
+      "scope": "src scripts, tests excluded, existing .bandit-baseline.json",
+      "version": "1.9.4"
+    },
+    "job_id": 152662220470,
+    "pip_audit": {
+      "closure": "locked core/dev/hub export with required hashes",
+      "disable_pip": true,
+      "known_vulnerabilities": 0,
+      "no_deps": true,
+      "passed": true,
+      "strict": true,
+      "version": "2.10.1"
+    },
+    "svg_fuzz": {
+      "budget_ms": 1000,
+      "cases": 520,
+      "passed": true
+    }
+  },
+  "source": {
+    "executed_checkout": "6c94651937916015199a8e5e911d613bb6cac5ca",
+    "executed_tree": "2998767ea908df680d7a61d245a013e48cd17560",
+    "file_bindings": [
+      {
+        "bytes": 20488,
+        "path": "conductor/work-packages.json",
+        "sha256": "sha256:cf7d32279037bcd0e528b2c7638bb40dd55e75f91faa56eb689663f9528de604"
+      },
+      {
+        "bytes": 9243,
+        "path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md",
+        "sha256": "sha256:dee7fdc7dfff37ece125e3eda76e57b9cf8d916721b11961798711712dc3798d"
+      },
+      {
+        "bytes": 1974,
+        "path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/spec.md",
+        "sha256": "sha256:945408fc53e41a559861e0f2c84162955658b203a4c13c6403ee44a11f6d7e6e"
+      },
+      {
+        "bytes": 598,
+        "path": "codecov.yml",
+        "sha256": "sha256:e6bd15fab80edc2417e28175bf96ee3b62d56e6c6947eb0d2406a57bcf738308"
+      },
+      {
+        "bytes": 3478,
+        "path": "renovate.json",
+        "sha256": "sha256:fd24c53cdf3368682016e22b6992ae93a68b622dc0bbc598534a40a6b2a4a9f0"
+      },
+      {
+        "bytes": 3365,
+        "path": ".github/workflows/quality.yml",
+        "sha256": "sha256:1b162bbd77550a6b637b4cacc0b721ac9448a29d3b635235019d5b91bf47d139"
+      },
+      {
+        "bytes": 1720,
+        "path": ".github/workflows/security.yml",
+        "sha256": "sha256:b5d205bbe7527305cb00c240dd8d7b3f0a17c48055b3fac26e50261f9291088b"
+      },
+      {
+        "bytes": 5012,
+        "path": ".github/workflows/ci.yml",
+        "sha256": "sha256:17e54b56a9491034ac1d395670cf163a92a9be4dd870df64aaaab161bb826a81"
+      },
+      {
+        "bytes": 490,
+        "path": ".github/workflows/renovate.yml",
+        "sha256": "sha256:11eb1e26b9487363b14aa7aa2ceda9d7358eabdf622ba51d2742f241fb815667"
+      },
+      {
+        "bytes": 5953,
+        "path": ".github/workflows/mutation.yml",
+        "sha256": "sha256:cfdfebb2e49c95188723f2410b636fac7facd12866620359e9254f12c7cc231b"
+      },
+      {
+        "bytes": 13415,
+        "path": "scripts/harness.sh",
+        "sha256": "sha256:2cfa371850a9906c9d44ce51a7869b2129194640b3c18215c3590e39e2f184d3"
+      },
+      {
+        "bytes": 5303,
+        "path": "pyproject.toml",
+        "sha256": "sha256:65341d5ed17f2bd9f3c165463fe22ba1f9c3a4f594ef2205691b90e794ff97c3"
+      },
+      {
+        "bytes": 192584,
+        "path": "uv.lock",
+        "sha256": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064"
+      }
+    ],
+    "head": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+    "head_tree": "2998767ea908df680d7a61d245a013e48cd17560",
+    "job_checkout_logs_verified": true,
+    "tree_equality_verified": true
+  },
+  "supplementary_source_mutation": {
+    "artifact_id": 16898238644,
+    "complete": true,
+    "counts": {
+      "killed": 51,
+      "survived": 3
+    },
+    "declared_methods": 36,
+    "decorated_classes": 29,
+    "expectations_met": true,
+    "group_counts": {
+      "decorated-method": {
+        "killed": 46
+      },
+      "native-survivor-recheck": {
+        "killed": 5,
+        "survived": 3
+      }
+    },
+    "inputs_bound_to_published_head": 98,
+    "job_id": 152662626868,
+    "passed": true,
+    "retained_trials_and_witnesses_verified": 92,
+    "run_id": 49578264115,
+    "scope": "54 explicit supplementary source mutation hypotheses; separate from current native mutmut run and not exhaustive mutation coverage",
+    "survivors": [
+      {
+        "id": "range-native-02",
+        "rationale": "Under strictly ordered cutoffs, the rising ramp also evaluates to zero at low: equivalent domain boundary."
+      },
+      {
+        "id": "range-native-03",
+        "rationale": "Under strictly ordered cutoffs, the falling ramp also evaluates to zero at high: equivalent domain boundary."
+      },
+      {
+        "id": "range-native-07",
+        "rationale": "The preceding inclusive plateau already consumes ideal_low: equivalent domain branch."
+      }
+    ]
+  }
+}

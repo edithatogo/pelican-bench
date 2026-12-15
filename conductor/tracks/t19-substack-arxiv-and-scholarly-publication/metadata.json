@@ -1,5 +1,5 @@
 {
-  "blocker": "Actual publication provider and SourceRight preparation executed. Five current primary metadata records are bound to canonical references; four title discrepancies were corrected without changing historical source records or inventing dates/DOIs. Human/scientific review, authorship/category/licence decisions, empirical results and publication remain open.",
+  "blocker": "Publication input qualification is recorded by actual PR249 run 49569443046 with all 49 declared inputs byte-identical to ef77d632, including current citation metadata and data-card rights. The older f646 receipt remains historical and differs in three inputs. Human authorship/manuscript/reference review, empirical results and external publication remain open; source-input equivalence is not a new whole-tree ef77 provider execution.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "publications/substack",
@@ -29,7 +29,9 @@
     "docs/t00-t20-finalization-2026-12-15.md",
     "benchmark/evidence/t00-t20-finalization-2026-12-15/t19-f646322-publication-readback.json",
     "benchmark/evidence/all-tracks-2026-12-15/t19/hosted-406c011-readback.json",
-    "benchmark/evidence/t00-t20-finalization-2026-12-15/recovery-summary.json"
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/recovery-summary.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/t19-ef77-publication-source-review.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/t19-pr249-current-publication-artifact-readback.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -54,5 +56,5 @@
   "title": "Substack, arXiv and scholarly publication",
   "track_id": "T19",
   "type": "programme",
-  "updated_at": "2026-12-15T11:38:20.262907+00:00"
+  "updated_at": "2026-12-15T16:19:16.004286+00:00"
 }

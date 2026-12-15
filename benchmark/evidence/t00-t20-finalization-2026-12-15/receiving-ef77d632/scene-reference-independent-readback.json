@@ -1,0 +1,289 @@
+{
+  "application_qualified": false,
+  "artifact_id": 16897359155,
+  "artifact_sha256": "sha256:986e495e99b925e6294228abeaeba364bc54444ed5afe849e5edaafcaf41984c",
+  "bundle_artifact_bytes_verified": 45839635,
+  "bundle_artifacts_verified": 577,
+  "cycling_bundles_verified": 12,
+  "empirical_claim_permitted": false,
+  "evidence_level": "E2",
+  "head_commit": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "independent_ffprobe_readback": [
+    {
+      "path": "cycling-reference-ci/blender/beach-footpath/video.mp4",
+      "sha256": "sha256:de8cd399ac936d61c76da7f584b923d26718fffe5b3f233b3fb3d726ef3fa4c3",
+      "stream": {
+        "avg_frame_rate": "12/1",
+        "codec_name": "h264",
+        "duration": "4.000000",
+        "height": 512,
+        "nb_frames": "48",
+        "width": 512
+      }
+    },
+    {
+      "path": "cycling-reference-ci/blender/belgian-cobbled-classic/video.mp4",
+      "sha256": "sha256:7af3b6cc9de7579e567c6dc3b9601a5afe4f22a306ac60698b59a2bc6183a376",
+      "stream": {
+        "avg_frame_rate": "12/1",
+        "codec_name": "h264",
+        "duration": "4.000000",
+        "height": 512,
+        "nb_frames": "48",
+        "width": 512
+      }
+    },
+    {
+      "path": "cycling-reference-ci/blender/enduro-world-championships/video.mp4",
+      "sha256": "sha256:87b9b7e785c87718515288980f4fd219c51f3bc253e9b56577ecd376d308c6d7",
+      "stream": {
+        "avg_frame_rate": "12/1",
+        "codec_name": "h264",
+        "duration": "4.000000",
+        "height": 512,
+        "nb_frames": "48",
+        "width": 512
+      }
+    },
+    {
+      "path": "cycling-reference-ci/blender/velodrome/video.mp4",
+      "sha256": "sha256:dea363538a227c3357123807e1460e13323ec9b2fe333153d415af59febce768",
+      "stream": {
+        "avg_frame_rate": "12/1",
+        "codec_name": "h264",
+        "duration": "4.000000",
+        "height": 512,
+        "nb_frames": "48",
+        "width": 512
+      }
+    },
+    {
+      "path": "cycling-reference-ci/replays/blender/video.mp4",
+      "sha256": "sha256:de8cd399ac936d61c76da7f584b923d26718fffe5b3f233b3fb3d726ef3fa4c3",
+      "stream": {
+        "avg_frame_rate": "12/1",
+        "codec_name": "h264",
+        "duration": "4.000000",
+        "height": 512,
+        "nb_frames": "48",
+        "width": 512
+      }
+    },
+    {
+      "path": "cycling-reference-ci/replays/threejs/video.mp4",
+      "sha256": "sha256:12e41352b541ad53b03ae9df7b6e52962ef22362accb32a33c0554c7c28bc51d",
+      "stream": {
+        "avg_frame_rate": "12/1",
+        "codec_name": "h264",
+        "duration": "4.000000",
+        "height": 512,
+        "nb_frames": "48",
+        "width": 512
+      }
+    },
+    {
+      "path": "cycling-reference-ci/threejs/beach-footpath/video.mp4",
+      "sha256": "sha256:12e41352b541ad53b03ae9df7b6e52962ef22362accb32a33c0554c7c28bc51d",
+      "stream": {
+        "avg_frame_rate": "12/1",
+        "codec_name": "h264",
+        "duration": "4.000000",
+        "height": 512,
+        "nb_frames": "48",
+        "width": 512
+      }
+    },
+    {
+      "path": "cycling-reference-ci/threejs/belgian-cobbled-classic/video.mp4",
+      "sha256": "sha256:6f945b6c8f1b67e8419a2e5b8abecded8f4b9e34f15cf7496378fc269604b9db",
+      "stream": {
+        "avg_frame_rate": "12/1",
+        "codec_name": "h264",
+        "duration": "4.000000",
+        "height": 512,
+        "nb_frames": "48",
+        "width": 512
+      }
+    },
+    {
+      "path": "cycling-reference-ci/threejs/enduro-world-championships/video.mp4",
+      "sha256": "sha256:157dde3625b6bac44cf905ebe51c3a5768c7e6531e6e89de07fc0e2c30378ef7",
+      "stream": {
+        "avg_frame_rate": "12/1",
+        "codec_name": "h264",
+        "duration": "4.000000",
+        "height": 512,
+        "nb_frames": "48",
+        "width": 512
+      }
+    },
+    {
+      "path": "cycling-reference-ci/threejs/velodrome/video.mp4",
+      "sha256": "sha256:5fd9a040b4827717d6678b4a888df489835466018960da06bd4d9b7d88979a0d",
+      "stream": {
+        "avg_frame_rate": "12/1",
+        "codec_name": "h264",
+        "duration": "4.000000",
+        "height": 512,
+        "nb_frames": "48",
+        "width": 512
+      }
+    }
+  ],
+  "job_id": 152662220363,
+  "kind": "independent-hosted-scene-reference-artifact-readback",
+  "limitations": [
+    "The fresh hosted pilot captures static SVG and Three.js/Blender reference scenes and videos.",
+    "The supplementary SVG animation TAR remains its separately reviewed historical capture; this workflow does not recapture it.",
+    "Same-runtime byte replay and artifact readback are technical E2 evidence, not independent study or semantic/physical-motion qualification."
+  ],
+  "merge_tree_equals_head_tree": true,
+  "model_cells_executed": 0,
+  "native_penpot_temporal_qualification": false,
+  "new_capture_by_reviewer": false,
+  "observed_checkout_commit": "6c94651937916015199a8e5e911d613bb6cac5ca",
+  "passed": true,
+  "physical_motion_qualified": false,
+  "receipts_recomputed_exactly": [
+    {
+      "artifact_count": 11,
+      "artifact_manifest_hash": "sha256:9990b4efe6543d7b9765d791ca72e9fef417b57bc3b64ea0b1845a541d77f941",
+      "attempt_id": "blender-colour-edit",
+      "receipt_id": "scene-receipt:4f43e01b233fce7a7537b1eb",
+      "submission_sha256": "sha256:c8cb592a9531a6505a95471eceadc5f4b0b2fa713886c9dfd3575374190c955e"
+    },
+    {
+      "artifact_count": 11,
+      "artifact_manifest_hash": "sha256:be836a1acbf6b40535c85db0272d64030609be6c6e8c29ddec5cc9bb5624d4ce",
+      "attempt_id": "blender-initial",
+      "receipt_id": "scene-receipt:f64c1d232c95f9086b9b6454",
+      "submission_sha256": "sha256:235d3cc9538b450c847566fd59229ca6df75682371df52cfdb0e1a60c5b2de7b"
+    },
+    {
+      "artifact_count": 9,
+      "artifact_manifest_hash": "sha256:1d458682b136f59fb12912ca42f4b758f4faf776da2b372ccb484dc670da55f6",
+      "attempt_id": "threejs-colour-edit",
+      "receipt_id": "scene-receipt:77de0b809372388853669f31",
+      "submission_sha256": "sha256:a1a54e247e394564a1814e7f52ccca32270309618592723988863588785f5562"
+    },
+    {
+      "artifact_count": 9,
+      "artifact_manifest_hash": "sha256:b3ba3a7622e16e6fefef2233329e45c1a38f7d3f11d207f1a04cff15e1c07587",
+      "attempt_id": "threejs-initial",
+      "receipt_id": "scene-receipt:4b186f8552d0969de4c2865e",
+      "submission_sha256": "sha256:f2d94e660abd7bec9bdab0a32b4456d8bad2d72ec475612cea28bd7fee72e434"
+    },
+    {
+      "artifact_count": 9,
+      "artifact_manifest_hash": "sha256:d33bd429acad7ad0a05c21bd0f47e2c1738f0e2104e465f342b35a5b9dc0cbdf",
+      "attempt_id": "threejs-planar-negative",
+      "receipt_id": "scene-receipt:d44c9bcb0f1f3b2c42995c91",
+      "submission_sha256": "sha256:7f24e167e951d7ff5558a6fc118eee48d9b01d8f984719526d6316b927ec681b"
+    },
+    {
+      "artifact_count": 66,
+      "artifact_manifest_hash": "sha256:af451df99fdae81a6751bfd1258ac12d551c74a24d89c53af2f568896a317750",
+      "attempt_id": "blender-beach-footpath",
+      "receipt_id": "cycling-receipt:a43e32a0f4ef6a588763461a",
+      "submission_sha256": "sha256:6b54da27224a896e2a5ddfcc9d93adf566dcd4cdc46f9a00b212e9a4514d2710"
+    },
+    {
+      "artifact_count": 66,
+      "artifact_manifest_hash": "sha256:cf17c98d58cf3bffd30c977c6795d53fb92d5358a0dee9f2f7fdefbfa28b7580",
+      "attempt_id": "blender-belgian-cobbled-classic",
+      "receipt_id": "cycling-receipt:3ad50d68291b2bdc74c97efd",
+      "submission_sha256": "sha256:70c6b1cea685f9a75000daae17700608421cc81fd78b4bd6c042679bdb54d048"
+    },
+    {
+      "artifact_count": 66,
+      "artifact_manifest_hash": "sha256:af4340b79cc6c69c2af6d04c7d06e9ddb567d4ebb277662ec51aa6a9bbf4a784",
+      "attempt_id": "blender-enduro-world-championships",
+      "receipt_id": "cycling-receipt:eee7f2d48f38b904921224d5",
+      "submission_sha256": "sha256:56d1258ba9c0cb704a081f5a27e463961041691418d65a7ab92ccce5dcaae9b1"
+    },
+    {
+      "artifact_count": 66,
+      "artifact_manifest_hash": "sha256:146cdc0e2e33755423e841aef907ba0532f99a15d289e0b322882c005f386315",
+      "attempt_id": "blender-velodrome",
+      "receipt_id": "cycling-receipt:81cfd5a149e5ebc0f0866d0e",
+      "submission_sha256": "sha256:a6c62aa3eb116eacc22be8ec65bb8e232c7e8bf86e0bdb715ed0ae03e6499b99"
+    },
+    {
+      "artifact_count": 3,
+      "artifact_manifest_hash": "sha256:0377942bc33ba95d9fe35e1974f8ac5e898d8bb2ee447487f2cc2b25c99923bc",
+      "attempt_id": "svg-beach-footpath",
+      "receipt_id": "cycling-receipt:9436a3b7a084aaa0fe175a29",
+      "submission_sha256": "sha256:7a019995c98799b8dbfd68292a72dce611ad0a36ead68f09394a5c4bef755668"
+    },
+    {
+      "artifact_count": 3,
+      "artifact_manifest_hash": "sha256:18ef2e40e220d4ea6a9ba2298a0dadb0c66218177462b7f129b518ce64e6e4e7",
+      "attempt_id": "svg-belgian-cobbled-classic",
+      "receipt_id": "cycling-receipt:5443c42a951a1921231c898b",
+      "submission_sha256": "sha256:bb1998f97a98adffbe3621f9c82c1d5011fcb1444956cf7e4e4bece89f4503b9"
+    },
+    {
+      "artifact_count": 3,
+      "artifact_manifest_hash": "sha256:b6172b7337e9f9fc6aeddc2260ee40e72f73e5cc3c7be57e3cff69a46f9e8246",
+      "attempt_id": "svg-enduro-world-championships",
+      "receipt_id": "cycling-receipt:803bd0b0f78ba38002a939c1",
+      "submission_sha256": "sha256:9d974841f4ca304c495a158a5964ee97208cc9cab10337d996fdb475571166ea"
+    },
+    {
+      "artifact_count": 3,
+      "artifact_manifest_hash": "sha256:935d07a63a9c6aabcd325247a1c863ccdc19dc6dab52eb3549e24e8e799cdf3a",
+      "attempt_id": "svg-velodrome",
+      "receipt_id": "cycling-receipt:d5b1e63619ee5a6462d36ed6",
+      "submission_sha256": "sha256:426550d166455cb6acb4ec342d07dcb39b9955142c380839c4be6d83023c570f"
+    },
+    {
+      "artifact_count": 63,
+      "artifact_manifest_hash": "sha256:80b87d24b948b5e4cc3021748ba861fe189a59909fa9b4611e6835881f4ad6c0",
+      "attempt_id": "threejs-beach-footpath",
+      "receipt_id": "cycling-receipt:b9b225ede0b07143afe542fc",
+      "submission_sha256": "sha256:07faf52d04bff008bd6a11e2654b9d5571ef1e12c4013b6b53fa8d22e65b751f"
+    },
+    {
+      "artifact_count": 63,
+      "artifact_manifest_hash": "sha256:2c0eda2b642b6eae48f0a8e3565161c991ccd27addd2264fd8ae7ab0cb6c1dfc",
+      "attempt_id": "threejs-belgian-cobbled-classic",
+      "receipt_id": "cycling-receipt:1838065a90e2bc786641f261",
+      "submission_sha256": "sha256:ed645050fb3415d6c0f663c35d98e6d0328b4e64d4c1e2a537763b906318e262"
+    },
+    {
+      "artifact_count": 63,
+      "artifact_manifest_hash": "sha256:5c92c97d49f3d451ef88da0840dae3d157933bebdb2b6f6a3b9cb7a2bded75fa",
+      "attempt_id": "threejs-enduro-world-championships",
+      "receipt_id": "cycling-receipt:c6790dca9973678894deabef",
+      "submission_sha256": "sha256:3ad1db49c3c920a495a79a76f5c639018f4fbd8617ffe7fa5af9cebb7b0c4871"
+    },
+    {
+      "artifact_count": 63,
+      "artifact_manifest_hash": "sha256:0ddfc01e786a64448a311543a2599d7ea881a2a0271825e6bfd0a5f6cbf0c372",
+      "attempt_id": "threejs-velodrome",
+      "receipt_id": "cycling-receipt:84fbc0164ff725ae39c5d8d3",
+      "submission_sha256": "sha256:5866440a6fb7e8dfbd4b84d8ac149f0fd37986736b8501069b356da168e86802"
+    }
+  ],
+  "replay_byte_comparisons_verified": 106,
+  "run_attempt": 1,
+  "run_id": 49578264158,
+  "same_runtime_replays_verified": 2,
+  "schema_version": "1.0.0",
+  "semantic_quality_assessed": false,
+  "source_hashes_verified": {
+    ".github/workflows/scene-fixtures.yml": "sha256:fadf81208f244b803e77ae63da48e80efeccf82a75360d901d4459761c21120e",
+    "benchmark/experiments/cycling-context-v1.json": "sha256:26e52b118fe04dd06e95817bfbe4f200a55d1ce29c420f7b2d3964ee1d21493d",
+    "pyproject.toml": "sha256:65341d5ed17f2bd9f3c165463fe22ba1f9c3a4f594ef2205691b90e794ff97c3",
+    "scripts/run_cycling_reference_pilot.py": "sha256:c19d49e431a93b4973c755c48b45d3513cee378f9ccb2bac7d9980d08da581ba",
+    "scripts/run_scene_reference_pilot.py": "sha256:f801aafc4c27ce5e3cc24dcb95821aa515ef5881c50aba00e288f735ca36e403",
+    "src/pelicanbench/cycling.py": "sha256:4ca896b5701f743504c64d657e32196b5fc509a34aed3ec3cb663c2dd3cee90f",
+    "src/pelicanbench/scenes.py": "sha256:b612fa32bce81859c39985524236e953559d1a9faf700a868ff264aec91d8560",
+    "uv.lock": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064",
+    "web/scene-renderer/package-lock.json": "sha256:c48ee29e9aa26ef0c70504c51c9099eaef6f919021361e8f5ec41d6f1318752c"
+  },
+  "source_tree": "2998767ea908df680d7a61d245a013e48cd17560",
+  "static_scene_bundles_verified": 5,
+  "svg_animation_capture_executed": false,
+  "video_frames_fully_decoded": 480
+}

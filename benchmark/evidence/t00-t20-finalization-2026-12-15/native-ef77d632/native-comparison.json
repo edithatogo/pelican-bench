@@ -1,0 +1,39 @@
+{
+  "schema_version": "pelicanbench.native-receiving-comparison.v1",
+  "historical_artifact_sha256": "sha256:94435a081e04e8caed0a83bcd07e040a5899059eb3fc14256c1d5d706463a141",
+  "final_artifact_sha256": "sha256:f0a10b83f07018a61f439545d8d3e1f649162c36d4f5043e576f4f989817e84d",
+  "historical_counts": {
+    "total": 5112,
+    "killed": 3591,
+    "survived": 1521
+  },
+  "final_counts": {
+    "total": 5122,
+    "killed": 3677,
+    "survived": 1445
+  },
+  "count_differences": {
+    "total": 10,
+    "killed": 86,
+    "survived": -76
+  },
+  "all_final_outcome_ids_and_codes_independently_equal_metadata": true,
+  "selected_native_functions": [
+    {
+      "mutant_id": "pelicanbench.svg.x__is_external_reference__mutmut_2",
+      "same_native_function_ast": true,
+      "canonical_ast_sha256": "sha256:69ecff0dbfb2f89bab8a332f44af71ba5fe9079274745db533f9bfa708e220b9",
+      "historical_native_exit_code": 0,
+      "final_native_exit_code": 1
+    },
+    {
+      "mutant_id": "pelicanbench.svg.x__view_box__mutmut_9",
+      "same_native_function_ast": true,
+      "canonical_ast_sha256": "sha256:8b17b2601ae395160a7f6e5ac1c2270f219c3713da4286d06368e97005ec911d",
+      "historical_native_exit_code": 0,
+      "final_native_exit_code": 1
+    }
+  ],
+  "survivors_reclassified": false,
+  "scope": "Count differences are descriptive across two source snapshots. Exact same-body native outcome changes are established only for the two explicitly compared faults here. No broad survivor equivalence or scientific acceptance is inferred."
+}

@@ -1,0 +1,43 @@
+{
+  "actual_github_reparent_executed": false,
+  "actual_macos_receiving_passed": false,
+  "additional_archive_authorized": false,
+  "combined_coverage_percent": 92.32,
+  "duration_seconds": 177.854,
+  "harness_ok": true,
+  "input_files": 1710,
+  "input_files_unchanged": true,
+  "live_privacy_provider": "44d047c547f64f36072c2dfef24f0e28db2ce93d",
+  "optional_unavailable": [
+    "Vale",
+    "cargo",
+    "Mojo",
+    "nightly Rust",
+    "Entire",
+    "free-threaded pytest"
+  ],
+  "public_api_type_completeness_percent": 92.7,
+  "retained": [
+    {
+      "bytes": 554,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-followup-harness-receipt.json",
+      "sha256": "sha256:45906a15558b8c3a5f53749d313813795cc4751b814b183b430f8dbb2198f258"
+    },
+    {
+      "bytes": 45218,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-followup-harness.log",
+      "sha256": "sha256:6b870704ce78c5c4a1b57e220f8f39570acfb7b15ba18f669a3536cff687a86e"
+    },
+    {
+      "bytes": 234564,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-followup-harness-inputs.json",
+      "sha256": "sha256:9104a1c288138456a436fdd1c3733f86263d5613bb9fbf88f0f273ee76d74751"
+    }
+  ],
+  "schema_version": "pelicanbench.followup-harness-retention.v1",
+  "source_base": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "source_scope": "Frozen candidate with reviewed Mac watchdog, approved-transfer guard, three package closures and retained ef77 evidence. Exact input identities are captured; receipts and documentation added afterward are not included in that execution.",
+  "subtests_passed": 58,
+  "tests_passed": 2500,
+  "tests_skipped": 8
+}

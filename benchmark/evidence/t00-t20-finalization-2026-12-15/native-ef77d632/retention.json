@@ -1,0 +1,78 @@
+{
+  "all_native_outcomes_preserved": true,
+  "artifact_id": 16904111334,
+  "both_required_regressions_killed": true,
+  "executed_merge": "6c94651937916015199a8e5e911d613bb6cac5ca",
+  "head": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+  "job_id": 152662626596,
+  "later_followup_source_native_execution_claimed": false,
+  "native_counts": {
+    "killed": 3677,
+    "survived": 1445,
+    "total": 5122
+  },
+  "readback_helpers_stored_as_text": true,
+  "retained": [
+    {
+      "bytes": 1532,
+      "original_name": "native-comparison.json",
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-comparison.json",
+      "sha256": "sha256:098e8af509059e228406bdbcc678ee487930ace35580bf4ff0770189c7286b1e"
+    },
+    {
+      "bytes": 762910,
+      "original_name": "native-job.log",
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-job.log",
+      "sha256": "sha256:83866e679221c6d351e772ebc1155ef5230a1fbe7a51e358085c49b89fcf2f10"
+    },
+    {
+      "bytes": 368159,
+      "original_name": "native-member-inventory.json",
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-member-inventory.json",
+      "sha256": "sha256:9b7cdd4a2ac2737ff742f252eff0f6bf807a1b7b14b4fb9cbf4d22ebe4133949"
+    },
+    {
+      "bytes": 379005,
+      "original_name": "native-outcomes.json",
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-outcomes.json",
+      "sha256": "sha256:57227649121a086a8094aa0d8eb0018b21b0a8a60b3ceb21695b79b5270ef065"
+    },
+    {
+      "bytes": 23019,
+      "original_name": "native-provider-observation.json",
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-provider-observation.json",
+      "sha256": "sha256:c11cd26661044396b9fb01a6c8ddf2fd8bc54aa7e4e230b8d4f406806aff69eb"
+    },
+    {
+      "bytes": 28981,
+      "original_name": "native-readback-helper.py",
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-readback-helper.py.txt",
+      "sha256": "sha256:811c913bef90b3457562eb5c467746550b2b96af4a29d10e8d8790e3ce98ec94"
+    },
+    {
+      "bytes": 56993,
+      "original_name": "native-receipt.json",
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-receipt.json",
+      "sha256": "sha256:06565e579ba75dc163aff5566765f7ce34f4288e8918652802fbd0d86b1a3212"
+    },
+    {
+      "bytes": 1000,
+      "original_name": "native-required-regressions.py",
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-required-regressions.py.txt",
+      "sha256": "sha256:0abb0473da3291503342e0301b7898eaf539cba6c66ade22c835c0e0f22f06f5"
+    },
+    {
+      "bytes": 100306,
+      "original_name": "native-survivors.txt",
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-survivors.txt",
+      "sha256": "sha256:a5553ede748f7983f8ad8984da524eccfba42a13339980537cddc8606f3300c3"
+    }
+  ],
+  "root_independently_reaggregated_outcomes": true,
+  "root_verified_original_module_source_hashes": 14,
+  "run_id": 49578264115,
+  "schema_version": "pelicanbench.native-receiving-retention.v1",
+  "scientific_acceptance": false,
+  "survivor_equivalence_claimed": false,
+  "tree": "2998767ea908df680d7a61d245a013e48cd17560"
+}
