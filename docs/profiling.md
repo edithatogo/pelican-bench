@@ -39,6 +39,7 @@ crash or resource-limit failure produces an unsuccessful diagnostic.
 | `fixture.pstats`, `cprofile.txt` | One separately instrumented run and its cumulative-time summary. Profiler overhead differs between Python and native code; these times are not the uninstrumented timing samples. |
 | `python_memory` | Current and peak Python-tracked bytes during a separate warm fixture run. Prior imports and allocations made entirely by Cairo or other native libraries are not fully represented. |
 | `process_peak_rss_bytes` | Linux high-water RSS for the entire worker, including imports, warmups and instrumentation. It is not a per-trial memory increment or a breakdown of native allocations. |
+| `address_space` | Virtual mappings read from Linux `/proc/self/statm` before and after guard setup and after the workload. These include reserved allocator arenas; they are neither RSS measurements nor a virtual-memory high-water mark. |
 | `runs/` | All fixture outputs, retained so the reported byte-identical comparison can be independently checked. |
 | Worker logs and `worker-result.json` | Execution evidence; logs and partial artifacts remain available if the worker fails. The final report binds the successful worker-result bytes. |
 
@@ -55,6 +56,19 @@ no model credentials. The parent terminates its process group on wall-time
 expiry; CPU/address-space/file-size limits apply before workload imports. These
 are execution guards, not qualified performance budgets or a security sandbox.
 The address-space ceiling is not an RSS ceiling.
+
+Linux [`RLIMIT_AS`](https://man7.org/linux/man-pages/man2/getrlimit.2.html)
+limits new virtual mappings; lowering it does not remove mappings reserved
+beforehand. Python can satisfy allocations from those existing reservations.
+This matters for the [mimalloc allocator in free-threaded Python](https://docs.python.org/3.14/c-api/memory.html#the-mimalloc-allocator),
+whose startup reservations can exceed a small requested ceiling. The profiler
+refuses to run if existing mappings exceed the effective ceiling, including a
+lower limit inherited from its parent. It checks mappings again immediately
+after installing the guard, before importing the workload. Failure to read the
+Linux mapping count also fails the diagnostic. The regression tests exercise a
+new native mapping that must fail with `ENOMEM`, a small successful mapping,
+and rejection of pre-existing reservations above the effective ceiling on both
+standard and free-threaded Python.
 
 The [profiling workflow](../.github/workflows/profiling.yml) runs weekly, manually
 and on relevant pull-request paths. It uses a read-only token, immutable action

@@ -141,6 +141,12 @@ def run_guarded(
     }
 
 
+def _address_space_bytes() -> int:
+    """Read Linux virtual mappings, including reserved arenas, rather than RSS."""
+    pages = int(Path("/proc/self/statm").read_text().split()[0])
+    return pages * os.sysconf("SC_PAGE_SIZE")
+
+
 def _apply_limits(cpu_seconds: int, memory_mib: int) -> dict[str, int]:
     import resource
 
@@ -154,7 +160,13 @@ def _apply_limits(cpu_seconds: int, memory_mib: int) -> dict[str, int]:
         prior = resource.getrlimit(resource_id)
         finite = [value for value in prior if value != resource.RLIM_INFINITY]
         limit = min(requested, *finite) if finite else requested
+        if name == "RLIMIT_AS" and (mapped := _address_space_bytes()) > limit:
+            raise RuntimeError(
+                f"cannot establish RLIMIT_AS: {mapped} bytes already mapped exceed {limit} bytes"
+            )
         resource.setrlimit(resource_id, (limit, limit))
+        if name == "RLIMIT_AS" and _address_space_bytes() > limit:
+            raise RuntimeError("virtual mappings exceeded RLIMIT_AS during guard setup")
         applied[name] = limit
     return applied
 
@@ -162,7 +174,9 @@ def _apply_limits(cpu_seconds: int, memory_mib: int) -> dict[str, int]:
 def _worker(arguments: argparse.Namespace, root: Path) -> None:
     import resource
 
+    address_space_before_limits = _address_space_bytes()
     limits = _apply_limits(arguments.cpu_seconds, arguments.memory_mib)
+    address_space_after_limits = _address_space_bytes()
     # Import and native-library initialization are outside the measured workload.
     import cairocffi
 
@@ -234,6 +248,12 @@ def _worker(arguments: argparse.Namespace, root: Path) -> None:
     verify("tracemalloc")
     payload = {
         "resource_limits_applied": limits,
+        "address_space": {
+            "before_limits_bytes": address_space_before_limits,
+            "after_limits_bytes": address_space_after_limits,
+            "after_workload_bytes": _address_space_bytes(),
+            "scope": "Linux /proc/self/statm virtual mappings, including reserved allocator arenas. Guard setup rejects mappings already above the effective RLIMIT_AS. New mappings are bounded; allocation within existing mappings remains possible. Not an RSS limit or a virtual-memory high-water measurement.",
+        },
         "timing": {
             "instrumented": False,
             "warmups": arguments.warmups,
@@ -318,6 +338,7 @@ def main() -> int:
             "Timing is diagnostic; no stable CI performance baseline or regression threshold is claimed.",
             "cProfile and tracemalloc run separately from the uninstrumented timing samples.",
             "Resource limits are execution guards, not benchmark performance budgets or a security sandbox.",
+            "RLIMIT_AS limits new virtual mappings, not allocations within existing mappings; startup mappings must fit the effective limit. It is not an RSS ceiling.",
             "The fixed trusted fixture does not profile model calls, large corpora or untrusted-input behavior.",
         ],
     }

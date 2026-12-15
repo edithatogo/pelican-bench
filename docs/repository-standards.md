@@ -120,12 +120,23 @@ The advanced-assurance follow-up retains its separate
 and [independent failure controls](evidence/assurance-depth-2026-12-15/independent-review.json).
 Thirteen property tests passed, including ten generated properties with 9,064
 reported passing cases. All six fuzz campaigns passed, covering 1,140 mutation
-cases; the three guided runs recorded positive Python line coverage. Three
-profiler guard tests passed, and all 14 fixture files matched across eight
-profiling passes. Eight representative behavioral mutants were detected; six
+cases; the three guided runs recorded positive Python line coverage. The
+[subsequent profiling qualification](evidence/assurance-depth-2026-12-15/profiling-runtime-review.json)
+passes five guard cases on both standard and free-threaded Python, with all 14
+fixture files matching across eight passes and both runtimes. Eight
+representative behavioral mutants were detected; six
 workflow shell controls and both real CLI failure callbacks passed. These
 targeted results do not replace the integrated harness, receiving checks or
 the retained full mutation campaign.
+
+The first hosted free-threaded run exposed an allocator reservation that exceeded
+the test's requested memory ceiling before the guard was applied. The profiler
+now refuses such a ceiling, checks actual virtual mappings and tests native
+mapping failures separately from allocations within an existing arena. The
+[new integrated harness](evidence/assurance-depth-2026-12-15/runtime-fix/full-harness.json)
+passed 2,146 tests and 58 subtests with eight explicit skips and 92.42% combined
+coverage. The original failed hosted observation and prior local results remain
+available; the repaired candidate still requires its own receiving checks.
 
 The privacy caller now pins the protected central reception at
 `44d047c547f64f36072c2dfef24f0e28db2ce93d`. The

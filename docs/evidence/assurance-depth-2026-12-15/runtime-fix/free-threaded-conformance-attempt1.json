@@ -1,0 +1,32 @@
+{
+  "source_revision": "732ad0021d62f95b06b741e37b0a133330bfa2ec",
+  "working_repair_sha256": "sha256:96e024ee70ee65dc56af876764548632b6a8244ace9ce00dd0e4affbd1c32055",
+  "command": [
+    "/home/agent/tmp/pelican-ft-guard-env/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/unit",
+    "tests/integration",
+    "-o",
+    "addopts=",
+    "-p",
+    "no:randomly",
+    "-o",
+    "cache_dir=/home/agent/tmp/pelican-root-ft-conformance-cache",
+    "--junitxml=/workspace/scratch/d339addda7e3/pelican-bench/docs/evidence/assurance-depth-2026-12-15/runtime-fix/free-threaded-conformance.xml"
+  ],
+  "started_at": "2026-12-15T14:37:36.949448+00:00",
+  "finished_at": "2026-12-15T14:38:01.245252+00:00",
+  "exit_code": 1,
+  "log_sha256": "sha256:34ef19c72f022f36e6a5efcb52eafdf3f06022b00efa7391cd29418acf2f80de",
+  "runtime": "CPython3.14.4 free-threaded; exact hosted managed build",
+  "scope": "Actual unit/integration command from quality.yml against current source; no hosted receiving success inferred.",
+  "reporting_failure": "JUnit serialization exhausted the workspace volume after test execution; this attempt is not counted as a pass.",
+  "log": "free-threaded-conformance-attempt1.log",
+  "partial_junit": {
+    "path": "/home/agent/tmp/pelican-ft-guard/failed-full-conformance-partial.xml",
+    "bytes": 6291456,
+    "sha256": "sha256:ac0540fdd3956ab5bf64d44be93f9a0ee6951bcf67df7d6fb688358cec9759a9"
+  }
+}

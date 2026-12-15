@@ -1,0 +1,47 @@
+{
+  "classification": "external download denied on the hosted runner; not reproduced by same-URL local HEAD and bounded GET; transient versus runner-specific cause remains unresolved",
+  "consumer_source": "732ad0021d62f95b06b741e37b0a133330bfa2ec",
+  "endpoint": "https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz",
+  "evidence_files": {
+    "/home/agent/tmp/pelican-blender-range-20261215.bin": "sha256:cad659ed6e5900f381f3c39b2d128229930812757dd761d993fdee09c432abbf",
+    "/home/agent/tmp/pelican-blender-range-20261215.headers": "sha256:e410aaad9f2e05ebaed7d2c359ed4bf715441df38189fd0418f450c8d15a5e67",
+    "/home/agent/tmp/pelican-trusted-pilot-download-failure-20261215.log": "sha256:9b420d960dba8873d3e4b64d81ed9573ce7e7333436117122d0997600d0d06d5"
+  },
+  "expected_archive_sha256": "sha256:4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+  "failed_step": "Install pinned cycling reference Blender",
+  "job_id": 152601305563,
+  "job_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49561264868/job/152601305563",
+  "local_read_only_probe": {
+    "bounded_get_observed_at_utc": "2026-12-15T14:23:23Z",
+    "bounded_get_status": 206,
+    "declared_archive_bytes": 368852356,
+    "edge_hint": "SYD as reported by cf-ray response header",
+    "full_archive_checksum_verified": false,
+    "full_archive_downloaded": false,
+    "head_observed_at_utc": "2026-12-15T14:22:55Z",
+    "head_status": 200,
+    "range": "0-1023",
+    "received_bytes": 1024,
+    "xz_magic_hex": "fd377a585a00"
+  },
+  "observed_at_utc": "2026-12-15T14:24:25.802432+00:00",
+  "official_checksum_matches_existing_workflow": true,
+  "official_checksum_source": "https://download.blender.org/release/Blender4.3/blender-4.3.2.sha256",
+  "original_observation": {
+    "checksum_and_extraction_reached": false,
+    "curl_exit_code": 22,
+    "cycling_production": "skipped",
+    "http_status": 403,
+    "partial_artifact_files": 91,
+    "partial_artifact_id": 16889776743,
+    "static_reference_pilot": "passed",
+    "timestamp_utc": "2026-12-15T14:21:13.9907784Z"
+  },
+  "remote_mutations": false,
+  "retry_observation": "Original --retry 3 does not retry HTTP 403 under default curl transient-error classification; the hosted log shows a single immediate rejection.",
+  "run_id": 49561264868,
+  "safe_next_step": "Retain the failed run and rerun the unchanged job at the intended source revision once authorized; retain Blender 4.3.2 and the existing SHA256 check before extraction. If 403 repeats, collect same-runner response metadata and qualify an official upstream mirror with the identical pinned bytes before changing the source URL.",
+  "tracked_source_or_checksums_changed": false,
+  "workflow_sha256": "sha256:fadf81208f244b803e77ae63da48e80efeccf82a75360d901d4459761c21120e",
+  "workflows_retried": false
+}
