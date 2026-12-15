@@ -94,3 +94,7 @@ Evidence: `hf/openenv/evidence/2026-12-15/receipt.json`,
 
 Evidence: `benchmark/evidence/track-completion-2026-12-15/t11-openenv-hosted-9d68ddf-receipt.json`.
 The earlier failed receipt-export observation remains separate.
+
+## Requested-track follow-up review — 15 December 2026
+
+- [x] Reconcile the successful hosted container and repaired explorer receipts; retain live deployment and participant-service gates. Evidence: `docs/requested-tracks-review-2026-12-15.md` and `benchmark/evidence/requested-track-review-2026-12-15/review.json`; complete implementation harness `HARNESS_OK` (1,857 passed, two optional skips).

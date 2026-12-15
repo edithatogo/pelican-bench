@@ -47,3 +47,17 @@ The detailed comparability determination is in
 `docs/v1-pilot-amendment-008.md`. Browser contracts and agent review remain technical
 evidence; human usability, expert validation and independent reproduction require
 the corresponding real observations.
+
+## Requested-track follow-up review
+
+Bibliographic field names alone do not establish metadata-only use: a complete
+source artifact can be placed in a permitted scalar field. Bounded plain-text,
+hash, date and link checks close the reproduced paths while source-aware rights
+review remains necessary for content indistinguishable from a genuine title.
+
+Malformed competency references must be rejected before logical compatibility
+evaluation. A lookup failure is not evidence that a valid animal/object/relation
+combination is incompatible. Similarly, a completeness report must account for
+duplicate source records before deduplication; unique coverage alone can hide a
+malformed feed. The corrected gates preserve existing canonical outputs and
+historical reports, as recorded in D051 and the requested-track review receipt.

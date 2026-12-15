@@ -25,7 +25,9 @@
     "benchmark/evidence/track-completion-2026-12-15/hf-explorer-38870c9bbbc083b9d4fe5641b5e7ec88b603ba23-receipt.json",
     "benchmark/evidence/track-completion-2026-12-15/hf-explorer-repaired-live-delivery.json",
     "benchmark/evidence/track-completion-2026-12-15/t11-openenv-container-9d68ddf.json",
-    "benchmark/evidence/track-completion-2026-12-15/t11-openenv-hosted-9d68ddf-receipt.json"
+    "benchmark/evidence/track-completion-2026-12-15/t11-openenv-hosted-9d68ddf-receipt.json",
+    "docs/requested-tracks-review-2026-12-15.md",
+    "benchmark/evidence/requested-track-review-2026-12-15/review.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -50,5 +52,5 @@
   "title": "Hugging Face execution and publication",
   "track_id": "T11",
   "type": "programme",
-  "updated_at": "2026-12-15T06:37:06.830742+00:00"
+  "updated_at": "2026-12-15T09:06:47.674457+00:00"
 }

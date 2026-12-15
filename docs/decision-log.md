@@ -878,3 +878,35 @@ qualification are not inferred.
 `docs/human-collection-service-v2.md`, `docs/t09-crossed-estimator-candidate.md`,
 `adapters/penpot/qualification/README.md`, `docs/svg-namespace-candidate.md`
 and the immutable source-bound receipts referenced by those documents.
+
+## D051 — Correct metadata and validation evidence boundaries
+
+**Date:** 15 December 2026. **Status:** implemented engineering review correction;
+final protected reception remains separate.
+
+The requested T01/T02/T03/T04/T05/T11/T18 review started from the existing
+PR #211, avoiding a duplicate implementation. Synthetic negative inputs
+reproduced three defects: source payloads in allowed bibliographic fields,
+unknown ontology references accepted as successful negative competency cases,
+and repeated feed records removed before duplicate accounting. Enforce bounded
+plain metadata and typed fields, validate references before logical evaluation,
+and count original feed records while retaining conflicting-content checks.
+An independent review also corrected a metadata false positive for spaced
+mathematical inequalities.
+
+**Compatibility:** the five accepted source inputs, 194 Simon metadata records,
+seven canonical ontology sources, all four canonical competency outcomes,
+dated archive report, task commitments, protocol locks and scoring are unchanged.
+Only malformed metadata, unresolved references and duplicate inventories receive
+different validation outcomes. These checks do not grant source permission,
+establish empirical annotation accuracy or promote a normative scoring heuristic.
+Existing T01 technical archival remains accepted; the other six tracks retain
+their documented human, source, deployment and operational requirements.
+
+The complete implementation harness passed 1,857 tests with two explicit optional
+skips, 92.29% combined coverage, eleven taxonomy groups and nine mutation
+sentinels. The T11 work-package summary now links actual hosted image and repaired
+explorer evidence while preserving the live endpoint gate.
+
+**Evidence:** `docs/requested-tracks-review-2026-12-15.md` and
+`benchmark/evidence/requested-track-review-2026-12-15/review.json`.

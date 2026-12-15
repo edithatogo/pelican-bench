@@ -52,3 +52,7 @@ static failure retention and test results are recorded in
 `docs/source-history-completion-2026-12-15.md`. The actual analysis receipt remains
 `release_eligible:false` and cannot be used as an independently approved historical
 timeline or a model-performance estimate.
+
+## Requested-track follow-up review — 15 December 2026
+
+- [x] Review provenance, admission and longitudinal diagnostics; preserve raw-byte exclusion and all empirical acceptance requirements. Evidence: `docs/requested-tracks-review-2026-12-15.md` and `benchmark/evidence/requested-track-review-2026-12-15/review.json`; complete implementation harness `HARNESS_OK` (1,857 passed, two optional skips).

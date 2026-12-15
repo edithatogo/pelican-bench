@@ -70,3 +70,7 @@
 
 Evidence: `benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-qualification.json`,
 `hf/human-calibration/reference-v2-runtime`, `tests/unit/test_human_reference_runtime.py`.
+
+## Requested-track follow-up review — 15 December 2026
+
+- [x] Review practice-interface and runtime evidence; retain real co-design, assistive-technology and participant-study gates. Evidence: `docs/requested-tracks-review-2026-12-15.md` and `benchmark/evidence/requested-track-review-2026-12-15/review.json`; complete implementation harness `HARNESS_OK` (1,857 passed, two optional skips).

@@ -46,3 +46,7 @@ only. The documented importer command is corrected to `import-simon-atom`.
 See `docs/source-history-completion-2026-12-15.md` for exact evidence and unchanged
 100-document double-annotation requirements. Focused tests pass; whole-track review
 and archive remain conditional on the original empirical and operational gates.
+
+## Requested-track follow-up review — 15 December 2026
+
+- [x] Count original feed records before duplicate-URL admission; preserve conflicting-content errors and the dated 164/30 report. Evidence: `docs/requested-tracks-review-2026-12-15.md` and `benchmark/evidence/requested-track-review-2026-12-15/review.json`; complete implementation harness `HARNESS_OK` (1,857 passed, two optional skips).

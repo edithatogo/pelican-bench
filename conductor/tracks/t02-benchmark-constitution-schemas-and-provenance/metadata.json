@@ -20,7 +20,9 @@
     "tests/contract/test_contract_operations.py",
     "scripts/rehearse_contract_recovery.py",
     "tests/contract/test_tagged_contract_recovery.py",
-    "benchmark/evidence/completion-2026-12-15/t02-tagged-source-recovery.json"
+    "benchmark/evidence/completion-2026-12-15/t02-tagged-source-recovery.json",
+    "docs/requested-tracks-review-2026-12-15.md",
+    "benchmark/evidence/requested-track-review-2026-12-15/review.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -45,5 +47,5 @@
   "title": "Benchmark constitution, schemas and provenance",
   "track_id": "T02",
   "type": "programme",
-  "updated_at": "2026-12-15T00:00:00Z"
+  "updated_at": "2026-12-15T09:06:47.674457+00:00"
 }

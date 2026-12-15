@@ -26,7 +26,9 @@
     "data/derived/simon-archive-metadata-2026-12-15.jsonl",
     "data/derived/simon-feed-metadata-2026-12-15.jsonl",
     "tests/integration/test_simon_archive.py",
-    "docs/source-history-completion-2026-12-15.md"
+    "docs/source-history-completion-2026-12-15.md",
+    "docs/requested-tracks-review-2026-12-15.md",
+    "benchmark/evidence/requested-track-review-2026-12-15/review.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -51,5 +53,5 @@
   "title": "Simon corpus NLP, NER and idea coverage",
   "track_id": "T04",
   "type": "programme",
-  "updated_at": "2026-12-15T03:48:19.590620+00:00"
+  "updated_at": "2026-12-15T09:06:47.674457+00:00"
 }

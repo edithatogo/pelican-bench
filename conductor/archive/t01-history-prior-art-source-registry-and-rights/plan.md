@@ -43,3 +43,7 @@
 - [x] Reject unknown/duplicate ledger decisions and incompatible raw or nested content for link-only sources; a record-level project-original label cannot bypass an existing restrictive decision. Evidence: `src/pelicanbench/source_rights.py`, `tests/test_source_rights.py`; focused tests pass.
 - [x] Preserve the accepted registry, ledger and three artifact hashes, and keep newly acquired licensed SVGs outside that accepted inventory. Evidence: the dated completion record and candidate manifest; the admission regression in `tests/integration/test_licensed_history.py` rejects unreviewed promotion.
 - [x] Complete scoped Conductor code review and retain full-harness receiving evidence in `docs/tracks-t00-t20-review-2026-12-15.md`. Archival implements the accepted technical scope; no new independent source approval is asserted.
+
+## Requested-track follow-up review — 15 December 2026
+
+- [x] Reject raw payloads hidden in bibliographic fields while preserving accepted source hashes and valid metadata. Evidence: `docs/requested-tracks-review-2026-12-15.md` and `benchmark/evidence/requested-track-review-2026-12-15/review.json`; complete implementation harness `HARNESS_OK` (1,857 passed, two optional skips).

@@ -41,3 +41,7 @@
 - [x] Task: Complete bridge, migration and deprecation policy. The existing release policy is applied in `docs/ontology-operations-runbook.md`; canonical source/export compatibility is retained in `benchmark/evidence/completion-2026-12-15/t03-ontology-hardening-compatibility.json`. No normative ontology or task commitment changed.
 - [~] Task: Validate operational ownership, incident response and archival. Recovery/incident procedures are explicit in `docs/ontology-operations-runbook.md`; actual expert review, resolver registration and independent operational evidence remain outstanding.
 - [ ] Task: Phase verification and stable-release checkpoint.
+
+## Requested-track follow-up review — 15 December 2026
+
+- [x] Reject unknown competency references before evaluating logical compatibility; preserve all canonical ontology exports and cases. Evidence: `docs/requested-tracks-review-2026-12-15.md` and `benchmark/evidence/requested-track-review-2026-12-15/review.json`; complete implementation harness `HARNESS_OK` (1,857 passed, two optional skips).
