@@ -1,0 +1,139 @@
+[
+  {
+    "name": "lzo2",
+    "type": "pkgconfig",
+    "version": "2.10",
+    "compile_args": [
+      "-I/opt/homebrew/Cellar/lzo/2.10/include/lzo"
+    ],
+    "link_args": [
+      "/opt/homebrew/Cellar/lzo/2.10/lib/liblzo2.dylib"
+    ],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "lzo_dep"
+    ]
+  },
+  {
+    "name": "zlib",
+    "type": "pkgconfig",
+    "version": "1.2.12",
+    "compile_args": [],
+    "link_args": [
+      "-lz"
+    ],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "zlib_dep"
+    ]
+  },
+  {
+    "name": "libpng",
+    "type": "pkgconfig",
+    "version": "1.6.59",
+    "compile_args": [
+      "-I/opt/homebrew/opt/libpng/include/libpng16"
+    ],
+    "link_args": [
+      "/opt/homebrew/opt/libpng/lib/libpng16.dylib"
+    ],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "png_dep"
+    ]
+  },
+  {
+    "name": "fontconfig",
+    "type": "pkgconfig",
+    "version": "2.18.4",
+    "compile_args": [
+      "-I/opt/homebrew/Cellar/fontconfig/2.18.4/include",
+      "-I/opt/homebrew/opt/freetype/include/freetype2",
+      "-I/opt/homebrew/opt/libpng/include/libpng16",
+      "-I/opt/homebrew/Cellar/brotli/1.2.1/include"
+    ],
+    "link_args": [
+      "/opt/homebrew/Cellar/fontconfig/2.18.4/lib/libfontconfig.dylib"
+    ],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "fontconfig_dep"
+    ]
+  },
+  {
+    "name": "freetype2",
+    "type": "pkgconfig",
+    "version": "26.7.20",
+    "compile_args": [
+      "-I/opt/homebrew/opt/freetype/include/freetype2",
+      "-I/opt/homebrew/opt/libpng/include/libpng16",
+      "-I/opt/homebrew/Cellar/brotli/1.2.1/include"
+    ],
+    "link_args": [
+      "/opt/homebrew/opt/freetype/lib/libfreetype.dylib"
+    ],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "freetype_dep"
+    ]
+  },
+  {
+    "name": "appleframeworks",
+    "type": "appleframeworks",
+    "version": "unknown",
+    "compile_args": [],
+    "link_args": [
+      "-framework",
+      "CoreFoundation",
+      "-framework",
+      "ApplicationServices"
+    ],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "quartz_deps"
+    ]
+  },
+  {
+    "name": "pixman-1",
+    "type": "pkgconfig",
+    "version": "0.46.4",
+    "compile_args": [
+      "-I/opt/homebrew/Cellar/pixman/0.46.4/include/pixman-1"
+    ],
+    "link_args": [
+      "/opt/homebrew/Cellar/pixman/0.46.4/lib/libpixman-1.dylib"
+    ],
+    "include_directories": [],
+    "sources": [],
+    "extra_files": [],
+    "dependencies": [],
+    "depends": [],
+    "meson_variables": [
+      "pixman_dep"
+    ]
+  }
+]

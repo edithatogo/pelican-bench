@@ -1,0 +1,24 @@
+{
+  "basis": "Independent read-only local Git inspection of the fetched merge commit parents and tree, and of the qualified PR head tree. No fresh provider call or requalification was performed.",
+  "copied_historical_receiving_json_rewritten": false,
+  "evidence_level": "E2",
+  "full_tree_equality": true,
+  "merge_tree": "d2f7ae89bed4c18443c2ac51804af14715139ab4",
+  "new_hosted_execution_at_received_merge": false,
+  "observed_merge_commit": "b62653069ac255ce2844ff41b142bf8f45564190",
+  "parents": [
+    "0635d69d874c9418b635fb47e73ee9600a4f2093",
+    "4fae378cd413bda052c43f0c5f3639ce73fab2ef"
+  ],
+  "passed": true,
+  "qualified_actual_ci_merge": "b57d0452bec41b22d76d3c1b1c49145211046fcd",
+  "qualified_actual_ci_tree": "d2f7ae89bed4c18443c2ac51804af14715139ab4",
+  "qualified_pr_head": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+  "qualified_pr_head_tree": "d2f7ae89bed4c18443c2ac51804af14715139ab4",
+  "receiving_report_sha256": "sha256:f9cea706f7b818913f1f6d7df8f1f5ac248fe8ef6ec86c599c6f7e711575f540",
+  "remote_mutations": false,
+  "retention_files_claimed_as_executed_in_prior_ci": false,
+  "review_date": "2026-12-15",
+  "reviewer": "receiving_checks",
+  "schema_version": "pelicanbench.pr251-local-merge-readback.v1"
+}

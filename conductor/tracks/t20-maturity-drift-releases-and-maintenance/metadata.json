@@ -1,5 +1,5 @@
 {
-  "blocker": "Received PR245/main 79e2581 has actual full-harness and Linux/macOS development-source reproduction evidence. PR #246 requires fresh final-source receiving checks. Published tagged release/attestations, independent study reproduction and sustained production history remain open.",
+  "blocker": "PR #251 was received at main b62653069ac255ce2844ff41b142bf8f45564190 after all protected checks and actual Linux/Mac development-source reproduction passed. Published tagged release/attestations, independent study reproduction and sustained production history remain open, together with the remaining version-authority, security-writer, archival-deposit, structured-logging and representative-performance obligations in the standards appendix.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/drift.py",
@@ -21,7 +21,11 @@
     "benchmark/evidence/all-tracks-2026-12-15/validation/attempt2-full-harness-receipt.json",
     "benchmark/evidence/all-tracks-2026-12-15/validation/attempt2-serialization-review.json",
     "benchmark/evidence/t00-t20-finalization-2026-12-15/recovery-summary.json",
-    "benchmark/evidence/t00-t20-finalization-2026-12-15/count-reconstruction-check.json"
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/count-reconstruction-check.json",
+    "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/clean-clone-receiving-summary.json",
+    "docs/evidence/t00-t20-closeout-2026-12-15/pr251-protected-checks-and-merge.json",
+    "docs/evidence/t00-t20-closeout-2026-12-15/checklist-reconciliation.json",
+    "docs/evidence/t00-t20-closeout-2026-12-15/t20-standards-independent-review.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -46,5 +50,5 @@
   "title": "Maturity, drift, releases and maintenance",
   "track_id": "T20",
   "type": "programme",
-  "updated_at": "2026-12-15T11:38:20.262559+00:00"
+  "updated_at": "2026-12-15T17:02:23.549386+00:00"
 }

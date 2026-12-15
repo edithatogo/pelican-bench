@@ -1,0 +1,23 @@
+{
+  "benchmark_qualified": false,
+  "builders": {
+    "meson": "1.10.0",
+    "ninja": "1.13.0"
+  },
+  "cairo_version": "1.18.4",
+  "dynamic_dependencies": "/Users/runner/work/_temp/cairo-1.18.4/lib/libcairo.2.dylib:\n\t/Users/runner/work/_temp/cairo-1.18.4/lib/libcairo.2.dylib (compatibility version 2.0.0, current version 2.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)\n\t/usr/lib/libz.1.dylib (compatibility version 1.0.0, current version 1.2.12)\n\t/opt/homebrew/opt/libpng/lib/libpng16.16.dylib (compatibility version 76.0.0, current version 76.0.0)\n\t/opt/homebrew/opt/fontconfig/lib/libfontconfig.1.dylib (compatibility version 18.0.0, current version 18.0.0)\n\t/opt/homebrew/opt/freetype/lib/libfreetype.6.dylib (compatibility version 27.0.0, current version 27.7.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 3502.1.255)\n\t/opt/homebrew/opt/pixman/lib/libpixman-1.0.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics (compatibility version 64.0.0, current version 1889.5.3)\n\t/System/Library/Frameworks/CoreText.framework/Versions/A/CoreText (compatibility version 1.0.0, current version 844.5.0)\n\t/System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO (compatibility version 1.0.0, current version 1.0.0)\n",
+  "library_path": "/Users/runner/work/_temp/cairo-1.18.4/lib/libcairo.2.dylib",
+  "library_sha256": "cc18a6634dafed3ef3a070a7b25699a43a4113b89d47af8f7c56c15652074b3e",
+  "lzo_include": "/opt/homebrew/opt/lzo/include",
+  "machine": "arm64",
+  "observed_at": "2026-12-15T16:39:50.032188Z",
+  "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+  "schema_version": "1.0.0",
+  "sdk": {
+    "path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk",
+    "version": "15.5"
+  },
+  "source_sha256": "445ed8208a6e4823de1226a74ca319d3600e83f6369f99b14265006599c32ccb",
+  "source_url": "https://cairographics.org/releases/cairo-1.18.4.tar.xz",
+  "status": "native-build-verified"
+}

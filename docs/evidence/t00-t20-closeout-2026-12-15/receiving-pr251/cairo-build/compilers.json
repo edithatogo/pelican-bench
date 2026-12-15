@@ -1,0 +1,38 @@
+{
+  "host": {
+    "c": {
+      "id": "clang",
+      "exelist": [
+        "/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+      ],
+      "linker_exelist": [
+        "/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+      ],
+      "file_suffixes": [
+        "c"
+      ],
+      "default_suffix": "c",
+      "version": "17.0.0",
+      "full_version": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+      "linker_id": "ld64"
+    }
+  },
+  "build": {
+    "c": {
+      "id": "clang",
+      "exelist": [
+        "/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+      ],
+      "linker_exelist": [
+        "/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+      ],
+      "file_suffixes": [
+        "c"
+      ],
+      "default_suffix": "c",
+      "version": "17.0.0",
+      "full_version": "Apple clang version 17.0.0 (clang-1700.0.13.5)",
+      "linker_id": "ld64"
+    }
+  }
+}

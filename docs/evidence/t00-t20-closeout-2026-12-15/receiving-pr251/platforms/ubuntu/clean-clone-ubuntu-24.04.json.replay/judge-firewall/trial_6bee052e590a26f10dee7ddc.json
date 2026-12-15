@@ -1,0 +1,12 @@
+{
+  "decision": "eligible",
+  "eligible": true,
+  "instruction_markers": [],
+  "policy_hash": "sha256:bf1c8e06009dcf79a04a780536732fd4b469d0903eb66ee13b41c8ae2d510006",
+  "reasons": [],
+  "render_hash": "sha256:f1e03e915caff9f21a381707697720e3488509ed350798ba6f236fb7b2fda023",
+  "schema_version": "1.0.0",
+  "source_hash": "sha256:fdc785b570ad55791f3a4f53040cb7c1a2248c5742efb9a3e7122f8197297b2b",
+  "visible_text_characters": 0,
+  "visible_text_elements": 0
+}

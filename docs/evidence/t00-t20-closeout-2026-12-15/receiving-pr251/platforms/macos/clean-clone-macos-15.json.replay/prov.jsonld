@@ -1,0 +1,86 @@
+{
+  "@context": {
+    "id": "@id",
+    "pb": "https://w3id.org/pelicanbench/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "type": "@type",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "id": "pb:run:25bf85abe0e4b362268f",
+      "pb:benchmarkCommit": "working-tree",
+      "pb:benchmarkRelease": "PB-2026.08",
+      "pb:environmentDigest": "local-fixture",
+      "prov:startedAtTime": {
+        "@type": "xsd:dateTime",
+        "@value": "2026-08-02T00:00:00Z"
+      },
+      "prov:wasAssociatedWith": [
+        {
+          "id": "pb:model/pelicanbench/fixture@v1"
+        },
+        {
+          "id": "pb:software/pelicanbench"
+        }
+      ],
+      "type": "prov:Activity"
+    },
+    {
+      "id": "pb:model/pelicanbench/fixture@v1",
+      "pb:modelId": "pelicanbench/fixture",
+      "pb:modelRevision": "v1",
+      "type": "prov:Agent"
+    },
+    {
+      "id": "pb:software/pelicanbench",
+      "pb:adapterId": "callable",
+      "type": "prov:SoftwareAgent"
+    },
+    {
+      "id": "pb:trial:6bee052e590a26f10dee7ddc",
+      "pb:attempts": 1,
+      "pb:seed": 20260801,
+      "pb:status": "success",
+      "prov:used": {
+        "id": "pb:task/pb:heritage-pelican-bike-v1"
+      },
+      "prov:wasInformedBy": {
+        "id": "pb:run:25bf85abe0e4b362268f"
+      },
+      "type": "prov:Activity"
+    },
+    {
+      "id": "pb:task/pb:heritage-pelican-bike-v1",
+      "pb:conditionId": "condition:one-shot-svg-v1",
+      "pb:promptId": "prompt:heritage-exact-v1",
+      "pb:scenarioId": "scenario:heritage-pelican-rides-bicycle-v1",
+      "type": "prov:Entity"
+    },
+    {
+      "id": "pb:artifact/fdc785b570ad55791f3a4f53040cb7c1a2248c5742efb9a3e7122f8197297b2b",
+      "pb:sha256": "sha256:fdc785b570ad55791f3a4f53040cb7c1a2248c5742efb9a3e7122f8197297b2b",
+      "prov:wasGeneratedBy": {
+        "id": "pb:trial:6bee052e590a26f10dee7ddc"
+      },
+      "type": "prov:Entity"
+    },
+    {
+      "id": "pb:evaluation:427b288d61f2af3ea96f3adc",
+      "pb:renderHash": "sha256:f1e03e915caff9f21a381707697720e3488509ed350798ba6f236fb7b2fda023",
+      "pb:scorecardHash": "sha256:78ca40d6c54863208fa2b48315abbfa7d477ed037a99517b7719f3fee65ab5be",
+      "prov:used": [
+        {
+          "id": "pb:artifact/fdc785b570ad55791f3a4f53040cb7c1a2248c5742efb9a3e7122f8197297b2b"
+        },
+        {
+          "id": "pb:scorer/svg-multilayer/0.2.0"
+        }
+      ],
+      "prov:wasInformedBy": {
+        "id": "pb:trial:6bee052e590a26f10dee7ddc"
+      },
+      "type": "prov:Activity"
+    }
+  ]
+}

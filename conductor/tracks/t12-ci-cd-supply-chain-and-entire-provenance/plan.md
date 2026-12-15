@@ -115,7 +115,7 @@ Evidence: `benchmark/evidence/track-completion-2026-12-15/initial-hosted-enginee
 
 ## Consolidated finalization — 15 December 2026
 
-- [~] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.
+- [x] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Actual PR #251 receiving and its Linux/Mac artifact comparison are retained in `docs/evidence/t00-t20-closeout-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.
 
 ## Hosted analyzer and provider receiving — 15 December 2026
 
@@ -135,3 +135,20 @@ repair and successful actual Mac/Linux comparison remain required. Release
 attestations, a real authorized supported-agent Entire session and independent
 published-release verification remain open; these two package closures do not
 close P2, P3 or the programme.
+
+## Repaired-source receiving completed — 15 December 2026
+
+PR #251 at `4fae378cd413bda052c43f0c5f3639ce73fab2ef` passed all eight
+protected checks. Actual run `49591985771` passed Ubuntu and macOS clean clones
+and the separately hosted comparison. Both platforms passed all eleven taxonomy
+categories; macOS integration took 66.226 seconds within the reviewed 180-second
+watchdog. All eleven replay artifact pairs match byte for byte. The five
+additional Mac skips are existing Linux-specific process/resource controls.
+
+The original failed Mac execution remains unchanged. The successful receipts,
+original logs and independently verified artifact bindings are retained in
+`docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/`. The normal merge
+at `b62653069ac255ce2844ff41b142bf8f45564190` has the identical reviewed tree.
+This resolves the development-source receiving gap above. Entire session and
+transport, authorized release attestations and independent published-release
+verification remain outstanding; evidence remains E2.

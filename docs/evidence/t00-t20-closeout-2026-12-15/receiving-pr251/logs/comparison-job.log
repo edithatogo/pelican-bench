@@ -1,0 +1,330 @@
+﻿2026-12-15T16:50:32.1857896Z Current runner version: '2.338.2'
+2026-12-15T16:50:32.1883588Z ##[group]Runner Image Provisioner
+2026-12-15T16:50:32.1884421Z Hosted Compute Agent
+2026-12-15T16:50:32.1885042Z Version: 20261111.635
+2026-12-15T16:50:32.1885638Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-15T16:50:32.1886381Z Build Date: 2026-11-11T01:49:01Z
+2026-12-15T16:50:32.1887076Z Worker ID: {27efc0de-49ea-41f0-9c09-1522033553d8}
+2026-12-15T16:50:32.1888014Z Region: us-west-2
+2026-12-15T16:50:32.1888591Z Cloud: AWS
+2026-12-15T16:50:32.1889108Z ##[endgroup]
+2026-12-15T16:50:32.1890682Z ##[group]Operating System
+2026-12-15T16:50:32.1891295Z Ubuntu
+2026-12-15T16:50:32.1891775Z 24.04.5
+2026-12-15T16:50:32.1892281Z LTS
+2026-12-15T16:50:32.1892757Z ##[endgroup]
+2026-12-15T16:50:32.1893295Z ##[group]Runner Image
+2026-12-15T16:50:32.1893916Z Image: ubuntu-24.04
+2026-12-15T16:50:32.1894430Z Version: 20261129.29.1
+2026-12-15T16:50:32.1895755Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-15T16:50:32.1897237Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-15T16:50:32.1898501Z ##[endgroup]
+2026-12-15T16:50:32.1899588Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T16:50:32.1901628Z Contents: read
+2026-12-15T16:50:32.1902198Z Metadata: read
+2026-12-15T16:50:32.1902823Z ##[endgroup]
+2026-12-15T16:50:32.1904974Z Secret source: Actions
+2026-12-15T16:50:32.1905911Z Cache mode: write
+2026-12-15T16:50:32.1906610Z Prepare workflow directory
+2026-12-15T16:50:32.2172647Z Prepare all required actions
+2026-12-15T16:50:32.2228284Z Getting action download info
+2026-12-15T16:50:32.7511497Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-15T16:50:34.2899572Z Download action repository 'actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97' (SHA:5fda3b95a4ea91299a34e894583c3862153e4b97)
+2026-12-15T16:50:34.5305067Z Download action repository 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+2026-12-15T16:50:34.9332284Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-15T16:50:35.2571579Z Complete job name: Compare clean-clone replay
+2026-12-15T16:50:35.3163559Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-15T16:50:35.3164083Z with:
+2026-12-15T16:50:35.3164422Z   repository: edithatogo/pelican-bench
+2026-12-15T16:50:35.3166419Z   token: ***
+2026-12-15T16:50:35.3166718Z   ssh-strict: true
+2026-12-15T16:50:35.3166978Z   ssh-user: git
+2026-12-15T16:50:35.3167232Z   persist-credentials: true
+2026-12-15T16:50:35.3167777Z   clean: true
+2026-12-15T16:50:35.3168053Z   sparse-checkout-cone-mode: true
+2026-12-15T16:50:35.3168362Z   fetch-depth: 1
+2026-12-15T16:50:35.3168677Z   fetch-tags: false
+2026-12-15T16:50:35.3168932Z   show-progress: true
+2026-12-15T16:50:35.3169244Z   lfs: false
+2026-12-15T16:50:35.3169494Z   submodules: false
+2026-12-15T16:50:35.3169764Z   set-safe-directory: true
+2026-12-15T16:50:35.3170082Z   allow-unsafe-pr-checkout: false
+2026-12-15T16:50:35.3170528Z ##[endgroup]
+2026-12-15T16:50:37.9054666Z Syncing repository: edithatogo/pelican-bench
+2026-12-15T16:50:37.9055984Z ##[group]Getting Git version info
+2026-12-15T16:50:37.9056375Z Working directory is '/home/runner/work/pelican-bench/pelican-bench'
+2026-12-15T16:50:37.9056940Z [command]/usr/bin/git version
+2026-12-15T16:50:37.9581333Z git version 2.56.1
+2026-12-15T16:50:37.9595533Z ##[endgroup]
+2026-12-15T16:50:37.9603787Z Temporarily overriding HOME='/home/runner/work/_temp/794e333e-6488-425c-8f36-d739fc4e3913' before making global git config changes
+2026-12-15T16:50:37.9604998Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T16:50:37.9608275Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pelican-bench/pelican-bench
+2026-12-15T16:50:38.0103403Z Deleting the contents of '/home/runner/work/pelican-bench/pelican-bench'
+2026-12-15T16:50:38.0108582Z ##[group]Determining repository object format
+2026-12-15T16:50:38.0109231Z ##[endgroup]
+2026-12-15T16:50:38.0109753Z ##[group]Initializing the repository
+2026-12-15T16:50:38.0113761Z [command]/usr/bin/git init /home/runner/work/pelican-bench/pelican-bench
+2026-12-15T16:50:38.0978073Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-15T16:50:38.0978696Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-15T16:50:38.0979216Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-15T16:50:38.0980055Z hint: call:
+2026-12-15T16:50:38.0980297Z hint:
+2026-12-15T16:50:38.0980650Z hint: 	git config --global init.defaultBranch <name>
+2026-12-15T16:50:38.0980958Z hint:
+2026-12-15T16:50:38.0981274Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-15T16:50:38.0981767Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-15T16:50:38.0982121Z hint:
+2026-12-15T16:50:38.0982365Z hint: 	git branch -m <name>
+2026-12-15T16:50:38.0982664Z hint:
+2026-12-15T16:50:38.0982979Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-15T16:50:38.0995263Z Initialized empty Git repository in /home/runner/work/pelican-bench/pelican-bench/.git/
+2026-12-15T16:50:38.1005038Z [command]/usr/bin/git remote add origin https://github.com/edithatogo/pelican-bench
+2026-12-15T16:50:38.1071024Z ##[endgroup]
+2026-12-15T16:50:38.1071719Z ##[group]Disabling automatic garbage collection
+2026-12-15T16:50:38.1072875Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-15T16:50:38.1098639Z ##[endgroup]
+2026-12-15T16:50:38.1099239Z ##[group]Setting up auth
+2026-12-15T16:50:38.1100031Z Removing SSH command configuration
+2026-12-15T16:50:38.1103908Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T16:50:38.1135315Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T16:50:38.2846165Z Removing HTTP extra header
+2026-12-15T16:50:38.2851686Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T16:50:38.2883380Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T16:50:38.3030043Z Removing includeIf entries pointing to credentials config files
+2026-12-15T16:50:38.3038176Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T16:50:38.3061244Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T16:50:38.3211193Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-8be26dd6-bc27-4d7d-81b5-1c5c92bbba13.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-15T16:50:38.3236915Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git.path /home/runner/work/_temp/git-credentials-8be26dd6-bc27-4d7d-81b5-1c5c92bbba13.config
+2026-12-15T16:50:38.3259084Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8be26dd6-bc27-4d7d-81b5-1c5c92bbba13.config
+2026-12-15T16:50:38.3283750Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8be26dd6-bc27-4d7d-81b5-1c5c92bbba13.config
+2026-12-15T16:50:38.3325942Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8be26dd6-bc27-4d7d-81b5-1c5c92bbba13.config
+2026-12-15T16:50:38.3328938Z ##[endgroup]
+2026-12-15T16:50:38.3329517Z ##[group]Fetching the repository
+2026-12-15T16:50:38.3335159Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b57d0452bec41b22d76d3c1b1c49145211046fcd:refs/remotes/pull/251/merge
+2026-12-15T16:50:42.7883159Z From https://github.com/edithatogo/pelican-bench
+2026-12-15T16:50:42.7883662Z  * [new ref]         b57d0452bec41b22d76d3c1b1c49145211046fcd -> pull/251/merge
+2026-12-15T16:50:42.7889618Z ##[endgroup]
+2026-12-15T16:50:42.7890144Z ##[group]Determining the checkout info
+2026-12-15T16:50:42.7890743Z ##[endgroup]
+2026-12-15T16:50:42.7892368Z [command]/usr/bin/git sparse-checkout disable
+2026-12-15T16:50:42.7963600Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-15T16:50:42.7993473Z ##[group]Checking out the ref
+2026-12-15T16:50:42.7998523Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/251/merge
+2026-12-15T16:50:42.9402067Z Note: switching to 'refs/remotes/pull/251/merge'.
+2026-12-15T16:50:42.9402566Z 
+2026-12-15T16:50:42.9402778Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-15T16:50:42.9403323Z changes and commit them, and you can discard any commits you make in this
+2026-12-15T16:50:42.9403786Z state without impacting any branches by switching back to a branch.
+2026-12-15T16:50:42.9404007Z 
+2026-12-15T16:50:42.9404218Z If you want to create a new branch to retain commits you create, you may
+2026-12-15T16:50:42.9404619Z do so (now or later) by using -c with the switch command. Example:
+2026-12-15T16:50:42.9404848Z 
+2026-12-15T16:50:42.9404967Z   git switch -c <new-branch-name>
+2026-12-15T16:50:42.9405184Z 
+2026-12-15T16:50:42.9405285Z Or undo this operation with:
+2026-12-15T16:50:42.9405451Z 
+2026-12-15T16:50:42.9405571Z   git switch -
+2026-12-15T16:50:42.9405912Z 
+2026-12-15T16:50:42.9406173Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-15T16:50:42.9406528Z 
+2026-12-15T16:50:42.9406919Z HEAD is now at b57d045 Merge 4fae378cd413bda052c43f0c5f3639ce73fab2ef into 0635d69d874c9418b635fb47e73ee9600a4f2093
+2026-12-15T16:50:42.9419554Z ##[endgroup]
+2026-12-15T16:50:42.9461353Z [command]/usr/bin/git log -1 --format=%H
+2026-12-15T16:50:42.9482229Z b57d0452bec41b22d76d3c1b1c49145211046fcd
+2026-12-15T16:50:42.9692429Z ##[group]Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+2026-12-15T16:50:42.9692836Z with:
+2026-12-15T16:50:42.9693053Z   python-version: 3.14
+2026-12-15T16:50:42.9693285Z   check-latest: false
+2026-12-15T16:50:42.9695107Z   token: ***
+2026-12-15T16:50:42.9695334Z   update-environment: true
+2026-12-15T16:50:42.9695639Z   allow-prereleases: false
+2026-12-15T16:50:42.9695876Z   freethreaded: false
+2026-12-15T16:50:42.9696101Z ##[endgroup]
+2026-12-15T16:50:43.0600338Z ##[group]Installed versions
+2026-12-15T16:50:43.2627083Z Successfully set up CPython (3.14.10)
+2026-12-15T16:50:43.2627910Z ##[endgroup]
+2026-12-15T16:50:43.2726315Z ##[group]Run python -m pip install uv==0.11.8
+2026-12-15T16:50:43.2726681Z [36;1mpython -m pip install uv==0.11.8[0m
+2026-12-15T16:50:43.9472923Z shell: /usr/bin/bash -e {0}
+2026-12-15T16:50:43.9473322Z env:
+2026-12-15T16:50:43.9473651Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:43.9474069Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-15T16:50:43.9474487Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:43.9474835Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:43.9475179Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:43.9475553Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-15T16:50:43.9475892Z ##[endgroup]
+2026-12-15T16:50:51.2267262Z Collecting uv==0.11.8
+2026-12-15T16:50:51.2805710Z   Downloading uv-0.11.8-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+2026-12-15T16:50:51.2955828Z Downloading uv-0.11.8-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (24.8 MB)
+2026-12-15T16:50:51.6209969Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.8/24.8 MB 90.5 MB/s  0:00:00
+2026-12-15T16:50:52.0491762Z Installing collected packages: uv
+2026-12-15T16:50:52.3469260Z Successfully installed uv-0.11.8
+2026-12-15T16:50:52.3474728Z 
+2026-12-15T16:50:52.3475050Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-15T16:50:52.3475471Z [notice] To update, run: pip install --upgrade pip
+2026-12-15T16:50:52.4178014Z ##[group]Run uv sync --locked --python "$(command -v python)"
+2026-12-15T16:50:52.4178489Z [36;1muv sync --locked --python "$(command -v python)"[0m
+2026-12-15T16:50:52.4178849Z [36;1mecho "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"[0m
+2026-12-15T16:50:52.4207117Z shell: /usr/bin/bash -e {0}
+2026-12-15T16:50:52.4207436Z env:
+2026-12-15T16:50:52.4207893Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:52.4208305Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-15T16:50:52.4208762Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:52.4209117Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:52.4209457Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:52.4209811Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-15T16:50:52.4210190Z   UV_PROJECT_ENVIRONMENT: /home/runner/work/_temp/pelicanbench-env
+2026-12-15T16:50:52.4210641Z ##[endgroup]
+2026-12-15T16:50:52.4891829Z Using CPython 3.14.10 interpreter at: /opt/hostedtoolcache/Python/3.14.10/x64/bin/python
+2026-12-15T16:50:52.4892467Z Creating virtual environment at: /home/runner/work/_temp/pelicanbench-env
+2026-12-15T16:50:52.4929045Z Resolved 66 packages in 0.70ms
+2026-12-15T16:50:52.4964239Z    Building pelicanbench @ file:///home/runner/work/pelican-bench/pelican-bench
+2026-12-15T16:50:52.5619092Z Downloading pygments (1.2MiB)
+2026-12-15T16:50:52.5619791Z Downloading pydantic-core (2.0MiB)
+2026-12-15T16:50:52.5622014Z Downloading pillow (6.8MiB)
+2026-12-15T16:50:52.5623348Z Downloading numpy (15.9MiB)
+2026-12-15T16:50:52.7408018Z  Downloaded pygments
+2026-12-15T16:50:52.7766576Z  Downloaded pydantic-core
+2026-12-15T16:50:52.9025517Z  Downloaded pillow
+2026-12-15T16:50:53.0511090Z  Downloaded numpy
+2026-12-15T16:50:53.3022086Z       Built pelicanbench @ file:///home/runner/work/pelican-bench/pelican-bench
+2026-12-15T16:50:53.3028140Z Prepared 28 packages in 809ms
+2026-12-15T16:50:53.3626985Z Installed 28 packages in 59ms
+2026-12-15T16:50:53.3627433Z  + annotated-doc==0.0.5
+2026-12-15T16:50:53.3628031Z  + annotated-types==0.8.0
+2026-12-15T16:50:53.3628361Z  + attrs==26.1.0
+2026-12-15T16:50:53.3628640Z  + cairocffi==1.7.1
+2026-12-15T16:50:53.3628985Z  + cairosvg==2.9.1
+2026-12-15T16:50:53.3629267Z  + cffi==2.1.1
+2026-12-15T16:50:53.3629585Z  + cssselect2==0.9.0
+2026-12-15T16:50:53.3629915Z  + defusedxml==0.7.1
+2026-12-15T16:50:53.3630256Z  + jsonschema==4.26.0
+2026-12-15T16:50:53.3630736Z  + jsonschema-specifications==2025.9.1
+2026-12-15T16:50:53.3631130Z  + markdown-it-py==4.2.0
+2026-12-15T16:50:53.3631728Z  + mdurl==0.1.2
+2026-12-15T16:50:53.3658473Z  + numpy==2.5.2
+2026-12-15T16:50:53.3668177Z  + pelicanbench==0.4.0a1 (from file:///home/runner/work/pelican-bench/pelican-bench)
+2026-12-15T16:50:53.3668600Z  + pillow==13.0.0
+2026-12-15T16:50:53.3668869Z  + pycparser==3.0
+2026-12-15T16:50:53.3669121Z  + pydantic==2.13.4
+2026-12-15T16:50:53.3669618Z  + pydantic-core==2.46.4
+2026-12-15T16:50:53.3669897Z  + pygments==2.21.0
+2026-12-15T16:50:53.3670121Z  + referencing==0.37.0
+2026-12-15T16:50:53.3670353Z  + rich==15.0.0
+2026-12-15T16:50:53.3670628Z  + rpds-py==2026.6.3
+2026-12-15T16:50:53.3670860Z  + shellingham==1.5.4
+2026-12-15T16:50:53.3671095Z  + tinycss2==1.5.1
+2026-12-15T16:50:53.3671311Z  + typer==0.27.1
+2026-12-15T16:50:53.3671546Z  + typing-extensions==4.16.0
+2026-12-15T16:50:53.3671814Z  + typing-inspection==0.4.4
+2026-12-15T16:50:53.3672057Z  + webencodings==0.6.1
+2026-12-15T16:50:53.3762644Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+2026-12-15T16:50:53.3763054Z with:
+2026-12-15T16:50:53.3763431Z   pattern: clean-clone-*
+2026-12-15T16:50:53.3763710Z   path: artifacts/clean-clones
+2026-12-15T16:50:53.3763997Z   merge-multiple: true
+2026-12-15T16:50:53.3764256Z   repository: edithatogo/pelican-bench
+2026-12-15T16:50:53.3764541Z   run-id: 49591985771
+2026-12-15T16:50:53.3764785Z   skip-decompress: false
+2026-12-15T16:50:53.3765018Z   digest-mismatch: error
+2026-12-15T16:50:53.3765230Z env:
+2026-12-15T16:50:53.3765512Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:53.3765908Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-15T16:50:53.3766281Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:53.3766661Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:53.3767059Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:53.3767634Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-15T16:50:53.3767970Z ##[endgroup]
+2026-12-15T16:50:53.8674589Z Found 3 artifact(s)
+2026-12-15T16:50:53.8675341Z Filtering artifacts by pattern 'clean-clone-*'
+2026-12-15T16:50:53.8688512Z Preparing to download the following artifacts:
+2026-12-15T16:50:53.8689150Z - clean-clone-ubuntu-24.04 (ID: 16905986019, Size: 48291, Expected Digest: sha256:41da15f81f7586f63ca7b51bb7468574c54dd7b17db7ffe28b79176f5731f9df)
+2026-12-15T16:50:53.8689934Z - clean-clone-macos-15 (ID: 16905274284, Size: 48581, Expected Digest: sha256:c7deda097656a3fc7bee05ad13a0896549cef5b50adbc3c84a014a302aacdc01)
+2026-12-15T16:50:54.4604863Z Redirecting to blob download url: https://productionresultssa19.blob.core.windows.net/actions-results/01879819-fcb7-80b4-8e3c-2d7238630052/workflow-job-run-346957dd-4b8d-5a6f-a6b5-63c7db1f379d/artifacts/a83aa48e0662d0d7cd7f1b3904ece7b2115053e18e5a5381557ff2481b742ed4.zip
+2026-12-15T16:50:54.4606070Z Starting download of artifact to: /home/runner/work/pelican-bench/pelican-bench/artifacts/clean-clones
+2026-12-15T16:50:54.6058767Z Redirecting to blob download url: https://productionresultssa19.blob.core.windows.net/actions-results/01879819-fcb7-80b4-8e3c-2d7238630052/workflow-job-run-88287645-b409-5302-8026-98046afa06fb/artifacts/e1174eea485d69d72e68eeb1612f3faa437b27e66867aa44dec710f262b3ae2d.zip
+2026-12-15T16:50:54.6060125Z Starting download of artifact to: /home/runner/work/pelican-bench/pelican-bench/artifacts/clean-clones
+2026-12-15T16:50:54.7929250Z (node:2162) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-15T16:50:54.7929938Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T16:50:54.8713532Z SHA256 digest of downloaded artifact is c7deda097656a3fc7bee05ad13a0896549cef5b50adbc3c84a014a302aacdc01
+2026-12-15T16:50:54.8714051Z Artifact download completed successfully.
+2026-12-15T16:50:55.0174268Z SHA256 digest of downloaded artifact is 41da15f81f7586f63ca7b51bb7468574c54dd7b17db7ffe28b79176f5731f9df
+2026-12-15T16:50:55.0174714Z Artifact download completed successfully.
+2026-12-15T16:50:55.0174976Z Total of 2 artifact(s) downloaded
+2026-12-15T16:50:55.0178325Z Download artifact has finished successfully
+2026-12-15T16:50:55.0266451Z ##[group]Run python scripts/compare_clean_clones.py artifacts/clean-clones/*.json --output artifacts/clean-clone-comparison.json
+2026-12-15T16:50:55.0267660Z [36;1mpython scripts/compare_clean_clones.py artifacts/clean-clones/*.json --output artifacts/clean-clone-comparison.json[0m
+2026-12-15T16:50:55.0310141Z shell: /usr/bin/bash -e {0}
+2026-12-15T16:50:55.0310440Z env:
+2026-12-15T16:50:55.0310745Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:55.0311217Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-15T16:50:55.0311685Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:55.0312296Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:55.0312715Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:55.0313161Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-15T16:50:55.0313531Z ##[endgroup]
+2026-12-15T16:50:57.3255908Z artifacts/clean-clone-comparison.json
+2026-12-15T16:50:57.3826169Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-15T16:50:57.3826519Z with:
+2026-12-15T16:50:57.3826709Z   name: clean-clone-comparison
+2026-12-15T16:50:57.3826952Z   path: artifacts/clean-clone-comparison.json
+2026-12-15T16:50:57.3827193Z   if-no-files-found: warn
+2026-12-15T16:50:57.3827400Z   compression-level: 6
+2026-12-15T16:50:57.3827881Z   overwrite: false
+2026-12-15T16:50:57.3828062Z   include-hidden-files: false
+2026-12-15T16:50:57.3828270Z   archive: true
+2026-12-15T16:50:57.3828428Z env:
+2026-12-15T16:50:57.3828658Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:57.3828989Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+2026-12-15T16:50:57.3829324Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:57.3829636Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:57.3830004Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.10/x64
+2026-12-15T16:50:57.3830312Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.10/x64/lib
+2026-12-15T16:50:57.3830572Z ##[endgroup]
+2026-12-15T16:50:57.4925516Z With the provided path, there will be 1 file uploaded
+2026-12-15T16:50:57.4928795Z Artifact name is valid!
+2026-12-15T16:50:57.4929268Z Root directory input is valid!
+2026-12-15T16:50:57.8878673Z Uploading artifact: clean-clone-comparison.zip
+2026-12-15T16:50:57.8904743Z Beginning upload of artifact content to blob storage
+2026-12-15T16:50:58.3189966Z Uploaded bytes 1695
+2026-12-15T16:50:58.4065396Z Finished uploading artifact content to blob storage!
+2026-12-15T16:50:58.4066064Z SHA256 digest of uploaded artifact is 8e58091cb1e4b670b4d3a4ab96d762cc0b9c8b9ce6c4d7b035e88f1bd9341147
+2026-12-15T16:50:58.4066533Z Finalizing artifact upload
+2026-12-15T16:50:59.0165403Z Artifact clean-clone-comparison successfully finalized. Artifact ID 16905967735
+2026-12-15T16:50:59.0166185Z Artifact clean-clone-comparison has been successfully uploaded! Final size is 1695 bytes. Artifact ID is 16905967735
+2026-12-15T16:50:59.0169717Z Artifact download URL: https://github.com/edithatogo/pelican-bench/actions/runs/49591985771/artifacts/16905967735
+2026-12-15T16:50:59.0297334Z Post job cleanup.
+2026-12-15T16:50:59.1287944Z Post job cleanup.
+2026-12-15T16:50:59.1975453Z [command]/usr/bin/git version
+2026-12-15T16:50:59.2009364Z git version 2.56.1
+2026-12-15T16:50:59.2037745Z Temporarily overriding HOME='/home/runner/work/_temp/7ba61cc3-7eda-4689-bf3b-10c02f78322f' before making global git config changes
+2026-12-15T16:50:59.2038430Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T16:50:59.2042342Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pelican-bench/pelican-bench
+2026-12-15T16:50:59.2069302Z Removing SSH command configuration
+2026-12-15T16:50:59.2074180Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T16:50:59.2098723Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T16:50:59.2278854Z Removing HTTP extra header
+2026-12-15T16:50:59.2286557Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T16:50:59.2310671Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T16:50:59.2504192Z Removing includeIf entries pointing to credentials config files
+2026-12-15T16:50:59.2508643Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T16:50:59.2532024Z includeif.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git.path
+2026-12-15T16:50:59.2532865Z includeif.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git/worktrees/*.path
+2026-12-15T16:50:59.2533471Z includeif.gitdir:/github/workspace/.git.path
+2026-12-15T16:50:59.2533927Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-15T16:50:59.2538357Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git.path
+2026-12-15T16:50:59.2564168Z /home/runner/work/_temp/git-credentials-8be26dd6-bc27-4d7d-81b5-1c5c92bbba13.config
+2026-12-15T16:50:59.2571324Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-8be26dd6\-bc27\-4d7d\-81b5\-1c5c92bbba13\.config
+2026-12-15T16:50:59.2607308Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git/worktrees/*.path
+2026-12-15T16:50:59.2638614Z /home/runner/work/_temp/git-credentials-8be26dd6-bc27-4d7d-81b5-1c5c92bbba13.config
+2026-12-15T16:50:59.2699197Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pelican-bench/pelican-bench/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-8be26dd6\-bc27\-4d7d\-81b5\-1c5c92bbba13\.config
+2026-12-15T16:50:59.2728567Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-15T16:50:59.2733801Z /github/runner_temp/git-credentials-8be26dd6-bc27-4d7d-81b5-1c5c92bbba13.config
+2026-12-15T16:50:59.2735700Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-8be26dd6\-bc27\-4d7d\-81b5\-1c5c92bbba13\.config
+2026-12-15T16:50:59.2736929Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-15T16:50:59.2749592Z /github/runner_temp/git-credentials-8be26dd6-bc27-4d7d-81b5-1c5c92bbba13.config
+2026-12-15T16:50:59.2808629Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-8be26dd6\-bc27\-4d7d\-81b5\-1c5c92bbba13\.config
+2026-12-15T16:50:59.2853941Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T16:50:59.2976437Z Removing credentials config '/home/runner/work/_temp/git-credentials-8be26dd6-bc27-4d7d-81b5-1c5c92bbba13.config'
+2026-12-15T16:50:59.3078101Z Cleaning up orphan processes

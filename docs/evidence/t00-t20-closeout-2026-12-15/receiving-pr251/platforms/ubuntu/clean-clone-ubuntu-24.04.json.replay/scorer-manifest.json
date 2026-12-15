@@ -1,0 +1,11 @@
+{
+  "calibration_receipt_hash": null,
+  "contract": "source labels are diagnostic only; semantic dimensions require a matching source-independent assessment of the canonical render",
+  "judge_policy_hash": "sha256:bf1c8e06009dcf79a04a780536732fd4b469d0903eb66ee13b41c8ae2d510006",
+  "schema_version": "1.0.0",
+  "scorer_version": "svg-multilayer/0.2.0",
+  "semantic_assessor": {
+    "id": "pelicanbench/static-fixture",
+    "revision": "1"
+  }
+}

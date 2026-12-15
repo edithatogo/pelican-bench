@@ -1,0 +1,214 @@
+{
+  "schema_version": "pelicanbench.bounded-receiving-checklist-reconciliation.v1",
+  "observed_on": "2026-12-15",
+  "source_base": "b62653069ac255ce2844ff41b142bf8f45564190",
+  "source_tree": "d2f7ae89bed4c18443c2ac51804af14715139ab4",
+  "scope": "Close only completed engineering receiving rows using actual recorded executions.",
+  "archive_approval_granted": false,
+  "archive_applied": false,
+  "phase_statuses_changed": false,
+  "package_statuses_changed": false,
+  "evidence_levels_changed": false,
+  "release_blockers_changed": false,
+  "source_reconciliation_plan_sha256": "sha256:e53c618ff68cf144f165e69e983f16d3f41932dcf418583f471306adae45f9ad",
+  "rows": [
+    {
+      "track": "T12",
+      "source_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md",
+      "original_start_line": 118,
+      "before": "- [~] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.\n\n",
+      "after": "- [x] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Actual PR #251 receiving and its Linux/Mac artifact comparison are retained in `docs/evidence/t00-t20-closeout-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.\n\n",
+      "before_sha256": "sha256:b33c53024d0a31287ed3d112fc0c22920247d341e695e3f584a0de238ef4770a",
+      "after_sha256": "sha256:33e5066313e33c3314ea65e0b5ff787059b532ee9112403235bff6efdfd74ddd",
+      "acceptance_basis": "Actual successful PR251 required checks and corrected-source Mac/Linux clean-clone comparison, with current local full harness and retained source-bound analyzer/privacy/application/publication/mutation evidence. This closes this engineering receiving row only; Entire session and authorized published-release requirements remain.",
+      "closed_at_evidence_level": "E2",
+      "criteria_or_threshold_relaxed": false
+    },
+    {
+      "track": "T15",
+      "source_path": "conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md",
+      "original_start_line": 99,
+      "before": "- [~] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.\n\n",
+      "after": "- [x] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Actual PR #251 receiving and its Linux/Mac artifact comparison are retained in `docs/evidence/t00-t20-closeout-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.\n\n",
+      "before_sha256": "sha256:b33c53024d0a31287ed3d112fc0c22920247d341e695e3f584a0de238ef4770a",
+      "after_sha256": "sha256:33e5066313e33c3314ea65e0b5ff787059b532ee9112403235bff6efdfd74ddd",
+      "acceptance_basis": "Actual PR251 receiving plus explicit reuse/source binding of ef77 static Penpot execution and the separately retained SVG reference capture/guard bridge. No new native temporal or semantic qualification is inferred.",
+      "closed_at_evidence_level": "E2",
+      "criteria_or_threshold_relaxed": false
+    },
+    {
+      "track": "T17",
+      "source_path": "conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md",
+      "original_start_line": 60,
+      "before": "- [~] Qualify the complete final staged input tree and full hosted campaign. Preliminary reproduction at source `53efee37` collected the unchanged 698-test baseline and generated 5,190 mutants; it is not a final full-campaign result.\n\nCommands, compatibility boundaries and retained execution requirements are documented\nin `docs/quality-engineering.md`. Sustained independent fuzzing, rendered prompt\ninjection adjudication and external submissions remain open.\n\n",
+      "after": "- [x] Qualify the complete final staged input tree and full hosted campaign. Actual implementation run `49578264115` at `ef77d632` retained all 5,122 native outcomes (3,677 killed; 1,445 survived), fourteen module metadata records and 191 staged test identities. The earlier `53efee37` 5,190-mutant observation remains preliminary. The native source/configuration/runner projection is unchanged in PR #251; its two changed administrative test files are outside the recorded mutant-specific selections and passed separate current receiving. The full 191-test snapshot and native execution remain bound to ef77, not relabeled as a PR #251 execution.\n\nCommands, compatibility boundaries and retained execution requirements are documented\nin `docs/quality-engineering.md`. Sustained independent fuzzing, rendered prompt\ninjection adjudication and external submissions remain open.\n\n",
+      "before_sha256": "sha256:f88eecbc9bdda3b601fd96c25f9774ddbe1f038805398e2301fd3a79374c69f7",
+      "after_sha256": "sha256:c1fc8846c532a7ffc84ebe2fbfcadb94b649c08f1715ffc0620180a7d852aa13",
+      "acceptance_basis": "Retain the complete ef77 native campaign and a precise follow-up source projection. The 14 target modules/native runner/config remain unchanged; two administrative test files differ, so the complete 191-file test snapshot and whole-tree native execution cannot be relabelled as 4fae. PR251 must qualify the changed administrative behavior separately.",
+      "closed_at_evidence_level": "E2",
+      "criteria_or_threshold_relaxed": false
+    },
+    {
+      "track": "T17",
+      "source_path": "conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md",
+      "original_start_line": 95,
+      "before": "- [~] Qualify decorated-class method mutation. The independently reviewed v2 source lane witnesses all 36 declared method bodies across the fixed 14-module inventory, preserving decorators and canonical source. Its 54-case execution retains 51 kills and three equivalent survivors; the integrated harness and hosted receiving execution remain required. The pinned engine skips decorated\n  classes; CanvasEnvironment therefore has no generated mutants, and decorated\n  classes inside other target files are also outside that native generation path.\n",
+      "after": "- [x] Qualify decorated-class method mutation. The independently reviewed v2 source lane witnesses all 36 declared method bodies across the fixed 14-module inventory, preserving decorators and canonical source. Its 54-case execution retains 51 kills and three equivalent survivors; the retained integrated harness and actual hosted source-mutation receiving passed. This closes only the declared 36-method/54-hypothesis matrix, not all possible method faults. The pinned engine skips decorated\n  classes; CanvasEnvironment therefore has no generated mutants, and decorated\n  classes inside other target files are also outside that native generation path.\n",
+      "before_sha256": "sha256:e4645e9391d31529edf4f1a6b08ee93c18593aed14116c88c79ac0095c1d9eb0",
+      "after_sha256": "sha256:99ba1df0ae550d9a0e85999b5d8d604aacec5657107967f1c997991391d76ea0",
+      "acceptance_basis": "Receive the fixed 14-module/36-method, 54-hypothesis source lane and its actual hosted 51-kill/3-domain-equivalent evidence. Native decorator limitations and broader possible fault coverage remain explicit; this is bounded qualification of the declared matrix.",
+      "closed_at_evidence_level": "E2",
+      "criteria_or_threshold_relaxed": false
+    },
+    {
+      "track": "T17",
+      "source_path": "conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md",
+      "original_start_line": 117,
+      "before": "- [~] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.\n\n",
+      "after": "- [x] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Actual PR #251 receiving and its Linux/Mac artifact comparison are retained in `docs/evidence/t00-t20-closeout-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.\n\n",
+      "before_sha256": "sha256:b33c53024d0a31287ed3d112fc0c22920247d341e695e3f584a0de238ef4770a",
+      "after_sha256": "sha256:33e5066313e33c3314ea65e0b5ff787059b532ee9112403235bff6efdfd74ddd",
+      "acceptance_basis": "Actual PR251 receiving with exact native/source-mutation/archive evidence retained, including negative controls. Consequential survivor triage and empirical/independent/sustained work remain open.",
+      "closed_at_evidence_level": "E2",
+      "criteria_or_threshold_relaxed": false
+    },
+    {
+      "track": "T19",
+      "source_path": "conductor/tracks/t19-substack-arxiv-and-scholarly-publication/plan.md",
+      "original_start_line": 107,
+      "before": "- [~] Complete receiving validation and retain actual remote receipts in the consolidated review.\n\nActual SourceRight validation and Authentext protected-literal checks ran; the pinned publication provider passed its hosted tests, pdfLaTeX build and qpdf/font audit. The observed runtime is TeX Live 2023/Debian. Reference verification coverage, empirical results, authorship/category/licence decisions and actual scholarly publication remain outstanding.\n\n",
+      "after": "- [x] Complete receiving validation and retain actual remote receipts in the consolidated review. PR #251 passed all protected checks; the independently verified PR #249 publication artifact retains all 49 current declared input bytes, its original execution identity and the open human/publication gates.\n\nActual SourceRight validation and Authentext protected-literal checks ran; the pinned publication provider passed its hosted tests, pdfLaTeX build and qpdf/font audit. The observed runtime is TeX Live 2023/Debian. Reference verification coverage, empirical results, authorship/category/licence decisions and actual scholarly publication remain outstanding.\n\n",
+      "before_sha256": "sha256:c5ed85e7837ac0c665204f83fe04fe27ddc219e9536dfa9b3e8cbb484678241a",
+      "after_sha256": "sha256:5b8b9f38205818ea62dcbb9c65e6af9076a2a1a4c9bd48457afcca1ec95db23c",
+      "acceptance_basis": "Actual PR251 receiving and explicit current declared-input equivalence to the independently read PR249 publication artifact. The provider was executed at its recorded head; human scientific/reference/editorial and publication decisions remain open.",
+      "closed_at_evidence_level": "E2",
+      "criteria_or_threshold_relaxed": false
+    },
+    {
+      "track": "T20",
+      "source_path": "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+      "original_start_line": 123,
+      "before": "- [~] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.\n\n",
+      "after": "- [x] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Actual PR #251 receiving and its Linux/Mac artifact comparison are retained in `docs/evidence/t00-t20-closeout-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.\n\n",
+      "before_sha256": "sha256:b33c53024d0a31287ed3d112fc0c22920247d341e695e3f584a0de238ef4770a",
+      "after_sha256": "sha256:33e5066313e33c3314ea65e0b5ff787059b532ee9112403235bff6efdfd74ddd",
+      "acceptance_basis": "Actual successful PR251 required checks, corrected-source Mac/Linux comparison and local full-harness receipt. Development-source receiving does not establish an authorized immutable release, attestation or sustained operation.",
+      "closed_at_evidence_level": "E2",
+      "criteria_or_threshold_relaxed": false
+    },
+    {
+      "track": "T20",
+      "source_path": "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+      "original_start_line": 133,
+      "before": "- [~] Receive the revised homepage, safe locked quick start, complete community\n  guidance/forms, full selected licence and accurate citation/CodeMeta metadata.\n",
+      "after": "- [x] Receive the revised homepage, safe locked quick start, complete community\n  guidance/forms, full selected licence and accurate citation/CodeMeta metadata.\n",
+      "before_sha256": "sha256:03548f251a9f6428626d89395fef040e47316d5a337235b66ec6dc394e2a703e",
+      "after_sha256": "sha256:905cac4fa266d820363080a2a4b96f513e7e84c7ce5bfdf329fcfa8ca1e11e54",
+      "acceptance_basis": "Independent review and actual receiving checks for the received homepage, locked quick start, community guidance/forms, licence and citation/CodeMeta bytes.",
+      "independent_review_scope_note": "Homepage/community/licence/citation inputs match the reviewed current source. Historical bootstrap differences in mutation/privacy/Renovate files are separately qualified and are not silently relabeled.",
+      "closed_at_evidence_level": "E2",
+      "criteria_or_threshold_relaxed": false
+    },
+    {
+      "track": "T20",
+      "source_path": "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+      "original_start_line": 135,
+      "before": "- [~] Receive the pinned community/ALint/RepoHealth checks, isolated Scorecard,\n  dependency review, Security Insights and job-level permission changes after\n  independent review and actual receiving checks.\n",
+      "after": "- [x] Receive the pinned community/ALint/RepoHealth checks, isolated Scorecard,\n  dependency review, Security Insights and job-level permission changes after\n  independent review and actual receiving checks.\n",
+      "before_sha256": "sha256:ec20de52701d5e994f396454fffad338bb186c64ce199ba3999e84b8934c7536",
+      "after_sha256": "sha256:8b0bff0f239ddab1493d07d4210684e7eaa873d9a06e7d4eabdac29587a7bab0",
+      "acceptance_basis": "Actual successful checker/workflow receipts and independently reviewed source pins/permission boundaries. Configuration alone and badge/SLSA claims remain insufficient.",
+      "independent_review_scope_note": "Actual PR251 checker results and receiving-main Scorecard are recorded separately from static configuration; no badge or SLSA claim is granted.",
+      "closed_at_evidence_level": "E2",
+      "criteria_or_threshold_relaxed": false
+    },
+    {
+      "track": "T20",
+      "source_path": "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+      "original_start_line": 138,
+      "before": "- [~] Verify rights-aware RO-Crate metadata and the reproduction script's final\n  manifest ID, retaining byte-level comparison and the frozen protocol check.\n",
+      "after": "- [x] Verify rights-aware RO-Crate metadata and the reproduction script's final\n  manifest ID, retaining byte-level comparison and the frozen protocol check.\n",
+      "before_sha256": "sha256:183eaffe272141c092fcdc8f86cdd6c1d2b24d0b78595264de8cb6ad154ab848",
+      "after_sha256": "sha256:0999ef02019cbc344dfa8e344b09a8beacc7b14217101aadfea30ea846e6494d",
+      "acceptance_basis": "Actual deterministic byte comparison, final manifest binding and unchanged frozen-protocol checks at the receiving source.",
+      "independent_review_scope_note": "Independent readback compares all fourteen original replay files across the actual platform ZIPs, including the rights-aware RO-Crate, final-ID reproduction script and manifest; all 61 frozen protocol files match.",
+      "closed_at_evidence_level": "E2",
+      "criteria_or_threshold_relaxed": false
+    },
+    {
+      "track": "T20",
+      "source_path": "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+      "original_start_line": 140,
+      "before": "- [~] Separate build validation from privileged publication and reject release\n  metadata or source/artifact handoff disagreement without altering old tags.\n",
+      "after": "- [x] Separate build validation from privileged publication and reject release\n  metadata or source/artifact handoff disagreement without altering old tags.\n",
+      "before_sha256": "sha256:16adb55a16909d863f53a18ee49b09def3a041a164286e8cd6cfea884885d93d",
+      "after_sha256": "sha256:195ae1772ebfee7459a84896b81c8c81032e6ad6cdc7fedb36dde9c9ca180961",
+      "acceptance_basis": "Reviewed implementation and passing contract/receiving checks for separation and rejection controls; no old tag changes or release publication is inferred.",
+      "independent_review_scope_note": "The reviewed release-boundary implementation and negative contract tests qualify rejection and privilege separation only; no old tag changed and no release was published.",
+      "closed_at_evidence_level": "E2",
+      "criteria_or_threshold_relaxed": false
+    },
+    {
+      "track": "T20",
+      "source_path": "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+      "original_start_line": 142,
+      "before": "- [~] Record the provisional FAIR4RS/ARDC assessment and central registry opt-in;\n  reconcile actual hosted checker results before any validation or acceptance.\n",
+      "after": "- [x] Record the provisional FAIR4RS/ARDC assessment and central registry opt-in;\n  reconcile actual hosted checker results before any validation or acceptance.\n",
+      "before_sha256": "sha256:ff53850d09571622fd01f4e67c0d8947fe755cbd553579d9948544d77babf09b",
+      "after_sha256": "sha256:e64d4dd755f270ebe115942ea2a97f1697ecab755a8ddf87aecd7643113a4c86",
+      "acceptance_basis": "Retain the provisional assessment and received central opt-in; reconcile actual checker results. Central status remains requested and local status provisional.",
+      "independent_review_scope_note": "The FAIR badge-consistency scan remains failed, with central status requested and local status provisional. Completing this row records and reconciles that assessment; it does not convert it to FAIR acceptance.",
+      "closed_at_evidence_level": "E2",
+      "criteria_or_threshold_relaxed": false
+    },
+    {
+      "track": "T20",
+      "source_path": "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+      "original_start_line": 144,
+      "before": "- [~] Receive the owner's requested advanced assurance: generated safety/state\n  properties with recorded seeds/example statistics, process-bounded multi-seed\n  fuzzing, retained native mutation results and separately bounded CPU/memory\n  profiling. Preserve the existing T17 survivor and decorated-class limitations.\n",
+      "after": "- [x] Receive the owner's requested advanced assurance: generated safety/state\n  properties with recorded seeds/example statistics, process-bounded multi-seed\n  fuzzing, retained native mutation results and separately bounded CPU/memory\n  profiling. Preserve the existing T17 survivor and decorated-class limitations.\n",
+      "before_sha256": "sha256:cf1394e9ad572a75770c98056a2287eed6a66497b26586dffa1e6cb876a21d5e",
+      "after_sha256": "sha256:0a67fc392be96b10c3cc6d580f93c656818ffaede900c4f5c23ca557473cb6b2",
+      "acceptance_basis": "Retain actual seeded property/fuzz/profile observations and native/source-mutation receipts with exact scopes. Representative performance budgets, all-survivor acceptance and sustained fuzzing remain open.",
+      "independent_review_scope_note": "The separately repaired profiler has actual standard and free-threaded positive executions (eight passes across fourteen identical files), five passing guard tests per runtime and expected memory-limit refusals. Its current script/tests/docs match those executions. Earlier timing observations retain their historical input snapshot; representative performance budgets, broader native-survivor acceptance and sustained fuzzing remain open.",
+      "closed_at_evidence_level": "E2",
+      "criteria_or_threshold_relaxed": false
+    }
+  ],
+  "metadata_refreshes": [
+    {
+      "path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/metadata.json",
+      "old_blocker": "Configured locked analyzers, Codecov and Renovate passed actual hosted receiving at ef77d632. The Mac clean-clone taxonomy exhausted its original 60-second integration watchdog; its finite repair still requires a successful hosted Mac run and Linux/Mac comparison. Real supported-agent Entire session provenance, release attestations and independent published-release verification remain open. The unchanged 90-percent gate is combined line/branch coverage.",
+      "new_blocker": "Configured locked analyzers, Codecov and Renovate passed actual hosted receiving. PR #251 passed all protected checks and actual Ubuntu/Mac clean-clone execution; all eleven replay artifact pairs match. The original Mac timeout remains failed historical evidence, and the repaired integration category completed in 66.226 seconds within its reviewed 180-second allowance. Real supported-agent Entire session provenance, release attestations and independent published-release verification remain open. The unchanged 90-percent gate is combined line/branch coverage.",
+      "changed_fields": [
+        "blocker",
+        "evidence",
+        "updated_at"
+      ]
+    },
+    {
+      "path": "conductor/tracks/t20-maturity-drift-releases-and-maintenance/metadata.json",
+      "old_blocker": "Received PR245/main 79e2581 has actual full-harness and Linux/macOS development-source reproduction evidence. PR #246 requires fresh final-source receiving checks. Published tagged release/attestations, independent study reproduction and sustained production history remain open.",
+      "new_blocker": "PR #251 was received at main b62653069ac255ce2844ff41b142bf8f45564190 after all protected checks and actual Linux/Mac development-source reproduction passed. Published tagged release/attestations, independent study reproduction and sustained production history remain open, together with the remaining version-authority, security-writer, archival-deposit, structured-logging and representative-performance obligations in the standards appendix.",
+      "changed_fields": [
+        "blocker",
+        "evidence",
+        "updated_at"
+      ]
+    }
+  ],
+  "t20_appendix": {
+    "original_obligations": 12,
+    "bounded_receiving_rows_closed": 6,
+    "remaining_obligations": 6,
+    "all_requirements_retained": true
+  },
+  "independent_t20_review": "docs/evidence/t00-t20-closeout-2026-12-15/t20-standards-independent-review.json",
+  "passed": true,
+  "bounded_receiving_rows_closed": 13,
+  "remaining_incomplete_plan_blocks": 78,
+  "repository_contract_validation_passed": true,
+  "repository_prose_audit_passed": true,
+  "review_sha256": "sha256:2a7f7b8c0f4333e3e6260bf360e80225d5ec7904e76ea727a540da78531eaa53",
+  "claims": "Only bounded E2 engineering receiving rows are closed; no additional archive, scientific, human, release or production acceptance is granted."
+}

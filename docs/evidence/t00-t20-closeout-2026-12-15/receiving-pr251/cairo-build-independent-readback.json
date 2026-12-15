@@ -1,0 +1,67 @@
+{
+  "artifact": {
+    "bytes": 34788,
+    "expanded_bytes": 293812,
+    "files": [
+      {
+        "bytes": 17774,
+        "path": "buildoptions.json",
+        "sha256": "sha256:24ef1076d1f348d3897e71782d615cff18d75a531600ddc08cc8fb1f00773b99"
+      },
+      {
+        "bytes": 1071,
+        "path": "compilers.json",
+        "sha256": "sha256:f959fc6e25b0b33ac37ba822a918777b4fff11a7a1acdf56b165d36f18775f6a"
+      },
+      {
+        "bytes": 3076,
+        "path": "dependencies.json",
+        "sha256": "sha256:2522c07a35791023d3fbfd31c2af8fd0148465cf00aba1d84bbb31ba6e6054b5"
+      },
+      {
+        "bytes": 32857,
+        "path": "install.log",
+        "sha256": "sha256:dfe4ebff1974a00e3dbc719c1631d5b8494d26a656a254131a28af9b69b42e9d"
+      },
+      {
+        "bytes": 236857,
+        "path": "meson-log.txt",
+        "sha256": "sha256:b55c118daa0a810246ad83363d39ab3cfa98a00fa200f633bbe624fa72f90455"
+      },
+      {
+        "bytes": 2177,
+        "path": "receipt.json",
+        "sha256": "sha256:33338e300db48f600b9f19251aede781676db3a6ec50fc082a6a455d0be41d73"
+      }
+    ],
+    "members_crc_read": 6,
+    "path": "/tmp/pelican-receiving-0312/hosted-pr251/cairo-build-macos-49591985771.zip",
+    "sha256": "sha256:c12af3250f42a86d082b15078205e1ce2ed95269fd63277d3af0574a1f66276d"
+  },
+  "artifact_id": 16905089333,
+  "benchmark_qualified": false,
+  "build_receipt_sha256": "sha256:33338e300db48f600b9f19251aede781676db3a6ec50fc082a6a455d0be41d73",
+  "builders": {
+    "meson": "1.10.0",
+    "ninja": "1.13.0"
+  },
+  "cairo_version": "1.18.4",
+  "compiled_library_bytes_retained_in_artifact": false,
+  "executed_checkout_sha": "b57d0452bec41b22d76d3c1b1c49145211046fcd",
+  "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+  "immutable_native_dependency_closure_claimed": false,
+  "job_id": 152711609151,
+  "library_bytes_independently_rehashed_by_reviewer": false,
+  "machine": "arm64",
+  "new_build_executed": false,
+  "observed_library_sha256": "sha256:cc18a6634dafed3ef3a070a7b25699a43a4113b89d47af8f7c56c15652074b3e",
+  "passed": true,
+  "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+  "producer_sha256": "sha256:32a5e89e85db87477a483fbc4020b408f93d01227ff2d977adf667431f5c0974",
+  "run_attempt": 1,
+  "run_id": 49591985771,
+  "runtime_receipt_matches_observed_build_digest": true,
+  "schema_version": "pelicanbench.receiving-cairo-build-readback.v1",
+  "source_sha256": "sha256:445ed8208a6e4823de1226a74ca319d3600e83f6369f99b14265006599c32ccb",
+  "source_url": "https://cairographics.org/releases/cairo-1.18.4.tar.xz"
+}

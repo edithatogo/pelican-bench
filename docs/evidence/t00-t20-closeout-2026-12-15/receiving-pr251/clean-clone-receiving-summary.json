@@ -1,0 +1,178 @@
+{
+  "actual_comparison": {
+    "actual_hosted_comparison_verified": true,
+    "archive_sha256": "sha256:8e58091cb1e4b670b4d3a4ab96d762cc0b9c8b9ce6c4d7b035e88f1bd9341147",
+    "artifact_id": 16905967735,
+    "artifact_pairs_equal": 11,
+    "conclusion": "success",
+    "job_id": 152720632685,
+    "receipt_bindings_verified": 2,
+    "replay_result_hash": "sha256:c8f92d7ea27e78d5e99b48308e1b5aeb5fe1ee920910ac23de1c55ed34db7e85",
+    "report_sha256": "sha256:6787b9e5b576f137ae062ae6cc4bda6ef97302be696dbe96f41e91502ece42e5"
+  },
+  "additional_macos_skip_lines": [
+    "SKIPPED [1] tests/unit/test_fixture_profile.py:112: process-group guard uses the Linux profiling lane",
+    "SKIPPED [1] tests/unit/test_fixture_profile.py:127: resource-limit enforcement is qualified on Linux",
+    "SKIPPED [1] tests/unit/test_fixture_profile.py:24: bounded fixture profiling is qualified on Linux",
+    "SKIPPED [2] tests/unit/test_fixture_profile.py:170: resource-limit enforcement is qualified on Linux"
+  ],
+  "additional_macos_skipped_cases": 5,
+  "all_original_provider_log_bytes_verified": true,
+  "base_sha": "0635d69d874c9418b635fb47e73ee9600a4f2093",
+  "category_timeouts": {
+    "agent": 60,
+    "autonomous": 60,
+    "contract": 60,
+    "dst": 60,
+    "e2e": 180,
+    "edge": 60,
+    "integration": 180,
+    "metamorphic": 60,
+    "mutation": 60,
+    "property": 60,
+    "unit": 600
+  },
+  "cross_platform_counts_reconcile_to_passed_or_skipped_cases": 2508,
+  "empirical_claim": false,
+  "evidence_level": "E2",
+  "executed_checkout_sha": "b57d0452bec41b22d76d3c1b1c49145211046fcd",
+  "executed_merge_tree_equals_head_tree": true,
+  "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+  "helper_sha256": "sha256:33b38e5aff74511336e37b3a100ed4abe856dc99dab0cf381b50c29a77e2ccdf",
+  "independent_reproduction": false,
+  "limits": [
+    "Both native operating-system environments are observed runner environments, not immutable release images.",
+    "Explicit optional and platform-specific skips remain outside qualified execution.",
+    "These technical receiving checks do not close empirical, human, release, supported-agent Entire or production gates."
+  ],
+  "new_failed_qualifiers_in_this_attempt": 0,
+  "passed": true,
+  "platforms": {
+    "macos": {
+      "archive_sha256": "sha256:c7deda097656a3fc7bee05ad13a0896549cef5b50adbc3c84a014a302aacdc01",
+      "artifact_id": 16905274284,
+      "cairo": "1.18.4",
+      "conclusion": "success",
+      "environment_digest": "sha256:4bcd9239b0b3b3fdb9eebd1cab78c5b8397862758a1dff4bd914d0e27f7a8afc",
+      "integration": {
+        "category": "integration",
+        "duration_seconds": 66.226,
+        "exit_code": 0,
+        "passed": true,
+        "timed_out": false
+      },
+      "job_id": 152711609151,
+      "original_harness_log_sha256": "sha256:dcb02de34365a16869a4e5abdd782c597b5c2b5d4ca1f08d9c877b8404454db5",
+      "original_receipt_sha256": "sha256:68b8f8990014f6d103835a32513750f8916bf00f0d062c4f72a772f81db7b687",
+      "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "primary": {
+        "passed": 2491,
+        "reported_duration": "224.97s (0:03:44)",
+        "skipped": 17,
+        "subtests": 58
+      },
+      "provider_job_log_sha256": "sha256:33e0ad832e65b80edfe718ed0f90041f7ebd086fb9a747894e49d974ac7f8935",
+      "python": "3.14.10",
+      "replay_artifact_bytes_verified": 42003,
+      "replay_artifacts_verified": 11,
+      "replay_manifest_sha256": "sha256:d1b5b5fe44d34e438029b24d65c70c31bfa9ecd416f2dcd6da56d907e49d9b2a",
+      "replay_result_hash": "sha256:c8f92d7ea27e78d5e99b48308e1b5aeb5fe1ee920910ac23de1c55ed34db7e85",
+      "taxonomy_categories_passed": 11,
+      "taxonomy_categories_total": 11
+    },
+    "ubuntu": {
+      "archive_sha256": "sha256:41da15f81f7586f63ca7b51bb7468574c54dd7b17db7ffe28b79176f5731f9df",
+      "artifact_id": 16905986019,
+      "cairo": "1.18.0",
+      "conclusion": "success",
+      "environment_digest": "sha256:43e6c03d61cdda742976620a241933f9bf8f1f73d8305bdaafe077477511a146",
+      "integration": {
+        "category": "integration",
+        "duration_seconds": 19.266,
+        "exit_code": 0,
+        "passed": true,
+        "timed_out": false
+      },
+      "job_id": 152711608592,
+      "original_harness_log_sha256": "sha256:c1775f779915dc82e717781ba80baecdf4356abc8163fcee935efc0b07ad30da",
+      "original_receipt_sha256": "sha256:0789cdf59aee9c77aa8fc1c5b607a4b81bfc2ea04f4da139287a5d242d327618",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "primary": {
+        "passed": 2496,
+        "reported_duration": "77.26s (0:01:17)",
+        "skipped": 12,
+        "subtests": 58
+      },
+      "provider_job_log_sha256": "sha256:f07980615ce24bc8751f367349a91454f14e0fdee43154f35791986f5f834aa2",
+      "python": "3.14.10",
+      "replay_artifact_bytes_verified": 42003,
+      "replay_artifacts_verified": 11,
+      "replay_manifest_sha256": "sha256:d1b5b5fe44d34e438029b24d65c70c31bfa9ecd416f2dcd6da56d907e49d9b2a",
+      "replay_result_hash": "sha256:c8f92d7ea27e78d5e99b48308e1b5aeb5fe1ee920910ac23de1c55ed34db7e85",
+      "taxonomy_categories_passed": 11,
+      "taxonomy_categories_total": 11
+    }
+  },
+  "prior_failure": {
+    "conclusion": "failure",
+    "job_id": 152662221526,
+    "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/clean-clone-macos-failure-readback.json",
+    "relabeled_as_passed": false,
+    "retained_in_current_commit": true,
+    "run_id": 49578264062,
+    "sha256": "sha256:8e8d8eb554b34b02626775e8f1924a6cff807b0f9bbe33644996c823528ce6f8"
+  },
+  "production_acceptance": false,
+  "pull_request": 251,
+  "qualified_scope": "Actual source-bound Ubuntu and macOS clean-clone executions plus the separately executed hosted comparison of all eleven retained replay artifacts.",
+  "receiving_watchdog_gap_resolved_for_this_source": true,
+  "retained_readbacks": [
+    {
+      "bytes": 45382,
+      "path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-independent-readback.json",
+      "sha256": "sha256:f9cea706f7b818913f1f6d7df8f1f5ac248fe8ef6ec86c599c6f7e711575f540"
+    },
+    {
+      "bytes": 2550,
+      "path": "/tmp/pelican-receiving-0312/hosted-pr251/cairo-build-independent-readback.json",
+      "sha256": "sha256:84a925c7edac95072c526a5acd19a644a549fde3d65c81627e01b71c3bd5f6b4"
+    },
+    {
+      "bytes": 9974,
+      "path": "/tmp/pelican-receiving-0312/hosted-pr251/actual-clean-clone-comparison.json",
+      "sha256": "sha256:6787b9e5b576f137ae062ae6cc4bda6ef97302be696dbe96f41e91502ece42e5"
+    },
+    {
+      "bytes": 1737896,
+      "path": "/tmp/pelican-receiving-0312/hosted-pr251/provider-observations.json",
+      "sha256": "sha256:f7c05b25ce7d59cf2a44b0616d85046de26be61d3e19bcca66d8ca857ed7d4a4"
+    }
+  ],
+  "retry_performed": false,
+  "review_date": "2026-12-15",
+  "reviewed_receipt_contract_files_unchanged": 7,
+  "reviewer": "receiving_checks",
+  "run_attempt": 1,
+  "run_conclusion": "success",
+  "run_id": 49591985771,
+  "run_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985771",
+  "schema_version": "pelicanbench.receiving-followup-clean-clone-summary.v1",
+  "skip_interpretation": "All five additional Mac skips are the existing Linux-only fixture-profile process-group/resource-limit controls; no new skip was introduced by the watchdog fix.",
+  "source_files_bound": 12,
+  "source_hashes": {
+    ".github/workflows/clean-clone.yml": "sha256:dc08cc796d78143c92908956935f4c0d6c6cb7ee17aad1f51b384887161aa620",
+    "pyproject.toml": "sha256:65341d5ed17f2bd9f3c165463fe22ba1f9c3a4f594ef2205691b90e794ff97c3",
+    "scripts/compare_clean_clones.py": "sha256:c04923e6ee077bfc0e8b1b0c0ec48272502cbf30539add63c86220947645b417",
+    "scripts/harness.sh": "sha256:2cfa371850a9906c9d44ce51a7869b2129194640b3c18215c3590e39e2f184d3",
+    "scripts/install_reference_cairo.sh": "sha256:32a5e89e85db87477a483fbc4020b408f93d01227ff2d977adf667431f5c0974",
+    "scripts/run_test_matrix.py": "sha256:53a67dcddb5cd12fbc98bc7908eb796444899cb435b36786c86deabfc7c3b305",
+    "scripts/verify_clean_clone.sh": "sha256:eb02c2ae238cf15c32d041761972d8de4f106b0f9b01111154a0a2d7a2990444",
+    "src/pelicanbench/io.py": "sha256:39b1f7c0dad9765ba2b51c0f0253ff98008c3283e1e141c5e2f28a76c4ae6014",
+    "src/pelicanbench/manifest.py": "sha256:e062c0e8e43f2408da091ddcabda2011f29857119185607a53bf258417dfd6e1",
+    "src/pelicanbench/release_packaging.py": "sha256:6a5444570c93e3bf1b8d8684c85de8923430da4befceea95d96de6eea4ac6b81",
+    "tests/unit/test_quality_configuration.py": "sha256:183e4c5421710af20b2775016686b0800f06c557257a242c5f046d503e0ae492",
+    "uv.lock": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064"
+  },
+  "source_or_remote_mutation_performed_by_reviewer": false,
+  "source_tree": "d2f7ae89bed4c18443c2ac51804af14715139ab4"
+}

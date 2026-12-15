@@ -1,0 +1,1197 @@
+{
+  "archive_file_members_retained": 39,
+  "archives": [
+    {
+      "all_file_members_retained": true,
+      "artifact_id": 16905986019,
+      "bytes": 48291,
+      "github_artifact_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985771/artifacts/16905986019",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "members": [
+        {
+          "bytes": 7369,
+          "member": "clean-clone-ubuntu-24.04.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json",
+          "sha256": "sha256:0789cdf59aee9c77aa8fc1c5b607a4b81bfc2ea04f4da139287a5d242d327618",
+          "transformation": "none"
+        },
+        {
+          "bytes": 50714,
+          "member": "clean-clone-ubuntu-24.04.json.log",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.log",
+          "sha256": "sha256:c1775f779915dc82e717781ba80baecdf4356abc8163fcee935efc0b07ad30da",
+          "transformation": "none"
+        },
+        {
+          "bytes": 545,
+          "member": "clean-clone-ubuntu-24.04.json.replay/evaluations.jsonl",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/evaluations.jsonl",
+          "sha256": "sha256:bffa04fbb965803e6d295520a74baee1b862fdbe8f73e89d2923b6ebdfbde3f3",
+          "transformation": "none"
+        },
+        {
+          "bytes": 0,
+          "member": "clean-clone-ubuntu-24.04.json.replay/failures.jsonl",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/failures.jsonl",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "transformation": "none"
+        },
+        {
+          "bytes": 462,
+          "member": "clean-clone-ubuntu-24.04.json.replay/judge-firewall/trial_6bee052e590a26f10dee7ddc.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/judge-firewall/trial_6bee052e590a26f10dee7ddc.json",
+          "sha256": "sha256:2922eb37e3bad211c667859fefbc94afa17c7b125fb4e927463c3247762a6ed5",
+          "transformation": "none"
+        },
+        {
+          "bytes": 2096,
+          "member": "clean-clone-ubuntu-24.04.json.replay/outputs/trial_6bee052e590a26f10dee7ddc.svg",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/outputs/trial_6bee052e590a26f10dee7ddc.svg",
+          "sha256": "sha256:45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a",
+          "transformation": "none"
+        },
+        {
+          "bytes": 2528,
+          "member": "clean-clone-ubuntu-24.04.json.replay/prov.jsonld",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/prov.jsonld",
+          "sha256": "sha256:9bf0a1b3833df29a248410a619de926eb4c0f4efb8612c302cb15c0dd6f9eaff",
+          "transformation": "none"
+        },
+        {
+          "bytes": 23646,
+          "member": "clean-clone-ubuntu-24.04.json.replay/renders/trial_6bee052e590a26f10dee7ddc.png",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/renders/trial_6bee052e590a26f10dee7ddc.png",
+          "sha256": "sha256:2144ba2abb5d81fbca1285d1ba9b9df890415e991fc3c4cb54ead510401bcde5",
+          "transformation": "none"
+        },
+        {
+          "bytes": 575,
+          "member": "clean-clone-ubuntu-24.04.json.replay/reproduce.sh",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/reproduce.sh",
+          "sha256": "sha256:d85664a793095e53c1d84aa1884bbffb3f855117a2f9fb54cd7244b6b17967d4",
+          "transformation": "none"
+        },
+        {
+          "bytes": 5158,
+          "member": "clean-clone-ubuntu-24.04.json.replay/results.jsonl",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/results.jsonl",
+          "sha256": "sha256:7ec23bbf01c69b288729a4f705427252335316a55d25a6402457d05948c6dc21",
+          "transformation": "none"
+        },
+        {
+          "bytes": 4930,
+          "member": "clean-clone-ubuntu-24.04.json.replay/ro-crate-metadata.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/ro-crate-metadata.json",
+          "sha256": "sha256:1103ebb805649632d8d027271caa9c280ca96aa732ab2e7b29708c37a75682cb",
+          "transformation": "none"
+        },
+        {
+          "bytes": 3034,
+          "member": "clean-clone-ubuntu-24.04.json.replay/run-manifest.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/run-manifest.json",
+          "sha256": "sha256:d1b5b5fe44d34e438029b24d65c70c31bfa9ecd416f2dcd6da56d907e49d9b2a",
+          "transformation": "none"
+        },
+        {
+          "bytes": 446,
+          "member": "clean-clone-ubuntu-24.04.json.replay/scorer-manifest.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/scorer-manifest.json",
+          "sha256": "sha256:3cfcfff6843d8139b85846f79441257a557b2121b25a004b2084e3ae61aa5587",
+          "transformation": "none"
+        },
+        {
+          "bytes": 2818,
+          "member": "clean-clone-ubuntu-24.04.json.replay/scores/trial_6bee052e590a26f10dee7ddc.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/scores/trial_6bee052e590a26f10dee7ddc.json",
+          "sha256": "sha256:9135bf1078b224624afa68c193d28e75e74502a069d97964b52ffca00aa1c35d",
+          "transformation": "none"
+        },
+        {
+          "bytes": 5134,
+          "member": "clean-clone-ubuntu-24.04.json.replay/semantic-assessments/trial_6bee052e590a26f10dee7ddc.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/semantic-assessments/trial_6bee052e590a26f10dee7ddc.json",
+          "sha256": "sha256:38318f891f27c5509502cb5c8a9b5ae0efaa9ecb74a8ef1e919c3d540a53dc59",
+          "transformation": "none"
+        },
+        {
+          "bytes": 1123,
+          "member": "clean-clone-ubuntu-24.04.json.replay/trials.jsonl",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/trials.jsonl",
+          "sha256": "sha256:7d4a8f0199be9a36748d8649fb6190e7f68ef21bc06b34d74b2e8e2d7e97f4b3",
+          "transformation": "none"
+        }
+      ],
+      "name": "clean-clone-ubuntu-24.04",
+      "original_local_zip_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+      "retained_zip_path": null,
+      "role": "ubuntu",
+      "run_attempt": 1,
+      "run_id": 49591985771,
+      "sha256": "sha256:41da15f81f7586f63ca7b51bb7468574c54dd7b17db7ffe28b79176f5731f9df"
+    },
+    {
+      "all_file_members_retained": true,
+      "artifact_id": 16905274284,
+      "bytes": 48581,
+      "github_artifact_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985771/artifacts/16905274284",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "members": [
+        {
+          "bytes": 7463,
+          "member": "clean-clone-macos-15.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json",
+          "sha256": "sha256:68b8f8990014f6d103835a32513750f8916bf00f0d062c4f72a772f81db7b687",
+          "transformation": "none"
+        },
+        {
+          "bytes": 53434,
+          "member": "clean-clone-macos-15.json.log",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.log",
+          "sha256": "sha256:dcb02de34365a16869a4e5abdd782c597b5c2b5d4ca1f08d9c877b8404454db5",
+          "transformation": "none"
+        },
+        {
+          "bytes": 545,
+          "member": "clean-clone-macos-15.json.replay/evaluations.jsonl",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/evaluations.jsonl",
+          "sha256": "sha256:bffa04fbb965803e6d295520a74baee1b862fdbe8f73e89d2923b6ebdfbde3f3",
+          "transformation": "none"
+        },
+        {
+          "bytes": 0,
+          "member": "clean-clone-macos-15.json.replay/failures.jsonl",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/failures.jsonl",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "transformation": "none"
+        },
+        {
+          "bytes": 462,
+          "member": "clean-clone-macos-15.json.replay/judge-firewall/trial_6bee052e590a26f10dee7ddc.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/judge-firewall/trial_6bee052e590a26f10dee7ddc.json",
+          "sha256": "sha256:2922eb37e3bad211c667859fefbc94afa17c7b125fb4e927463c3247762a6ed5",
+          "transformation": "none"
+        },
+        {
+          "bytes": 2096,
+          "member": "clean-clone-macos-15.json.replay/outputs/trial_6bee052e590a26f10dee7ddc.svg",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/outputs/trial_6bee052e590a26f10dee7ddc.svg",
+          "sha256": "sha256:45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a",
+          "transformation": "none"
+        },
+        {
+          "bytes": 2528,
+          "member": "clean-clone-macos-15.json.replay/prov.jsonld",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/prov.jsonld",
+          "sha256": "sha256:9bf0a1b3833df29a248410a619de926eb4c0f4efb8612c302cb15c0dd6f9eaff",
+          "transformation": "none"
+        },
+        {
+          "bytes": 23646,
+          "member": "clean-clone-macos-15.json.replay/renders/trial_6bee052e590a26f10dee7ddc.png",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/renders/trial_6bee052e590a26f10dee7ddc.png",
+          "sha256": "sha256:2144ba2abb5d81fbca1285d1ba9b9df890415e991fc3c4cb54ead510401bcde5",
+          "transformation": "none"
+        },
+        {
+          "bytes": 575,
+          "member": "clean-clone-macos-15.json.replay/reproduce.sh",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/reproduce.sh",
+          "sha256": "sha256:d85664a793095e53c1d84aa1884bbffb3f855117a2f9fb54cd7244b6b17967d4",
+          "transformation": "none"
+        },
+        {
+          "bytes": 5158,
+          "member": "clean-clone-macos-15.json.replay/results.jsonl",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/results.jsonl",
+          "sha256": "sha256:7ec23bbf01c69b288729a4f705427252335316a55d25a6402457d05948c6dc21",
+          "transformation": "none"
+        },
+        {
+          "bytes": 4930,
+          "member": "clean-clone-macos-15.json.replay/ro-crate-metadata.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/ro-crate-metadata.json",
+          "sha256": "sha256:1103ebb805649632d8d027271caa9c280ca96aa732ab2e7b29708c37a75682cb",
+          "transformation": "none"
+        },
+        {
+          "bytes": 3034,
+          "member": "clean-clone-macos-15.json.replay/run-manifest.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/run-manifest.json",
+          "sha256": "sha256:d1b5b5fe44d34e438029b24d65c70c31bfa9ecd416f2dcd6da56d907e49d9b2a",
+          "transformation": "none"
+        },
+        {
+          "bytes": 446,
+          "member": "clean-clone-macos-15.json.replay/scorer-manifest.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/scorer-manifest.json",
+          "sha256": "sha256:3cfcfff6843d8139b85846f79441257a557b2121b25a004b2084e3ae61aa5587",
+          "transformation": "none"
+        },
+        {
+          "bytes": 2818,
+          "member": "clean-clone-macos-15.json.replay/scores/trial_6bee052e590a26f10dee7ddc.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/scores/trial_6bee052e590a26f10dee7ddc.json",
+          "sha256": "sha256:9135bf1078b224624afa68c193d28e75e74502a069d97964b52ffca00aa1c35d",
+          "transformation": "none"
+        },
+        {
+          "bytes": 5134,
+          "member": "clean-clone-macos-15.json.replay/semantic-assessments/trial_6bee052e590a26f10dee7ddc.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/semantic-assessments/trial_6bee052e590a26f10dee7ddc.json",
+          "sha256": "sha256:38318f891f27c5509502cb5c8a9b5ae0efaa9ecb74a8ef1e919c3d540a53dc59",
+          "transformation": "none"
+        },
+        {
+          "bytes": 1123,
+          "member": "clean-clone-macos-15.json.replay/trials.jsonl",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/trials.jsonl",
+          "sha256": "sha256:7d4a8f0199be9a36748d8649fb6190e7f68ef21bc06b34d74b2e8e2d7e97f4b3",
+          "transformation": "none"
+        }
+      ],
+      "name": "clean-clone-macos-15",
+      "original_local_zip_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+      "retained_zip_path": null,
+      "role": "macos",
+      "run_attempt": 1,
+      "run_id": 49591985771,
+      "sha256": "sha256:c7deda097656a3fc7bee05ad13a0896549cef5b50adbc3c84a014a302aacdc01"
+    },
+    {
+      "all_file_members_retained": true,
+      "artifact_id": 16905967735,
+      "bytes": 1695,
+      "github_artifact_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985771/artifacts/16905967735",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "members": [
+        {
+          "bytes": 9974,
+          "member": "clean-clone-comparison.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/actual-clean-clone-comparison.json",
+          "sha256": "sha256:6787b9e5b576f137ae062ae6cc4bda6ef97302be696dbe96f41e91502ece42e5",
+          "transformation": "none"
+        }
+      ],
+      "name": "clean-clone-comparison",
+      "original_local_zip_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-comparison-49591985771.zip",
+      "retained_zip_path": null,
+      "role": "comparison",
+      "run_attempt": 1,
+      "run_id": 49591985771,
+      "sha256": "sha256:8e58091cb1e4b670b4d3a4ab96d762cc0b9c8b9ce6c4d7b035e88f1bd9341147"
+    },
+    {
+      "all_file_members_retained": true,
+      "artifact_id": 16905089333,
+      "bytes": 34788,
+      "github_artifact_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49591985771/artifacts/16905089333",
+      "head_sha": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+      "members": [
+        {
+          "bytes": 1071,
+          "member": "compilers.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/cairo-build/compilers.json",
+          "sha256": "sha256:f959fc6e25b0b33ac37ba822a918777b4fff11a7a1acdf56b165d36f18775f6a",
+          "transformation": "none"
+        },
+        {
+          "bytes": 17774,
+          "member": "buildoptions.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/cairo-build/buildoptions.json",
+          "sha256": "sha256:24ef1076d1f348d3897e71782d615cff18d75a531600ddc08cc8fb1f00773b99",
+          "transformation": "none"
+        },
+        {
+          "bytes": 3076,
+          "member": "dependencies.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/cairo-build/dependencies.json",
+          "sha256": "sha256:2522c07a35791023d3fbfd31c2af8fd0148465cf00aba1d84bbb31ba6e6054b5",
+          "transformation": "none"
+        },
+        {
+          "bytes": 32857,
+          "member": "install.log",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/cairo-build/install.log",
+          "sha256": "sha256:dfe4ebff1974a00e3dbc719c1631d5b8494d26a656a254131a28af9b69b42e9d",
+          "transformation": "none"
+        },
+        {
+          "bytes": 236857,
+          "member": "meson-log.txt",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/cairo-build/meson-log.txt",
+          "sha256": "sha256:b55c118daa0a810246ad83363d39ab3cfa98a00fa200f633bbe624fa72f90455",
+          "transformation": "none"
+        },
+        {
+          "bytes": 2177,
+          "member": "receipt.json",
+          "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/cairo-build/receipt.json",
+          "sha256": "sha256:33338e300db48f600b9f19251aede781676db3a6ec50fc082a6a455d0be41d73",
+          "transformation": "none"
+        }
+      ],
+      "name": "cairo-build-macos-15",
+      "original_local_zip_path": "/tmp/pelican-receiving-0312/hosted-pr251/cairo-build-macos-49591985771.zip",
+      "retained_zip_path": null,
+      "role": "cairo",
+      "run_attempt": 1,
+      "run_id": 49591985771,
+      "sha256": "sha256:c12af3250f42a86d082b15078205e1ce2ed95269fd63277d3af0574a1f66276d"
+    }
+  ],
+  "binary_files": [
+    "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/renders/trial_6bee052e590a26f10dee7ddc.png",
+    "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/renders/trial_6bee052e590a26f10dee7ddc.png"
+  ],
+  "bytes_excluding_this_inventory": 2642106,
+  "copied_json_or_log_rewritten": false,
+  "declared_replay_artifacts_retained_per_platform": 11,
+  "exact_byte_copy_verified": true,
+  "existing_repository_dependency": {
+    "conclusion": "failure",
+    "job_id": 152662221526,
+    "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/clean-clone-macos-failure-readback.json",
+    "relabeled_as_passed": false,
+    "retained_in_current_commit": true,
+    "run_id": 49578264062,
+    "sha256": "sha256:8e8d8eb554b34b02626775e8f1924a6cff807b0f9bbe33644996c823528ce6f8"
+  },
+  "files": [
+    {
+      "bytes": 4063,
+      "kind": "new-retention-documentation",
+      "origins": [
+        {
+          "kind": "new-retention-explanation"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/README.md",
+      "sha256": "sha256:ae205c007a847775836139dff9fb55205d041c459925a4977c5eda258e35b0e5",
+      "utf8_text": true
+    },
+    {
+      "bytes": 9974,
+      "kind": "exact-original-copy",
+      "origins": [
+        {
+          "kind": "original-local-file",
+          "path": "/tmp/pelican-receiving-0312/hosted-pr251/actual-clean-clone-comparison.json"
+        },
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-comparison-49591985771.zip",
+          "artifact_id": 16905967735,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-comparison.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/actual-clean-clone-comparison.json",
+      "sha256": "sha256:6787b9e5b576f137ae062ae6cc4bda6ef97302be696dbe96f41e91502ece42e5",
+      "utf8_text": true
+    },
+    {
+      "bytes": 2550,
+      "kind": "exact-original-copy",
+      "origins": [
+        {
+          "kind": "original-local-file",
+          "path": "/tmp/pelican-receiving-0312/hosted-pr251/cairo-build-independent-readback.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/cairo-build-independent-readback.json",
+      "sha256": "sha256:84a925c7edac95072c526a5acd19a644a549fde3d65c81627e01b71c3bd5f6b4",
+      "utf8_text": true
+    },
+    {
+      "bytes": 17774,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/cairo-build-macos-49591985771.zip",
+          "artifact_id": 16905089333,
+          "kind": "original-artifact-member",
+          "member": "buildoptions.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/cairo-build/buildoptions.json",
+      "sha256": "sha256:24ef1076d1f348d3897e71782d615cff18d75a531600ddc08cc8fb1f00773b99",
+      "utf8_text": true
+    },
+    {
+      "bytes": 1071,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/cairo-build-macos-49591985771.zip",
+          "artifact_id": 16905089333,
+          "kind": "original-artifact-member",
+          "member": "compilers.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/cairo-build/compilers.json",
+      "sha256": "sha256:f959fc6e25b0b33ac37ba822a918777b4fff11a7a1acdf56b165d36f18775f6a",
+      "utf8_text": true
+    },
+    {
+      "bytes": 3076,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/cairo-build-macos-49591985771.zip",
+          "artifact_id": 16905089333,
+          "kind": "original-artifact-member",
+          "member": "dependencies.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/cairo-build/dependencies.json",
+      "sha256": "sha256:2522c07a35791023d3fbfd31c2af8fd0148465cf00aba1d84bbb31ba6e6054b5",
+      "utf8_text": true
+    },
+    {
+      "bytes": 32857,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/cairo-build-macos-49591985771.zip",
+          "artifact_id": 16905089333,
+          "kind": "original-artifact-member",
+          "member": "install.log"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/cairo-build/install.log",
+      "sha256": "sha256:dfe4ebff1974a00e3dbc719c1631d5b8494d26a656a254131a28af9b69b42e9d",
+      "utf8_text": true
+    },
+    {
+      "bytes": 236857,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/cairo-build-macos-49591985771.zip",
+          "artifact_id": 16905089333,
+          "kind": "original-artifact-member",
+          "member": "meson-log.txt"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/cairo-build/meson-log.txt",
+      "sha256": "sha256:b55c118daa0a810246ad83363d39ab3cfa98a00fa200f633bbe624fa72f90455",
+      "utf8_text": true
+    },
+    {
+      "bytes": 2177,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/cairo-build-macos-49591985771.zip",
+          "artifact_id": 16905089333,
+          "kind": "original-artifact-member",
+          "member": "receipt.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/cairo-build/receipt.json",
+      "sha256": "sha256:33338e300db48f600b9f19251aede781676db3a6ec50fc082a6a455d0be41d73",
+      "utf8_text": true
+    },
+    {
+      "bytes": 45382,
+      "kind": "exact-original-copy",
+      "origins": [
+        {
+          "kind": "original-local-file",
+          "path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-independent-readback.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/clean-clone-independent-readback.json",
+      "sha256": "sha256:f9cea706f7b818913f1f6d7df8f1f5ac248fe8ef6ec86c599c6f7e711575f540",
+      "utf8_text": true
+    },
+    {
+      "bytes": 8813,
+      "kind": "exact-original-copy",
+      "origins": [
+        {
+          "kind": "original-local-file",
+          "path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-receiving-summary.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/clean-clone-receiving-summary.json",
+      "sha256": "sha256:7e1c3da240b7fdc20aadadc1b6becade91b011d8226e6317622071b48ee994b8",
+      "utf8_text": true
+    },
+    {
+      "bytes": 25798,
+      "kind": "exact-original-copy",
+      "origins": [
+        {
+          "kind": "executed-readback-helper",
+          "path": "/tmp/pelican-receiving-0312/read_clean_clone_receiving.py"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/helper/read_clean_clone_receiving.py",
+      "sha256": "sha256:33b38e5aff74511336e37b3a100ed4abe856dc99dab0cf381b50c29a77e2ccdf",
+      "utf8_text": true
+    },
+    {
+      "bytes": 27565,
+      "kind": "exact-original-copy",
+      "origins": [
+        {
+          "kind": "original-local-file",
+          "path": "/tmp/pelican-receiving-0312/hosted-pr251/comparison-job.log"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/logs/comparison-job.log",
+      "sha256": "sha256:527f2d8e69f223581dce40ad76da1d982d3319f52a84a03b836749390ef1aff1",
+      "utf8_text": true
+    },
+    {
+      "bytes": 156900,
+      "kind": "exact-original-copy",
+      "origins": [
+        {
+          "kind": "original-local-file",
+          "path": "/tmp/pelican-receiving-0312/hosted-pr251/macos-job.log"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/logs/macos-job.log",
+      "sha256": "sha256:33e0ad832e65b80edfe718ed0f90041f7ebd086fb9a747894e49d974ac7f8935",
+      "utf8_text": true
+    },
+    {
+      "bytes": 104147,
+      "kind": "exact-original-copy",
+      "origins": [
+        {
+          "kind": "original-local-file",
+          "path": "/tmp/pelican-receiving-0312/hosted-pr251/ubuntu-job.log"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/logs/ubuntu-job.log",
+      "sha256": "sha256:f07980615ce24bc8751f367349a91454f14e0fdee43154f35791986f5f834aa2",
+      "utf8_text": true
+    },
+    {
+      "bytes": 1236,
+      "kind": "new-retention-readback",
+      "origins": [
+        {
+          "kind": "new-local-git-observation"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/merge-readback.json",
+      "sha256": "sha256:5949ea959f4acfdcd842da25e42748079442e958aa4b93276415393c679d966a",
+      "utf8_text": true
+    },
+    {
+      "bytes": 7463,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+          "artifact_id": 16905274284,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-macos-15.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json",
+      "sha256": "sha256:68b8f8990014f6d103835a32513750f8916bf00f0d062c4f72a772f81db7b687",
+      "utf8_text": true
+    },
+    {
+      "bytes": 53434,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+          "artifact_id": 16905274284,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-macos-15.json.log"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.log",
+      "sha256": "sha256:dcb02de34365a16869a4e5abdd782c597b5c2b5d4ca1f08d9c877b8404454db5",
+      "utf8_text": true
+    },
+    {
+      "bytes": 545,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+          "artifact_id": 16905274284,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-macos-15.json.replay/evaluations.jsonl"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/evaluations.jsonl",
+      "sha256": "sha256:bffa04fbb965803e6d295520a74baee1b862fdbe8f73e89d2923b6ebdfbde3f3",
+      "utf8_text": true
+    },
+    {
+      "bytes": 0,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+          "artifact_id": 16905274284,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-macos-15.json.replay/failures.jsonl"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/failures.jsonl",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8_text": true
+    },
+    {
+      "bytes": 462,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+          "artifact_id": 16905274284,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-macos-15.json.replay/judge-firewall/trial_6bee052e590a26f10dee7ddc.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/judge-firewall/trial_6bee052e590a26f10dee7ddc.json",
+      "sha256": "sha256:2922eb37e3bad211c667859fefbc94afa17c7b125fb4e927463c3247762a6ed5",
+      "utf8_text": true
+    },
+    {
+      "bytes": 2096,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+          "artifact_id": 16905274284,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-macos-15.json.replay/outputs/trial_6bee052e590a26f10dee7ddc.svg"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/outputs/trial_6bee052e590a26f10dee7ddc.svg",
+      "sha256": "sha256:45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a",
+      "utf8_text": true
+    },
+    {
+      "bytes": 2528,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+          "artifact_id": 16905274284,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-macos-15.json.replay/prov.jsonld"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/prov.jsonld",
+      "sha256": "sha256:9bf0a1b3833df29a248410a619de926eb4c0f4efb8612c302cb15c0dd6f9eaff",
+      "utf8_text": true
+    },
+    {
+      "bytes": 23646,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+          "artifact_id": 16905274284,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-macos-15.json.replay/renders/trial_6bee052e590a26f10dee7ddc.png"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/renders/trial_6bee052e590a26f10dee7ddc.png",
+      "sha256": "sha256:2144ba2abb5d81fbca1285d1ba9b9df890415e991fc3c4cb54ead510401bcde5",
+      "utf8_text": false
+    },
+    {
+      "bytes": 575,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+          "artifact_id": 16905274284,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-macos-15.json.replay/reproduce.sh"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/reproduce.sh",
+      "sha256": "sha256:d85664a793095e53c1d84aa1884bbffb3f855117a2f9fb54cd7244b6b17967d4",
+      "utf8_text": true
+    },
+    {
+      "bytes": 5158,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+          "artifact_id": 16905274284,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-macos-15.json.replay/results.jsonl"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/results.jsonl",
+      "sha256": "sha256:7ec23bbf01c69b288729a4f705427252335316a55d25a6402457d05948c6dc21",
+      "utf8_text": true
+    },
+    {
+      "bytes": 4930,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+          "artifact_id": 16905274284,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-macos-15.json.replay/ro-crate-metadata.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/ro-crate-metadata.json",
+      "sha256": "sha256:1103ebb805649632d8d027271caa9c280ca96aa732ab2e7b29708c37a75682cb",
+      "utf8_text": true
+    },
+    {
+      "bytes": 3034,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+          "artifact_id": 16905274284,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-macos-15.json.replay/run-manifest.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/run-manifest.json",
+      "sha256": "sha256:d1b5b5fe44d34e438029b24d65c70c31bfa9ecd416f2dcd6da56d907e49d9b2a",
+      "utf8_text": true
+    },
+    {
+      "bytes": 446,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+          "artifact_id": 16905274284,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-macos-15.json.replay/scorer-manifest.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/scorer-manifest.json",
+      "sha256": "sha256:3cfcfff6843d8139b85846f79441257a557b2121b25a004b2084e3ae61aa5587",
+      "utf8_text": true
+    },
+    {
+      "bytes": 2818,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+          "artifact_id": 16905274284,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-macos-15.json.replay/scores/trial_6bee052e590a26f10dee7ddc.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/scores/trial_6bee052e590a26f10dee7ddc.json",
+      "sha256": "sha256:9135bf1078b224624afa68c193d28e75e74502a069d97964b52ffca00aa1c35d",
+      "utf8_text": true
+    },
+    {
+      "bytes": 5134,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+          "artifact_id": 16905274284,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-macos-15.json.replay/semantic-assessments/trial_6bee052e590a26f10dee7ddc.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/semantic-assessments/trial_6bee052e590a26f10dee7ddc.json",
+      "sha256": "sha256:38318f891f27c5509502cb5c8a9b5ae0efaa9ecb74a8ef1e919c3d540a53dc59",
+      "utf8_text": true
+    },
+    {
+      "bytes": 1123,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+          "artifact_id": 16905274284,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-macos-15.json.replay/trials.jsonl"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/trials.jsonl",
+      "sha256": "sha256:7d4a8f0199be9a36748d8649fb6190e7f68ef21bc06b34d74b2e8e2d7e97f4b3",
+      "utf8_text": true
+    },
+    {
+      "bytes": 7369,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+          "artifact_id": 16905986019,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-ubuntu-24.04.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json",
+      "sha256": "sha256:0789cdf59aee9c77aa8fc1c5b607a4b81bfc2ea04f4da139287a5d242d327618",
+      "utf8_text": true
+    },
+    {
+      "bytes": 50714,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+          "artifact_id": 16905986019,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-ubuntu-24.04.json.log"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.log",
+      "sha256": "sha256:c1775f779915dc82e717781ba80baecdf4356abc8163fcee935efc0b07ad30da",
+      "utf8_text": true
+    },
+    {
+      "bytes": 545,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+          "artifact_id": 16905986019,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-ubuntu-24.04.json.replay/evaluations.jsonl"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/evaluations.jsonl",
+      "sha256": "sha256:bffa04fbb965803e6d295520a74baee1b862fdbe8f73e89d2923b6ebdfbde3f3",
+      "utf8_text": true
+    },
+    {
+      "bytes": 0,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+          "artifact_id": 16905986019,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-ubuntu-24.04.json.replay/failures.jsonl"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/failures.jsonl",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utf8_text": true
+    },
+    {
+      "bytes": 462,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+          "artifact_id": 16905986019,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-ubuntu-24.04.json.replay/judge-firewall/trial_6bee052e590a26f10dee7ddc.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/judge-firewall/trial_6bee052e590a26f10dee7ddc.json",
+      "sha256": "sha256:2922eb37e3bad211c667859fefbc94afa17c7b125fb4e927463c3247762a6ed5",
+      "utf8_text": true
+    },
+    {
+      "bytes": 2096,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+          "artifact_id": 16905986019,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-ubuntu-24.04.json.replay/outputs/trial_6bee052e590a26f10dee7ddc.svg"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/outputs/trial_6bee052e590a26f10dee7ddc.svg",
+      "sha256": "sha256:45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a",
+      "utf8_text": true
+    },
+    {
+      "bytes": 2528,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+          "artifact_id": 16905986019,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-ubuntu-24.04.json.replay/prov.jsonld"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/prov.jsonld",
+      "sha256": "sha256:9bf0a1b3833df29a248410a619de926eb4c0f4efb8612c302cb15c0dd6f9eaff",
+      "utf8_text": true
+    },
+    {
+      "bytes": 23646,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+          "artifact_id": 16905986019,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-ubuntu-24.04.json.replay/renders/trial_6bee052e590a26f10dee7ddc.png"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/renders/trial_6bee052e590a26f10dee7ddc.png",
+      "sha256": "sha256:2144ba2abb5d81fbca1285d1ba9b9df890415e991fc3c4cb54ead510401bcde5",
+      "utf8_text": false
+    },
+    {
+      "bytes": 575,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+          "artifact_id": 16905986019,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-ubuntu-24.04.json.replay/reproduce.sh"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/reproduce.sh",
+      "sha256": "sha256:d85664a793095e53c1d84aa1884bbffb3f855117a2f9fb54cd7244b6b17967d4",
+      "utf8_text": true
+    },
+    {
+      "bytes": 5158,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+          "artifact_id": 16905986019,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-ubuntu-24.04.json.replay/results.jsonl"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/results.jsonl",
+      "sha256": "sha256:7ec23bbf01c69b288729a4f705427252335316a55d25a6402457d05948c6dc21",
+      "utf8_text": true
+    },
+    {
+      "bytes": 4930,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+          "artifact_id": 16905986019,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-ubuntu-24.04.json.replay/ro-crate-metadata.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/ro-crate-metadata.json",
+      "sha256": "sha256:1103ebb805649632d8d027271caa9c280ca96aa732ab2e7b29708c37a75682cb",
+      "utf8_text": true
+    },
+    {
+      "bytes": 3034,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+          "artifact_id": 16905986019,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-ubuntu-24.04.json.replay/run-manifest.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/run-manifest.json",
+      "sha256": "sha256:d1b5b5fe44d34e438029b24d65c70c31bfa9ecd416f2dcd6da56d907e49d9b2a",
+      "utf8_text": true
+    },
+    {
+      "bytes": 446,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+          "artifact_id": 16905986019,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-ubuntu-24.04.json.replay/scorer-manifest.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/scorer-manifest.json",
+      "sha256": "sha256:3cfcfff6843d8139b85846f79441257a557b2121b25a004b2084e3ae61aa5587",
+      "utf8_text": true
+    },
+    {
+      "bytes": 2818,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+          "artifact_id": 16905986019,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-ubuntu-24.04.json.replay/scores/trial_6bee052e590a26f10dee7ddc.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/scores/trial_6bee052e590a26f10dee7ddc.json",
+      "sha256": "sha256:9135bf1078b224624afa68c193d28e75e74502a069d97964b52ffca00aa1c35d",
+      "utf8_text": true
+    },
+    {
+      "bytes": 5134,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+          "artifact_id": 16905986019,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-ubuntu-24.04.json.replay/semantic-assessments/trial_6bee052e590a26f10dee7ddc.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/semantic-assessments/trial_6bee052e590a26f10dee7ddc.json",
+      "sha256": "sha256:38318f891f27c5509502cb5c8a9b5ae0efaa9ecb74a8ef1e919c3d540a53dc59",
+      "utf8_text": true
+    },
+    {
+      "bytes": 1123,
+      "kind": "exact-artifact-member",
+      "origins": [
+        {
+          "archive_original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+          "artifact_id": 16905986019,
+          "kind": "original-artifact-member",
+          "member": "clean-clone-ubuntu-24.04.json.replay/trials.jsonl"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/trials.jsonl",
+      "sha256": "sha256:7d4a8f0199be9a36748d8649fb6190e7f68ef21bc06b34d74b2e8e2d7e97f4b3",
+      "utf8_text": true
+    },
+    {
+      "bytes": 1737896,
+      "kind": "exact-original-copy",
+      "origins": [
+        {
+          "kind": "original-local-file",
+          "path": "/tmp/pelican-receiving-0312/hosted-pr251/provider-observations.json"
+        }
+      ],
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/provider-observations.json",
+      "sha256": "sha256:f7c05b25ce7d59cf2a44b0616d85046de26be61d3e19bcca66d8ca857ed7d4a4",
+      "utf8_text": true
+    }
+  ],
+  "files_excluding_this_inventory": 49,
+  "inventory_self_binding": "This inventory excludes itself to avoid a hash cycle; its complete byte digest is supplied in the handoff.",
+  "original_path_map": [
+    {
+      "bytes": 8813,
+      "original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-receiving-summary.json",
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/clean-clone-receiving-summary.json",
+      "sha256": "sha256:7e1c3da240b7fdc20aadadc1b6becade91b011d8226e6317622071b48ee994b8",
+      "transformation": "none"
+    },
+    {
+      "bytes": 45382,
+      "original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-independent-readback.json",
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/clean-clone-independent-readback.json",
+      "sha256": "sha256:f9cea706f7b818913f1f6d7df8f1f5ac248fe8ef6ec86c599c6f7e711575f540",
+      "transformation": "none"
+    },
+    {
+      "bytes": 9974,
+      "original_path": "/tmp/pelican-receiving-0312/hosted-pr251/actual-clean-clone-comparison.json",
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/actual-clean-clone-comparison.json",
+      "sha256": "sha256:6787b9e5b576f137ae062ae6cc4bda6ef97302be696dbe96f41e91502ece42e5",
+      "transformation": "none"
+    },
+    {
+      "bytes": 2550,
+      "original_path": "/tmp/pelican-receiving-0312/hosted-pr251/cairo-build-independent-readback.json",
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/cairo-build-independent-readback.json",
+      "sha256": "sha256:84a925c7edac95072c526a5acd19a644a549fde3d65c81627e01b71c3bd5f6b4",
+      "transformation": "none"
+    },
+    {
+      "bytes": 1737896,
+      "original_path": "/tmp/pelican-receiving-0312/hosted-pr251/provider-observations.json",
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/provider-observations.json",
+      "sha256": "sha256:f7c05b25ce7d59cf2a44b0616d85046de26be61d3e19bcca66d8ca857ed7d4a4",
+      "transformation": "none"
+    },
+    {
+      "bytes": 104147,
+      "original_path": "/tmp/pelican-receiving-0312/hosted-pr251/ubuntu-job.log",
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/logs/ubuntu-job.log",
+      "sha256": "sha256:f07980615ce24bc8751f367349a91454f14e0fdee43154f35791986f5f834aa2",
+      "transformation": "none"
+    },
+    {
+      "bytes": 156900,
+      "original_path": "/tmp/pelican-receiving-0312/hosted-pr251/macos-job.log",
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/logs/macos-job.log",
+      "sha256": "sha256:33e0ad832e65b80edfe718ed0f90041f7ebd086fb9a747894e49d974ac7f8935",
+      "transformation": "none"
+    },
+    {
+      "bytes": 27565,
+      "original_path": "/tmp/pelican-receiving-0312/hosted-pr251/comparison-job.log",
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/logs/comparison-job.log",
+      "sha256": "sha256:527f2d8e69f223581dce40ad76da1d982d3319f52a84a03b836749390ef1aff1",
+      "transformation": "none"
+    },
+    {
+      "bytes": 25798,
+      "original_path": "/tmp/pelican-receiving-0312/read_clean_clone_receiving.py",
+      "retained_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/helper/read_clean_clone_receiving.py",
+      "sha256": "sha256:33b38e5aff74511336e37b3a100ed4abe856dc99dab0cf381b50c29a77e2ccdf",
+      "transformation": "none"
+    },
+    {
+      "artifact_id": 16905986019,
+      "bytes": 48291,
+      "original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-ubuntu-49591985771.zip",
+      "resolution": "ZIP remains in /tmp; its exact file members are retained according to the archive-member map. Recompression does not reproduce the original ZIP identity.",
+      "retained_path": null,
+      "sha256": "sha256:41da15f81f7586f63ca7b51bb7468574c54dd7b17db7ffe28b79176f5731f9df"
+    },
+    {
+      "artifact_id": 16905274284,
+      "bytes": 48581,
+      "original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-macos-49591985771.zip",
+      "resolution": "ZIP remains in /tmp; its exact file members are retained according to the archive-member map. Recompression does not reproduce the original ZIP identity.",
+      "retained_path": null,
+      "sha256": "sha256:c7deda097656a3fc7bee05ad13a0896549cef5b50adbc3c84a014a302aacdc01"
+    },
+    {
+      "artifact_id": 16905967735,
+      "bytes": 1695,
+      "original_path": "/tmp/pelican-receiving-0312/hosted-pr251/clean-clone-comparison-49591985771.zip",
+      "resolution": "ZIP remains in /tmp; its exact file members are retained according to the archive-member map. Recompression does not reproduce the original ZIP identity.",
+      "retained_path": null,
+      "sha256": "sha256:8e58091cb1e4b670b4d3a4ab96d762cc0b9c8b9ce6c4d7b035e88f1bd9341147"
+    },
+    {
+      "artifact_id": 16905089333,
+      "bytes": 34788,
+      "original_path": "/tmp/pelican-receiving-0312/hosted-pr251/cairo-build-macos-49591985771.zip",
+      "resolution": "ZIP remains in /tmp; its exact file members are retained according to the archive-member map. Recompression does not reproduce the original ZIP identity.",
+      "retained_path": null,
+      "sha256": "sha256:c12af3250f42a86d082b15078205e1ce2ed95269fd63277d3af0574a1f66276d"
+    }
+  ],
+  "path_resolution_note": "The map covers original receiving input files and ZIP members. Older documentary references embedded in provider payloads remain unchanged historical Git references.",
+  "qualified_head": "4fae378cd413bda052c43f0c5f3639ce73fab2ef",
+  "qualified_tree": "d2f7ae89bed4c18443c2ac51804af14715139ab4",
+  "received_merge_commit": "b62653069ac255ce2844ff41b142bf8f45564190",
+  "recorded_on": "2026-12-15",
+  "run_attempt": 1,
+  "run_id": 49591985771,
+  "schema_version": "pelicanbench.pr251-evidence-retention.v1",
+  "scope_limits": {
+    "binary_text_scan_coverage_claimed": false,
+    "empirical_or_independent_reproduction_promoted": false,
+    "evidence_level": "E2",
+    "fresh_provider_fetch_or_requalification": false,
+    "new_execution_at_received_merge": false,
+    "new_tests_harness_or_workflow": false,
+    "privacy_scan_performed_by_retention_writer": false,
+    "production_or_release_acceptance_promoted": false,
+    "remote_mutations": false,
+    "staged_or_committed_by_retention_writer": false
+  }
+}

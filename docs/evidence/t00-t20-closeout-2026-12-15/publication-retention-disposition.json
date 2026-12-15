@@ -1,0 +1,52 @@
+{
+  "schema_version": "pelicanbench.receiving-publication-retention-disposition.v1",
+  "recorded_on": "2026-12-15",
+  "original_scan_result": "publication-scan-original.json",
+  "original_blocking_findings": 4,
+  "original_secret_findings": 0,
+  "preserved_provider_revision": "44d047c547f64f36072c2dfef24f0e28db2ce93d",
+  "provider_rules_or_exceptions_changed": false,
+  "private_checkpoint": {
+    "name": "pelican-bench-pr251-receiving-20261215.zip",
+    "bytes": 150339,
+    "sha256": "sha256:039b50b63ae912228f85e81d029b3f994c703431df0f8e3be062e2a3b209c648",
+    "original_provider_archives": 4,
+    "saved_in_library": true
+  },
+  "raw_files": [
+    {
+      "original_repository_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/macos/clean-clone-macos-15.json.replay/outputs/trial_6bee052e590a26f10dee7ddc.svg",
+      "bytes": 2096,
+      "sha256": "sha256:45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a",
+      "public_copy_published": false,
+      "original_bytes_preserved_in_private_checkpoint": true,
+      "reason": "Publication scan flagged numerical SVG path-coordinate sequences as AU_TFN candidates; preserve the complete original artifact privately without a policy exception."
+    },
+    {
+      "original_repository_path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/platforms/ubuntu/clean-clone-ubuntu-24.04.json.replay/outputs/trial_6bee052e590a26f10dee7ddc.svg",
+      "bytes": 2096,
+      "sha256": "sha256:45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a",
+      "public_copy_published": false,
+      "original_bytes_preserved_in_private_checkpoint": true,
+      "reason": "Publication scan flagged numerical SVG path-coordinate sequences as AU_TFN candidates; preserve the complete original artifact privately without a policy exception."
+    }
+  ],
+  "original_local_inventory_sha256": "sha256:62e717cc404dd0ec661d93b48a7a86353ebe07dbec4a936a0bdfdcddb946d9b7",
+  "current_public_inventory_sha256": "sha256:6737241abcf51dbdbba84ab6c41150acbbd97db0c5ed1e36c514f6eea23c1bf6",
+  "remaining_public_members": 37,
+  "fresh_publication_scan_required": false,
+  "old_scan_relabeled_as_passed": false,
+  "followup_scan": {
+    "privacy_receipt": "publication-final-staged-privacy.json",
+    "secrets_receipt": "publication-final-staged-secrets.json",
+    "exit_codes": [
+      0,
+      0
+    ],
+    "blocking_findings": 0,
+    "secrets": 0,
+    "advisories": 95,
+    "explicit_binary_skips": 2,
+    "scope": "Selected staged Git text blobs; binary PNG bytes are outside text-scan qualification. These receipts precede their own retention and final metadata-only scope wording."
+  }
+}

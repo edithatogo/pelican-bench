@@ -1,0 +1,267 @@
+{
+  "schema_version": "pelicanbench.receiving-main-observation.v1",
+  "observed_on": "2026-12-15",
+  "commit": "b62653069ac255ce2844ff41b142bf8f45564190",
+  "event": "push",
+  "runs": [
+    {
+      "id": 49596422802,
+      "name": "CI",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49596422851,
+      "name": "Mutation testing",
+      "status": "pending",
+      "conclusion": null
+    },
+    {
+      "id": 49596423038,
+      "name": "Synchronize Conductor issues",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 49596422978,
+      "name": "Static quality and prose",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49596423342,
+      "name": "Merge conflict reconciliation",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49596422905,
+      "name": "Repository health",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49596422811,
+      "name": "Privacy and secrets",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49596422878,
+      "name": "Repository maintenance",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 49596422914,
+      "name": "OpenSSF Scorecard",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "package_issues": [
+    {
+      "number": 83,
+      "observation": {
+        "id": 5046024856,
+        "url": "https://github.com/edithatogo/pelican-bench/issues/83",
+        "title": "[T12-P2-W02] Execute strict external analyzers in remote CI",
+        "issue_number": 83,
+        "body": "## Conductor work package\n\n**Package:** T12-P2-W02 — Execute strict external analyzers in remote CI\n**Track:** T12 — CI/CD, supply chain and Entire provenance\n**Phase:** P2\n**State:** `complete`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md`](../blob/main/conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md)\n\nThe configured locked external analyzers succeeded remotely at ef77d632; the exact hosted execution and scope are retained. Release, supported-agent Entire and independent published-release acceptance remain separately open.\n\n## Acceptance criteria\n\n- [x] Every analyzer succeeds remotely.\n\n## Evidence\n\n- `.github/workflows/quality.yml`\n- `docs/review-remediation-2026-12-15.md`\n- `benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/receiving-assessment.json`\n- `benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/provider-observations.json`\n\n## Current constraint\n\nNo package-specific blocker declared.\n\nThis issue is generated from the authoritative Conductor work-package sources.\n",
+        "state": "closed",
+        "user": {
+          "login": "edithatogo",
+          "name": "edithatogo",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/15080672?v=4",
+          "id": 15080672
+        },
+        "assignees": [
+          {
+            "login": "edithatogo",
+            "name": "edithatogo",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/15080672?v=4",
+            "id": 15080672
+          }
+        ],
+        "labels": [
+          {
+            "name": "conductor",
+            "color": "5319e7",
+            "description": "Managed by the repository Conductor work graph"
+          },
+          {
+            "name": "work-package",
+            "color": "c5def5",
+            "description": "Evidence-specific nested Conductor deliverable"
+          },
+          {
+            "name": "phase:P2",
+            "color": "fbca04",
+            "description": "Validated phase"
+          },
+          {
+            "name": "status:complete",
+            "color": "0e8a16",
+            "description": "Repository exit criteria are currently evidenced"
+          },
+          {
+            "name": "evidence:E2",
+            "color": "fbca04",
+            "description": "Fixture-verified"
+          },
+          {
+            "name": "track:T12",
+            "color": "8fd4b5",
+            "description": "Conductor track T12"
+          }
+        ],
+        "milestone": null,
+        "state_reason": "completed",
+        "comments": 1,
+        "created_at": "2026-08-03T03:32:42Z",
+        "updated_at": "2026-12-15T17:01:57Z",
+        "closed_at": "2026-12-15T17:01:56Z",
+        "display_url": "https://github.com/edithatogo/pelican-bench/issues/83",
+        "display_title": "[T12-P2-W02] Execute strict external analyzers in remote CI"
+      }
+    },
+    {
+      "number": 84,
+      "observation": {
+        "id": 5046025075,
+        "url": "https://github.com/edithatogo/pelican-bench/issues/84",
+        "title": "[T12-P2-W03] Activate Codecov and Renovate evidence",
+        "issue_number": 84,
+        "body": "## Conductor work package\n\n**Package:** T12-P2-W03 — Activate Codecov and Renovate evidence\n**Track:** T12 — CI/CD, supply chain and Entire provenance\n**Phase:** P2\n**State:** `complete`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md`](../blob/main/conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md)\n\nCodecov upload and provider patch status succeeded for ef77d632; the unchanged 90-percent policy validates with the official service, and the current Renovate configuration passed strict hosted validation. Existing dashboard activation is retained separately.\n\n## Acceptance criteria\n\n- [x] Codecov and Renovate report remotely.\n\n## Evidence\n\n- `codecov.yml`\n- `renovate.json`\n- `conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md`\n- `benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/receiving-assessment.json`\n- `benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/provider-observations.json`\n- `benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/codecov-yaml-validation.json`\n\n## Current constraint\n\nNo package-specific blocker declared.\n\nThis issue is generated from the authoritative Conductor work-package sources.\n",
+        "state": "closed",
+        "user": {
+          "login": "edithatogo",
+          "name": "edithatogo",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/15080672?v=4",
+          "id": 15080672
+        },
+        "assignees": [
+          {
+            "login": "edithatogo",
+            "name": "edithatogo",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/15080672?v=4",
+            "id": 15080672
+          }
+        ],
+        "labels": [
+          {
+            "name": "conductor",
+            "color": "5319e7",
+            "description": "Managed by the repository Conductor work graph"
+          },
+          {
+            "name": "work-package",
+            "color": "c5def5",
+            "description": "Evidence-specific nested Conductor deliverable"
+          },
+          {
+            "name": "phase:P2",
+            "color": "fbca04",
+            "description": "Validated phase"
+          },
+          {
+            "name": "status:complete",
+            "color": "0e8a16",
+            "description": "Repository exit criteria are currently evidenced"
+          },
+          {
+            "name": "evidence:E2",
+            "color": "fbca04",
+            "description": "Fixture-verified"
+          },
+          {
+            "name": "track:T12",
+            "color": "8fd4b5",
+            "description": "Conductor track T12"
+          }
+        ],
+        "milestone": null,
+        "state_reason": "completed",
+        "comments": 4,
+        "created_at": "2026-08-03T03:32:46Z",
+        "updated_at": "2026-12-15T17:02:00Z",
+        "closed_at": "2026-12-15T17:01:59Z",
+        "display_url": "https://github.com/edithatogo/pelican-bench/issues/84",
+        "display_title": "[T12-P2-W03] Activate Codecov and Renovate evidence"
+      }
+    },
+    {
+      "number": 208,
+      "observation": {
+        "id": 7016782769,
+        "url": "https://github.com/edithatogo/pelican-bench/issues/208",
+        "title": "[T15-P1-W01] Add contextual vector references and supplementary 2D animation",
+        "issue_number": 208,
+        "body": "## Conductor work package\n\n**Package:** T15-P1-W01 — Add contextual vector references and supplementary 2D animation\n**Track:** T15 — Agentic drawing environments and application adapters\n**Phase:** P1\n**State:** `complete`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md`](../blob/main/conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md)\n\nUse four shared cycling briefs for source/native vector artifacts; keep optional SVG/Penpot animation separate from the primary 24 cells.\n\n## Acceptance criteria\n\n- [x] Four generic setting briefs retain independent condition and semantic-pair identities.\n- [x] Actual SVG/native outputs, source, renders and failures have runtime-bound reference evidence.\n- [x] Supplementary animated 2D output has separate timing and artifact evidence without inflating the primary matrix.\n- [x] Scripted references do not qualify a live Penpot application or a model generation run.\n\n## Evidence\n\n- `docs/cycling-context-programme.md`\n- `benchmark/experiments/cycling-context-v1.json`\n- `scripts/build_cycling_svg_fixtures.py`\n- `adapters/penpot/qualification/reference.mjs`\n- `tests/test_cycling_svg_fixtures.py`\n- `benchmark/evidence/advisory/t21/cycling-context/verification.json`\n- `docs/t00-t20-finalization-2026-12-15.md`\n- `docs/svg-animation-reference.md`\n- `scripts/build_cycling_svg_animation.py`\n- `web/scene-renderer/svg-animation-cli.mjs`\n- `web/scene-renderer/svg-animation-test.mjs`\n- `tests/test_cycling_svg_animation.py`\n- `benchmark/evidence/advisory/t15/svg-animation/qualification.json`\n- `benchmark/evidence/advisory/t15/svg-animation/reference-capture-20261215.tar.xz`\n- `benchmark/evidence/t00-t20-finalization-2026-12-15/recovery-summary.json`\n- `benchmark/evidence/t00-t20-finalization-2026-12-15/t15-svg-animation-independent-readback.json`\n- `benchmark/evidence/t00-t20-finalization-2026-12-15/t15-animation-guard-review.json`\n- `benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/native-penpot-independent-readback.json`\n- `benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/native-export-semantic-readback.json`\n\n## Current constraint\n\nNo package-specific blocker declared.\n\nThis issue is generated from the authoritative Conductor work-package sources.\n",
+        "state": "closed",
+        "user": {
+          "login": "github-actions[bot]",
+          "name": "github-actions[bot]",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
+          "id": 41898282
+        },
+        "assignees": [
+          {
+            "login": "edithatogo",
+            "name": "edithatogo",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/15080672?v=4",
+            "id": 15080672
+          }
+        ],
+        "labels": [
+          {
+            "name": "conductor",
+            "color": "5319e7",
+            "description": "Managed by the repository Conductor work graph"
+          },
+          {
+            "name": "work-package",
+            "color": "c5def5",
+            "description": "Evidence-specific nested Conductor deliverable"
+          },
+          {
+            "name": "phase:P1",
+            "color": "9be9a8",
+            "description": "Prototype phase"
+          },
+          {
+            "name": "status:complete",
+            "color": "0e8a16",
+            "description": "Repository exit criteria are currently evidenced"
+          },
+          {
+            "name": "evidence:E2",
+            "color": "fbca04",
+            "description": "Fixture-verified"
+          },
+          {
+            "name": "track:T15",
+            "color": "984a7f",
+            "description": "Conductor track T15"
+          }
+        ],
+        "milestone": null,
+        "state_reason": "completed",
+        "comments": 0,
+        "created_at": "2026-12-15T02:53:54Z",
+        "updated_at": "2026-12-15T17:02:27Z",
+        "closed_at": "2026-12-15T17:02:27Z",
+        "display_url": "https://github.com/edithatogo/pelican-bench/issues/208",
+        "display_title": "[T15-P1-W01] Add contextual vector references and supplementary 2D animation"
+      }
+    }
+  ],
+  "pending_runs_are_not_passes": true,
+  "archive_scope_approval_granted": false
+}
