@@ -54,6 +54,22 @@
       "source_type": "software",
       "title": "Krita CLI",
       "url": "https://github.com/edithatogo/krita-cli"
+    },
+    {
+      "content_hash": "sha256:eb3d19c127387f2b022d94d58d5e8174f766e72b68437e649b7c21c4053790f9",
+      "creator": "bbinwang",
+      "notes": "Exact artifact scope is bound by data/candidates/licensed-history/manifest.json and its SHA-256 in the rights ledger; steward decision: benchmark/evidence/requested-track-followup-2026-12-15/t05-source-steward-decision.json. No source-wide permission, README body copying, model provenance, empirical admission or static-evaluator acceptance of the animated SVG is established.",
+      "permitted_uses": [
+        "copy the six exact inventory-bound SVGs and accompanying MIT notice",
+        "public redistribution of those exact bytes with the MIT notice",
+        "attributed descriptive analysis of those exact artifacts",
+        "README link and bibliographic metadata only"
+      ],
+      "rights_status": "licensed",
+      "source_id": "bbinwang-pelican-bicycle",
+      "source_type": "svg-collection",
+      "title": "Six reviewed pelican bicycle SVGs with accompanying MIT notice",
+      "url": "https://github.com/bbinwang/pelican-bicycle/tree/f57fa0b6587d4d7a4dbea95a06d850fb07200c61"
     }
   ]
 }

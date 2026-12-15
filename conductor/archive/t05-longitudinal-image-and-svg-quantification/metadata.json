@@ -1,0 +1,61 @@
+{
+  "acceptance_successor": {
+    "path": "conductor/tracks/t25-source-admission-and-temporal-acceptance",
+    "track_id": "T25"
+  },
+  "acceptance_transfer": "conductor/acceptance-transfers.json",
+  "archive_scope": "steward-approved bounded engineering scope only",
+  "blocker": "Unchanged acceptance remains active in T25; engineering archival does not complete scientific or production gates.",
+  "created_at": "2026-08-01T00:00:00Z",
+  "evidence": [
+    "src/pelicanbench/image_analysis.py",
+    "src/pelicanbench/longitudinal.py",
+    "data/fixtures/historical-observations.jsonl",
+    "scripts/analyse_licensed_history.py",
+    "data/candidates/licensed-history/manifest.json",
+    "benchmark/evidence/source-history-2026-12-15/candidate-history-analysis.json",
+    "tests/integration/test_licensed_history.py",
+    "tests/edge/test_longitudinal_integrity.py",
+    "tests/contract/test_longitudinal_scaling.py",
+    "docs/longitudinal-image-analysis.md",
+    "docs/source-history-completion-2026-12-15.md",
+    "docs/requested-tracks-review-2026-12-15.md",
+    "benchmark/evidence/requested-track-review-2026-12-15/review.json",
+    "docs/t05-source-admission-2026-12-15.md",
+    "benchmark/evidence/requested-track-followup-2026-12-15/t05-source-steward-decision.json",
+    "benchmark/evidence/requested-track-followup-2026-12-15/t05-admission-verification.json",
+    "benchmark/evidence/requested-track-followup-2026-12-15/t05-authorized-history-analysis.json",
+    "benchmark/evidence/requested-track-followup-2026-12-15/archive-handoff-steward-decision.json",
+    "conductor/acceptance-transfers.json"
+  ],
+  "evidence_definition": "fixture-verified",
+  "evidence_level": "E2",
+  "github": {
+    "parent_issue": 40,
+    "phase_issues": {
+      "P0": 32,
+      "P1": 33,
+      "P2": 34,
+      "P3": 39
+    }
+  },
+  "phase_status": {
+    "P0": "complete",
+    "P1": "complete",
+    "P2": "complete",
+    "P3": "complete"
+  },
+  "receiving_evidence": {
+    "pr": 245,
+    "receipt": "benchmark/evidence/requested-track-followup-2026-12-15/protected-receiving-verification.json",
+    "revision": "975abbc221e7b29b3e9617d594a30fef1d432f45"
+  },
+  "receiving_verification": "passed-for-implementation-revision",
+  "score_compatibility": "none-until-normative-release",
+  "slug": "t05-longitudinal-image-and-svg-quantification",
+  "status": "complete",
+  "title": "Longitudinal image and SVG quantification \u2014 engineering scope",
+  "track_id": "T05",
+  "type": "programme",
+  "updated_at": "2026-12-15T10:40:19Z"
+}

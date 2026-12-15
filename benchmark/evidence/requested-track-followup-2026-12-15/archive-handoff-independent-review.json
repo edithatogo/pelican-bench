@@ -1,0 +1,72 @@
+{
+  "archive_applied": false,
+  "base_commit": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+  "checks": [
+    {
+      "base_source_hashes_checked": 3,
+      "incomplete_work_packages": 0,
+      "original_incomplete_tasks": 2,
+      "passes": true,
+      "successor": "T22",
+      "track": "T02"
+    },
+    {
+      "base_source_hashes_checked": 3,
+      "incomplete_work_packages": 0,
+      "original_incomplete_tasks": 5,
+      "passes": true,
+      "successor": "T23",
+      "track": "T03"
+    },
+    {
+      "base_source_hashes_checked": 3,
+      "incomplete_work_packages": 0,
+      "original_incomplete_tasks": 1,
+      "passes": true,
+      "successor": "T24",
+      "track": "T04"
+    },
+    {
+      "base_source_hashes_checked": 3,
+      "incomplete_work_packages": 0,
+      "original_incomplete_tasks": 2,
+      "passes": true,
+      "successor": "T25",
+      "track": "T05"
+    },
+    {
+      "base_source_hashes_checked": 3,
+      "incomplete_work_packages": 2,
+      "original_incomplete_tasks": 7,
+      "passes": true,
+      "successor": "T26",
+      "track": "T11"
+    },
+    {
+      "base_source_hashes_checked": 3,
+      "incomplete_work_packages": 1,
+      "original_incomplete_tasks": 5,
+      "passes": true,
+      "successor": "T27",
+      "track": "T18"
+    }
+  ],
+  "implementation_conditions": [
+    "Refresh source bindings after the follow-up implementation is received, as the proposal already requires.",
+    "Create and verify each active successor before closing original parent or phase issues.",
+    "Carry all incomplete source requirements, work packages and release-blocker relationships; do not use the short narrative table as the complete task inventory.",
+    "Preserve conditional specification items such as the T02 Serde applicability audit when making the full transfer; current proposal binds the whole specification but only quotes incomplete plan tasks.",
+    "Keep evidence levels and scientific/participant/rights gates unchanged; retain acceptance links in every archived original and generated view.",
+    "Recheck proposed successor identifiers for concurrent allocations before any transfer."
+  ],
+  "limitations": [
+    "No user scope decision recorded; no archive/issue migration authorized by this reviewer receipt.",
+    "This review checks the proposal against its exact base revision, not an applied successor graph."
+  ],
+  "proposal_sha256": "sha256:8b7e264e143e7c288a4d291fc9f38724ec30c6e06250a30954c2c240e48665b8",
+  "recommendation": "The proposal is a reviewable route to archive completed engineering while retaining all unfulfilled acceptance requirements. It must not be represented as approval or applied until the steward decides the explicit scope split.",
+  "release_blocker_baseline_unchanged": true,
+  "reviewer_agent_id": "/root/remaining_t02_t03",
+  "schema_version": "archive-handoff-independent-review-v1",
+  "status": "proposal-preserves-acceptance-subject-to-scope-decision"
+}

@@ -134,19 +134,99 @@ def test_candidate_raw_bytes_require_real_ledger_clearance_before_analysis(histo
         analyse(root)
 
 
-def test_current_external_inventory_is_metadata_only_and_cannot_claim_new_analysis():
+@pytest.mark.parametrize(
+    "change", ["changed-inventory", "missing-hash", "borrow-source", "removed-scope-pair"]
+)
+def test_analysis_enforces_the_ledger_inventory_scope(history, monkeypatch, change):
+    root, bundle, analyse = history
+    ledger_path = root / "data/sources/rights-ledger.json"
+    ledger = read_json(ledger_path)
+    decision = ledger["decisions"][0]
+    decision.update(
+        scope="exact-candidate-inventory",
+        decision_receipt="benchmark/evidence/project-original-scope-fixture.json",
+        candidate_inventory={
+            "manifest_path": "data/candidates/licensed-history/manifest.json",
+            "manifest_sha256": "sha256:"
+            + hashlib.sha256((bundle / "manifest.json").read_bytes()).hexdigest(),
+        },
+    )
+    manifest = read_json(bundle / "manifest.json")
+    if change == "changed-inventory":
+        # Even an individually valid, matching artifact cannot silently change the
+        # approved source scope by rewriting its editable inventory alongside it.
+        original = manifest["files"][1]
+        (bundle / "additional.svg").write_bytes((bundle / original["local_path"]).read_bytes())
+        revision = original["upstream_revision"]
+        manifest["files"].append(
+            original
+            | {
+                "local_path": "additional.svg",
+                "upstream_path": "svgs/additional.svg",
+                "url": f"https://example.invalid/history-fixture/blob/{revision}/svgs/additional.svg",
+            }
+        )
+    elif change == "missing-hash":
+        del decision["candidate_inventory"]["manifest_sha256"]
+    elif change == "removed-scope-pair":
+        del decision["scope"]
+        del decision["candidate_inventory"]
+    else:
+        manifest["source_id"] = "other-fixture"
+        ledger["decisions"].append({"source_id": "other-fixture", "decision": "redistributable"})
+        monkeypatch.setitem(analyse.__globals__, "SOURCE_ID", "other-fixture")
+    write_json(ledger_path, ledger)
+    write_json(bundle / "manifest.json", manifest)
+    with pytest.raises(ValueError):
+        analyse(root)
+
+
+def test_authorized_external_inventory_is_exactly_scoped_without_empirical_admission():
     bundle = ROOT / "data/candidates/licensed-history"
     manifest = read_json(bundle / "manifest.json")
+    ledger = read_json(ROOT / "data/sources/rights-ledger.json")
+    decision = next(row for row in ledger["decisions"] if row["source_id"] == manifest["source_id"])
+    assert decision["scope"] == "exact-candidate-inventory"
+    assert decision["candidate_inventory"] == {
+        "manifest_path": "data/candidates/licensed-history/manifest.json",
+        "manifest_sha256": "sha256:"
+        + hashlib.sha256((bundle / "manifest.json").read_bytes()).hexdigest(),
+    }
+    assert manifest["retention_status"] == "repository-bytes"
+    assert manifest["raw_artifact_bytes_retained"] is True
+    assert manifest["current_source_ledger_decision"] == "redistributable"
+    assert manifest["admission_status"] == "pending-independent-review"
+    assert manifest["release_eligible"] is False
+    assert manifest["empirical_release_claim_permitted"] is False
+    assert sum(str(row["local_path"]).endswith(".svg") for row in manifest["files"]) == 6
+    assert {path.name for path in bundle.iterdir()} == {
+        "manifest.json",
+        *(row["local_path"] for row in manifest["files"] if row["local_path"]),
+    }
+    readme = next(row for row in manifest["files"] if row["upstream_path"] == "README.md")
+    assert readme["local_path"] is None and not (bundle / "README.md").exists()
+    assert audit_sourced_artifacts(ROOT).passed
+
+
+def test_metadata_only_inventory_still_cannot_claim_new_analysis(history):
+    root, bundle, analyse = history
+    manifest = read_json(bundle / "manifest.json")
+    for row in manifest["files"]:
+        (bundle / row["local_path"]).unlink()
+        row["local_path"] = None
+    manifest.update(
+        retention_status="metadata-only",
+        raw_artifact_bytes_retained=False,
+        current_source_ledger_decision=None,
+    )
+    write_json(bundle / "manifest.json", manifest)
     assert manifest["retention_status"] == "metadata-only"
     assert manifest["raw_artifact_bytes_retained"] is False
     assert manifest["current_source_ledger_decision"] is None
     assert all(item["local_path"] is None for item in manifest["files"])
     assert {path.name for path in bundle.iterdir()} == {"manifest.json"}
-    analyse = runpy.run_path(str(ROOT / "scripts/analyse_licensed_history.py"))[
-        "analyse_licensed_history"
-    ]
     with pytest.raises(ValueError, match="metadata-only"):
-        analyse(ROOT)
+        analyse(root)
 
 
 @pytest.mark.parametrize("change", ["bytes", "license", "extra", "duplicate", "path", "admission"])

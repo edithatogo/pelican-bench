@@ -1,0 +1,571 @@
+{
+  "base_commit": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+  "checks": {
+    "T02_conditional_Serde_tasks_reproduced_verbatim": 4,
+    "T04_full_original_method_byte_identical_to_actual_base": 1,
+    "all_five_release_blocker_records_unchanged_except_expected_successor_links": true,
+    "all_other_authoritative_work_packages_unchanged": true,
+    "all_successor_P3_states_incomplete": true,
+    "broken_current_archive_successor_markdown_links": 0,
+    "cross_track_release_blockers": 5,
+    "current_archive_successor_markdown_links_checked": 147,
+    "old_active_paths_absent_from_current_src_tests_scripts_workflows_guides_and_noninherited_Conductor_files": true,
+    "original_evidence_levels_and_score_compatibility_preserved": true,
+    "original_evidence_references_preserved_in_successors": true,
+    "original_issue_parent_and_phase_numbers_match_base_metadata_and_manifest": true,
+    "original_spec_plan_metadata_files_byte_identical_to_actual_base": 18,
+    "original_unfinished_plan_tasks_reproduced_verbatim_in_active_successors": 22,
+    "parent_phase_blocker_item_total": 145,
+    "parent_tracks": 28,
+    "phase_items": 112,
+    "reciprocal_metadata_links_match_actual_paths": true,
+    "source_approval_and_proposal_hashes_match": true,
+    "strict_archive_rejection_AST_identical_to_base": true,
+    "successor_phase_states_match_original_phase_states": true,
+    "unfinished_packages_transferred_without_acceptance_state_evidence_or_blocker_changes": 3
+  },
+  "decision": "pass for the explicitly approved engineering archive and unchanged active acceptance transfer, subject to the separate receiving gates",
+  "detailed_requirement_preservation": {
+    "T02_to_T22": "All four conditional Serde applicability tasks remain conditional and uncompleted: establish an actual independently consumed boundary, prefer the existing format absent need, isolate optional JSON DTO adapter from core, validate independent malformed/oversize/version/identity/lineage cases, and retain a no-go if no consumer exists. Backup stewardship and independently witnessed published-package recovery remain required.",
+    "T04_to_T24": "The entire baseline method is retained byte-for-byte and its acquisition, NLP, gold-study, coverage and analysis text appears in the active plan. The 100 double-annotated documents remain stratified by time, model family, post length and commentary type. Span/relation precision, recall and F1, exact/relaxed matching, class support, adjudication, agreement, held-out errors and human normative idea mappings all remain required; raw/derived rights and independent backup custody remain open.",
+    "T05_to_T25": "The original pending task text remains intact with a separate dated resolution for only the newly approved exact-six MIT source permission. Generation/execution provenance, semantic calibration, empirical temporal validity and operations remain open.",
+    "T11_to_T26": "Both incomplete publication and production participant-service/private-store packages retain their exact original descriptions, acceptance criteria, state, blocker and evidence level under new IDs.",
+    "T18_to_T27": "The incomplete participant co-design/accessibility package retains its original criteria and E2 state. Native assistive technology, production runtime/store, recruitment/governance execution and actual human study/review are not represented as completed by browser automation."
+  },
+  "files_reviewed": [
+    {
+      "bytes": 41281,
+      "path": "conductor/acceptance-transfers.json",
+      "sha256": "sha256:e0009df727204a6880d426cdc7000b3653a2e6d413b28fa08f9dc2014670e32d"
+    },
+    {
+      "bytes": 19910,
+      "path": "conductor/work-packages.json",
+      "sha256": "sha256:6edf55a52ca904b01128a96393c6dec0d4790940e35980e0a7f64dcaa9479d20"
+    },
+    {
+      "bytes": 14430,
+      "path": "conductor/release-blockers.json",
+      "sha256": "sha256:bf29747f0bf688b064eadbe50f906a7d254de9ce35fdf637b87b459903f35598"
+    },
+    {
+      "bytes": 248539,
+      "path": ".github/issues/manifest.json",
+      "sha256": "sha256:75fba866cb63677540147b216c0294832246b95f0689d8480656d508e0322979"
+    },
+    {
+      "bytes": 11443,
+      "path": "conductor/tracks.md",
+      "sha256": "sha256:866314f64af3ca716c6e0c9b4dad27dc7f5eb7139305f5c111be737da7740c2f"
+    },
+    {
+      "bytes": 14272,
+      "path": "conductor/status.md",
+      "sha256": "sha256:9687cd6b9a0c20fc2e33968e66197466688828a74cc91d22064d4886f68007be"
+    },
+    {
+      "bytes": 14413,
+      "path": "README.md",
+      "sha256": "sha256:408e09e8e14dcc478f0ac68d62e32b2baca118206d44362e5bf5dfc846aeea0b"
+    },
+    {
+      "bytes": 15220,
+      "path": "src/pelicanbench/workgraph.py",
+      "sha256": "sha256:5ced07c7993f586ea21a08fb296d436d4e500d4ce4a5281e97e98c3f04d19300"
+    },
+    {
+      "bytes": 7944,
+      "path": "src/pelicanbench/conductor_docs.py",
+      "sha256": "sha256:f5e8f543e7f67b3256964282bb344a18319062214ea160c3db20731c03266fe2"
+    },
+    {
+      "bytes": 57241,
+      "path": "src/pelicanbench/validation.py",
+      "sha256": "sha256:ad7fd865e039b3993e43354c54cccfa072879e44135d69a6c9fe8e574fa6fa17"
+    },
+    {
+      "bytes": 4001,
+      "path": "tests/contract/test_acceptance_transfers.py",
+      "sha256": "sha256:a988b36f30afb7ad55fd5864968ca4b6cecc24d85775def52cde64a6e22dd664"
+    },
+    {
+      "bytes": 7736,
+      "path": "tests/test_workgraph_release.py",
+      "sha256": "sha256:683e0a74e77d16f28d3f7f800add1f7e39f371be23ec257eeb494f2d6ef3998e"
+    },
+    {
+      "bytes": 1744,
+      "path": "benchmark/evidence/requested-track-followup-2026-12-15/archive-handoff-steward-decision.json",
+      "sha256": "sha256:7c68826c2de31475afe7bc219073c0af67958b0d438f3684f6eccc04cc61cce6"
+    },
+    {
+      "bytes": 17723,
+      "path": "benchmark/evidence/requested-track-followup-2026-12-15/archive-handoff-proposal.json",
+      "sha256": "sha256:8b7e264e143e7c288a4d291fc9f38724ec30c6e06250a30954c2c240e48665b8"
+    },
+    {
+      "bytes": 3985,
+      "path": "docs/track-archive-handoff-proposal-2026-12-15.md",
+      "sha256": "sha256:bdcfc2650c184892201e2db7728a8e5f26956d9212c64f27bade7ac4d104b84f"
+    },
+    {
+      "bytes": 890,
+      "path": "conductor/archive/t02-benchmark-constitution-schemas-and-provenance/index.md",
+      "sha256": "sha256:7383f64e92b27872f66ec79959979c389190e9eb94e5378e4a06bf0e444bf849"
+    },
+    {
+      "bytes": 1763,
+      "path": "conductor/archive/t02-benchmark-constitution-schemas-and-provenance/spec.md",
+      "sha256": "sha256:24e1123148e46148374650f140b9dc42c351c4b31247aa7550f437a82b7d935c"
+    },
+    {
+      "bytes": 1832,
+      "path": "conductor/archive/t02-benchmark-constitution-schemas-and-provenance/plan.md",
+      "sha256": "sha256:368fefbceaab0494675be5fcc8ee5de9ada4869b8777d74c4eaaf5294ecb7250"
+    },
+    {
+      "bytes": 2539,
+      "path": "conductor/archive/t02-benchmark-constitution-schemas-and-provenance/metadata.json",
+      "sha256": "sha256:f5dcf3dd19d35033746de39f88809d12676e160836a77a360247688c78eecc3c"
+    },
+    {
+      "bytes": 520,
+      "path": "conductor/tracks/t22-contract-operational-acceptance/index.md",
+      "sha256": "sha256:9de01155b2dfa04fa84aa6ce88b5f4d94fbabc0768b7735f6eac519e6b496215"
+    },
+    {
+      "bytes": 2065,
+      "path": "conductor/tracks/t22-contract-operational-acceptance/spec.md",
+      "sha256": "sha256:b78834a4fe338bbb4d64e724c76921f4cfae4762a3c8c878490087d3b4b62286"
+    },
+    {
+      "bytes": 3015,
+      "path": "conductor/tracks/t22-contract-operational-acceptance/plan.md",
+      "sha256": "sha256:ebfd4ba22ce4ce71523377d860621409d396310f2e21aedbbcf1ef952820ab5b"
+    },
+    {
+      "bytes": 2699,
+      "path": "conductor/tracks/t22-contract-operational-acceptance/metadata.json",
+      "sha256": "sha256:8c7254188227f6d7823063bd47af5c756903712d93873ff24eb2bc6f4d62eee4"
+    },
+    {
+      "bytes": 947,
+      "path": "conductor/archive/t03-animal-mobile-object-and-interface-ontologies/index.md",
+      "sha256": "sha256:9cba37b2ed80fd5adf1063c436d3e3812ae8c987446e28917ec80f74050a629a"
+    },
+    {
+      "bytes": 1782,
+      "path": "conductor/archive/t03-animal-mobile-object-and-interface-ontologies/spec.md",
+      "sha256": "sha256:d3493934abfbd12034c9efe929690e7a2150b6bfb16777e9565df903027cc166"
+    },
+    {
+      "bytes": 1865,
+      "path": "conductor/archive/t03-animal-mobile-object-and-interface-ontologies/plan.md",
+      "sha256": "sha256:49d06759a1071e12e822c926ddba81e3cea48fb1e4cc296333d4e549bcdcd12f"
+    },
+    {
+      "bytes": 2410,
+      "path": "conductor/archive/t03-animal-mobile-object-and-interface-ontologies/metadata.json",
+      "sha256": "sha256:f1af176b94d87c34563921513119c9bcde9351b9adb8195367047f5948c170ee"
+    },
+    {
+      "bytes": 524,
+      "path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/index.md",
+      "sha256": "sha256:b0e5048631e4f43b51df0619b439354a5f8a322da76cb8e67f9fd4bb65ca7145"
+    },
+    {
+      "bytes": 2067,
+      "path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/spec.md",
+      "sha256": "sha256:e98cbdb0882efd6db2eef3f3eebc467a8715efd9d4284ca533a03ce5e4fec668"
+    },
+    {
+      "bytes": 2276,
+      "path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/plan.md",
+      "sha256": "sha256:fd0bc3a1313626ad79998c8fee0d5d602f0b855eb6bbcc8f836621f195fa9660"
+    },
+    {
+      "bytes": 2580,
+      "path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/metadata.json",
+      "sha256": "sha256:f7a17fed6035ff1d9e8e2fc83778c0978d3937a37c004b1d20ce4aefec3b7b3f"
+    },
+    {
+      "bytes": 957,
+      "path": "conductor/archive/t04-simon-corpus-nlp-ner-and-idea-coverage/index.md",
+      "sha256": "sha256:c14257dce7ce3b8e18fc0cd45127c3111c2a91345bc8c8c5f0da9723adb199be"
+    },
+    {
+      "bytes": 1825,
+      "path": "conductor/archive/t04-simon-corpus-nlp-ner-and-idea-coverage/spec.md",
+      "sha256": "sha256:a845a0173e81a7049426dc57657b69a4b5685e52c4edc831a25709122b89070e"
+    },
+    {
+      "bytes": 1876,
+      "path": "conductor/archive/t04-simon-corpus-nlp-ner-and-idea-coverage/plan.md",
+      "sha256": "sha256:2fa542c236207fa3838583a805bd700ff372729bde421c46e1b82da5b1ac424d"
+    },
+    {
+      "bytes": 2787,
+      "path": "conductor/archive/t04-simon-corpus-nlp-ner-and-idea-coverage/metadata.json",
+      "sha256": "sha256:4913782a8e0c0d964917cdf0d2e011c95716a30388144d5bd74a09a5b4716c82"
+    },
+    {
+      "bytes": 517,
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/index.md",
+      "sha256": "sha256:104973977dca2d31c9c349fba30cfc603c13abea46afd9ff58142621237d9d24"
+    },
+    {
+      "bytes": 2102,
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/spec.md",
+      "sha256": "sha256:ccfcc3778a9aa64c29487a1c4999f136fb3db9c58a8caa48901661c04561a299"
+    },
+    {
+      "bytes": 6927,
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/plan.md",
+      "sha256": "sha256:385850655509324fcabb5d2e3a663cdc1060fba51b524dd1a24202dd8d574acd"
+    },
+    {
+      "bytes": 3009,
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/metadata.json",
+      "sha256": "sha256:ddb066951594d26dde982a742bf439980e7c0cec0b9eca9dca0f918c2086f5ce"
+    },
+    {
+      "bytes": 920,
+      "path": "conductor/archive/t05-longitudinal-image-and-svg-quantification/index.md",
+      "sha256": "sha256:3696ef7b20ed8a78889f9bbbf0626b5741c689c08320cdc0f6b361e28acd5a55"
+    },
+    {
+      "bytes": 1777,
+      "path": "conductor/archive/t05-longitudinal-image-and-svg-quantification/spec.md",
+      "sha256": "sha256:2b42b0c7276c1f0db475abf2cfdbb8a3c4c8a703a2a828628116f11a9fa0c57f"
+    },
+    {
+      "bytes": 1849,
+      "path": "conductor/archive/t05-longitudinal-image-and-svg-quantification/plan.md",
+      "sha256": "sha256:b1a289cbd4b3345e4aa312126f0461162a397ec9ed2e3c3cd8eb0bb9267dd8cc"
+    },
+    {
+      "bytes": 2310,
+      "path": "conductor/archive/t05-longitudinal-image-and-svg-quantification/metadata.json",
+      "sha256": "sha256:e4bd0e40b6730c3ebad7a7ed9b9ce19252897ad202c4ea889eaf1be70d850089"
+    },
+    {
+      "bytes": 542,
+      "path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/index.md",
+      "sha256": "sha256:6dc28f0284ebe8bef9f821f8391d7ef708b9efb42b8b655d848bc374d7b3c030"
+    },
+    {
+      "bytes": 2098,
+      "path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/spec.md",
+      "sha256": "sha256:40fee1592a93b79799ea1f1d68951cce239a26c3d89dfafd5f2c5a7b735673d9"
+    },
+    {
+      "bytes": 2868,
+      "path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/plan.md",
+      "sha256": "sha256:6efc3e5cdfd43595711c5a243ab3fc2d6d06eaa9c7b7eabfeb600399381a8359"
+    },
+    {
+      "bytes": 2495,
+      "path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/metadata.json",
+      "sha256": "sha256:0b7152414437e6105b903caa8dc45c6ba2056b401672de50e03435a858e901c7"
+    },
+    {
+      "bytes": 978,
+      "path": "conductor/archive/t11-hugging-face-execution-and-publication/index.md",
+      "sha256": "sha256:17316e24a8685c8c1b87c1289768d5072b23f216ccb6c9fda266f118c2c9a375"
+    },
+    {
+      "bytes": 1890,
+      "path": "conductor/archive/t11-hugging-face-execution-and-publication/spec.md",
+      "sha256": "sha256:38c03bd07eabe8046f72d623d107b6e7c1ed6cf4418b6913471f5667dd731007"
+    },
+    {
+      "bytes": 1902,
+      "path": "conductor/archive/t11-hugging-face-execution-and-publication/plan.md",
+      "sha256": "sha256:3d6512f7f7ff41501da5cd1f890445cf13e8ab9a73a1a069a867e0b1101b6930"
+    },
+    {
+      "bytes": 3158,
+      "path": "conductor/archive/t11-hugging-face-execution-and-publication/metadata.json",
+      "sha256": "sha256:8fe03becfad78b8488510bcd01847772e06d7252c52dec7f4a54abcc5be1b831"
+    },
+    {
+      "bytes": 536,
+      "path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/index.md",
+      "sha256": "sha256:203844988c415c3850cff5a3bbfada2719db9a05fc2a919e67f587e389a39f29"
+    },
+    {
+      "bytes": 2159,
+      "path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/spec.md",
+      "sha256": "sha256:dd4a0a1cfdea6dedc32e8a048124b01b097a16eb98cdf16404a310ab1c7aa4cd"
+    },
+    {
+      "bytes": 3099,
+      "path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/plan.md",
+      "sha256": "sha256:fc0e44fb26ccfed82bbceda3ed0a383dff776af392a1f30d5ccb6e4b57f0b25b"
+    },
+    {
+      "bytes": 3416,
+      "path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/metadata.json",
+      "sha256": "sha256:052ccb63ce53eb7ccb6fe47ed9887e17d48c3c05df6b491e78a56ad970653a39"
+    },
+    {
+      "bytes": 951,
+      "path": "conductor/archive/t18-accessibility-and-human-in-the-loop-creation/index.md",
+      "sha256": "sha256:d46e6aa892be1e3a9c0325ccd14c0033d471d445ad6c93b0352f38084e08ea24"
+    },
+    {
+      "bytes": 1871,
+      "path": "conductor/archive/t18-accessibility-and-human-in-the-loop-creation/spec.md",
+      "sha256": "sha256:6e12ebe2de0adf1ee658996ea42b298d425de09ea41faedc7986b2f45b5fdc90"
+    },
+    {
+      "bytes": 1877,
+      "path": "conductor/archive/t18-accessibility-and-human-in-the-loop-creation/plan.md",
+      "sha256": "sha256:3385c0cf20d884ff931418b45bdce8d75a42991ab06183f8f66be01267d98c45"
+    },
+    {
+      "bytes": 2613,
+      "path": "conductor/archive/t18-accessibility-and-human-in-the-loop-creation/metadata.json",
+      "sha256": "sha256:b7fb4bf45df2e1eab29c5bc7398628c62243bb8d235558af05d05f950a77abe7"
+    },
+    {
+      "bytes": 529,
+      "path": "conductor/tracks/t27-participant-and-accessibility-acceptance/index.md",
+      "sha256": "sha256:1104a463bbc4fb6f562d17524e4792be42f932f7f3d3b9b209644fc6ed519abe"
+    },
+    {
+      "bytes": 2148,
+      "path": "conductor/tracks/t27-participant-and-accessibility-acceptance/spec.md",
+      "sha256": "sha256:45f39b1ff0cca4d7c6d8c1ac84fc2bf0f74c4cd5125284e9e8e5291f9a91d227"
+    },
+    {
+      "bytes": 2456,
+      "path": "conductor/tracks/t27-participant-and-accessibility-acceptance/plan.md",
+      "sha256": "sha256:9ecc8b71452b99a17596bb1515bbae5585b560b15529ad9f5b6f5be4c49559b9"
+    },
+    {
+      "bytes": 2853,
+      "path": "conductor/tracks/t27-participant-and-accessibility-acceptance/metadata.json",
+      "sha256": "sha256:e2318aa3fd745bd8922c4ead2088b987b262f846755f614fb1ff5c3ac428b1be"
+    }
+  ],
+  "finding": {
+    "finding": "Current README still advertised the old115-item graph after the migration created145 parent/phase/blocker items.",
+    "fix": "Updated README to145 items, described nested packages separately, and stated that archived engineering scopes retain active acceptance successors.",
+    "id": "ARCHIVE-REVIEW-A-1",
+    "status": "fixed and independently verified"
+  },
+  "mapping": [
+    {
+      "conditional_spec_task_count": 4,
+      "inherited_sources": [
+        {
+          "original_path": "conductor/tracks/t02-benchmark-constitution-schemas-and-provenance/spec.md",
+          "retained_path": "conductor/tracks/t22-contract-operational-acceptance/inherited-spec.md",
+          "sha256": "sha256:92d739adfc26fa625445f2f72719e513a04860bf88e59faf0056999ff05e4da5"
+        },
+        {
+          "original_path": "conductor/tracks/t02-benchmark-constitution-schemas-and-provenance/plan.md",
+          "retained_path": "conductor/tracks/t22-contract-operational-acceptance/inherited-plan.md",
+          "sha256": "sha256:916bb960ccb322b1260854be8cfa0460fd07bbd41a10dece7ee54f7c839f7e75"
+        },
+        {
+          "original_path": "conductor/tracks/t02-benchmark-constitution-schemas-and-provenance/metadata.json",
+          "retained_path": "conductor/tracks/t22-contract-operational-acceptance/inherited-metadata.json",
+          "sha256": "sha256:e56c071635e896773e75f434c45122fe8d9e9d25a111a1401efae8082844d03d"
+        }
+      ],
+      "original_track": "T02",
+      "package_transfers": [],
+      "pending_plan_task_count": 2,
+      "successor": "T22"
+    },
+    {
+      "conditional_spec_task_count": 0,
+      "inherited_sources": [
+        {
+          "original_path": "conductor/tracks/t03-animal-mobile-object-and-interface-ontologies/spec.md",
+          "retained_path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/inherited-spec.md",
+          "sha256": "sha256:24e738cadb159d5fb9563152345da192c84a20820ad533c55fff309b34d0fbd6"
+        },
+        {
+          "original_path": "conductor/tracks/t03-animal-mobile-object-and-interface-ontologies/plan.md",
+          "retained_path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/inherited-plan.md",
+          "sha256": "sha256:9d36e8c340767fa3357378bea66a70dcfbe81e71308c0e909c88927e3e460e39"
+        },
+        {
+          "original_path": "conductor/tracks/t03-animal-mobile-object-and-interface-ontologies/metadata.json",
+          "retained_path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/inherited-metadata.json",
+          "sha256": "sha256:fc01c840b128995cf5b1b20de56976f4a518c97e3a070d880093dbeec01e7dba"
+        }
+      ],
+      "original_track": "T03",
+      "package_transfers": [],
+      "pending_plan_task_count": 5,
+      "successor": "T23"
+    },
+    {
+      "conditional_spec_task_count": 0,
+      "inherited_sources": [
+        {
+          "original_path": "conductor/tracks/t04-simon-corpus-nlp-ner-and-idea-coverage/spec.md",
+          "retained_path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/inherited-spec.md",
+          "sha256": "sha256:6fea4f260c2ec40a28f57fbfb056edc7f1c1b59d81b7db17bb1c2263db82bf24"
+        },
+        {
+          "original_path": "conductor/tracks/t04-simon-corpus-nlp-ner-and-idea-coverage/plan.md",
+          "retained_path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/inherited-plan.md",
+          "sha256": "sha256:23a84919f1780b9e7b0ceeb2c22d2706787ffaeb66c0f2ac66f88875fcef86b6"
+        },
+        {
+          "original_path": "conductor/tracks/t04-simon-corpus-nlp-ner-and-idea-coverage/metadata.json",
+          "retained_path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/inherited-metadata.json",
+          "sha256": "sha256:7aa06eade3774738f067506ec04a0917455dc6d3b9501d85fccacffe92b3eda7"
+        },
+        {
+          "original_path": "docs/simon-corpus-method.md",
+          "retained_path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/inherited-corpus-method.md",
+          "sha256": "sha256:859d1284b66944e02d8c468bd8aceef9339768e64457075d851390bd9ceb461d",
+          "source_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9"
+        }
+      ],
+      "original_track": "T04",
+      "package_transfers": [],
+      "pending_plan_task_count": 1,
+      "successor": "T24"
+    },
+    {
+      "conditional_spec_task_count": 0,
+      "inherited_sources": [
+        {
+          "original_path": "conductor/tracks/t05-longitudinal-image-and-svg-quantification/spec.md",
+          "retained_path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/inherited-spec.md",
+          "sha256": "sha256:f30cf7b4d76aafea557332fa1d5d9df9099f4ae9526806a36c20606e46aa264b"
+        },
+        {
+          "original_path": "conductor/tracks/t05-longitudinal-image-and-svg-quantification/plan.md",
+          "retained_path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/inherited-plan.md",
+          "sha256": "sha256:84d8542bff3cc68d58567a8f0a26f38e11b836d8e7e60eb41647ac3a3a9bb3ab"
+        },
+        {
+          "original_path": "conductor/tracks/t05-longitudinal-image-and-svg-quantification/metadata.json",
+          "retained_path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/inherited-metadata.json",
+          "sha256": "sha256:9b342a3a7def8d0429e4180aa2254feb2e20c22f13a04fec5b6d9c4b0f9fd6af"
+        }
+      ],
+      "original_track": "T05",
+      "package_transfers": [],
+      "pending_plan_task_count": 2,
+      "successor": "T25"
+    },
+    {
+      "conditional_spec_task_count": 0,
+      "inherited_sources": [
+        {
+          "original_path": "conductor/tracks/t11-hugging-face-execution-and-publication/spec.md",
+          "retained_path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/inherited-spec.md",
+          "sha256": "sha256:6dbee40ca7e8dee616187cdc565e0ced1db60b1620963b29b89e7dba5cc97b23"
+        },
+        {
+          "original_path": "conductor/tracks/t11-hugging-face-execution-and-publication/plan.md",
+          "retained_path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/inherited-plan.md",
+          "sha256": "sha256:cc2688dc4432ee5194991aee0b068ce86494b4b36bd5ae566085fd5b240e1b9e"
+        },
+        {
+          "original_path": "conductor/tracks/t11-hugging-face-execution-and-publication/metadata.json",
+          "retained_path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/inherited-metadata.json",
+          "sha256": "sha256:2729bb75675389f06896af56862263ddfc288d5cefe4407226f86d9f88ecaf0e"
+        }
+      ],
+      "original_track": "T11",
+      "package_transfers": [
+        {
+          "new": "T26-P2-W02",
+          "old": "T11-P2-W02",
+          "original_issue": 76
+        },
+        {
+          "new": "T26-P3-W01",
+          "old": "T11-P3-W01",
+          "original_issue": 172
+        }
+      ],
+      "pending_plan_task_count": 7,
+      "successor": "T26"
+    },
+    {
+      "conditional_spec_task_count": 0,
+      "inherited_sources": [
+        {
+          "original_path": "conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/spec.md",
+          "retained_path": "conductor/tracks/t27-participant-and-accessibility-acceptance/inherited-spec.md",
+          "sha256": "sha256:26a4b7bc7980c7f037141e3cd5dd4ac71314292b5f94c0d8014cc944c11d1f7d"
+        },
+        {
+          "original_path": "conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/plan.md",
+          "retained_path": "conductor/tracks/t27-participant-and-accessibility-acceptance/inherited-plan.md",
+          "sha256": "sha256:fc413ae486989fb334ca8a6784030a4c69d8eae73ef6beb9286417f7e7967237"
+        },
+        {
+          "original_path": "conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/metadata.json",
+          "retained_path": "conductor/tracks/t27-participant-and-accessibility-acceptance/inherited-metadata.json",
+          "sha256": "sha256:0c6d4fe7a04a218b59890e0195bade078d7ecd6445cf4e4227967b20e9012ef2"
+        }
+      ],
+      "original_track": "T18",
+      "package_transfers": [
+        {
+          "new": "T27-P3-W01",
+          "old": "T18-P3-W01",
+          "original_issue": 173
+        }
+      ],
+      "pending_plan_task_count": 5,
+      "successor": "T27"
+    }
+  ],
+  "receiving_and_remote_limits": [
+    "This receipt records the local reviewed state before final full harness and protected receiving checks; those gates are not claimed here.",
+    "Successor remote issue IDs were unassigned at this review. Parent /root owns subsequent GitHub issue creation and the original-issue closure order; no remote mutation was performed by this reviewer.",
+    "Later assigned remote issue IDs and evidence-backed receiving-status fields may change the bound transfer/manifest hashes. Those later changes need their own integration receipt and must leave inherited hashes, tasks, package criteria and release-blocker semantics fixed.",
+    "Archived P0-P3 completion is explicitly scoped to the approved bounded engineering handoff. The linked successors preserve incomplete original acceptance and do not imply scientific validation, production release, paid-plan authority or participant approval."
+  ],
+  "review_id": "archive-transfer-independent-review-a-2026-12-15",
+  "reviewed_at_utc": "2026-12-15T10:05:39Z",
+  "reviewer": {
+    "agent_identity": "/root/remaining_t04_t05",
+    "authorship_conflict": false,
+    "human_reviewer": false,
+    "implementation_agent": "/root/remaining_t11_t18",
+    "independence_scope": "Reviewer did not implement the archive migration, work graph or generated views. Reviewer authored unrelated T04 corpus changes and earlier independent handoff-proposal review.",
+    "type": "separate agent in the same orchestration session"
+  },
+  "schema_version": "pelicanbench.independent-engineering-review.v1",
+  "scope_approval_basis": "Parent /root relayed the owner's explicit approval; the retained decision binds the exact reviewed proposal and its hash. This review verifies the applied local transfer, not a new authority or completed operational/scientific acceptance.",
+  "unresolved_concrete_findings": [],
+  "validation": [
+    {
+      "command": ".venv/bin/python -m pytest -q tests/contract/test_acceptance_transfers.py tests/test_workgraph_release.py tests/test_validation_cli.py tests/integration/test_issue_workgraph_sync.py",
+      "duration_seconds": 1.84,
+      "exit_code": 0,
+      "kind": "reviewer-executed targeted graph and validation suite",
+      "result": "19 passed"
+    },
+    {
+      "command": ".venv/bin/python scripts/validate_repo.py",
+      "exit_code": 0,
+      "kind": "reviewer-executed repository validator",
+      "result": "Repository contract valid."
+    },
+    {
+      "command": ".venv/bin/python scripts/generate_conductor_docs.py --check",
+      "exit_code": 0,
+      "kind": "reviewer-executed generated-view check",
+      "result": "Conductor registry and status views are current."
+    },
+    {
+      "kind": "independent baseline comparison",
+      "method": "Read actual base commit bytes with git show; compare every retained original byte, all proposal task strings, complete old/new package objects excluding only ID/track/backlink fields, and every blocker field except the exact expected successor edge additions. Compare the archive rejection branch AST against the base and resolve all147 current archive/successor markdown links."
+    }
+  ]
+}

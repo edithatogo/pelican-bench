@@ -239,7 +239,8 @@
       "linked_tracks": [
         "T07",
         "T09",
-        "T18"
+        "T18",
+        "T27"
       ],
       "status": "partial",
       "summary": "Establish how automatic visual scores relate to blinded human recognition and preference judgements.",
@@ -317,7 +318,8 @@
         "T10",
         "T11",
         "T12",
-        "T20"
+        "T20",
+        "T26"
       ],
       "status": "partial",
       "summary": "Run CI, attestations and a clean-clone reproduction from the published GitHub and Hugging Face artifacts.",
@@ -395,7 +397,10 @@
         "T04",
         "T05",
         "T18",
-        "T19"
+        "T19",
+        "T24",
+        "T25",
+        "T27"
       ],
       "status": "complete",
       "summary": "Resolve third-party corpus permissions and document governance before distributing historical artifacts or recruiting participants.",

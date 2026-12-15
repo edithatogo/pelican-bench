@@ -34,8 +34,11 @@ remote data fetches, rendering calls or study submissions.
 
 The publisher selects dataset/explorer explicitly, validates the static asset and
 SDK contract, and audits the actual locked Hub client closure before authentication.
-OpenEnv compute publication still fails preflight pending image qualification,
-eligible provider runtime and actual endpoint verification. The separate Gradio
+The pinned OpenEnv image and its default-server replay have passed the actual
+hosted qualification recorded in
+`benchmark/evidence/track-completion-2026-12-15/t11-openenv-hosted-9d68ddf-receipt.json`.
+Compute publication still fails preflight pending eligible provider runtime and
+actual endpoint verification. The separate Gradio
 human-study reference remains unpublished and unqualified. The optional OpenEnv
 leaf has its own dependency lock, runtime compatibility guard and qualification
 workflow; none is added to the core runner or static explorer dependency closure.
@@ -81,7 +84,9 @@ connector and every exported file was read back at its immutable Hub revision:
 - [Development dataset](https://huggingface.co/datasets/edithatogo/pelican-bench):
   eight files at `bae6bd8cbb1f87894e4e17860f5c8109c672fbb7`.
 - [Static explorer](https://huggingface.co/spaces/edithatogo/pelican-bench-explorer):
-  five files at `29ee79665330ca4c96755f9592d8213d7cd1d6ab`.
+  five files initially at `29ee79665330ca4c96755f9592d8213d7cd1d6ab`, superseded by
+  the repaired source `f86eec47` at immutable Hub revision
+  `38870c9bbbc083b9d4fe5641b5e7ec88b603ba23`.
   Its [live static application](https://edithatogo-pelican-bench-explorer.static.hf.space/index.html)
   is RUNNING and returned HTTP 200; served JavaScript and CSS match the source.
   Hugging Face adds platform metadata/bootstrap content to the served HTML.

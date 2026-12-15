@@ -1,0 +1,64 @@
+{
+  "acceptance_transfer": "conductor/acceptance-transfers.json",
+  "blocker": "Conduct actual participant co-design and native assistive-technology evaluation; qualify the production consent/collection/runtime/store and participant-facing accessibility statement before recruitment; execute the governed human-in-the-loop study and its independent review. Keyboard, small-screen and synthetic browser checks remain E2 engineering evidence.",
+  "created_at": "2026-12-15T10:02:13Z",
+  "engineering_predecessor": {
+    "path": "conductor/archive/t18-accessibility-and-human-in-the-loop-creation",
+    "track_id": "T18"
+  },
+  "evidence": [
+    "docs/accessibility-protocol.md",
+    "src/pelicanbench/human_eval.py",
+    "tests/test_human_eval_exchange.py",
+    "docs/human-evaluation-protocol.md",
+    "src/pelicanbench/human_reference.py",
+    "hf/human-calibration/reference_v2.py",
+    "tests/unit/test_human_reference.py",
+    "scripts/check_human_reference_browser.py",
+    "benchmark/evidence/track-completion-2026-12-15/t18-reference-browser-check.json",
+    "docs/human-interface-review-2026-12-15.md",
+    "src/pelicanbench/optional_runtime.py",
+    "hf/human-calibration/reference-v2-runtime",
+    "hf/human-calibration/requirements-reference-v2.txt",
+    "tests/unit/test_human_reference_runtime.py",
+    "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-qualification.json",
+    "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-audit.json",
+    "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-browser-check.json",
+    "docs/requested-tracks-review-2026-12-15.md",
+    "benchmark/evidence/requested-track-review-2026-12-15/review.json",
+    "hf/human-calibration/collection-v2",
+    "docs/human-collection-http-v2.md",
+    "benchmark/evidence/human-http-v2-2026-12-15/browser-replay.json",
+    "benchmark/evidence/requested-track-followup-2026-12-15/t11-t18-http-independent-review.json",
+    "benchmark/evidence/requested-track-followup-2026-12-15/archive-handoff-steward-decision.json",
+    "conductor/acceptance-transfers.json"
+  ],
+  "evidence_definition": "fixture-verified",
+  "evidence_level": "E2",
+  "github": {
+    "parent_issue": 244,
+    "phase_issues": {
+      "P0": 239,
+      "P1": 240,
+      "P2": 241,
+      "P3": 243
+    },
+    "work_package_issues": {
+      "T27-P3-W01": 242
+    }
+  },
+  "phase_basis": "Original phase states retained as inherited engineering evidence; unfinished operational and scientific acceptance remains active.",
+  "phase_status": {
+    "P0": "complete",
+    "P1": "complete",
+    "P2": "complete",
+    "P3": "partial"
+  },
+  "score_compatibility": "none-until-normative-release",
+  "slug": "t27-participant-and-accessibility-acceptance",
+  "status": "in_progress",
+  "title": "Participant and accessibility acceptance",
+  "track_id": "T27",
+  "type": "programme",
+  "updated_at": "2026-12-15T10:02:13Z"
+}

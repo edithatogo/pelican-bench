@@ -1,0 +1,69 @@
+{
+  "acceptance_successor": {
+    "path": "conductor/tracks/t22-contract-operational-acceptance",
+    "track_id": "T22"
+  },
+  "acceptance_transfer": "conductor/acceptance-transfers.json",
+  "archive_scope": "steward-approved bounded engineering scope only",
+  "blocker": "Unchanged acceptance remains active in T22; engineering archival does not complete scientific or production gates.",
+  "created_at": "2026-08-01T00:00:00Z",
+  "evidence": [
+    "src/pelicanbench/models.py",
+    "benchmark/schemas",
+    "src/pelicanbench/manifest.py",
+    "src/pelicanbench/release_manifest.py",
+    "scripts/generate_release_manifest.py",
+    "scripts/generate_sbom.py",
+    "tests/test_workgraph_release.py",
+    "src/pelicanbench/verification.py",
+    "src/pelicanbench/release_records.py",
+    "benchmark/schemas/repository-verification-receipt.schema.json",
+    "benchmark/schemas/release-package-receipt.schema.json",
+    "tests/test_ecosystem_publication_verification.py",
+    "tests/test_release_packaging.py",
+    "benchmark/evidence/snapshots/contract-operations.json",
+    "docs/contract-operations-runbook.md",
+    "tests/contract/test_contract_operations.py",
+    "scripts/rehearse_contract_recovery.py",
+    "tests/contract/test_tagged_contract_recovery.py",
+    "benchmark/evidence/completion-2026-12-15/t02-tagged-source-recovery.json",
+    "docs/requested-tracks-review-2026-12-15.md",
+    "benchmark/evidence/requested-track-review-2026-12-15/review.json",
+    ".github/workflows/tagged-contract-recovery.yml",
+    "scripts/compare_contract_recovery.py",
+    "docs/t02-hosted-recovery.md",
+    "benchmark/evidence/requested-track-followup-2026-12-15/t02-t03-local-verification.json",
+    "benchmark/evidence/requested-track-followup-2026-12-15/archive-handoff-steward-decision.json",
+    "conductor/acceptance-transfers.json"
+  ],
+  "evidence_definition": "fixture-verified",
+  "evidence_level": "E2",
+  "github": {
+    "parent_issue": 18,
+    "phase_issues": {
+      "P0": 14,
+      "P1": 15,
+      "P2": 16,
+      "P3": 17
+    }
+  },
+  "phase_status": {
+    "P0": "complete",
+    "P1": "complete",
+    "P2": "complete",
+    "P3": "complete"
+  },
+  "receiving_evidence": {
+    "pr": 245,
+    "receipt": "benchmark/evidence/requested-track-followup-2026-12-15/protected-receiving-verification.json",
+    "revision": "975abbc221e7b29b3e9617d594a30fef1d432f45"
+  },
+  "receiving_verification": "passed-for-implementation-revision",
+  "score_compatibility": "none-until-normative-release",
+  "slug": "t02-benchmark-constitution-schemas-and-provenance",
+  "status": "complete",
+  "title": "Benchmark constitution, schemas and provenance \u2014 engineering scope",
+  "track_id": "T02",
+  "type": "programme",
+  "updated_at": "2026-12-15T10:40:19Z"
+}

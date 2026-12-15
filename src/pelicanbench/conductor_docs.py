@@ -42,6 +42,18 @@ def _summary(track_directory: Path) -> str:
     return text.split(marker, 1)[1].split("\n\n", 1)[0].strip()
 
 
+def _acceptance_link(metadata: dict[str, Any]) -> str:
+    successor = metadata.get("acceptance_successor")
+    if isinstance(successor, dict):
+        path = str(successor["path"]).removeprefix("conductor/")
+        return f"Active acceptance: [{successor['track_id']}]({path}/plan.md)."
+    predecessor = metadata.get("engineering_predecessor")
+    if isinstance(predecessor, dict):
+        path = str(predecessor["path"]).removeprefix("conductor/")
+        return f"Engineering predecessor: [{predecessor['track_id']}]({path}/index.md)."
+    return ""
+
+
 def render_track_registry(project: str | Path) -> str:
     root = Path(project)
     tracks = _tracks(root)
@@ -56,6 +68,9 @@ def render_track_registry(project: str | Path) -> str:
             "evidence-based; a parent track remains open until P3 is complete."
         ),
         "",
+        "Archived engineering scopes retain linked active acceptance tracks; their closure "
+        "does not complete the original scientific, operational or production requirements.",
+        "",
     ]
     for directory, item in tracks:
         track_id = str(item["track_id"])
@@ -69,6 +84,7 @@ def render_track_registry(project: str | Path) -> str:
         lines.append(
             f"- [{checkbox}] **{track_id}: {title}** — [{summary}]({relative}/index.md) "
             f"`{item.get('evidence_level', 'E0')}`; {phases}."
+            + (f" {_acceptance_link(item)}" if _acceptance_link(item) else "")
         )
     lines.extend(
         [
@@ -121,6 +137,8 @@ def render_status(project: str | Path) -> str:
     for _, item in tracks:
         phase_status = item["phase_status"]
         constraint = str(item.get("blocker") or "No declared cross-phase constraint.")
+        if link := _acceptance_link(item):
+            constraint += f" {link}"
         lines.append(
             f"| {item['track_id']} | {item['title']} | "
             f"{phase_status['P0']} | {phase_status['P1']} | {phase_status['P2']} | "

@@ -310,12 +310,12 @@ def _validate_task_files(project: Path) -> list[ValidationFinding]:
 def _validate_track_graph(project: Path) -> list[ValidationFinding]:
     findings: list[ValidationFinding] = []
     metadata_paths = track_metadata_paths(project)
-    if len(metadata_paths) != 22:
+    if len(metadata_paths) != 28:
         findings.append(
             ValidationFinding(
                 "error",
                 "track-metadata-count",
-                f"expected 22 track metadata files, found {len(metadata_paths)}",
+                f"expected 28 track metadata files, found {len(metadata_paths)}",
                 "conductor",
             )
         )
@@ -378,22 +378,22 @@ def _validate_track_graph(project: Path) -> list[ValidationFinding]:
     if manifest_path.exists():
         manifest = _load_object(manifest_path)
         tracks = manifest.get("tracks", [])
-        if len(tracks) != 22:
+        if len(tracks) != 28:
             findings.append(
                 ValidationFinding(
                     "error",
                     "track-count",
-                    f"expected 22 tracks, found {len(tracks)}",
+                    f"expected 28 tracks, found {len(tracks)}",
                     _relative(project, manifest_path),
                 )
             )
         phase_count = sum(len(track.get("phases", [])) for track in tracks)
-        if phase_count != 88:
+        if phase_count != 112:
             findings.append(
                 ValidationFinding(
                     "error",
                     "phase-count",
-                    f"expected 88 phases, found {phase_count}",
+                    f"expected 112 phases, found {phase_count}",
                     _relative(project, manifest_path),
                 )
             )

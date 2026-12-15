@@ -1,0 +1,99 @@
+{
+  "author_of_reviewed_repair": "/root/remaining_t02_t03",
+  "base_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+  "independence": "The reviewer did not author this receiving repair, but authored the earlier T04 identity implementation. This is independent review of the compatibility repair, not an independent authorship claim for the earlier algorithm.",
+  "limits": [
+    "Local executions used Python 3.12.16 after the temporary Python 3.14 environment was lost. Hosted supported-runtime results remain separate receiving evidence.",
+    "No protocol lock, frozen fixture or historical receipt was amended by this review."
+  ],
+  "method": "Read the repair source, targeted tests and author receipt. Load the original corpus.py bytes from the exact base commit as a temporary package module at fixed SOURCE_DATE_EPOCH=1735689600; compare every output field for all three unchanged fixtures. Execute the new entrypoint in actual subprocesses for current and legacy output and invalid versions on empty and two-row inputs. Compare frozen cli.py bytes directly against git show of the base.",
+  "observed_checks": {
+    "baseline_fixture_matches_default_and_explicit_legacy": 3,
+    "frozen_cli_equal_base": true,
+    "frozen_cli_sha256": "d0444e7c8525e370573bad0f67b15160801925a4c8eaa5b0cab3af784ca77030",
+    "limits": [
+      "Independent review of the later CLI repair; reviewer authored the original T04 identity implementation.",
+      "Local Python3.12 runtime checks; supported Python3.14 receiving remains separate."
+    ],
+    "module_cases": [
+      {
+        "distinct_annotation_ids": 2,
+        "exit_code": 0,
+        "pipeline_versions": [
+          "0.2.0"
+        ],
+        "rows": 2,
+        "version": "default"
+      },
+      {
+        "distinct_annotation_ids": 1,
+        "exit_code": 0,
+        "pipeline_versions": [
+          "0.1.0"
+        ],
+        "rows": 2,
+        "version": "0.1.0"
+      },
+      {
+        "exit_code": 2,
+        "input_rows": 0,
+        "no_outputs_created": true,
+        "version": "0.3.0"
+      },
+      {
+        "exit_code": 2,
+        "input_rows": 2,
+        "no_outputs_created": true,
+        "version": "0.3.0"
+      }
+    ],
+    "passed": true,
+    "python": "3.12.16",
+    "reviewer": "/root/remaining_t04_t05"
+  },
+  "published_head": "975abbc221e7b29b3e9617d594a30fef1d432f45",
+  "result": "passed",
+  "review_date": "2026-12-15",
+  "reviewed_pr": 245,
+  "reviewer": "/root/remaining_t04_t05",
+  "schema_version": "1.0.0",
+  "scope": "The later corpus CLI receiving repair: frozen CLI bytes and behavior, separate versioned entrypoint, validation before empty input, and unchanged historical protocol evidence.",
+  "source_bindings": [
+    {
+      "bytes": 56460,
+      "path": "src/pelicanbench/cli.py",
+      "sha256": "sha256:d0444e7c8525e370573bad0f67b15160801925a4c8eaa5b0cab3af784ca77030"
+    },
+    {
+      "bytes": 6478,
+      "path": "src/pelicanbench/corpus.py",
+      "sha256": "sha256:b6409037c2805e861666f4c3ce91bc0d8cb8fffd70311b0fd3f834cf2f68d5e9"
+    },
+    {
+      "bytes": 1629,
+      "path": "src/pelicanbench/corpus_cli.py",
+      "sha256": "sha256:e2d0d6318dbb14a417ae41bd3f62d36498a4ea17a893fa7a5673d48d0f99a54c"
+    },
+    {
+      "bytes": 5757,
+      "path": "tests/edge/test_corpus_identity.py",
+      "sha256": "sha256:d5073652a9a72ceea5fccb79896589310fce2f5ccf4d2f733814de070756ffce"
+    },
+    {
+      "bytes": 3204,
+      "path": "tests/integration/test_corpus_identity_cli.py",
+      "sha256": "sha256:dd43f2df17117d902f8aa5af5714eb3674b7feedf6fb508d5dd5ce4922d615b4"
+    },
+    {
+      "bytes": 11161,
+      "path": "benchmark/protocol/v1-study-lock.json",
+      "sha256": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59"
+    },
+    {
+      "bytes": 6231,
+      "path": "benchmark/evidence/requested-track-followup-2026-12-15/t04-corpus-cli-receiving-fix.json",
+      "sha256": "sha256:67c2b8d2071eaf200f80d0f84b87512e8fb53dab1039fe4001166c439dae51f7"
+    }
+  ],
+  "unresolved_findings": []
+}

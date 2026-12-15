@@ -9,6 +9,9 @@ from typing import Any
 from .io import content_hash
 from .timeutil import utc_now_iso
 
+CORPUS_PIPELINE_VERSION = "0.2.0"
+LEGACY_CORPUS_PIPELINE_VERSION = "0.1.0"
+
 ENTITY_PATTERNS: dict[str, tuple[str, ...]] = {
     "ANIMAL": ("pelican", "flamingo", "heron", "stork", "bird"),
     "MOBILE_OBJECT": ("bicycle", "bike", "tuk-tuk", "scooter", "wheelchair"),
@@ -41,8 +44,42 @@ def _spans(text: str, term: str) -> list[tuple[int, int]]:
     ]
 
 
-def annotate_document(record: dict[str, Any]) -> dict[str, Any]:
+def _document_identity(record: dict[str, Any], text: str) -> dict[str, Any]:
+    source_id = record.get("source_id")
+    if not isinstance(source_id, str) or not source_id.strip():
+        raise ValueError("source_id must be a nonempty string")
+    record_id = record.get("record_id", "content:" + content_hash(text))
+    if not isinstance(record_id, str) or not record_id.strip():
+        raise ValueError("record_id must be a nonempty string when supplied")
+    return {
+        "source_id": source_id,
+        "record_id": record_id,
+        "text_hash": content_hash(text),
+        "identity_basis": "source-record-and-text" if "record_id" in record else "source-and-text",
+        "source_span": {"start": 0, "end": len(text)},
+        "pipeline_version": CORPUS_PIPELINE_VERSION,
+    }
+
+
+def annotate_document(
+    record: dict[str, Any], *, pipeline_version: str = LEGACY_CORPUS_PIPELINE_VERSION
+) -> dict[str, Any]:
+    """Propose a document-level idea with content-bound source identity.
+
+    Version 0.2.0 distinguishes documents and text revisions within a source. The
+    content-derived record fallback does not establish independent publication
+    identity. The API default remains 0.1.0 for the frozen benchmark CLI and
+    historical callers. Its source-only IDs can collide and must not identify
+    multi-document studies. The separate corpus CLI explicitly defaults to 0.2.0.
+    """
+    if pipeline_version not in {CORPUS_PIPELINE_VERSION, LEGACY_CORPUS_PIPELINE_VERSION}:
+        raise ValueError(f"unsupported corpus pipeline version {pipeline_version!r}")
+    if pipeline_version == CORPUS_PIPELINE_VERSION and not isinstance(record.get("text"), str):
+        raise ValueError("text must be a string")
     text = str(record["text"])
+    identity = (
+        _document_identity(record, text) if pipeline_version == CORPUS_PIPELINE_VERSION else None
+    )
     entities: list[dict[str, Any]] = []
     for label, terms in ENTITY_PATTERNS.items():
         for term in terms:
@@ -58,7 +95,7 @@ def annotate_document(record: dict[str, Any]) -> dict[str, Any]:
         "relations": relations,
     }
     idea_id = "idea:" + content_hash(payload)[7:19]
-    return {
+    annotation = {
         "annotation_id": f"ann:{record['source_id']}",
         "source_id": record["source_id"],
         "idea_id": idea_id,
@@ -70,9 +107,28 @@ def annotate_document(record: dict[str, Any]) -> dict[str, Any]:
         "requirement_links": [],
         "confidence": 0.55,
         "review_status": "machine-proposed",
-        "pipeline_version": "0.1.0",
+        "pipeline_version": LEGACY_CORPUS_PIPELINE_VERSION,
         "created_at": utc_now_iso(),
     }
+    if identity is not None:
+        annotation["legacy_ids"] = {
+            "pipeline_version": LEGACY_CORPUS_PIPELINE_VERSION,
+            "annotation_id": annotation["annotation_id"],
+            "idea_id": annotation["idea_id"],
+        }
+        annotation.update(identity)
+        annotation["annotation_id"] = "ann:" + content_hash(identity)[7:]
+        annotation["idea_id"] = (
+            "idea:"
+            + content_hash(
+                {
+                    "annotation_id": annotation["annotation_id"],
+                    "categories": categories,
+                    "relations": relations,
+                }
+            )[7:]
+        )
+    return annotation
 
 
 def corpus_summary(annotations: list[dict[str, Any]]) -> dict[str, Any]:

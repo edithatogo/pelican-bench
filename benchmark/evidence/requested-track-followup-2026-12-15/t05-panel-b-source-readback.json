@@ -1,0 +1,104 @@
+{
+  "artifact_identity_checks": [
+    {
+      "artifact_id": "bbinwang-pelican-bicycle:LICENSE",
+      "current_pinned_revision_same_bytes": true,
+      "git_blob": "9c7cb5074fc8325b20e3f46c63c42b2bf896c0bf",
+      "immutable_revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+      "size_bytes": 1065
+    },
+    {
+      "artifact_id": "bbinwang-pelican-bicycle:README.md",
+      "current_pinned_revision_same_bytes": true,
+      "git_blob": "8eb324851a2addebfadc62729076a6270536f451",
+      "immutable_revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+      "size_bytes": 8183
+    },
+    {
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+      "current_pinned_revision_same_bytes": true,
+      "git_blob": "82d2109629218de6151665174c2846c0cbd414eb",
+      "immutable_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6",
+      "size_bytes": 2926
+    },
+    {
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+      "current_pinned_revision_same_bytes": true,
+      "git_blob": "c90b3b4afe4ace30bcc58b0c4ce7bd5511079d81",
+      "immutable_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6",
+      "size_bytes": 3120
+    },
+    {
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen3.6-27B-Q4KM.svg",
+      "current_pinned_revision_same_bytes": true,
+      "git_blob": "c69db6fa32fa5e3dda4152bc76c426fadfd3b221",
+      "immutable_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6",
+      "size_bytes": 7868
+    },
+    {
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+      "current_pinned_revision_same_bytes": true,
+      "git_blob": "c457d1a662d28ca3912ce982768cf8dd74cdccfd",
+      "immutable_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6",
+      "size_bytes": 7297
+    },
+    {
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen3.8-27B-UD-Q4_K_XL.svg",
+      "current_pinned_revision_same_bytes": true,
+      "git_blob": "e5fad6e4c117df0e430e07e19003ecef58f04d36",
+      "immutable_revision": "b14acbb2ebe9d9be5f0dec3d35d8f4ae6fcaa432",
+      "size_bytes": 16465
+    },
+    {
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen4-35B-A3B-NVFP4-KVFP8.svg",
+      "current_pinned_revision_same_bytes": true,
+      "git_blob": "c94f0da6b493c1e3dd2560cfde2b5491a8b06b9d",
+      "immutable_revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+      "size_bytes": 8183
+    }
+  ],
+  "completed_at": "2026-12-15T09:45:51Z",
+  "documents": [
+    {
+      "git_blob": "9c7cb5074fc8325b20e3f46c63c42b2bf896c0bf",
+      "kind": "license",
+      "sha256": "sha256:54736eadb1d9dc674796816bddd4911c1d54cac262ce8e1f1f03a41bc9a99eb8",
+      "size_bytes": 1065,
+      "summary": "MIT licence with notice preservation requirement.",
+      "url": "https://github.com/bbinwang/pelican-bicycle/blob/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/LICENSE"
+    },
+    {
+      "git_blob": "8eb324851a2addebfadc62729076a6270536f451",
+      "kind": "readme",
+      "sha256": "sha256:e9d95da113b6f29dc83f8caf09318428df33b726c04ccc03d7a665c85320df6b",
+      "size_bytes": 8183,
+      "summary": "Publisher expressly applies MIT to SVG artwork and configuration files; README itself remains link-only in this decision.",
+      "url": "https://github.com/bbinwang/pelican-bicycle/blob/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/README.md"
+    }
+  ],
+  "method": "Separate GitHub connector reads of original LICENSE and README at the immutable latest reviewed revision plus three complete immutable upstream tree inventories. No SVG bodies fetched.",
+  "reviewed_packet_sha256": "sha256:c06ecc22e4fe37884a82482f2592d3a9f546f6e03aece2785a730047fb696840",
+  "reviewer_agent_id": "/root/remaining_t02_t03",
+  "schema_version": "t05-panel-b-independent-source-readback-v1",
+  "started_at": "2026-12-15T09:44:48Z",
+  "svg_bodies_retrieved": false,
+  "svg_sha256_recheck_required_before_retention": true,
+  "svg_sha256_recomputed": false,
+  "upstream_references": [
+    {
+      "revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6",
+      "truncated": false,
+      "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/trees/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6?recursive=1"
+    },
+    {
+      "revision": "b14acbb2ebe9d9be5f0dec3d35d8f4ae6fcaa432",
+      "truncated": false,
+      "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/trees/b14acbb2ebe9d9be5f0dec3d35d8f4ae6fcaa432?recursive=1"
+    },
+    {
+      "revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+      "truncated": false,
+      "url": "https://api.github.com/repos/bbinwang/pelican-bicycle/git/trees/f57fa0b6587d4d7a4dbea95a06d850fb07200c61?recursive=1"
+    }
+  ]
+}

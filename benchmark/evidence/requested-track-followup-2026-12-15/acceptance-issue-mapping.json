@@ -1,0 +1,286 @@
+{
+  "after": {
+    ".github/issue-sync-state.json": "sha256:d7479f223515c385325be9052fa0e9484a0250a8ff7eefffded5b0f9c98ad2da",
+    ".github/issues/manifest.json": "sha256:4df2b705cefefac11f5edda07adc2b11ed975c3113cb29c819a0bc13af611881",
+    "conductor/acceptance-transfers.json": "sha256:f8c30960c5c133c0669fd20fae7890651590dc7e4f386cdf02ac589816fdfd88",
+    "conductor/tracks/t22-contract-operational-acceptance/metadata.json": "sha256:f9da556a47a2b2bbd43ebc85fb03a37a3c246ef30c853fed76f05ad7df8537df",
+    "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/metadata.json": "sha256:f343f8a7dedfed090c55ebf14e50ccaa7212238619585ae43a194426de77eb9c",
+    "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/metadata.json": "sha256:a118c0a7067498e034bca1006ec5ef1ff9c1f95d074b312781faf8f4ba7a9a11",
+    "conductor/tracks/t25-source-admission-and-temporal-acceptance/metadata.json": "sha256:070b4bcacd094f020f71f8d830eba0de503dd026d066cf162362e42d1506af37",
+    "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/metadata.json": "sha256:cce6a85b7fc7022a20e5908aa84c72a7776208819e9d1fab3e0bcef6d8ab9d68",
+    "conductor/tracks/t27-participant-and-accessibility-acceptance/metadata.json": "sha256:3b8af4d39f3dd24a0580dd52722225efc713b1984e8d1d110d047ca38b756d5e"
+  },
+  "before": {
+    ".github/issue-sync-state.json": null,
+    ".github/issues/manifest.json": "sha256:75fba866cb63677540147b216c0294832246b95f0689d8480656d508e0322979",
+    "conductor/acceptance-transfers.json": "sha256:e0009df727204a6880d426cdc7000b3653a2e6d413b28fa08f9dc2014670e32d",
+    "conductor/tracks/t22-contract-operational-acceptance/metadata.json": "sha256:8c7254188227f6d7823063bd47af5c756903712d93873ff24eb2bc6f4d62eee4",
+    "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/metadata.json": "sha256:f7a17fed6035ff1d9e8e2fc83778c0978d3937a37c004b1d20ce4aefec3b7b3f",
+    "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/metadata.json": "sha256:ddb066951594d26dde982a742bf439980e7c0cec0b9eca9dca0f918c2086f5ce",
+    "conductor/tracks/t25-source-admission-and-temporal-acceptance/metadata.json": "sha256:0b7152414437e6105b903caa8dc45c6ba2056b401672de50e03435a858e901c7",
+    "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/metadata.json": "sha256:052ccb63ce53eb7ccb6fe47ed9887e17d48c3c05df6b491e78a56ad970653a39",
+    "conductor/tracks/t27-participant-and-accessibility-acceptance/metadata.json": "sha256:e2318aa3fd745bd8922c4ead2088b987b262f846755f614fb1ff5c3ac428b1be"
+  },
+  "connector_record_input_sha256": "sha256:986076df52c1124fd6cb2bf7972bc70336920449d6068243c5d461b90408e775",
+  "criteria_and_evidence_levels_changed": false,
+  "issues": [
+    {
+      "id": 7023608198,
+      "key": "T22/P0",
+      "number": 212,
+      "title": "[T22/P0] Contract: Contract operational acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/212"
+    },
+    {
+      "id": 7023610640,
+      "key": "T22/P1",
+      "number": 213,
+      "title": "[T22/P1] Prototype: Contract operational acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/213"
+    },
+    {
+      "id": 7023611179,
+      "key": "T22/P2",
+      "number": 214,
+      "title": "[T22/P2] Validated: Contract operational acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/214"
+    },
+    {
+      "id": 7023611566,
+      "key": "T22/P3",
+      "number": 215,
+      "title": "[T22/P3] Hardened: Contract operational acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/215"
+    },
+    {
+      "id": 7023611968,
+      "key": "T22",
+      "number": 216,
+      "title": "[T22] Contract operational acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/216"
+    },
+    {
+      "id": 7023612354,
+      "key": "T23/P0",
+      "number": 217,
+      "title": "[T23/P0] Contract: Ontology empirical and namespace acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/217"
+    },
+    {
+      "id": 7023612925,
+      "key": "T23/P1",
+      "number": 218,
+      "title": "[T23/P1] Prototype: Ontology empirical and namespace acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/218"
+    },
+    {
+      "id": 7023613411,
+      "key": "T23/P2",
+      "number": 219,
+      "title": "[T23/P2] Validated: Ontology empirical and namespace acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/219"
+    },
+    {
+      "id": 7023613812,
+      "key": "T23/P3",
+      "number": 220,
+      "title": "[T23/P3] Hardened: Ontology empirical and namespace acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/220"
+    },
+    {
+      "id": 7023614300,
+      "key": "T23",
+      "number": 221,
+      "title": "[T23] Ontology empirical and namespace acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/221"
+    },
+    {
+      "id": 7023614761,
+      "key": "T24/P0",
+      "number": 222,
+      "title": "[T24/P0] Contract: Commentary permission and empirical acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/222"
+    },
+    {
+      "id": 7023615235,
+      "key": "T24/P1",
+      "number": 223,
+      "title": "[T24/P1] Prototype: Commentary permission and empirical acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/223"
+    },
+    {
+      "id": 7023615633,
+      "key": "T24/P2",
+      "number": 224,
+      "title": "[T24/P2] Validated: Commentary permission and empirical acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/224"
+    },
+    {
+      "id": 7023616097,
+      "key": "T24/P3",
+      "number": 225,
+      "title": "[T24/P3] Hardened: Commentary permission and empirical acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/225"
+    },
+    {
+      "id": 7023616525,
+      "key": "T24",
+      "number": 226,
+      "title": "[T24] Commentary permission and empirical acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/226"
+    },
+    {
+      "id": 7023617020,
+      "key": "T25/P0",
+      "number": 227,
+      "title": "[T25/P0] Contract: Source admission and temporal acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/227"
+    },
+    {
+      "id": 7023617455,
+      "key": "T25/P1",
+      "number": 228,
+      "title": "[T25/P1] Prototype: Source admission and temporal acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/228"
+    },
+    {
+      "id": 7023618012,
+      "key": "T25/P2",
+      "number": 229,
+      "title": "[T25/P2] Validated: Source admission and temporal acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/229"
+    },
+    {
+      "id": 7023618464,
+      "key": "T25/P3",
+      "number": 230,
+      "title": "[T25/P3] Hardened: Source admission and temporal acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/230"
+    },
+    {
+      "id": 7023618902,
+      "key": "T25",
+      "number": 231,
+      "title": "[T25] Source admission and temporal acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/231"
+    },
+    {
+      "id": 7023619340,
+      "key": "T26/P0",
+      "number": 232,
+      "title": "[T26/P0] Contract: Hosted deployment and operational acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/232"
+    },
+    {
+      "id": 7023619741,
+      "key": "T26/P1",
+      "number": 233,
+      "title": "[T26/P1] Prototype: Hosted deployment and operational acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/233"
+    },
+    {
+      "id": 7023620157,
+      "key": "T26-P2-W02",
+      "number": 234,
+      "title": "[T26-P2-W02] Publish dataset, explorer and environment surfaces",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/234"
+    },
+    {
+      "id": 7023620624,
+      "key": "T26/P2",
+      "number": 235,
+      "title": "[T26/P2] Validated: Hosted deployment and operational acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/235"
+    },
+    {
+      "id": 7023621008,
+      "key": "T26-P3-W01",
+      "number": 236,
+      "title": "[T26-P3-W01] Deploy the public calibration Space and private response dataset",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/236"
+    },
+    {
+      "id": 7023621504,
+      "key": "T26/P3",
+      "number": 237,
+      "title": "[T26/P3] Hardened: Hosted deployment and operational acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/237"
+    },
+    {
+      "id": 7023621919,
+      "key": "T26",
+      "number": 238,
+      "title": "[T26] Hosted deployment and operational acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/238"
+    },
+    {
+      "id": 7023622350,
+      "key": "T27/P0",
+      "number": 239,
+      "title": "[T27/P0] Contract: Participant and accessibility acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/239"
+    },
+    {
+      "id": 7023622803,
+      "key": "T27/P1",
+      "number": 240,
+      "title": "[T27/P1] Prototype: Participant and accessibility acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/240"
+    },
+    {
+      "id": 7023623245,
+      "key": "T27/P2",
+      "number": 241,
+      "title": "[T27/P2] Validated: Participant and accessibility acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/241"
+    },
+    {
+      "id": 7023623587,
+      "key": "T27-P3-W01",
+      "number": 242,
+      "title": "[T27-P3-W01] Co-design and audit accessibility of the public study interface",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/242"
+    },
+    {
+      "id": 7023624028,
+      "key": "T27/P3",
+      "number": 243,
+      "title": "[T27/P3] Hardened: Participant and accessibility acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/243"
+    },
+    {
+      "id": 7023624487,
+      "key": "T27",
+      "number": 244,
+      "title": "[T27] Participant and accessibility acceptance",
+      "url": "https://github.com/edithatogo/pelican-bench/issues/244"
+    }
+  ],
+  "operation": "persist-connector-created-successor-issue-identities",
+  "prior_reviews": "Pre-numbering migration review receipts remain immutable; this receipt binds the numbering-only extension.",
+  "recorded_at": "2026-12-15T10:07:38.447451+00:00",
+  "remote_creation_verified_by_this_helper": false,
+  "remote_updates_performed_by_this_helper": false,
+  "repository": "edithatogo/pelican-bench",
+  "schema_version": "1.0.0",
+  "source_request_sha256": "sha256:7135d903fb65c2ce7afaaea7bed32268dbbb9ace97a635e3152a8eec02aaa40e",
+  "state_file_policy": ".github/issue-sync-state.json remains an ignored local runtime view. The manifest, successor metadata, acceptance-transfer mapping and this receipt preserve durable numbers in Git.",
+  "superseded_issue_closures": {
+    "172": {
+      "desired_reason": "not_planned",
+      "performed": false,
+      "replacement": 236
+    },
+    "173": {
+      "desired_reason": "not_planned",
+      "performed": false,
+      "replacement": 242
+    },
+    "76": {
+      "desired_reason": "not_planned",
+      "performed": false,
+      "replacement": 234
+    }
+  },
+  "work_packages_source_sha256_unchanged": "sha256:6edf55a52ca904b01128a96393c6dec0d4790940e35980e0a7f64dcaa9479d20"
+}

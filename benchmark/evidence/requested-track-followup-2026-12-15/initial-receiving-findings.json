@@ -1,0 +1,69 @@
+{
+  "schema_version": "pelicanbench.requested-track-receiving-corrections.v1",
+  "recorded_at": "2026-12-15T10:19:05Z",
+  "repository": "edithatogo/pelican-bench",
+  "pull_request": 245,
+  "source_head": "5bccb3d430fdd06511446d96f76d239de9e983e3",
+  "source_tree": "23f5bcbf78e7266c264d983ce4a878e1c6560c87",
+  "observed_failures": [
+    {
+      "job_id": 152442062603,
+      "run_id": 49515816625,
+      "name": "python (3.14)",
+      "tests_passed": 1987,
+      "tests_failed": 1,
+      "tests_skipped": 5,
+      "coverage_percent": 92.29,
+      "failure": "Frozen study protocol reported src/pelicanbench/cli.py byte mismatch.",
+      "correction": "Restore the exact frozen CLI and its legacy behavior. Expose versioned corpus annotation in a separate module. Do not change the protocol lock."
+    },
+    {
+      "job_id": 152442063053,
+      "run_id": 49515816455,
+      "name": "python-quality",
+      "tests_passed": 742,
+      "tests_failed": 1,
+      "tests_skipped": 2,
+      "failure": "Same protocol lock mismatch.",
+      "correction": "Same exact CLI restoration."
+    },
+    {
+      "job_id": 152442061918,
+      "run_id": 49515816420,
+      "name": "audit",
+      "failure": "New qualification assertions and local browser subprocess require explicit checks and scoped trust-boundary review.",
+      "correction": "Replace all 43 assertion predicates with explicit checks, preserve exact expressions, and document only the trusted local subprocess import/call. No global baseline or gate changes."
+    },
+    {
+      "review_url": "https://github.com/edithatogo/pelican-bench/pull/245#discussion_r4927618914",
+      "severity": "P2",
+      "failure": "A failed next-assignment media load could leave prior response fields active under the next assignment.",
+      "correction": "Clear active view and prior response/media state before loading; enable the next view only after its own media and empty fields are ready. Add a failed-media transition regression."
+    }
+  ],
+  "local_harness_attempts": [
+    {
+      "attempt": 1,
+      "status": "terminated",
+      "exit_code": 137,
+      "log": "benchmark/evidence/requested-track-followup-2026-12-15/local-harness-attempt-1.log"
+    },
+    {
+      "attempt": 2,
+      "status": "terminated",
+      "exit_code": 137,
+      "log": "benchmark/evidence/requested-track-followup-2026-12-15/local-harness-attempt-2.log"
+    },
+    {
+      "attempt": 3,
+      "status": "final-result-unavailable-after-workspace-disconnect",
+      "last_observed_progress_percent": 63,
+      "log_retained": false,
+      "counts_as_pass": false
+    }
+  ],
+  "gates_weakened": false,
+  "historical_receipts_rewritten": false,
+  "protocol_lock_rewritten": false,
+  "post_fix_qualification": "pending-new-head-hosted-checks"
+}

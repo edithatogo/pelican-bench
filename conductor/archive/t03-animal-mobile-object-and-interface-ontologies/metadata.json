@@ -1,0 +1,65 @@
+{
+  "acceptance_successor": {
+    "path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance",
+    "track_id": "T23"
+  },
+  "acceptance_transfer": "conductor/acceptance-transfers.json",
+  "archive_scope": "steward-approved bounded engineering scope only",
+  "blocker": "Unchanged acceptance remains active in T23; engineering archival does not complete scientific or production gates.",
+  "created_at": "2026-08-01T00:00:00Z",
+  "evidence": [
+    "benchmark/ontologies",
+    "src/pelicanbench/ontology.py",
+    "benchmark/ontologies/context.jsonld",
+    "benchmark/ontologies/shapes.ttl",
+    "benchmark/ontology-tests/competency-cases.json",
+    "benchmark/ontologies/interoperability-profile.json",
+    "src/pelicanbench/interoperability.py",
+    "docs/ontology-roadmap.md",
+    "tests/test_ecosystem_publication_verification.py",
+    "scripts/validate_ontology_shacl.py",
+    "tests/contract/test_ontology_shacl_runner.py",
+    "docs/code-only-delivery-20260831.md",
+    "tests/edge/test_ontology_boundaries.py",
+    "docs/ontology-operations-runbook.md",
+    "benchmark/evidence/completion-2026-12-15/t03-ontology-hardening-compatibility.json",
+    "docs/requested-tracks-review-2026-12-15.md",
+    "benchmark/evidence/requested-track-review-2026-12-15/review.json",
+    "scripts/prepare_ontology_registration.py",
+    "docs/namespace-registration",
+    "benchmark/evidence/requested-track-followup-2026-12-15/t03-namespace-preparation-local.json",
+    "benchmark/evidence/requested-track-followup-2026-12-15/t02-t03-local-verification.json",
+    "benchmark/evidence/requested-track-followup-2026-12-15/archive-handoff-steward-decision.json",
+    "conductor/acceptance-transfers.json"
+  ],
+  "evidence_definition": "fixture-verified",
+  "evidence_level": "E2",
+  "github": {
+    "parent_issue": 23,
+    "phase_issues": {
+      "P0": 19,
+      "P1": 20,
+      "P2": 21,
+      "P3": 22
+    }
+  },
+  "phase_status": {
+    "P0": "complete",
+    "P1": "complete",
+    "P2": "complete",
+    "P3": "complete"
+  },
+  "receiving_evidence": {
+    "pr": 245,
+    "receipt": "benchmark/evidence/requested-track-followup-2026-12-15/protected-receiving-verification.json",
+    "revision": "975abbc221e7b29b3e9617d594a30fef1d432f45"
+  },
+  "receiving_verification": "passed-for-implementation-revision",
+  "score_compatibility": "none-until-normative-release",
+  "slug": "t03-animal-mobile-object-and-interface-ontologies",
+  "status": "complete",
+  "title": "Animal, mobile-object and interface ontologies \u2014 engineering scope",
+  "track_id": "T03",
+  "type": "programme",
+  "updated_at": "2026-12-15T10:40:19Z"
+}

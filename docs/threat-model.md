@@ -30,7 +30,8 @@ attestations and public threats-to-validity reports.
 
 - Explicit Boolean public flags prevent string coercion from exposing sealed tasks.
 - Rights decisions govern actual record uses and nested content, not just known
-  source identifiers. Candidate MIT assets remain outside the accepted inventory.
+  source identifiers. The later exact-inventory admission below records the
+  separately approved six-SVG source scope.
 - Pairwise agreement uses canonical pair orientation and distinct raters; singleton
   observations cannot distort its chance marginals. Unreplicated reliability and
   non-finite or unordered trajectory inputs cannot manufacture valid estimates.
@@ -61,3 +62,30 @@ combination is incompatible. Similarly, a completeness report must account for
 duplicate source records before deduplication; unique coverage alone can hide a
 malformed feed. The corrected gates preserve existing canonical outputs and
 historical reports, as recorded in D051 and the requested-track review receipt.
+
+## Approved engineering and source handoff
+
+An admitted source identifier is not permission for arbitrary future files. The
+steward-approved six-SVG decision binds the exact inventory path and byte hash;
+replacement manifests, additional files, relabelled sources and unrelated corpus
+uses cannot inherit it. Scope markers are indivisible: retaining a decision
+receipt while removing its scope and inventory must fail closed. Three fixity
+checks preserve the reviewed upstream bytes, including original line endings.
+Historical receipts remain immutable, and the animated rejection stays in the
+analysis denominator.
+
+The optional HTTP collection surface accepts only explicit synthetic loopback
+operation. Exact Host/Origin checks, bounded request resources, closed operator
+routes and scoped authorization protect the underlying collection service.
+Cancellation must not release capacity before a worker stops. Consent retries
+require a separate client nonce and the original invitation and consent, with a
+bounded in-memory lifetime; they cannot extend absolute session or withdrawal
+deadlines. Delayed browser responses must not restore forgotten credentials.
+No browser storage, remote request or URL token is part of the qualified interface.
+These controls do not establish production deployment or participant governance.
+
+The archival handoff preserves every outstanding requirement in a linked active
+track and retains the original files byte-for-byte. Automated tests enforce the
+approved mapping, unchanged evidence levels and release blocker criteria. An
+engineering archive cannot serve as evidence for scientific or operational
+acceptance. See D052 and `conductor/acceptance-transfers.json`.

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>PelicanBench local collection exercise</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Local collection exercise</h1>
+    <p class="notice">Use fictional answers only. These generated example images and answers
+      test the collection interface. Do not enter names, contact details or other personal information.</p>
+    <p>This exercise stores fictional responses on this computer. It is not open for participant research.</p>
+    <p id="status" role="status" aria-live="polite" tabindex="-1">Enter an exercise invitation to begin.</p>
+    <p id="error" role="alert" hidden></p>
+
+    <section id="invitation-section" aria-labelledby="invitation-heading">
+      <h2 id="invitation-heading">Read the exercise information</h2>
+      <form id="invitation-form" autocomplete="off">
+        <label for="invitation-code">Exercise invitation code</label>
+        <input id="invitation-code" type="password" minlength="32" maxlength="128" required autocomplete="off" spellcheck="false">
+        <button type="submit">Read information</button>
+      </form>
+    </section>
+
+    <section id="consent-section" aria-labelledby="consent-heading" hidden>
+      <h2 id="consent-heading">Choose whether to continue</h2>
+      <p id="consent-text" class="preserve-lines"></p>
+      <p id="consent-version"></p>
+      <p>Keep this page open until your withdrawal code appears. If delivery fails,
+        retry the same acceptance within one minute. This demonstration cannot recover
+        missing codes after that window or after the server restarts.</p>
+      <form id="consent-form">
+        <label class="check"><input id="consent-accepted" type="checkbox" required>
+          I have read this exercise information and choose to submit fictional responses.</label>
+        <button type="submit">Accept and continue</button>
+      </form>
+    </section>
+
+    <section id="recovery-section" aria-labelledby="recovery-heading" hidden>
+      <h2 id="recovery-heading">Keep your withdrawal code</h2>
+      <p>Copy this code into your own record before closing or reloading the page.
+        You can use it to withdraw after the exercise session expires, until the deadline shown.
+        This page forgets its codes when closed or reloaded.</p>
+      <label for="withdrawal-record">Withdrawal code</label>
+      <input id="withdrawal-record" readonly autocomplete="off" spellcheck="false">
+      <p id="withdrawal-deadline"></p>
+      <button id="copy-code" type="button">Copy withdrawal code</button>
+      <button id="next-assignment" type="button">Reload available task</button>
+    </section>
+
+    <section id="assignment-section" aria-labelledby="assignment-heading" hidden>
+      <h2 id="assignment-heading" tabindex="-1">Exercise task</h2>
+      <p id="stage-instructions"></p>
+      <p id="task-prompt" class="preserve-lines" hidden></p>
+      <div id="images" class="images"></div>
+      <form id="response-form" autocomplete="off">
+        <div id="response-fields"></div>
+        <button id="submit-response" type="submit">Submit and lock response</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="withdrawal-heading">
+      <h2 id="withdrawal-heading">Withdraw fictional responses</h2>
+      <p>Withdrawal erases this exercise's response, consent and session records from the active store.
+        It does not certify deletion from independently held exports, backups or physical storage.</p>
+      <form id="withdrawal-form" autocomplete="off">
+        <label for="withdrawal-code">Saved withdrawal code</label>
+        <input id="withdrawal-code" type="password" minlength="32" maxlength="128" required autocomplete="off" spellcheck="false">
+        <label class="check"><input id="withdrawal-confirmed" type="checkbox" required>
+          I want to erase the fictional responses associated with this code.</label>
+        <button type="submit">Withdraw responses</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="leaving-heading">
+      <h2 id="leaving-heading">Leave this page</h2>
+      <p>Forgetting the page's codes clears the displayed information, but does not erase saved responses
+        or revoke an unexpired session. Use withdrawal above to erase responses.</p>
+      <button id="forget-page" type="button">Forget this page's codes</button>
+    </section>
+    <p class="small">All controls support keyboard operation. The images have neutral labels for this
+      recognition exercise. This technical demonstration has not been evaluated with participants or native assistive technology.</p>
+  </main>
+</body>
+</html>

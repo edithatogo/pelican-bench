@@ -1,0 +1,85 @@
+name: Tagged contract recovery
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/tagged-contract-recovery.yml'
+      - 'scripts/rehearse_contract_recovery.py'
+      - 'scripts/compare_contract_recovery.py'
+      - 'tests/contract/test_tagged_contract_recovery.py'
+      - 'tests/contract/test_contract_recovery_comparison.py'
+      - 'benchmark/evidence/completion-2026-12-15/t02-tagged-source-recovery.json'
+      - 'pyproject.toml'
+      - 'uv.lock'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/tagged-contract-recovery.yml'
+      - 'scripts/rehearse_contract_recovery.py'
+      - 'scripts/compare_contract_recovery.py'
+      - 'tests/contract/test_tagged_contract_recovery.py'
+      - 'tests/contract/test_contract_recovery_comparison.py'
+      - 'benchmark/evidence/completion-2026-12-15/t02-tagged-source-recovery.json'
+      - 'pyproject.toml'
+      - 'uv.lock'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recover:
+    name: Tagged contracts (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14'
+      - name: Install pinned resolver and reviewed runtime lock
+        shell: bash
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-recovery-env
+        run: |
+          set -euo pipefail
+          python -m pip install uv==0.11.8
+          uv sync --locked --no-dev --python "$(command -v python)"
+          echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
+      - name: Recover the exact historical source contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/tagged-contract-recovery
+          python scripts/rehearse_contract_recovery.py \
+            --root . \
+            --tag v0.6.0-alpha.1 \
+            --expected-commit 9495e8b1890f48632c52ed732bd0fbe73ac300dd \
+            --output artifacts/tagged-contract-recovery/restored-source \
+            | tee artifacts/tagged-contract-recovery/recovery.log
+      - name: Compare with the immutable reviewed receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/compare_contract_recovery.py \
+            --reference benchmark/evidence/completion-2026-12-15/t02-tagged-source-recovery.json \
+            --reference-sha256 0484b777a8ed0e71ce94b6df9c8fd37700809973fba82685c7432908357cf783 \
+            --observed artifacts/tagged-contract-recovery/restored-source/receipt.json \
+            --output artifacts/tagged-contract-recovery/comparison.json \
+            | tee artifacts/tagged-contract-recovery/comparison.log
+      - name: Retain observed recovery bytes and comparison evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tagged-contract-recovery-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/tagged-contract-recovery/
+          if-no-files-found: warn
+          retention-days: 90

@@ -49,6 +49,39 @@ idea has been extracted, nor that the historical source has granted new reuse ri
 
 The current extractor is deterministic and lexicon-based. It is used for source audits and provisional annotation, not presented as a validated statistical NER model.
 
+### Annotation identity and replay
+
+Annotation pipeline `0.2.0` binds every annotation and document-level idea to the
+source, document record, exact text and source span. A shared archive `source_id`
+therefore does not collapse different posts or revisions into the same identity.
+Use the importer's stable `record_id` when available. If it is absent, the explicit
+content-derived fallback identifies the text; it does not establish an independent
+publication or sampling unit. Capture time and unrelated bibliographic corrections
+do not alter the derived identity.
+
+The `legacy_ids` mapping retains the older annotation and idea identifiers for
+comparison. That mapping may be many-to-one because pipeline `0.1.0` used only the
+source and extracted labels. Do not join new study rows on those legacy identifiers.
+The category, entity and relation extraction semantics remain unchanged.
+
+```bash
+# Separate corpus command: version 0.2.0 document identities by default.
+python -m pelicanbench.corpus_cli annotate-corpus \
+  --source permitted-documents.jsonl --output annotations.jsonl
+
+# Explicit historical replay, preserving the old output shape and IDs.
+python -m pelicanbench.corpus_cli annotate-corpus --source permitted-documents.jsonl \
+  --output annotations-legacy.jsonl --pipeline-version 0.1.0
+```
+
+The frozen `pelicanbench analyse-corpus` command and the unversioned Python API
+retain the original 0.1.0 behavior. Version selection belongs to the separate
+corpus module above. This keeps the protocol-bound benchmark CLI bytes and
+behavior unchanged; the protocol lock is not regenerated for the corpus repair.
+
+Keep source permissions and the human review requirements below in force. An
+identity repair does not validate extraction accuracy or idea coverage.
+
 ## Gold set and validation
 
 The first empirical release requires 100 double-annotated documents, stratified over time, model family, post length and commentary type. It reports span and relation precision, recall and F1; exact and relaxed span matching; per-class support; adjudication; inter-annotator agreement; and errors on held-out posts.

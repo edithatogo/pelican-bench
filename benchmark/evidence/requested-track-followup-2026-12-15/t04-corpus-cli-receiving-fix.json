@@ -1,0 +1,147 @@
+{
+  "base_protocol_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+  "bindings": [
+    {
+      "bytes": 56460,
+      "path": "src/pelicanbench/cli.py",
+      "sha256": "sha256:d0444e7c8525e370573bad0f67b15160801925a4c8eaa5b0cab3af784ca77030"
+    },
+    {
+      "bytes": 6478,
+      "path": "src/pelicanbench/corpus.py",
+      "sha256": "sha256:b6409037c2805e861666f4c3ce91bc0d8cb8fffd70311b0fd3f834cf2f68d5e9"
+    },
+    {
+      "bytes": 1629,
+      "path": "src/pelicanbench/corpus_cli.py",
+      "sha256": "sha256:e2d0d6318dbb14a417ae41bd3f62d36498a4ea17a893fa7a5673d48d0f99a54c"
+    },
+    {
+      "bytes": 5757,
+      "path": "tests/edge/test_corpus_identity.py",
+      "sha256": "sha256:d5073652a9a72ceea5fccb79896589310fce2f5ccf4d2f733814de070756ffce"
+    },
+    {
+      "bytes": 3204,
+      "path": "tests/integration/test_corpus_identity_cli.py",
+      "sha256": "sha256:dd43f2df17117d902f8aa5af5714eb3674b7feedf6fb508d5dd5ce4922d615b4"
+    },
+    {
+      "bytes": 6179,
+      "path": "docs/simon-corpus-method.md",
+      "sha256": "sha256:24f9d4e0b4712ac155eb22011cb84cc0be84e0318014f75ad6b30d85ac27c091"
+    },
+    {
+      "bytes": 8434,
+      "path": "docs/requested-tracks-followup-2026-12-15.md",
+      "sha256": "sha256:b3e77b7c36e2184c8639f5640cd384369d33735722acb2e14bf73b874d62a287"
+    }
+  ],
+  "checks": {
+    "ast_files": 5,
+    "interpreter": "3.12.16",
+    "legacy_cli_bytes_equal_baseline_serialization": true,
+    "legacy_default_exact_fixture_matches": 3,
+    "legacy_explicit_exact_fixture_matches": 3,
+    "module_entrypoint_cases": [
+      {
+        "exit_code": 0,
+        "rows": 3,
+        "version": "0.1.0"
+      },
+      {
+        "exit_code": 0,
+        "rows": 2,
+        "version": null
+      },
+      {
+        "exit_code": 2,
+        "rows": 0,
+        "version": "0.3.0"
+      },
+      {
+        "exit_code": 2,
+        "rows": 2,
+        "version": "0.3.0"
+      },
+      {
+        "exit_code": 0,
+        "rows": 0,
+        "version": "0.2.0"
+      },
+      {
+        "exit_code": 0,
+        "rows": 0,
+        "version": "0.1.0"
+      }
+    ],
+    "original_cli_bytes": 56460,
+    "original_cli_sha256": "sha256:d0444e7c8525e370573bad0f67b15160801925a4c8eaa5b0cab3af784ca77030",
+    "protocol": {
+      "checked_files": 61,
+      "errors": [],
+      "mismatched_files": [],
+      "missing_files": [],
+      "valid": true
+    },
+    "protocol_lock_unchanged": true
+  },
+  "compatibility": "The frozen pelicanbench analyse-corpus command retains its original options and 0.1.0 output. Move version-selection uses to the separate corpus module. Current identity tests explicitly request 0.2.0; the historical receipt is unchanged.",
+  "entrypoint": "python -m pelicanbench.corpus_cli annotate-corpus --source INPUT.jsonl --output OUTPUT.jsonl [--pipeline-version 0.2.0|0.1.0]",
+  "limits": [
+    "The dev Python 3.14 environment was lost when the workspace went offline. These local runtime checks used the available Python 3.12.16 and do not claim the supported-runtime full harness passed.",
+    "The hosted Python 3.14 full harness, protected receiving checks and independent review remain separate gates.",
+    "No protocol file, frozen fixture, ontology, semantic scorer or historical receipt was changed to pass this repair."
+  ],
+  "operator": "/root/remaining_t02_t03",
+  "pre_repair_checks": [
+    {
+      "check": "unversioned API must retain original 0.1.0 pipeline",
+      "observed": "0.2.0",
+      "result": "assertion-failed"
+    },
+    {
+      "command": "PYTHONPATH=src python3 -m pelicanbench.corpus_cli annotate-corpus --help",
+      "exit_code": 1,
+      "observed": "No module named pelicanbench.corpus_cli"
+    }
+  ],
+  "preserved_inputs": [
+    {
+      "bytes": 11161,
+      "path": "benchmark/protocol/v1-study-lock.json",
+      "sha256": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59"
+    },
+    {
+      "bytes": 2855,
+      "path": "benchmark/protocol/lock-spec.json",
+      "sha256": "sha256:a101739c14ed0191efc6b9909b688553c00bfaf40d6eb01aecc51f1632790623"
+    },
+    {
+      "bytes": 4663,
+      "path": "benchmark/evidence/requested-track-followup-2026-12-15/t04-corpus-identity.json",
+      "sha256": "sha256:25a56a29d606683bf781203661037f3832565011588383af96bef6714f40d8f4"
+    }
+  ],
+  "receiving_failure": "The new corpus CLI options changed a protocol-bound src/pelicanbench/cli.py. The full hosted receiving harness reported a protocol-lock mismatch after its test suite. The lock is preserved; no amendment or lock regeneration is used to accept the change.",
+  "recorded_at": "2026-12-15T10:21:00Z",
+  "repair": "Restore cli.py exactly from the base. Keep the corpus API unversioned default at 0.1.0 so the restored benchmark CLI retains its original behavior. Provide versioned corpus annotation through a separate module with explicit 0.2.0 default and 0.1.0 replay.",
+  "schema_version": "1.0.0",
+  "static_checks": [
+    {
+      "command": "/workspace/scratch/ea1018a6c7ed/pelican-bench/.venv/bin/ruff check src/pelicanbench/corpus_cli.py src/pelicanbench/corpus.py tests/edge/test_corpus_identity.py tests/integration/test_corpus_identity_cli.py",
+      "result": "passed"
+    },
+    {
+      "command": "/workspace/scratch/ea1018a6c7ed/pelican-bench/.venv/bin/ruff format --check src/pelicanbench/corpus_cli.py src/pelicanbench/corpus.py tests/edge/test_corpus_identity.py tests/integration/test_corpus_identity_cli.py",
+      "result": "passed"
+    },
+    {
+      "command": "git diff --check",
+      "result": "passed"
+    }
+  ],
+  "status": "local-receiving-repair-verified-hosted-rerun-required",
+  "superseded_pr_head": "5bccb3d430fdd06511446d96f76d239de9e983e3",
+  "verification_method": "Execute the original corpus.py bytes from the base commit under the package context at a fixed SOURCE_DATE_EPOCH; compare every output field and serialized legacy CLI byte for all three unchanged fixtures. Run the new module as real subprocesses for default identity, explicit replay, unsupported versions on zero and two rows, and valid empty input. Run the unchanged verify_study_protocol against its source specification and lock. Parse modified Python files with ast.parse and run the surviving Ruff executable."
+}

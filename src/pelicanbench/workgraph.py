@@ -124,6 +124,15 @@ def _work_package_body(
     )
     evidence = "\n".join(f"- `{path}`" for path in package.get("evidence", []))
     blocker = str(package.get("blocker") or "No package-specific blocker declared.")
+    predecessor = package.get("transferred_from")
+    transfer = ""
+    if isinstance(predecessor, dict):
+        transfer = (
+            f"Transferred from **{predecessor['id']}** "
+            f"(original issue #{predecessor['issue_number']}) with unchanged acceptance "
+            "criteria, state and evidence level. Engineering archival does not complete "
+            "this acceptance package.\n\n"
+        )
     return (
         "## Conductor work package\n\n"
         f"**Package:** {package['id']} — {package['title']}\n"
@@ -133,14 +142,45 @@ def _work_package_body(
         f"**Evidence level:** `{package.get('evidence_level', 'E0')}`\n"
         f"**Plan:** [`{relative}/plan.md`](../blob/main/{relative}/plan.md)\n\n"
         f"{package.get('summary', package.get('description', ''))}\n\n"
+        f"{transfer}"
         "## Acceptance criteria\n\n"
         f"{acceptance}\n\n"
         "## Evidence\n\n"
         f"{evidence or '- No repository evidence yet.'}\n\n"
         "## Current constraint\n\n"
         f"{blocker}\n\n"
-        "This issue is generated from the track's `metadata.json`.\n"
+        "This issue is generated from the authoritative Conductor work-package sources.\n"
     )
+
+
+def _scope_body(metadata: dict[str, Any]) -> str:
+    successor = metadata.get("acceptance_successor")
+    if isinstance(successor, dict):
+        return (
+            "\n### Engineering scope and active acceptance\n\n"
+            "This archived track and its completed phases cover the steward-approved "
+            "bounded engineering scope only. All original unfinished operational, "
+            "scientific and production requirements remain active in "
+            f"[{successor['track_id']}](../blob/main/{successor['path']}/plan.md). "
+            "No evidence level or release-blocker criterion is promoted by closure. "
+            "The full original sources and issue identities are preserved in "
+            "[`acceptance-transfers.json`](../blob/main/conductor/acceptance-transfers.json). "
+            "Receipt on main requires the complete harness and protected receiving checks.\n"
+        )
+    predecessor = metadata.get("engineering_predecessor")
+    if isinstance(predecessor, dict):
+        return (
+            "\n### Inherited engineering and outstanding acceptance\n\n"
+            f"[{predecessor['track_id']}](../blob/main/{predecessor['path']}/index.md) "
+            "records the approved engineering scope. This active successor preserves "
+            "the original requirements, phase states and evidence level. Previously "
+            "complete phases reflect inherited engineering evidence; unfinished "
+            "operational, scientific and production acceptance remains open, including P3. "
+            "The exact original sources and conditional requirements are retained in "
+            "this track and bound by "
+            "[`acceptance-transfers.json`](../blob/main/conductor/acceptance-transfers.json).\n"
+        )
+    return ""
 
 
 def build_issue_manifest(
@@ -235,6 +275,7 @@ def build_issue_manifest(
                 "run `scripts/harness.sh`, update Conductor status, and record "
                 "score-compatibility impact.\n"
             )
+            body += _scope_body(metadata)
             if metadata.get("blocker") and phase in {"P2", "P3"} and status != "complete":
                 body += f"\n### Constraint\n\n{metadata['blocker']}\n"
             phase_records.append(
@@ -257,6 +298,7 @@ def build_issue_manifest(
             "The parent remains open until P3 is complete. Phase issues are the maturity "
             "graph; their nested work packages are executable, evidence-specific deliverables.\n"
         )
+        parent_body += _scope_body(metadata)
         tracks.append(
             {
                 "track_id": track_id,
@@ -270,6 +312,11 @@ def build_issue_manifest(
                 "parent_body": parent_body,
                 "parent_issue": previous.get("parent_issue"),
                 "phases": phase_records,
+                **{
+                    key: metadata[key]
+                    for key in ("acceptance_successor", "engineering_predecessor")
+                    if key in metadata
+                },
             }
         )
 

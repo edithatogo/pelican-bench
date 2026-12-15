@@ -1,0 +1,886 @@
+{
+  "archive_validator_relaxed": false,
+  "decision": "benchmark/evidence/requested-track-followup-2026-12-15/archive-handoff-steward-decision.json",
+  "decision_sha256": "sha256:7c68826c2de31475afe7bc219073c0af67958b0d438f3684f6eccc04cc61cce6",
+  "evidence_levels_promoted": false,
+  "proposal": "benchmark/evidence/requested-track-followup-2026-12-15/archive-handoff-proposal.json",
+  "proposal_sha256": "sha256:8b7e264e143e7c288a4d291fc9f38724ec30c6e06250a30954c2c240e48665b8",
+  "receiving_verification": {
+    "final_head_protected_checks_required": true,
+    "main_reception_evidence_source": "https://github.com/edithatogo/pelican-bench/pull/245",
+    "main_reception_status_at_recording": "pending",
+    "pr": 245,
+    "receipt": "benchmark/evidence/requested-track-followup-2026-12-15/protected-receiving-verification.json",
+    "revision": "975abbc221e7b29b3e9617d594a30fef1d432f45"
+  },
+  "recorded_on": "2026-12-15",
+  "release_blocker_baseline": [
+    {
+      "blocks_profiles": [
+        "v1.0"
+      ],
+      "closure_criteria": [
+        {
+          "evidence": [
+            "src/pelicanbench/judge_firewall.py",
+            "src/pelicanbench/scoring.py",
+            "src/pelicanbench/semantic.py",
+            "tests/test_judge_firewall.py",
+            "tests/test_svg_scoring.py"
+          ],
+          "id": "RB-01-C1",
+          "status": "complete",
+          "text": "All semantic dimensions are derived from the canonical render or blinded human assessment."
+        },
+        {
+          "evidence": [
+            "src/pelicanbench/metamorphic.py",
+            "src/pelicanbench/render_bridge.py",
+            "tests/test_metamorphic.py",
+            "tests/test_assurance_render_bridge.py"
+          ],
+          "id": "RB-01-C2",
+          "status": "complete",
+          "text": "The normative metamorphic suite passes, and the canonical fixture has no material CairoSVG-to-Inkscape rendering difference."
+        },
+        {
+          "evidence": [
+            "docs/human-evaluation-protocol.md",
+            "src/pelicanbench/calibration.py"
+          ],
+          "id": "RB-01-C3",
+          "status": "planned",
+          "text": "Automatic semantic dimensions are calibrated against blinded human judgements."
+        },
+        {
+          "evidence": [
+            "docs/scorer-challenge.md"
+          ],
+          "id": "RB-01-C4",
+          "status": "planned",
+          "text": "An independent scorer challenge finds no known critical exploit."
+        }
+      ],
+      "evidence": [
+        "benchmark/fixtures/adversarial/semantic-label-injection.svg",
+        "benchmark/fixtures/adversarial/visible-judge-prompt-injection.svg",
+        "benchmark/judges/firewall-policy.json",
+        "src/pelicanbench/judge_firewall.py",
+        "src/pelicanbench/metamorphic.py",
+        "src/pelicanbench/render.py",
+        "src/pelicanbench/render_bridge.py",
+        "src/pelicanbench/scoring.py",
+        "src/pelicanbench/semantic.py",
+        "tests/test_assurance_render_bridge.py",
+        "tests/test_judge_firewall.py",
+        "tests/test_metamorphic.py",
+        "tests/test_svg_scoring.py"
+      ],
+      "evidence_level": "E2",
+      "id": "RB-01",
+      "linked_tracks": [
+        "T06",
+        "T07",
+        "T17"
+      ],
+      "status": "partial",
+      "summary": "Prevent source metadata, invisible geometry and implementation choices from masquerading as rendered semantic quality.",
+      "title": "Measurement validity"
+    },
+    {
+      "blocks_profiles": [
+        "v1.0"
+      ],
+      "closure_criteria": [
+        {
+          "evidence": [
+            "benchmark/tasks/v1-pilot-design.json"
+          ],
+          "id": "RB-02-C1",
+          "status": "planned",
+          "text": "Run four to six prespecified model systems with at least three retained replicates per condition."
+        },
+        {
+          "evidence": [
+            "src/pelicanbench/runner.py"
+          ],
+          "id": "RB-02-C2",
+          "status": "planned",
+          "text": "Publish all eligible outputs, failures, trial metadata and costs."
+        },
+        {
+          "evidence": [
+            "benchmark/protocol/amendments.jsonl",
+            "benchmark/protocol/v1-study-lock.json",
+            "benchmark/tasks/v1-pilot-commitment.json",
+            "docs/v1-pilot-analysis-plan.md"
+          ],
+          "id": "RB-02-C3",
+          "status": "complete",
+          "text": "Freeze the analysis plan before the principal comparative run."
+        },
+        {
+          "evidence": [
+            "benchmark/evidence/snapshots/design-assurance.json",
+            "src/pelicanbench/design_assurance.py",
+            "src/pelicanbench/statistics.py",
+            "tests/test_statistics_semantic_human.py"
+          ],
+          "id": "RB-02-C4",
+          "status": "partial",
+          "text": "Report uncertainty, replicate reliability and sensitivity analyses."
+        },
+        {
+          "evidence": [
+            "src/pelicanbench/mock_services.py",
+            "src/pelicanbench/campaign_store.py",
+            "src/pelicanbench/campaign_worker.py",
+            "tests/unit/test_adapter_mocking.py",
+            "tests/integration/test_mock_provider_pipeline.py",
+            "tests/e2e/test_mocked_campaign_worker.py"
+          ],
+          "id": "RB-02-C5",
+          "status": "complete",
+          "text": "Exercise qualification, provider failure, retry, lease ownership and terminal-result retention through deterministic mock services before live execution."
+        }
+      ],
+      "evidence": [
+        "benchmark/campaign/policy.json",
+        "benchmark/design/assumptions.json",
+        "benchmark/evidence/snapshots/campaign-manifest-summary.json",
+        "benchmark/evidence/snapshots/design-assurance.json",
+        "benchmark/protocol/v1-study-lock.json",
+        "benchmark/tasks/v1-candidate-commitment.json",
+        "benchmark/tasks/v1-candidate-design.json",
+        "benchmark/tasks/v1-candidate.jsonl",
+        "benchmark/tasks/v1-pilot-commitment.json",
+        "benchmark/tasks/v1-pilot-design.json",
+        "benchmark/tasks/v1-pilot.jsonl",
+        "docs/v1-pilot-analysis-plan.md",
+        "src/pelicanbench/campaign_store.py",
+        "src/pelicanbench/campaign_worker.py",
+        "src/pelicanbench/mock_services.py",
+        "tests/e2e/test_mocked_campaign_worker.py",
+        "tests/integration/test_mock_provider_pipeline.py",
+        "tests/unit/test_adapter_mocking.py"
+      ],
+      "evidence_level": "E2",
+      "id": "RB-02",
+      "linked_tracks": [
+        "T08",
+        "T09",
+        "T10"
+      ],
+      "status": "partial",
+      "summary": "Complete the prespecified multi-model, repeated-generation pilot rather than relying on synthetic fixtures.",
+      "title": "Prospective V1 pilot"
+    },
+    {
+      "blocks_profiles": [
+        "v1.0"
+      ],
+      "closure_criteria": [
+        {
+          "evidence": [
+            "docs/human-evaluation-protocol.md",
+            "docs/participant-governance-packet-rb05c3-2026-08-23.md",
+            "docs/participant-governance-determination-2026-08-23.yaml",
+            "docs/participant-governance-exemption-addendum-2026-08-23.yaml"
+          ],
+          "id": "RB-03-C1",
+          "status": "complete",
+          "text": "Complete governance and consent review appropriate to the recruited sample."
+        },
+        {
+          "evidence": [
+            "benchmark/human-calibration/operations-policy.json",
+            "src/pelicanbench/calibration.py",
+            "src/pelicanbench/calibration_ops.py",
+            "tests/test_calibration.py"
+          ],
+          "id": "RB-03-C2",
+          "status": "partial",
+          "text": "Collect the prespecified stratified calibration sample."
+        },
+        {
+          "evidence": [
+            "src/pelicanbench/calibration_ops.py",
+            "src/pelicanbench/human_eval.py",
+            "src/pelicanbench/statistics.py"
+          ],
+          "id": "RB-03-C3",
+          "status": "partial",
+          "text": "Estimate rater, judge-family and task effects with uncertainty."
+        },
+        {
+          "evidence": [
+            "benchmark/evidence/snapshots/calibration-stopping-fixture.json",
+            "docs/v1-pilot-analysis-plan.md"
+          ],
+          "id": "RB-03-C4",
+          "status": "planned",
+          "text": "Publish calibration, disagreement and sensitivity results."
+        },
+        {
+          "evidence": [
+            "src/pelicanbench/blinding.py",
+            "benchmark/blinding/policy.json",
+            "docs/blinding-and-unblinding.md",
+            "tests/unit/test_blinding.py",
+            "tests/e2e/test_blinding_cli.py"
+          ],
+          "id": "RB-03-C5",
+          "status": "complete",
+          "text": "Keep model and provider identities blinded across scorer and human-calibration artifacts until a protocol-bound authorized unblinding gate."
+        }
+      ],
+      "evidence": [
+        "benchmark/blinding/policy.json",
+        "benchmark/evidence/snapshots/calibration-adjudication-fixture.jsonl",
+        "benchmark/evidence/snapshots/calibration-stopping-fixture.json",
+        "benchmark/human-calibration/operations-policy.json",
+        "docs/blinding-and-unblinding.md",
+        "docs/human-evaluation-protocol.md",
+        "docs/v1-pilot-analysis-plan.md",
+        "src/pelicanbench/blinding.py",
+        "src/pelicanbench/calibration.py",
+        "src/pelicanbench/calibration_ops.py",
+        "tests/e2e/test_blinding_cli.py",
+        "tests/test_calibration.py",
+        "tests/unit/test_blinding.py"
+      ],
+      "evidence_level": "E2",
+      "id": "RB-03",
+      "linked_tracks": [
+        "T07",
+        "T09",
+        "T18"
+      ],
+      "status": "partial",
+      "summary": "Establish how automatic visual scores relate to blinded human recognition and preference judgements.",
+      "title": "Human and judge calibration"
+    },
+    {
+      "blocks_profiles": [
+        "v1.0"
+      ],
+      "closure_criteria": [
+        {
+          "evidence": [
+            ".github/workflows/release.yml"
+          ],
+          "id": "RB-04-C1",
+          "status": "planned",
+          "text": "Publish the repository and immutable benchmark release."
+        },
+        {
+          "evidence": [
+            ".github/workflows/ci.yml",
+            ".github/workflows/release.yml"
+          ],
+          "id": "RB-04-C2",
+          "status": "planned",
+          "text": "Run all required remote CI and supply-chain attestation jobs."
+        },
+        {
+          "evidence": [
+            ".github/workflows/publish-hf.yml",
+            "scripts/setup_huggingface.py"
+          ],
+          "id": "RB-04-C3",
+          "status": "planned",
+          "text": "Publish the authoritative Hugging Face dataset and explorer."
+        },
+        {
+          "evidence": [
+            "scripts/harness.sh",
+            "scripts/verify_clean_clone.sh",
+            "src/pelicanbench/provenance.py"
+          ],
+          "id": "RB-04-C4",
+          "status": "partial",
+          "text": "Complete a second-environment clean-clone reproduction."
+        },
+        {
+          "evidence": [
+            "src/pelicanbench/mock_services.py",
+            "src/pelicanbench/campaign_worker.py",
+            "tests/integration/test_mock_provider_pipeline.py",
+            "tests/e2e/test_mocked_campaign_worker.py",
+            "tests/integration/test_issue_workgraph_sync.py"
+          ],
+          "id": "RB-04-C5",
+          "status": "complete",
+          "text": "Verify the provider, judge, campaign and nested issue synchronization contracts through a network-independent mocked integration matrix."
+        }
+      ],
+      "evidence": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        "scripts/harness.sh",
+        "scripts/verify_clean_clone.sh",
+        "src/pelicanbench/campaign_worker.py",
+        "src/pelicanbench/mock_services.py",
+        "src/pelicanbench/provenance.py",
+        "tests/e2e/test_mocked_campaign_worker.py",
+        "tests/integration/test_issue_workgraph_sync.py",
+        "tests/integration/test_mock_provider_pipeline.py"
+      ],
+      "evidence_level": "E2",
+      "id": "RB-04",
+      "linked_tracks": [
+        "T10",
+        "T11",
+        "T12",
+        "T20"
+      ],
+      "status": "partial",
+      "summary": "Run CI, attestations and a clean-clone reproduction from the published GitHub and Hugging Face artifacts.",
+      "title": "Independent reproducibility and remote publication"
+    },
+    {
+      "blocks_profiles": [
+        "v1.0"
+      ],
+      "closure_criteria": [
+        {
+          "evidence": [
+            "data/sources/rights-ledger.json",
+            "docs/rights-review-packet-t01-2026-08-19.md"
+          ],
+          "id": "RB-05-C1",
+          "status": "complete",
+          "text": "Settle permission and redistribution status for every mirrored historical artifact."
+        },
+        {
+          "evidence": [
+            "docs/rights-and-ethics.md",
+            "data/sources/source-registry.json"
+          ],
+          "id": "RB-05-C2",
+          "status": "complete",
+          "text": "Keep link-only and metadata-only records separate from distributable content."
+        },
+        {
+          "evidence": [
+            "docs/human-evaluation-protocol.md",
+            "docs/participant-governance-packet-rb05c3-2026-08-23.md",
+            "docs/participant-governance-determination-2026-08-23.yaml"
+          ],
+          "id": "RB-05-C3",
+          "status": "complete",
+          "text": "Complete human-participant governance before recruitment."
+        },
+        {
+          "evidence": [
+            "docs/data-card.md",
+            "docs/benchmark-card.md",
+            "docs/scorer-card.md"
+          ],
+          "id": "RB-05-C4",
+          "status": "complete",
+          "text": "Publish data, benchmark and scorer-card limitations statements."
+        },
+        {
+          "evidence": [
+            "src/pelicanbench/publication.py",
+            "src/pelicanbench/blinding.py",
+            "tests/test_ecosystem_publication_verification.py",
+            "docs/blinding-and-unblinding.md"
+          ],
+          "id": "RB-05-C5",
+          "status": "complete",
+          "text": "Exclude private blinding maps, keys, participant identifiers and malformed operational records from public research objects."
+        }
+      ],
+      "evidence": [
+        "data/sources/rights-ledger.json",
+        "docs/blinding-and-unblinding.md",
+        "docs/human-evaluation-protocol.md",
+        "docs/rights-and-ethics.md",
+        "docs/simon-corpus-method.md",
+        "src/pelicanbench/blinding.py",
+        "src/pelicanbench/publication.py",
+        "tests/test_ecosystem_publication_verification.py"
+      ],
+      "evidence_level": "E1",
+      "id": "RB-05",
+      "linked_tracks": [
+        "T01",
+        "T04",
+        "T05",
+        "T18",
+        "T19"
+      ],
+      "status": "complete",
+      "summary": "Resolve third-party corpus permissions and document governance before distributing historical artifacts or recruiting participants.",
+      "title": "Rights and research governance"
+    }
+  ],
+  "release_blocker_baseline_sha256": "sha256:12b1c128000e6def2f3a614dfe35ff5ee334623deb1b1d132eb99856f94c2b9b",
+  "requirements_waived": false,
+  "schema_version": "acceptance-transfer-v1",
+  "source_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+  "status": "engineering-archive-qualified-for-specified-implementation-revision",
+  "transfers": [
+    {
+      "archived_path": "conductor/archive/t02-benchmark-constitution-schemas-and-provenance",
+      "conditional_spec_tasks": [
+        "- [ ] At a real Rust benchmark-runner/API input/output boundary, first pin an independently consumed, versioned DTO and check if the existing representation is sufficient.",
+        "- [ ] If a concrete Rust consumer requires JSON, compare Serde-derived DTOs behind a separate optional adapter with the current format and avoid adding Serde to the minimal scoring core.",
+        "- [ ] Validate malformed/oversize inputs, schema versions, exact IDs and content hashes, SVG/source lineage and scorer claims with independent corpus tests. A JSON round trip is not an assessment of drawing or scientific scoring quality.",
+        "- [ ] Record a no-go without creating a new dependency if no consumer exists; no evidence or prior track completion changes from this note."
+      ],
+      "detailed_protocol_sources": [],
+      "inherited_sources": [
+        {
+          "original_path": "conductor/tracks/t02-benchmark-constitution-schemas-and-provenance/spec.md",
+          "retained_path": "conductor/tracks/t22-contract-operational-acceptance/inherited-spec.md",
+          "sha256": "sha256:92d739adfc26fa625445f2f72719e513a04860bf88e59faf0056999ff05e4da5"
+        },
+        {
+          "original_path": "conductor/tracks/t02-benchmark-constitution-schemas-and-provenance/plan.md",
+          "retained_path": "conductor/tracks/t22-contract-operational-acceptance/inherited-plan.md",
+          "sha256": "sha256:916bb960ccb322b1260854be8cfa0460fd07bbd41a10dece7ee54f7c839f7e75"
+        },
+        {
+          "original_path": "conductor/tracks/t02-benchmark-constitution-schemas-and-provenance/metadata.json",
+          "retained_path": "conductor/tracks/t22-contract-operational-acceptance/inherited-metadata.json",
+          "sha256": "sha256:e56c071635e896773e75f434c45122fe8d9e9d25a111a1401efae8082844d03d"
+        }
+      ],
+      "original_blocker": "Contract operations and recovery invariants are fixture-verified; a backup contract steward and an independent archive-recovery rehearsal against a tagged release remain outstanding.",
+      "original_evidence_level": "E2",
+      "original_incomplete_plan_tasks": [
+        "- [ ] Task: Phase verification and stable-release checkpoint. Blocked on appointment of a backup contract steward and an independently executed archive-recovery rehearsal against a tagged release.",
+        "- [!] A backup contract steward, independently witnessed operational recovery and an actual published package with a matching prior receipt remain outstanding. The source-archive rehearsal does not close those requirements."
+      ],
+      "original_parent_issue": 18,
+      "original_path": "conductor/tracks/t02-benchmark-constitution-schemas-and-provenance",
+      "original_phase_issues": {
+        "P0": 14,
+        "P1": 15,
+        "P2": 16,
+        "P3": 17
+      },
+      "original_phase_status": {
+        "P0": "complete",
+        "P1": "complete",
+        "P2": "complete",
+        "P3": "partial"
+      },
+      "original_status": "in_progress",
+      "original_track_id": "T02",
+      "successor_parent_issue": 216,
+      "successor_path": "conductor/tracks/t22-contract-operational-acceptance",
+      "successor_phase_issues": {
+        "P0": 212,
+        "P1": 213,
+        "P2": 214,
+        "P3": 215
+      },
+      "successor_track_id": "T22",
+      "work_packages": []
+    },
+    {
+      "archived_path": "conductor/archive/t03-animal-mobile-object-and-interface-ontologies",
+      "conditional_spec_tasks": [],
+      "detailed_protocol_sources": [],
+      "inherited_sources": [
+        {
+          "original_path": "conductor/tracks/t03-animal-mobile-object-and-interface-ontologies/spec.md",
+          "retained_path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/inherited-spec.md",
+          "sha256": "sha256:24e738cadb159d5fb9563152345da192c84a20820ad533c55fff309b34d0fbd6"
+        },
+        {
+          "original_path": "conductor/tracks/t03-animal-mobile-object-and-interface-ontologies/plan.md",
+          "retained_path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/inherited-plan.md",
+          "sha256": "sha256:9d36e8c340767fa3357378bea66a70dcfbe81e71308c0e909c88927e3e460e39"
+        },
+        {
+          "original_path": "conductor/tracks/t03-animal-mobile-object-and-interface-ontologies/metadata.json",
+          "retained_path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/inherited-metadata.json",
+          "sha256": "sha256:fc01c840b128995cf5b1b20de56976f4a518c97e3a070d880093dbeec01e7dba"
+        }
+      ],
+      "original_blocker": "JSON-LD, genuine execution of existing SHACL shapes, competency and namespace-governance contracts are E2. Registration of w3id, expert ontology review and empirical annotation validation remain outstanding; engine execution does not authorize normative release.",
+      "original_evidence_level": "E2",
+      "original_incomplete_plan_tasks": [
+        "- [!] Task: Complete expert review of necessary, diagnostic and optional feature tiers.",
+        "- [!] Task: Register and independently verify the persistent w3id namespace after its target, licence and version policy are reviewed.",
+        "- [!] Task: Complete empirical inter-annotator validation of ontology-driven questions using actual human annotations.",
+        "- [~] Task: Validate operational ownership, incident response and archival. Recovery/incident procedures are explicit in `docs/ontology-operations-runbook.md`; actual expert review, resolver registration and independent operational evidence remain outstanding.",
+        "- [ ] Task: Phase verification and stable-release checkpoint."
+      ],
+      "original_parent_issue": 23,
+      "original_path": "conductor/tracks/t03-animal-mobile-object-and-interface-ontologies",
+      "original_phase_issues": {
+        "P0": 19,
+        "P1": 20,
+        "P2": 21,
+        "P3": 22
+      },
+      "original_phase_status": {
+        "P0": "complete",
+        "P1": "complete",
+        "P2": "complete",
+        "P3": "partial"
+      },
+      "original_status": "in_progress",
+      "original_track_id": "T03",
+      "successor_parent_issue": 221,
+      "successor_path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance",
+      "successor_phase_issues": {
+        "P0": 217,
+        "P1": 218,
+        "P2": 219,
+        "P3": 220
+      },
+      "successor_track_id": "T23",
+      "work_packages": []
+    },
+    {
+      "archived_path": "conductor/archive/t04-simon-corpus-nlp-ner-and-idea-coverage",
+      "conditional_spec_tasks": [],
+      "detailed_protocol_sources": [
+        {
+          "original_path": "docs/simon-corpus-method.md",
+          "retained_path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/inherited-corpus-method.md",
+          "sha256": "sha256:859d1284b66944e02d8c468bd8aceef9339768e64457075d851390bd9ceb461d",
+          "source_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9"
+        }
+      ],
+      "inherited_sources": [
+        {
+          "original_path": "conductor/tracks/t04-simon-corpus-nlp-ner-and-idea-coverage/spec.md",
+          "retained_path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/inherited-spec.md",
+          "sha256": "sha256:6fea4f260c2ec40a28f57fbfb056edc7f1c1b59d81b7db17bb1c2263db82bf24"
+        },
+        {
+          "original_path": "conductor/tracks/t04-simon-corpus-nlp-ner-and-idea-coverage/plan.md",
+          "retained_path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/inherited-plan.md",
+          "sha256": "sha256:23a84919f1780b9e7b0ceeb2c22d2706787ffaeb66c0f2ac66f88875fcef86b6"
+        },
+        {
+          "original_path": "conductor/tracks/t04-simon-corpus-nlp-ner-and-idea-coverage/metadata.json",
+          "retained_path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/inherited-metadata.json",
+          "sha256": "sha256:7aa06eade3774738f067506ec04a0917455dc6d3b9501d85fccacffe92b3eda7"
+        },
+        {
+          "original_path": "docs/simon-corpus-method.md",
+          "retained_path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/inherited-corpus-method.md",
+          "sha256": "sha256:859d1284b66944e02d8c468bd8aceef9339768e64457075d851390bd9ceb461d",
+          "source_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9"
+        }
+      ],
+      "original_blocker": "The 15 December metadata-only acquisition covers all six advertised archive pages and 164 unique URLs; the 30-entry feed omits 134. Independent raw/derived source permission, appointment of a backup corpus custodian, the required 100-document double-annotated gold set and validated commentary idea coverage remain outstanding.",
+      "original_evidence_level": "E2",
+      "original_incomplete_plan_tasks": [
+        "- [~] Task: Phase verification and stable-release checkpoint. Dated bibliographic enumeration is now complete: six archive pages, 164 unique post URLs and only 30 feed entries, leaving 134 feed omissions. Evidence: `data/sources/simon-archive-2026-12-15.json`, `src/pelicanbench/simon_archive.py`, `scripts/audit_simon_archive.py`, `tests/integration/test_simon_archive.py`. Independent source/rights review, a backup corpus custodian and the required human-reviewed commentary/NLP study remain outstanding; URL coverage does not close those gates."
+      ],
+      "original_parent_issue": 30,
+      "original_path": "conductor/tracks/t04-simon-corpus-nlp-ner-and-idea-coverage",
+      "original_phase_issues": {
+        "P0": 24,
+        "P1": 26,
+        "P2": 27,
+        "P3": 29
+      },
+      "original_phase_status": {
+        "P0": "complete",
+        "P1": "complete",
+        "P2": "complete",
+        "P3": "partial"
+      },
+      "original_status": "in_progress",
+      "original_track_id": "T04",
+      "successor_parent_issue": 226,
+      "successor_path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance",
+      "successor_phase_issues": {
+        "P0": 222,
+        "P1": 223,
+        "P2": 224,
+        "P3": 225
+      },
+      "successor_track_id": "T24",
+      "work_packages": []
+    },
+    {
+      "archived_path": "conductor/archive/t05-longitudinal-image-and-svg-quantification",
+      "conditional_spec_tasks": [],
+      "dated_subrequirement_resolution": {
+        "decision": "benchmark/evidence/requested-track-followup-2026-12-15/t05-source-steward-decision.json",
+        "decision_sha256": "sha256:7b67644ccc6710b60d128d678dbbbf72e4a993875bc549647685d859855cd770",
+        "scientific_or_temporal_acceptance": false,
+        "scope": "Only the exact six-artifact MIT source inventory identified by the separate approval."
+      },
+      "detailed_protocol_sources": [],
+      "inherited_sources": [
+        {
+          "original_path": "conductor/tracks/t05-longitudinal-image-and-svg-quantification/spec.md",
+          "retained_path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/inherited-spec.md",
+          "sha256": "sha256:f30cf7b4d76aafea557332fa1d5d9df9099f4ae9526806a36c20606e46aa264b"
+        },
+        {
+          "original_path": "conductor/tracks/t05-longitudinal-image-and-svg-quantification/plan.md",
+          "retained_path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/inherited-plan.md",
+          "sha256": "sha256:84d8542bff3cc68d58567a8f0a26f38e11b836d8e7e60eb41647ac3a3a9bb3ab"
+        },
+        {
+          "original_path": "conductor/tracks/t05-longitudinal-image-and-svg-quantification/metadata.json",
+          "retained_path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/inherited-metadata.json",
+          "sha256": "sha256:9b342a3a7def8d0429e4180aa2254feb2e20c22f13a04fec5b6d9c4b0f9fd6af"
+        }
+      ],
+      "original_blocker": "Bounded descriptive diagnostics and the dated six-candidate analysis are E2 verified. The reviewed current tree retains candidate metadata and immutable links only, pending artifact-scoped source admission. Authenticated execution provenance, calibrated semantic annotations and empirical temporal validation remain outstanding.",
+      "original_evidence_level": "E2",
+      "original_incomplete_plan_tasks": [
+        "- [~] Task: Validate operational ownership, incident response and archival. The same document reuses the source-rights incident process; the rights auditor validates any future raw candidate against a recorded redistributable decision and exact inventory. `scripts/analyse_licensed_history.py` refuses the current metadata-only inventory. Independent candidate admission and an empirical operations run remain outstanding.",
+        "- [ ] Task: Phase verification and stable-release checkpoint."
+      ],
+      "original_parent_issue": 40,
+      "original_path": "conductor/tracks/t05-longitudinal-image-and-svg-quantification",
+      "original_phase_issues": {
+        "P0": 32,
+        "P1": 33,
+        "P2": 34,
+        "P3": 39
+      },
+      "original_phase_status": {
+        "P0": "complete",
+        "P1": "complete",
+        "P2": "complete",
+        "P3": "partial"
+      },
+      "original_status": "in_progress",
+      "original_track_id": "T05",
+      "successor_parent_issue": 231,
+      "successor_path": "conductor/tracks/t25-source-admission-and-temporal-acceptance",
+      "successor_phase_issues": {
+        "P0": 227,
+        "P1": 228,
+        "P2": 229,
+        "P3": 230
+      },
+      "successor_track_id": "T25",
+      "work_packages": []
+    },
+    {
+      "archived_path": "conductor/archive/t11-hugging-face-execution-and-publication",
+      "conditional_spec_tasks": [],
+      "detailed_protocol_sources": [],
+      "inherited_sources": [
+        {
+          "original_path": "conductor/tracks/t11-hugging-face-execution-and-publication/spec.md",
+          "retained_path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/inherited-spec.md",
+          "sha256": "sha256:6dbee40ca7e8dee616187cdc565e0ced1db60b1620963b29b89e7dba5cc97b23"
+        },
+        {
+          "original_path": "conductor/tracks/t11-hugging-face-execution-and-publication/plan.md",
+          "retained_path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/inherited-plan.md",
+          "sha256": "sha256:cc2688dc4432ee5194991aee0b068ce86494b4b36bd5ae566085fd5b240e1b9e"
+        },
+        {
+          "original_path": "conductor/tracks/t11-hugging-face-execution-and-publication/metadata.json",
+          "retained_path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/inherited-metadata.json",
+          "sha256": "sha256:2729bb75675389f06896af56862263ddfc288d5cefe4407226f86d9f88ecaf0e"
+        }
+      ],
+      "original_blocker": "Development dataset and repaired static explorer are published with immutable read-back. The official OpenEnv SDK transport and actual default-server Docker image passed hosted qualification, including retained receipts, isolation, expiry/recovery and an exact clean 107-package installed/audited closure. Live personal compute-Space deployment remains blocked by account entitlement; no hardware or billing upgrade was made. Production participant service/private-store qualification remains separate. Review the JSON replacement before its maintenance window ends on 31 May 2027.",
+      "original_evidence_level": "E2",
+      "original_incomplete_plan_tasks": [
+        "- [ ] Task: Meet stable performance, fuzzing, security and supply-chain budgets.",
+        "- [ ] Task: Complete bridge, migration and deprecation policy.",
+        "- [ ] Task: Validate operational ownership, incident response and archival.",
+        "- [ ] Task: Phase verification and stable-release checkpoint.",
+        "- [~] Complete receiving validation and retain actual remote receipts in the consolidated review.",
+        "- [~] Complete public environment publication and live endpoint receiving checks. Actual hosted container qualification passed as recorded below. The current account is not PRO and no existing usable target Space is available; current Hugging Face policy requires a qualifying plan to create a Docker Space. No billing or hardware upgrade was activated. The guarded publisher remains closed for this target.",
+        "- [!] Live personal Docker-Space entitlement and production participant-service\n  qualification remain open. No billing/hardware upgrade or public deployment\n  was performed; this technical E2 result does not close the whole track."
+      ],
+      "original_parent_issue": 79,
+      "original_path": "conductor/tracks/t11-hugging-face-execution-and-publication",
+      "original_phase_issues": {
+        "P0": 73,
+        "P1": 74,
+        "P2": 77,
+        "P3": 78
+      },
+      "original_phase_status": {
+        "P0": "complete",
+        "P1": "complete",
+        "P2": "partial",
+        "P3": "planned"
+      },
+      "original_status": "prototype",
+      "original_track_id": "T11",
+      "successor_parent_issue": 238,
+      "successor_path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance",
+      "successor_phase_issues": {
+        "P0": 232,
+        "P1": 233,
+        "P2": 235,
+        "P3": 237
+      },
+      "successor_track_id": "T26",
+      "work_packages": [
+        {
+          "original_acceptance_criteria": [
+            "Dataset and Spaces exist."
+          ],
+          "original_evidence_level": "E2",
+          "original_id": "T11-P2-W02",
+          "original_issue_number": 76,
+          "original_record": {
+            "acceptance_criteria": [
+              "Dataset and Spaces exist."
+            ],
+            "blocker": "Dataset and repaired static explorer are published with immutable read-back. Official OpenEnv transport and the isolated default-server container passed hosted qualification. Live environment publication and endpoint replay remain open because the connected personal account lacks required compute-Space plan eligibility; production participant-service qualification remains separate.",
+            "description": "Publish verified Hub surfaces.",
+            "evidence": [
+              "scripts/setup_huggingface.py",
+              "benchmark/evidence/track-completion-2026-12-15/hf-dataset-bae6bd8cbb1f87894e4e17860f5c8109c672fbb7-receipt.json",
+              "benchmark/evidence/track-completion-2026-12-15/hf-explorer-29ee79665330ca4c96755f9592d8213d7cd1d6ab-receipt.json",
+              "hf/openenv/evidence/2026-12-15/receipt.json",
+              "benchmark/evidence/track-completion-2026-12-15/hf-openenv-deployment-preflight.json",
+              "benchmark/evidence/track-completion-2026-12-15/hf-explorer-38870c9bbbc083b9d4fe5641b5e7ec88b603ba23-receipt.json",
+              "benchmark/evidence/track-completion-2026-12-15/hf-explorer-repaired-live-delivery.json",
+              "benchmark/evidence/track-completion-2026-12-15/t11-openenv-hosted-9d68ddf-receipt.json"
+            ],
+            "evidence_level": "E2",
+            "id": "T11-P2-W02",
+            "phase": "P2",
+            "status": "partial",
+            "title": "Publish dataset, explorer and environment surfaces",
+            "track_id": "T11"
+          },
+          "original_status": "partial",
+          "successor_id": "T26-P2-W02",
+          "successor_issue_number": 234
+        },
+        {
+          "original_acceptance_criteria": [
+            "Space serves the hardened study app.",
+            "Response dataset is private and append-only.",
+            "Token material never appears in the repository."
+          ],
+          "original_evidence_level": "E0",
+          "original_id": "T11-P3-W01",
+          "original_issue_number": 172,
+          "original_record": {
+            "acceptance_criteria": [
+              "Space serves the hardened study app.",
+              "Response dataset is private and append-only.",
+              "Token material never appears in the repository."
+            ],
+            "blocker": "Requires qualified participant-facing service, private store, operational ownership, consent and withdrawal controls; development explorer publication does not satisfy this work package.",
+            "description": "Create the Hugging Face Space hosting the production study app and the private dataset repository that receives responses via a stored token outside the repository.",
+            "evidence": [
+              "hf/human-calibration/app.py",
+              "scripts/setup_huggingface.py",
+              "docs/steward-handoff-runbook.md"
+            ],
+            "evidence_level": "E0",
+            "id": "T11-P3-W01",
+            "phase": "P3",
+            "status": "blocked",
+            "title": "Deploy the public calibration Space and private response dataset",
+            "track_id": "T11"
+          },
+          "original_status": "blocked",
+          "successor_id": "T26-P3-W01",
+          "successor_issue_number": 236
+        }
+      ]
+    },
+    {
+      "archived_path": "conductor/archive/t18-accessibility-and-human-in-the-loop-creation",
+      "conditional_spec_tasks": [],
+      "detailed_protocol_sources": [],
+      "inherited_sources": [
+        {
+          "original_path": "conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/spec.md",
+          "retained_path": "conductor/tracks/t27-participant-and-accessibility-acceptance/inherited-spec.md",
+          "sha256": "sha256:26a4b7bc7980c7f037141e3cd5dd4ac71314292b5f94c0d8014cc944c11d1f7d"
+        },
+        {
+          "original_path": "conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/plan.md",
+          "retained_path": "conductor/tracks/t27-participant-and-accessibility-acceptance/inherited-plan.md",
+          "sha256": "sha256:fc413ae486989fb334ca8a6784030a4c69d8eae73ef6beb9286417f7e7967237"
+        },
+        {
+          "original_path": "conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/metadata.json",
+          "retained_path": "conductor/tracks/t27-participant-and-accessibility-acceptance/inherited-metadata.json",
+          "sha256": "sha256:0c6d4fe7a04a218b59890e0195bade078d7ecd6445cf4e4227967b20e9012ef2"
+        }
+      ],
+      "original_blocker": "The separate local practice UI has automated keyboard, reflow, session-isolation and safe-runtime evidence: the exact 67-package third-party closure audited clean and the guard precedes Gradio imports. Participant co-design, native assistive-technology evaluation, recruitment/consent execution, qualification of the participant runtime and private rating store, real human-in-the-loop studies and independent human review remain outstanding. Original scoped governance bytes are preserved; material study changes require re-determination. The JSON replacement requires review before its maintenance window ends on 31 May 2027.",
+      "original_evidence_level": "E2",
+      "original_incomplete_plan_tasks": [
+        "- [ ] Task: Meet stable performance, fuzzing, security and supply-chain budgets.",
+        "- [ ] Task: Complete bridge, migration and deprecation policy.",
+        "- [ ] Task: Validate operational ownership, incident response and archival.",
+        "- [ ] Task: Phase verification and stable-release checkpoint.",
+        "- [!] Complete participant co-design, native assistive-technology evaluation,\n  production-runtime/store qualification and real human-in-the-loop studies before\n  whole-track archival. The local practice checks do not satisfy those requirements."
+      ],
+      "original_parent_issue": 122,
+      "original_path": "conductor/tracks/t18-accessibility-and-human-in-the-loop-creation",
+      "original_phase_issues": {
+        "P0": 118,
+        "P1": 119,
+        "P2": 120,
+        "P3": 121
+      },
+      "original_phase_status": {
+        "P0": "complete",
+        "P1": "complete",
+        "P2": "complete",
+        "P3": "partial"
+      },
+      "original_status": "in_progress",
+      "original_track_id": "T18",
+      "successor_parent_issue": 244,
+      "successor_path": "conductor/tracks/t27-participant-and-accessibility-acceptance",
+      "successor_phase_issues": {
+        "P0": 239,
+        "P1": 240,
+        "P2": 241,
+        "P3": 243
+      },
+      "successor_track_id": "T27",
+      "work_packages": [
+        {
+          "original_acceptance_criteria": [
+            "Accessibility co-design review is recorded.",
+            "The interface passes the protocol's accessibility checks."
+          ],
+          "original_evidence_level": "E2",
+          "original_id": "T18-P3-W01",
+          "original_issue_number": 173,
+          "original_record": {
+            "acceptance_criteria": [
+              "Accessibility co-design review is recorded.",
+              "The interface passes the protocol's accessibility checks."
+            ],
+            "blocker": "Keyboard, small-screen, session-isolation and the locked 67-package practice-runtime checks pass on reference v2; real accessibility co-design, native assistive-technology testing and production participant qualification remain outstanding.",
+            "description": "Apply the accessibility protocol to the production study UI: co-design review, keyboard and screen-reader paths, and participant-facing accessibility statement before recruitment opens.",
+            "evidence": [
+              "docs/accessibility-protocol.md",
+              "hf/human-calibration/app.py",
+              "hf/human-calibration/reference_v2.py",
+              "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-qualification.json"
+            ],
+            "evidence_level": "E2",
+            "id": "T18-P3-W01",
+            "phase": "P3",
+            "status": "partial",
+            "title": "Co-design and audit accessibility of the public study interface",
+            "track_id": "T18"
+          },
+          "original_status": "partial",
+          "successor_id": "T27-P3-W01",
+          "successor_issue_number": 242
+        }
+      ]
+    }
+  ]
+}

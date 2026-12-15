@@ -1,0 +1,194 @@
+{
+  "actual_acquisition": {
+    "acquisition_after_owner_approval": true,
+    "byte_length_matches": 7,
+    "files": 7,
+    "git_blob_matches": 7,
+    "immutable_revisions_only": true,
+    "readme_body_retained": false,
+    "sha256_matches": 7,
+    "svgs": 6,
+    "tool": "mcp__codex_apps__github_fetch_file"
+  },
+  "all_prior_ledger_decisions_unchanged": true,
+  "all_prior_registry_entries_unchanged": true,
+  "analysis": {
+    "admission_status": "pending-independent-review",
+    "animated_artifact_rendered": false,
+    "artifact_count": 6,
+    "empirical_release_claim_permitted": false,
+    "evidence_level": "E2",
+    "release_eligible": false,
+    "static_profile_accepted": 5,
+    "static_profile_rejected": 1
+  },
+  "bindings": [
+    {
+      "path": "src/pelicanbench/source_rights.py",
+      "sha256": "sha256:e38217cb72063a87e6a72e5289065476a7aac2ba766ee0bf7d5e83b318839d3c",
+      "size_bytes": 26199
+    },
+    {
+      "path": "scripts/analyse_licensed_history.py",
+      "sha256": "sha256:1168a4ec8b498e9f32a5cebc4d453ee11168fd0954339cc5450737b1cd140cf3",
+      "size_bytes": 8881
+    },
+    {
+      "path": "scripts/check_rights.py",
+      "sha256": "sha256:1fc6ab2efe63dc0cb45389f0a4d2add2354447db720d5a5ead8b8f4e6af0d5d1",
+      "size_bytes": 2156
+    },
+    {
+      "path": "tests/contract/test_candidate_permission_scope.py",
+      "sha256": "sha256:30ccef81eca16c16f110ce149a8a8548b36cbe546b45f29feef81d90b8990729",
+      "size_bytes": 7741
+    },
+    {
+      "path": "tests/integration/test_licensed_history.py",
+      "sha256": "sha256:d08cd6b6a9d5db2cc0d6fd8c9830d0a19c06fd9ea503cec524d488907eea5e01",
+      "size_bytes": 10854
+    },
+    {
+      "path": "tests/test_source_rights.py",
+      "sha256": "sha256:efe0e4cb1d7fa6d1e8940838c2e8417d52653c819ee9215cbaa7ee0dc3f7bfbc",
+      "size_bytes": 19116
+    },
+    {
+      "path": "tests/edge/test_bibliographic_rights_metadata.py",
+      "sha256": "sha256:8f286cce2fd8c0d3f480aeb28f949526e1b488a70ceca382b5383b8ca8609b0f",
+      "size_bytes": 3899
+    },
+    {
+      "path": "data/sources/source-registry.json",
+      "sha256": "sha256:cd64b01d908021cead56425339603320777f0113077a0e7d9e04f666bf670067",
+      "size_bytes": 3023
+    },
+    {
+      "path": "data/sources/rights-ledger.json",
+      "sha256": "sha256:b18303304ff8711204725845c5ccc66087e2d0a838a451337728b8d1524d49ee",
+      "size_bytes": 3019
+    },
+    {
+      "path": "data/candidates/licensed-history/manifest.json",
+      "sha256": "sha256:eb3d19c127387f2b022d94d58d5e8174f766e72b68437e649b7c21c4053790f9",
+      "size_bytes": 5794
+    },
+    {
+      "path": "docs/t05-source-admission-2026-12-15.md",
+      "sha256": "sha256:b6381617c728d5768d9e521b5d51ba9019b27aa3d67822879c33b597ac5ae11e",
+      "size_bytes": 9654
+    },
+    {
+      "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-source-steward-decision.json",
+      "sha256": "sha256:7b67644ccc6710b60d128d678dbbbf72e4a993875bc549647685d859855cd770",
+      "size_bytes": 12672
+    },
+    {
+      "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-authorized-history-analysis.json",
+      "sha256": "sha256:39cc326ea2815995ca6fad651a26cb39fc9288d30a628cf57db972d4522ef613",
+      "size_bytes": 23188
+    }
+  ],
+  "bindings_apply_to": "Final post-review implementation and current admitted metadata; earlier red/green phases are retained as dated development evidence.",
+  "frozen_evidence_unchanged": [
+    {
+      "path": "docs/rights-review-packet-t01-2026-08-19.md",
+      "sha256": "sha256:793fe505dc46011ddad1e8d1cff89d124cd19db7cd62bb6b01a4dd58b3b63045",
+      "size_bytes": 16125
+    },
+    {
+      "path": "benchmark/evidence/source-history-2026-12-15/candidate-history-analysis.json",
+      "sha256": "sha256:61a27f6cfe0dc42f66bf1195123643785dc184a89a74b8320810ff3bc4e76d32",
+      "size_bytes": 23197
+    },
+    {
+      "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-rights-review-packet.json",
+      "sha256": "sha256:c06ecc22e4fe37884a82482f2592d3a9f546f6e03aece2785a730047fb696840",
+      "size_bytes": 13060
+    },
+    {
+      "path": "docs/t05-candidate-rights-decision-2026-12-15.md",
+      "sha256": "sha256:4f8a2bc99384f152472a317d933b6733a1b0677905c154966da422a4de921a6d",
+      "size_bytes": 3283
+    },
+    {
+      "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-rights-panel-review-a.json",
+      "sha256": "sha256:ca2305bda80d076d331ea386f5a666f4d070ecb3815050e9ad4c8c88a68e0f49",
+      "size_bytes": 13641
+    },
+    {
+      "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-rights-panel-review-b.json",
+      "sha256": "sha256:1684af16833ebc33377917b8ce35105956186ca3ae6e155d4d7b6c67e4e3b70c",
+      "size_bytes": 9614
+    }
+  ],
+  "green": [
+    {
+      "command": ".venv/bin/python -m pytest -q --tb=short tests/contract/test_candidate_permission_scope.py tests/integration/test_licensed_history.py tests/test_source_rights.py",
+      "passed": 104,
+      "phase": "before real admission"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q --tb=short tests/contract/test_candidate_permission_scope.py tests/integration/test_licensed_history.py tests/test_source_rights.py tests/edge/test_bibliographic_rights_metadata.py",
+      "passed": 137,
+      "phase": "after explicitly approved exact-source admission"
+    },
+    {
+      "command": ".venv/bin/ruff check src/pelicanbench/source_rights.py tests/contract/test_candidate_permission_scope.py tests/integration/test_licensed_history.py",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python scripts/check_rights.py",
+      "exit_code": 0,
+      "registered_sources": 5,
+      "sourced_records": 255
+    },
+    {
+      "command": ".venv/bin/python scripts/analyse_licensed_history.py --output benchmark/evidence/requested-track-followup-2026-12-15/t05-authorized-history-analysis.json",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q --tb=short tests/contract/test_candidate_permission_scope.py tests/integration/test_licensed_history.py tests/test_source_rights.py tests/edge/test_bibliographic_rights_metadata.py",
+      "passed": 142,
+      "phase": "final post-review receipt-marker guard; approved metadata unchanged"
+    }
+  ],
+  "independent_review_fix": {
+    "approved_metadata_and_steward_receipt_changed": false,
+    "finding": "Removing scope and candidate_inventory while retaining decision_receipt let the public audit/analyzer downgrade a new bounded decision to a legacy unscoped permission, including unrelated sourced JSONL content.",
+    "red": {
+      "command": ".venv/bin/python -m pytest -q --tb=no tests/contract/test_candidate_permission_scope.py tests/integration/test_licensed_history.py -k 'remove or invalid-receipt or escaping-receipt'",
+      "deselected": 35,
+      "failed": 5
+    },
+    "resolution": "Ledger schema 1.0.0 reserves decision_receipt for the exact-candidate-inventory contract. A receipt marker requires the scope/inventory pair and must be a bounded confined repository-relative JSON path. Genuine legacy decisions with none of the three markers are unchanged.",
+    "reviewer": "/root/remaining_t04_t05"
+  },
+  "limits": [
+    "Local engineering and byte verification, not a hosted CI receipt.",
+    "No scientific release acceptance, model provenance, empirical temporal validation or calibrated semantic outcome is supplied.",
+    "Root performs the independent implementation review and full repository harness."
+  ],
+  "operator": "/root/remaining_t02_t03",
+  "original_t01_three_fixture_input_hashes_unchanged": true,
+  "post_review_recorded_at": "2026-12-15T10:00:26Z",
+  "post_review_time_basis": "UTC tool observation after the 142-test final guard run",
+  "recorded_at": "2026-12-15T09:57:11Z",
+  "red": {
+    "command": ".venv/bin/python -m pytest -q --tb=short tests/contract/test_candidate_permission_scope.py tests/integration/test_licensed_history.py -k 'scope or scoped or unscoped'",
+    "deselected": 9,
+    "failed": 23,
+    "passed": 2,
+    "purpose": "Reproduce missing ledger artifact-scope enforcement with disposable project-original fixtures before implementation"
+  },
+  "repository_base_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+  "schema_version": "1.0.0",
+  "scope_contract": "Explicit exact-candidate-inventory scope requires both manifest path and exact-byte SHA-256. In schema 1.0.0, decision_receipt is a reserved bounded candidate marker and requires that same pair even if both fields are removed. Audit binds source and path, rejects scope omissions/tampering and unrelated non-bibliographic JSONL use. Genuine legacy decisions without scope, candidate_inventory or decision_receipt remain compatible. Authority for editing the permission ledger remains a human review decision.",
+  "source_permission_decision": "benchmark/evidence/requested-track-followup-2026-12-15/t05-source-steward-decision.json",
+  "status": "passed-local-implementation-verification",
+  "time_basis": "UTC tool observation after fresh analysis and tests, before receipt assembly"
+}

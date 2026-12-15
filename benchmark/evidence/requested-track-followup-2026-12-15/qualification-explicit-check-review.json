@@ -1,0 +1,71 @@
+{
+  "schema_version": "qualification-explicit-check-review-v1",
+  "compared_against": "original staged PR245 head5bccb3d source",
+  "source_only_transform": "Assert(predicate) to _require(predicate), preserving all remaining AST including optimization debugguards",
+  "scripts": [
+    {
+      "path": "scripts/qualify_human_collection_http_v2.py",
+      "staged_original_sha256": "e71534032581346413ae47437b556c90b66a1a76f3315a92df6d4916f789db25",
+      "reviewed_source_sha256": "76eb4d1832c885692b105be4ed99153c6539fd3e4e13fd36a4bae2924531a001",
+      "original_assertions": 18,
+      "remaining_assertions": 0,
+      "whole_module_ast_matches_after_only_assert_conversion_and_helper_removal": true
+    },
+    {
+      "path": "scripts/check_human_collection_http_browser.py",
+      "staged_original_sha256": "0aa6c0ffe731faf258c3c96ee310ba908c02992b17d35bb1a9951af86faa75ae",
+      "reviewed_source_sha256": "f113494f014e4b73cdf0708264949dfb98ec408299ea0014c06574defe2e73ab",
+      "original_assertions": 25,
+      "remaining_assertions": 0,
+      "whole_module_ast_matches_after_only_assert_conversion_and_helper_removal": true
+    }
+  ],
+  "total_assertions_replaced": 43,
+  "optional_browser_runtime_executed": false,
+  "comparison_scope": "Explicit-check-only edit, before any later failed-media UI regression additions to the browser checker.",
+  "verification": {
+    "runtime": "3.12.16",
+    "command": "python -m unittest discover -s tests/contract -p test_qualification_checks.py -v",
+    "tests_passed": 2,
+    "shared_helper_consumers": 2,
+    "normal_false_inputs": 6,
+    "normal_true_inputs": 5,
+    "optimized_false_inputs": 6,
+    "optimized_python_flag": "-O",
+    "playwright_imported": false,
+    "ruff": "passed",
+    "test_source": "tests/contract/test_qualification_checks.py",
+    "test_source_sha256": "9eb5520591e188d7a18bffdd562f23087070834613388abc96940af84f22987b",
+    "static_audit": {
+      "files": 939,
+      "errors": 0,
+      "warnings": 71,
+      "existing_gate_unchanged": true
+    }
+  },
+  "shared_helper_revision": {
+    "path": "scripts/qualification_checks.py",
+    "sha256": "462010c7d124a61db1d6eea106ece7c43d60334fdbc5a2af39c2e2e07e82852f",
+    "reason": "Remove dynamic exec/compile from the test after the unchanged static audit rejected it as SEC001. Ordinary shared-module imports retain every original predicate.",
+    "scripts": [
+      {
+        "path": "scripts/qualify_human_collection_http_v2.py",
+        "sha256": "b93dd81986dfd58f7791ece066ef81c9f614bfbeb9782d6e18e05899ace554dd",
+        "original_predicates_preserved": 18,
+        "shared_helper_import": true,
+        "optimization_guard_preserved": true,
+        "helper_in_source_receipt": true
+      },
+      {
+        "path": "scripts/check_human_collection_http_browser.py",
+        "sha256": "9854ebe10fb45e650243f02f7cda28d086fda69718c018ccd3f1dd7cfaa1bd61",
+        "original_predicates_preserved": 25,
+        "shared_helper_import": true,
+        "optimization_guard_preserved": true,
+        "helper_in_source_receipt": true
+      }
+    ],
+    "dynamic_exec_or_compile_used": false,
+    "audit_or_global_baseline_exemptions_added": false
+  }
+}

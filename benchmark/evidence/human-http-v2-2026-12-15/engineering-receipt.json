@@ -1,0 +1,93 @@
+{
+  "baseline_commit": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+  "checks": [
+    "ruff",
+    "ty",
+    "basedpyright",
+    "node-syntax",
+    "bandit-no-findings",
+    "actual-uvicorn-http",
+    "actual-chromium-keyboard-flow"
+  ],
+  "collection_authorized": false,
+  "evidence_level": "E2",
+  "limitations": [
+    "production deployment/identity/private hosted storage and operational acceptance remain open",
+    "cache bytes are bounded and retrieval expires after60seconds; expired entries purge on next acceptance or shutdown",
+    "adapter restart or retrieval-window expiry cannot recover an undelivered grant",
+    "native assistive-technology, co-design and participant studies remain open"
+  ],
+  "model_calls": 0,
+  "production_qualified": false,
+  "real_participants": 0,
+  "recorded_date": "2026-12-15",
+  "review_fixes": [
+    {
+      "after": "passed",
+      "before": "failed",
+      "finding": "repeated caller cancellation released capacity while the service thread still ran",
+      "regression": "test_repeated_cancellation_cannot_release_a_running_service_thread"
+    },
+    {
+      "after": "passed",
+      "authority": "new HTTP-only nonce-bound original-grant retrieval for fixed60seconds; core consent transition unchanged",
+      "before": "failed",
+      "finding": "lost consent response consumed invitation without transport redelivery",
+      "regression": "test_lost_consent_delivery_retries_exact_nonce_once_and_revokes_with_core"
+    },
+    {
+      "after": "independent actual Chromium recovery passed",
+      "finding": "initial assignments request failure hid the only reload control",
+      "fix": "reload control moved to the successful-consent recovery section"
+    }
+  ],
+  "schema_version": "pelicanbench.human-http-engineering.v2",
+  "scope": "synthetic loopback HTTP adapter and browser interface",
+  "targeted_tests": {
+    "combined_line_branch_coverage_percent": 93.82,
+    "new_adapter_tests": 48,
+    "passed": 97
+  },
+  "unchanged_inputs": [
+    {
+      "path": "src/pelicanbench/human_collection_v2.py",
+      "sha256": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7"
+    },
+    {
+      "path": "docs/human-evaluation-protocol.md",
+      "sha256": "sha256:b1d666083e925f105f4c59cf0516b1fa00ecf80a2a9dbe1dc8d74ee4cec6f6be"
+    },
+    {
+      "path": "hf/human-calibration/app.py",
+      "sha256": "sha256:21c41f2ac95c6e18d1567fc55205b6aaf7c70cacfb638436f1bef7e3c70b3c7a"
+    },
+    {
+      "path": "docs/participant-governance-packet-rb05c3-2026-08-23.md",
+      "sha256": "sha256:488ac9fc112e2e9ca578b8bd04691cdfe3af25ae9975af29147003949cf12b29"
+    },
+    {
+      "path": "docs/participant-governance-determination-2026-08-23.yaml",
+      "sha256": "sha256:b629d65ce1eaab4a34fa35c099b1022676913a3aa79b103a00f4a089b886d544"
+    },
+    {
+      "path": "docs/participant-governance-exemption-addendum-2026-08-23.yaml",
+      "sha256": "sha256:28b0c68860f1e0695069cfa89f6c445e6c5cef61e32c4c55196568f24a1d6e6d"
+    },
+    {
+      "path": "benchmark/human-calibration/study-spec.json",
+      "sha256": "sha256:a14b9fc8c5c753f572cfbc3aab0ed93d69a0aa42ec157aad4c9d45fa682ffd74"
+    },
+    {
+      "path": "benchmark/human-calibration/operations-policy.json",
+      "sha256": "sha256:40401f3eebdd070b3eb34f1c519732b0c5227d0d3b9fdada3885b0b5ed186e40"
+    },
+    {
+      "path": "hf/human-calibration/reference-v2-runtime/uv.lock",
+      "sha256": "sha256:3585f866dd434be5cf47c53671981baa7dd91bea094e20fd872de5ff80299166"
+    },
+    {
+      "path": "hf/openenv/uv.lock",
+      "sha256": "sha256:15b6a75eb38d8bf209ab33f1e8b739de103d72020a48a3458c0bbd93e8b22c7f"
+    }
+  ]
+}

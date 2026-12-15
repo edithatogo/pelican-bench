@@ -1,0 +1,230 @@
+{
+  "all_eight_inventory_rows_verified": true,
+  "artifact_checks": [
+    {
+      "accepted": false,
+      "artifact_id": "bbinwang-pelican-bicycle:LICENSE",
+      "git_blob": "9c7cb5074fc8325b20e3f46c63c42b2bf896c0bf",
+      "locator": "https://github.com/bbinwang/pelican-bicycle/blob/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/LICENSE",
+      "queried_revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+      "recommendation": "recommend-specified-use-after-explicit-steward-acceptance",
+      "recorded_content_sha256": "sha256:54736eadb1d9dc674796816bddd4911c1d54cac262ce8e1f1f03a41bc9a99eb8",
+      "sha256_basis": "Fresh document text read and independently recomputed",
+      "size_bytes": 1065,
+      "upstream_metadata_match": true
+    },
+    {
+      "accepted": false,
+      "artifact_id": "bbinwang-pelican-bicycle:README.md",
+      "git_blob": "8eb324851a2addebfadc62729076a6270536f451",
+      "locator": "https://github.com/bbinwang/pelican-bicycle/blob/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/README.md",
+      "queried_revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+      "recommendation": "keep-link-and-bibliographic-metadata-only",
+      "recorded_content_sha256": "sha256:e9d95da113b6f29dc83f8caf09318428df33b726c04ccc03d7a665c85320df6b",
+      "sha256_basis": "Fresh document text read and independently recomputed",
+      "size_bytes": 8183,
+      "upstream_metadata_match": true
+    },
+    {
+      "accepted": false,
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+      "git_blob": "82d2109629218de6151665174c2846c0cbd414eb",
+      "locator": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/svgs/Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+      "queried_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6",
+      "recommendation": "recommend-specified-use-after-explicit-steward-acceptance",
+      "recorded_content_sha256": "sha256:c55dcfab90cf81f2644e659e8927bacdae1250132688ebd09103bc4e1984b041",
+      "sha256_basis": "Prior acquisition inventory; raw SVG bytes were not retrieved in this review",
+      "size_bytes": 2926,
+      "upstream_metadata_match": true
+    },
+    {
+      "accepted": false,
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+      "git_blob": "c90b3b4afe4ace30bcc58b0c4ce7bd5511079d81",
+      "locator": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/svgs/Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+      "queried_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6",
+      "recommendation": "recommend-specified-use-after-explicit-steward-acceptance",
+      "recorded_content_sha256": "sha256:ca08fa51d5132238d6e714f5f0880ca9747cfc5598c8090519aee402fb3be5fd",
+      "sha256_basis": "Prior acquisition inventory; raw SVG bytes were not retrieved in this review",
+      "size_bytes": 3120,
+      "upstream_metadata_match": true
+    },
+    {
+      "accepted": false,
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen3.6-27B-Q4KM.svg",
+      "git_blob": "c69db6fa32fa5e3dda4152bc76c426fadfd3b221",
+      "locator": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/svgs/Qwen3.6-27B-Q4KM.svg",
+      "queried_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6",
+      "recommendation": "recommend-specified-use-after-explicit-steward-acceptance",
+      "recorded_content_sha256": "sha256:0174b2b40b0d7ed2fbbac13a63e97847dcb9338d15895644a3fdca2a14f8709b",
+      "sha256_basis": "Prior acquisition inventory; raw SVG bytes were not retrieved in this review",
+      "size_bytes": 7868,
+      "upstream_metadata_match": true
+    },
+    {
+      "accepted": false,
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+      "git_blob": "c457d1a662d28ca3912ce982768cf8dd74cdccfd",
+      "locator": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/svgs/Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+      "queried_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6",
+      "recommendation": "recommend-specified-use-after-explicit-steward-acceptance",
+      "recorded_content_sha256": "sha256:48344c2beafb759371b368bae698e95792da1bfed9c760fc564d49e190c58434",
+      "sha256_basis": "Prior acquisition inventory; raw SVG bytes were not retrieved in this review",
+      "size_bytes": 7297,
+      "upstream_metadata_match": true
+    },
+    {
+      "accepted": false,
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen3.8-27B-UD-Q4_K_XL.svg",
+      "git_blob": "e5fad6e4c117df0e430e07e19003ecef58f04d36",
+      "locator": "https://github.com/bbinwang/pelican-bicycle/blob/b14acbb2ebe9d9be5f0dec3d35d8f4ae6fcaa432/svgs/Qwen3.8-27B-UD-Q4_K_XL.svg",
+      "queried_revision": "b14acbb2ebe9d9be5f0dec3d35d8f4ae6fcaa432",
+      "recommendation": "recommend-specified-use-after-explicit-steward-acceptance",
+      "recorded_content_sha256": "sha256:e48736b21f0ed11c044e2ca06937a3d0dce5b0ddc4118283adc69216638b8f59",
+      "sha256_basis": "Prior acquisition inventory; raw SVG bytes were not retrieved in this review",
+      "size_bytes": 16465,
+      "upstream_metadata_match": true
+    },
+    {
+      "accepted": false,
+      "artifact_id": "bbinwang-pelican-bicycle:svgs/Qwen4-35B-A3B-NVFP4-KVFP8.svg",
+      "git_blob": "c94f0da6b493c1e3dd2560cfde2b5491a8b06b9d",
+      "locator": "https://github.com/bbinwang/pelican-bicycle/blob/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/svgs/Qwen4-35B-A3B-NVFP4-KVFP8.svg",
+      "queried_revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+      "recommendation": "recommend-specified-use-after-explicit-steward-acceptance",
+      "recorded_content_sha256": "sha256:0639fbe26698f9ca41a518629074b61b755bd1359b70c5f217193ff490703780",
+      "sha256_basis": "Prior acquisition inventory; raw SVG bytes were not retrieved in this review",
+      "size_bytes": 8183,
+      "upstream_metadata_match": true
+    }
+  ],
+  "current_raw_svg_files": 0,
+  "empirical_release_claim_permitted": false,
+  "evidence_level": "E2",
+  "findings": [
+    {
+      "finding": "Initial proposed use named retention without explicitly stating public repository redistribution.",
+      "resolution": "The reviewed packet now explicitly proposes copying and public redistribution of the exact six SVGs plus the copyright/permission notice in edithatogo/pelican-bench.",
+      "severity": "resolved-clarification"
+    },
+    {
+      "finding": "No registry source entry, rights-ledger admission or human steward acceptance currently exists.",
+      "resolution_required": "Keep current source inventory metadata-only until the steward accepts this exact scope and a separate artifact-scoped registry/ledger decision is recorded.",
+      "severity": "acceptance-pending"
+    }
+  ],
+  "input_checks": [
+    {
+      "matches": true,
+      "path": "data/sources/source-registry.json",
+      "sha256": "sha256:2270abde106c3a5962f04947eb38f1d67472354456fb5e3a41d93ffd0024f793",
+      "size_bytes": 1871
+    },
+    {
+      "matches": true,
+      "path": "data/sources/rights-ledger.json",
+      "sha256": "sha256:db3e940c1939947315baabb406804fc1cb915ba14f270254ab3466127d1bf73f",
+      "size_bytes": 1923
+    },
+    {
+      "matches": true,
+      "path": "data/candidates/licensed-history/manifest.json",
+      "sha256": "sha256:6a1561675f0165739cb5ca2b9dcfd30cf15a478f30b324361f12655cea622b05",
+      "size_bytes": 5615
+    },
+    {
+      "matches": true,
+      "path": "benchmark/evidence/source-history-2026-12-15/candidate-history-analysis.json",
+      "sha256": "sha256:61a27f6cfe0dc42f66bf1195123643785dc184a89a74b8320810ff3bc4e76d32",
+      "size_bytes": 23197
+    },
+    {
+      "matches": true,
+      "path": "docs/independent-rights-review-packet.md",
+      "sha256": "sha256:024c39ec67a9efb78d9b107b9b24a1b0f306d333bc1d210c114ba2560cc18be5",
+      "size_bytes": 6991
+    },
+    {
+      "matches": true,
+      "path": "docs/source-rights-incident-runbook.md",
+      "sha256": "sha256:9756193301279d205ea63edcd3256364c94e4c9a5aa419841aa34035230d9ab8",
+      "size_bytes": 2142
+    }
+  ],
+  "limitations": [
+    "This is an independent agent review within the repository workflow, not an independent human or legal adjudication and not a steward acceptance.",
+    "Git tree metadata independently confirms SVG identity/length; SVG SHA-256 values remain the prior acquisition values until an authorized fresh byte verification.",
+    "A publisher licence does not authenticate model weights, original run settings, generation date, provenance, semantic correctness, sample representativeness or a model-progress inference.",
+    "Six convenience-source outputs across differing model settings cannot complete T05 empirical temporal validation.",
+    "The historical analysis report is unchanged; it records five static accepts and one animated rejection."
+  ],
+  "raw_svg_bytes_retrieved": false,
+  "receipt_payload_sha256": "sha256:e39a537c9da2cc4bfe21026fdcd199a91434972a7b203a88061895e3562bc0d1",
+  "receipt_statement": "The identified reviewer recommends only the explicit bounded decision above; no permission ledger, benchmark acceptance or human evidence was created by this review.",
+  "recommendation": {
+    "accepted": false,
+    "conditions": [
+      "Before adding any source bytes, record the new source and exact proposed use in the registry and rights ledger through a separately reviewed change; preserve the earlier accepted source receipt and inventory history.",
+      "Recheck actual acquired bytes against both the recorded SHA-256 and Git blob identities, exact byte lengths and immutable locators.",
+      "Preserve the 2026 bbinwang copyright and MIT permission notice with redistributed copies or substantial portions.",
+      "Apply admission only to the six named SVGs and accompanying licence; do not copy README commentary or expand to other upstream files.",
+      "Retain Qwen3.8-27B-UD-Q4_K_XL.svg as an animated rejection under the static evaluator; licence permission does not alter evaluator admissibility.",
+      "Use publication timestamps only as publication timestamps and model names only as publisher attribution.",
+      "Keep empirical_release_claim_permitted and release_eligible false until their separate execution, annotation and temporal-validation evidence exists.",
+      "Do not extend this decision to Simon Willison commentary, linked third-party images or any other source."
+    ],
+    "decision": "recommend-accept-exact-described-use",
+    "description": "After explicit steward acceptance and a recorded artifact-scoped source/rights decision, permit the exact six named SVGs plus their accompanying MIT licence to be copied into the public repository for attributed descriptive analysis. Keep README prose linked metadata only.",
+    "steward_decision": null
+  },
+  "registry_source_present": false,
+  "release_eligible": false,
+  "repository_revision": "45fc51bb759ecf2890752fc13de6a6e7db8008a9",
+  "review_id": "t05-mit-candidates-panel-a-2026-12-15",
+  "reviewed_decision_document": {
+    "path": "docs/t05-candidate-rights-decision-2026-12-15.md",
+    "sha256": "sha256:4f8a2bc99384f152472a317d933b6733a1b0677905c154966da422a4de921a6d"
+  },
+  "reviewed_packet": {
+    "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-rights-review-packet.json",
+    "sha256": "sha256:c06ecc22e4fe37884a82482f2592d3a9f546f6e03aece2785a730047fb696840"
+  },
+  "reviewed_source_inputs": {
+    "path": "benchmark/evidence/requested-track-followup-2026-12-15/t05-source-review-inputs.json",
+    "sha256": "sha256:d0e8a940d84f9068d7edf93bd6c397d55efc13ad6d2f6319630d6343ccbac483"
+  },
+  "reviewer": {
+    "agent_id": "/root/remaining_t04_t05",
+    "completed_at": "2026-12-15T09:43:06.141735+00:00",
+    "conflict_declaration": "none",
+    "conflict_details": null,
+    "independence_basis": "Distinct child-agent run performed fresh upstream LICENSE/README and three immutable tree reads, recomputed source document hashes and independently compared all local packet and inventory bindings. The reviewer did not author the T05 packet.",
+    "methods_and_limits": "Read-only source terms and repository metadata review. No source-owner contact, external legal determination, human empirical validation or raw SVG retrieval was performed.",
+    "other_work_disclosure": "This agent implemented the separate T04 corpus identity repair; it has not altered the T05 inventory, source registry, rights ledger or original analysis report.",
+    "packet_preparer": "/root",
+    "role": "independent-rights-review-agent",
+    "structured_verification_started_at": "2026-12-15 09:41:07 UTC"
+  },
+  "rights_ledger_decision_present": false,
+  "schema_version": "candidate-rights-panel-review-v1",
+  "source_document_checks": [
+    {
+      "git_blob": "9c7cb5074fc8325b20e3f46c63c42b2bf896c0bf",
+      "path": "LICENSE",
+      "sha256": "sha256:54736eadb1d9dc674796816bddd4911c1d54cac262ce8e1f1f03a41bc9a99eb8",
+      "size_bytes": 1065,
+      "url": "https://github.com/bbinwang/pelican-bicycle/blob/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/LICENSE",
+      "verified": true
+    },
+    {
+      "git_blob": "8eb324851a2addebfadc62729076a6270536f451",
+      "path": "README.md",
+      "sha256": "sha256:e9d95da113b6f29dc83f8caf09318428df33b726c04ccc03d7a665c85320df6b",
+      "size_bytes": 8183,
+      "url": "https://github.com/bbinwang/pelican-bicycle/blob/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/README.md",
+      "verified": true
+    }
+  ],
+  "source_registry_or_rights_ledger_changed": false,
+  "status": "panel-recommendation-complete-steward-decision-pending"
+}

@@ -28,7 +28,9 @@ def test_primary_metadata_correction_does_not_rewrite_historical_registry(root: 
     assert reference["issued"] == {"date-parts": [[2026, 4, 19]]}
     assert "DOI" not in reference
     assert registry == original
-    assert len(result) == 4
+    assert sorted(item["id"] for item in result) == sorted(
+        item["source_id"] for item in registry["sources"]
+    )
     legacy = source_registry_to_csl(registry)
     unchanged = next(item for item in legacy if item["id"] == "rareinsights-agentic")
     assert unchanged["title"] == "What a pelican on a bike can't tell you about AI"
