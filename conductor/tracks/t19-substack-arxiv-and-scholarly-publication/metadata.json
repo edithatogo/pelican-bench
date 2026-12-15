@@ -1,5 +1,5 @@
 {
-  "blocker": "Actual SourceRight validation/report and Authentext protected-literal checks have run; the revised methods draft builds with Tectonic. The pinned provider build is awaiting hosted verification because local TeX formats/qpdf are unavailable. Reference verification, empirical results, authorship/category/licence decisions and actual scholarly publication remain outstanding.",
+  "blocker": "Actual SourceRight validation and Authentext protected-literal checks ran; the pinned publication provider passed its hosted tests, pdfLaTeX build and qpdf/font audit. The observed runtime is TeX Live 2023/Debian. Reference verification coverage, empirical results, authorship/category/licence decisions and actual scholarly publication remain outstanding.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "publications/substack",
@@ -17,7 +17,10 @@
     "benchmark/evidence/completion-2026-12-15/t19-local-tool-execution.json",
     "benchmark/evidence/completion-2026-12-15/t19-authentext-verification.json",
     "benchmark/evidence/completion-2026-12-15/t19-sourceright-validation.json",
-    "benchmark/evidence/completion-2026-12-15/t19-sourceright-coverage.json"
+    "benchmark/evidence/completion-2026-12-15/t19-sourceright-coverage.json",
+    "benchmark/evidence/track-completion-2026-12-15/publication-provider-hosted-receipt.json",
+    "publications/arxiv/reference-metadata-corrections.json",
+    "tests/unit/test_publication_metadata.py"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -42,5 +45,5 @@
   "title": "Substack, arXiv and scholarly publication",
   "track_id": "T19",
   "type": "programme",
-  "updated_at": "2026-12-15T03:47:35Z"
+  "updated_at": "2026-12-15T05:36:16.125188+00:00"
 }

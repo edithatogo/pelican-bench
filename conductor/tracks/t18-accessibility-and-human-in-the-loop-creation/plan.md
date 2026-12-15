@@ -53,3 +53,20 @@
 - [!] Complete participant co-design, native assistive-technology evaluation,
   production-runtime/store qualification and real human-in-the-loop studies before
   whole-track archival. The local practice checks do not satisfy those requirements.
+
+## Optional practice-runtime qualification — 15 December 2026
+
+- [x] Lock and export the complete optional UI dependency closure; audit all 67
+  third-party packages with no known vulnerabilities, ignored advisories or skips.
+- [x] Call the shared JSON runtime guard before importing Gradio. Verify exact
+  replacement distributions, actual alias identity and the collision regression;
+  reject unsafe or maintenance-expired runtimes. The core runtime gains no dependency.
+- [x] Re-run the existing eight browser check groups with the actual installed
+  closure and unchanged UI function definitions. Four governed source files and
+  both historical T18 receipts retain their exact hashes.
+- [~] Receive the final consolidated harness; keep participant and native
+  assistive-technology acceptance open. This closes a practice-runtime defect,
+  not a participant study requirement.
+
+Evidence: `benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-qualification.json`,
+`hf/human-calibration/reference-v2-runtime`, `tests/unit/test_human_reference_runtime.py`.

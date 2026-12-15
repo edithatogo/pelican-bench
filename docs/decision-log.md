@@ -742,3 +742,74 @@ now rejects archives with incomplete phases or work packages.
 SVG weights and frozen T14 bytes remain unchanged. Historical diagnostic receipts
 remain available; agreement, reliability and trajectory comparisons must identify
 the corrected implementation revision.
+
+## D049 — Apply review findings and retain observed execution outcomes
+
+**Date:** 15 December 2026. **Status:** accepted engineering corrections; remaining
+scientific and operational decisions retain their stated gates.
+
+The first fixed GitHub Actions CPU canary completed all nine cells and failed
+model qualification. Preserve its r8 receipt, including four valid secure renders,
+three rejected complete SVGs and two incomplete generations. Do not reconstruct
+the original message bodies that were not retained. AMD009 records the HTTPS
+redirect repair and AMD010 introduces opt-in bounded, credential-redacted response
+retention for future execution. Complete and truncated records both require a
+valid full-content identity; truncation never implies full-body retention. Model
+requests, candidate panels and the initial negative result remain unchanged.
+
+Review of raw candidate SVG distribution found missing artifact-scoped source
+clearance. Remove those bytes from the receiving tree and retain immutable metadata
+and the historical analysis, without erasing prior Git history or inventing a new
+rights decision. Audit raw candidate files and typed metadata directly: a
+candidate label, nested object or scalar metadata field cannot waive the boundary.
+
+Receive the shared numeric privacy review through repository-standards #463 and
+pin its verified receiving commit. Preserve the unrelated image-source failure
+as a separate qualification result. The privacy action does not use that image.
+Do not weaken scanners or use a numeric false-positive review as source admission.
+
+Qualify the official OpenEnv transport as an isolated optional development surface.
+Use the maintained vendor-supported JSON compatibility replacement with an exact
+lock, full audit, identity/regression guard and maintenance expiry. Preserve the
+original failed audit. The scripted Canvas wrapper is not a benchmark scorer or
+human study service. Actual container execution is a hosted gate; a Python package
+audit does not qualify the base OS. The connected account has no PRO entitlement
+for a new Docker Space; no plan, billing or hardware upgrade is authorized here.
+
+Share the standard-library-only guard with the separate practice UI, verifying
+its exact locked and audited runtime before UI imports. Preserve all governed
+reference bytes and historical receipts. Re-run the established practice browser
+checks; a successful technical replay does not qualify participant operation.
+
+Repair the native mutation campaign's tracked-input staging, NumPy re-import,
+coverage path and pytest routing defects without removing configured target
+modules, test paths or assertions. Prove generated-code execution and retain
+campaign results from the actual source. A miniature killed-mutant test is not a
+full campaign. Qualify infrastructure changes through the same bounded full
+GitHub Actions lane used for scheduled/manual execution.
+
+Implement the optional rendered-text audit without changing the normative
+firewall or scorer. Bound the local process and canonical pixels, fix descendant
+cleanup, and retain actual transcription errors and clean-control false positives.
+The audit is a manual-review signal; no outcome grants judge eligibility or
+establishes malicious intent. Human adjudication and detector calibration remain
+open.
+
+The static explorer's nested-input guard and offline restore checks address its
+declared artifact-inspection scope. T13 may close at E2 only after its repaired
+source passes the full harness and immutable Hub publication/read-back. No human
+usability, future voting service or sustained E5 operation is inferred. Other
+tracks retain incomplete phases or work packages where their actual criteria
+remain unmet.
+
+Verify the current Entire binary and generated Codex hooks, but retain the actual
+`trust_review_needed` and absent-session result. Do not reconstruct earlier session
+provenance or upload transcripts. Correct the publication-only Substack title/date
+against its primary page while preserving the historical source registry and
+unverified SourceRight sidecar. Bibliographic metadata checking is not scholarly
+acceptance or permission to submit a paper.
+
+**Evidence:** `docs/tracks-t00-t20-review-2026-12-15.md`, the dated receipt directory,
+`hf/openenv/evidence/2026-12-15/`, `docs/static-explorer-operations.md`,
+`docs/quality-engineering.md`, `docs/entire-provenance.md` and
+`publications/arxiv/reference-metadata-corrections.json`.

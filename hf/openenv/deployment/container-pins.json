@@ -1,0 +1,34 @@
+{
+  "images": [
+    {
+      "config_digest": "sha256:44e54bc40e42d51a13d45b6afddb86a731970ec34c5c8ee1e906f50534b7d932",
+      "layer_digests": [
+        "sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4",
+        "sha256:a132b0d98ac14929f9dc9eb15e0f44690ef75cdffb5bcb82dd4e0786e8e1ae53",
+        "sha256:254c587f6c4eec29b0ffcda6ebd841b8f0918586f6b84946c93992322b79c9f8",
+        "sha256:47e2fd9acc039c60a4284a0829d53d5df2fac947f327fdc880808fd6dee4de6c"
+      ],
+      "manifest_digest": "sha256:8113e7fe6bf6713f1db2c837e440008dee31fa8455f28f7cc9b087044436edba",
+      "platform": "linux/amd64",
+      "registry": "registry-1.docker.io",
+      "repository": "library/python",
+      "tag_at_pin": "3.14.11-slim-bookworm",
+      "verification": "Registry response bytes matched the named SHA-256 manifest digest."
+    },
+    {
+      "config_digest": "sha256:7a4a3d029284ad99e0fa94701092c7bf6f52803fbbd5df5b2d78954bf89527c9",
+      "layer_digests": [
+        "sha256:9dd02393cfd146be9694a2008bfa8120ac426bfdeb3d6be0af39819a5e12e623",
+        "sha256:32302ec0940baa70a7c8fb31ec1ad030fc587d97d080ed9653ef9d3222130ed3"
+      ],
+      "manifest_digest": "sha256:5cbec7ab7753a6c763c6dda6a38f085c8c585ec9f53cfb4e7368b79ca30bc881",
+      "platform": "linux/amd64",
+      "registry": "ghcr.io",
+      "repository": "astral-sh/uv",
+      "tag_at_pin": "0.11.8",
+      "verification": "Registry response bytes matched the named SHA-256 manifest digest."
+    }
+  ],
+  "observed_date": "2026-12-15",
+  "schema_version": "openenv-container-pins-v1"
+}

@@ -28,10 +28,11 @@ STATIC_FILES = {"README.md", "index.html", "explorer.mjs", "styles.css"}
 
 
 def validate_publication_targets(targets: list[str]) -> None:
-    """Keep the unimplemented transport and unreviewed Space runtimes ineligible."""
+    """Keep unqualified compute deployments outside the public snapshot publisher."""
     if "openenv" in targets:
         raise SystemExit(
-            "OpenEnv is a transport placeholder, not a qualified Space deployment. "
+            "OpenEnv deployment is held pending image qualification, an eligible "
+            "compute account and live endpoint verification. "
             "Select --target dataset or --target explorer; publication was not attempted."
         )
     if "explorer" not in targets:
@@ -174,7 +175,7 @@ def main() -> int:
     selected = list(dict.fromkeys(args.target or TARGETS))
     for name in selected:
         repo_type, repo_id, folder = TARGETS[name]
-        state = " (deployment held: transport placeholder)" if name == "openenv" else ""
+        state = " (compute deployment qualification pending)" if name == "openenv" else ""
         print(f"{repo_type}: {repo_id} <- {folder.relative_to(ROOT)}{state}")
     if not args.apply and not args.audit_only and not args.prepare_only:
         print(

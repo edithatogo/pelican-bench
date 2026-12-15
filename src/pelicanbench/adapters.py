@@ -16,6 +16,11 @@ from typing import Any, cast
 
 from .io import content_hash, write_json
 from .models import BenchmarkTask
+from .response_retention import (
+    RedactedModelResponse,
+    ResponseRetentionPolicy,
+    capture_redacted_model_response,
+)
 
 
 def _redact_provider_secret(value: Any, secret: str) -> Any:
@@ -50,12 +55,14 @@ class GenerationResult:
     media_type: str
     raw_response: str | None
     metadata: dict[str, Any]
+    retained_response: RedactedModelResponse | None = None
 
 
 class ModelAdapter(ABC):
     adapter_id: str
     model_id: str
     model_revision: str
+    response_retention: ResponseRetentionPolicy | None = None
 
     @abstractmethod
     def generate(self, task: BenchmarkTask, *, seed: int) -> GenerationResult:
@@ -207,6 +214,7 @@ class OpenAICompatibleAdapter(ModelAdapter):
         max_tokens: int = 12000,
         stream: bool = False,
         extra_body: Mapping[str, Any] | None = None,
+        response_retention: ResponseRetentionPolicy | None = None,
     ) -> None:
         if not base_url.startswith(("http://", "https://")):
             raise ValueError("base_url must use http or https")
@@ -216,6 +224,11 @@ class OpenAICompatibleAdapter(ModelAdapter):
             raise ValueError("max_tokens must be positive")
         if temperature < 0:
             raise ValueError("temperature cannot be negative")
+        if (
+            response_retention is not None
+            and type(response_retention) is not ResponseRetentionPolicy
+        ):
+            raise ValueError("response retention requires an explicit validated policy")
         self.base_url = base_url.rstrip("/")
         self.adapter_id = adapter_id
         self.model_id = model_id
@@ -229,6 +242,7 @@ class OpenAICompatibleAdapter(ModelAdapter):
         self.max_tokens = max_tokens
         self.stream = stream
         self.extra_body = dict(extra_body or {})
+        self.response_retention = response_retention
 
     @property
     def endpoint(self) -> str:
@@ -391,7 +405,25 @@ class OpenAICompatibleAdapter(ModelAdapter):
             raise
         except (KeyError, IndexError, TypeError, json.JSONDecodeError) as exc:
             raise RuntimeError("invalid OpenAI-compatible response structure") from exc
-        output = self._extract_svg(content)
+        captured = (
+            capture_redacted_model_response(
+                content,
+                credential=token,
+                task_id=task.task_id,
+                seed=seed,
+                policy=self.response_retention,
+            )
+            if self.response_retention is not None
+            else None
+        )
+        try:
+            output = self._extract_svg(content)
+        except RuntimeError as exc:
+            # Keep the original exception type/message and one invocation while
+            # making the already-redacted incomplete body available to the runner.
+            if captured is not None:
+                exc.__dict__["retained_response"] = captured
+            raise
         usage = value.get("usage", {})
         finish_reason = choice.get("finish_reason")
         return GenerationResult(
@@ -416,6 +448,7 @@ class OpenAICompatibleAdapter(ModelAdapter):
                     token,
                 ),
             },
+            retained_response=captured,
         )
 
 

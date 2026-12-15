@@ -73,3 +73,12 @@ This is E2 fixture evidence. No GitHub release or tag was created or modified by
 the implementation pass. Full-harness reception, an actual immutable release,
 remote attestation evidence, and independent reproduction remain explicit gates;
 P2 and P3 are not promoted by this repair alone.
+
+The actual initial PR #211 clean-clone workflow `49459846050` passed on Linux and
+macOS, with 1,552 tests and three explicit skips on each platform. Downloaded
+artifact digests, complete harness logs and all eleven replay artifacts were
+reverified against the actual detached merge checkout `eb12141b`. Both platforms
+produced the same replay manifest and result hashes despite their observed native
+environment differences. This is committed development-source E2 reproduction,
+not an independently controlled study or verification of a future published tag.
+See `benchmark/evidence/track-completion-2026-12-15/initial-clean-clone/receipt.json`.

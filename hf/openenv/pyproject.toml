@@ -1,0 +1,21 @@
+[project]
+name = "pelicanbench-openenv-surface"
+version = "0.1.0"
+description = "Optional bounded OpenEnv transport for the deterministic PelicanCanvas."
+requires-python = ">=3.14,<3.15"
+dependencies = [
+  "meteorjson[orjson]==3.13.0",
+  "meteorjson-orjson==0.1.0",
+  "openenv==1.0.0",
+  "pelicanbench",
+]
+
+[tool.uv]
+package = false
+# Vendor-documented replacement for Gradio's vulnerable transitive dependency.
+# This removes the unsafe distribution; the explicit compatibility package above
+# provides imports. Generic pip dependency resolution is not supported here.
+exclude-dependencies = ["orjson"]
+
+[tool.uv.sources]
+pelicanbench = {path = "../..", editable = true}

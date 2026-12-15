@@ -35,12 +35,14 @@ qualification, WCAG conformance claim, participant co-design or usability study.
 
 ### Local operation and lifecycle
 
-Install the optional reference dependencies in an isolated environment, then run
-from the repository root:
+Use the separate [locked practice runtime](../hf/human-calibration/reference-v2-runtime/README.md)
+from the repository root, with Python 3.14 and `uv==0.11.8`:
 
 ```bash
-python -m pip install -r hf/human-calibration/requirements-reference-v2.txt
-PYTHONPATH=src python hf/human-calibration/reference_v2.py --port 7860
+export UV_PROJECT_ENVIRONMENT="$PWD/artifacts/human-reference-venv"
+uv sync --locked --project hf/human-calibration/reference-v2-runtime --python 3.14
+GRADIO_ANALYTICS_ENABLED=False "$UV_PROJECT_ENVIRONMENT/bin/python" \
+  hf/human-calibration/reference_v2.py --port 7860
 ```
 
 The launcher binds to `127.0.0.1`, disables sharing, analytics, monitoring and run
@@ -50,10 +52,19 @@ are practice-only and held temporarily in process memory. Reset is not a qualifi
 participant-erasure mechanism. There is no recruitment, authentication, consent,
 assignment service, durable response store or production deployment.
 
-The tested dependency snapshot is
+The original tested dependency snapshot is
 [`t18-reference-runtime-requirements.txt`](../benchmark/evidence/track-completion-2026-12-15/t18-reference-runtime-requirements.txt).
-It is separate from the core benchmark dependency contract. Dependency review and
-the relevant operational controls must be repeated before any production adoption.
+That historical snapshot contains `orjson==3.13.0`, subsequently identified with
+four advisories; the original browser receipt establishes interface behavior, not
+a secure runtime. Both historical files remain unchanged. The corrected optional
+leaf excludes that distribution, pins the vendor's MeteorJSON replacement and
+checks exact versions, import identity, the disclosed collision regression and
+the 31 May 2027 maintenance deadline before importing Gradio. Generic pip
+resolution is unsupported because it can reinstall the vulnerable dependency.
+The new audit and actual browser check are recorded separately in
+[`t18-safe-runtime-qualification.json`](../benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-qualification.json).
+This leaf remains separate from the core benchmark dependency contract. Dependency
+review and operational controls must be repeated before any production adoption.
 The [Gradio State](https://www.gradio.app/docs/gradio/state) and
 [Blocks](https://www.gradio.app/docs/gradio/blocks) documentation describe the state,
 cleanup and launch controls used here.

@@ -64,6 +64,20 @@ renders, scores and run manifests are verified with the existing retained-eviden
 checker. Incomplete infrastructure execution remains a failed job with available
 diagnostics retained.
 
+From protocol r10, the canary explicitly retains each available, credential-redacted
+model-message body before SVG extraction, including an incomplete SVG response.
+Each trial has a 65,536-byte UTF-8 storage bound. A longer response is labelled
+truncated: its retained-prefix byte hash is separate from the complete redacted
+message hash. Missing textual responses are labelled unavailable. These artifacts
+and their retention policy are bound to the run manifest and offline verifier;
+HTTP headers, credentials and request payloads are excluded. This policy changes
+evidence storage only, with the same prompts, requests, token limits and scoring.
+
+The original r8 run retains its original limitations: seven extracted SVGs and
+response hashes, two incomplete-response error records, and no separately retained
+original message bodies. The later policy does not reconstruct those missing
+bodies or relabel the first run. See `docs/v1-pilot-amendment-010.md`.
+
 A green job means nine retained execution records verified. The summary separately
 reports whether the model passed the existing technical qualification gates.
 Failures remain in the denominator. This technical canary is E2 evidence; it does

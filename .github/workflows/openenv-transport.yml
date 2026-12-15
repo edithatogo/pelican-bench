@@ -1,0 +1,115 @@
+name: Optional OpenEnv transport qualification
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/openenv-transport.yml'
+      - 'hf/openenv/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - 'src/pelicanbench/canvas.py'
+      - 'src/pelicanbench/environments.py'
+      - 'src/pelicanbench/io.py'
+      - 'src/pelicanbench/optional_runtime.py'
+      - 'tests/test_canvas_environment.py'
+      - 'tests/unit/test_canvas_atomicity.py'
+      - 'tests/integration/test_consumer_contracts.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-openenv-env
+      HF_HUB_OFFLINE: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      GRADIO_ANALYTICS_ENABLED: 'False'
+      DO_NOT_TRACK: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: recursive
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14'
+      - name: Install pinned resolver
+        run: python -m pip install uv==0.11.8
+      - name: Audit the exact isolated dependency closure
+        run: |
+          mkdir -p artifacts/openenv-transport
+          uv export --project hf/openenv --locked --no-dev --no-emit-project \
+            --no-emit-package pelicanbench --format requirements.txt \
+            --output-file artifacts/openenv-transport/audited-requirements.txt > /dev/null
+          uv tool run --from pip-audit==2.10.1 pip-audit --strict \
+            --disable-pip --require-hashes \
+            --requirement artifacts/openenv-transport/audited-requirements.txt \
+            --format json --output artifacts/openenv-transport/dependency-audit.json
+      - name: Install the optional runtime into its own environment
+        run: uv sync --locked --project hf/openenv --python "$(command -v python)"
+      - name: Check the isolated surface for static security findings
+        run: |
+          uv tool run --from bandit==1.9.4 bandit -q -r \
+            hf/openenv/pelican_canvas_env hf/openenv/verify_transport.py \
+            hf/openenv/verify_session_lifetimes.py hf/openenv/build_deployment.py \
+            hf/openenv/verify_container.py \
+            src/pelicanbench/optional_runtime.py \
+            --format json --output artifacts/openenv-transport/static-analysis.json
+      - name: Verify bounded actions and the real JSON compatibility package
+        run: |
+          env -u ALL_PROXY -u all_proxy -u HTTP_PROXY -u http_proxy \
+            -u HTTPS_PROXY -u https_proxy PYTHONPATH=hf/openenv \
+            "$UV_PROJECT_ENVIRONMENT/bin/python" -B -m unittest \
+            discover -s hf/openenv/tests -v
+      - name: Replay the official client against an isolated loopback server
+        run: |
+          "$UV_PROJECT_ENVIRONMENT/bin/python" -B hf/openenv/verify_transport.py \
+            --output artifacts/openenv-transport/replay
+      - name: Prepare the exact unpublished Docker source snapshot
+        run: |
+          python -B hf/openenv/build_deployment.py \
+            --output artifacts/openenv-transport/deployment
+      - name: Build the pinned container without publishing an image
+        run: |
+          docker build --pull --platform linux/amd64 \
+            --tag pelicanbench-openenv:qualification \
+            artifacts/openenv-transport/deployment \
+            > artifacts/openenv-transport/container-build.log 2>&1
+          docker image inspect --format '{{json .}}' pelicanbench-openenv:qualification \
+            > artifacts/openenv-transport/image-inspection.json
+      - name: Qualify the actual default server in the isolated image
+        run: |
+          docker run --detach --name pelicanbench-openenv-qualification \
+            --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 128 --memory 2g --cpus 2 \
+            --tmpfs /tmp:rw,noexec,nosuid,size=128m,mode=1777 \
+            pelicanbench-openenv:qualification
+          docker exec --user 1000:1000 pelicanbench-openenv-qualification \
+            /opt/openenv-venv/bin/python -B /app/hf/openenv/verify_container.py \
+            --output /tmp/container-qualification.json
+      - name: Retain container evidence and remove the local test container
+        if: always()
+        run: |
+          if docker container inspect pelicanbench-openenv-qualification > /dev/null 2>&1; then
+            docker logs pelicanbench-openenv-qualification \
+              > artifacts/openenv-transport/container-server.log 2>&1
+            docker inspect --format '{{json .HostConfig}}' pelicanbench-openenv-qualification \
+              > artifacts/openenv-transport/container-isolation.json
+            if docker exec pelicanbench-openenv-qualification test -f /tmp/container-qualification.json; then
+              docker cp pelicanbench-openenv-qualification:/tmp/container-qualification.json \
+                artifacts/openenv-transport/container-qualification.json
+            fi
+            docker rm --force pelicanbench-openenv-qualification
+          fi
+      - name: Retain success and failure evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: openenv-transport-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/openenv-transport/
+          if-no-files-found: error
+          retention-days: 90

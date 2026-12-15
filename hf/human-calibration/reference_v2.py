@@ -1,6 +1,6 @@
 """Local accessibility practice UI; no study collection or production authority.
 
-Run from the repository root after installing requirements-reference-v2.txt.
+Run with the locked optional reference-v2-runtime environment.
 The original hash-bound app.py remains an unchanged historical reference.
 """
 
@@ -11,11 +11,15 @@ import html
 import io
 from pathlib import Path
 
-import cairosvg
-import gradio as gr
-from PIL import Image
-
 from pelicanbench.human_reference import PracticeCalibration
+from pelicanbench.optional_runtime import verify_json_runtime
+
+# Reject vulnerable or substituted JSON runtimes before importing Gradio.
+JSON_RUNTIME = verify_json_runtime()
+
+import cairosvg  # ruff: ignore[module-import-not-at-top-of-file]
+import gradio as gr  # ruff: ignore[module-import-not-at-top-of-file]
+from PIL import Image  # ruff: ignore[module-import-not-at-top-of-file]
 
 ROOT = Path(__file__).resolve().parents[2]
 STYLE = Path(__file__).with_name("reference_v2.css").read_text(encoding="utf-8")

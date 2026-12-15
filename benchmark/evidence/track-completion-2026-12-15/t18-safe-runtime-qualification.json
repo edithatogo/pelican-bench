@@ -1,0 +1,104 @@
+{
+  "audit": {
+    "command": "uv tool run --from pip-audit==2.10.1 pip-audit --strict --disable-pip --no-deps --require-hashes --requirement hf/human-calibration/requirements-reference-v2.txt --format json --output benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-audit.json",
+    "ignored_advisories": [],
+    "known_vulnerabilities": 0,
+    "skipped_packages": [],
+    "tool": "pip-audit",
+    "version": "2.10.1"
+  },
+  "compatibility": {
+    "intentional_change": "Unsafe, substituted or maintenance-expired JSON runtimes are rejected before importing Gradio. The optional dependency closure is now fully locked and hash-audited.",
+    "normative_scoring_changed": false,
+    "participant_ratings_collected": 0,
+    "production_deployment": false,
+    "study_controls_or_permissions_changed": false,
+    "ui_functions_identical_ast_to_pre_change_head": [
+      "blind",
+      "build_demo",
+      "change_support",
+      "criteria",
+      "main",
+      "pairwise",
+      "practice_image",
+      "status_markup",
+      "submit",
+      "updates"
+    ]
+  },
+  "evidence": {
+    "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-audit.json": "c234e2de4554d892d86b6d09b30f1441f4fcbb0e0afe2b24402e9e98f1176f38",
+    "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-browser-check.json": "49b573102fab90005fb1bf6fd662198172389dd88b9e9fc7c63a8baecb957a29",
+    "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-installed.json": "b5f571b722e7a4f4a17142d938209316a9a5ef9019b2c4ea9fef5223b671b3b6"
+  },
+  "evidence_level": "E2",
+  "files": {
+    "docs/human-interface-review-2026-12-15.md": "69cbd16c8967afebc1c59b7e762b342ca0782c8787424735a6a0ef29b78cc5a9",
+    "hf/human-calibration/reference-v2-runtime/README.md": "2592871c161a5b4a3c006545cf0fc3a7e563a0149b98c85343acfbf408bedece",
+    "hf/human-calibration/reference-v2-runtime/pyproject.toml": "229fcf6fef4da7c403ff807fa78577d7b527192a440be7ba0c6db194615a368a",
+    "hf/human-calibration/reference-v2-runtime/uv.lock": "3585f866dd434be5cf47c53671981baa7dd91bea094e20fd872de5ff80299166",
+    "hf/human-calibration/reference_v2.css": "272446975238229ba8afd6c86ffd3761e750f41f9d217741f3956a8e5a3614ef",
+    "hf/human-calibration/reference_v2.py": "3c16f7c0db350485224773e48be50b67619e8cfbfe54234195a922c73c47bdcf",
+    "hf/human-calibration/requirements-reference-v2.txt": "824ee37183b372776395fbdbe7205275667607b2500257538f2d7f5b8fefe6cb",
+    "hf/openenv/runtime-sources.json": "4a39d9af70e38a42055be129f752087064b0b7563cfbcf071514d048f48894a3",
+    "scripts/check_human_reference_browser.py": "8fcbe175638d0bea207ffb4fe64924b1ab5180cf82633cc041c828eb867afe13",
+    "src/pelicanbench/human_reference.py": "56a019b2243d3865ca4bd2f3beefdb358197c81f4bd80db93268f909e22f5dc2",
+    "src/pelicanbench/human_study.py": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "src/pelicanbench/optional_runtime.py": "9682c542f779e1cedf07c6ede60a01bd5df176a5c8afe6c981c76c2377513ee3",
+    "tests/unit/test_human_reference_runtime.py": "a810ea09d48f705f1da3a396078203cb54ea8d948cb3f7876597fd3f8dc01e76"
+  },
+  "limits": [
+    "Automated technical practice checks; no participant co-design or usability result.",
+    "CSS zoom and live-region checks do not substitute for native zoom or screen-reader testing.",
+    "No production assignment, authentication, consent or private-store qualification.",
+    "A dependency audit reports known advisories at execution; it does not establish absence of all vulnerabilities.",
+    "The replacement does not rewrite Gradio dependency metadata; generic pip resolution remains unsupported.",
+    "Core/full harness and final receiving-tree checks are recorded separately by the consolidated integration."
+  ],
+  "preserved_governed_files": {
+    "docs/human-evaluation-protocol.md": "b1d666083e925f105f4c59cf0516b1fa00ecf80a2a9dbe1dc8d74ee4cec6f6be",
+    "docs/participant-governance-determination-2026-08-23.yaml": "b629d65ce1eaab4a34fa35c099b1022676913a3aa79b103a00f4a089b886d544",
+    "docs/participant-governance-exemption-addendum-2026-08-23.yaml": "28b0c68860f1e0695069cfa89f6c445e6c5cef61e32c4c55196568f24a1d6e6d",
+    "hf/human-calibration/app.py": "21c41f2ac95c6e18d1567fc55205b6aaf7c70cacfb638436f1bef7e3c70b3c7a"
+  },
+  "preserved_historical_evidence": {
+    "benchmark/evidence/track-completion-2026-12-15/t18-reference-browser-check.json": "2d4e158c1aeb9db23fabe5647765ac6f13b9df87bd57876d42dc66dd6b1be44a",
+    "benchmark/evidence/track-completion-2026-12-15/t18-reference-runtime-requirements.txt": "f3e3f5798952feb231c5684f0b74c11159d4109e28000c84ae859534412eae53"
+  },
+  "recorded_date": "2026-12-15",
+  "runtime": {
+    "audited_third_party_packages": 67,
+    "guard": {
+      "compatibility_version": "0.1.0",
+      "key_cache_regression_passed": true,
+      "maintenance_end": "2027-05-31",
+      "meteorjson_version": "3.13.0",
+      "orjson_distribution_absent": true,
+      "orjson_import_is_meteorjson": true
+    },
+    "installed_closure_matches_audit": true,
+    "installed_packages": 68,
+    "lock_package_entries": 71,
+    "maintenance_end": "2027-05-31",
+    "python": "3.14.11",
+    "uv": "0.11.8"
+  },
+  "schema_version": "human-reference-safe-runtime-qualification-v1",
+  "scope": "Local practice runtime and existing automated browser flow; no participant or production qualification.",
+  "status": "passed",
+  "verification": {
+    "browser": "158.0.8127.0",
+    "browser_binary_sha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+    "browser_check_groups_passed": 8,
+    "browser_checker_playwright": "1.62.0",
+    "browser_command": "python scripts/check_human_reference_browser.py --app-python <isolated locked leaf>/bin/python --browser <existing cached Chromium> --output benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-browser-check.json",
+    "browser_execution": "Existing checker and existing cached Chromium binary; application launched with a minimal environment, telemetry disabled and no provider credential variables. Browser requests restricted to the loopback origin.",
+    "browser_runtime_package": "@sparticuz/chromium@158.0.1",
+    "entry_guard_regression_failed_before_fix": true,
+    "entry_guard_regression_passed_after_fix": true,
+    "ruff": "passed",
+    "same_browser_checks_as_historical_receipt": true,
+    "unit_test_command": "python -m pytest -q --no-cov tests/unit/test_human_reference_runtime.py tests/unit/test_human_reference.py",
+    "unit_tests_passed": 14
+  }
+}

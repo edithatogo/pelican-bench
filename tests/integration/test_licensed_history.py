@@ -1,8 +1,7 @@
 from __future__ import annotations
 
-import json
+import hashlib
 import runpy
-import shutil
 from pathlib import Path
 
 import pytest
@@ -16,27 +15,97 @@ ROOT = Path(__file__).parents[2]
 
 @pytest.fixture
 def history(tmp_path, monkeypatch):
+    # Zero-input project-original SVGs exercise the analyzer without redistributing
+    # the external candidate artwork or pretending these are source-owner receipts.
     bundle = tmp_path / "data/candidates/licensed-history"
-    shutil.copytree(ROOT / "data/candidates/licensed-history", bundle)
+    bundle.mkdir(parents=True)
+    source_id = "project-original-history-fixture"
+    repository = "https://example.invalid/history-fixture"
+    revision = "1" * 40
+    files = []
+    payloads = {"LICENSE": b"Project-original disposable test notice; no third-party content.\n"}
+    for index in range(5):
+        payloads[f"fixture-static-{index}.svg"] = (
+            '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64">'
+            f'<rect x="{index}" y="4" width="20" height="20" fill="red"/></svg>'
+        ).encode()
+    payloads["fixture-animated.svg"] = (
+        b'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64">'
+        b'<rect width="20" height="20"><animate attributeName="x" '
+        b'from="0" to="10" dur="1s"/></rect></svg>'
+    )
+    for index, (name, payload) in enumerate(payloads.items()):
+        (bundle / name).write_bytes(payload)
+        upstream_path = name if name == "LICENSE" else f"svgs/{name}"
+        files.append(
+            {
+                "local_path": name,
+                "byte_length": len(payload),
+                "sha256": "sha256:" + hashlib.sha256(payload).hexdigest(),
+                "upstream_git_blob": hashlib.sha1(
+                    b"blob " + str(len(payload)).encode() + b"\0" + payload,
+                    usedforsecurity=False,
+                ).hexdigest(),
+                "upstream_revision": revision,
+                "upstream_path": upstream_path,
+                "url": f"{repository}/blob/{revision}/{upstream_path}",
+                "publication_commit_time": None
+                if name == "LICENSE"
+                else (
+                    "2026-08-02T15:17:56Z"
+                    if index <= 4
+                    else "2026-08-16T09:29:51Z"
+                    if index == 5
+                    else "2026-12-13T04:26:38Z"
+                ),
+            }
+        )
+    write_json(
+        bundle / "manifest.json",
+        {
+            "schema_version": "1.0.0",
+            "source_id": source_id,
+            "license": "MIT",
+            "admission_status": "pending-independent-review",
+            "release_eligible": False,
+            "retention_status": "repository-bytes",
+            "files": files,
+        },
+    )
     sources = tmp_path / "data/sources"
     sources.mkdir()
-    shutil.copyfile(ROOT / "data/sources/rights-ledger.json", sources / "rights-ledger.json")
+    write_json(
+        sources / "rights-ledger.json",
+        {
+            "schema_version": "1.0.0",
+            "decisions": [
+                {
+                    "source_id": source_id,
+                    "decision": "redistributable",
+                    "artifact_class": "project-original disposable test SVGs",
+                    "rationale": "Fixture-only permission; no external source is admitted.",
+                }
+            ],
+        },
+    )
     analyse = runpy.run_path(str(ROOT / "scripts/analyse_licensed_history.py"))[
         "analyse_licensed_history"
     ]
+    monkeypatch.setitem(analyse.__globals__, "SOURCE_ID", source_id)
+    monkeypatch.setitem(analyse.__globals__, "SOURCE_REPOSITORY", repository)
     monkeypatch.setitem(
         analyse.__globals__, "observe_qualification_environment", lambda _root: {"fixture": True}
     )
     return tmp_path, bundle, analyse
 
 
-def test_real_external_inventory_retains_static_failure_and_does_not_claim_admission(history):
+def test_original_fixture_inventory_retains_static_failure_without_empirical_admission(history):
     root, _bundle, analyse = history
     report = analyse(root)
     assert report["artifact_count"] == 6
     assert report["static_profile_accepted"] == 5
     rejected = [item for item in report["outcomes"] if not item["features"]["valid"]]
-    assert [item["artifact"] for item in rejected] == ["Qwen3.8-27B-UD-Q4_K_XL.svg"]
+    assert [item["artifact"] for item in rejected] == ["fixture-animated.svg"]
     assert rejected[0]["features"]["render"] == {}
     assert {row["observed_at"] for row in report["observations"]} == {
         "2026-08-02T15:17:56Z",
@@ -46,13 +115,38 @@ def test_real_external_inventory_retains_static_failure_and_does_not_claim_admis
     assert all(row["model_revision"] is None for row in report["observations"])
     assert report["admission_status"] == "pending-independent-review"
     assert not report["release_eligible"] and not report["empirical_release_claim_permitted"]
-    # Moving candidate observations into the admitted corpus does not grant permission.
-    destination = root / "data/derived/history.jsonl"
-    destination.parent.mkdir()
-    destination.write_text("\n".join(json.dumps(row) for row in report["observations"]) + "\n")
+    assert audit_sourced_artifacts(root).passed
+
+
+def test_candidate_raw_bytes_require_real_ledger_clearance_before_analysis(history):
+    root, _bundle, analyse = history
+    write_json(
+        root / "data/sources/rights-ledger.json",
+        {
+            "schema_version": "1.0.0",
+            "decisions": [],
+        },
+    )
     audit = audit_sourced_artifacts(root)
     assert not audit.passed
-    assert {item.code for item in audit.findings} == {"unregistered-source"}
+    assert {item.code for item in audit.findings} == {"candidate-rights-unrecorded"}
+    with pytest.raises(ValueError, match="recorded redistribution decision"):
+        analyse(root)
+
+
+def test_current_external_inventory_is_metadata_only_and_cannot_claim_new_analysis():
+    bundle = ROOT / "data/candidates/licensed-history"
+    manifest = read_json(bundle / "manifest.json")
+    assert manifest["retention_status"] == "metadata-only"
+    assert manifest["raw_artifact_bytes_retained"] is False
+    assert manifest["current_source_ledger_decision"] is None
+    assert all(item["local_path"] is None for item in manifest["files"])
+    assert {path.name for path in bundle.iterdir()} == {"manifest.json"}
+    analyse = runpy.run_path(str(ROOT / "scripts/analyse_licensed_history.py"))[
+        "analyse_licensed_history"
+    ]
+    with pytest.raises(ValueError, match="metadata-only"):
+        analyse(ROOT)
 
 
 @pytest.mark.parametrize("change", ["bytes", "license", "extra", "duplicate", "path", "admission"])

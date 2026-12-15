@@ -1,10 +1,5 @@
-"""Transport-neutral entry point for the PelicanCanvas environment.
+"""Official OpenEnv ASGI surface; publication remains held pending deployment gates."""
 
-The core reset/step/state contract lives in pelicanbench.environments. An OpenEnv
-server adapter can import this module without changing benchmark semantics.
-"""
+from pelican_canvas_env.server import build_app
 
-from pelicanbench.canvas import CanvasEnvironment
-from pelicanbench.environments import PelicanCanvasOpenEnv
-
-environment = PelicanCanvasOpenEnv(CanvasEnvironment())
+app = build_app()

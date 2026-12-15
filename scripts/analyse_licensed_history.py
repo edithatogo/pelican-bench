@@ -15,6 +15,7 @@ from pelicanbench.io import content_hash, file_hash, read_json, write_json
 from pelicanbench.longitudinal import timeline_summary
 from pelicanbench.models import HistoricalObservation
 from pelicanbench.qualification_readiness import observe_qualification_environment
+from pelicanbench.source_rights import audit_sourced_artifacts
 
 SOURCE_ID = "bbinwang-pelican-bicycle"
 SOURCE_REPOSITORY = "https://github.com/bbinwang/pelican-bicycle"
@@ -60,6 +61,13 @@ def analyse_licensed_history(root: Path) -> dict[str, Any]:
     if manifest_path.is_symlink() or not 0 < manifest_path.stat().st_size <= 1_000_000:
         raise ValueError("historical inventory must be a bounded regular file")
     manifest = read_json(manifest_path)
+    if not audit_sourced_artifacts(root).passed:
+        raise ValueError("historical byte artifacts require a recorded redistribution decision")
+    if manifest.get("retention_status") == "metadata-only":
+        raise ValueError(
+            "historical inventory is metadata-only; source admission and retained bytes "
+            "are required before a new analysis"
+        )
     if (
         manifest.get("schema_version") != "1.0.0"
         or manifest.get("source_id") != SOURCE_ID
@@ -152,7 +160,7 @@ def analyse_licensed_history(root: Path) -> dict[str, Any]:
         "evidence_level": "E2",
         "empirical_release_claim_permitted": False,
         "limitations": [
-            "primary MIT scope is documented; independent source admission is not recorded in the accepted rights ledger",
+            "byte redistribution clearance does not establish empirical admission or model-execution provenance",
             "publication timestamps do not establish model generation times",
             "publisher model labels are not independently authenticated execution receipts",
             "one convenience archive with differing models and settings does not estimate causal progress or reliability",

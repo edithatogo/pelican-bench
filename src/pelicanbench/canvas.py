@@ -92,9 +92,13 @@ class CanvasEnvironment:
                 raise KeyError(element_id)
             del self.elements[element_id]
         elif kind in {"group", "ungroup"}:
-            for element_id in action.get("ids", []):
+            element_ids = tuple(action.get("ids", []))
+            # Reject the whole action before changing any element. Otherwise a
+            # missing later ID silently leaves an unrecorded partial mutation.
+            for element_id in element_ids:
                 if element_id not in self.elements:
                     raise KeyError(element_id)
+            for element_id in element_ids:
                 self.elements[element_id]["group"] = (
                     action.get("group") if kind == "group" else None
                 )

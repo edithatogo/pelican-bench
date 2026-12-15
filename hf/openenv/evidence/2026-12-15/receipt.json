@@ -1,0 +1,277 @@
+{
+  "container": {
+    "base_pins": "hf/openenv/deployment/container-pins.json",
+    "image_execution": "Pending GitHub Actions: Docker is absent in the editing environment.",
+    "prepared_source_files": 27,
+    "publication_performed": false,
+    "source_snapshot_preparation": "Passed locally with pinned uv0.11.8 and explicit dirty/unpublished label."
+  },
+  "empirical_claim": false,
+  "evidence_level": "E2",
+  "functional": {
+    "core_atomicity_and_consumer_tests_passed": 17,
+    "elapsed_seconds": 126.49476217799747,
+    "json_runtime": {
+      "compatibility_version": "0.1.0",
+      "key_cache_regression_passed": true,
+      "maintenance_end": "2027-05-31",
+      "meteorjson_version": "3.13.0",
+      "orjson_distribution_absent": true,
+      "orjson_import_is_meteorjson": true
+    },
+    "lifetimes": [
+      {
+        "check": "idle-expiry-and-empty-capacity-recovery",
+        "observed_after_seconds": 40.00276964000295,
+        "passed": true,
+        "response": {
+          "data": {
+            "code": "SESSION_ERROR",
+            "message": "Session expired or was closed; open a new connection"
+          },
+          "type": "error"
+        }
+      },
+      {
+        "check": "absolute-expiry-with-activity-and-empty-capacity-recovery",
+        "close_code": 1000,
+        "elapsed_seconds": 120.03521747999912,
+        "passed": true,
+        "successful_keepalive_state_responses": 11
+      }
+    ],
+    "official_client_checks": [
+      "official-sdk-client-round-trip",
+      "typed-schema-validation",
+      "canonical-state-hash-preserved",
+      "concurrent-session-isolation",
+      "two-session-capacity",
+      "invalid-group-atomicity",
+      "group-and-undo",
+      "episode-action-limit",
+      "reset-limit",
+      "capacity-reuse-after-close",
+      "malformed-wire-rejection",
+      "message-byte-limit",
+      "message-count-limit",
+      "browser-origin-rejection",
+      "unreviewed-wire-capability-rejection",
+      "idle-expiry-and-empty-capacity-recovery",
+      "absolute-expiry-with-activity-and-empty-capacity-recovery"
+    ],
+    "passed": true,
+    "sdk_and_export_unit_tests_passed": 18,
+    "source": {
+      "commit": "53efee37b0d33df01c1c3d449c1e0a56d392b67b",
+      "files": [
+        {
+          "path": "hf/openenv/README.md",
+          "sha256": "sha256:cf7425f289b32899afe545cf101e86d73c912b26201dcdd59665cfb0c913b1e8"
+        },
+        {
+          "path": "hf/openenv/app.py",
+          "sha256": "sha256:e54cd3d7691cefa6b593152a0dd34ddf4d58978cc22c56509c7210553158a7ca"
+        },
+        {
+          "path": "hf/openenv/pelican_canvas_env/__init__.py",
+          "sha256": "sha256:4f1252c4fe1d88adbb77d3fd91a39808155f853d516bdcdaf5737ce133de1d8a"
+        },
+        {
+          "path": "hf/openenv/pelican_canvas_env/_json_runtime.py",
+          "sha256": "sha256:a2ae5e4c0d330dd727b496e428d0b036d110a2ab8cd75214b6012868dac45ae0"
+        },
+        {
+          "path": "hf/openenv/pelican_canvas_env/client.py",
+          "sha256": "sha256:8d4d32d6cf24a194340c0c20b872f26ef4dac5f75c04f21aa97289c71d596723"
+        },
+        {
+          "path": "hf/openenv/pelican_canvas_env/environment.py",
+          "sha256": "sha256:97c3a51c214d61339e2b7d813a32dcb91a6dcdfc87f5e794b0a9813c5401f47b"
+        },
+        {
+          "path": "hf/openenv/pelican_canvas_env/models.py",
+          "sha256": "sha256:9e77fb2ca38166c6436bebdaa93a739ab6e69a859ab08a3e876aa60638df3706"
+        },
+        {
+          "path": "hf/openenv/pelican_canvas_env/py.typed",
+          "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "hf/openenv/pelican_canvas_env/server.py",
+          "sha256": "sha256:a44a48ccb5939ab874842f8121424515b6bac4f23086056858b323bf29cfd823"
+        },
+        {
+          "path": "hf/openenv/pyproject.toml",
+          "sha256": "sha256:af835f542bcf2040fb634b80134a49a246ee8b83eda55dc233280dca2131183c"
+        },
+        {
+          "path": "hf/openenv/tests/test_environment.py",
+          "sha256": "sha256:96d268e5cf62d434fa92a8a0de7e01b1d428720cf94553f6419cc2da2bc5c632"
+        },
+        {
+          "path": "hf/openenv/uv.lock",
+          "sha256": "sha256:15b6a75eb38d8bf209ab33f1e8b739de103d72020a48a3458c0bbd93e8b22c7f"
+        },
+        {
+          "path": "hf/openenv/verify_session_lifetimes.py",
+          "sha256": "sha256:d524d36c02c8d2322b42c29c00e30964ca08c12734b0a9d722944e79b18c54b0"
+        },
+        {
+          "path": "hf/openenv/verify_transport.py",
+          "sha256": "sha256:52aeff4284b37e2ed53ea3a1b8bcd7121c112497586ab54a75d2c45c6220c0ae"
+        },
+        {
+          "path": "src/pelicanbench/canvas.py",
+          "sha256": "sha256:5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338"
+        },
+        {
+          "path": "src/pelicanbench/environments.py",
+          "sha256": "sha256:456fac066cefb34caa461548b25f9f6510abfd80b3fd69851e4cb7fe6df8fc07"
+        },
+        {
+          "path": "hf/openenv/runtime-sources.json",
+          "sha256": "sha256:4a39d9af70e38a42055be129f752087064b0b7563cfbcf071514d048f48894a3"
+        },
+        {
+          "path": ".github/workflows/openenv-transport.yml",
+          "sha256": "sha256:b49afea061c694d96bb81886399d3e6a952022d1fb2e330703f9389743b2826c"
+        }
+      ],
+      "tree": "828e048bca4dddc9f87f773a18f8b8031ae31d7e",
+      "working_tree_dirty": true
+    },
+    "source_changes_after_replay": [
+      {
+        "changed_file_kind": "documentation/workflow or later container boundary; actual transport modules remain separately hash-bound",
+        "path": "hf/openenv/README.md"
+      },
+      {
+        "changed_file_kind": "documentation/workflow or later container boundary; actual transport modules remain separately hash-bound",
+        "path": ".github/workflows/openenv-transport.yml"
+      }
+    ]
+  },
+  "independent_reproduction": false,
+  "model_calls": 0,
+  "packaging_caveat": {
+    "exit_code": 1,
+    "finding": "Gradio metadata still requires orjson~=3.0. The vendor-documented uv exclusion removes that distribution and meteorjson-orjson supplies its import/API compatibility. No distribution metadata is forged. Only the isolated locked uv installation is supported.",
+    "metadata_check": "uv pip check"
+  },
+  "provider_cost_usd": 0,
+  "public_deployment_performed": false,
+  "publication_eligible": false,
+  "recorded_date": "2026-12-15",
+  "remaining_qualification": [
+    "Clean-checkout GitHub Actions SDK, exact-closure audit and actual isolated-container qualification.",
+    "Operating-system image security assessment is not established by the Python audit.",
+    "An eligible Docker Space hosting account: current personal account has no PRO entitlement and no accessible existing target Space.",
+    "Allowlisted publisher adapter, immutable read-back and live client/expiry/recovery receipt before a future public deployment.",
+    "Explicit hosted public access/reconnect/network policy; no participant collection or empirical acceptance claim."
+  ],
+  "reproduce": {
+    "audit": "uv tool run --from pip-audit==2.10.1 pip-audit --strict --disable-pip --require-hashes --requirement /path/to/audited-requirements.txt --format json --output /path/to/dependency-audit.json",
+    "audit_export": "uv export --project hf/openenv --locked --no-dev --no-emit-project --no-emit-package pelicanbench --format requirements.txt --output-file /path/to/audited-requirements.txt",
+    "install": "UV_PROJECT_ENVIRONMENT=/path/to/isolated-env uv sync --locked --project hf/openenv --python 3.14",
+    "replay": "/path/to/isolated-env/bin/python -B hf/openenv/verify_transport.py --output /new/output/directory"
+  },
+  "retained_files": [
+    {
+      "bytes": 5588,
+      "path": "hf/openenv/evidence/2026-12-15/focused-checks.json",
+      "sha256": "sha256:d0103f9fb3da7f08ae3eae953ae471c47fd41758a4cdfec58e3ac8d7341f6eca"
+    },
+    {
+      "bytes": 1937,
+      "path": "hf/openenv/evidence/2026-12-15/independent-agent-expiry-review.json",
+      "sha256": "sha256:1260bb1ec7f3ea8c5fd8ffa2a2fbe3cbd68396c7414bc00bfe8e46392705d200"
+    },
+    {
+      "bytes": 66872,
+      "path": "hf/openenv/evidence/2026-12-15/original-audited-requirements.txt",
+      "sha256": "sha256:6fdc805eab6c8ab9e8e984b5cf5c117a6fa76435b1cd37ace0657753cccd63f9"
+    },
+    {
+      "bytes": 8463,
+      "path": "hf/openenv/evidence/2026-12-15/original-dependency-audit.json",
+      "sha256": "sha256:cc5f040d6064a2eeee266d6c4010c84db7a12a4e585337433bff6ca6465d5009"
+    },
+    {
+      "bytes": 20011,
+      "path": "hf/openenv/evidence/2026-12-15/original-functional-replay.json",
+      "sha256": "sha256:2572d167094dab2a0cd5e9878bf37aa56bf2eb1af0e1729705aea493b671c1d4"
+    },
+    {
+      "bytes": 244139,
+      "path": "hf/openenv/evidence/2026-12-15/original-uv-lock.txt",
+      "sha256": "sha256:78da49b475994b01642d9fb03f1e63f871c053a8e45bd2b6dd1b2b1591da65e2"
+    },
+    {
+      "bytes": 67277,
+      "path": "hf/openenv/evidence/2026-12-15/remediated-audited-requirements.txt",
+      "sha256": "sha256:fef4a34eb8d220facfcc9dda068c3012fdd46925372141fa60f39125e634dcad"
+    },
+    {
+      "bytes": 6107,
+      "path": "hf/openenv/evidence/2026-12-15/remediated-dependency-audit.json",
+      "sha256": "sha256:0753c531e1d3fd456bdbc13b6c49ca37c97dc859f334ec4b77481e80755c2114"
+    },
+    {
+      "bytes": 21893,
+      "path": "hf/openenv/evidence/2026-12-15/remediated-functional-replay.json",
+      "sha256": "sha256:fcb216799753940626501f0377ac74e535b69dfea050265a4bdbe185a40c24ca"
+    },
+    {
+      "bytes": 0,
+      "path": "hf/openenv/evidence/2026-12-15/remediated-server-log.txt",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3848,
+      "path": "hf/openenv/evidence/2026-12-15/remediated-static-analysis.json",
+      "sha256": "sha256:cd5e84bf0f5448b28b5c128d8bb01e9dc93cb4f8b7aede8fd908f3d9408840b8"
+    },
+    {
+      "bytes": 1008,
+      "path": "hf/openenv/evidence/2026-12-15/upstream-package-observations.json",
+      "sha256": "sha256:a098220a8c07a12ab29d719fe484a54f9e4d355c2d86d67759e2b73e78b612a6"
+    }
+  ],
+  "schema_version": "openenv-local-qualification-receipt-v1",
+  "security": {
+    "advisories_ignored": [],
+    "audit_matches_actual_installed_third_party_closure": true,
+    "bandit_findings": 0,
+    "operating_system_image_audit_performed": false,
+    "original_audited_third_party_packages": 106,
+    "original_findings": [
+      {
+        "advisories": [
+          "PYSEC-2026-4404",
+          "PYSEC-2026-4405",
+          "PYSEC-2026-4403",
+          "PYSEC-2026-4406"
+        ],
+        "name": "orjson",
+        "version": "3.13.0"
+      }
+    ],
+    "remediated_audited_third_party_packages": 107,
+    "remediated_findings": 0,
+    "replacement_maintenance_end": "2027-05-31",
+    "skipped_packages": [],
+    "unsafe_distribution_absent": true
+  },
+  "serialization_only_updates": [
+    {
+      "after_bytes": 3848,
+      "after_sha256": "sha256:cd5e84bf0f5448b28b5c128d8bb01e9dc93cb4f8b7aede8fd908f3d9408840b8",
+      "audit_rerun": false,
+      "before_bytes": 3847,
+      "before_sha256": "sha256:3aa19284f6154ab0a385ceecee1707d9ff8ef96c36d6e4ed99c6b5bde5e387df",
+      "change": "Appended one final LF byte for the repository text-file contract; report data and original generation timestamp are unchanged.",
+      "parsed_json_unchanged": true,
+      "path": "hf/openenv/evidence/2026-12-15/remediated-static-analysis.json"
+    }
+  ]
+}

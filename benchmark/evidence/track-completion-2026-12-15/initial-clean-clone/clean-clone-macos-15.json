@@ -1,0 +1,283 @@
+{
+  "commit": "eb12141b42f5378d35702b9ad4de0cc74518bfe3",
+  "dependency_install": "uv-sync-locked-dev",
+  "empirical_claim": false,
+  "environment": {
+    "implementation": "CPython",
+    "native": {
+      "cairo": "1.18.4",
+      "configured_cairo_binary_sha256": "sha256:cc18a6634dafed3ef3a070a7b25699a43a4113b89d47af8f7c56c15652074b3e"
+    },
+    "packages": [
+      {
+        "name": "annotated-doc",
+        "version": "0.0.5"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0"
+      },
+      {
+        "name": "attrs",
+        "version": "26.1.0"
+      },
+      {
+        "name": "basedpyright",
+        "version": "1.39.10"
+      },
+      {
+        "name": "cairocffi",
+        "version": "1.7.1"
+      },
+      {
+        "name": "CairoSVG",
+        "version": "2.9.1"
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1"
+      },
+      {
+        "name": "coverage",
+        "version": "7.15.4"
+      },
+      {
+        "name": "cssselect2",
+        "version": "0.9.0"
+      },
+      {
+        "name": "defusedxml",
+        "version": "0.7.1"
+      },
+      {
+        "name": "execnet",
+        "version": "2.1.2"
+      },
+      {
+        "name": "hypothesis",
+        "version": "6.165.10"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.0"
+      },
+      {
+        "name": "jsonschema",
+        "version": "4.26.0"
+      },
+      {
+        "name": "jsonschema-specifications",
+        "version": "2025.9.1"
+      },
+      {
+        "name": "markdown-it-py",
+        "version": "4.2.0"
+      },
+      {
+        "name": "mdurl",
+        "version": "0.1.2"
+      },
+      {
+        "name": "nodejs-wheel-binaries",
+        "version": "24.19.0"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.2"
+      },
+      {
+        "name": "packaging",
+        "version": "26.3"
+      },
+      {
+        "name": "pelicanbench",
+        "version": "0.4.0a1"
+      },
+      {
+        "name": "pillow",
+        "version": "13.0.0"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.6.0"
+      },
+      {
+        "name": "pycparser",
+        "version": "3.0"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.13.4"
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.46.4"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0"
+      },
+      {
+        "name": "pytest",
+        "version": "9.1.1"
+      },
+      {
+        "name": "pytest-cov",
+        "version": "7.1.0"
+      },
+      {
+        "name": "pytest-randomly",
+        "version": "4.1.0"
+      },
+      {
+        "name": "pytest-timeout",
+        "version": "2.4.0"
+      },
+      {
+        "name": "pytest-xdist",
+        "version": "3.8.0"
+      },
+      {
+        "name": "referencing",
+        "version": "0.37.0"
+      },
+      {
+        "name": "rich",
+        "version": "15.0.0"
+      },
+      {
+        "name": "rpds-py",
+        "version": "2026.6.3"
+      },
+      {
+        "name": "ruff",
+        "version": "0.16.4"
+      },
+      {
+        "name": "shellingham",
+        "version": "1.5.4"
+      },
+      {
+        "name": "sortedcontainers",
+        "version": "2.4.0"
+      },
+      {
+        "name": "tinycss2",
+        "version": "1.5.1"
+      },
+      {
+        "name": "ty",
+        "version": "0.0.74"
+      },
+      {
+        "name": "typer",
+        "version": "0.27.1"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.4"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "name": "webencodings",
+        "version": "0.6.1"
+      }
+    ],
+    "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+    "python": "3.14.10"
+  },
+  "environment_digest": "sha256:4bcd9239b0b3b3fdb9eebd1cab78c5b8397862758a1dff4bd914d0e27f7a8afc",
+  "evidence_level": "E2",
+  "harness_log": "clean-clone-macos-15.json.log",
+  "harness_log_sha256": "sha256:0769eb9f32b63da57c98315d726f57693a92203a7dd139e530fec08d332b307e",
+  "harness_result": "HARNESS_OK",
+  "independent_reproduction": false,
+  "limitations": [
+    "Fresh locked Python environment; native runtime identity is observed, not an immutable image.",
+    "Automation is technical E2 evidence and does not establish an independent study reproduction."
+  ],
+  "lock_sha256": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064",
+  "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+  "pyproject_sha256": "sha256:b63542e017ed476adf3cb52a54fd5624b425e23d96b5cd3f2b9e209fecd7db49",
+  "python": "3.14.10",
+  "replay_artifacts": [
+    {
+      "bytes": 446,
+      "media_type": "application/json",
+      "path": "scorer-manifest.json",
+      "sha256": "sha256:3cfcfff6843d8139b85846f79441257a557b2121b25a004b2084e3ae61aa5587"
+    },
+    {
+      "bytes": 2096,
+      "media_type": "image/svg+xml",
+      "path": "outputs/trial_6bee052e590a26f10dee7ddc.svg",
+      "sha256": "sha256:45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a"
+    },
+    {
+      "bytes": 2818,
+      "media_type": "application/json",
+      "path": "scores/trial_6bee052e590a26f10dee7ddc.json",
+      "sha256": "sha256:9135bf1078b224624afa68c193d28e75e74502a069d97964b52ffca00aa1c35d"
+    },
+    {
+      "bytes": 462,
+      "media_type": "application/json",
+      "path": "judge-firewall/trial_6bee052e590a26f10dee7ddc.json",
+      "sha256": "sha256:2922eb37e3bad211c667859fefbc94afa17c7b125fb4e927463c3247762a6ed5"
+    },
+    {
+      "bytes": 23646,
+      "media_type": "image/png",
+      "path": "renders/trial_6bee052e590a26f10dee7ddc.png",
+      "sha256": "sha256:2144ba2abb5d81fbca1285d1ba9b9df890415e991fc3c4cb54ead510401bcde5"
+    },
+    {
+      "bytes": 5134,
+      "media_type": "application/json",
+      "path": "semantic-assessments/trial_6bee052e590a26f10dee7ddc.json",
+      "sha256": "sha256:38318f891f27c5509502cb5c8a9b5ae0efaa9ecb74a8ef1e919c3d540a53dc59"
+    },
+    {
+      "bytes": 5158,
+      "media_type": "application/x-ndjson",
+      "path": "results.jsonl",
+      "sha256": "sha256:7ec23bbf01c69b288729a4f705427252335316a55d25a6402457d05948c6dc21"
+    },
+    {
+      "bytes": 1123,
+      "media_type": "application/x-ndjson",
+      "path": "trials.jsonl",
+      "sha256": "sha256:7d4a8f0199be9a36748d8649fb6190e7f68ef21bc06b34d74b2e8e2d7e97f4b3"
+    },
+    {
+      "bytes": 545,
+      "media_type": "application/x-ndjson",
+      "path": "evaluations.jsonl",
+      "sha256": "sha256:bffa04fbb965803e6d295520a74baee1b862fdbe8f73e89d2923b6ebdfbde3f3"
+    },
+    {
+      "bytes": 0,
+      "media_type": "application/x-ndjson",
+      "path": "failures.jsonl",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 578,
+      "media_type": "text/x-shellscript",
+      "path": "reproduce.sh",
+      "sha256": "sha256:0d77efb30cdc04fe9f9a81c62270ff37232b2ee893f31b6e5d395e3a7cb33024"
+    }
+  ],
+  "replay_directory": "clean-clone-macos-15.json.replay",
+  "replay_manifest_sha256": "sha256:783859745217508684f8ff464ea791125852694e7fed953a196b75c3b7f30407",
+  "replay_result_hash": "sha256:b51bae2a88d3c00459a979bed9ba9236e565bc20409a2ee7c51499dd63824947",
+  "schema_version": "1.1.0",
+  "source_date_epoch": 1785628800,
+  "source_repository": "/Users/runner/work/pelican-bench/pelican-bench",
+  "tree": "828e048bca4dddc9f87f773a18f8b8031ae31d7e",
+  "verification": "local-clean-clone",
+  "verified_at": "2026-12-15T04:11:48.856079Z"
+}

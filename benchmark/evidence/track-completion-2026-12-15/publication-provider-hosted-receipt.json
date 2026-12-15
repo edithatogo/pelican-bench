@@ -1,0 +1,48 @@
+{
+  "artifact": {
+    "bytes": 166980,
+    "downloaded_and_digest_verified": true,
+    "expires_on": "2027-03-15",
+    "id": 16841524406,
+    "name": "publication-preparation-evidence",
+    "sha256": "40561527cfc9e912fe6da2b33d2d88c3b3a4f1ec66611e06892f013fbfe92bc5"
+  },
+  "conclusion": "success",
+  "empirical_release_claims": false,
+  "executed_checkout_commit": "eb12141b42f5378d35702b9ad4de0cc74518bfe3",
+  "executed_tree": "828e048bca4dddc9f87f773a18f8b8031ae31d7e",
+  "job_id": 152253900502,
+  "observed_runtime": "pdfLaTeX with TeX Live 2023/Debian",
+  "pdf": {
+    "bytes": 82780,
+    "embedded_fonts": 6,
+    "pages": 2,
+    "qpdf_audit": "passed",
+    "sha256": "7aa73f11b44a1898d2c01e374ba66ca76059c16ed5ebfac16b47fef0bf0395ca"
+  },
+  "pr_head_commit": "53efee37b0d33df01c1c3d449c1e0a56d392b67b",
+  "provider_commit": "18cb345a12664b9564e7c86f9b6e08ab31f8c234",
+  "provider_tests_passed": 8,
+  "readiness": {
+    "archive": "build/arxiv/arxiv-source.tar.gz",
+    "human_gates": [
+      "confirm authorship, affiliations, ORCID, funding, and conflicts",
+      "compare canonical, cleaner, and collector outputs and review every source diff",
+      "review Textstat readability evidence without treating generic scores as scientific quality thresholds",
+      "select the arXiv category, license, and endorsement path",
+      "review the final source package and PDF",
+      "perform the authenticated arXiv upload"
+    ],
+    "preview_pdf": "build/arxiv/main.pdf",
+    "schema_version": "arxiv-paper-template.readiness.v2",
+    "sha256": "e00d7397df20731b4bf1f40a97e6207ba625ee63e140e1634b0e78da99ff15b6",
+    "status": "ready_for_human_review",
+    "submission_performed": false,
+    "top_level_tex": "main.tex"
+  },
+  "recorded_at": "2026-12-15T04:27:29.469468+00:00",
+  "schema_version": "1.0.0",
+  "separate_tex_live_2024_2026_matrix_qualified": false,
+  "workflow_run": 49459846361,
+  "workflow_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49459846361"
+}

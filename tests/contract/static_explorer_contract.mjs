@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {MAX_BYTES, MAX_RECORDS, parseRecords, filterRecords} from '../../hf/space/explorer.mjs';
+import {MAX_BYTES, MAX_RECORDS, MAX_DEPTH, MAX_NODES, parseRecords, filterRecords} from '../../hf/space/explorer.mjs';
 
 // This is an actual canonical fixture scorecard supplied by the Python check.
 const card = JSON.parse(readFileSync(process.argv[2], 'utf8'));
@@ -29,5 +29,18 @@ for (const source of ['', '[]', '{}', 'null', 'false', '[', `${JSON.stringify(ca
   assert.throws(() => parseRecords(source));
 }
 assert.throws(() => parseRecords(JSON.stringify(Array(MAX_RECORDS + 1).fill(failed))), /records/);
+const nested = JSON.stringify({...card, metadata: null}).replace('"metadata":null',
+  '"metadata":' + '['.repeat(15_000) + '0' + ']'.repeat(15_000));
+assert.ok(Buffer.byteLength(nested) < MAX_BYTES);
+assert.throws(() => parseRecords(nested), /depth/, 'Deep metadata must be rejected before Inspect serializes it.');
+const expanded = JSON.stringify({...card, metadata: Array(MAX_NODES + 1).fill(null)});
+assert.ok(Buffer.byteLength(expanded) < MAX_BYTES);
+assert.throws(() => parseRecords(expanded), /node/, 'Small byte payloads may still exceed the node budget.');
+let boundary = 0;
+for (let depth = 0; depth < MAX_DEPTH - 2; depth++) boundary = [boundary];
+const nestedBoundary = {...card, metadata: boundary};
+assert.deepEqual(JSON.parse(JSON.stringify(parseRecords(JSON.stringify(nestedBoundary))[0].original, null, 2)), nestedBoundary);
+assert.throws(() => parseRecords(JSON.stringify({...card, metadata: [boundary]})), /depth/);
+assert.equal(parseRecords(JSON.stringify(Array(MAX_RECORDS).fill(failed))).length, MAX_RECORDS);
 assert.equal(records.length, 2, 'Rejected imports must not mutate the accepted records.');
 console.log('STATIC_EXPLORER_CONTRACT_OK');

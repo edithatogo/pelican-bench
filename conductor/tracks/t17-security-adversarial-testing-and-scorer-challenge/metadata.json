@@ -1,5 +1,5 @@
 {
-  "blocker": "The label-injection exploit, normative metamorphic challenges, bounded coverage-guided SVG fuzzing and mandatory mutation sentinels are E2 fixture-verified; sustained independent fuzzing, rendered prompt-injection studies, full mutmut execution and independent submissions remain outstanding.",
+  "blocker": "Known exploit protection, bounded fuzzing and mutation sentinels remain E2 verified. Native mutation infrastructure defects are repaired; final staged-source and hosted full-campaign qualification remain open. The optional rendered-text advisory ran on original controls, retaining imperfect transcription and a clean-graphic false positive; it never grants judge eligibility. OCR specificity, rendered injection adjudication, sustained independent fuzzing and external challenges remain outstanding.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/svg.py",
@@ -15,7 +15,16 @@
     "tests/test_metamorphic.py",
     "tests/test_svg_scoring.py",
     "tests/test_fuzzing.py",
-    "tests/mutation/test_mutation_sentinels.py"
+    "tests/mutation/test_mutation_sentinels.py",
+    "scripts/run_mutation_campaign.py",
+    "tests/unit/test_mutation_workspace.py",
+    "docs/quality-engineering.md",
+    "src/pelicanbench/rendered_text_audit.py",
+    "scripts/audit_rendered_text_controls.py",
+    "tests/unit/test_rendered_text_audit.py",
+    ".github/workflows/rendered-text-audit.yml",
+    "docs/rendered-text-advisory.md",
+    "benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-controls.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -42,5 +51,5 @@
   "title": "Security, adversarial testing and scorer challenge",
   "track_id": "T17",
   "type": "programme",
-  "updated_at": "2026-12-14T14:53:54Z"
+  "updated_at": "2026-12-15T05:40:56.871421+00:00"
 }

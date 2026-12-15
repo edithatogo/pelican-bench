@@ -15,10 +15,40 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      qualify_campaign: ${{ steps.campaign-scope.outputs.required }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           submodules: recursive
+      - name: Require full qualification when mutation infrastructure changes
+        id: campaign-scope
+        shell: bash
+        env:
+          PB_EVENT: ${{ github.event_name }}
+          PB_BASE: ${{ github.event.pull_request.base.sha }}
+          PB_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$PB_EVENT" != pull_request ]]; then
+            echo 'required=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          for revision in "$PB_BASE" "$PB_HEAD"; do
+            [[ "$revision" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          done
+          # Compare the entire PR so a docs-only synchronize still replaces any
+          # qualification run cancelled by this workflow's concurrency policy.
+          if git diff --quiet "$PB_BASE" "$PB_HEAD" -- \
+            .github/workflows/mutation.yml pyproject.toml uv.lock \
+            scripts/run_mutation_campaign.py tests/unit/test_mutation_workspace.py; then
+            echo 'required=false' >> "$GITHUB_OUTPUT"
+          else
+            PB_DIFF_STATUS=$?
+            [[ "$PB_DIFF_STATUS" == 1 ]] || exit "$PB_DIFF_STATUS"
+            echo 'required=true' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.14'
@@ -36,7 +66,8 @@ jobs:
           name: mutation-smoke
           path: artifacts/mutation-smoke.json
   full-mutmut:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: smoke
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.smoke.outputs.qualify_campaign == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -54,16 +85,19 @@ jobs:
           uv sync --locked --extra dev --extra mutation --python "$(command -v python)"
           echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
       - name: Full configured mutation campaign
-        run: mutmut run
+        run: python scripts/run_mutation_campaign.py
       - name: Export mutation results
         if: always()
         run: |
           mkdir -p artifacts
-          mutmut results > artifacts/mutmut-results.txt || true
+          if [ -d artifacts/mutmut-workspace/mutants ]; then
+            cd artifacts/mutmut-workspace
+            mutmut results > ../mutmut-results.txt || true
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: mutmut-results
           path: |
             artifacts/mutmut-results.txt
-            mutants/
+            artifacts/mutmut-workspace/mutants/

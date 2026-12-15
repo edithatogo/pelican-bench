@@ -30,6 +30,8 @@
     "docs/v1-pilot-amendment-006.md",
     "docs/v1-pilot-amendment-007.md",
     "docs/v1-pilot-amendment-008.md",
+    "docs/v1-pilot-amendment-009.md",
+    "docs/v1-pilot-amendment-010.md",
     "docs/v1-pilot-analysis-plan.md",
     "hf/local-cpu-runtime-profiles.json",
     "scripts/run_local_cpu_canary.py",
@@ -55,6 +57,7 @@
     "src/pelicanbench/qualification_runner.py",
     "src/pelicanbench/reassessment.py",
     "src/pelicanbench/registry.py",
+    "src/pelicanbench/response_retention.py",
     "src/pelicanbench/runner.py",
     "src/pelicanbench/scoring.py",
     "src/pelicanbench/semantic.py",
@@ -62,7 +65,7 @@
     "src/pelicanbench/taskgen.py",
     "src/pelicanbench/trajectory.py"
   ],
-  "generated_at": "2026-12-15T03:47:35Z",
-  "protocol_revision": "PB-PROTOCOL-2026.08-r8",
+  "generated_at": "2026-12-15T04:50:51.697238+00:00",
+  "protocol_revision": "PB-PROTOCOL-2026.08-r10",
   "schema_version": "1.0.0"
 }

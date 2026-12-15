@@ -28,10 +28,10 @@
 - [x] Task: Add front-matter-aware Substack and template-shaped arXiv/OSF inputs.
 - [x] Task: Add a placeholder-bearing Postiz distribution template with an approval-gated manual-write contract.
 - [x] Task: Reproduce the publication bundle byte-for-byte through the harness.
-- [ ] Task: Execute the hand-offs against installed external tools and retain their reports.
+- [x] Task: Execute the hand-offs against installed external tools and retain their reports. SourceRight, Authentext and hosted central-provider receipts are retained; scholarly publication remains open.
 - [ ] Task: Phase verification and validated checkpoint.
 
-**Current limitation:** The hand-off is validated locally, but external preflights and publications have not executed and results sections cannot be completed before prospective benchmark runs.
+**Current limitation:** External preparation tools and the actual hosted PDF audit have executed. Authorship, scientific/reference review and publication are still open; results sections cannot be completed before prospective benchmark runs.
 
 ## P3 Hardened
 
@@ -85,4 +85,6 @@ test and repository checks do not establish that publication decisions are compl
 - [x] Implement the bounded engineering changes described in `docs/tracks-t00-t20-review-2026-12-15.md`. Evidence: `scripts/prepare_publication_provider.py`, `.github/workflows/publication-preparation.yml`, `benchmark/evidence/completion-2026-12-15/t19-local-tool-execution.json`, `benchmark/evidence/completion-2026-12-15/t19-authentext-verification.json`, `benchmark/evidence/completion-2026-12-15/t19-sourceright-validation.json`, `benchmark/evidence/completion-2026-12-15/t19-sourceright-coverage.json`.
 - [~] Complete receiving validation and retain actual remote receipts in the consolidated review.
 
-Actual SourceRight validation/report and Authentext protected-literal checks have run; the revised methods draft builds with Tectonic. The pinned provider build is awaiting hosted verification because local TeX formats/qpdf are unavailable. Reference verification, empirical results, authorship/category/licence decisions and actual scholarly publication remain outstanding.
+Actual SourceRight validation and Authentext protected-literal checks ran; the pinned publication provider passed its hosted tests, pdfLaTeX build and qpdf/font audit. The observed runtime is TeX Live 2023/Debian. Reference verification coverage, empirical results, authorship/category/licence decisions and actual scholarly publication remain outstanding.
+
+- [x] Execute the received central provider on the actual manuscript: run `49459846361` passed eight provider tests, built the two-page PDF and passed qpdf/font audit. The archive was downloaded and its digest reverified. Submission was not performed.

@@ -40,6 +40,7 @@ from pelicanbench.registry import (
     load_runtime_profiles,
     runtime_profile_for_model,
 )
+from pelicanbench.response_retention import ResponseRetentionPolicy
 
 REPOSITORY = "edithatogo/pelican-bench"
 MODEL_ID = "Qwen/Qwen3-4B-GGUF:Q4_K_M"
@@ -53,6 +54,7 @@ LOCKED_FILES = {
     "scripts/run_local_cpu_canary.py",
     ".github/workflows/local-cpu-canary.yml",
     "docs/local-cpu-canary.md",
+    "src/pelicanbench/response_retention.py",
 }
 
 
@@ -195,8 +197,39 @@ def build_definition(root: Path) -> tuple[dict[str, Any], dict[str, Any], dict[s
     return config, plan, settings
 
 
+class HTTPSOnlyRedirect(urllib.request.HTTPRedirectHandler):
+    """Allow signed HTTPS delivery URLs without transport downgrade or credentials."""
+
+    def redirect_request(
+        self,
+        req: urllib.request.Request,
+        fp: Any,
+        code: int,
+        msg: str,
+        headers: Any,
+        newurl: str,
+    ) -> urllib.request.Request | None:
+        parsed = urlsplit(newurl)
+        if (
+            parsed.scheme != "https"
+            or not parsed.hostname
+            or parsed.username is not None
+            or parsed.password is not None
+        ):
+            raise urllib.error.URLError("artifact redirects require credential-free HTTPS")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def download_verified(record: dict[str, Any], directory: Path) -> Path:
     """Stream a public immutable artifact and reject length or digest mismatches."""
+    parsed = urlsplit(record["url"])
+    if (
+        parsed.scheme != "https"
+        or not parsed.hostname
+        or parsed.username is not None
+        or parsed.password is not None
+    ):
+        raise ValueError("artifact downloads require credential-free HTTPS")
     target = directory / record["filename"]
     if target.exists():
         if (
@@ -215,10 +248,11 @@ def download_verified(record: dict[str, Any], directory: Path) -> Path:
     )
     try:
         # The committed definition admits only public HTTPS source hosts, with no credentials.
+        opener = urllib.request.build_opener(HTTPSOnlyRedirect())
         with (
-            urllib.request.urlopen(request, timeout=60) as response,
+            opener.open(request, timeout=60) as response,
             temporary.open("xb") as handle,
-        ):  # nosec B310
+        ):
             while chunk := response.read(1024 * 1024):
                 received += len(chunk)
                 if received > record["bytes"]:
@@ -389,11 +423,13 @@ def execute_canary(root: Path, output: Path, cache: Path) -> dict[str, Any]:
             }
             write_json(output / "environment.json", environment)
             digest = content_hash(environment)
+            retention = ResponseRetentionPolicy(max_bytes=65536)
             scope = {
                 "source": source,
                 "plan_hash": content_hash(plan),
                 "settings": settings,
                 "environment_digest": digest,
+                "response_retention": retention.as_dict(),
             }
             write_json(
                 output / "authorization.json",
@@ -402,9 +438,10 @@ def execute_canary(root: Path, output: Path, cache: Path) -> dict[str, Any]:
                     "scope_hash": content_hash(scope),
                     "recorded_at": datetime.now(UTC).isoformat(),
                     "human_signature_claimed": False,
+                    "response_retention": retention.as_dict(),
                 },
             )
-            adapter = OpenAICompatibleAdapter(**settings)
+            adapter = OpenAICompatibleAdapter(**settings, response_retention=retention)
             run_model_qualification(
                 plan,
                 load_tasks(root / "benchmark/tasks/v1-candidate.jsonl"),
@@ -413,6 +450,7 @@ def execute_canary(root: Path, output: Path, cache: Path) -> dict[str, Any]:
                 benchmark_commit=source["commit"],
                 environment_digest=digest,
                 adapter_configuration_hash=content_hash(settings),
+                response_retention=retention,
             )
             receipt = verify_retained_model_qualification(
                 plan,
@@ -426,6 +464,7 @@ def execute_canary(root: Path, output: Path, cache: Path) -> dict[str, Any]:
                 adapter_configuration_hash=content_hash(settings),
                 expected_executed_cells=9,
                 expected_resumed_cells=0,
+                response_retention=retention,
             )
             return {
                 "schema_version": "local-cpu-canary-v1",
@@ -437,6 +476,7 @@ def execute_canary(root: Path, output: Path, cache: Path) -> dict[str, Any]:
                 "results": receipt["results"],
                 "source": source,
                 "environment_digest": digest,
+                "response_retention": retention.as_dict(),
                 "maximum_generated_tokens": 18432,
                 "provider_cost_usd": 0,
                 "evidence_level": "E2",

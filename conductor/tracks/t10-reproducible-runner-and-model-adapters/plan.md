@@ -72,4 +72,9 @@ empirical validity. Current profile coverage and operational inputs remain expli
 - [x] Implement the bounded engineering changes described in `docs/tracks-t00-t20-review-2026-12-15.md`. Evidence: `scripts/run_local_cpu_canary.py`, `.github/workflows/local-cpu-canary.yml`, `benchmark/models/local-cpu-canary.json`, `docs/local-cpu-canary.md`.
 - [~] Complete receiving validation and retain actual remote receipts in the consolidated review.
 
-A fixed supplementary local CPU canary is implemented with immutable downloads, loopback-only inference and retained nine-cell verification. Hosted execution is pending; qualification of the frozen contestant/judge panels and the prospective campaign remain outstanding.
+The fixed local CPU canary executed all nine cells in GitHub Actions under r8. Four outputs passed valid-SVG/secure-render gates; three were rejected and two generation failures were retained. The candidate failed qualification and remains ineligible. Frozen contestant/judge endpoint qualification and the prospective campaign remain outstanding.
+
+The original r8 receipt is retained separately from the pre-outcome r9 transport
+correction and later engineering changes. Seven extracted SVGs and their response
+hashes were retained; original response bodies were not separately retained, and
+the two incomplete-SVG errors have no response hash. No missing evidence is reconstructed.

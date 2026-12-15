@@ -1,0 +1,36 @@
+{
+  "active_sessions": [],
+  "actual_development_checkpoint_claimed": false,
+  "actual_version_output": [
+    "Entire CLI 0.14.0",
+    "Go version: go1.27.5",
+    "OS/Arch: linux/amd64"
+  ],
+  "archive_bytes": 24786596,
+  "archive_sha256": "8d17978673bc6e48dc35a8d826c97e3216ed68f44cc830d410e59c8067e95ec3",
+  "archive_url": "https://github.com/entireio/cli/releases/download/v0.14.0/entire_linux_amd64.tar.gz",
+  "binary_sha256": "cd8f6f92a07a2e0fbaef839dbae7d10e32efea98d104d3fbf7df80e685bf6a7a",
+  "checkpoint_push_disabled": true,
+  "codex_hooks_state": "trust_review_needed",
+  "committed_codex_hooks_sha256": "e15be4d0bdfb91ff5ee0f3a6f707fba50337a8034e599e7fc52c8acf167f0567",
+  "enabled": true,
+  "missing_hook_approvals": [
+    "session_start",
+    "session_end",
+    "user_prompt_submit",
+    "stop",
+    "post_tool_use",
+    "subagent_start",
+    "subagent_stop"
+  ],
+  "older_optional_hooks": [
+    "claude-code"
+  ],
+  "recorded_at": "2026-12-15T05:01:52.765489+00:00",
+  "release": "v0.14.0",
+  "remaining_gate": "Codex trust review and a real supported-agent session checkpoint, followed by authorized private checkpoint transport if required. Installing the CLI and hooks does not reconstruct earlier sessions.",
+  "schema_version": "1.0.0",
+  "session_history_imported": false,
+  "session_transcript_uploaded": false,
+  "upstream_repository": "https://github.com/entireio/cli"
+}

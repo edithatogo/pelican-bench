@@ -104,13 +104,13 @@ def test_download_verifies_exact_size_and_hash_before_promotion(tmp_path: Path, 
         "sha256": hashlib.sha256(payload).hexdigest(),
     }
     monkeypatch.setattr(
-        canary.urllib.request, "urlopen", lambda *_args, **_kwargs: io.BytesIO(payload)
+        canary.urllib.request.OpenerDirector, "open", lambda *_args, **_kwargs: io.BytesIO(payload)
     )
     path = canary.download_verified(record, tmp_path)
     assert path.read_bytes() == payload
     monkeypatch.setattr(
-        canary.urllib.request,
-        "urlopen",
+        canary.urllib.request.OpenerDirector,
+        "open",
         lambda *_args, **_kwargs: pytest.fail("cached artifact must be rehashed without network"),
     )
     assert canary.download_verified(record, tmp_path) == path
@@ -131,11 +131,35 @@ def test_download_mismatch_preserves_no_false_complete_artifact(
         "sha256": hashlib.sha256(expected).hexdigest(),
     }
     monkeypatch.setattr(
-        canary.urllib.request, "urlopen", lambda *_args, **_kwargs: io.BytesIO(payload)
+        canary.urllib.request.OpenerDirector, "open", lambda *_args, **_kwargs: io.BytesIO(payload)
     )
     with pytest.raises(ValueError, match=r"length|checksum"):
         canary.download_verified(record, tmp_path)
     assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    "destination",
+    [
+        "http://example.org/a",
+        "ftp://example.org/a",
+        "file:///etc/passwd",
+        "https://user:pass@example.org/a",
+    ],
+)
+def test_download_redirect_refuses_downgrade_and_embedded_credentials(destination):
+    handler = canary.HTTPSOnlyRedirect()
+    request = canary.urllib.request.Request("https://github.com/fixture")
+    with pytest.raises(canary.urllib.error.URLError, match="HTTPS"):
+        handler.redirect_request(request, None, 302, "Found", {}, destination)
+
+
+def test_download_redirect_retains_https_signed_delivery():
+    handler = canary.HTTPSOnlyRedirect()
+    request = canary.urllib.request.Request("https://github.com/fixture")
+    destination = "https://release-assets.githubusercontent.com/fixture?signature=public-fixture"
+    redirected = handler.redirect_request(request, None, 302, "Found", {}, destination)
+    assert redirected.full_url == destination
 
 
 def _runtime_archive(path: Path, files):

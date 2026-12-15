@@ -302,7 +302,7 @@ def test_openenv_placeholder_fails_before_audit_or_authentication(root, monkeypa
 
     monkeypatch.setattr(main.__globals__["subprocess"], "run", unexpected)
     monkeypatch.setattr(sys, "argv", ["setup_huggingface.py", mode, "--target", "openenv"])
-    with pytest.raises(SystemExit, match="transport placeholder"):
+    with pytest.raises(SystemExit, match="OpenEnv deployment is held"):
         main()
     assert events == []
 

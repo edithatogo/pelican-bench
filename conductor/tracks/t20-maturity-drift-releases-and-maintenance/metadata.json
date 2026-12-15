@@ -1,5 +1,5 @@
 {
-  "blocker": "Drift, complete local packaging and immutable GitHub publication contracts are E2 fixture-verified; actual remote production releases, attestations and independent reproductions are still needed for operational validation.",
+  "blocker": "Immutable release packaging contracts are E2 verified. Actual Linux/macOS clean-clone replay from PR #211 initial source passed both full harnesses and matched retained replay bytes; current follow-up source requires receiving checks. Published tagged release/attestations, independent study reproduction and sustained production history remain outstanding.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/drift.py",
@@ -11,7 +11,8 @@
     "tests/test_release_packaging.py",
     "scripts/publish_github_release.py",
     ".github/workflows/release.yml",
-    "tests/contract/test_immutable_release_publication.py"
+    "tests/contract/test_immutable_release_publication.py",
+    "benchmark/evidence/track-completion-2026-12-15/initial-clean-clone/receipt.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -36,5 +37,5 @@
   "title": "Maturity, drift, releases and maintenance",
   "track_id": "T20",
   "type": "programme",
-  "updated_at": "2026-12-15T00:00:00Z"
+  "updated_at": "2026-12-15T05:19:20.439716+00:00"
 }

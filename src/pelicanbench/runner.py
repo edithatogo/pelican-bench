@@ -21,6 +21,11 @@ from .models import (
 )
 from .provenance import build_prov_jsonld, build_ro_crate, reproduction_script
 from .render import SVGRenderError, render_svg
+from .response_retention import (
+    ResponseRetentionPolicy,
+    retain_model_response,
+    validate_response_destination,
+)
 from .scoring import score_svg
 from .semantic import SemanticAssessor, VerifiedCalibrationReceipt
 from .svg import inspect_svg
@@ -52,6 +57,7 @@ def run_benchmark(
     judge_policy: JudgeFirewallPolicy | None = None,
     verified_calibration: VerifiedCalibrationReceipt | None = None,
     continue_on_error: bool = False,
+    response_retention: ResponseRetentionPolicy | None = None,
 ) -> RunResult:
     task_values = list(tasks)
     if not task_values:
@@ -61,6 +67,12 @@ def run_benchmark(
         raise ValueError("all tasks in a run must share a benchmark release")
 
     root = Path(output_directory)
+    if response_retention is not None:
+        if type(response_retention) is not ResponseRetentionPolicy or (
+            adapter.response_retention != response_retention
+        ):
+            raise ValueError("response retention requires the matching adapter redaction policy")
+        validate_response_destination(root)
     outputs_dir = root / "outputs"
     renders_dir = root / "renders"
     scores_dir = root / "scores"
@@ -121,6 +133,22 @@ def run_benchmark(
                 raise NotImplementedError("V1 runner currently scores SVG outputs only")
         except Exception as exc:
             attempts = max(1, int(getattr(exc, "attempts", 1)))
+            response_metadata = {}
+            response_hash = None
+            if response_retention is not None:
+                retained, response_artifact = retain_model_response(
+                    root,
+                    getattr(exc, "retained_response", None),
+                    trial_id=trial_id,
+                    task_id=task.task_id,
+                    seed=trial_seed,
+                    policy=response_retention,
+                    allow_unavailable=True,
+                )
+                response_metadata = {"response_retention": retained}
+                response_hash = retained.get("complete_content_hash")
+                if response_artifact is not None:
+                    artifacts.append(response_artifact)
             failure = TrialRecord(
                 trial_id=trial_id,
                 task_id=task.task_id,
@@ -135,7 +163,8 @@ def run_benchmark(
                 attempts=attempts,
                 error_type=type(exc).__name__,
                 error_message=str(exc)[-4000:],
-                metadata={"retry_errors": list(getattr(exc, "errors", ()))},
+                raw_response_hash=response_hash,
+                metadata={"retry_errors": list(getattr(exc, "errors", ())), **response_metadata},
             )
             trials.append(failure)
             failures.append(failure)
@@ -152,6 +181,20 @@ def run_benchmark(
                 raise
             continue
 
+        response_metadata = {}
+        if response_retention is not None:
+            retained, response_artifact = retain_model_response(
+                root,
+                generated.retained_response,
+                trial_id=trial_id,
+                task_id=task.task_id,
+                seed=trial_seed,
+                policy=response_retention,
+                allow_unavailable=False,
+            )
+            response_metadata = {"response_retention": retained}
+            if response_artifact is not None:
+                artifacts.append(response_artifact)
         artifact_id = content_hash(generated.output)
         output_path = outputs_dir / f"{safe_id}.svg"
         atomic_write_text(output_path, generated.output)
@@ -206,7 +249,11 @@ def run_benchmark(
             attempts=max(1, int(generated.metadata.get("attempts", 1))),
             artifact_id=artifact_id,
             raw_response_hash=content_hash(generated.raw_response or ""),
-            metadata={**generated.metadata, "judge_firewall": firewall.as_dict()},
+            metadata={
+                **generated.metadata,
+                "judge_firewall": firewall.as_dict(),
+                **response_metadata,
+            },
         )
         scorecard_hash = content_hash(score.model_dump(mode="json"))
         evaluation_payload = {
@@ -299,6 +346,7 @@ def run_benchmark(
             "success_count": len(scorecards),
             "failure_count": len(failures),
             "continue_on_error": continue_on_error,
+            **({"response_retention": response_retention.as_dict()} if response_retention else {}),
         },
         trials=trials,
         evaluations=evaluations,
@@ -325,6 +373,7 @@ def run_benchmark(
             "success_count": len(scorecards),
             "failure_count": len(failures),
             "continue_on_error": continue_on_error,
+            **({"response_retention": response_retention.as_dict()} if response_retention else {}),
             "semantic_assessor_id": semantic_assessor.assessor_id if semantic_assessor else None,
             "semantic_assessor_revision": (
                 semantic_assessor.assessor_revision if semantic_assessor else None

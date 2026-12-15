@@ -23,8 +23,9 @@ human review. The historical packet remains unchanged.
 | `data/derived/castillo-2026-prompt-corpus.jsonl` | `58827ed65540e4bb828d5d72525fd2b2cae9a605c606f9a9224cd46036610d33` |
 
 All five byte bindings still match. The original disposition excluded restricted
-historical bytes and did not authorize new third-party material. The new MIT source
-is therefore held in `data/candidates`, outside the accepted ledger. The newly
+historical bytes and did not authorize new third-party material. The current tree
+retains only the new MIT source's links, hashes and publication metadata in
+`data/candidates`; no raw candidate artwork or copied licence file remains. The newly
 captured Simon metadata uses an existing metadata-only decision but is not part of
 the old five-input receipt.
 
@@ -32,10 +33,13 @@ The executable audit now checks decision-to-use compatibility: a link-only sourc
 cannot carry raw article text, arbitrary nested payloads or a contradictory rights
 label, and unsupported/duplicate ledger decisions fail closed. Known restricted
 sources cannot bypass their ledger decision with a project-original label. The
-current technical audit covers 248 records and finds no violations; its exact input
-hashes are in
+original technical audit covered 248 JSONL records and found no record-level
+violations; its exact input hashes are in
 `benchmark/evidence/source-history-2026-12-15/current-rights-audit.json`. This is E2
-technical evidence, not an independent permission or legal determination.
+technical evidence, not an independent permission or legal determination. That
+audit omitted raw files in the candidate directory. The post-review correction
+extends the executable audit to those files; it does not retroactively turn the
+earlier receipt into source clearance.
 
 ## T04: complete dated index, incomplete commentary study
 
@@ -59,14 +63,25 @@ decision, a backup corpus custodian, 100 double-annotated documents, measured
 span/relation performance, adjudication and human-reviewed held-out idea mapping.
 No synthetic document or agent annotation was substituted for those requirements.
 
-## T05: real candidate bytes and bounded descriptive analysis
+## T05: dated acquisition and current metadata-only disposition
 
 The [upstream source](https://github.com/bbinwang/pelican-bicycle/tree/f57fa0b6587d4d7a4dbea95a06d850fb07200c61)
 expressly applies MIT to SVG artwork and configuration in its
 [licence statement](https://github.com/bbinwang/pelican-bicycle/blob/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/README.md#license).
 The [permission notice](https://github.com/bbinwang/pelican-bicycle/blob/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/LICENSE)
-is retained with six unchanged SVGs. Each local byte sequence matches both its
-upstream Git blob identifier and SHA-256 inventory entry.
+and six unchanged SVGs were acquired at original PR #211 commit
+`53efee37b0d33df01c1c3d449c1e0a56d392b67b`. Their byte sequences matched the
+upstream Git blob identifiers and SHA-256 inventory entries.
+
+Post-review correction: that commit included the raw files without a new recorded
+rights-ledger decision. A candidate directory in a public Git repository still
+redistributes its contents; `release_eligible:false` did not satisfy the repository's
+rights policy. The receiving tree therefore removes all seven copied files and
+retains only their immutable URLs, hashes, lengths, dates and former filenames.
+The current manifest binds the original acquisition revision and inventory hash
+`sha256:cf716d9b0184d3d7b1997ddf56ae285edf010bff614a8f75325879d6dcb429cb`.
+This correction does not erase files from the earlier public commit or rewrite the
+historical acceptance packet. New redistribution requires its own recorded decision.
 
 | Introduction commit | Publisher Git timestamp | SVGs |
 | --- | --- | ---: |
@@ -79,12 +94,21 @@ publisher-declared model labels; no immutable model revisions, original run rece
 or independent generation attestations are available. The convenience archive uses
 different models/settings and cannot estimate causal improvement or reliability.
 
-The existing canonical static analyzer accepted and rendered five SVGs; it rejected
+The dated canonical static analysis accepted and rendered five SVGs; it rejected
 the animated Qwen3.8 SVG and retained that failure in the six-artifact denominator.
-The analysis report binds the candidate manifest and unchanged accepted ledger,
-records the actual runtime and remains `E2`, `release_eligible:false` and
+The original analysis report remains byte-identical, binds the original acquisition
+manifest and unchanged accepted ledger, records the actual runtime and remains
+`E2`, `release_eligible:false` and
 `empirical_release_claim_permitted:false`. Source counts and nonblank rendering do
-not establish anatomy, mechanics, species recognition or interaction success.
+not establish anatomy, mechanics, species recognition or interaction success. It
+does not claim that the current tree retains or can reanalyse those raw artifacts.
+The current analyzer refuses the metadata-only inventory. It also checks actual
+candidate-file presence against a compatible ledger decision before reading bytes;
+candidate labels and manifest approval flags do not grant permission.
+Candidate metadata accepts bounded identifiers, confined paths, fixity hashes, ISO dates
+and brief attribution text. It rejects nested payloads, raw markup and substantial prose
+in otherwise permitted fields. These schema limits do not establish rights clearance
+or general de-identification of arbitrary content.
 
 `longitudinal.py` now orders offsets by UTC instant, rejects nonfinite values and
 duplicate observation identities, and bounds input streams. It preserves the prior
@@ -94,17 +118,23 @@ frozen evidence remain unchanged. The operational and compatibility procedure is
 
 ## Verification and unresolved gates
 
-The focused source-rights, archive, candidate-integrity and longitudinal suites pass
-78 tests. The added regressions first failed on the previous implementation:
+The original focused source-rights, archive, candidate-integrity and longitudinal
+suites passed 78 tests. Those regressions first failed on the previous implementation:
 restricted payloads were accepted, offset timestamps could reverse chronological
 trend direction, duplicate/nonfinite observations were not rejected, and an
 unbounded input stream could be fully consumed. Existing longitudinal reference
 tests still verify the preserved formula. Ruff, Ty and Basedpyright pass for the
-owned Python modules and scripts.
+owned Python modules and scripts at that checkpoint. The post-review candidate
+regression separately reproduced the missing coverage: an unregistered raw SVG in
+`data/candidates` passed the old audit despite being redistributed by Git. The
+corrected audit rejects that file, unrelated-use decisions, undeclared or changed
+candidate bytes, and symlinks. Analyzer regressions now generate disposable
+project-original SVGs and their exact byte/Git-blob hashes; they do not require the
+external artwork to remain in the test repository.
 
 T01 may be reviewed as a scoped E2 rights-control closeout using the dated accepted
 inventory; it must not be described as new independent human source approval. T04
 remains blocked on its source, custodian and empirical annotation requirements.
-T05 has genuine licensed candidate bytes and a repeatable descriptive analysis;
-independent admission, semantic validation and a qualified temporal study remain
+T05 retains a dated acquisition analysis and a metadata-only candidate inventory;
+new source admission, semantic validation and a qualified temporal study remain
 open. A passing engineering harness cannot supply those missing observations.

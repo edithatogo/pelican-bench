@@ -1,0 +1,52 @@
+[
+  {
+    "check": "core-atomicity-consumers",
+    "command": [
+      "/workspace/scratch/58c625386c15/pelican-next-env/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/unit/test_canvas_atomicity.py",
+      "tests/test_canvas_environment.py",
+      "tests/integration/test_consumer_contracts.py",
+      "-p",
+      "no:cacheprovider",
+      "-o",
+      "addopts=",
+      "--tb=short"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": ".................                                                        [100%]\n17 passed in 0.61s\n"
+  },
+  {
+    "check": "types",
+    "command": [
+      "/workspace/scratch/58c625386c15/pelican-next-env/bin/basedpyright",
+      "--pythonpath",
+      "/workspace/scratch/58c625386c15/pelican-openenv-env/bin/python",
+      "hf/openenv/pelican_canvas_env",
+      "hf/openenv/app.py"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "/workspace/scratch/58c625386c15/pelican-bench-next/hf/openenv/pelican_canvas_env/client.py\n  /workspace/scratch/58c625386c15/pelican-bench-next/hf/openenv/pelican_canvas_env/client.py:5:6 - warning: Stub file not found for \"openenv.core.client_types\" (reportMissingTypeStubs)\n  /workspace/scratch/58c625386c15/pelican-bench-next/hf/openenv/pelican_canvas_env/client.py:6:6 - warning: Stub file not found for \"openenv.core.env_client\" (reportMissingTypeStubs)\n/workspace/scratch/58c625386c15/pelican-bench-next/hf/openenv/pelican_canvas_env/environment.py\n  /workspace/scratch/58c625386c15/pelican-bench-next/hf/openenv/pelican_canvas_env/environment.py:8:6 - warning: Stub file not found for \"openenv.core.env_server.interfaces\" (reportMissingTypeStubs)\n/workspace/scratch/58c625386c15/pelican-bench-next/hf/openenv/pelican_canvas_env/models.py\n  /workspace/scratch/58c625386c15/pelican-bench-next/hf/openenv/pelican_canvas_env/models.py:7:6 - warning: Stub file not found for \"openenv.core.env_server.types\" (reportMissingTypeStubs)\n/workspace/scratch/58c625386c15/pelican-bench-next/hf/openenv/pelican_canvas_env/server.py\n  /workspace/scratch/58c625386c15/pelican-bench-next/hf/openenv/pelican_canvas_env/server.py:11:6 - warning: Stub file not found for \"openenv.core.env_server.http_server\" (reportMissingTypeStubs)\n  /workspace/scratch/58c625386c15/pelican-bench-next/hf/openenv/pelican_canvas_env/server.py:14:6 - warning: Stub file not found for \"openenv.core.env_server.types\" (reportMissingTypeStubs)\n0 errors, 6 warnings, 0 notes\n"
+  },
+  {
+    "check": "sdk-and-deployment-source-unit-tests",
+    "command": [
+      "/workspace/scratch/58c625386c15/pelican-openenv-env/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "hf/openenv/tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "stderr": "test_duplicate_members_are_rejected (test_deployment.DeploymentSourceTests.test_duplicate_members_are_rejected) ... ok\ntest_exact_source_inventory_verifies (test_deployment.DeploymentSourceTests.test_exact_source_inventory_verifies) ... ok\ntest_missing_source_file_is_rejected (test_deployment.DeploymentSourceTests.test_missing_source_file_is_rejected) ... ok\ntest_noncanonical_or_escaping_members_are_rejected (test_deployment.DeploymentSourceTests.test_noncanonical_or_escaping_members_are_rejected) ... ok\ntest_same_length_source_substitution_is_rejected (test_deployment.DeploymentSourceTests.test_same_length_source_substitution_is_rejected) ... ok\ntest_symlinked_import_cannot_replace_recorded_source (test_deployment.DeploymentSourceTests.test_symlinked_import_cannot_replace_recorded_source) ... ok\ntest_uncommitted_snapshot_is_not_qualified (test_deployment.DeploymentSourceTests.test_uncommitted_snapshot_is_not_qualified) ... ok\ntest_unlisted_source_file_is_rejected (test_deployment.DeploymentSourceTests.test_unlisted_source_file_is_rejected) ... ok\ntest_action_types_and_content_are_bounded_before_execution (test_environment.CanvasEnvironmentTests.test_action_types_and_content_are_bounded_before_execution) ... ok\ntest_active_svg_values_use_the_existing_canvas_rejection (test_environment.CanvasEnvironmentTests.test_active_svg_values_use_the_existing_canvas_rejection) ... ok\ntest_element_budget_is_observed_without_forking_canvas_semantics (test_environment.CanvasEnvironmentTests.test_element_budget_is_observed_without_forking_canvas_semantics) ... ok\ntest_episode_action_limit_prevents_any_later_mutation (test_environment.CanvasEnvironmentTests.test_episode_action_limit_prevents_any_later_mutation) ... ok\ntest_invalid_action_preserves_canvas_and_consumes_attempt_budget (test_environment.CanvasEnvironmentTests.test_invalid_action_preserves_canvas_and_consumes_attempt_budget) ... ok\ntest_official_typed_environment_requires_reset (test_environment.CanvasEnvironmentTests.test_official_typed_environment_requires_reset) ... ok\ntest_only_qualified_routes_are_exposed (test_environment.CanvasEnvironmentTests.test_only_qualified_routes_are_exposed) ... ok\ntest_real_json_replacement_and_maintenance_boundary (test_environment.CanvasEnvironmentTests.test_real_json_replacement_and_maintenance_boundary) ... ok\ntest_session_reset_limit_and_invalid_reset_preserve_state (test_environment.CanvasEnvironmentTests.test_session_reset_limit_and_invalid_reset_preserve_state) ... ok\ntest_sessions_are_isolated_and_reset_is_deterministic (test_environment.CanvasEnvironmentTests.test_sessions_are_isolated_and_reset_is_deterministic) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.114s\n\nOK\n",
+    "stdout": ""
+  }
+]

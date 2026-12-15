@@ -1,0 +1,130 @@
+{
+  "browser": "158.0.8127.0",
+  "checks": [
+    "canonical scorecard and scored/unscored runner imports",
+    "model/outcome/query filters",
+    "literal HTML-safe identity and original JSON",
+    "inspection focus",
+    "invalid import preserves previous rows",
+    "deep/node-heavy imports preserve rows and inspected JSON",
+    "maximum-record and near-byte-limit operation budgets",
+    "seeded bounded JSON mutations",
+    "changed/missing static payload detected and exact offline recovery replayed",
+    "390px contained horizontal scrolling",
+    "single-line unclipped Inspect labels at desktop/mobile widths",
+    "clear view",
+    "no page errors or external page requests"
+  ],
+  "compatibility": {
+    "bounded_valid_fixtures": 32,
+    "comparison": "HEAD static parser versus current depth/node guard",
+    "intentional_rejection_change": "Pathological JSON beyond 64 levels or 100,000 nodes is rejected before display.",
+    "parsed_values_identical": true,
+    "scorer_changed": false
+  },
+  "empirical_release_claim_permitted": false,
+  "engineering_files": {
+    "docs/static-explorer-operations.md": "sha256:e64c0cd2f4863e12163cc8e85411413b8267ee111289ee371b0aa6815d658a5e",
+    "hf/space/explorer.mjs": "sha256:6fb775525ce6cb9a0c6dea41f013ccd4ffd5e5a14f73116331d010cb1f361aaa",
+    "tests/contract/static_explorer_contract.mjs": "sha256:dd86cc7344f57af875f5c117e210c89f2eb52be786fe16829afe60efad9d7e4b",
+    "web/scene-renderer/explorer-smoke.mjs": "sha256:0e52305502da5c18c4da9c230bafc06eecf6cb59110ef6c4e771afac094045e3"
+  },
+  "evidence_level": "E2",
+  "focused_python_tests": {
+    "command": "python -m pytest -q --no-cov tests/contract/test_static_explorer.py tests/unit/test_explorer_callback.py",
+    "passed": 13
+  },
+  "human_usability_evidence": false,
+  "local_browser_runtime": {
+    "distribution": "@sparticuz/chromium",
+    "distribution_version": "158.0.1",
+    "executable_sha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+    "playwright_version": "1.66.0",
+    "scope": "explicit cached local runtime; not the hosted Playwright download"
+  },
+  "mutation_campaign": {
+    "accepted": 136,
+    "accepted_serialization_failures": 0,
+    "cases": 256,
+    "rejected": 120,
+    "seed": "0x50454c49"
+  },
+  "node": "v24.24.0",
+  "publication_performed": false,
+  "receiving_gates": {
+    "full_harness": "pending-final-consolidated-tree",
+    "new_immutable_hub_publication": "pending-reviewed-fix-reception"
+  },
+  "recorded_date": "2026-12-15",
+  "recovery": {
+    "browser_checks_use_restored_payload": true,
+    "detected": [
+      "changed:explorer.mjs",
+      "missing:styles.css"
+    ],
+    "remote_rollback_performed": false,
+    "restored_files": 4,
+    "restored_hashes_match": true,
+    "scope": "offline-current-payload-restoration"
+  },
+  "requests": [
+    "http://127.0.0.1:45159/",
+    "http://127.0.0.1:45159/styles.css",
+    "http://127.0.0.1:45159/explorer.mjs"
+  ],
+  "resource_checks": {
+    "browser_budget_ms": 5000,
+    "browser_operations_ms": {
+      "maximumRecordFilter": 223.343214,
+      "maximumRecordImport": 24.803269999999884,
+      "nearByteLimitInspect": 286.94748100000015
+    },
+    "maximum_records": 1000,
+    "near_byte_limit_bytes": 1902094,
+    "node_budget_ms": 2000,
+    "node_parse_filter_runs": [
+      3.170528000000104,
+      1.3290820000001986,
+      1.468029000000115,
+      0.6757579999998597,
+      0.9559060000001409,
+      0.5712119999998322,
+      1.4159710000003543,
+      0.63345500000014,
+      0.761395999999877,
+      0.5903700000003482,
+      0.9438970000001063,
+      0.5485879999996541,
+      0.6489980000001196,
+      1.3514750000003914,
+      1.0647770000000492,
+      0.5561189999998533,
+      1.2861680000000888,
+      0.5639809999997851,
+      1.0862999999999374,
+      0.49312500000041837
+    ]
+  },
+  "schema_version": "static-explorer-operations-review-v1",
+  "scope": "bounded static-inspector E2 software checks; not a human study or sustained operational claim",
+  "source_files": {
+    "README.md": {
+      "bytes": 1697,
+      "sha256": "5a41eba9a41e4226beb8bbf69c92320523a673e387516863d3cde2c0d661a069"
+    },
+    "explorer.mjs": {
+      "bytes": 6643,
+      "sha256": "6fb775525ce6cb9a0c6dea41f013ccd4ffd5e5a14f73116331d010cb1f361aaa"
+    },
+    "index.html": {
+      "bytes": 3237,
+      "sha256": "d713f0f8623a44bb88d80985f36cbfc2d0628042769b715542a3f1486360a4b1"
+    },
+    "styles.css": {
+      "bytes": 2098,
+      "sha256": "862112de97ef0ab330a15481e6e1ed18e0530ce0e8c0691fb9cefb7ff7f1b92e"
+    }
+  },
+  "status": "passed",
+  "test_source_sha256": "0e52305502da5c18c4da9c230bafc06eecf6cb59110ef6c4e771afac094045e3"
+}

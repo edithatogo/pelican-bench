@@ -1,5 +1,5 @@
 {
-  "blocker": "The separately versioned local practice UI and server-enforced stage controller have automated keyboard, reflow and session-isolation evidence. Participant co-design, native assistive-technology evaluation, recruitment/consent execution, qualification of the participant runtime and private rating store, real human-in-the-loop studies and independent human review remain outstanding. Original scoped governance bytes are preserved; material study changes require re-determination.",
+  "blocker": "The separate local practice UI has automated keyboard, reflow, session-isolation and safe-runtime evidence: the exact 67-package third-party closure audited clean and the guard precedes Gradio imports. Participant co-design, native assistive-technology evaluation, recruitment/consent execution, qualification of the participant runtime and private rating store, real human-in-the-loop studies and independent human review remain outstanding. Original scoped governance bytes are preserved; material study changes require re-determination.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "docs/accessibility-protocol.md",
@@ -11,7 +11,14 @@
     "tests/unit/test_human_reference.py",
     "scripts/check_human_reference_browser.py",
     "benchmark/evidence/track-completion-2026-12-15/t18-reference-browser-check.json",
-    "docs/human-interface-review-2026-12-15.md"
+    "docs/human-interface-review-2026-12-15.md",
+    "src/pelicanbench/optional_runtime.py",
+    "hf/human-calibration/reference-v2-runtime",
+    "hf/human-calibration/requirements-reference-v2.txt",
+    "tests/unit/test_human_reference_runtime.py",
+    "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-qualification.json",
+    "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-audit.json",
+    "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-browser-check.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -36,5 +43,5 @@
   "title": "Accessibility and human-in-the-loop creation",
   "track_id": "T18",
   "type": "programme",
-  "updated_at": "2026-12-15T00:00:00Z"
+  "updated_at": "2026-12-15T05:36:33.775920+00:00"
 }

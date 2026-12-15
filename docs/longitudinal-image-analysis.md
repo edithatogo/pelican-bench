@@ -36,35 +36,47 @@ their input order, so their index slope must not be interpreted as temporal chan
 
 ## Licensed source candidate and reproduction
 
-The 15 December candidate inventory is isolated under
+The current 15 December candidate inventory is metadata-only under
 `data/candidates/licensed-history/manifest.json`. The upstream publisher expressly
-licenses its six SVGs under MIT; original bytes, the permission notice, immutable
-Git links, Git blob hashes and SHA-256 hashes are retained. Independent admission to
-the accepted source ledger is pending. A candidate analysis cannot grant permission
-or promote itself into an empirical benchmark release.
+licenses its six SVGs under MIT, but the repository has no new artifact-scoped
+rights-ledger decision. The current tree retains immutable source and licence links,
+Git blob hashes, SHA-256 hashes, lengths, publication dates and former filenames.
+It does not retain the raw artwork or copied licence file. Candidate labels do not
+prevent redistribution through Git and cannot grant permission or empirical admission.
+
+Original commit `53efee37b0d33df01c1c3d449c1e0a56d392b67b` retained those bytes
+before this policy gap was corrected. The dated analysis at
+`benchmark/evidence/source-history-2026-12-15/candidate-history-analysis.json`
+remains unchanged and binds that original inventory. It records five accepted static
+renders and one rejected animated SVG. The correction removes current-tree bytes;
+it does not erase the earlier public commit or relabel the original report.
+
+After a separate recorded source decision and a newly verified retained inventory,
+the existing offline command can produce a new report:
 
 ```bash
 python scripts/analyse_licensed_history.py \
   --output artifacts/licensed-history-new.json
 ```
 
-The script rejects altered bytes, missing notices, duplicate identities, extra files
-and path escapes. It measures all six artifacts, with five accepted static renders
-and one rejected animated SVG. Dates are upstream Git committer timestamps at three
+The command currently refuses the metadata-only inventory. Before any future byte
+analysis it requires a compatible ledger decision and rejects altered bytes, missing
+notices, duplicate identities, extra files and path escapes. Its regression tests use
+disposable project-original SVGs with generated fixity records. Dates in the retained
+acquisition report are upstream Git committer timestamps at three
 publication commits, not generation times. Model names are publisher attribution;
 immutable weight revisions and original execution receipts are unavailable. The
-actual dated output is retained in
-`benchmark/evidence/source-history-2026-12-15/candidate-history-analysis.json`.
+dated output does not authenticate those model labels or establish generation dates.
 
 ## Change and incident handling
 
 The existing benchmark steward owns the source admission decision. Keep the original
-candidate inventory and accepted ledger unchanged while review is pending. On a
+acquisition receipt and accepted ledger unchanged while review is pending. On a
 fixity or permission dispute, stop promotion, retain the questioned inventory and
 record a superseding disposition through the existing source-rights incident
 procedure. A fresh capture or changed analyzer receives a new report path; earlier
 reports are not overwritten. A substantive score or feature change requires a
-versioned compatibility determination and paired reanalysis on the retained bytes.
+versioned compatibility determination and paired reanalysis on rights-cleared bytes.
 
 The 15 December input hardening preserves the prior slope formula for valid finite
 observations; tests compare it against the previous reference implementation. It

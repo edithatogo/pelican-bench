@@ -1,0 +1,49 @@
+{
+  "actual_detached_checkout_reverification": true,
+  "comparison_archive_sha256": "96fde2a0e9685a8f314dcd8146067d123e29a873f1cf9c7ebc9a949485deba1b",
+  "comparison_artifact_id": 16842601150,
+  "comparison_job_id": 152258064822,
+  "comparison_sha256": "cfcc171296e00f7911f9b9dc03a9de319dafa7471d8e7cd1ed49081344774fd3",
+  "current_followup_revision_requires_its_own_CI": true,
+  "evidence_level": "E2",
+  "executed_commit": "eb12141b42f5378d35702b9ad4de0cc74518bfe3",
+  "executed_tree": "828e048bca4dddc9f87f773a18f8b8031ae31d7e",
+  "immutable_OS_image_qualification": false,
+  "independent_study_reproduction": false,
+  "matching_replay_result_hash": "sha256:b51bae2a88d3c00459a979bed9ba9236e565bc20409a2ee7c51499dd63824947",
+  "platforms": [
+    {
+      "archive_sha256": "2e6a92b7ee0e91ef82d439235623cf7818e9b3fc4f84d0ec62c440bc7248df79",
+      "artifact_id": 16841588806,
+      "cairo": "1.18.4",
+      "job_id": 152253899865,
+      "log_sha256": "sha256:0769eb9f32b63da57c98315d726f57693a92203a7dd139e530fec08d332b307e",
+      "main_pytest_summary": "1552 passed, 3 skipped in 160.76s (0:02:40)",
+      "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "python": "3.14.10",
+      "receipt_sha256": "9ec29cf022bc20594bcb3ba294e270b110abb1f6e1c78836a044bff9f6c2e080",
+      "replay_artifacts_verified": 11,
+      "runner": "macos-15"
+    },
+    {
+      "archive_sha256": "b52b3df7d5d8db936cd614f863f255bff38bb3cd2c674bb04ce0626d7a6d11d2",
+      "artifact_id": 16841183222,
+      "cairo": "1.18.0",
+      "job_id": 152253899449,
+      "log_sha256": "sha256:e9da609206c5241b52f3a2db9d54ad5e2529ea00baec0c5be0b64c0b67222402",
+      "main_pytest_summary": "1552 passed, 3 skipped in 49.48s",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "python": "3.14.10",
+      "receipt_sha256": "d4ebb60bd55284d025477f280c991d03391436aa7ac2bc9bca3762715822dcd9",
+      "replay_artifacts_verified": 11,
+      "runner": "ubuntu-24.04"
+    }
+  ],
+  "pull_request_head": "53efee37b0d33df01c1c3d449c1e0a56d392b67b",
+  "recorded_at": "2026-12-15T05:11:07.545746+00:00",
+  "remote_artifact_expiry": "2027-03-15T04:02:42Z",
+  "replay_artifacts_in_remote_archives": true,
+  "schema_version": "1.0.0",
+  "workflow_run_id": 49459846050,
+  "workflow_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49459846050"
+}

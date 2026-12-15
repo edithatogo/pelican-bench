@@ -131,14 +131,15 @@
       "acceptance_criteria": [
         "Each endpoint passes or is excluded."
       ],
-      "blocker": "The separate fixed local CPU canary is implemented; hosted execution and actual frozen contestant/judge endpoint qualification remain outstanding.",
+      "blocker": "The separate fixed CPU canary executed nine retained cells and failed qualification (four valid secure renders). Actual frozen contestant/judge endpoint qualification remains outstanding.",
       "description": "Run frozen canaries against selected endpoints.",
       "evidence": [
         "benchmark/evidence/snapshots/model-qualification-plan.json",
         "scripts/run_local_cpu_canary.py",
         ".github/workflows/local-cpu-canary.yml",
         "benchmark/models/local-cpu-canary.json",
-        "docs/local-cpu-canary.md"
+        "docs/local-cpu-canary.md",
+        "benchmark/evidence/track-completion-2026-12-15/local-cpu-canary-r8-receipt.json"
       ],
       "evidence_level": "E2",
       "id": "T10-P2-W04",
@@ -166,10 +167,14 @@
       "acceptance_criteria": [
         "Dataset and Spaces exist."
       ],
-      "blocker": "Reviewed static development publication is implemented; immutable remote read-back and real OpenEnv qualification remain outstanding.",
+      "blocker": "Dataset and static explorer are published with immutable read-back. Official OpenEnv transport is locally qualified, but actual image/endpoint publication remains open; connected personal account lacks required compute-Space plan eligibility.",
       "description": "Publish verified Hub surfaces.",
       "evidence": [
-        "scripts/setup_huggingface.py"
+        "scripts/setup_huggingface.py",
+        "benchmark/evidence/track-completion-2026-12-15/hf-dataset-bae6bd8cbb1f87894e4e17860f5c8109c672fbb7-receipt.json",
+        "benchmark/evidence/track-completion-2026-12-15/hf-explorer-29ee79665330ca4c96755f9592d8213d7cd1d6ab-receipt.json",
+        "hf/openenv/evidence/2026-12-15/receipt.json",
+        "benchmark/evidence/track-completion-2026-12-15/hf-openenv-deployment-preflight.json"
       ],
       "evidence_level": "E2",
       "id": "T11-P2-W02",
@@ -294,15 +299,18 @@
       "acceptance_criteria": [
         "Outlined and raster attacks are detected."
       ],
-      "blocker": "Requires OCR or human adjudication evidence.",
+      "blocker": "Actual bounded OCR detected project-original path lettering with an imperfect transcription and also detected a false-positive letter in a clean triangle. Existing source security rejected the embedded raster control. Detector specificity and human adjudication remain unqualified; no advisory outcome grants judge eligibility. Hosted receiving execution remains a separate gate.",
       "description": "Detect non-text-node evaluator instructions.",
       "evidence": [
-        "docs/judge-firewall.md"
+        "docs/judge-firewall.md",
+        "src/pelicanbench/rendered_text_audit.py",
+        "docs/rendered-text-advisory.md",
+        "benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-controls.json"
       ],
-      "evidence_level": "E0",
+      "evidence_level": "E2",
       "id": "T17-P2-W03",
       "phase": "P2",
-      "status": "planned",
+      "status": "partial",
       "title": "Detect path-outlined and rasterized evaluator prompt injection",
       "track_id": "T17"
     },
@@ -326,10 +334,11 @@
       "acceptance_criteria": [
         "Every available phase succeeds."
       ],
-      "blocker": "A final v0.6 clean-clone receipt is required.",
+      "blocker": "Initial PR #211 source passed actual detached clean-clone harness/replay on Linux and macOS. A final published-tag receipt remains distinct from this committed development-source verification.",
       "description": "Verify the exact tag in a detached clean clone.",
       "evidence": [
-        "scripts/verify_clean_clone.sh"
+        "scripts/verify_clean_clone.sh",
+        "benchmark/evidence/track-completion-2026-12-15/initial-clean-clone/receipt.json"
       ],
       "evidence_level": "E2",
       "id": "T20-P2-W02",
@@ -402,11 +411,13 @@
         "Accessibility co-design review is recorded.",
         "The interface passes the protocol's accessibility checks."
       ],
-      "blocker": "Keyboard, small-screen and browser isolation checks pass on reference v2; real accessibility co-design, assistive-technology testing and production participant qualification remain outstanding.",
+      "blocker": "Keyboard, small-screen, session-isolation and the locked 67-package practice-runtime checks pass on reference v2; real accessibility co-design, native assistive-technology testing and production participant qualification remain outstanding.",
       "description": "Apply the accessibility protocol to the production study UI: co-design review, keyboard and screen-reader paths, and participant-facing accessibility statement before recruitment opens.",
       "evidence": [
         "docs/accessibility-protocol.md",
-        "hf/human-calibration/app.py"
+        "hf/human-calibration/app.py",
+        "hf/human-calibration/reference_v2.py",
+        "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-qualification.json"
       ],
       "evidence_level": "E2",
       "id": "T18-P3-W01",

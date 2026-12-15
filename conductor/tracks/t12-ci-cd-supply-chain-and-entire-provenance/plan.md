@@ -69,3 +69,14 @@ Current Action majors, locked scene CI and a Renovate configuration accepted by 
 
 Implementation and validation receipts are recorded in
 [the consolidated completion plan](../../../docs/remaining-work-completion-2026-12-15.md).
+
+## Current receiving and Entire preflight — 15 December 2026
+
+- [x] Retain the actual initial PR #211 hosted CI, quality, browser and installed-wheel results at source `53efee37`, with its executed PR merge checkout recorded separately. The final follow-up head still requires its own protected checks.
+- [x] Receive the narrowly reviewed shared privacy registry in repository-standards #463, verify its receiving-main tests and pin the immutable received action. The Pelican receiving scan remains an actual final-head check.
+- [x] Download and verify the official Entire v0.14.0 runtime and refresh its generated Codex lifecycle hooks. Actual runtime status is enabled with no active session and `trust_review_needed`; local telemetry and automatic transcript uploads are disabled.
+- [ ] Capture a real supported-agent session after hook trust review and verify authorized checkpoint transport. CLI availability and generated hooks do not establish session provenance or reconstruct earlier work.
+
+Evidence: `benchmark/evidence/track-completion-2026-12-15/initial-hosted-engineering-receipt.json`,
+`benchmark/evidence/track-completion-2026-12-15/privacy-provider-receiving-receipt.json`,
+`benchmark/evidence/track-completion-2026-12-15/entire-runtime-preflight.json`.

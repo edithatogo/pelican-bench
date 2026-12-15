@@ -165,17 +165,9 @@ pytest_add_cli_args_test_selection = [
   "tests/test_svg_scoring.py",
   "tests/test_runner_manifest.py",
 ]
-also_copy = [
-  "benchmark/contracts",
-  "benchmark/fixtures",
-  "benchmark/tasks",
-  "benchmark/evidence",
-  "benchmark/human-calibration",
-  "benchmark/judges",
-  "benchmark/models",
-  "data/derived",
-  "data/fixtures",
-]
+# scripts/run_mutation_campaign.py stages every tracked input in a clean workspace.
+# Directory copies here would omit new inputs or import untracked local files.
+also_copy = []
 mutate_only_covered_lines = true
 max_stack_depth = 12
 pytest_add_cli_args = ["-o", "addopts=-q"]

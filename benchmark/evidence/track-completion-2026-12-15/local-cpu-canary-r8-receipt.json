@@ -1,0 +1,536 @@
+{
+  "additional_model_calls_during_verification": 0,
+  "artifact": {
+    "archive_download_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/artifacts/16843223342/zip",
+    "bytes": 137477,
+    "downloaded_archive_hash_verified": true,
+    "expires_at": "2027-03-15T04:02:42Z",
+    "id": 16843223342,
+    "members": 129,
+    "name": "local-cpu-canary-evidence",
+    "safe_extraction": {
+      "max_member_bytes": 16777216,
+      "max_members": 512,
+      "max_total_bytes": 134217728,
+      "passed": true,
+      "rejected_members": [
+        "absolute-or-parent paths",
+        "noncanonical paths",
+        "duplicates",
+        "symlinks and special files",
+        "oversize members"
+      ]
+    },
+    "sha256": "sha256:5459ee8626688df4e566d2fc32930b645dd5915eeb10b278e2fe3576705ea43f",
+    "uncompressed_bytes": 300817,
+    "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49459846362/artifacts/16843223342"
+  },
+  "authorization": {
+    "basis": "Repository owner instructed use of GitHub Actions and completion of the remaining tracks in this conversation on 15 December 2026.",
+    "human_signature_claimed": false,
+    "maximum_generated_tokens": 18432,
+    "maximum_provider_cost_usd": 0,
+    "maximum_requests": 9,
+    "paid_hardware_permitted": false,
+    "production_eligibility_promotion_permitted": false,
+    "prospective_panel_change_permitted": false,
+    "provider_credentials_permitted": false,
+    "purpose": "one fixed nine-task supplementary SVG canary per workflow run",
+    "recorded_at": "2026-12-15T04:03:14.001020+00:00",
+    "recorded_by": "implementation-agent",
+    "scope_hash": "sha256:b98e19d2b1dd1cb491ca1ccfb33b3bd512f1aa232b0fcc72dbb633a7368b6946"
+  },
+  "cells": [
+    {
+      "cell_id": "QCEL-9797155c25b7cde1834d",
+      "cell_receipt_sha256": "sha256:96f17efcf56f57cffc7626a37a4e153a8abf5a319f36e5f9e5a52d08e02b4b7c",
+      "extracted_svg_output_retained": true,
+      "original_raw_response_body_separately_retained": false,
+      "panel_id": "castillo-2026-factorial-bridge",
+      "qualification_outcome": {
+        "attempts": 1,
+        "cell_id": "QCEL-9797155c25b7cde1834d",
+        "error_type": "UnsafeSVG",
+        "eventual_success": true,
+        "first_attempt_success": true,
+        "retained": true,
+        "secure_render": false,
+        "valid_svg": false
+      },
+      "raw_response_hash": "sha256:46d069f397ae8fc2c0bf87d052131f6998ae888027e3108d0cb44ec838571132",
+      "raw_response_hash_retained": true,
+      "run_manifest": {
+        "bytes": 3370,
+        "path": "runs/QCEL-9797155c25b7cde1834d/run-manifest.json",
+        "sha256": "sha256:17bd46156419c36a43b6f01c3ca5897c2e8e555500785451c891af6d7542e812"
+      },
+      "seed": 20260802,
+      "source_integrity_findings": [
+        "unsupported element: style"
+      ],
+      "task_id": "pb:38584bfdcbd56e22",
+      "trial_error_message": null,
+      "trial_error_type": null,
+      "trial_status": "success"
+    },
+    {
+      "cell_id": "QCEL-a5c7edbdbb9dc64562b5",
+      "cell_receipt_sha256": "sha256:7403f54dde85c05848bfffbb05408545394c00a2213705059ae67e31c38515fb",
+      "extracted_svg_output_retained": true,
+      "original_raw_response_body_separately_retained": false,
+      "panel_id": "pelicanbench-interface-confirmatory-v1",
+      "qualification_outcome": {
+        "attempts": 1,
+        "cell_id": "QCEL-a5c7edbdbb9dc64562b5",
+        "error_type": null,
+        "eventual_success": true,
+        "first_attempt_success": true,
+        "retained": true,
+        "secure_render": true,
+        "valid_svg": true
+      },
+      "raw_response_hash": "sha256:c4084c4351d23e2cb95ab175d0c3ff699e8167e0ae5aed22e200cbbb53ec6910",
+      "raw_response_hash_retained": true,
+      "run_manifest": {
+        "bytes": 3582,
+        "path": "runs/QCEL-a5c7edbdbb9dc64562b5/run-manifest.json",
+        "sha256": "sha256:881b37b3e73ec2cfeba32a929ffcd17917989239dd9266a44e7c2d9d3b7c1cce"
+      },
+      "seed": 20260803,
+      "source_integrity_findings": [],
+      "task_id": "pb:730c3dc443317cf0",
+      "trial_error_message": null,
+      "trial_error_type": null,
+      "trial_status": "success"
+    },
+    {
+      "cell_id": "QCEL-e6b260c93515f0bce4c4",
+      "cell_receipt_sha256": "sha256:fadb4815b7fe0a832f6eb983e2e30df2c5fe6cd925531f02797bdaffc7172460",
+      "extracted_svg_output_retained": false,
+      "original_raw_response_body_separately_retained": false,
+      "panel_id": "pelicanbench-interface-confirmatory-v1",
+      "qualification_outcome": {
+        "attempts": 1,
+        "cell_id": "QCEL-e6b260c93515f0bce4c4",
+        "error_type": "RuntimeError",
+        "eventual_success": false,
+        "first_attempt_success": false,
+        "retained": true,
+        "secure_render": false,
+        "valid_svg": false
+      },
+      "raw_response_hash": null,
+      "raw_response_hash_retained": false,
+      "run_manifest": {
+        "bytes": 2643,
+        "path": "runs/QCEL-e6b260c93515f0bce4c4/run-manifest.json",
+        "sha256": "sha256:8292f81161c643edea28e33283e5a8a0cafa8083a146bc2823aa179c6c3c93e7"
+      },
+      "seed": 20260804,
+      "source_integrity_findings": [],
+      "task_id": "pb:78ed6be8ca67b40b",
+      "trial_error_message": "model response did not contain a complete SVG document",
+      "trial_error_type": "RuntimeError",
+      "trial_status": "generation-failed"
+    },
+    {
+      "cell_id": "QCEL-a8338c480b62795b42c8",
+      "cell_receipt_sha256": "sha256:4aa8eab066f04f82d243b92872947f7846a49cdd19519ab1e919d5d684953723",
+      "extracted_svg_output_retained": false,
+      "original_raw_response_body_separately_retained": false,
+      "panel_id": "pelicanbench-interface-confirmatory-v1",
+      "qualification_outcome": {
+        "attempts": 1,
+        "cell_id": "QCEL-a8338c480b62795b42c8",
+        "error_type": "RuntimeError",
+        "eventual_success": false,
+        "first_attempt_success": false,
+        "retained": true,
+        "secure_render": false,
+        "valid_svg": false
+      },
+      "raw_response_hash": null,
+      "raw_response_hash_retained": false,
+      "run_manifest": {
+        "bytes": 2643,
+        "path": "runs/QCEL-a8338c480b62795b42c8/run-manifest.json",
+        "sha256": "sha256:4e104c4e6f20deff79c5fe1dd3450a60d372194dbfcb75872c7c7b210bf397e4"
+      },
+      "seed": 20260805,
+      "source_integrity_findings": [],
+      "task_id": "pb:8d66e48e27b97ca7",
+      "trial_error_message": "model response did not contain a complete SVG document",
+      "trial_error_type": "RuntimeError",
+      "trial_status": "generation-failed"
+    },
+    {
+      "cell_id": "QCEL-2d395d7f801ce32f8faf",
+      "cell_receipt_sha256": "sha256:41b22899c4e331bedec01c19c37c0c631e47102adf0f054f557d6c03d263b9d0",
+      "extracted_svg_output_retained": true,
+      "original_raw_response_body_separately_retained": false,
+      "panel_id": "pelicanbench-interface-confirmatory-v1",
+      "qualification_outcome": {
+        "attempts": 1,
+        "cell_id": "QCEL-2d395d7f801ce32f8faf",
+        "error_type": null,
+        "eventual_success": true,
+        "first_attempt_success": true,
+        "retained": true,
+        "secure_render": true,
+        "valid_svg": true
+      },
+      "raw_response_hash": "sha256:001357cffc39f120eb9c94a482374ae4f91f2480ab877ca981ba98953263c977",
+      "raw_response_hash_retained": true,
+      "run_manifest": {
+        "bytes": 3582,
+        "path": "runs/QCEL-2d395d7f801ce32f8faf/run-manifest.json",
+        "sha256": "sha256:82076997c35fb4c8f447b4fb26b040ea838880b5f8c6efd711bea2a510267a73"
+      },
+      "seed": 20260806,
+      "source_integrity_findings": [],
+      "task_id": "pb:8dac80f4be3396a5",
+      "trial_error_message": null,
+      "trial_error_type": null,
+      "trial_status": "success"
+    },
+    {
+      "cell_id": "QCEL-2b83ab1f17717e8268ff",
+      "cell_receipt_sha256": "sha256:0454d433c9f20f7e19c8b90abe8a7c4cc0b70026bce4e15935fbdcf037419391",
+      "extracted_svg_output_retained": true,
+      "original_raw_response_body_separately_retained": false,
+      "panel_id": "castillo-2026-factorial-bridge",
+      "qualification_outcome": {
+        "attempts": 1,
+        "cell_id": "QCEL-2b83ab1f17717e8268ff",
+        "error_type": null,
+        "eventual_success": true,
+        "first_attempt_success": true,
+        "retained": true,
+        "secure_render": true,
+        "valid_svg": true
+      },
+      "raw_response_hash": "sha256:22dcfaa8e9ae91bc19fa1e6d67c9b9366f8c2f85cdd07e4cdf3cc395c81dba8e",
+      "raw_response_hash_retained": true,
+      "run_manifest": {
+        "bytes": 3588,
+        "path": "runs/QCEL-2b83ab1f17717e8268ff/run-manifest.json",
+        "sha256": "sha256:548b8cc2b2abf45176561c685483b4c0b0dfa6f15d7f63ab0d2b65a3e10ac60e"
+      },
+      "seed": 20260807,
+      "source_integrity_findings": [],
+      "task_id": "pb:90431b8a1aaf7f78",
+      "trial_error_message": null,
+      "trial_error_type": null,
+      "trial_status": "success"
+    },
+    {
+      "cell_id": "QCEL-2e0fc800fe5faba1db5b",
+      "cell_receipt_sha256": "sha256:ecc5c7207ee6438dcdff4deb84e5b3ae46f382cc4665c07c5f830261fbf284f8",
+      "extracted_svg_output_retained": true,
+      "original_raw_response_body_separately_retained": false,
+      "panel_id": "pelicanbench-interface-confirmatory-v1",
+      "qualification_outcome": {
+        "attempts": 1,
+        "cell_id": "QCEL-2e0fc800fe5faba1db5b",
+        "error_type": null,
+        "eventual_success": true,
+        "first_attempt_success": true,
+        "retained": true,
+        "secure_render": true,
+        "valid_svg": true
+      },
+      "raw_response_hash": "sha256:9b2947228c24207b6e5d4f0c174ddf7dfd3ad25de7f6a6bc11f2caeb3cb9a8a5",
+      "raw_response_hash_retained": true,
+      "run_manifest": {
+        "bytes": 3581,
+        "path": "runs/QCEL-2e0fc800fe5faba1db5b/run-manifest.json",
+        "sha256": "sha256:367b0bfe2bf259da6eb333401c6e9e29787e89b3903e0631465ac2bd5d1ac235"
+      },
+      "seed": 20260808,
+      "source_integrity_findings": [],
+      "task_id": "pb:bdf56a7704c15216",
+      "trial_error_message": null,
+      "trial_error_type": null,
+      "trial_status": "success"
+    },
+    {
+      "cell_id": "QCEL-70d3bc2676ac6139c10d",
+      "cell_receipt_sha256": "sha256:c9209db31cb9a2b05f3f1c3a095ccc7b537857326b314dc28570ccded11f20ab",
+      "extracted_svg_output_retained": true,
+      "original_raw_response_body_separately_retained": false,
+      "panel_id": "pelicanbench-interface-confirmatory-v1",
+      "qualification_outcome": {
+        "attempts": 1,
+        "cell_id": "QCEL-70d3bc2676ac6139c10d",
+        "error_type": "UnsafeSVG",
+        "eventual_success": true,
+        "first_attempt_success": true,
+        "retained": true,
+        "secure_render": false,
+        "valid_svg": false
+      },
+      "raw_response_hash": "sha256:bc76cd56e868fac4447e94d5ef06e8631b6fa890d6cbb3e70a5e31220678dadb",
+      "raw_response_hash_retained": true,
+      "run_manifest": {
+        "bytes": 3365,
+        "path": "runs/QCEL-70d3bc2676ac6139c10d/run-manifest.json",
+        "sha256": "sha256:973db9506024880544182ca174fef75385808abd1ddd8d8c106471d21692e1c9"
+      },
+      "seed": 20260809,
+      "source_integrity_findings": [
+        "unsupported element: style"
+      ],
+      "task_id": "pb:facf85686e8d4323",
+      "trial_error_message": null,
+      "trial_error_type": null,
+      "trial_status": "success"
+    },
+    {
+      "cell_id": "QCEL-ed9c93a3b52ee7c9108c",
+      "cell_receipt_sha256": "sha256:a89443b98881b89ceda4efa7ccf0c9d0515a3b0ca4fa8be9be0377654a7c23be",
+      "extracted_svg_output_retained": true,
+      "original_raw_response_body_separately_retained": false,
+      "panel_id": "heritage-anchor",
+      "qualification_outcome": {
+        "attempts": 1,
+        "cell_id": "QCEL-ed9c93a3b52ee7c9108c",
+        "error_type": "UnsafeSVG",
+        "eventual_success": true,
+        "first_attempt_success": true,
+        "retained": true,
+        "secure_render": false,
+        "valid_svg": false
+      },
+      "raw_response_hash": "sha256:46d069f397ae8fc2c0bf87d052131f6998ae888027e3108d0cb44ec838571132",
+      "raw_response_hash_retained": true,
+      "run_manifest": {
+        "bytes": 3374,
+        "path": "runs/QCEL-ed9c93a3b52ee7c9108c/run-manifest.json",
+        "sha256": "sha256:f979ba22109f3ea2ded2a089445e05b60129ab39c57f3d5380de9b08f8de4044"
+      },
+      "seed": 20260810,
+      "source_integrity_findings": [
+        "unsupported element: style"
+      ],
+      "task_id": "pb:heritage-pelican-bike-v1",
+      "trial_error_message": null,
+      "trial_error_type": null,
+      "trial_status": "success"
+    }
+  ],
+  "counts": {
+    "executed_cells": 9,
+    "first_attempt_successes": 7,
+    "generated_tokens_from_nine_server_timing_records": 8665,
+    "generation_failures": 2,
+    "resumed_cells": 0,
+    "retained_cells": 9,
+    "retained_raw_response_hashes": 7,
+    "retained_svg_outputs": 7,
+    "secure_renders": 4,
+    "source_security_rejections": 3,
+    "successful_trials": 7,
+    "valid_svg_outputs": 4
+  },
+  "empirical_release_claim_permitted": false,
+  "environment_digest": "sha256:73010271bc83da5f04c93c79302eb7c363d24fb57cb17358534394a94abf7603",
+  "evidence_context": "operational-canary",
+  "evidence_level": "E2",
+  "human_review_claimed": false,
+  "independent_research_reproduction": false,
+  "limitations": [
+    "This verifies retained technical evidence and is not an independent human or scientific reproduction.",
+    "Seven complete generations retain extracted SVG outputs and raw-response hashes, but no original model response bodies are separately retained. Two generation failures retain error records but neither a raw-response hash nor an extracted SVG.",
+    "Three returned SVGs were rejected for unsupported style elements under the unchanged source-security policy.",
+    "No output was repaired, no threshold or prompt was retuned, and no model call was repeated during readback.",
+    "The model weights and runtime archive are identified by their execution pins; those large binaries are not inside the retained Actions artifact and were not redownloaded for readback.",
+    "The public Actions artifact expires on the recorded date; this receipt is a compact integrity and outcome record, not a substitute for the full artifact.",
+    "This execution used protocol r8 and does not claim execution under any later amendment."
+  ],
+  "production_eligible": false,
+  "prospective_panel_changed": false,
+  "provider_cost_usd": 0,
+  "qualification_identity": {
+    "adapter_configuration_hash": "sha256:8400c4618cee9651b79a2119f579df0f64db19b5b633966aa6e35469bb6e7ca3",
+    "adapter_id": "openai-compatible:qwen3-4b-gguf-q4-cpu-no-think-v1",
+    "benchmark_commit": "eb12141b42f5378d35702b9ad4de0cc74518bfe3",
+    "environment_digest": "sha256:73010271bc83da5f04c93c79302eb7c363d24fb57cb17358534394a94abf7603",
+    "evidence_context": "operational-canary",
+    "judge_policy_hash": "sha256:bf1c8e06009dcf79a04a780536732fd4b469d0903eb66ee13b41c8ae2d510006",
+    "model_id": "Qwen/Qwen3-4B-GGUF:Q4_K_M",
+    "model_revision": "bc640142c66e1fdd12af0bd68f40445458f3869b:Qwen3-4B-Q4_K_M.gguf:7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+    "plan_hash": "sha256:d70520dcd44c4dd0761879a6fb57461ff724915bf4164819d3c1759d23e7b2ab",
+    "schema_version": "1.1.0",
+    "task_set_hash": "sha256:3c00d9a762ebe451090e315a56addab7b1f9856aa73a24483f2d12ce153508e2"
+  },
+  "qualification_passed": false,
+  "qualification_report_sha256": "sha256:9c674de63d19e6689a1fa4306856f8ae5b54e7e420cd00df1947a837926b5bb7",
+  "qualification_results": [
+    {
+      "expected_cells": 9,
+      "first_attempt_rate": 0.7777777777777778,
+      "gate_results": {
+        "maximum_unretained_failure_rate": true,
+        "minimum_first_attempt_rate": true,
+        "minimum_secure_render_rate": false,
+        "minimum_success_rate": false
+      },
+      "model_id": "Qwen/Qwen3-4B-GGUF:Q4_K_M",
+      "qualified": false,
+      "retained_cells": 9,
+      "secure_render_rate": 0.4444444444444444,
+      "success_rate": 0.7777777777777778,
+      "unretained_failure_rate": 0.0,
+      "valid_svg_rate": 0.4444444444444444
+    }
+  ],
+  "readback_verification": {
+    "all_retained_file_hashes_unchanged_after_read_only_verification": true,
+    "authorization_scope_hash_recomputed": true,
+    "entry_point": "pelicanbench.qualification_runner.verify_retained_model_qualification",
+    "environment_digest_recomputed": true,
+    "expected_benchmark_commit": "eb12141b42f5378d35702b9ad4de0cc74518bfe3",
+    "expected_executed_cells": 9,
+    "expected_resumed_cells": 0,
+    "files_compared_before_and_after": 129,
+    "passed": true,
+    "python_version": "3.14.11",
+    "retained_configuration_matches_source": true,
+    "retained_plan_matches_rebuilt_plan": true,
+    "source_r8_protocol_file_rehashed_from_git": true,
+    "verifier_and_inputs_unchanged_from_executed_tree": [
+      {
+        "path": "src/pelicanbench/qualification_runner.py",
+        "sha256": "sha256:3377d540a269159289ead55ce87b0e3b28d18c0b35a61f11b05f167776194621"
+      },
+      {
+        "path": "src/pelicanbench/qualification.py",
+        "sha256": "sha256:67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e"
+      },
+      {
+        "path": "src/pelicanbench/coercion.py",
+        "sha256": "sha256:3dcb28e36b859984d03daf332f05ee29d300754a3ed10ad17b7d08658a126c55"
+      },
+      {
+        "path": "src/pelicanbench/io.py",
+        "sha256": "sha256:39b1f7c0dad9765ba2b51c0f0253ff98008c3283e1e141c5e2f28a76c4ae6014"
+      },
+      {
+        "path": "src/pelicanbench/models.py",
+        "sha256": "sha256:8f59118fe8c926a18125e8f64e2c435c3c939236c81b3c9345eba136c7996e3a"
+      },
+      {
+        "path": "src/pelicanbench/judge_firewall.py",
+        "sha256": "sha256:fe8cd3a9d2d3c39190a7694578af6cd1fa62c8d3b6c07ba5bee552bb5c5315b6"
+      },
+      {
+        "path": "src/pelicanbench/pilot.py",
+        "sha256": "sha256:6a833f851727cb97c56ff2a76cab97bd13e5042cf8b813a0d374c68eaf9043dc"
+      },
+      {
+        "path": "benchmark/tasks/v1-candidate-canary.jsonl",
+        "sha256": "sha256:395c0e6e063642df4eda79e9a60dc9756ed31b6ce4e09deec03e8add58be02d7"
+      },
+      {
+        "path": "benchmark/tasks/v1-candidate.jsonl",
+        "sha256": "sha256:ff1702201c02d92171b88ab9d6c70ae28e9a517a9fe5e0422bc28797691e40a2"
+      },
+      {
+        "path": "benchmark/tasks/v1-candidate-commitment.json",
+        "sha256": "sha256:fe24830bbf20fd4ccfa7c6c294df2b4523435104d505074777fb607651ecc25b"
+      },
+      {
+        "path": "benchmark/models/local-cpu-canary.json",
+        "sha256": "sha256:31a62dcdabf7fc962757d4304603c0f4e496ee0f4fb801a8efce81fd9c0290be"
+      },
+      {
+        "path": "benchmark/models/prospective-panel.json",
+        "sha256": "sha256:4da4af3acdad0a786fafa88455a96d21a3c7a67b2e0e04e871575f1dd509bc2d"
+      },
+      {
+        "path": "hf/local-cpu-runtime-profiles.json",
+        "sha256": "sha256:d9e6b47051723d02bba28e930f6c6524041333bd9815bdf44396c1cea26e0423"
+      }
+    ]
+  },
+  "recorded_at": "2026-12-15T04:31:05.346653+00:00",
+  "regression_tests": {
+    "command": "python -B -m pytest -q tests/integration/test_retained_model_qualification.py -p no:cacheprovider -o addopts= --tb=short",
+    "exit_code": 0,
+    "failed": 0,
+    "observed_output": "26 passed in 0.97s",
+    "passed": 26
+  },
+  "runtime": {
+    "downloaded_artifact_identities": {
+      "model_license": {
+        "bytes": 11544,
+        "filename": "Qwen-Apache-2.0.txt",
+        "sha256": "5de36594c10839788a8c589443a8ef9d8b8d17c65a1b5807206ae037fc36c6bd",
+        "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/LICENSE"
+      },
+      "runtime": {
+        "bytes": 24341592,
+        "filename": "llama-b13304-bin-ubuntu-x64.tar.gz",
+        "sha256": "d7de277f65d7238fd8751d9e784e20a87e6db1b2c89204f0d042378ad310c805",
+        "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13304/llama-b13304-bin-ubuntu-x64.tar.gz"
+      },
+      "runtime_license": {
+        "bytes": 1078,
+        "filename": "llama-cpp-MIT.txt",
+        "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+        "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/2dbf557c41a1969a54e1118c9db61c1617ad84b1/LICENSE"
+      },
+      "weights": {
+        "bytes": 2497280256,
+        "filename": "Qwen3-4B-Q4_K_M.gguf",
+        "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+        "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf"
+      }
+    },
+    "invocation_sha256": "sha256:1764188e84d533dd74ab6e3485237aaa0bc6d28307be8c8c44801c5985448e1a",
+    "runtime_source_commit": "2dbf557c41a1969a54e1118c9db61c1617ad84b1",
+    "server_binary_sha256": "sha256:dd10310effb9a64c492940ca5121adf514d57d88a865b464190552e67a5962e9",
+    "server_log_sha256": "sha256:43eb2678513deaf21f918cb31ed40c075c383928ff3df622b0316da9ad47489e",
+    "server_version": "version: 1.1.1-dev (build 13304, commit 2dbf557c4)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
+    "settings": {
+      "adapter_id": "openai-compatible:qwen3-4b-gguf-q4-cpu-no-think-v1",
+      "api_key_environment": null,
+      "assistant_prefill": "",
+      "base_url": "http://127.0.0.1:8080/v1",
+      "first_user_prefix": "",
+      "max_tokens": 2048,
+      "model_id": "Qwen/Qwen3-4B-GGUF:Q4_K_M",
+      "model_revision": "bc640142c66e1fdd12af0bd68f40445458f3869b:Qwen3-4B-Q4_K_M.gguf:7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "system_prompt": "Return one complete, self-contained SVG document and no explanatory prose. Do not embed raster images, scripts, external resources, hidden text, or metadata intended to influence an evaluator.",
+      "temperature": 0.0,
+      "timeout_seconds": 480
+    }
+  },
+  "schema_version": "local-cpu-canary-readback-v1",
+  "source": {
+    "amendment_ledger_hash": "sha256:e0382cf5cb475f5179857684d65fad98f8347a688046f5d1bcd9da3cf6eb6daf",
+    "base_commit": "9560ca732ac055e0c0d1867c717c39feccc5116f",
+    "checkout_ref": "refs/pull/211/merge",
+    "commit": "eb12141b42f5378d35702b9ad4de0cc74518bfe3",
+    "config_sha256": "sha256:31a62dcdabf7fc962757d4304603c0f4e496ee0f4fb801a8efce81fd9c0290be",
+    "profiles_sha256": "sha256:d9e6b47051723d02bba28e930f6c6524041333bd9815bdf44396c1cea26e0423",
+    "protocol_revision": "PB-PROTOCOL-2026.08-r8",
+    "protocol_sha256": "sha256:4f57f9c2e9681f36684d3242cc4637c16554af3d0f8098feda63504b72df6d60",
+    "pull_request_head_commit": "53efee37b0d33df01c1c3d449c1e0a56d392b67b",
+    "pull_request_number": 211,
+    "task_identity_commitment": "sha256:757e79a0bcd143214268e43c4f42abb273955d9c164b952dca0d6ca123f0bcb8",
+    "tree": "828e048bca4dddc9f87f773a18f8b8031ae31d7e"
+  },
+  "workflow": {
+    "attempt": 1,
+    "completed_at": "2026-12-15T04:24:40Z",
+    "conclusion": "success",
+    "job_id": 152253900233,
+    "repository": "edithatogo/pelican-bench",
+    "run_id": 49459846362,
+    "started_at": "2026-12-15T04:02:41Z",
+    "success_meaning": "Nine-cell retained evidence verified; model qualification failed.",
+    "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49459846362"
+  }
+}

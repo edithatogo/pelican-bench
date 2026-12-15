@@ -1,5 +1,11 @@
 # Remaining engineering completion
 
+**Subsequent execution:** this is the retained plan and receipt for the earlier
+receiving change. The later T00–T20 work, actual CPU canary, development Hub
+publications, optional OpenEnv qualification and follow-up review fixes are
+recorded in [the consolidated track review](tracks-t00-t20-review-2026-12-15.md).
+The earlier pending-execution statements below are historical to this plan.
+
 The owner requested completion of as much remaining work as possible with a minimum
 number of PRs. This consolidated pass starts from main
 `d94e5300531f83f9999e21038cd1a7ca640a9873`, after reception of the four-stage visual

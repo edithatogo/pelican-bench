@@ -1,5 +1,5 @@
 {
-  "blocker": "Static explorer parsing, filtering and browser contracts are E2 verified; remote development deployment read-back is pending. Human usability studies and sustained operational ownership remain outstanding.",
+  "blocker": "The bounded static inspector now passes depth/node rejection, maximum-input timings, seeded mutations and an actual browser replay after exact offline payload recovery. Final consolidated harness reception and immutable publication/read-back of the reviewed repair must precede scoped E2 archival. The earlier source53efee37 publication is retained separately. Human usability, prospective richer interfaces and sustained E5 operation are not established by this engineering closeout.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "hf/space/index.html",
@@ -8,10 +8,16 @@
     "tests/contract/test_static_explorer.py",
     "web/scene-renderer/explorer-smoke.mjs",
     "web/pelican-canvas",
-    "src/pelicanbench/hub_publication.py"
+    "src/pelicanbench/hub_publication.py",
+    "benchmark/evidence/track-completion-2026-12-15/hf-explorer-29ee79665330ca4c96755f9592d8213d7cd1d6ab-receipt.json",
+    "benchmark/evidence/track-completion-2026-12-15/hf-explorer-live-delivery.json",
+    "benchmark/evidence/track-completion-2026-12-15/initial-hosted-engineering-receipt.json",
+    "docs/static-explorer-operations.md",
+    "tests/contract/static_explorer_contract.mjs",
+    "benchmark/evidence/track-completion-2026-12-15/t13-static-operations.json"
   ],
-  "evidence_definition": "implemented",
-  "evidence_level": "E1",
+  "evidence_definition": "fixture-verified",
+  "evidence_level": "E2",
   "github": {
     "parent_issue": 92,
     "phase_issues": {
@@ -24,14 +30,14 @@
   "phase_status": {
     "P0": "complete",
     "P1": "complete",
-    "P2": "partial",
-    "P3": "planned"
+    "P2": "complete",
+    "P3": "partial"
   },
   "score_compatibility": "none-until-normative-release",
   "slug": "t13-public-explorer-and-result-explanation",
-  "status": "prototype",
+  "status": "in_progress",
   "title": "Public explorer and result explanation",
   "track_id": "T13",
   "type": "programme",
-  "updated_at": "2026-12-15T03:47:35Z"
+  "updated_at": "2026-12-15T05:16:57.438065+00:00"
 }

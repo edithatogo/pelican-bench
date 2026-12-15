@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import shutil
+from datetime import date
 from pathlib import Path
 from typing import Literal
 
@@ -57,6 +58,25 @@ class PublicationBundleManifest(StrictModel):
     external_writes_executed: bool = False
 
 
+class PublicationMetadataCorrection(StrictModel):
+    source_id: str
+    prior_url: str
+    prior_title: str
+    title: str
+    creator: str
+    published_at: date
+    verification_url: str
+    verified_on: date
+    verification_method: Literal["primary-page-metadata"]
+    scope: Literal["publication-bibliographic-metadata-only"]
+    human_review_performed: Literal[False]
+
+
+class PublicationMetadataCorrections(StrictModel):
+    schema_version: Literal["pelicanbench.publication-metadata-corrections.v1"]
+    corrections: tuple[PublicationMetadataCorrection, ...]
+
+
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -73,8 +93,23 @@ def _copy_path(source: Path, destination: Path) -> None:
         shutil.copy2(source, destination)
 
 
-def source_registry_to_csl(source_registry: dict[str, object]) -> list[dict[str, object]]:
+def source_registry_to_csl(
+    source_registry: dict[str, object], *, metadata_corrections: dict[str, object] | None = None
+) -> list[dict[str, object]]:
     output: list[dict[str, object]] = []
+    corrections: dict[str, PublicationMetadataCorrection] = {}
+    if metadata_corrections is not None:
+        supplied = PublicationMetadataCorrections.model_validate(metadata_corrections)
+        for correction in supplied.corrections:
+            if correction.source_id in corrections:
+                raise ValueError("duplicate publication metadata correction")
+            if (
+                correction.verification_url != correction.prior_url
+                or correction.verified_on < correction.published_at
+            ):
+                raise ValueError("publication metadata verification does not bind the source")
+            corrections[correction.source_id] = correction
+    applied: set[str] = set()
     records = source_registry.get("sources", [])
     if not isinstance(records, list):
         raise TypeError("source registry sources must be a list")
@@ -96,7 +131,29 @@ def source_registry_to_csl(source_registry: dict[str, object]) -> list[dict[str,
         published = record.get("published_at")
         if isinstance(published, str) and len(published) >= 4 and published[:4].isdigit():
             item["issued"] = {"date-parts": [[int(published[:4])]]}
+        correction = corrections.get(str(record["source_id"]))
+        if correction is not None:
+            if (
+                correction.source_id in applied
+                or record["url"] != correction.prior_url
+                or record["title"] != correction.prior_title
+            ):
+                raise ValueError("publication metadata correction has a stale or ambiguous binding")
+            item["title"] = correction.title
+            item["author"] = [{"literal": correction.creator}]
+            item["issued"] = {
+                "date-parts": [
+                    [
+                        correction.published_at.year,
+                        correction.published_at.month,
+                        correction.published_at.day,
+                    ]
+                ]
+            }
+            applied.add(correction.source_id)
         output.append(item)
+    if applied != set(corrections):
+        raise ValueError("publication metadata correction refers to an unknown source")
     return sorted(output, key=lambda item: str(item["id"]))
 
 
@@ -362,7 +419,10 @@ def build_publication_bundle(
         _copy_path(source, output / destination_map[relative])
 
     source_registry = read_json(project / "data/sources/source-registry.json")
-    csl_records = source_registry_to_csl(source_registry)
+    metadata_corrections = read_json(
+        project / "publications/arxiv/reference-metadata-corrections.json"
+    )
+    csl_records = source_registry_to_csl(source_registry, metadata_corrections=metadata_corrections)
     # Keep a generic references surface and the exact workspace shape expected by
     # SourceRight. The two files are intentionally identical and are checked below.
     write_json(output / "references/references.csl.json", csl_records)

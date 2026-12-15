@@ -1,0 +1,52 @@
+name: Optional rendered-text advisory qualification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/rendered-text-audit.yml'
+      - 'src/pelicanbench/rendered_text_audit.py'
+      - 'src/pelicanbench/render.py'
+      - 'src/pelicanbench/svg.py'
+      - 'src/pelicanbench/judge_firewall.py'
+      - 'scripts/audit_rendered_text_controls.py'
+      - 'tests/unit/test_rendered_text_audit.py'
+      - 'benchmark/fixtures/adversarial/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify-original-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14'
+      - name: Install local OCR and the reviewed project lock
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-ocr-env
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes tesseract-ocr tesseract-ocr-eng
+          python -m pip install uv==0.11.8
+          uv sync --locked --extra dev --python "$(command -v python)"
+          echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
+      - name: Check process, pixel, output and failure boundaries
+        run: python -m pytest tests/unit/test_rendered_text_audit.py -o addopts= -q
+      - name: Run actual OCR on original controls and retain its observed identities
+        if: always()
+        run: |
+          python scripts/audit_rendered_text_controls.py \
+            --tesseract /usr/bin/tesseract \
+            --tessdata-directory /usr/share/tesseract-ocr/5/tessdata \
+            --output artifacts/rendered-text-advisory/qualification.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: rendered-text-advisory-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/rendered-text-advisory/
+          if-no-files-found: error
