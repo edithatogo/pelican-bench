@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import os
+import stat
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -24,6 +26,29 @@ def _git(root: Path, *arguments: str) -> str:
     return subprocess.run(
         ["git", *arguments], cwd=root, check=True, capture_output=True, text=True
     ).stdout.strip()
+
+
+def _working_tree_snapshot(project: Path) -> dict[str, tuple[str, str]]:
+    snapshot: dict[str, tuple[str, str]] = {}
+    for parent, directories, files in project.walk(follow_symlinks=False):
+        if parent == project:
+            # Git's private housekeeping is outside the application's no-write contract.
+            directories[:] = [name for name in directories if name != ".git"]
+            files = [name for name in files if name != ".git"]
+        for name in sorted([*directories, *files]):
+            path = parent / name
+            relative = path.relative_to(project).as_posix()
+            mode = path.lstat().st_mode
+            if stat.S_ISLNK(mode):
+                # Path.readlink() normalizes spelling that this snapshot must preserve.
+                snapshot[relative] = ("symlink", os.readlink(path))  # ruff: ignore[os-readlink]
+            elif stat.S_ISDIR(mode):
+                snapshot[relative] = ("directory", "")
+            elif stat.S_ISREG(mode):
+                snapshot[relative] = ("file", file_hash(path))
+            else:
+                snapshot[relative] = ("special", str(mode))
+    return snapshot
 
 
 @pytest.fixture
@@ -155,7 +180,7 @@ def _authorize(project: Path, config: dict[str, Any], **overrides: Any) -> None:
 def test_no_configuration_reports_all_registered_candidates_without_execution(
     project: Path,
 ) -> None:
-    before = sorted(path.relative_to(project).as_posix() for path in project.rglob("*"))
+    before = _working_tree_snapshot(project)
     report = build_qualification_readiness(project, checked_on=DAY)
     assert report["ready"] is False
     assert report["executed_cells"] == 0
@@ -173,7 +198,65 @@ def test_no_configuration_reports_all_registered_candidates_without_execution(
     assert missing["profile"] is None
     assert missing["maximum_generated_tokens"] is None
     assert "runtime-profile-missing" in missing["blockers"]
-    assert before == sorted(path.relative_to(project).as_posix() for path in project.rglob("*"))
+    after = _working_tree_snapshot(project)
+    changes = {
+        "added": sorted(after.keys() - before.keys()),
+        "removed": sorted(before.keys() - after.keys()),
+        "modified": sorted(
+            key for key in before.keys() & after.keys() if before[key] != after[key]
+        ),
+    }
+    diagnostic = "; ".join(
+        f"{kind} ({len(paths)}): {paths[:10]}" for kind, paths in changes.items()
+    )
+    assert not any(changes.values()), diagnostic
+
+
+def test_working_tree_snapshot_preserves_application_entries_and_symlink_targets(
+    tmp_path: Path,
+) -> None:
+    project = tmp_path / "project"
+    (project / ".git").mkdir(parents=True)
+    (project / ".gitignore").write_text("artifacts/\n")
+    (project / "artifacts/empty").mkdir(parents=True)
+    output = project / "artifacts/result.json"
+    output.write_text('{"state":"original"}')
+    (project / "untracked.txt").write_text("retain this file")
+    (project / "nested/.git").mkdir(parents=True)
+    (project / "nested/.git/marker").write_text("only the root Git directory is excluded")
+    external = tmp_path / "external"
+    external.mkdir()
+    external_file = external / "outside.txt"
+    external_file.write_text("do not traverse")
+    link = project / "external-link"
+    link.symlink_to(external, target_is_directory=True)
+    (project / "dangling-link").symlink_to("./missing-target")
+    before = _working_tree_snapshot(project)
+    assert set(before) == {
+        ".gitignore",
+        "artifacts",
+        "artifacts/empty",
+        "artifacts/result.json",
+        "untracked.txt",
+        "nested",
+        "nested/.git",
+        "nested/.git/marker",
+        "external-link",
+        "dangling-link",
+    }
+    assert before["artifacts/empty"] == ("directory", "")
+    assert before["external-link"] == ("symlink", str(external))
+    assert before["dangling-link"] == ("symlink", "./missing-target")
+    (project / ".git/temporary-metadata").write_text("not application output")
+    external_file.write_text("external mutation must not be followed")
+    assert _working_tree_snapshot(project) == before
+    output.write_text('{"state":"changed"}')
+    after = _working_tree_snapshot(project)
+    assert after.keys() == before.keys()
+    assert after["artifacts/result.json"] != before["artifacts/result.json"]
+    link.unlink()
+    link.symlink_to("missing-target")
+    assert _working_tree_snapshot(project)["external-link"] == ("symlink", "missing-target")
 
 
 def test_supplied_scoped_evidence_and_current_environment_enable_only_technical_handoff(
