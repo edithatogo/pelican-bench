@@ -1075,3 +1075,41 @@ by this engineering work. The strict archive validator remains in force.
 **Evidence:** the separately versioned T09 plans and advisory receipts,
 `docs/source-mutation-campaign.md`, `docs/t19-reference-verification.md`, and
 `benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json`.
+
+## D054 — Retain bounded engineering improvements and their negative evidence
+
+**Date:** 15 December 2026. **Authority:** the owner's T00–T20 implementation,
+review, repair and archival request; the earlier six-track scope and six-artifact
+source decisions remain separately bounded.
+
+Receive the remaining engineering changes in PR #246 and the parallel maintenance
+source already received through PR #247. Preserve every frozen source, score,
+protocol and T14 D044 boundary. The independent engineering reviews and actual
+executions are summarized in `docs/all-tracks-completion-2026-12-15.md`.
+
+The namespace proposal has a retrospective public-input compatibility and
+contamination record; it does not become a normative gate. The separately
+predeclared grouped/REML candidate removes the dense scale limitation and refits
+variance components, but its actual diagnostic undercoverage remains a failure.
+No seed is replaced, threshold relaxed or failed optimizer start discarded.
+
+The fixed Penpot runtime uses the inspected bounded transport and actual native
+UI export because its pinned Plugin API export fails upstream. Keep that failed
+request and the original readiness failures. Native editable bytes require
+correspondence to the observed application state in addition to valid archive
+structure. Native fixture success does not establish semantic calibration,
+independent reproduction, temporal capability or production operation.
+
+The supplementary mutation lane preserves decorators and canonical source.
+Its versioned second plan covers every declared method in the fixed inventory;
+expected equivalent survivors and the old native counts remain separate. The
+full native receiving campaign is an actual execution gate, not an inferred
+zero-survivor claim. Primary-reference verification and complete hosted bundle
+retention remain distinct from scientific, rights and scholarly approval.
+
+The original T00, T01, T02, T03, T04, T05, T11, T13 and T18 engineering archives
+remain intact. T22–T27 retain their approved acceptance scope. Any proposed
+additional engineering archives must preserve unchanged outstanding requirements
+in linked active acceptance tracks and obtain the required scope decision.
+Do not extend the earlier six-track decision silently or relax the archive
+validator. The complete harness and protected receiving checks remain required.

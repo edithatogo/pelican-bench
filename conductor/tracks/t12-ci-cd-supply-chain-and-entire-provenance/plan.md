@@ -5,11 +5,16 @@
 Received main `79e258124f34c3d98b6677dc2c9a9f736e2e3d80` passed the configured
 Ruff, formatting, ty, canonical basedpyright, nightly Clippy, free-threaded Python
 and enforcing Vale jobs. Codecov reported success on that exact commit. The
-current Renovate config and workflow are byte-identical to their actual successful
-strict validation at `e2775420`; dashboard #178 reports current dependency discovery.
+then-current Renovate config and workflow were byte-identical to their successful
+strict validation at `e2775420`; dashboard #178 reported dependency discovery.
 The compact primary-provider receipt is
 `benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json`.
-New PR #246 source requires fresh receiving checks before completion.
+Parallel maintenance PR #247 was subsequently received at `973d9bbc`. Its revised
+shared-preset configuration passed receiving-main strict validation run
+`49535918498`, job `152512040440`; its exact current file hashes are bound in
+`benchmark/evidence/all-tracks-2026-12-15/received-maintenance-main.json`.
+PR #246 integrates that received source and requires fresh consolidated checks
+before completion.
 
 The earlier Entire preflight records a historical binary/configuration inspection.
 It does not establish a current supported-agent session or authorized checkpoint
@@ -66,12 +71,23 @@ published-release verification remain open.
 **Superseded 15 December 2026:** The historical instructions below to preserve
 `renovate.json` exactly and review #194 separately are superseded by the
 consolidated completion plan and PR #206. Both reviewed validator generations
-accepted the revised configuration; #194 is scheduled for closure as superseded
-after successful integration. Release and evidence requirements remain unchanged.
+accepted the revised configuration. PR #194 was closed as superseded at
+2026-12-14T22:13:09Z; overlapping StepSecurity #192 was closed at
+2026-12-14T15:39:07Z. Release and evidence requirements remain unchanged.
 
-- [~] Replace the known failing scheduled self-hosted writer with the shared immutable read-only Renovate validator, and forbid competing Dependabot configuration in the repository contract. The existing hosted bot dashboard #178 (6 December) shows actual GitHub Actions, pep621 and git-submodule discovery; self-hosted run 47723817704/job 146317359719 failed at its missing action entry point. Preserve existing `renovate.json` exactly.
-- [~] Nine isolated synthetic caller contract cases: reproduced the old gate failure; proposed helper passed all nine locally. Full Python 3.14 harness, formatting/type checks, actual reusable workflow invocation and receiving checks pending.
-- [ ] Integrate only after edithatogo/renovate-config#15 is received with exact workflow bytes, full checks pass, and current hosted provider scope and applicable manager coverage are confirmed. Review #194 separately; its dashboard-shape migration conflicts with current explicit configuration contract. Reconcile overlapping StepSecurity #192 without adding Dependabot. No historical Dependabot PR closure, publication, release, benchmark or evidence-level promotion.
+- [x] Replace the known failing scheduled self-hosted writer with the shared immutable read-only Renovate validator, and forbid competing Dependabot configuration in the repository contract. The existing hosted bot dashboard #178 (6 December) shows actual GitHub Actions, pep621 and git-submodule discovery; self-hosted run 47723817704/job 146317359719 failed at its missing action entry point. Preserve existing `renovate.json` exactly.
+- [x] Nine isolated synthetic caller contract cases: reproduced the old gate failure; proposed helper passed all nine locally. Full Python 3.14 harness, formatting/type checks, actual reusable workflow invocation and receiving checks pending.
+- [x] Integrate only after edithatogo/renovate-config#15 is received with exact workflow bytes, full checks pass, and current hosted provider scope and applicable manager coverage are confirmed. Review #194 separately; its dashboard-shape migration conflicts with current explicit configuration contract. Reconcile overlapping StepSecurity #192 without adding Dependabot. No historical Dependabot PR closure, publication, release, benchmark or evidence-level promotion.
+
+**Historical checklist resolved:** Shared provider PR #15 merged at
+`1625f6f5e8af9de00ca2ce9be929249a7dc6a3b1` on 7 December. The revised consumer
+configuration passed actual strict validation run `49405915531`; its config and
+workflow bytes matched the `79e2581` baseline; the later received shared-preset
+configuration is separately verified above. Main `79e2581` passed the full harness,
+quality and Codecov checks, and dashboard #178 confirms current manager discovery.
+The old failed run and its once-pending statements above remain as dated history.
+Primary readbacks are retained in `existing-receiving-main.json` and
+`historical-pr-reconciliation.json` under `benchmark/evidence/all-tracks-2026-12-15`.
 
 Codecov evidence remains independently recorded on #84: current receiving commit 470d6361ef0c50bf2331750a373cafac93dbb23c, Python job 143628821920 (90.14% coverage) and successful provider-issued patch status. Preserve the 90% threshold and existing scientific gates.
 

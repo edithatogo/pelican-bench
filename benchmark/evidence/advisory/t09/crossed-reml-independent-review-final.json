@@ -1,0 +1,201 @@
+{
+  "additional_point_attempts": {
+    "rejected": 1,
+    "retained": 420
+  },
+  "archive_members_equal_raw_originals_at_review": true,
+  "author": "remaining_t11_t18",
+  "checked_numerical_invariants": [
+    "All 140 fixed outer seeds, input hashes, point estimates, variance components, conditional covariance, intervals and numerical draw digests exactly match the retained r2 campaign.",
+    "Requested-draw and available-interval denominators, Wilson intervals and unchanged provisional criteria recomputed independently for every coefficient.",
+    "Every requested bootstrap index is assigned to successful or rejected status; no replacement draw or favorable reseeding."
+  ],
+  "current_source_hashes": {
+    "benchmark/qualification/t09-crossed-reml-plan.json": "sha256:ec13bdcad2f7d5f52abebd16415683d2874fd3dc6f6e06e5f9599735a32e5810",
+    "benchmark/qualification/t09-reml-reference-requirements.txt": "sha256:419a9d81bbd48d49b8e91e9cdc1f1e43b611490c2da9e0bb7ac93112e34171c7",
+    "scripts/verify_crossed_candidate.py": "sha256:0352652a73c926e98f2e08d0fe8cc2d1457cc4033473ef7b847e230a5bb45f05",
+    "scripts/verify_crossed_reml.py": "sha256:e8766a025ffc7b9d38c660cec62adeeecf7d36601782bc058d6cadcc3330f8f3",
+    "scripts/verify_crossed_scalable.py": "sha256:84d41647d8ed4ff7f01bd578b50cc0bae9b4cb3569c2cde0908001d1c419ead5",
+    "src/pelicanbench/crossed_candidate.py": "sha256:a0c39f32aa98d076ddbc9e19edb9a5faae723bf60dd797ccc8508de07ba31788",
+    "src/pelicanbench/crossed_reml.py": "sha256:7ed6481af697aa79a1fe03444240b1f26c22c76c9da6009e519f1abc7ee183e4",
+    "src/pelicanbench/crossed_scalable.py": "sha256:1c700f70efcf39011c689f202c504057a805f06f315aa7506b385ca9f7c2b391"
+  },
+  "evidence_level": "E2",
+  "executed_source_archive": {
+    "path": "benchmark/evidence/advisory/t09/crossed-reml-executed-source.zip",
+    "sha256": "62c466ede2180053a91e39ead7a83267cf47e5752cc697814b872b69a2ab9852"
+  },
+  "executed_source_hashes": {
+    "benchmark/qualification/t09-crossed-reml-plan.json": "sha256:ec13bdcad2f7d5f52abebd16415683d2874fd3dc6f6e06e5f9599735a32e5810",
+    "benchmark/qualification/t09-reml-reference-requirements.txt": "sha256:419a9d81bbd48d49b8e91e9cdc1f1e43b611490c2da9e0bb7ac93112e34171c7",
+    "scripts/verify_crossed_candidate.py": "sha256:0352652a73c926e98f2e08d0fe8cc2d1457cc4033473ef7b847e230a5bb45f05",
+    "scripts/verify_crossed_reml.py": "sha256:e8766a025ffc7b9d38c660cec62adeeecf7d36601782bc058d6cadcc3330f8f3",
+    "scripts/verify_crossed_scalable.py": "sha256:84d41647d8ed4ff7f01bd578b50cc0bae9b4cb3569c2cde0908001d1c419ead5",
+    "src/pelicanbench/crossed_candidate.py": "sha256:a0c39f32aa98d076ddbc9e19edb9a5faae723bf60dd797ccc8508de07ba31788",
+    "src/pelicanbench/crossed_reml.py": "sha256:7ed6481af697aa79a1fe03444240b1f26c22c76c9da6009e519f1abc7ee183e4",
+    "src/pelicanbench/crossed_scalable.py": "sha256:6c54850dc1f1a422ec8f7191dd082644ef61142d70120e7cd9058f2bf6fb121f"
+  },
+  "execution_to_current_compatibility": {
+    "changed_paths": [
+      "src/pelicanbench/crossed_scalable.py"
+    ],
+    "exact_two_typing_cast_removals_only": true,
+    "normalized_ast_equal": true,
+    "numerical_reexecution_performed": false
+  },
+  "final_focused_tests": {
+    "command": "/home/agent/pelican-alltracks-venv/bin/python -m pytest -q tests/unit/test_crossed_reml.py tests/unit/test_crossed_qualification_reporting.py",
+    "includes_missing_or_wrong_optional_scipy_version_and_analytical_zero_component_boundary": true,
+    "result": "19 passed in 0.31s"
+  },
+  "fixed_findings": [
+    {
+      "id": "T09-R01",
+      "verification": "Every successful refit retains all three fixed starts; recomputed solver-record digests match the original r2 campaign. Recovered rejected starts: 2/597 scale starts and 190/41580 simulation bootstrap starts."
+    },
+    {
+      "id": "T09-R02",
+      "verification": "Simulation records and enforces the unchanged elapsed-time and 512 MiB RSS bounds. Forced-low-budget tests reject both resource failures."
+    },
+    {
+      "id": "T09-R03",
+      "verification": "All seven reference comparisons use the asymptotic_hessian_standard_errors label; the former conditional label is absent."
+    },
+    {
+      "id": "T09-root-availability",
+      "verification": "Both candidates report variance-estimation uncertainty only when an interval is available; failed bootstrap availability and method-flag regressions pass."
+    }
+  ],
+  "independent_replay_checks": {
+    "all_checks_passed": true,
+    "reference_receipt": "sha256:ab7ad90f4af9019da2218465f8c4e59b886842d529dfb1f12a2eb53615c39f63",
+    "scale": {
+      "bootstrap_attempts": 597,
+      "failed_starts": 2
+    },
+    "scale_receipt": "sha256:8d7c5da20e60784242904f09c8b2ae7100d687464f2b9688103e274439d98c27",
+    "settings": [
+      {
+        "bootstrap_attempt_records": 5940,
+        "fits": 20,
+        "intervals_available": 20,
+        "minimum_coverage": 0.85,
+        "recovered_rejected_starts": 12,
+        "requested": 20,
+        "setting": "balanced"
+      },
+      {
+        "bootstrap_attempt_records": 5940,
+        "fits": 20,
+        "intervals_available": 20,
+        "minimum_coverage": 0.85,
+        "recovered_rejected_starts": 7,
+        "requested": 20,
+        "setting": "imbalanced"
+      },
+      {
+        "bootstrap_attempt_records": 5940,
+        "fits": 20,
+        "intervals_available": 20,
+        "minimum_coverage": 0.85,
+        "recovered_rejected_starts": 28,
+        "requested": 20,
+        "setting": "repeated"
+      },
+      {
+        "bootstrap_attempt_records": 5940,
+        "fits": 20,
+        "intervals_available": 20,
+        "minimum_coverage": 0.85,
+        "recovered_rejected_starts": 15,
+        "requested": 20,
+        "setting": "target"
+      },
+      {
+        "bootstrap_attempt_records": 5940,
+        "fits": 20,
+        "intervals_available": 20,
+        "minimum_coverage": 0.85,
+        "recovered_rejected_starts": 84,
+        "requested": 20,
+        "setting": "zero-evaluator-variance"
+      },
+      {
+        "bootstrap_attempt_records": 5940,
+        "fits": 20,
+        "intervals_available": 20,
+        "minimum_coverage": 0.85,
+        "recovered_rejected_starts": 11,
+        "requested": 20,
+        "setting": "heavy-tailed-residual"
+      },
+      {
+        "bootstrap_attempt_records": 5940,
+        "fits": 20,
+        "intervals_available": 20,
+        "minimum_coverage": 0.85,
+        "recovered_rejected_starts": 33,
+        "requested": 20,
+        "setting": "heteroskedastic-residual"
+      }
+    ],
+    "simulation_bootstrap_attempt_records": 41580,
+    "simulation_coverage_gate_passed": false,
+    "simulation_elapsed_seconds": 748.2354773449988,
+    "simulation_peak_rss_mib": 106.5234375,
+    "simulation_receipt": "sha256:0776870a51db59c47b5b77f1d5dc56df300ab591b1aa6595d668c0f9c87752af",
+    "simulation_recovered_rejected_starts": 190,
+    "simulation_resource_criteria_passed": true
+  },
+  "initial_review": {
+    "path": "benchmark/evidence/advisory/t09/crossed-reml-independent-review-initial.json",
+    "sha256": "df1f69738a2b73099377a12531d60c1cd8e91b19787984181efb927d64a3492d"
+  },
+  "kind": "independent-agent-review",
+  "promotion": {
+    "confirmatory_eligible": false,
+    "empirical_release_claim_permitted": false,
+    "independent_human_statistical_review_complete": false,
+    "uncertainty_coverage_qualified": false
+  },
+  "recorded_at": "2026-12-15T12:10:28.880828+00:00",
+  "remaining_limitations": [
+    "The unchanged coverage diagnostic fails: each setting has at least one coefficient with 17/20 coverage, below the 90% provisional floor.",
+    "Numerical/reference agreement and resource feasibility do not establish finite-sample coverage, independent human statistical reproduction or empirical qualification.",
+    "The new estimator remains separate from frozen statistics/CLI/protocol. Hosted receiving checks remain a separate integration gate."
+  ],
+  "retention": {
+    "archive": {
+      "bytes": 5795842,
+      "path": "benchmark/evidence/advisory/t09/crossed-reml-reviewed-execution.zip",
+      "sha256": "badebdc45e78e6301aa3af977fb752581eaa1a923268ed01ac0d764f15125662"
+    },
+    "deterministic_repack_verified": true,
+    "lossless_member_digest_verification": true,
+    "members": {
+      "crossed-reml-simulation-reviewed.draws.jsonl": {
+        "bytes": 21020762,
+        "sha256": "36390c1bdc101c1bc72eaa44fa73d9b100329f403ec9002915537a1cfd34c45c"
+      },
+      "crossed-reml-simulation-reviewed.json": {
+        "bytes": 42232575,
+        "sha256": "0776870a51db59c47b5b77f1d5dc56df300ab591b1aa6595d668c0f9c87752af"
+      }
+    },
+    "schema_version": "pelicanbench.t09-lossless-execution-retention.v1",
+    "scope": "All 140 outer fits, 13,860 bootstrap refits and their complete fixed-start diagnostics; original JSON and journal bytes retained unchanged."
+  },
+  "reviewed_summary": {
+    "path": "benchmark/evidence/advisory/t09/crossed-reml-reviewed-summary.json",
+    "sha256": "2996d382c9729118e282520454fb280d8827867c57d460e86c7cc7c25c205908"
+  },
+  "reviewer": "remaining_t02_t03",
+  "schema_version": "1.0.0",
+  "status": "review-findings-fixed-negative-qualification-result-preserved",
+  "test_source_hashes": {
+    "tests/unit/test_crossed_qualification_reporting.py": "dae71c0e0a3038cb48065327d7ebf51494f14c45d1e8f2f6fea6b16d4f1aca08",
+    "tests/unit/test_crossed_reml.py": "0824a6304f8e8dd19ee4054c5c6ae17e375b32239002669928043c96fbc87842",
+    "tests/unit/test_crossed_scalable.py": "f5935db9fa747e746e76281a58d4676dc562c5161c930f3a2561d6befef4f503"
+  },
+  "unresolved_review_defects": []
+}

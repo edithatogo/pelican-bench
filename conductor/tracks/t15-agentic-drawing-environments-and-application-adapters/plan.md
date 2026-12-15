@@ -1,5 +1,29 @@
 # Implementation plan
 
+## Current native receiving evidence — 15 December 2026
+
+The dated preparation statement below is superseded for the static native slice
+by actual Actions run `49535088966`, job `152509164938`, at source `406c011`.
+All four contexts passed the fifteen declared operation/recovery checks, with
+89 MCP calls, twelve expected failures and no unexpected or browser errors.
+Eight native initial/final projects and all 267 declared artifacts/actions were
+retained and hash-verified. All 374 archived shape snapshots also match the
+recorded native file/page/shape, geometry, paths and styles; the only persisted
+initial-to-final edit is the bicycle frame stroke in each context. The new
+persistent semantic archive guard is independently reviewed before final
+integrated receiving checks.
+
+The actual export uses the application's declared visible download contract;
+the pinned Plugin API `File.export` failure remains retained and unqualified.
+Repairing that upstream method is not a new requirement for this static slice.
+Supplementary temporal capability, semantic calibration, independent replay and
+production operation remain separately scoped and unqualified.
+
+Evidence: `benchmark/evidence/track-completion-2026-12-15/t15-406c011-native-qualified/`
+and `benchmark/evidence/all-tracks-2026-12-15/t15/`. The historical preparation and
+failed runs remain below and in their original receipts.
+
+
 The 15 December 2026 extension selects Penpot's upstream integration for the real
 vector-application condition. Historical Canvas milestones remain recorded below;
 they do not establish live application qualification. `krita-cli` is import history
@@ -38,11 +62,11 @@ acceptance and independent/scientific gates below remain unchanged.
 - [x] Historical fixture evidence: `tests/dst`, `tests/agent`, `tests/autonomous`, `tests/integration/test_consumer_contracts.py`.
 - [x] Prepare native-operation examples for the official Penpot Plugin API; avoid a custom bridge.
 - [x] Implement a disposable Actions replay of the official integration with immutable runtime pins and retained failures.
-- [ ] Exercise those examples against an identified Penpot application/server/plugin/browser runtime.
-- [ ] Retain native state, initial/final SVG, observations and the actual action trace.
-- [~] `T15-P1-W01`: prepare four original contextual SVG/Penpot references with setting and equipment cues.
+- [x] Exercise those examples against an identified Penpot application/server/plugin/browser runtime. Actual static fixture receipt: `t15-406c011-native-qualified/observation.json`; the current consolidated source retains its full-harness receiving gate.
+- [x] Retain native state, initial/final SVG, observations and the actual action trace. Actual static fixture receipt: `t15-406c011-native-qualified/observation.json`; the current consolidated source retains its full-harness receiving gate.
+- [x] `T15-P1-W01`: prepare four original contextual SVG/Penpot references with setting and equipment cues. Source SVGs and the four actual native application contexts are retained; this does not claim semantic calibration or real event participation.
 - [x] Render four contextual SVG outputs and retain source, runtime and integrity evidence.
-- [ ] Exercise contextual Penpot native save/reopen and retain actual application evidence.
+- [x] Exercise contextual Penpot native save/reopen and retain actual application evidence. Actual static fixture receipt: `t15-406c011-native-qualified/observation.json`; the current consolidated source retains its full-harness receiving gate.
 - [ ] Qualify any supplementary SVG animation separately; leave Penpot temporal capability pending its upstream path and live evidence.
 
 ## P2 Validated
@@ -50,14 +74,14 @@ acceptance and independent/scientific gates below remain unchanged.
 **Phase state:** `partial`
 
 - [x] `T15-P2-W01`: retain deterministic agent/recovery verification at E2.
-- [ ] `T15-P2-W02`: qualify native create, inspect, edit, grouping, undo, export and save/reload.
-- [ ] Verify stale-reference/tool-error recovery, tab lifecycle and reconnect behaviour.
-- [ ] Reproduce the trajectory with bound runtime/tool identities and explicit resource limits.
+- [x] `T15-P2-W02`: qualify native create, inspect, edit, grouping, undo, export and save/reload. Actual static fixture receipt: `t15-406c011-native-qualified/observation.json`; the current consolidated source retains its full-harness receiving gate.
+- [x] Verify stale-reference/tool-error recovery, tab lifecycle and reconnect behaviour. Actual static fixture receipt: `t15-406c011-native-qualified/observation.json`; the current consolidated source retains its full-harness receiving gate.
+- [x] Reproduce the trajectory with bound runtime/tool identities and explicit resource limits. Actual static fixture receipt: `t15-406c011-native-qualified/observation.json`; the current consolidated source retains its full-harness receiving gate.
 - [ ] Complete separate semantic calibration before comparative performance claims.
 - [ ] Apply the contextual criteria with visible evidence; do not infer championship status or event participation from generic scenery.
 - [ ] Attach actual receipts and run the harness before closing the phase.
 
-**Current limitation:** Penpot and Figma remain unqualified upstream candidates.
+**Current limitation:** The four static Penpot reference contexts have actual native E2 execution evidence under the declared export contract. Semantic/independent/operational acceptance and supplementary temporal capability remain open; Figma remains an unqualified upstream candidate.
 Configured examples and Canvas tests do not satisfy application acceptance.
 
 ## P3 Hardened

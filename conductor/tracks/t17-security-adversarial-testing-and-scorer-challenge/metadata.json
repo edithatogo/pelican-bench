@@ -1,5 +1,5 @@
 {
-  "blocker": "The 9d native mutation campaign completed 5,103 mutations (3,577 killed,1,526 survived), with 14 targets configured but only 13 producing mutants. The pinned engine skips decorated classes, including CanvasEnvironment; that generation gap and consequential survivor review remain open. Final receiving-source execution is separate. Native OCR controls retain an imperfect transcription and a clean-control false positive. Detector specificity, human rendered-injection adjudication, sustained independent fuzzing and external challenge remain outstanding.",
+  "blocker": "The original 5,103-case native campaign remains retained with 1,526 survivors. A separate source campaign now preserves decorators and witnesses all 36 declared method bodies in the 14-module inventory: 51 of 54 faults are killed, with three explicitly domain-equivalent survivors and no infrastructure failure. Final full native receiving execution remains required. Native OCR false positives, empirical attack discrimination, human adjudication, sustained independent fuzzing and external challenge remain outstanding.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/svg.py",
@@ -29,7 +29,14 @@
     "benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-hosted-receipt.json",
     "benchmark/evidence/track-completion-2026-12-15/receiving-correction-review.json",
     "benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-9d68ddf-receipt.json",
-    "benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-survivors-9d68ddf.txt"
+    "benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-survivors-9d68ddf.txt",
+    "scripts/run_source_mutation_campaign.py",
+    "scripts/source_mutation_witness.py",
+    "benchmark/mutation/source-campaign-v1.json",
+    "benchmark/mutation/source-campaign-v2.json",
+    "docs/source-mutation-campaign.md",
+    "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-v2-r1/receipt.json",
+    "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-v2-independent-review.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",

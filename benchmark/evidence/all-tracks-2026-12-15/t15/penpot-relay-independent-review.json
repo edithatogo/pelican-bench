@@ -1,0 +1,65 @@
+{
+  "actual_native_replay_status_at_review": "pending",
+  "application_qualified": false,
+  "author": "remaining_t04_t05",
+  "evidence_level": "E2",
+  "finding": {
+    "author_test_first_result": "11 failures and13 passes across24 new invalid-bound cases before the fix",
+    "cause": "threading.Semaphore waits at zero; a fractional initial count decreases through0.5 to-0.5 and never reaches zero.",
+    "constructor": "LoopbackRelay(target_host=127.0.0.1,listen_port=0,maximum_connections=1.5)",
+    "fix": "Reject non-exact-int target/listener ports, connection counts and byte budgets before listener creation; require finite int/float idle seconds and exclude bool.",
+    "id": "T15-RELAY-R01",
+    "impact": "Fractional configurable bounds bypass the stated concurrency cap. The actual runner default was the unaffected integer32.",
+    "independent_retest": {
+      "command": "/home/agent/pelican-alltracks-venv/bin/python -m pytest -q tests/contract/test_penpot_native.py tests/contract/test_penpot_reference.py tests/contract/test_penpot_loopback_relay.py -o addopts=",
+      "python": "3.14.11",
+      "result": "62 passed in1.12s"
+    },
+    "observed_before_fix": {
+      "constructor_accepted": true,
+      "four_nonblocking_semaphore_acquires": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "status": "fixed-and-independently-retested"
+  },
+  "independent_application_reproduction": false,
+  "initial_tests": {
+    "command": "python -m pytest -q tests/contract/test_penpot_native.py tests/contract/test_penpot_loopback_relay.py -o addopts=; python -m pytest -q tests/contract/test_penpot_reference.py -o addopts=",
+    "result": "37 passed plus1 passed"
+  },
+  "kind": "independent-penpot-loopback-relay-review",
+  "limitations": [
+    "Source and fixture review does not demonstrate actual native Penpot behavior.",
+    "No Docker stack was launched or remote mutation performed by this reviewer.",
+    "The published commit was reported by the integrator; this receipt binds reviewed source bytes directly."
+  ],
+  "published_checkpoint_independently_retrieved_by_this_reviewer": false,
+  "published_checkpoint_reported_by_integrator": "e74ccb020bb610ddb0ef9d892e243caa38d2113f",
+  "recorded_at": "2026-12-15T11:48:59.969679+00:00",
+  "review_and_retest_observed_at": "2026-12-15T11:46:49.888952+00:00",
+  "reviewed_boundaries": [
+    "Exact Docker container ID and pinned image ID; running state and Compose project/service labels.",
+    "Sole inspected internal bridge membership, network ID, configured subnet and per-container IPv4 membership; reject public, loopback, link-local, unspecified, multicast, gateway and subnet-boundary targets in production selection.",
+    "Separate requested and effective port bindings; use Docker publication directly when effective; relay only for explicit absence; reject unexpected or public publication.",
+    "Opaque byte forwarding preserves half-close and creates no payload log or detached relay process.",
+    "Reserve concurrency before worker creation, count cumulative bidirectional bytes, bound chunks, connect/send waits and idle time.",
+    "Close listener and active sockets before Docker teardown; diagnostic/teardown failures prevent qualification and retain a terminal receipt."
+  ],
+  "reviewer": "remaining_t02_t03",
+  "reviewer_authored_runtime_change": false,
+  "schema_version": "1.0.0",
+  "source_sha256": {
+    "adapters/penpot/qualification/README.md": "fcdec4e0bcfc3012980e0ae811ebbc0fe5e50a00dfc944563d407124fa6ca71e",
+    "adapters/penpot/qualification/compose.json": "c3b60a783bed67f2aa561e06e686b9e0afb59042ac66ec828f00b54db997363a",
+    "adapters/penpot/qualification/run_native.py": "fb2a3053d390661c244f58f22bda4c5c94b83b9e757247208277e1e9d127aced",
+    "adapters/penpot/qualification/runtime.json": "28579822426e6f773267be7dfe4fec77458be3c20cc2c056e04342ec92d93bca",
+    "tests/contract/test_penpot_loopback_relay.py": "af4b175032c1c6a0dbc80095bca44cd0fb019445662898ce6d4d35faa9afcb3c",
+    "tests/contract/test_penpot_native.py": "a3806943d60fafae5e4a65dccbb2b4fdba84dfc909389c4af8d7049e0e0e5039",
+    "tests/contract/test_penpot_reference.py": "a141ad0bedd7c8ee1470d202101e67908be6586b3fd61994c04eb87c9f32cdbe"
+  },
+  "unresolved_concrete_findings": []
+}

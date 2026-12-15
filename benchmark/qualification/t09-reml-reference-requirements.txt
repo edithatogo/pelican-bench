@@ -1,0 +1,17 @@
+# Isolated advisory computation/reference environment, never the project runtime lock.
+# CPython 3.12; every direct/transitive numerical dependency is explicitly pinned.
+annotated-types==0.8.0
+numpy==2.3.5
+packaging==25.0
+pandas==2.2.3
+patsy==1.0.2
+pydantic==2.13.4
+pydantic-core==2.46.4
+python-dateutil==2.9.0.post0
+pytz==2025.2
+scipy==1.17.0
+six==1.17.0
+statsmodels==0.14.6
+typing-extensions==4.16.0
+typing-inspection==0.4.4
+tzdata==2025.2

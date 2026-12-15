@@ -1,0 +1,535 @@
+{
+  "cases": [
+    {
+      "after": "value <= low and value >= high",
+      "before": "value <= low or value >= high",
+      "expectation": "killed",
+      "group": "native-survivor-recheck",
+      "id": "range-native-01",
+      "native_mutant_reference": "pelicanbench.scoring.x__range_score__mutmut_1",
+      "rationale": "Values outside either support boundary must produce zero.",
+      "source": "src/pelicanbench/scoring.py",
+      "source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+      "target": "_range_score",
+      "tests": [
+        "tests/unit/test_scoring_range.py"
+      ]
+    },
+    {
+      "after": "ideal_low < value <= ideal_high",
+      "before": "ideal_low <= value <= ideal_high",
+      "expectation": "killed",
+      "group": "native-survivor-recheck",
+      "id": "range-native-04",
+      "native_mutant_reference": "pelicanbench.scoring.x__range_score__mutmut_4",
+      "rationale": "The exact lower plateau endpoint must score one, not enter the falling ramp.",
+      "source": "src/pelicanbench/scoring.py",
+      "source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+      "target": "_range_score",
+      "tests": [
+        "tests/unit/test_scoring_range.py"
+      ]
+    },
+    {
+      "after": "return 2.0",
+      "before": "return 1.0",
+      "expectation": "killed",
+      "group": "native-survivor-recheck",
+      "id": "range-native-06",
+      "native_mutant_reference": "pelicanbench.scoring.x__range_score__mutmut_6",
+      "rationale": "The plateau is bounded at one.",
+      "source": "src/pelicanbench/scoring.py",
+      "source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+      "target": "_range_score",
+      "tests": [
+        "tests/unit/test_scoring_range.py"
+      ]
+    },
+    {
+      "after": "(value - low) * max",
+      "before": "(value - low) / max",
+      "expectation": "killed",
+      "group": "native-survivor-recheck",
+      "id": "range-native-08",
+      "native_mutant_reference": "pelicanbench.scoring.x__range_score__mutmut_8",
+      "rationale": "A non-unit ramp width requires division.",
+      "source": "src/pelicanbench/scoring.py",
+      "source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+      "target": "_range_score",
+      "tests": [
+        "tests/unit/test_scoring_range.py"
+      ]
+    },
+    {
+      "after": "(value + low)",
+      "before": "(value - low)",
+      "expectation": "killed",
+      "group": "native-survivor-recheck",
+      "id": "range-native-09",
+      "native_mutant_reference": "pelicanbench.scoring.x__range_score__mutmut_9",
+      "rationale": "A nonzero support origin must be subtracted.",
+      "source": "src/pelicanbench/scoring.py",
+      "source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+      "target": "_range_score",
+      "tests": [
+        "tests/unit/test_scoring_range.py"
+      ]
+    },
+    {
+      "after": "value < low",
+      "before": "value <= low",
+      "expectation": "survived",
+      "group": "native-survivor-recheck",
+      "id": "range-native-02",
+      "native_mutant_reference": "pelicanbench.scoring.x__range_score__mutmut_2",
+      "rationale": "Under strictly ordered cutoffs, the rising ramp also evaluates to zero at low: equivalent domain boundary.",
+      "source": "src/pelicanbench/scoring.py",
+      "source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+      "target": "_range_score",
+      "tests": [
+        "tests/unit/test_scoring_range.py"
+      ]
+    },
+    {
+      "after": "value > high",
+      "before": "value >= high",
+      "expectation": "survived",
+      "group": "native-survivor-recheck",
+      "id": "range-native-03",
+      "native_mutant_reference": "pelicanbench.scoring.x__range_score__mutmut_3",
+      "rationale": "Under strictly ordered cutoffs, the falling ramp also evaluates to zero at high: equivalent domain boundary.",
+      "source": "src/pelicanbench/scoring.py",
+      "source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+      "target": "_range_score",
+      "tests": [
+        "tests/unit/test_scoring_range.py"
+      ]
+    },
+    {
+      "after": "if value <= ideal_low:",
+      "before": "if value < ideal_low:",
+      "expectation": "survived",
+      "group": "native-survivor-recheck",
+      "id": "range-native-07",
+      "native_mutant_reference": "pelicanbench.scoring.x__range_score__mutmut_7",
+      "rationale": "The preceding inclusive plateau already consumes ideal_low: equivalent domain branch.",
+      "source": "src/pelicanbench/scoring.py",
+      "source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+      "target": "_range_score",
+      "tests": [
+        "tests/unit/test_scoring_range.py"
+      ]
+    },
+    {
+      "after": "pass",
+      "before": "self.history.clear()",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-reset-history",
+      "rationale": "Reset must clear retained history.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "target": "CanvasEnvironment.reset",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history"
+      ]
+    },
+    {
+      "after": "pass",
+      "before": "self.checkpoints.clear()",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-reset-checkpoints",
+      "rationale": "Reset must clear retained checkpoints.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "target": "CanvasEnvironment.reset",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history"
+      ]
+    },
+    {
+      "after": "pass",
+      "before": "self.events.clear()",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-reset-events",
+      "rationale": "Reset must clear retained events.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "target": "CanvasEnvironment.reset",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history"
+      ]
+    },
+    {
+      "after": "\"elements\": ordered",
+      "before": "\"elements\": deepcopy(ordered)",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-state-detachment",
+      "rationale": "Returned nested state must not mutate the environment.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "target": "CanvasEnvironment.state",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_state_returns_detached_values_and_observed_steps"
+      ]
+    },
+    {
+      "after": "\"steps\": 0",
+      "before": "\"steps\": len(self.events)",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-state-step-count",
+      "rationale": "Observed step count must reflect retained events.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "target": "CanvasEnvironment.state",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_state_returns_detached_values_and_observed_steps"
+      ]
+    },
+    {
+      "after": "len(self.elements) > self.max_elements",
+      "before": "len(self.elements) >= self.max_elements",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-step-capacity",
+      "rationale": "Capacity rejection must happen atomically at the configured bound.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "target": "CanvasEnvironment.step",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_capacity_failure_preserves_state_and_undo_history"
+      ]
+    },
+    {
+      "after": "pass",
+      "before": "self.history.append(deepcopy(self.elements))",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-restore-history",
+      "rationale": "Restore must remain undoable.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "target": "CanvasEnvironment.restore",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_restore_detaches_checkpoint_and_preserves_undo"
+      ]
+    },
+    {
+      "after": "self.checkpoints[checkpoint_id]",
+      "before": "deepcopy(self.checkpoints[checkpoint_id])",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-restore-detachment",
+      "rationale": "Restoring must not expose mutable checkpoint values.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "target": "CanvasEnvironment.restore",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_restore_detaches_checkpoint_and_preserves_undo"
+      ]
+    },
+    {
+      "after": "escape(str(value), quote=False)",
+      "before": "escape(str(value), quote=True)",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-svg-quote-escape",
+      "rationale": "Attribute content must not create XML attributes or malformed SVG.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "target": "CanvasEnvironment.to_svg",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_svg_escapes_attribute_content_without_new_attributes"
+      ]
+    },
+    {
+      "after": "",
+      "before": "\"javascript:\" in candidate or ",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-sanitizer-javascript",
+      "rationale": "The static method must reject the javascript active/external scheme.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "target": "CanvasEnvironment._sanitize_element",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme"
+      ]
+    },
+    {
+      "after": "",
+      "before": "\"url(\" in candidate or ",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-sanitizer-url",
+      "rationale": "The static method must reject the url active/external scheme.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "target": "CanvasEnvironment._sanitize_element",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme"
+      ]
+    },
+    {
+      "after": "",
+      "before": " or \"data:\" in candidate",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-sanitizer-data",
+      "rationale": "The static method must reject the data active/external scheme.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "target": "CanvasEnvironment._sanitize_element",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme"
+      ]
+    },
+    {
+      "after": "return ()",
+      "before": "return tuple(self._responses)",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "session-completed-stages",
+      "rationale": "Completed-stage property must expose locked responses.",
+      "source": "src/pelicanbench/human_study.py",
+      "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+      "target": "CalibrationSession.completed_stages",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+      ]
+    },
+    {
+      "after": "if stage in self._responses:",
+      "before": "if stage not in self._responses:",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "session-next-stage",
+      "rationale": "The next-stage property must follow the prescribed order.",
+      "source": "src/pelicanbench/human_study.py",
+      "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+      "target": "CalibrationSession.next_stage",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+      ]
+    },
+    {
+      "after": "return True",
+      "before": "return \"blind-recognition\" in self._responses",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "session-prompt-disclosure",
+      "rationale": "Prompt disclosure must remain blocked before blind recognition.",
+      "source": "src/pelicanbench/human_study.py",
+      "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+      "target": "CalibrationSession.prompt_disclosure_permitted",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+      ]
+    },
+    {
+      "after": "if False:",
+      "before": "if stage != self.next_stage:",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "session-submit-order",
+      "rationale": "Out-of-order submission must fail at the order gate.",
+      "source": "src/pelicanbench/human_study.py",
+      "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+      "target": "CalibrationSession.submit",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+      ]
+    },
+    {
+      "after": "if False:",
+      "before": "if stage in self._responses:",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "session-submit-lock",
+      "rationale": "Repeated submission must preserve the locked response and its receipt.",
+      "source": "src/pelicanbench/human_study.py",
+      "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+      "target": "CalibrationSession.submit",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_session_locked_response_and_export_retain_receipt"
+      ]
+    },
+    {
+      "after": "\"responses\": {}",
+      "before": "\"responses\": dict(self._responses)",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "session-export-responses",
+      "rationale": "Export must retain the actual locked response.",
+      "source": "src/pelicanbench/human_study.py",
+      "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+      "target": "CalibrationSession.export",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_session_locked_response_and_export_retain_receipt"
+      ]
+    },
+    {
+      "after": "return True",
+      "before": "return not (self.missing_fields or self.invalid_fields or self.prohibited_fields)",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "response-validation-property",
+      "rationale": "Missing required data must remain invalid.",
+      "source": "src/pelicanbench/human_study.py",
+      "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+      "target": "ResponseValidation.valid",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_response_validation_property_and_export_preserve_invalidity"
+      ]
+    },
+    {
+      "after": "value[\"valid\"] = True",
+      "before": "value[\"valid\"] = self.valid",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "response-validation-export",
+      "rationale": "Serialization must retain invalidity.",
+      "source": "src/pelicanbench/human_study.py",
+      "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+      "target": "ResponseValidation.as_dict",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_response_validation_property_and_export_preserve_invalidity"
+      ]
+    },
+    {
+      "after": "if False:",
+      "before": "if self.attempts < 1:",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "model-outcome-attempts",
+      "rationale": "Frozen outcome construction must reject inconsistent evidence.",
+      "source": "src/pelicanbench/qualification.py",
+      "source_sha256": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+      "target": "ModelQualificationOutcome.__post_init__",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts"
+      ]
+    },
+    {
+      "after": "if False:",
+      "before": "if self.first_attempt_success and not self.eventual_success:",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "model-outcome-first-attempt",
+      "rationale": "Frozen outcome construction must reject inconsistent evidence.",
+      "source": "src/pelicanbench/qualification.py",
+      "source_sha256": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+      "target": "ModelQualificationOutcome.__post_init__",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts"
+      ]
+    },
+    {
+      "after": "if False:",
+      "before": "if self.secure_render and not self.valid_svg:",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "model-outcome-secure-render",
+      "rationale": "Frozen outcome construction must reject inconsistent evidence.",
+      "source": "src/pelicanbench/qualification.py",
+      "source_sha256": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+      "target": "ModelQualificationOutcome.__post_init__",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts"
+      ]
+    },
+    {
+      "after": "if False:",
+      "before": "if not isinstance(getattr(self, field), bool):",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "judge-outcome-booleans",
+      "rationale": "A numeric truthy value is not a qualification boolean.",
+      "source": "src/pelicanbench/qualification.py",
+      "source_sha256": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+      "target": "JudgeQualificationOutcome.__post_init__",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_judge_outcome_requires_booleans_and_bounded_numeric_agreement"
+      ]
+    },
+    {
+      "after": "if False and (",
+      "before": "if agreement is not None and (",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "judge-outcome-agreement",
+      "rationale": "Human agreement must be a finite number in [0,1], excluding bool.",
+      "source": "src/pelicanbench/qualification.py",
+      "source_sha256": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+      "target": "JudgeQualificationOutcome.__post_init__",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_judge_outcome_requires_booleans_and_bounded_numeric_agreement"
+      ]
+    },
+    {
+      "after": "if getattr(self, name) < 0:",
+      "before": "if getattr(self, name) <= 0:",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "simon-policy-positive-bounds",
+      "rationale": "All three corpus resource bounds must be positive, not zero.",
+      "source": "src/pelicanbench/simon_corpus.py",
+      "source_sha256": "a2c7a7596b99ad80e5797ae1df24ccd9e57ab7eb199f9136f5e9ca9cbe95d2e6",
+      "target": "SimonCorpusPolicy.__post_init__",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_simon_policy_enforces_every_positive_bound"
+      ]
+    }
+  ],
+  "description": "Curated public-source fault hypotheses with intact decorators. These are not native mutmut additions or a census of all possible mutations.",
+  "exclusions": [
+    {
+      "reason": "Original 5103-case counts and 1526 survivor inventory remain unchanged. Eight source replays are reported separately.",
+      "scope": "native mutmut historical results"
+    },
+    {
+      "reason": "Expected equivalent survivors only under strictly ordered finite cutoffs; no general equivalence claim for malformed or unordered cutoffs.",
+      "scope": "range-native-02, range-native-03, range-native-07"
+    },
+    {
+      "reason": "The lane qualifies its intact-decorator mechanism and selected consequential behaviors; unselected methods are not tested or counted as killed.",
+      "scope": "decorated classes and methods outside the explicit case list"
+    },
+    {
+      "reason": "No invented source mutation for generated __init__, __eq__, or other compiler-generated methods.",
+      "scope": "dataclass-generated methods without source method bodies"
+    },
+    {
+      "reason": "Public synthetic source mutations provide technical E2 evidence only; they do not substitute for human or independent studies.",
+      "scope": "empirical visual robustness and independent scorer challenges"
+    }
+  ],
+  "inventory_sources": [
+    "src/pelicanbench/adapters.py",
+    "src/pelicanbench/autonomous.py",
+    "src/pelicanbench/canvas.py",
+    "src/pelicanbench/contracts.py",
+    "src/pelicanbench/candidate.py",
+    "src/pelicanbench/empirical_nlp.py",
+    "src/pelicanbench/human_study.py",
+    "src/pelicanbench/pilot.py",
+    "src/pelicanbench/prospective.py",
+    "src/pelicanbench/qualification.py",
+    "src/pelicanbench/simon_corpus.py",
+    "src/pelicanbench/scoring.py",
+    "src/pelicanbench/simulation.py",
+    "src/pelicanbench/svg.py"
+  ],
+  "name": "T17 bounded supplementary source campaign v1",
+  "native_counts": {
+    "killed": 3577,
+    "survived": 1526,
+    "tested": 5103
+  },
+  "native_evidence": "benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-9d68ddf-receipt.json",
+  "schema_version": "1.0.0"
+}

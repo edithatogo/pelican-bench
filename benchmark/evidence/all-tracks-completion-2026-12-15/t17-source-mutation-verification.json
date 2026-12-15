@@ -1,0 +1,92 @@
+{
+  "actual_campaign": "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r2/retention.json",
+  "evidence_level": "E2",
+  "full_repository_harness": "pending root receiving verification",
+  "green": {
+    "command": "/home/agent/pelican-alltracks-venv/bin/python -m pytest -q tests/contract/test_source_mutation_campaign.py tests/unit/test_scoring_range.py tests/mutation/test_decorated_method_behaviors.py -o addopts=",
+    "result": "56 passed",
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "workflow_scope_scenarios": [
+      "whole PR including evidence-only latest head qualifies",
+      "main receiving relevant change qualifies",
+      "later unrelated docs-only push does not qualify",
+      "unrelated docs-only PR does not qualify",
+      "manual event uses existing unconditional full-job rule"
+    ]
+  },
+  "hosted_supplementary_and_native_campaigns": "pending publication and receiving execution",
+  "kind": "t17-supplementary-source-engineering-verification",
+  "new_input_sha256": {
+    ".github/workflows/mutation.yml": "08c341ac345f25b079e39b45adadb44418145ccc90024eb2c3650ed998c48807",
+    "benchmark/mutation/source-campaign-v1.json": "185494893e549e487d9efeadca37e975934c228ad37038ca83279faf7651f76e",
+    "docs/source-mutation-campaign.md": "6de2346bdf8ee18a8500be3b71347e1743a6a3cc1cf9d763e50132af2cba7d5a",
+    "scripts/run_source_mutation_campaign.py": "c90409971b5376fad06a6410db25f997dbe09b03ef5c280a792e485bac029030",
+    "scripts/source_mutation_witness.py": "956f180614fc3053797594126ce6fcaab49468e925650cb1b217d3790e6a36a3",
+    "tests/contract/test_source_mutation_campaign.py": "3ca765f3664797a7751858042777f2035481b2990b7e8d80c0c08bbf51c27d23",
+    "tests/mutation/test_decorated_method_behaviors.py": "01dc085dbbbfeeccff569a92612625610a1e51b463e5b7819af4ff1b018d06cc",
+    "tests/unit/test_scoring_range.py": "7211ad89f23a5d1a6000bb544c1e09c89efbc015ebc6b6c095e20eda37cdb7df"
+  },
+  "preserved_inputs": [
+    {
+      "identical_to_main_revision": true,
+      "path": "src/pelicanbench/scoring.py",
+      "sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c"
+    },
+    {
+      "identical_to_main_revision": true,
+      "path": "src/pelicanbench/canvas.py",
+      "sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338"
+    },
+    {
+      "identical_to_main_revision": true,
+      "path": "src/pelicanbench/human_study.py",
+      "sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9"
+    },
+    {
+      "identical_to_main_revision": true,
+      "path": "src/pelicanbench/qualification.py",
+      "sha256": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e"
+    },
+    {
+      "identical_to_main_revision": true,
+      "path": "src/pelicanbench/simon_corpus.py",
+      "sha256": "a2c7a7596b99ad80e5797ae1df24ccd9e57ab7eb199f9136f5e9ca9cbe95d2e6"
+    },
+    {
+      "identical_to_main_revision": true,
+      "path": "benchmark/protocol/lock-spec.json",
+      "sha256": "a101739c14ed0191efc6b9909b688553c00bfaf40d6eb01aecc51f1632790623"
+    },
+    {
+      "identical_to_main_revision": true,
+      "path": "benchmark/protocol/v1-study-lock.json",
+      "sha256": "31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59"
+    },
+    {
+      "identical_to_main_revision": true,
+      "path": "benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-9d68ddf-receipt.json",
+      "sha256": "95c52727d4bee1110556ca827b92b9b9c85b473493a7211d64029128f0f8f3d4"
+    },
+    {
+      "identical_to_main_revision": true,
+      "path": "benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-survivors-9d68ddf.txt",
+      "sha256": "52f854309fa297741129d621958c9123f01bc17386ccdb48229179a17a6a1f23"
+    }
+  ],
+  "recorded_at": "2026-12-15T11:38:26.199149+00:00",
+  "remaining_acceptance": [
+    "Actual final-source native mutation run and survivor triage",
+    "Additional decorated methods outside the 16 selected declared bodies",
+    "Actual rendered prompt-injection study",
+    "Independent scorer challenge and human calibration",
+    "Sustained fuzzing and operational red-team evidence"
+  ],
+  "schema_version": "1.0.0",
+  "scope": "34 supplementary public-source fault hypotheses, not a revision of the original 5103 native mutation classifications",
+  "source_revision_anchor": "79e258124f34c3d98b6677dc2c9a9f736e2e3d80",
+  "test_first_red": {
+    "command": "python -m pytest -q tests/contract/test_source_mutation_campaign.py tests/unit/test_scoring_range.py tests/mutation/test_decorated_method_behaviors.py -o addopts= --maxfail=2",
+    "result": "12 passed; 2 expected FileNotFoundError setup errors because run_source_mutation_campaign.py did not exist"
+  }
+}

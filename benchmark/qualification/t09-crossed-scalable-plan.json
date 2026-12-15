@@ -1,0 +1,62 @@
+{
+  "schema_version": "pelicanbench.t09-scalable-qualification-plan.v1",
+  "status": "predeclared-before-execution",
+  "candidate_version": "t09-crossed-grouped-moments-bootstrap-v2",
+  "authority": "Advisory computational experiment only; no change to the frozen analysis, canonical scorer or study protocol.",
+  "immutable_predecessor": "benchmark/evidence/advisory/t09/crossed-candidate-verification.json",
+  "method": {
+    "point_estimator": "The predecessor's nonnegative projected covariance moments with exact grouped algebra and GLS.",
+    "precision_operator": "Nested pair/artifact/scenario rank-one updates followed by a bounded crossed-evaluator Woodbury solve; no observation-by-observation matrices.",
+    "interval": "Equal-tailed studentized parametric bootstrap; refit all variance components for every draw, retaining failures and boundary estimates.",
+    "bootstrap_draws": 199,
+    "minimum_successful_bootstrap_fraction": 0.95,
+    "failed_outer_fit_denominator": "Every requested outer draw, including rejected fits, is retained in unconditional coverage. Successful-fit coverage is separately labelled.",
+    "bootstrap_seed_derivation": "Outer simulation seed plus 1000000; no retries or replacement seeds."
+  },
+  "numerical_criteria": {
+    "dense_precision_and_gls_relative_tolerance": 1e-8,
+    "dense_precision_and_gls_absolute_tolerance": 1e-9,
+    "dense_predecessor_point_fit_relative_tolerance": 1e-7,
+    "precision_action_scaled_residual_maximum": 1e-7,
+    "all_original_identifiability_rejections_preserved": true,
+    "repeated_ratings_keep_shared_pair_covariance": true
+  },
+  "simulation": {
+    "base_seed": 20261215,
+    "original_settings": ["balanced", "imbalanced", "repeated", "target"],
+    "draws_per_setting": 80,
+    "original_seed_rule": "base_seed + setting_index * 1000 + draw_index; identical original four-setting sequence",
+    "additional_settings": ["zero-evaluator-variance", "heavy-tailed-residual", "heteroskedastic-residual"],
+    "additional_seed_rule": "base_seed + (setting_index + 4) * 1000 + draw_index",
+    "nominal_coverage": 0.95,
+    "provisional_diagnostic_coverage_floor": 0.90,
+    "provisional_wilson_interval_must_contain_nominal": true,
+    "maximum_outer_fit_failure_fraction": 0.05,
+    "coverage_qualification_permitted_by_this_experiment": false,
+    "reason": "The bounded Monte Carlo run diagnoses failures and undercoverage; it cannot establish final-study interval calibration, precision, distributional robustness or independent statistical acceptance."
+  },
+  "scale": {
+    "observations": 3456,
+    "artifacts": 1152,
+    "seed": 20269999,
+    "bootstrap_draws": 199,
+    "maximum_elapsed_seconds": 300,
+    "maximum_process_peak_rss_mib": 512,
+    "maximum_observations_supported": 8192,
+    "maximum_fixed_columns": 128,
+    "maximum_evaluators": 128,
+    "scope": "Synthetic identifiable allocation at the planned row/artifact count. It does not make one judge per fixed family identifiable or qualify the actual prospective panel."
+  },
+  "external_reference": {
+    "target": "Separately pinned statsmodels MixedLM REML, with identical explicit fixed columns and covariance groups.",
+    "comparison": "Retain convergence, warnings, fixed estimates, variance components and conditional standard errors. Moment and REML estimates need not be equal.",
+    "finite_sample_limitation": "A REML comparison alone does not provide a Kenward-Roger/Satterthwaite qualification or establish bootstrap coverage.",
+    "failure_policy": "Record unavailable dependencies, nonconvergence and numerical rejection; never substitute them with a passing reference result."
+  },
+  "promotion": {
+    "confirmatory_eligible": false,
+    "empirical_release_claim_permitted": false,
+    "independent_statistical_review_complete": false,
+    "uncertainty_coverage_qualified": false
+  }
+}

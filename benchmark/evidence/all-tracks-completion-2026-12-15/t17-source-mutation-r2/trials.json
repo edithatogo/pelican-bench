@@ -1,0 +1,2998 @@
+{
+  "baseline-01": {
+    "calls": [
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 2
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 2
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/unit/test_scoring_range.py"
+    ],
+    "elapsed_seconds": 0.7108,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-rjgv6ciu/src/pelicanbench/scoring.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-rjgv6ciu/src/pelicanbench/scoring.py",
+    "log_sha256": "2eb24b0fbccb2efedf787698d9f4a698c563a22e80d06279bdb54230f56eae3d",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]"
+    ],
+    "source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+    "target_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "baseline-02": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history",
+        "outcome": "passed",
+        "target_calls": 1
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history"
+    ],
+    "elapsed_seconds": 0.3333,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-j02pn_pg/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-j02pn_pg/src/pelicanbench/canvas.py",
+    "log_sha256": "c1de1251f306f4f60fce842d84707e3a47e4d8bf6fdc37a5f08f9171cac44951",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history"
+    ],
+    "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+    "target_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "baseline-03": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_state_returns_detached_values_and_observed_steps",
+        "outcome": "passed",
+        "target_calls": 4
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_state_returns_detached_values_and_observed_steps"
+    ],
+    "elapsed_seconds": 0.3332,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-26do8_t5/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-26do8_t5/src/pelicanbench/canvas.py",
+    "log_sha256": "dc3aa04a07622dcb3775b0d7c12a7c286af01859fa46f43b99ab25838cf86f15",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_state_returns_detached_values_and_observed_steps"
+    ],
+    "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+    "target_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "baseline-04": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_capacity_failure_preserves_state_and_undo_history",
+        "outcome": "passed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_capacity_failure_preserves_state_and_undo_history"
+    ],
+    "elapsed_seconds": 0.3347,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-9i20ykw8/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-9i20ykw8/src/pelicanbench/canvas.py",
+    "log_sha256": "ea51c2e1cf9a33a5796b5732b20c766fd76378aaa921da6b9409c2f2b4056021",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_capacity_failure_preserves_state_and_undo_history"
+    ],
+    "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+    "target_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "baseline-05": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_restore_detaches_checkpoint_and_preserves_undo",
+        "outcome": "passed",
+        "target_calls": 1
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_restore_detaches_checkpoint_and_preserves_undo"
+    ],
+    "elapsed_seconds": 0.3015,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-cynpo2n5/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-cynpo2n5/src/pelicanbench/canvas.py",
+    "log_sha256": "ce756cf641e0f40a8cd43b35a19c0117a8791fd8f37e0df42f4294e2f8c168d5",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_restore_detaches_checkpoint_and_preserves_undo"
+    ],
+    "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+    "target_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "baseline-06": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_svg_escapes_attribute_content_without_new_attributes",
+        "outcome": "passed",
+        "target_calls": 1
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_svg_escapes_attribute_content_without_new_attributes"
+    ],
+    "elapsed_seconds": 0.4041,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-lhxr1opt/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-lhxr1opt/src/pelicanbench/canvas.py",
+    "log_sha256": "45aaca52d5b00f8f9b87c92b3e92c566cee8f9dc6f32837cfdf28893e8c8c8d2",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_svg_escapes_attribute_content_without_new_attributes"
+    ],
+    "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+    "target_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "baseline-07": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme",
+        "outcome": "passed",
+        "target_calls": 4
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme"
+    ],
+    "elapsed_seconds": 0.2827,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-jwzgb3_d/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-jwzgb3_d/src/pelicanbench/canvas.py",
+    "log_sha256": "72adff7eed8a9e1a5c7232ce4c1e3a75692e7c447097c207e6c5103ce03c06ca",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme"
+    ],
+    "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+    "target_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "baseline-08": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order",
+        "outcome": "passed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+    ],
+    "elapsed_seconds": 0.4045,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-qau13kde/src/pelicanbench/human_study.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-qau13kde/src/pelicanbench/human_study.py",
+    "log_sha256": "ff415017c5d56bb1d0355f7f2fa73506c6ef153f2ef265fff75e0e806f3a1692",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+    ],
+    "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "target_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "baseline-09": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order",
+        "outcome": "passed",
+        "target_calls": 5
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+    ],
+    "elapsed_seconds": 0.3094,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-huxdga2c/src/pelicanbench/human_study.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-huxdga2c/src/pelicanbench/human_study.py",
+    "log_sha256": "89675ebd3aa42ab7e48bf107ffa6a2e0839f6183e95a783f8e9081b3c6456908",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+    ],
+    "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "target_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "baseline-10": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order",
+        "outcome": "passed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+    ],
+    "elapsed_seconds": 0.3835,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-44t11iqt/src/pelicanbench/human_study.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-44t11iqt/src/pelicanbench/human_study.py",
+    "log_sha256": "7326912e5dbf64a557a0bd7448f97cef77383b692337b2ab005416ecc51bdbb6",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+    ],
+    "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "target_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "baseline-11": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order",
+        "outcome": "passed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+    ],
+    "elapsed_seconds": 0.3553,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-lkmqnmw8/src/pelicanbench/human_study.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-lkmqnmw8/src/pelicanbench/human_study.py",
+    "log_sha256": "360c85785abed6f167c0a067d62029b2d602cf199cce92756850aee112a8881c",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+    ],
+    "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "target_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "baseline-12": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_session_locked_response_and_export_retain_receipt",
+        "outcome": "passed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_locked_response_and_export_retain_receipt"
+    ],
+    "elapsed_seconds": 0.3591,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-71zork0o/src/pelicanbench/human_study.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-71zork0o/src/pelicanbench/human_study.py",
+    "log_sha256": "d5ae4aef6bd532c40b9b051ea3a219a9ce941fee3d545eeb1c4fa87f73616eb8",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_locked_response_and_export_retain_receipt"
+    ],
+    "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "target_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "baseline-13": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_session_locked_response_and_export_retain_receipt",
+        "outcome": "passed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_locked_response_and_export_retain_receipt"
+    ],
+    "elapsed_seconds": 0.4886,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-8bpd7yow/src/pelicanbench/human_study.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-8bpd7yow/src/pelicanbench/human_study.py",
+    "log_sha256": "7273cd27ffb8be20a6ad818352b777b1364dece8d0e7d825a00c621435f99a08",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_locked_response_and_export_retain_receipt"
+    ],
+    "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "target_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "baseline-14": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_response_validation_property_and_export_preserve_invalidity",
+        "outcome": "passed",
+        "target_calls": 4
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_response_validation_property_and_export_preserve_invalidity"
+    ],
+    "elapsed_seconds": 0.3672,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-whpm8_ox/src/pelicanbench/human_study.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-whpm8_ox/src/pelicanbench/human_study.py",
+    "log_sha256": "1ec47a7ee3798473a5b6a142b466a86b7a3adaeb030b1bb2881403215685b063",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_response_validation_property_and_export_preserve_invalidity"
+    ],
+    "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "target_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "baseline-15": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_response_validation_property_and_export_preserve_invalidity",
+        "outcome": "passed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_response_validation_property_and_export_preserve_invalidity"
+    ],
+    "elapsed_seconds": 0.3017,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-vp_ldv41/src/pelicanbench/human_study.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-vp_ldv41/src/pelicanbench/human_study.py",
+    "log_sha256": "1d1166a95f11a619626b5ddb76b531b6097848872fd21e43be78271b7da780d7",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_response_validation_property_and_export_preserve_invalidity"
+    ],
+    "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "target_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "baseline-16": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts",
+        "outcome": "passed",
+        "target_calls": 4
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts"
+    ],
+    "elapsed_seconds": 0.3333,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-yd6f67n4/src/pelicanbench/qualification.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-yd6f67n4/src/pelicanbench/qualification.py",
+    "log_sha256": "6e78dcb755f1950b403429d173f8a9f0694ae521afa07ab0f641256e042936a3",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts"
+    ],
+    "source_sha256": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+    "target_sha256": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "baseline-17": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_judge_outcome_requires_booleans_and_bounded_numeric_agreement",
+        "outcome": "passed",
+        "target_calls": 6
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_judge_outcome_requires_booleans_and_bounded_numeric_agreement"
+    ],
+    "elapsed_seconds": 0.402,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-qmd4urls/src/pelicanbench/qualification.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-qmd4urls/src/pelicanbench/qualification.py",
+    "log_sha256": "9b1e7326e0a36b9eae0d30c2c5fb7c91498b5cb708223fac7e0b1dd3b9c5d3a6",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_judge_outcome_requires_booleans_and_bounded_numeric_agreement"
+    ],
+    "source_sha256": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+    "target_sha256": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "baseline-18": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_simon_policy_enforces_every_positive_bound",
+        "outcome": "passed",
+        "target_calls": 4
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_simon_policy_enforces_every_positive_bound"
+    ],
+    "elapsed_seconds": 0.3831,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-g3hhfvss/src/pelicanbench/simon_corpus.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-g3hhfvss/src/pelicanbench/simon_corpus.py",
+    "log_sha256": "4c1ae664ad2816b4f6a64998392596f0ca11a61abd06a661fdcb0b4e0d7df414",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_simon_policy_enforces_every_positive_bound"
+    ],
+    "source_sha256": "a2c7a7596b99ad80e5797ae1df24ccd9e57ab7eb199f9136f5e9ca9cbe95d2e6",
+    "target_sha256": "a2c7a7596b99ad80e5797ae1df24ccd9e57ab7eb199f9136f5e9ca9cbe95d2e6",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "canvas-reset-checkpoints": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history",
+        "outcome": "failed",
+        "target_calls": 1
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history"
+    ],
+    "elapsed_seconds": 0.3018,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-zs6067e1/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-zs6067e1/src/pelicanbench/canvas.py",
+    "log_sha256": "dd87aadfe3d337dc189c8f606ba825101afcd7c8849f26db286f4c6091957f73",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history"
+    ],
+    "source_sha256": "6f371165c475de66b57761db6fef033fb05de6a7edbf89f36d2147ddb0c1fefe",
+    "target_sha256": "6f371165c475de66b57761db6fef033fb05de6a7edbf89f36d2147ddb0c1fefe",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "canvas-reset-events": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history",
+        "outcome": "failed",
+        "target_calls": 1
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history"
+    ],
+    "elapsed_seconds": 0.4358,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-v2inxxnd/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-v2inxxnd/src/pelicanbench/canvas.py",
+    "log_sha256": "00c5a083b5fb8e480920d3749ae53361ced78508bcffe1ea622732ddc3d92d75",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history"
+    ],
+    "source_sha256": "a6dca18b4113c56ad5b67f9167904b99ecbc36831ac2adef68fd3c160c7e33e2",
+    "target_sha256": "a6dca18b4113c56ad5b67f9167904b99ecbc36831ac2adef68fd3c160c7e33e2",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "canvas-reset-history": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history",
+        "outcome": "failed",
+        "target_calls": 1
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history"
+    ],
+    "elapsed_seconds": 0.2828,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-wdvbplgn/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-wdvbplgn/src/pelicanbench/canvas.py",
+    "log_sha256": "b296ad8780dc74790338b7489341e99e4394d2f80bb80db24cd3dcaff8eaf98b",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history"
+    ],
+    "source_sha256": "e5308ec778feefa650c8b9dc27184c03798178f2e87442d150087183b8be4f37",
+    "target_sha256": "e5308ec778feefa650c8b9dc27184c03798178f2e87442d150087183b8be4f37",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "canvas-restore-detachment": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_restore_detaches_checkpoint_and_preserves_undo",
+        "outcome": "failed",
+        "target_calls": 1
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_restore_detaches_checkpoint_and_preserves_undo"
+    ],
+    "elapsed_seconds": 0.3516,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-8ufqdmef/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-8ufqdmef/src/pelicanbench/canvas.py",
+    "log_sha256": "6c624542c6b2fa10e136f252e70c362c0376d63b8257674447ab32829b3ca8f0",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_restore_detaches_checkpoint_and_preserves_undo"
+    ],
+    "source_sha256": "f347dc801181776cf51bdc816a300fee1874ef835a8903072170418af24907a9",
+    "target_sha256": "f347dc801181776cf51bdc816a300fee1874ef835a8903072170418af24907a9",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "canvas-restore-history": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_restore_detaches_checkpoint_and_preserves_undo",
+        "outcome": "failed",
+        "target_calls": 1
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_restore_detaches_checkpoint_and_preserves_undo"
+    ],
+    "elapsed_seconds": 0.333,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-n6u3yw24/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-n6u3yw24/src/pelicanbench/canvas.py",
+    "log_sha256": "37c962e77eb265747d9de171197504a21b1f84a50bd69a3eca6d4698688f1640",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_restore_detaches_checkpoint_and_preserves_undo"
+    ],
+    "source_sha256": "41962066dd98fd62443bc167fd29a6e4f612804971723cf8100f48f5e96c9ac0",
+    "target_sha256": "41962066dd98fd62443bc167fd29a6e4f612804971723cf8100f48f5e96c9ac0",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "canvas-sanitizer-data": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme",
+        "outcome": "failed",
+        "target_calls": 3
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme"
+    ],
+    "elapsed_seconds": 0.3015,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-le9uh3wy/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-le9uh3wy/src/pelicanbench/canvas.py",
+    "log_sha256": "1fca658b884d4e6ade22ca7072eb2585186c4152d8c90b84f7f7557603a23a1e",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme"
+    ],
+    "source_sha256": "1a44f78c1ba40e11cb9584894a6b860723158c61bc088defd78d7b6eac25b8b5",
+    "target_sha256": "1a44f78c1ba40e11cb9584894a6b860723158c61bc088defd78d7b6eac25b8b5",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "canvas-sanitizer-javascript": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme",
+        "outcome": "failed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme"
+    ],
+    "elapsed_seconds": 0.3516,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-4hiefrzr/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-4hiefrzr/src/pelicanbench/canvas.py",
+    "log_sha256": "a2fa28d420b9591695115e3ccc0ab28fda0d6bf50d7c2ed519129c5a67c852ff",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme"
+    ],
+    "source_sha256": "622fb0b5b10d36e342bd7b2cd708a0267475f570e4ea73090542e2f7a78deee0",
+    "target_sha256": "622fb0b5b10d36e342bd7b2cd708a0267475f570e4ea73090542e2f7a78deee0",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "canvas-sanitizer-url": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme",
+        "outcome": "failed",
+        "target_calls": 1
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme"
+    ],
+    "elapsed_seconds": 0.4018,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-yc98qj52/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-yc98qj52/src/pelicanbench/canvas.py",
+    "log_sha256": "8c4b8088567ba7eea0e6f700e795c88ac9b24f51cc9a6617a3c9bff8be20cde3",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme"
+    ],
+    "source_sha256": "294f3257099935ea4e4a6fb76b6e7e6097a668b5010f75799fb5b9de402302ff",
+    "target_sha256": "294f3257099935ea4e4a6fb76b6e7e6097a668b5010f75799fb5b9de402302ff",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "canvas-state-detachment": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_state_returns_detached_values_and_observed_steps",
+        "outcome": "failed",
+        "target_calls": 3
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_state_returns_detached_values_and_observed_steps"
+    ],
+    "elapsed_seconds": 0.2668,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-f4xo8vkb/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-f4xo8vkb/src/pelicanbench/canvas.py",
+    "log_sha256": "8e40e683255db32ba8944c7967bc3023c35da57e2d626a660c1ec09ef1b011a5",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_state_returns_detached_values_and_observed_steps"
+    ],
+    "source_sha256": "5553153fce9b4475538d7e6593798088a00421f059f47c2ac21df8bac1cb19b2",
+    "target_sha256": "5553153fce9b4475538d7e6593798088a00421f059f47c2ac21df8bac1cb19b2",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "canvas-state-step-count": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_state_returns_detached_values_and_observed_steps",
+        "outcome": "failed",
+        "target_calls": 3
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_state_returns_detached_values_and_observed_steps"
+    ],
+    "elapsed_seconds": 0.3518,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-kaopr3st/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-kaopr3st/src/pelicanbench/canvas.py",
+    "log_sha256": "814f417703c01c0f46fde0975270fa3254bd9e0032923a972653ed02fd8f8e59",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_state_returns_detached_values_and_observed_steps"
+    ],
+    "source_sha256": "d4ab07adf340134a0fb547d156c2f02ca97ca1afc0c04156533f016ccd2c6cde",
+    "target_sha256": "d4ab07adf340134a0fb547d156c2f02ca97ca1afc0c04156533f016ccd2c6cde",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "canvas-step-capacity": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_capacity_failure_preserves_state_and_undo_history",
+        "outcome": "failed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_capacity_failure_preserves_state_and_undo_history"
+    ],
+    "elapsed_seconds": 0.3014,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-_6ko7d50/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-_6ko7d50/src/pelicanbench/canvas.py",
+    "log_sha256": "25591879f901aed57a1a3081bfeba784e66245d5e1dedd2f32540e08d0c37642",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_capacity_failure_preserves_state_and_undo_history"
+    ],
+    "source_sha256": "20b3a7cf3150a05fd7491a87d8c335e5af51b37e30fd04c896beb0a458523e79",
+    "target_sha256": "20b3a7cf3150a05fd7491a87d8c335e5af51b37e30fd04c896beb0a458523e79",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "canvas-svg-quote-escape": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_canvas_svg_escapes_attribute_content_without_new_attributes",
+        "outcome": "failed",
+        "target_calls": 1
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_svg_escapes_attribute_content_without_new_attributes"
+    ],
+    "elapsed_seconds": 0.2827,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-5rphlczg/src/pelicanbench/canvas.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-5rphlczg/src/pelicanbench/canvas.py",
+    "log_sha256": "ce94ef7b8e8ac134c23bc6b944d6f296133fd1abc54cc8763eebcd94057c1763",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_canvas_svg_escapes_attribute_content_without_new_attributes"
+    ],
+    "source_sha256": "b5bf02b5092e73111bff69b9b775286befa1e92c38808d3561051dd78c4012ad",
+    "target_sha256": "b5bf02b5092e73111bff69b9b775286befa1e92c38808d3561051dd78c4012ad",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "judge-outcome-agreement": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_judge_outcome_requires_booleans_and_bounded_numeric_agreement",
+        "outcome": "failed",
+        "target_calls": 5
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_judge_outcome_requires_booleans_and_bounded_numeric_agreement"
+    ],
+    "elapsed_seconds": 0.4093,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-0rj0_fbj/src/pelicanbench/qualification.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-0rj0_fbj/src/pelicanbench/qualification.py",
+    "log_sha256": "8763cee586346282af3604952536a43b99db51d8f55d29376b3ce025fdae69fd",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_judge_outcome_requires_booleans_and_bounded_numeric_agreement"
+    ],
+    "source_sha256": "d064bb5a878cc3ca142a1d60798470a663f3b63f3386c471634d942e1a6f3923",
+    "target_sha256": "d064bb5a878cc3ca142a1d60798470a663f3b63f3386c471634d942e1a6f3923",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "judge-outcome-booleans": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_judge_outcome_requires_booleans_and_bounded_numeric_agreement",
+        "outcome": "failed",
+        "target_calls": 4
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_judge_outcome_requires_booleans_and_bounded_numeric_agreement"
+    ],
+    "elapsed_seconds": 0.4841,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-gmmtzuq5/src/pelicanbench/qualification.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-gmmtzuq5/src/pelicanbench/qualification.py",
+    "log_sha256": "eb10f6af5bb88759e670dcd33e8b73a3c06f3219bf4b0739f8479e6a1271a3e3",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_judge_outcome_requires_booleans_and_bounded_numeric_agreement"
+    ],
+    "source_sha256": "12c51d79fffa4809de6043bbb58625d6c4a99825ba40249a6303efb7e18200c9",
+    "target_sha256": "12c51d79fffa4809de6043bbb58625d6c4a99825ba40249a6303efb7e18200c9",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "model-outcome-attempts": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts",
+        "outcome": "failed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts"
+    ],
+    "elapsed_seconds": 0.2868,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-we50bfxp/src/pelicanbench/qualification.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-we50bfxp/src/pelicanbench/qualification.py",
+    "log_sha256": "2a53f81d028d37af02507e4069139e260ab12570a982f46478de721f8499653b",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts"
+    ],
+    "source_sha256": "7be7255476dd61727e98a65c30e29be6554670ca96384374443becfad0575461",
+    "target_sha256": "7be7255476dd61727e98a65c30e29be6554670ca96384374443becfad0575461",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "model-outcome-first-attempt": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts",
+        "outcome": "failed",
+        "target_calls": 3
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts"
+    ],
+    "elapsed_seconds": 0.3522,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-po025j17/src/pelicanbench/qualification.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-po025j17/src/pelicanbench/qualification.py",
+    "log_sha256": "20261efbe6d8a987102c62b54c88c6dc191a57f7fa5beb209ca658a8c30b847b",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts"
+    ],
+    "source_sha256": "311278664bc3760c20b69ef20040d5a931068d3c01075538f63498033e66138d",
+    "target_sha256": "311278664bc3760c20b69ef20040d5a931068d3c01075538f63498033e66138d",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "model-outcome-secure-render": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts",
+        "outcome": "failed",
+        "target_calls": 4
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts"
+    ],
+    "elapsed_seconds": 0.4593,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-vfwp45bz/src/pelicanbench/qualification.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-vfwp45bz/src/pelicanbench/qualification.py",
+    "log_sha256": "e2631ad64c68e6168dfa4deeb67f101b39d09e57661fb6e6a56f860041b53ee3",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts"
+    ],
+    "source_sha256": "7058db2bdbdff73265febc4ff5ba3a3f889264ce4937284c9cee1b5bc385578a",
+    "target_sha256": "7058db2bdbdff73265febc4ff5ba3a3f889264ce4937284c9cee1b5bc385578a",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "range-native-01": {
+    "calls": [
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+        "outcome": "failed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+        "outcome": "failed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+        "outcome": "failed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 2
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 2
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/unit/test_scoring_range.py"
+    ],
+    "elapsed_seconds": 0.5698,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-47nw_pvq/src/pelicanbench/scoring.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-47nw_pvq/src/pelicanbench/scoring.py",
+    "log_sha256": "8307dbec6daf53eba112e5415ac8865e3e76d4bf00f058586101cf3821ea782d",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]"
+    ],
+    "source_sha256": "76b88a42ae3c8b27c827723c3da068556a9bdbb729717f3320e84d8fec4c1887",
+    "target_sha256": "76b88a42ae3c8b27c827723c3da068556a9bdbb729717f3320e84d8fec4c1887",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "range-native-02": {
+    "calls": [
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 2
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 2
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/unit/test_scoring_range.py"
+    ],
+    "elapsed_seconds": 0.5527,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-4nj5zy8x/src/pelicanbench/scoring.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-4nj5zy8x/src/pelicanbench/scoring.py",
+    "log_sha256": "7b4c7bd43c3440b1726629f0cd1058eb2e28f947d396c499a19791ad7e7007fd",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]"
+    ],
+    "source_sha256": "d6172f0928586a3006e804d3fb68832cc7f43a62c8cf604891d50c1ce90a8142",
+    "target_sha256": "d6172f0928586a3006e804d3fb68832cc7f43a62c8cf604891d50c1ce90a8142",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "range-native-03": {
+    "calls": [
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 2
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 2
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/unit/test_scoring_range.py"
+    ],
+    "elapsed_seconds": 0.5841,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-pz1u_7tv/src/pelicanbench/scoring.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-pz1u_7tv/src/pelicanbench/scoring.py",
+    "log_sha256": "e5cf607f30d6ae853db1269626a9360083727759ba5fb8722bcc3823107b6de1",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]"
+    ],
+    "source_sha256": "42ec704734b22a8a5f1453bbd80f9b7cf69b74f34fb9838fc782577f68929d23",
+    "target_sha256": "42ec704734b22a8a5f1453bbd80f9b7cf69b74f34fb9838fc782577f68929d23",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "range-native-04": {
+    "calls": [
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+        "outcome": "failed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 2
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 2
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/unit/test_scoring_range.py"
+    ],
+    "elapsed_seconds": 0.687,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-a2pirkfs/src/pelicanbench/scoring.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-a2pirkfs/src/pelicanbench/scoring.py",
+    "log_sha256": "0833884303e52b7dd8b973f11d2db35f7562378d885943e95a5df2a136d4ecc2",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]"
+    ],
+    "source_sha256": "cc625202aac7eed8ec91342ba957fa7c4ee7b202feb0d9f1fc2eaad1d4b6f81d",
+    "target_sha256": "cc625202aac7eed8ec91342ba957fa7c4ee7b202feb0d9f1fc2eaad1d4b6f81d",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "range-native-06": {
+    "calls": [
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+        "outcome": "failed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+        "outcome": "failed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+        "outcome": "failed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 2
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+        "outcome": "failed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/unit/test_scoring_range.py"
+    ],
+    "elapsed_seconds": 0.7604,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-e4cakfx7/src/pelicanbench/scoring.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-e4cakfx7/src/pelicanbench/scoring.py",
+    "log_sha256": "e05888c1cad2923d1cbfc402eb6521c25078540041990d62f50dc04485a5c466",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]"
+    ],
+    "source_sha256": "d3477a8d0e8250153aeea90d978a9d315a100dce683f7d8b15abe251301606f8",
+    "target_sha256": "d3477a8d0e8250153aeea90d978a9d315a100dce683f7d8b15abe251301606f8",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "range-native-07": {
+    "calls": [
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 2
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 2
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/unit/test_scoring_range.py"
+    ],
+    "elapsed_seconds": 0.5335,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-1tchl57g/src/pelicanbench/scoring.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-1tchl57g/src/pelicanbench/scoring.py",
+    "log_sha256": "95eaae23b7984500fb1051471b43e2c953139d9723308998868f5c758adbfb42",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 0,
+    "returncode": 0,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]"
+    ],
+    "source_sha256": "3ce8832ed6b2b99c7e138c1d7cdceec4c1128fb9365bbb0670ec95326fe09f6b",
+    "target_sha256": "3ce8832ed6b2b99c7e138c1d7cdceec4c1128fb9365bbb0670ec95326fe09f6b",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "range-native-08": {
+    "calls": [
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+        "outcome": "failed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+        "outcome": "failed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+        "outcome": "failed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+        "outcome": "failed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 2
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/unit/test_scoring_range.py"
+    ],
+    "elapsed_seconds": 0.819,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-tch0nohh/src/pelicanbench/scoring.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-tch0nohh/src/pelicanbench/scoring.py",
+    "log_sha256": "2689a8336512de80043a3d4f11b5cba64efed9d7d566118d13797744c4e8ab09",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]"
+    ],
+    "source_sha256": "0a4951e4b00ccd4e3c004eb41f3b7c19c2316844dd7072f22bbe2a27b649318f",
+    "target_sha256": "0a4951e4b00ccd4e3c004eb41f3b7c19c2316844dd7072f22bbe2a27b649318f",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "range-native-09": {
+    "calls": [
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+        "outcome": "failed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+        "outcome": "failed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+        "outcome": "failed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+        "outcome": "passed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+        "outcome": "failed",
+        "target_calls": 1
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+        "outcome": "passed",
+        "target_calls": 2
+      },
+      {
+        "nodeid": "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]",
+        "outcome": "passed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/unit/test_scoring_range.py"
+    ],
+    "elapsed_seconds": 0.7572,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-vedrx1ut/src/pelicanbench/scoring.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-vedrx1ut/src/pelicanbench/scoring.py",
+    "log_sha256": "14dcaf657f5860102c5aba0333e98ad27c42b8e64cf232f099cf8306e2041d0a",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[-2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[1.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[2.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[3.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[5.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[6.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[10.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[12.0-0.75]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[14.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[16.0-0.25]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[18.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_piecewise_contract[20.0-0.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[4.0-0.5]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[8.0-1.0]",
+      "tests/unit/test_scoring_range.py::test_range_score_preserves_response_under_translation_and_scale[14.0-0.5]"
+    ],
+    "source_sha256": "6910e7b4582254ae5c8ac4f057ef42e4760366345e72d0d0fa8c2020f1a8e01f",
+    "target_sha256": "6910e7b4582254ae5c8ac4f057ef42e4760366345e72d0d0fa8c2020f1a8e01f",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "response-validation-export": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_response_validation_property_and_export_preserve_invalidity",
+        "outcome": "failed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_response_validation_property_and_export_preserve_invalidity"
+    ],
+    "elapsed_seconds": 0.4056,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-1zqs31lu/src/pelicanbench/human_study.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-1zqs31lu/src/pelicanbench/human_study.py",
+    "log_sha256": "16776f51a3ea69df269ed4a90b8bd9bfce9c16d7b220ed589cd753adaa1f9f37",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_response_validation_property_and_export_preserve_invalidity"
+    ],
+    "source_sha256": "72ab5f184de514072d049ad63dcb9a4258c08311de4f20577ea90f72888037fa",
+    "target_sha256": "72ab5f184de514072d049ad63dcb9a4258c08311de4f20577ea90f72888037fa",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "response-validation-property": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_response_validation_property_and_export_preserve_invalidity",
+        "outcome": "failed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_response_validation_property_and_export_preserve_invalidity"
+    ],
+    "elapsed_seconds": 0.309,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-jl1rqw6r/src/pelicanbench/human_study.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-jl1rqw6r/src/pelicanbench/human_study.py",
+    "log_sha256": "c08f34481c66dbc8f81c77539cb2d3b528f7063799da5954b09664b459011746",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_response_validation_property_and_export_preserve_invalidity"
+    ],
+    "source_sha256": "8d4ac561eacc7ae2d646ce34d1836a06ba17679b9fdc133de96d9a8ed1019f38",
+    "target_sha256": "8d4ac561eacc7ae2d646ce34d1836a06ba17679b9fdc133de96d9a8ed1019f38",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "session-completed-stages": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order",
+        "outcome": "failed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+    ],
+    "elapsed_seconds": 0.3518,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-2uf62if9/src/pelicanbench/human_study.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-2uf62if9/src/pelicanbench/human_study.py",
+    "log_sha256": "072245ee6760d94cdd6277624c33c109b7efc4495d6410b7957083aa8db2a657",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+    ],
+    "source_sha256": "a18438ae9b1084f0bf0d7eb8d279261386f031d57c9597b4423d0a01b557fbc6",
+    "target_sha256": "a18438ae9b1084f0bf0d7eb8d279261386f031d57c9597b4423d0a01b557fbc6",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "session-export-responses": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_session_locked_response_and_export_retain_receipt",
+        "outcome": "failed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_locked_response_and_export_retain_receipt"
+    ],
+    "elapsed_seconds": 0.5843,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-zk_zczl5/src/pelicanbench/human_study.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-zk_zczl5/src/pelicanbench/human_study.py",
+    "log_sha256": "26ccd288ab4689fad30caf518de18ca36677a89039b8eed330924cfca0993707",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_locked_response_and_export_retain_receipt"
+    ],
+    "source_sha256": "82da64d7fe602a20138f58f4a6d0ebd23d29532b2f9212455307955c3363a94e",
+    "target_sha256": "82da64d7fe602a20138f58f4a6d0ebd23d29532b2f9212455307955c3363a94e",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "session-next-stage": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order",
+        "outcome": "failed",
+        "target_calls": 1
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+    ],
+    "elapsed_seconds": 0.3518,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-_y5ocypc/src/pelicanbench/human_study.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-_y5ocypc/src/pelicanbench/human_study.py",
+    "log_sha256": "952ef9a3eae8984196337bb48a0a4b4d3cd7cb24096dfbc991005eabdfdab11f",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+    ],
+    "source_sha256": "3ef3c745bea06b4b209a354ff158b63286b29b33ebadeb1354e095b5ed761155",
+    "target_sha256": "3ef3c745bea06b4b209a354ff158b63286b29b33ebadeb1354e095b5ed761155",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "session-prompt-disclosure": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order",
+        "outcome": "failed",
+        "target_calls": 1
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+    ],
+    "elapsed_seconds": 0.506,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-z8f81iss/src/pelicanbench/human_study.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-z8f81iss/src/pelicanbench/human_study.py",
+    "log_sha256": "f970013de0bfc0f111623de09335337778e6ddbdf9058e49344dd760c0da5583",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+    ],
+    "source_sha256": "049a0855e7b5c81aa88b943722e1f1ed611754b173e278e5f40525b30a6b95d4",
+    "target_sha256": "049a0855e7b5c81aa88b943722e1f1ed611754b173e278e5f40525b30a6b95d4",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "session-submit-lock": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_session_locked_response_and_export_retain_receipt",
+        "outcome": "failed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_locked_response_and_export_retain_receipt"
+    ],
+    "elapsed_seconds": 0.4173,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-0c6tijbh/src/pelicanbench/human_study.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-0c6tijbh/src/pelicanbench/human_study.py",
+    "log_sha256": "de25e390d47c4f40956d3675ecd2c6b056da072ab083effc144a54162890a798",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_locked_response_and_export_retain_receipt"
+    ],
+    "source_sha256": "80432908ce3a6a35f45941c480dbab214f4055bd6951cf52034b5084858c98e2",
+    "target_sha256": "80432908ce3a6a35f45941c480dbab214f4055bd6951cf52034b5084858c98e2",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "session-submit-order": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order",
+        "outcome": "failed",
+        "target_calls": 1
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+    ],
+    "elapsed_seconds": 0.3832,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-um0b3kir/src/pelicanbench/human_study.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-um0b3kir/src/pelicanbench/human_study.py",
+    "log_sha256": "b25501118c5a86be58f69034bf6c24d4173c9c7c3f739d2d82b99d7c88f02f5f",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+    ],
+    "source_sha256": "2f97fd8257c4277b74106d7d775839521df10089d688b9e5155576200c155a6f",
+    "target_sha256": "2f97fd8257c4277b74106d7d775839521df10089d688b9e5155576200c155a6f",
+    "target_sha256_verified": true,
+    "timed_out": false
+  },
+  "simon-policy-positive-bounds": {
+    "calls": [
+      {
+        "nodeid": "tests/mutation/test_decorated_method_behaviors.py::test_simon_policy_enforces_every_positive_bound",
+        "outcome": "failed",
+        "target_calls": 2
+      }
+    ],
+    "collection_errors": [],
+    "command": [
+      "/home/agent/pelican-alltracks-venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "-c",
+      "pytest.ini",
+      "-p",
+      "source_mutation_witness",
+      "-p",
+      "no:cacheprovider",
+      "tests/mutation/test_decorated_method_behaviors.py::test_simon_policy_enforces_every_positive_bound"
+    ],
+    "elapsed_seconds": 0.3335,
+    "expected_path": "/home/agent/t17-source-workspaces/pb-source-mutation-n7m0jay5/src/pelicanbench/simon_corpus.py",
+    "import_verified": true,
+    "imported_path": "/home/agent/t17-source-workspaces/pb-source-mutation-n7m0jay5/src/pelicanbench/simon_corpus.py",
+    "log_sha256": "e614c1365025617c403121b516beb5f02a4884b01cb40567d6f911b831ef6576",
+    "non_call_failures": [],
+    "output_limit_exceeded": false,
+    "pytest_exitstatus": 1,
+    "returncode": 1,
+    "schema_version": "1.0.0",
+    "selected_tests": [
+      "tests/mutation/test_decorated_method_behaviors.py::test_simon_policy_enforces_every_positive_bound"
+    ],
+    "source_sha256": "97d874b41d00662d2958c4b1ab0ac7a3710885bfc7ebaf33995a84c5fff93f0c",
+    "target_sha256": "97d874b41d00662d2958c4b1ab0ac7a3710885bfc7ebaf33995a84c5fff93f0c",
+    "target_sha256_verified": true,
+    "timed_out": false
+  }
+}

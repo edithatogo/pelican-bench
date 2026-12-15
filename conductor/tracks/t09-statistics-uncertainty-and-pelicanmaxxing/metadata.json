@@ -1,5 +1,5 @@
 {
-  "blocker": "The segregated crossed Gaussian candidate is implemented and fixture-reviewed, but its 320 seeded verification draws retain three rejected fits and undercoverage for several contrasts. Its conditional intervals are not qualified; the 1024-row dense bound cannot fit the complete planned judge allocation. A prospective final-estimator decision, reviewed refit-bootstrap/REML comparison, full-scale qualification, empirical data and independent statistical reproduction remain outstanding.",
+  "blocker": "The original dense candidate and negative simulations remain unchanged. A segregated grouped-precision REML candidate now passes seven independent statsmodels comparisons and the 3,456-row/1,152-artifact scale case with 199/199 variance-refitting bootstrap draws. Its predeclared 140-draw coverage diagnostic still fails, including 17/20 coverage for some coefficients. Final prospective outcome links/allocation, finite-sample interval and power qualification, actual multi-model/human data and independent human statistical reproduction remain outstanding.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/statistics.py",
@@ -17,7 +17,16 @@
     "scripts/verify_crossed_candidate.py",
     "tests/unit/test_crossed_candidate.py",
     "docs/t09-crossed-estimator-candidate.md",
-    "benchmark/evidence/advisory/t09/crossed-candidate-verification.json"
+    "benchmark/evidence/advisory/t09/crossed-candidate-verification.json",
+    "src/pelicanbench/crossed_scalable.py",
+    "src/pelicanbench/crossed_reml.py",
+    "scripts/verify_crossed_scalable.py",
+    "scripts/verify_crossed_reml.py",
+    "benchmark/qualification/t09-crossed-scalable-plan.json",
+    "benchmark/qualification/t09-crossed-reml-plan.json",
+    "docs/t09-crossed-scalable-candidate.md",
+    "benchmark/evidence/advisory/t09/crossed-reml-reviewed-summary.json",
+    "benchmark/evidence/advisory/t09/crossed-reml-independent-review-final.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",

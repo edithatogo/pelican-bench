@@ -1,0 +1,1741 @@
+{
+  "schema_version": "0.1.0",
+  "condition_id": "penpot-app",
+  "evidence_level": "E2",
+  "evidence_kind": "actual-native-reference-fixture",
+  "application_qualified": true,
+  "model_calls": 0,
+  "independent_reproduction": false,
+  "production_qualified": false,
+  "scientific_acceptance": false,
+  "runtime": {
+    "schema_version": "0.1.0",
+    "condition_id": "penpot-app",
+    "application_version": "2.20.0",
+    "upstream_commit": "4651a5962ffe83925d775d1b80af4e702e9fab81",
+    "upstream_url": "https://github.com/penpot/penpot/tree/4651a5962ffe83925d775d1b80af4e702e9fab81",
+    "image_platform": "linux/amd64",
+    "image_digests_observed_date": "2026-12-15",
+    "image_digest_source": "Docker Hub registry v2 manifests (authenticated public pull, no image layers downloaded)",
+    "images": {
+      "penpot-frontend": "penpotapp/frontend@sha256:5b4669098f62e3d4dffc1fb692322bb3a2e9ba2c9c8f314ae093e45841e2306e",
+      "penpot-backend": "penpotapp/backend@sha256:0a851b670861bc58386c352bfa3b951af3b55842510951cb44a2c8019f7e5291",
+      "penpot-mcp": "penpotapp/mcp@sha256:b47fb79fb8db9c2a15a4be6325a758f9d0c0ea6683967c73229266ba37b75f55",
+      "penpot-exporter": "penpotapp/exporter@sha256:0f9594701fbdf085a1c143baf3660ff0c17db864201b4c2a7657651a29a5fe75",
+      "penpot-postgres": "postgres@sha256:868b5ee219026c0f34c99d696d4494ccb3705cf1a18bed1e0b9de64d9c011ccd",
+      "penpot-valkey": "valkey/valkey@sha256:d7fbb828d41b0d6859be1f33d53f65b5f7c3f07a4052e6b83b3b3664d2f147cd"
+    },
+    "platform_manifest_digests": {
+      "penpot-frontend": "sha256:a8dbddd09a181eaa0c65e3f644d414c266c06174afd43567759a2076b9c6e5d2",
+      "penpot-backend": "sha256:a2d70713267e46a8d196b2993ef94d194335ef3eb9c81266640a0142a3defaa9",
+      "penpot-mcp": "sha256:1617ea99f7686fb0a4806e03085a132aba01cbba60fceb4dae4eb3772fcf1677",
+      "penpot-exporter": "sha256:7a7374a251c9401371aa720c28ab5e150a94ad0a00201eeda53b012864459af2",
+      "penpot-postgres": "sha256:b14fdb40f71c4ccdaf0f01afb3207f1f7e50fe281ad7480fe24e9974632bd892",
+      "penpot-valkey": "sha256:714a930c76d0122f7233ef9a8a86341156e08db5cbeecb3ba8ca745d4e41d7cf"
+    },
+    "mcp_protocol_version": "2026-07-28",
+    "playwright_version": "1.66.0",
+    "playwright_lock": "web/scene-renderer/package-lock.json",
+    "scenario_ids": [
+      "beach-footpath",
+      "velodrome",
+      "enduro-world-championships",
+      "belgian-cobbled-classic"
+    ],
+    "model_calls": 0,
+    "maximum_mcp_calls": 160,
+    "maximum_response_bytes": 16777216,
+    "maximum_artifact_bytes": 16777216,
+    "maximum_total_artifact_bytes": 134217728,
+    "maximum_trajectory_seconds": 1200,
+    "qualification_scope": "Trusted static native reference fixtures only; no model, human, semantic validity, animation, independent replay, or production qualification."
+  },
+  "scenarios": [
+    {
+      "scenario_id": "beach-footpath",
+      "attempt_id": "native-beach-footpath",
+      "artifact_prefix": "context-1",
+      "status": "passed",
+      "passed": true,
+      "file_id": "63650a86-4d0b-80e7-8009-19a9d608feba",
+      "native_shape_count": 18,
+      "checks": [
+        "native-create",
+        "native-inspect",
+        "group",
+        "transform",
+        "undo-transform",
+        "undo-group",
+        "colour-edit-preservation",
+        "native-export-before-after",
+        "png-svg-export",
+        "undo-redo-colour",
+        "stale-reference-failure",
+        "undo-deletion",
+        "duplicate-refusal",
+        "closed-tab-failure",
+        "reconnect-save-reload"
+      ]
+    },
+    {
+      "scenario_id": "velodrome",
+      "attempt_id": "native-velodrome",
+      "artifact_prefix": "context-2",
+      "status": "passed",
+      "passed": true,
+      "file_id": "63650a86-4d0b-80e7-8009-19a9f6f747f0",
+      "native_shape_count": 18,
+      "checks": [
+        "native-create",
+        "native-inspect",
+        "group",
+        "transform",
+        "undo-transform",
+        "undo-group",
+        "colour-edit-preservation",
+        "native-export-before-after",
+        "png-svg-export",
+        "undo-redo-colour",
+        "stale-reference-failure",
+        "undo-deletion",
+        "duplicate-refusal",
+        "closed-tab-failure",
+        "reconnect-save-reload"
+      ]
+    },
+    {
+      "scenario_id": "enduro-world-championships",
+      "attempt_id": "native-enduro-world-championships",
+      "artifact_prefix": "context-3",
+      "status": "passed",
+      "passed": true,
+      "file_id": "63650a86-4d0b-80e7-8009-19aa0ecee434",
+      "native_shape_count": 27,
+      "checks": [
+        "native-create",
+        "native-inspect",
+        "group",
+        "transform",
+        "undo-transform",
+        "undo-group",
+        "colour-edit-preservation",
+        "native-export-before-after",
+        "png-svg-export",
+        "undo-redo-colour",
+        "stale-reference-failure",
+        "undo-deletion",
+        "duplicate-refusal",
+        "closed-tab-failure",
+        "reconnect-save-reload"
+      ]
+    },
+    {
+      "scenario_id": "belgian-cobbled-classic",
+      "attempt_id": "native-belgian-cobbled-classic",
+      "artifact_prefix": "context-4",
+      "status": "passed",
+      "passed": true,
+      "file_id": "63650a86-4d0b-80e7-8009-19aa2bb57845",
+      "native_shape_count": 124,
+      "checks": [
+        "native-create",
+        "native-inspect",
+        "group",
+        "transform",
+        "undo-transform",
+        "undo-group",
+        "colour-edit-preservation",
+        "native-export-before-after",
+        "png-svg-export",
+        "undo-redo-colour",
+        "stale-reference-failure",
+        "undo-deletion",
+        "duplicate-refusal",
+        "closed-tab-failure",
+        "reconnect-save-reload"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "label": "context-1-initial-native-project",
+      "passed": true,
+      "control": "official-visible-file-download"
+    },
+    {
+      "label": "context-1-undo-transform",
+      "passed": true,
+      "control": "native Control+z"
+    },
+    {
+      "label": "context-1-undo-group",
+      "passed": true,
+      "control": "native Control+z"
+    },
+    {
+      "label": "context-1-final-native-project",
+      "passed": true,
+      "control": "official-visible-file-download"
+    },
+    {
+      "label": "context-1-undo-colour",
+      "passed": true,
+      "control": "native Control+z"
+    },
+    {
+      "label": "context-1-stale-reference",
+      "passed": true,
+      "expected_failure": "AssertionError [ERR_ASSERTION]: Tool execution failed: PluginTaskError: Error handling task: Checkpoint shape is missing: 168225ad-0289-80f2-8009-19a9da557366"
+    },
+    {
+      "label": "context-1-undo-deletion",
+      "passed": true,
+      "control": "native Control+z"
+    },
+    {
+      "label": "context-1-duplicate-attempt",
+      "passed": true,
+      "expected_failure": "AssertionError [ERR_ASSERTION]: Tool execution failed: PluginTaskError: Error handling task: Attempt already exists; inspect it or use a new attempt ID"
+    },
+    {
+      "label": "context-1-closed-tab",
+      "passed": true,
+      "expected_failure": "AssertionError [ERR_ASSERTION]: Tool execution failed: Error: No Penpot sessions are connected. Please connect the Penpot MCP plugin and retry."
+    },
+    {
+      "label": "context-2-initial-native-project",
+      "passed": true,
+      "control": "official-visible-file-download"
+    },
+    {
+      "label": "context-2-undo-transform",
+      "passed": true,
+      "control": "native Control+z"
+    },
+    {
+      "label": "context-2-undo-group",
+      "passed": true,
+      "control": "native Control+z"
+    },
+    {
+      "label": "context-2-final-native-project",
+      "passed": true,
+      "control": "official-visible-file-download"
+    },
+    {
+      "label": "context-2-undo-colour",
+      "passed": true,
+      "control": "native Control+z"
+    },
+    {
+      "label": "context-2-stale-reference",
+      "passed": true,
+      "expected_failure": "AssertionError [ERR_ASSERTION]: Tool execution failed: PluginTaskError: Error handling task: Checkpoint shape is missing: cfb539bd-376c-8042-8009-19a9f788e049"
+    },
+    {
+      "label": "context-2-undo-deletion",
+      "passed": true,
+      "control": "native Control+z"
+    },
+    {
+      "label": "context-2-duplicate-attempt",
+      "passed": true,
+      "expected_failure": "AssertionError [ERR_ASSERTION]: Tool execution failed: PluginTaskError: Error handling task: Attempt already exists; inspect it or use a new attempt ID"
+    },
+    {
+      "label": "context-2-closed-tab",
+      "passed": true,
+      "expected_failure": "AssertionError [ERR_ASSERTION]: Tool execution failed: Error: No Penpot sessions are connected. Please connect the Penpot MCP plugin and retry."
+    },
+    {
+      "label": "context-3-initial-native-project",
+      "passed": true,
+      "control": "official-visible-file-download"
+    },
+    {
+      "label": "context-3-undo-transform",
+      "passed": true,
+      "control": "native Control+z"
+    },
+    {
+      "label": "context-3-undo-group",
+      "passed": true,
+      "control": "native Control+z"
+    },
+    {
+      "label": "context-3-final-native-project",
+      "passed": true,
+      "control": "official-visible-file-download"
+    },
+    {
+      "label": "context-3-undo-colour",
+      "passed": true,
+      "control": "native Control+z"
+    },
+    {
+      "label": "context-3-stale-reference",
+      "passed": true,
+      "expected_failure": "AssertionError [ERR_ASSERTION]: Tool execution failed: PluginTaskError: Error handling task: Checkpoint shape is missing: dff7897e-4b0e-8053-8009-19aa0f7956c6"
+    },
+    {
+      "label": "context-3-undo-deletion",
+      "passed": true,
+      "control": "native Control+z"
+    },
+    {
+      "label": "context-3-duplicate-attempt",
+      "passed": true,
+      "expected_failure": "AssertionError [ERR_ASSERTION]: Tool execution failed: PluginTaskError: Error handling task: Attempt already exists; inspect it or use a new attempt ID"
+    },
+    {
+      "label": "context-3-closed-tab",
+      "passed": true,
+      "expected_failure": "AssertionError [ERR_ASSERTION]: Tool execution failed: Error: No Penpot sessions are connected. Please connect the Penpot MCP plugin and retry."
+    },
+    {
+      "label": "context-4-initial-native-project",
+      "passed": true,
+      "control": "official-visible-file-download"
+    },
+    {
+      "label": "context-4-undo-transform",
+      "passed": true,
+      "control": "native Control+z"
+    },
+    {
+      "label": "context-4-undo-group",
+      "passed": true,
+      "control": "native Control+z"
+    },
+    {
+      "label": "context-4-final-native-project",
+      "passed": true,
+      "control": "official-visible-file-download"
+    },
+    {
+      "label": "context-4-undo-colour",
+      "passed": true,
+      "control": "native Control+z"
+    },
+    {
+      "label": "context-4-stale-reference",
+      "passed": true,
+      "expected_failure": "AssertionError [ERR_ASSERTION]: Tool execution failed: PluginTaskError: Error handling task: Checkpoint shape is missing: 70e5325b-2da2-80b8-8009-19aa2d2338f0"
+    },
+    {
+      "label": "context-4-undo-deletion",
+      "passed": true,
+      "control": "native Control+z"
+    },
+    {
+      "label": "context-4-duplicate-attempt",
+      "passed": true,
+      "expected_failure": "AssertionError [ERR_ASSERTION]: Tool execution failed: PluginTaskError: Error handling task: Attempt already exists; inspect it or use a new attempt ID"
+    },
+    {
+      "label": "context-4-closed-tab",
+      "passed": true,
+      "expected_failure": "AssertionError [ERR_ASSERTION]: Tool execution failed: Error: No Penpot sessions are connected. Please connect the Penpot MCP plugin and retry."
+    }
+  ],
+  "mcp_calls": 89,
+  "expected_tool_failures": 12,
+  "unexpected_failures": [],
+  "observation_method": "official Plugin API state, official exports and actual browser screenshots",
+  "control_method": "official integrated MCP/Plugin API; native browser export, undo and reload",
+  "native_project_export": {
+    "contract_version": "0.2.0",
+    "method": "official-visible-file-download",
+    "format": "binfile-v3",
+    "library_policy": "include-libraries",
+    "maximum_bytes": 16777216,
+    "download_start_timeout_ms": 150000,
+    "download_read_timeout_ms": 150000,
+    "download_cleanup_timeout_ms_per_operation": 5000,
+    "temporary_download_policy": "delete after consumption; cancel and delete on failure",
+    "plugin_File_export_qualified": false,
+    "upstream_failure_run": "49532940765"
+  },
+  "browser": {
+    "version": "160.0.8195.19",
+    "playwright": "1.66.0",
+    "executable_sha256": "eee6647fcd39aee31cbc3e343fc9bf36193baf72d7d984bd6cbf4d131711fcf9"
+  },
+  "bootstrap": {
+    "method": "official create-demo-profile",
+    "real_account": false,
+    "email_sent": false,
+    "requested_profile_lifetime": "1h",
+    "credential_retention": false,
+    "renderer": "svg"
+  },
+  "plugin_assets": [
+    {
+      "path": "/plugins/mcp/",
+      "bytes": 4707,
+      "sha256": "60cdeedc4e4c5a71f11574fa8d30c3f4f4eb5dba34f5d39b61b2bbfc0654db0a"
+    },
+    {
+      "path": "/plugins/mcp/assets/index-Bjc5nHZc.css",
+      "bytes": 22475,
+      "sha256": "3130e14bb43ac418e106e8fa0940e30db85f1fb4a2277b9f51d4c52b2a5f71af"
+    },
+    {
+      "path": "/plugins/mcp/assets/index-CLR3YHSN.js",
+      "bytes": 6931,
+      "sha256": "a21487aa53a211d808d9bd38d7dbd0bd982b958e3c654813b7f7e663c31b571d"
+    },
+    {
+      "path": "/plugins/mcp/plugin.js",
+      "bytes": 14605,
+      "sha256": "f6e85e4b07cefac623e922e5eb66a44a7d7e4ee64626bfda7aa3b5f81cc11681"
+    }
+  ],
+  "browser_errors": [],
+  "source_hashes": {
+    "adapters/penpot/qualification/native.mjs": "662a318aac0048de6fc4bdde8c1cbc55b8253fc004e1615f02f883a757df4ad9",
+    "adapters/penpot/qualification/reference.mjs": "33679fbedf61a4e93aa25c8cb226eda078a910c3de77cbc117a4c1562a176ea6",
+    "adapters/penpot/qualification/runtime.json": "28579822426e6f773267be7dfe4fec77458be3c20cc2c056e04342ec92d93bca",
+    "adapters/penpot/qualification/compose.json": "c3b60a783bed67f2aa561e06e686b9e0afb59042ac66ec828f00b54db997363a",
+    "benchmark/experiments/cycling-context-v1.json": "26e52b118fe04dd06e95817bfbe4f200a55d1ce29c420f7b2d3964ee1d21493d",
+    "web/scene-renderer/package-lock.json": "c48ee29e9aa26ef0c70504c51c9099eaef6f919021361e8f5ec41d6f1318752c"
+  },
+  "artifacts": [
+    {
+      "path": "mcp-001-request.json",
+      "bytes": 479,
+      "sha256": "f06b76e3d7f412e705709ad52963b7bf97f49721921f5c3c6a382ffff440f01b"
+    },
+    {
+      "path": "mcp-001.json",
+      "bytes": 4972,
+      "sha256": "d220d78e9baca865a9c01b77fdb8de12d08833b4507bf13b368e0a6118081b11"
+    },
+    {
+      "path": "tool-definitions.json",
+      "bytes": 5212,
+      "sha256": "d30619966607feb5b28e44a2dc9785123357ecfb8ebbf012cca17e6442ffb79a"
+    },
+    {
+      "path": "mcp-002-request.json",
+      "bytes": 539,
+      "sha256": "21ea007eb2b2c01ff4d91f72322393544ba2858ec77370a0ec93ace2a5891928"
+    },
+    {
+      "path": "mcp-002.json",
+      "bytes": 41066,
+      "sha256": "c7b575743e32deca1458c00745c7b4906d291b87acd8b604d5d395cc7b59c3d2"
+    },
+    {
+      "path": "mcp-003-request.json",
+      "bytes": 594,
+      "sha256": "2758fe47672f2ae667d7565ff2db27f69b96d31d1f93b47e9b1341c043fee342"
+    },
+    {
+      "path": "mcp-003.json",
+      "bytes": 1301,
+      "sha256": "91ada74b21c13882a9fcf24e33de2aed001c085ae1eaca272e7a1719bf85adbb"
+    },
+    {
+      "path": "mcp-004-request.json",
+      "bytes": 593,
+      "sha256": "032c2d010794b4da20fa7d5746bf3be4fc231db3ec4eab75e5b1c56e2268904f"
+    },
+    {
+      "path": "mcp-004.json",
+      "bytes": 1549,
+      "sha256": "8f76bbfb0ff4500d4322dbcead8fb50f7c75bbb20943cba626340eadf710c4f9"
+    },
+    {
+      "path": "mcp-005-request.json",
+      "bytes": 601,
+      "sha256": "48d2fe3b29a1a327c1fc1eadaf42fa81559f5d5c26d638ef379760dd71d88e87"
+    },
+    {
+      "path": "mcp-005.json",
+      "bytes": 1394,
+      "sha256": "4cf85176a6ebc672ac6ce6c229b03178b66b1b93961b4deffbc9a1dcce907f7b"
+    },
+    {
+      "path": "mcp-006-request.json",
+      "bytes": 1019,
+      "sha256": "05f32b2e983fb28c74b3cccdbf87daee7a562ba34c6b70307deef2b52e802281"
+    },
+    {
+      "path": "mcp-006.json",
+      "bytes": 1555,
+      "sha256": "ec213af8f8e05b7d386d6b1113c3e8a5ad7f7abf786279e7c7072700407d89eb"
+    },
+    {
+      "path": "mcp-007-request.json",
+      "bytes": 11386,
+      "sha256": "96e295917ac7d9063fcef449ca2441359e8985cb521edd34b9e2a1ed1ed45729"
+    },
+    {
+      "path": "mcp-007.json",
+      "bytes": 61052,
+      "sha256": "a017f724b7dc6b684e66fea4a0b982da0921b51e5bbb0d4c9ff91b090750947b"
+    },
+    {
+      "path": "context-1-initial.json",
+      "bytes": 37638,
+      "sha256": "70965b003029a3166170df09967bb1de6b37c7f5edb2cd6b35793bbe2e46d219"
+    },
+    {
+      "path": "context-1-initial.svg",
+      "bytes": 21330,
+      "sha256": "f41d910c6794b033208a564e9a786ccca17f379fb25f391a267ba2e65142cc91"
+    },
+    {
+      "path": "mcp-008-request.json",
+      "bytes": 646,
+      "sha256": "97e3f5dab826698c5a68141866dff428f0a506bde408204d96bc417d08f04a60"
+    },
+    {
+      "path": "mcp-008.json",
+      "bytes": 1100,
+      "sha256": "05db9d20ad92f2869968c7120ae5b02cc7455ff4c7a55b7cf7d3ebe47b945f65"
+    },
+    {
+      "path": "context-1-initial-native-export-request.json",
+      "bytes": 344,
+      "sha256": "10e8f95902dbe6c99981567e9127fda6309db779502714588c2a9db3fdcbbc57"
+    },
+    {
+      "path": "context-1-initial.penpot",
+      "bytes": 18107,
+      "sha256": "7c07f613fa74cac08365fa9bfb6d92a9445e8eb137bb4441a1f4c220d003d4a4"
+    },
+    {
+      "path": "context-1-initial-native-export.json",
+      "bytes": 483,
+      "sha256": "e1e10c661893dfa38efaa2a644d7a145a4d19482a077da1da8aab5386ef85622"
+    },
+    {
+      "path": "mcp-009-request.json",
+      "bytes": 647,
+      "sha256": "5bc1034d8b6fb0664c649f58d3fa44e914856a9493e847cc7953926372de773e"
+    },
+    {
+      "path": "mcp-009.json",
+      "bytes": 42178,
+      "sha256": "f90e9434ab9645bb582e1980759743cb6c3b8fcfefff626a09ae0f7c6e831ad8"
+    },
+    {
+      "path": "context-1-initial.png",
+      "bytes": 30903,
+      "sha256": "e54198f391999a63028f9aadc31d49c81c276a1479e5f13efbc323f936d70df2"
+    },
+    {
+      "path": "context-1-initial-browser.png",
+      "bytes": 69218,
+      "sha256": "fa6bb31512073cccfa0c53885b713ae3d8e179a0783fafd84e9924c751b90d2f"
+    },
+    {
+      "path": "mcp-010-request.json",
+      "bytes": 13141,
+      "sha256": "abda3681c5742860f14632d037440ead517a41077c6373d447eb2cc01db1e9f3"
+    },
+    {
+      "path": "mcp-010.json",
+      "bytes": 66496,
+      "sha256": "096bfa4e432bd647791499e6ab7225b5736e4511bc0304bf774394ac385f9d23"
+    },
+    {
+      "path": "context-1-group.json",
+      "bytes": 40682,
+      "sha256": "853305f591f49f7a861a9a73fa6aa0887fbcae50d80ebc1c0cb6694ef4b6d70b"
+    },
+    {
+      "path": "mcp-011-request.json",
+      "bytes": 12764,
+      "sha256": "f761d6605ebad98dedafadcb50087adb09ff1bbd44169a1e8f2d49666b41fed2"
+    },
+    {
+      "path": "mcp-011.json",
+      "bytes": 64737,
+      "sha256": "1ea9b3c561d28d90d88b41d9e4b95a23128f56a8005f0b633760dc51db0a01f9"
+    },
+    {
+      "path": "context-1-transformed.json",
+      "bytes": 39380,
+      "sha256": "e5334a9050b83c65d77694cc6fee72d664e842f5c002768c35e5587fdecabbcb"
+    },
+    {
+      "path": "mcp-012-request.json",
+      "bytes": 12524,
+      "sha256": "fe6ecbf108a1580b7686462624db2f71a359db757795be345448c7f318d570bd"
+    },
+    {
+      "path": "mcp-012.json",
+      "bytes": 64497,
+      "sha256": "702f20a84aa0afe2c7a50494c4c8e2f4f7be1bbce4ff8b43a4c9093982a6f465"
+    },
+    {
+      "path": "context-1-undo-transform.json",
+      "bytes": 39380,
+      "sha256": "877edc357030e21166806bcfc8a57164da1106e9e0b60892c9eecb19fde2bb0b"
+    },
+    {
+      "path": "mcp-013-request.json",
+      "bytes": 647,
+      "sha256": "80ef4531755914962fb25fea5c15b4e743f4bdf637f4667f90f602d180206619"
+    },
+    {
+      "path": "mcp-013.json",
+      "bytes": 1013,
+      "sha256": "1061ea02ed054c7e3746060fe5e4a11449c849aaea6e7c6f90054c0e5ad2d270"
+    },
+    {
+      "path": "mcp-014-request.json",
+      "bytes": 12524,
+      "sha256": "2d0b53ae1c230f83544f28887fd06faad1ce51f1ec5b20b250db7d5bf70cdc53"
+    },
+    {
+      "path": "mcp-014.json",
+      "bytes": 62193,
+      "sha256": "acf0077bd8bfd0b48f6620eb843caf33706f0c0e28c680de1b814df861d61209"
+    },
+    {
+      "path": "context-1-undo-group.json",
+      "bytes": 37640,
+      "sha256": "233118f40659083d93131503b8e2c93e78cb23dd4ac461c44808fac9afb49065"
+    },
+    {
+      "path": "mcp-015-request.json",
+      "bytes": 650,
+      "sha256": "b66682800d8b2aea3234501d264360e966d735ce55aa4c87c9e1a00c7cc143f3"
+    },
+    {
+      "path": "mcp-015.json",
+      "bytes": 1007,
+      "sha256": "dc216421b091878d67ff754db6a8298c1b37a164655cc0530b3b8f0635cbd0de"
+    },
+    {
+      "path": "mcp-016-request.json",
+      "bytes": 12526,
+      "sha256": "4f171dc2c5e4043050d9ac8faa50660d38da773e176dce6822d94732582b09a9"
+    },
+    {
+      "path": "mcp-016.json",
+      "bytes": 62195,
+      "sha256": "e2eea4b766b900a7fe25bc6b4fd5ab968fd130a2614413d5dcf82dff69f182c9"
+    },
+    {
+      "path": "context-1-final.json",
+      "bytes": 37640,
+      "sha256": "d668595d11bf7be40dc3a5d4cb2d625bb48571c921af2f17772436c3e7d26916"
+    },
+    {
+      "path": "context-1-final.svg",
+      "bytes": 21332,
+      "sha256": "eb3ff63ee0a4be1a266da1e1838978d3e4c396d0840b0e3f447d4f87be507eb1"
+    },
+    {
+      "path": "mcp-017-request.json",
+      "bytes": 648,
+      "sha256": "7500e45282f1a5b9e3709862ba8d1757a078551bd181d2de1e1c2b9808b7db92"
+    },
+    {
+      "path": "mcp-017.json",
+      "bytes": 1103,
+      "sha256": "e31bd4a402cd6cd269d61a6d009d4ed9360774a8fc3b88299de54e037ca0234f"
+    },
+    {
+      "path": "context-1-final-native-export-request.json",
+      "bytes": 342,
+      "sha256": "8670f8c371694de2e550a406d8e87bf4618ec7df4e8d356b0e9aaa8b8402f0b2"
+    },
+    {
+      "path": "context-1-final.penpot",
+      "bytes": 18107,
+      "sha256": "bdbf38c374e11ef5c22899f642c019e72dd8ecd962b8e3e9e31f1752907f0570"
+    },
+    {
+      "path": "context-1-final-native-export.json",
+      "bytes": 481,
+      "sha256": "e03433db9fcd19457b84466d50b9a52fb1c5535c92040951ec756c3b99d3f7a5"
+    },
+    {
+      "path": "mcp-018-request.json",
+      "bytes": 649,
+      "sha256": "7be304a60afbfde6e6dd1461248726c875091f6035eadac0343a8ed18018af20"
+    },
+    {
+      "path": "mcp-018.json",
+      "bytes": 42281,
+      "sha256": "62969167517e9710d2cc3f9552203d4d33a34f4fd13f83185318590542907cc1"
+    },
+    {
+      "path": "context-1-final.png",
+      "bytes": 30978,
+      "sha256": "6347e25cecaff8e85c55b44c890d36836345db28266c2f7bc95b7121ab190fa3"
+    },
+    {
+      "path": "context-1-final-browser.png",
+      "bytes": 50334,
+      "sha256": "c93ac76ab95576ba4c13e54a32c75f06bb9b62be839e874db057767dd5fcefc1"
+    },
+    {
+      "path": "mcp-019-request.json",
+      "bytes": 12524,
+      "sha256": "314da5e33be0a950d8973f94f12773a19705e479a1d7784fb6804f16c37d46d5"
+    },
+    {
+      "path": "mcp-019.json",
+      "bytes": 62193,
+      "sha256": "7c91c02dc46972ca77de5f7d60f3b8553a0b36f6b11862a041ebb61191e79988"
+    },
+    {
+      "path": "context-1-undo-colour.json",
+      "bytes": 37640,
+      "sha256": "a104a1e7bbdcb255a22f95477de67a1b8b58b61f429dcdce9cbe131450eb867b"
+    },
+    {
+      "path": "mcp-020-request.json",
+      "bytes": 12524,
+      "sha256": "c1797e2293b627dde091c930d3aaae505fc99cc0314e8ffd4bf6962355243ebe"
+    },
+    {
+      "path": "mcp-020.json",
+      "bytes": 62193,
+      "sha256": "7d5849af0e05ac205f57dc123ebbcb1f4c5f34226ba8f2ee13d2bf28e73eee1f"
+    },
+    {
+      "path": "mcp-021-request.json",
+      "bytes": 833,
+      "sha256": "e2e0da840cc8aeda35a8886525db5e8b969ce62603e79952583825fd779a440e"
+    },
+    {
+      "path": "mcp-021.json",
+      "bytes": 1264,
+      "sha256": "f9fc35a437303dc5416f6a95cf109fb8d49ff434bb49910ffb82e258f4af5cf1"
+    },
+    {
+      "path": "mcp-022-request.json",
+      "bytes": 12524,
+      "sha256": "cfb1cf7536179dfe83fcbf4ed83acc5ca6dbe86ce9e892908f43dc12d852478a"
+    },
+    {
+      "path": "mcp-022.json",
+      "bytes": 12950,
+      "sha256": "9e315e838eb702c0074a950452a6473de41c6b4c3269c64ae578e54e67d383ce"
+    },
+    {
+      "path": "mcp-023-request.json",
+      "bytes": 12524,
+      "sha256": "907d27d3cc75a404af347950555cc435d77804f29c66aa31dccdd1a4928c8c83"
+    },
+    {
+      "path": "mcp-023.json",
+      "bytes": 62193,
+      "sha256": "6dd28b4692449ab86bcbb514061493768feb3c1a0ae98d6c49acc57ce3b105a7"
+    },
+    {
+      "path": "context-1-undo-deletion.json",
+      "bytes": 37640,
+      "sha256": "21b676d1324be50ec6b192453d6c87ea6cd30032c31cbb4bbbfa3b60ca730659"
+    },
+    {
+      "path": "mcp-024-request.json",
+      "bytes": 11386,
+      "sha256": "ccff6f0294bd8a93d73c38a205001d65a5e19be5757a74e1cfcf12a2ed972df6"
+    },
+    {
+      "path": "mcp-024.json",
+      "bytes": 11805,
+      "sha256": "109c1ce6b2e7c1ea217cdf8c4194d98923996d26ed51301c5e6d62a87bdbb42b"
+    },
+    {
+      "path": "mcp-025-request.json",
+      "bytes": 12524,
+      "sha256": "8754e11afd62bcbdfec790f50267b6027228fa0eae859545fb2733838d49c4dc"
+    },
+    {
+      "path": "mcp-025.json",
+      "bytes": 12935,
+      "sha256": "aaae7109772d1f1db566244cbcdd602fcd2f85b26011546b1d4f4ff204766f01"
+    },
+    {
+      "path": "mcp-026-request.json",
+      "bytes": 12524,
+      "sha256": "6e4f2dda011b3497611d2e0e288c34b7834219d75ea6dd777b8cf78082451f64"
+    },
+    {
+      "path": "mcp-026.json",
+      "bytes": 62191,
+      "sha256": "ac58659c477a88bdc98453305e96bbfebfac32e305686d3b207981e3ac721512"
+    },
+    {
+      "path": "context-1-reopened.json",
+      "bytes": 37638,
+      "sha256": "cf3c57e88dd74677db910b2d78f96151cad3f437c3d3e33f80f19679c33cd33a"
+    },
+    {
+      "path": "context-1-reopened-browser.png",
+      "bytes": 52931,
+      "sha256": "f4e656bc05a34149fcacba67d52d1fbff6b0ee7d76447738135df80fee5aac16"
+    },
+    {
+      "path": "mcp-027-request.json",
+      "bytes": 1016,
+      "sha256": "cd3e04032acf422147d636909bf100ebf4a2d965063d98355a1efbec7bab3850"
+    },
+    {
+      "path": "mcp-027.json",
+      "bytes": 1553,
+      "sha256": "1781a7696c4505e7209c101a0b0df723a431c16dd12fc62cece4a31f248b6db4"
+    },
+    {
+      "path": "mcp-028-request.json",
+      "bytes": 11378,
+      "sha256": "8c8a0615163fe9edadb8dfbc4c26af2df3cb2176785c3ba71829d49cac8ee50b"
+    },
+    {
+      "path": "mcp-028.json",
+      "bytes": 64561,
+      "sha256": "b1bd065c50a2bcd17b6e5609e89b22e05c16c9036c41a1891f4dec3a6eb9f735"
+    },
+    {
+      "path": "context-2-initial.json",
+      "bytes": 40024,
+      "sha256": "bd1e6746d56fd1af90762edd7cea25fa398929dda92a89db495e597f0af0d3a5"
+    },
+    {
+      "path": "context-2-initial.svg",
+      "bytes": 23000,
+      "sha256": "ee1754731c962ee6097f3a1bb9cd122439932169830a3e959c76ba76c7941af9"
+    },
+    {
+      "path": "mcp-029-request.json",
+      "bytes": 648,
+      "sha256": "4ece525a7ce12aa9310cacd50ac8dedfefa7b04f2d9ab83bc492fcd48b410373"
+    },
+    {
+      "path": "mcp-029.json",
+      "bytes": 1103,
+      "sha256": "c61ac26cddd27701868a712056d67f660eb248b5b8a9ceec791b23ada85ace93"
+    },
+    {
+      "path": "context-2-initial-native-export-request.json",
+      "bytes": 344,
+      "sha256": "f8f751017772b74f70a0222c2270c71a42f1240696d1b90ad7973eb00e4df962"
+    },
+    {
+      "path": "context-2-initial.penpot",
+      "bytes": 121927,
+      "sha256": "ba556a05db8df096b3fa59c5d4101935f5c4bdc03debee0cc25a5d2d4fcc3f5f"
+    },
+    {
+      "path": "context-2-initial-native-export.json",
+      "bytes": 484,
+      "sha256": "fa30673761128927aa58d8a099e3026136dd37974f32956d6bd80ec571341f3a"
+    },
+    {
+      "path": "mcp-030-request.json",
+      "bytes": 649,
+      "sha256": "ff69da7fd4cc6129c59676d9b4ea4d8745f97649bebd6d12173eb017af7adf2e"
+    },
+    {
+      "path": "mcp-030.json",
+      "bytes": 74605,
+      "sha256": "08d333fd0237b4d997d950b66dcaac22788b6250948cc7d51870f08f3d8401cf"
+    },
+    {
+      "path": "context-2-initial.png",
+      "bytes": 55219,
+      "sha256": "b261b3e2074cf35e1d14c73beb1c77494ad0f5a3f569a378f63277c52653a6e6"
+    },
+    {
+      "path": "context-2-initial-browser.png",
+      "bytes": 104605,
+      "sha256": "e90c27a84da594504f1ce1e0ac18ee4e7de127fecbd1a4caa5b33b1dad571cb7"
+    },
+    {
+      "path": "mcp-031-request.json",
+      "bytes": 13131,
+      "sha256": "a680d112b50ffcada49a206e4f589e2a4632f747846c3cf9807ae92031390ee2"
+    },
+    {
+      "path": "mcp-031.json",
+      "bytes": 70054,
+      "sha256": "5d1fea4d63f2a7b36bd3c184609349d445515e38c0cb582252ee8088b9a0de7d"
+    },
+    {
+      "path": "context-2-group.json",
+      "bytes": 43120,
+      "sha256": "0b45e166e4f00266125f9d82aec97a4b1cdf622f2de92917206069fc87f9bde4"
+    },
+    {
+      "path": "mcp-032-request.json",
+      "bytes": 12754,
+      "sha256": "2dcd327c2a6cc0f7367ad7e19f2fb8d37aa3d89218d58bc67d680fcbd4b06a52"
+    },
+    {
+      "path": "mcp-032.json",
+      "bytes": 68243,
+      "sha256": "151c3c3e4b0761b89c295f115f8e9338f7480f20bb5f6fd3ccf7e733891ff87f"
+    },
+    {
+      "path": "context-2-transformed.json",
+      "bytes": 41766,
+      "sha256": "3b3f629a61ec525597236ac709920f647e2790085bfc2ad82660d5a3021230cd"
+    },
+    {
+      "path": "mcp-033-request.json",
+      "bytes": 12514,
+      "sha256": "26fdf596a367b0c95bd0ab7f6e2065021cba3ab354c890686b3a475a3b54998a"
+    },
+    {
+      "path": "mcp-033.json",
+      "bytes": 68003,
+      "sha256": "244a2dd775a58a7b0f48dd97ac332bb11542776aa97c2820a5be940ac9ba5b2a"
+    },
+    {
+      "path": "context-2-undo-transform.json",
+      "bytes": 41766,
+      "sha256": "24a3a2813c46f029ffcd9520dee43ebec3e8170d61129f008d79b0265ab4e928"
+    },
+    {
+      "path": "mcp-034-request.json",
+      "bytes": 647,
+      "sha256": "30f5e865dcd7b35be0c072ab30bd0caeaee101a7b9cab58ca5688e651d6be060"
+    },
+    {
+      "path": "mcp-034.json",
+      "bytes": 1013,
+      "sha256": "5107cef6c032aeed75e02e58f4a633a61e8097eb35f0b3d30310d39768525daa"
+    },
+    {
+      "path": "mcp-035-request.json",
+      "bytes": 12514,
+      "sha256": "3a8160293bcf2aeba818f48d301e44b72fdf62bb770963e4bb9ea7afcb13bcae"
+    },
+    {
+      "path": "mcp-035.json",
+      "bytes": 65699,
+      "sha256": "172efc63c1aa5095acfd7dd4b7436efde6b60d2953ca56ec1fb1282c6e46f679"
+    },
+    {
+      "path": "context-2-undo-group.json",
+      "bytes": 40026,
+      "sha256": "30ef4eaf050c8b1110b62b54400cab13be02578ea4470d1057d3f8a9abe63a11"
+    },
+    {
+      "path": "mcp-036-request.json",
+      "bytes": 650,
+      "sha256": "411b454229ea7495880eb1b995837dd253a39732acab79987e7eac0cd8a318dc"
+    },
+    {
+      "path": "mcp-036.json",
+      "bytes": 1007,
+      "sha256": "f9148afd1b6ea72be7ab6f33c6e7914b8ebdbb9e32bac02e1f27c9606ad384bb"
+    },
+    {
+      "path": "mcp-037-request.json",
+      "bytes": 12516,
+      "sha256": "857c6c8522802981d7519bc4f1765bb73f043b1f984d679385e54f48156d91cd"
+    },
+    {
+      "path": "mcp-037.json",
+      "bytes": 65701,
+      "sha256": "0bca0c3fc7281b09d7542733285f3b709916b6a59736b156d81686478e8eced2"
+    },
+    {
+      "path": "context-2-final.json",
+      "bytes": 40026,
+      "sha256": "182b807ffe55dbcbc18bb0583f42d0aaea1126ed136c6ec5455f2e341065fdb2"
+    },
+    {
+      "path": "context-2-final.svg",
+      "bytes": 23002,
+      "sha256": "6249a2666087639ac68ab95e27459b5b1e4b76e4baa9c5e92c9bf5429b82e9d4"
+    },
+    {
+      "path": "mcp-038-request.json",
+      "bytes": 648,
+      "sha256": "12e71eefca5fc2bbbe896ba6a14bab0bea60e54ddd5c4e51bf0bc2fce6257ef1"
+    },
+    {
+      "path": "mcp-038.json",
+      "bytes": 1103,
+      "sha256": "24b3d28394cdec2ec8d65d013fd0faef6f13991759dc89ef2f3d483327479227"
+    },
+    {
+      "path": "context-2-final-native-export-request.json",
+      "bytes": 342,
+      "sha256": "6e9227ed30f0ba3e8e3070a32075da72a7247cc300ce7a862e13900a35e3798e"
+    },
+    {
+      "path": "context-2-final.penpot",
+      "bytes": 18043,
+      "sha256": "e15d4b05f76fdb35b878fc2f57af2acac3ff8485aee3f6eca1100ece87932c21"
+    },
+    {
+      "path": "context-2-final-native-export.json",
+      "bytes": 481,
+      "sha256": "78892ca2d7f19d97ba1374d94017e4abbe2f9e4a256dc05544cb7ab41989a771"
+    },
+    {
+      "path": "mcp-039-request.json",
+      "bytes": 649,
+      "sha256": "f68f779cacdfd012934f9f48e2d2a104ed22907ff3767d9b7a1720f8d3ae1db6"
+    },
+    {
+      "path": "mcp-039.json",
+      "bytes": 74881,
+      "sha256": "7fe0fbde42bb0d0c0bd1ae5cd03a2bd8865a3fe4ddd3dc28579d4ab4efa42243"
+    },
+    {
+      "path": "context-2-final.png",
+      "bytes": 55427,
+      "sha256": "97e640b5c4e2976e72533f714c23b4a21098cf2973ab1d242480454cae3c50e8"
+    },
+    {
+      "path": "context-2-final-browser.png",
+      "bytes": 75247,
+      "sha256": "0d6c54f2b3ce9e8df2bb1e4201766bb213e30c8b5e36a0d9424e38087ffb6a54"
+    },
+    {
+      "path": "mcp-040-request.json",
+      "bytes": 12514,
+      "sha256": "4b2541814a2598cf2cf9c931621d271125c12301844c50ea68220fcd3d736a7b"
+    },
+    {
+      "path": "mcp-040.json",
+      "bytes": 65699,
+      "sha256": "95418f4fb4ad76586a0e4104cf30f3c7f7b21e750ee841e7f62b61bd9a2808db"
+    },
+    {
+      "path": "context-2-undo-colour.json",
+      "bytes": 40026,
+      "sha256": "7ff5b8817032dc64c417e0590be71ea3ffc139efbcbcc4d5e3945eb65c4e7bf8"
+    },
+    {
+      "path": "mcp-041-request.json",
+      "bytes": 12514,
+      "sha256": "839bb1eaf99be235a341b31e8b1627fcb1177a62b33dfa8640ece0ebedc550a5"
+    },
+    {
+      "path": "mcp-041.json",
+      "bytes": 65699,
+      "sha256": "4fcd6bdc8c8921ebfa315b3955163a5239f4a69999bc0b6047534b729c24662d"
+    },
+    {
+      "path": "mcp-042-request.json",
+      "bytes": 833,
+      "sha256": "ad864ebfe3a60139e77ed875130c056854471c89339402cbb9c67b3a56c48f0d"
+    },
+    {
+      "path": "mcp-042.json",
+      "bytes": 1264,
+      "sha256": "4517453faa6c09a2894989f0f61e23da951ddda7ef56645974864bdf7e153ea0"
+    },
+    {
+      "path": "mcp-043-request.json",
+      "bytes": 12514,
+      "sha256": "cc3145e95d88cc87266270115ef68e9b6617eea66a0f15abb8e2aa60aee18b9b"
+    },
+    {
+      "path": "mcp-043.json",
+      "bytes": 12940,
+      "sha256": "59f89f48e701660adc20f33ded591003a08c3a4a51243956b7f562a6327e9541"
+    },
+    {
+      "path": "mcp-044-request.json",
+      "bytes": 12514,
+      "sha256": "53bdaee1496529392fa12cf79993cfd295fa686912908a3871ea106152316417"
+    },
+    {
+      "path": "mcp-044.json",
+      "bytes": 65699,
+      "sha256": "6158e37a0b4a6073142d53b0d00e4e8fd7595284f25a160ea6a265bea17ad863"
+    },
+    {
+      "path": "context-2-undo-deletion.json",
+      "bytes": 40026,
+      "sha256": "ec8019890ecec52e3fbf2fdc7beac24b610e1233773753fc81a12bb5bc915235"
+    },
+    {
+      "path": "mcp-045-request.json",
+      "bytes": 11376,
+      "sha256": "58969844b98ad8cfc1fbee8d4663225dcd6fafc4c3c55945bf4fc3e1c530bf14"
+    },
+    {
+      "path": "mcp-045.json",
+      "bytes": 11795,
+      "sha256": "5db2425bb334e3d977881096d375d3d134d39e8fc10b8291aa5016f24e97e4cc"
+    },
+    {
+      "path": "mcp-046-request.json",
+      "bytes": 12514,
+      "sha256": "70d87eeafb76ea081666d0b30ad66d6e98150bd1708c7a7063c0bdf9570ebfdd"
+    },
+    {
+      "path": "mcp-046.json",
+      "bytes": 12925,
+      "sha256": "afcf20c8569f83311f336b86d98057f777d102fab13eb28c2d72085822c99a8d"
+    },
+    {
+      "path": "mcp-047-request.json",
+      "bytes": 12514,
+      "sha256": "9af6f2f01f0b68bfcca2c0f4e5ba9b106df9ed6c2f051ceb09174f81d0f24572"
+    },
+    {
+      "path": "mcp-047.json",
+      "bytes": 65697,
+      "sha256": "028513e6d319bbf1df708d13386c1a750bb6fd9580a438b5e45ce22170328213"
+    },
+    {
+      "path": "context-2-reopened.json",
+      "bytes": 40024,
+      "sha256": "cf1c89ea64a3774f75fa334f35e5027f532a0d28f3e1809cdcf5f6bbefda425d"
+    },
+    {
+      "path": "context-2-reopened-browser.png",
+      "bytes": 78716,
+      "sha256": "2d2d9f2ea5ecb35728b85845e78c16e18a3cdea1e65e25fe1a877341582ccf6d"
+    },
+    {
+      "path": "mcp-048-request.json",
+      "bytes": 1033,
+      "sha256": "5f0493d30dc2e6388586bf8108972cfdfa76ba3880144e2013bb9e3c627f9d1b"
+    },
+    {
+      "path": "mcp-048.json",
+      "bytes": 1570,
+      "sha256": "8e659be143f995f2bcc4a961fd99b8bfd7b61bf8ca1cb06a7be5bb357a9b0c4e"
+    },
+    {
+      "path": "mcp-049-request.json",
+      "bytes": 11412,
+      "sha256": "2cb48dc9aa69b1d68b4f15f2e1d85f9bb5ff302734893b6e190797cbe54fde1a"
+    },
+    {
+      "path": "mcp-049.json",
+      "bytes": 79685,
+      "sha256": "c1beced3520fc4409cf55fe989ad744b96a1eecefddf365f6ec3e4006dd4c9ee"
+    },
+    {
+      "path": "context-3-initial.json",
+      "bytes": 51690,
+      "sha256": "93210492a718a8be61ec43e31306737080dff742c3b02648e57165ebe9d3aa2a"
+    },
+    {
+      "path": "context-3-initial.svg",
+      "bytes": 28399,
+      "sha256": "121febc25d68e0b56f095f2b19907a0d3f722920a3da09955d50a30ad6d396fd"
+    },
+    {
+      "path": "mcp-050-request.json",
+      "bytes": 648,
+      "sha256": "885acf0afed9a3952c8a92dffcf54e9c63f1577491692582387fd7162d13d387"
+    },
+    {
+      "path": "mcp-050.json",
+      "bytes": 1103,
+      "sha256": "dd19ac65caf1bd1496890d655db6084be122babab566c09a09bc237e34ce04ae"
+    },
+    {
+      "path": "context-3-initial-native-export-request.json",
+      "bytes": 344,
+      "sha256": "433c9f27be4fe519a84c3ff0842ee59662f6d7f9bbe630eeeed2fb56f4cdb191"
+    },
+    {
+      "path": "context-3-initial.penpot",
+      "bytes": 112507,
+      "sha256": "a4ca52c32a1d219a4c8d8520b1a3523d23dba8aa83c1599701d066748a699f7f"
+    },
+    {
+      "path": "context-3-initial-native-export.json",
+      "bytes": 484,
+      "sha256": "25735889369c0d672d8ddf06cf376502a54cd513bedfce75d790c0e03154b9aa"
+    },
+    {
+      "path": "mcp-051-request.json",
+      "bytes": 649,
+      "sha256": "f96af92dbf03a106dd11e352540e8a4b289ad0c3b0c134bbe995696217c338f7"
+    },
+    {
+      "path": "mcp-051.json",
+      "bytes": 57921,
+      "sha256": "de6aa87e5550fe9fa2c6da28fd83fc20dcfd4863045b409a01297df771de2989"
+    },
+    {
+      "path": "context-3-initial.png",
+      "bytes": 42706,
+      "sha256": "f8e20bd2bb15433c6deb29afb90f1a940b0e9438f0040048abc6abe01dd88355"
+    },
+    {
+      "path": "context-3-initial-browser.png",
+      "bytes": 90693,
+      "sha256": "5b140d587a99ecfb577c27f3929920b6d9f177b6798381cbbb9f5367d9fc775f"
+    },
+    {
+      "path": "mcp-052-request.json",
+      "bytes": 13534,
+      "sha256": "ac59bd86530b0196281268e181835dbf2f44c8b50081d5f8943e0161dba739bf"
+    },
+    {
+      "path": "mcp-052.json",
+      "bytes": 85991,
+      "sha256": "46ca01c486cda87fe072ebce9160a43f283da78036fb5c771e4ed122772bb076"
+    },
+    {
+      "path": "context-3-group.json",
+      "bytes": 55230,
+      "sha256": "5c84745b23ca17b94d2c2ceebec26bab59589a68f73647ae22b54a93fa979bf2"
+    },
+    {
+      "path": "mcp-053-request.json",
+      "bytes": 13157,
+      "sha256": "98ca2f62beed5e5ad20dbb9dd66d90c7f07f62f28c950d7d1708810a7624e79e"
+    },
+    {
+      "path": "mcp-053.json",
+      "bytes": 83734,
+      "sha256": "1ae3894a71e03ccab8d7de6c86e054e43bf00241d47e74467ff50a7a9a516336"
+    },
+    {
+      "path": "context-3-transformed.json",
+      "bytes": 53430,
+      "sha256": "7da8a902a0e5774544448f282b74d4a6e2559e1fc6db310719db71d1444efdf9"
+    },
+    {
+      "path": "mcp-054-request.json",
+      "bytes": 12917,
+      "sha256": "16f611214d62fe8c991951858016793deb5da2d4ea6cfaf7dd777b7099e3adb6"
+    },
+    {
+      "path": "mcp-054.json",
+      "bytes": 83494,
+      "sha256": "3d04b7db886dfc7bef356c7ef4a53624f60b1ba3efb3d33b7f7a56d91791a42b"
+    },
+    {
+      "path": "context-3-undo-transform.json",
+      "bytes": 53430,
+      "sha256": "1bbd1c3de9eaec1333352a460b47c8f3fa842167c70261e0ea6eb9a91b7fb569"
+    },
+    {
+      "path": "mcp-055-request.json",
+      "bytes": 647,
+      "sha256": "5e7e6b42483f11d8cf73521eed86c701de9e3821917ffe7fd1fb205370761e06"
+    },
+    {
+      "path": "mcp-055.json",
+      "bytes": 1013,
+      "sha256": "9ded0dc503179e24b008fa3977bb6a162faeb4471367467e3e9884a892523d13"
+    },
+    {
+      "path": "mcp-056-request.json",
+      "bytes": 12917,
+      "sha256": "8c84312a32db5e64c527a4a0210a3350511c0f893528e4e153ebb5356752d6ec"
+    },
+    {
+      "path": "mcp-056.json",
+      "bytes": 81190,
+      "sha256": "c95bd9a35e08bb3181b0bebfa2aef4e5bb900fa0b8d8538ae52814799e6997a0"
+    },
+    {
+      "path": "context-3-undo-group.json",
+      "bytes": 51690,
+      "sha256": "efbcd4cace308a30f67b43a242f972c51e681968511fdd849a449db8af27a552"
+    },
+    {
+      "path": "mcp-057-request.json",
+      "bytes": 650,
+      "sha256": "18477bbba9c1b4cc5f7e03efd85f1de09fab22d5c9c19c9457fd10ebac482584"
+    },
+    {
+      "path": "mcp-057.json",
+      "bytes": 1007,
+      "sha256": "ac6b304e0ba8e15d187c94abf118640bebc0c7aae8c1772deee4af55670ca9e8"
+    },
+    {
+      "path": "mcp-058-request.json",
+      "bytes": 12919,
+      "sha256": "4a9ad41533d9ec806ebf5f22856b018abc6aa8f9d1da10ab9a888f2bb56f3b72"
+    },
+    {
+      "path": "mcp-058.json",
+      "bytes": 81192,
+      "sha256": "ffa4b38b2ceb0203e1b572f85f9abfd125e8ddc306223c692d906b37d4277759"
+    },
+    {
+      "path": "context-3-final.json",
+      "bytes": 51690,
+      "sha256": "222145ffc56b510eaf8d325c6ed71e87eb1afa21a3a743f70c26dc3c57720b99"
+    },
+    {
+      "path": "context-3-final.svg",
+      "bytes": 28399,
+      "sha256": "7d5658abe4207937929a450d642ae17ae87d6bffaf22c984a075d6ac4f94d7a7"
+    },
+    {
+      "path": "mcp-059-request.json",
+      "bytes": 648,
+      "sha256": "c7688366451947097b3ce890e3ff35fed64ed15abd0291570caeb29c6d666c62"
+    },
+    {
+      "path": "mcp-059.json",
+      "bytes": 1103,
+      "sha256": "3e5f63e7dd909a9ffd04acc53d33c39edb4c8c369f3aa93b0b224101fcc6d4e7"
+    },
+    {
+      "path": "context-3-final-native-export-request.json",
+      "bytes": 342,
+      "sha256": "375d8cc06e2d358c115967c77467ad696c6d0e196cb584c37b2044188a6f2706"
+    },
+    {
+      "path": "context-3-final.penpot",
+      "bytes": 25409,
+      "sha256": "09625f8f16c98817e2d26ee85933f9406fda91f66f17cbc8327916e1e0aa7ec9"
+    },
+    {
+      "path": "context-3-final-native-export.json",
+      "bytes": 481,
+      "sha256": "5bc7732b77470ecd77624ea3f9aa0d9a06fedf7d623598a254ffd3358ae761a9"
+    },
+    {
+      "path": "mcp-060-request.json",
+      "bytes": 649,
+      "sha256": "a7f7562d01db407a83dfb581f42737499e91ad7af7078b498da121b2f7f0809a"
+    },
+    {
+      "path": "mcp-060.json",
+      "bytes": 58209,
+      "sha256": "4ad6ef815e406dc7ef10300ec0fb06502df79410bd3351ac87267f1b81d0a62f"
+    },
+    {
+      "path": "context-3-final.png",
+      "bytes": 42924,
+      "sha256": "e8bf61c1058a65e2f6d499d668628f1296caa0231d54f52d37a15302f28b1371"
+    },
+    {
+      "path": "context-3-final-browser.png",
+      "bytes": 61770,
+      "sha256": "b07d188e12e6b24649ee04ed21c60a73eaee0633d1965bc88458e411c2c77194"
+    },
+    {
+      "path": "mcp-061-request.json",
+      "bytes": 12917,
+      "sha256": "feb52a74d8133549443cd5d4afb097d55ed1db900ba2dcac80ce953af5dddddc"
+    },
+    {
+      "path": "mcp-061.json",
+      "bytes": 81190,
+      "sha256": "87d10484cd2d686d9e7036c8e175bc43749bd2c0e0311cab1a06470be29a1f9f"
+    },
+    {
+      "path": "context-3-undo-colour.json",
+      "bytes": 51690,
+      "sha256": "66c9025fe9b4a63873fe7a4edf261c174085e6d7b06bd2dc13d75d49d88a9fed"
+    },
+    {
+      "path": "mcp-062-request.json",
+      "bytes": 12917,
+      "sha256": "ff90763b90709f60df1d4d3fc43ac0f4d3966283ff5b57e93f05c87573decfc9"
+    },
+    {
+      "path": "mcp-062.json",
+      "bytes": 81190,
+      "sha256": "2050fa393380ee404948752c02f0c37ade9087ce7cd7f68601fe2db6bac7d786"
+    },
+    {
+      "path": "mcp-063-request.json",
+      "bytes": 833,
+      "sha256": "c94c3e96647569e97236a2b1674f5ea6126928ec05f0aae82e10e445bdeb71ba"
+    },
+    {
+      "path": "mcp-063.json",
+      "bytes": 1264,
+      "sha256": "11c08a4f332ac04ba1aa472dd50c66f093d1750b719e1b8f47aee624dc10f8f8"
+    },
+    {
+      "path": "mcp-064-request.json",
+      "bytes": 12917,
+      "sha256": "6fc473e3b179584fbea378e18359141eee6419432f7ae4ab15db1d84af849aba"
+    },
+    {
+      "path": "mcp-064.json",
+      "bytes": 13343,
+      "sha256": "03c9bb61729a6ef6a301f70d31ca3179ab6b1b9696ffbd3f942e1a7426357b31"
+    },
+    {
+      "path": "mcp-065-request.json",
+      "bytes": 12917,
+      "sha256": "ca4a60d574f08cf74ad8c26e100a1bc26a15806f94321f1da548e7825d747ad2"
+    },
+    {
+      "path": "mcp-065.json",
+      "bytes": 81190,
+      "sha256": "27932be44c799f9f6dae16547964670d7bd743667904749628f12bab60f42ab1"
+    },
+    {
+      "path": "context-3-undo-deletion.json",
+      "bytes": 51690,
+      "sha256": "6a60baef1f72c22bd2a847b42d43b9fff3b094f16c522836adb0bf8c0c5c5052"
+    },
+    {
+      "path": "mcp-066-request.json",
+      "bytes": 11410,
+      "sha256": "c9cdfa6ae283623cdc5c64d7fe23cad08e0d335336cffb6c833eb12642b69678"
+    },
+    {
+      "path": "mcp-066.json",
+      "bytes": 11829,
+      "sha256": "0a5071cbbf32589e59daf5934c632874b4d54fa790dea7b35091b6d6a6f51243"
+    },
+    {
+      "path": "mcp-067-request.json",
+      "bytes": 12917,
+      "sha256": "6955a8b2ca2c55a0e7711b6f4b855ba9c6d9dc8982b0ce867bba72b485005aa7"
+    },
+    {
+      "path": "mcp-067.json",
+      "bytes": 13328,
+      "sha256": "3cc03ff691698376e97f8a4a906af345317ceefcc917c76e5635968a5e66de26"
+    },
+    {
+      "path": "mcp-068-request.json",
+      "bytes": 12917,
+      "sha256": "908a06fa79e305349e2da0ae461c4e1b91451bb0a632c07d395e453d9ed274a3"
+    },
+    {
+      "path": "mcp-068.json",
+      "bytes": 81188,
+      "sha256": "9071fa0f39e909760704d5bbefbf1d351cf3d99d8a7c13812d63a2e20b51c74f"
+    },
+    {
+      "path": "context-3-reopened.json",
+      "bytes": 51688,
+      "sha256": "5934e6c6d813e2177b3f3839e5c7346f52ceb17d30d351b8dea10340af9ae8a7"
+    },
+    {
+      "path": "context-3-reopened-browser.png",
+      "bytes": 66868,
+      "sha256": "4e654622e45ea0496234c50070fed956335c8a70197a5c324065d96b8fe75f9f"
+    },
+    {
+      "path": "mcp-069-request.json",
+      "bytes": 1030,
+      "sha256": "06c9dff6ea5d0aecadb5a48629118d5c208f9cffdb5fc85adf3cd39f414a5478"
+    },
+    {
+      "path": "mcp-069.json",
+      "bytes": 1567,
+      "sha256": "71a9582f415e3a4495905d06c9e501d55e58e75aff5dd9f6ce1ff2cd2cface05"
+    },
+    {
+      "path": "mcp-070-request.json",
+      "bytes": 11406,
+      "sha256": "dc51b434d1db8df0983fa9ec685c67cfa1a58843b6343ac4b611ff25d6e1e88c"
+    },
+    {
+      "path": "mcp-070.json",
+      "bytes": 219386,
+      "sha256": "cf98c8f3b9549ff0a19dfef8c4280f00a0c39c05f5db6e3b0e2aa96aac0bde58"
+    },
+    {
+      "path": "context-4-initial.json",
+      "bytes": 156175,
+      "sha256": "05b54fba13d1d88e6e484fe918feb0666c30ccc141dbf564a4d3ad75228b914f"
+    },
+    {
+      "path": "context-4-initial.svg",
+      "bytes": 79202,
+      "sha256": "1400f80d3ffa1d3e38ed6e2615e9926ca00cd4a853bf26ec0da0d32df383fa78"
+    },
+    {
+      "path": "mcp-071-request.json",
+      "bytes": 648,
+      "sha256": "c53f011a3ef3e67782e0b943696e16cf5c5db2e8280f04bf32a730ce3fb432d4"
+    },
+    {
+      "path": "mcp-071.json",
+      "bytes": 1103,
+      "sha256": "19596fdf7a1332f97640796cd6e61d0c5ceb872c30a0b22d953513edc77aab77"
+    },
+    {
+      "path": "context-4-initial-native-export-request.json",
+      "bytes": 344,
+      "sha256": "12742b40a55d1e892a3bdda4d125d973e10bc32bed7ce402c4e65a431014ee9c"
+    },
+    {
+      "path": "context-4-initial.penpot",
+      "bytes": 160854,
+      "sha256": "6abd7cb4b833accf321e47ebdaec4a9c75eb9e69c820ee9e795c151b92ff122e"
+    },
+    {
+      "path": "context-4-initial-native-export.json",
+      "bytes": 484,
+      "sha256": "d198ab3adecc20031eddf2fb3ba75f12c877f02b7452baa3979392045060b068"
+    },
+    {
+      "path": "mcp-072-request.json",
+      "bytes": 649,
+      "sha256": "716f04e60ec19bcf89c31535a732f4b3df1b15f490da93430563edbebe7f6f12"
+    },
+    {
+      "path": "mcp-072.json",
+      "bytes": 40617,
+      "sha256": "74451f38217afe6ba9fc722190cb6c20213f6b493860a05e4fa2178fb089903e"
+    },
+    {
+      "path": "context-4-initial.png",
+      "bytes": 29728,
+      "sha256": "5893d861fb2c68a3978005d2770779015f5db172879efb6b56d125d6ab3738db"
+    },
+    {
+      "path": "context-4-initial-browser.png",
+      "bytes": 74402,
+      "sha256": "3c5c257007c43aade64193a076243539751bcc37aa70757f80744f5ee74c997c"
+    },
+    {
+      "path": "mcp-073-request.json",
+      "bytes": 17505,
+      "sha256": "02b4eedf17e571e19af7fe7a25891e7ef81a41f869b1cbd48f61016d733df721"
+    },
+    {
+      "path": "mcp-073.json",
+      "bytes": 233839,
+      "sha256": "796fbd07a0de127e0f98def4253a32dd85161bbbc825c8350cd859683b5dc9f3"
+    },
+    {
+      "path": "context-4-group.json",
+      "bytes": 163885,
+      "sha256": "121c5e25f0cbb41bf49581ad92b1e26d947ed02ec74b10c1fb7e606dbaf5381f"
+    },
+    {
+      "path": "mcp-074-request.json",
+      "bytes": 17128,
+      "sha256": "bd395da1e235ed82a685a2ade537111ed0f6412921dbe2e3a46cfe31e4d45c13"
+    },
+    {
+      "path": "mcp-074.json",
+      "bytes": 227414,
+      "sha256": "fe9368d5ea44c175d75f935809946be1df71a2dd93d5559c427b96c222dba530"
+    },
+    {
+      "path": "context-4-transformed.json",
+      "bytes": 157917,
+      "sha256": "f6b6248fc00ecaf0f462116c8cf7830654f2ce82f0a6de81e0fe5643edc2c309"
+    },
+    {
+      "path": "mcp-075-request.json",
+      "bytes": 16888,
+      "sha256": "4589a319606db8e41a742265557b202a8a198a7c1e8602b9b3dad17a8e7c0562"
+    },
+    {
+      "path": "mcp-075.json",
+      "bytes": 227174,
+      "sha256": "d2d0083636d20b757f18c4038b33a940bb2ef507c3e3c1efa1b944dc7fe55e26"
+    },
+    {
+      "path": "context-4-undo-transform.json",
+      "bytes": 157917,
+      "sha256": "54f59dfff74e3dbbaececccf1e40147e71dced4c1db75e340fa556595eeb9e5d"
+    },
+    {
+      "path": "mcp-076-request.json",
+      "bytes": 647,
+      "sha256": "312d6ccf6addd0f62b40687314a1e1585f3a52983ccf69b945601c8f9a7f53d8"
+    },
+    {
+      "path": "mcp-076.json",
+      "bytes": 1013,
+      "sha256": "c4d5b6e21eed203907cf06e15f86fecdf4bbba242d929092f77f724074a770f4"
+    },
+    {
+      "path": "mcp-077-request.json",
+      "bytes": 16888,
+      "sha256": "426ced2552069e5e2e0ce9445216710a1d8034c135d667ca8933f6f5c44041d1"
+    },
+    {
+      "path": "mcp-077.json",
+      "bytes": 224870,
+      "sha256": "88e54d06a37761832be5344153479a68b5ffdfb92f5ed023c0fdbf8ec5bd14c8"
+    },
+    {
+      "path": "context-4-undo-group.json",
+      "bytes": 156177,
+      "sha256": "e505f6819e3a06473b141586365d868bb5057b74f656be9c377973631d330b5d"
+    },
+    {
+      "path": "mcp-078-request.json",
+      "bytes": 650,
+      "sha256": "cd0878f3929c2b02dce59b0f0c292a6abeef3c9f852e94c1a882e71e4c772b71"
+    },
+    {
+      "path": "mcp-078.json",
+      "bytes": 1007,
+      "sha256": "f8007199bc7f44b8492746d907bdda0e787ba48fa28b3476030c849583e4526d"
+    },
+    {
+      "path": "mcp-079-request.json",
+      "bytes": 16890,
+      "sha256": "7e8110f646273446efe11fede8a55ef462ffab636920732ec754d78bc4fc388c"
+    },
+    {
+      "path": "mcp-079.json",
+      "bytes": 224872,
+      "sha256": "ac4d27a22917e5c83e666a171f96b3aa23cd63ec8d3b8e0c51a309ecb11dbeb9"
+    },
+    {
+      "path": "context-4-final.json",
+      "bytes": 156177,
+      "sha256": "bc9e01465708319da3622cfee2244124288f1c6726eac774cdbc162c7d8f3ca1"
+    },
+    {
+      "path": "context-4-final.svg",
+      "bytes": 79204,
+      "sha256": "f66013747b0765a3156dbf3554faa143c58a1934c0a4ecdb516d5e0a6f810ddb"
+    },
+    {
+      "path": "mcp-080-request.json",
+      "bytes": 648,
+      "sha256": "b2c716aee09d9ef365da6bc65f2c5b2f5e1c9b00e16962d6f9c3210d7bef4b8f"
+    },
+    {
+      "path": "mcp-080.json",
+      "bytes": 1103,
+      "sha256": "0c74ce86c463b9ae0a62110912c4e2d462e6d04edf8b5c700067e2469a5a7f03"
+    },
+    {
+      "path": "context-4-final-native-export-request.json",
+      "bytes": 342,
+      "sha256": "7718c40844a00ba8664e1b8aab5c3a729292d91867c3e8fadbb0d03e6261660d"
+    },
+    {
+      "path": "context-4-final.penpot",
+      "bytes": 100034,
+      "sha256": "8566bbaf9dce5c0dabb20a774f2c4d0d46d29193a676f55cf76cfb6293bf511c"
+    },
+    {
+      "path": "context-4-final-native-export.json",
+      "bytes": 482,
+      "sha256": "02c92bdf3cfbbb934dfd8bd07996598793f952d24e4ccbe65aa7adb12f79d972"
+    },
+    {
+      "path": "mcp-081-request.json",
+      "bytes": 649,
+      "sha256": "fb65efe1ec2da86b94c5561c237d5e0bcd05d6023b59fb517df11a3e82dcab42"
+    },
+    {
+      "path": "mcp-081.json",
+      "bytes": 40613,
+      "sha256": "aa95980c5c5836dcd0c511dbb68985cb14ea84dc5d2872ffc9cdfead069babed"
+    },
+    {
+      "path": "context-4-final.png",
+      "bytes": 29727,
+      "sha256": "926cd3e115331935d454e7f704c5d4ebf4a09a015cdad9475730a425c670628c"
+    },
+    {
+      "path": "context-4-final-browser.png",
+      "bytes": 50082,
+      "sha256": "785c33a4e616ecbeb8d827d614f1d4ef01cf3f84968b6e06ae93259b7969aed3"
+    },
+    {
+      "path": "mcp-082-request.json",
+      "bytes": 16888,
+      "sha256": "36c397049ac841b69943303f8cd0ccd7c2c414e57c9c584a3bfc0c4bea3667e6"
+    },
+    {
+      "path": "mcp-082.json",
+      "bytes": 224870,
+      "sha256": "113559fd9da55b144c5e288c8f20018481be6470e1374c0bdd1514ac3aa3dd78"
+    },
+    {
+      "path": "context-4-undo-colour.json",
+      "bytes": 156177,
+      "sha256": "feaf0a1d1fdd835e3bb6eebea4f3e8abd25446a069bf302178ebe7b721e4e517"
+    },
+    {
+      "path": "mcp-083-request.json",
+      "bytes": 16888,
+      "sha256": "ed4b32d239e47b1019dd7a9f1ac097b2d6fb35395a793dd27930647fa2a7b586"
+    },
+    {
+      "path": "mcp-083.json",
+      "bytes": 224870,
+      "sha256": "d0cf0e6afcd7b8cd77fa746165d20dc1ef8c39ab9513781785b57e111556e22d"
+    },
+    {
+      "path": "mcp-084-request.json",
+      "bytes": 833,
+      "sha256": "442591c2afd4a58e004ea9b92e9216997f42b4a4fc9f9561621503d2aaa44f1e"
+    },
+    {
+      "path": "mcp-084.json",
+      "bytes": 1264,
+      "sha256": "1350da0691ff0a23fd8a32ff22a48bffb0e91e298a8c52f5426662be29f1f883"
+    },
+    {
+      "path": "mcp-085-request.json",
+      "bytes": 16888,
+      "sha256": "480c34b78f7c0b148b27e2340559b4bbf56b168045e8c1e4a7ea52d804bfc79f"
+    },
+    {
+      "path": "mcp-085.json",
+      "bytes": 17314,
+      "sha256": "e83fc508effadd5b03e256fad752a4198380cfd09da3ca867a8b19508864a418"
+    },
+    {
+      "path": "mcp-086-request.json",
+      "bytes": 16888,
+      "sha256": "5a955b28d793eb0fc54bd0ffe0f27c5ce8d74f2804477e7d12d4f747fb3f5d04"
+    },
+    {
+      "path": "mcp-086.json",
+      "bytes": 224870,
+      "sha256": "0b94474a8cf40de12cf1d8eb32e20dc8cb505a175870d0f362daa8fbd092aaac"
+    },
+    {
+      "path": "context-4-undo-deletion.json",
+      "bytes": 156177,
+      "sha256": "a5d1a4e95d513023a7bfe63e9599fae7892087a96760b0fe131877b493a33d73"
+    },
+    {
+      "path": "mcp-087-request.json",
+      "bytes": 11404,
+      "sha256": "517a2b6896696c2339753a43a52d3597113f2a74f9fba5306d86219c6bb1e955"
+    },
+    {
+      "path": "mcp-087.json",
+      "bytes": 11823,
+      "sha256": "293a7c123af2ae3819d5931db14ceb6e0d660de373def548d24ef14ecb631cc0"
+    },
+    {
+      "path": "mcp-088-request.json",
+      "bytes": 16888,
+      "sha256": "95ba7f32b269f7b0ce136264d70efd3e567cad06b15cc4730306caf620858ab2"
+    },
+    {
+      "path": "mcp-088.json",
+      "bytes": 17299,
+      "sha256": "4d302c2d5f024967b7992526c0bcdc55be07d64dcb0865f9d50c4ed6c5cf23f7"
+    },
+    {
+      "path": "mcp-089-request.json",
+      "bytes": 16888,
+      "sha256": "5fad64174fa1a2f8853a8f8e1307b9320b2adcb82f92899a903a00024068b19d"
+    },
+    {
+      "path": "mcp-089.json",
+      "bytes": 224868,
+      "sha256": "22bf6169a7a6a6e54035a2452d614ce45605b536a5978721ebb75656e6bcb3e1"
+    },
+    {
+      "path": "context-4-reopened.json",
+      "bytes": 156175,
+      "sha256": "bdff176912e2967b56f96292f0af35976c2cc1092ea8e4ef06a708b3f93d0ab4"
+    },
+    {
+      "path": "context-4-reopened-browser.png",
+      "bytes": 51685,
+      "sha256": "2432c13a0cfe134796e51f2ebb0d00298f0bbd0d3b99b0f8dbcff7c279a4f892"
+    }
+  ],
+  "artifact_bytes": 10401732
+}

@@ -1,0 +1,1185 @@
+{
+  "budget_seconds": 600.0,
+  "canonical_targets_unchanged": true,
+  "cases": [
+    {
+      "after": "value <= low and value >= high",
+      "baseline": "baseline-01",
+      "before": "value <= low or value >= high",
+      "expectation": "killed",
+      "group": "native-survivor-recheck",
+      "id": "range-native-01",
+      "mutated_source_sha256": "76b88a42ae3c8b27c827723c3da068556a9bdbb729717f3320e84d8fec4c1887",
+      "native_mutant_reference": "pelicanbench.scoring.x__range_score__mutmut_1",
+      "rationale": "Values outside either support boundary must produce zero.",
+      "source": "src/pelicanbench/scoring.py",
+      "source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+      "status": "killed",
+      "target": "_range_score",
+      "tests": [
+        "tests/unit/test_scoring_range.py"
+      ],
+      "trial": "range-native-01/trial.json"
+    },
+    {
+      "after": "ideal_low < value <= ideal_high",
+      "baseline": "baseline-01",
+      "before": "ideal_low <= value <= ideal_high",
+      "expectation": "killed",
+      "group": "native-survivor-recheck",
+      "id": "range-native-04",
+      "mutated_source_sha256": "cc625202aac7eed8ec91342ba957fa7c4ee7b202feb0d9f1fc2eaad1d4b6f81d",
+      "native_mutant_reference": "pelicanbench.scoring.x__range_score__mutmut_4",
+      "rationale": "The exact lower plateau endpoint must score one, not enter the falling ramp.",
+      "source": "src/pelicanbench/scoring.py",
+      "source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+      "status": "killed",
+      "target": "_range_score",
+      "tests": [
+        "tests/unit/test_scoring_range.py"
+      ],
+      "trial": "range-native-04/trial.json"
+    },
+    {
+      "after": "return 2.0",
+      "baseline": "baseline-01",
+      "before": "return 1.0",
+      "expectation": "killed",
+      "group": "native-survivor-recheck",
+      "id": "range-native-06",
+      "mutated_source_sha256": "d3477a8d0e8250153aeea90d978a9d315a100dce683f7d8b15abe251301606f8",
+      "native_mutant_reference": "pelicanbench.scoring.x__range_score__mutmut_6",
+      "rationale": "The plateau is bounded at one.",
+      "source": "src/pelicanbench/scoring.py",
+      "source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+      "status": "killed",
+      "target": "_range_score",
+      "tests": [
+        "tests/unit/test_scoring_range.py"
+      ],
+      "trial": "range-native-06/trial.json"
+    },
+    {
+      "after": "(value - low) * max",
+      "baseline": "baseline-01",
+      "before": "(value - low) / max",
+      "expectation": "killed",
+      "group": "native-survivor-recheck",
+      "id": "range-native-08",
+      "mutated_source_sha256": "0a4951e4b00ccd4e3c004eb41f3b7c19c2316844dd7072f22bbe2a27b649318f",
+      "native_mutant_reference": "pelicanbench.scoring.x__range_score__mutmut_8",
+      "rationale": "A non-unit ramp width requires division.",
+      "source": "src/pelicanbench/scoring.py",
+      "source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+      "status": "killed",
+      "target": "_range_score",
+      "tests": [
+        "tests/unit/test_scoring_range.py"
+      ],
+      "trial": "range-native-08/trial.json"
+    },
+    {
+      "after": "(value + low)",
+      "baseline": "baseline-01",
+      "before": "(value - low)",
+      "expectation": "killed",
+      "group": "native-survivor-recheck",
+      "id": "range-native-09",
+      "mutated_source_sha256": "6910e7b4582254ae5c8ac4f057ef42e4760366345e72d0d0fa8c2020f1a8e01f",
+      "native_mutant_reference": "pelicanbench.scoring.x__range_score__mutmut_9",
+      "rationale": "A nonzero support origin must be subtracted.",
+      "source": "src/pelicanbench/scoring.py",
+      "source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+      "status": "killed",
+      "target": "_range_score",
+      "tests": [
+        "tests/unit/test_scoring_range.py"
+      ],
+      "trial": "range-native-09/trial.json"
+    },
+    {
+      "after": "value < low",
+      "baseline": "baseline-01",
+      "before": "value <= low",
+      "expectation": "survived",
+      "group": "native-survivor-recheck",
+      "id": "range-native-02",
+      "mutated_source_sha256": "d6172f0928586a3006e804d3fb68832cc7f43a62c8cf604891d50c1ce90a8142",
+      "native_mutant_reference": "pelicanbench.scoring.x__range_score__mutmut_2",
+      "rationale": "Under strictly ordered cutoffs, the rising ramp also evaluates to zero at low: equivalent domain boundary.",
+      "source": "src/pelicanbench/scoring.py",
+      "source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+      "status": "survived",
+      "target": "_range_score",
+      "tests": [
+        "tests/unit/test_scoring_range.py"
+      ],
+      "trial": "range-native-02/trial.json"
+    },
+    {
+      "after": "value > high",
+      "baseline": "baseline-01",
+      "before": "value >= high",
+      "expectation": "survived",
+      "group": "native-survivor-recheck",
+      "id": "range-native-03",
+      "mutated_source_sha256": "42ec704734b22a8a5f1453bbd80f9b7cf69b74f34fb9838fc782577f68929d23",
+      "native_mutant_reference": "pelicanbench.scoring.x__range_score__mutmut_3",
+      "rationale": "Under strictly ordered cutoffs, the falling ramp also evaluates to zero at high: equivalent domain boundary.",
+      "source": "src/pelicanbench/scoring.py",
+      "source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+      "status": "survived",
+      "target": "_range_score",
+      "tests": [
+        "tests/unit/test_scoring_range.py"
+      ],
+      "trial": "range-native-03/trial.json"
+    },
+    {
+      "after": "if value <= ideal_low:",
+      "baseline": "baseline-01",
+      "before": "if value < ideal_low:",
+      "expectation": "survived",
+      "group": "native-survivor-recheck",
+      "id": "range-native-07",
+      "mutated_source_sha256": "3ce8832ed6b2b99c7e138c1d7cdceec4c1128fb9365bbb0670ec95326fe09f6b",
+      "native_mutant_reference": "pelicanbench.scoring.x__range_score__mutmut_7",
+      "rationale": "The preceding inclusive plateau already consumes ideal_low: equivalent domain branch.",
+      "source": "src/pelicanbench/scoring.py",
+      "source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+      "status": "survived",
+      "target": "_range_score",
+      "tests": [
+        "tests/unit/test_scoring_range.py"
+      ],
+      "trial": "range-native-07/trial.json"
+    },
+    {
+      "after": "pass",
+      "baseline": "baseline-02",
+      "before": "self.history.clear()",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-reset-history",
+      "mutated_source_sha256": "e5308ec778feefa650c8b9dc27184c03798178f2e87442d150087183b8be4f37",
+      "rationale": "Reset must clear retained history.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "status": "killed",
+      "target": "CanvasEnvironment.reset",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history"
+      ],
+      "trial": "canvas-reset-history/trial.json"
+    },
+    {
+      "after": "pass",
+      "baseline": "baseline-02",
+      "before": "self.checkpoints.clear()",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-reset-checkpoints",
+      "mutated_source_sha256": "6f371165c475de66b57761db6fef033fb05de6a7edbf89f36d2147ddb0c1fefe",
+      "rationale": "Reset must clear retained checkpoints.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "status": "killed",
+      "target": "CanvasEnvironment.reset",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history"
+      ],
+      "trial": "canvas-reset-checkpoints/trial.json"
+    },
+    {
+      "after": "pass",
+      "baseline": "baseline-02",
+      "before": "self.events.clear()",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-reset-events",
+      "mutated_source_sha256": "a6dca18b4113c56ad5b67f9167904b99ecbc36831ac2adef68fd3c160c7e33e2",
+      "rationale": "Reset must clear retained events.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "status": "killed",
+      "target": "CanvasEnvironment.reset",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_reset_clears_all_observable_history"
+      ],
+      "trial": "canvas-reset-events/trial.json"
+    },
+    {
+      "after": "\"elements\": ordered",
+      "baseline": "baseline-03",
+      "before": "\"elements\": deepcopy(ordered)",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-state-detachment",
+      "mutated_source_sha256": "5553153fce9b4475538d7e6593798088a00421f059f47c2ac21df8bac1cb19b2",
+      "rationale": "Returned nested state must not mutate the environment.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "status": "killed",
+      "target": "CanvasEnvironment.state",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_state_returns_detached_values_and_observed_steps"
+      ],
+      "trial": "canvas-state-detachment/trial.json"
+    },
+    {
+      "after": "\"steps\": 0",
+      "baseline": "baseline-03",
+      "before": "\"steps\": len(self.events)",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-state-step-count",
+      "mutated_source_sha256": "d4ab07adf340134a0fb547d156c2f02ca97ca1afc0c04156533f016ccd2c6cde",
+      "rationale": "Observed step count must reflect retained events.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "status": "killed",
+      "target": "CanvasEnvironment.state",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_state_returns_detached_values_and_observed_steps"
+      ],
+      "trial": "canvas-state-step-count/trial.json"
+    },
+    {
+      "after": "len(self.elements) > self.max_elements",
+      "baseline": "baseline-04",
+      "before": "len(self.elements) >= self.max_elements",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-step-capacity",
+      "mutated_source_sha256": "20b3a7cf3150a05fd7491a87d8c335e5af51b37e30fd04c896beb0a458523e79",
+      "rationale": "Capacity rejection must happen atomically at the configured bound.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "status": "killed",
+      "target": "CanvasEnvironment.step",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_capacity_failure_preserves_state_and_undo_history"
+      ],
+      "trial": "canvas-step-capacity/trial.json"
+    },
+    {
+      "after": "pass",
+      "baseline": "baseline-05",
+      "before": "self.history.append(deepcopy(self.elements))",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-restore-history",
+      "mutated_source_sha256": "41962066dd98fd62443bc167fd29a6e4f612804971723cf8100f48f5e96c9ac0",
+      "rationale": "Restore must remain undoable.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "status": "killed",
+      "target": "CanvasEnvironment.restore",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_restore_detaches_checkpoint_and_preserves_undo"
+      ],
+      "trial": "canvas-restore-history/trial.json"
+    },
+    {
+      "after": "self.checkpoints[checkpoint_id]",
+      "baseline": "baseline-05",
+      "before": "deepcopy(self.checkpoints[checkpoint_id])",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-restore-detachment",
+      "mutated_source_sha256": "f347dc801181776cf51bdc816a300fee1874ef835a8903072170418af24907a9",
+      "rationale": "Restoring must not expose mutable checkpoint values.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "status": "killed",
+      "target": "CanvasEnvironment.restore",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_restore_detaches_checkpoint_and_preserves_undo"
+      ],
+      "trial": "canvas-restore-detachment/trial.json"
+    },
+    {
+      "after": "escape(str(value), quote=False)",
+      "baseline": "baseline-06",
+      "before": "escape(str(value), quote=True)",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-svg-quote-escape",
+      "mutated_source_sha256": "b5bf02b5092e73111bff69b9b775286befa1e92c38808d3561051dd78c4012ad",
+      "rationale": "Attribute content must not create XML attributes or malformed SVG.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "status": "killed",
+      "target": "CanvasEnvironment.to_svg",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_svg_escapes_attribute_content_without_new_attributes"
+      ],
+      "trial": "canvas-svg-quote-escape/trial.json"
+    },
+    {
+      "after": "",
+      "baseline": "baseline-07",
+      "before": "\"javascript:\" in candidate or ",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-sanitizer-javascript",
+      "mutated_source_sha256": "622fb0b5b10d36e342bd7b2cd708a0267475f570e4ea73090542e2f7a78deee0",
+      "rationale": "The static method must reject the javascript active/external scheme.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "status": "killed",
+      "target": "CanvasEnvironment._sanitize_element",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme"
+      ],
+      "trial": "canvas-sanitizer-javascript/trial.json"
+    },
+    {
+      "after": "",
+      "baseline": "baseline-07",
+      "before": "\"url(\" in candidate or ",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-sanitizer-url",
+      "mutated_source_sha256": "294f3257099935ea4e4a6fb76b6e7e6097a668b5010f75799fb5b9de402302ff",
+      "rationale": "The static method must reject the url active/external scheme.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "status": "killed",
+      "target": "CanvasEnvironment._sanitize_element",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme"
+      ],
+      "trial": "canvas-sanitizer-url/trial.json"
+    },
+    {
+      "after": "",
+      "baseline": "baseline-07",
+      "before": " or \"data:\" in candidate",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "canvas-sanitizer-data",
+      "mutated_source_sha256": "1a44f78c1ba40e11cb9584894a6b860723158c61bc088defd78d7b6eac25b8b5",
+      "rationale": "The static method must reject the data active/external scheme.",
+      "source": "src/pelicanbench/canvas.py",
+      "source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "status": "killed",
+      "target": "CanvasEnvironment._sanitize_element",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_canvas_static_sanitizer_rejects_each_active_attribute_scheme"
+      ],
+      "trial": "canvas-sanitizer-data/trial.json"
+    },
+    {
+      "after": "return ()",
+      "baseline": "baseline-08",
+      "before": "return tuple(self._responses)",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "session-completed-stages",
+      "mutated_source_sha256": "a18438ae9b1084f0bf0d7eb8d279261386f031d57c9597b4423d0a01b557fbc6",
+      "rationale": "Completed-stage property must expose locked responses.",
+      "source": "src/pelicanbench/human_study.py",
+      "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+      "status": "killed",
+      "target": "CalibrationSession.completed_stages",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+      ],
+      "trial": "session-completed-stages/trial.json"
+    },
+    {
+      "after": "if stage in self._responses:",
+      "baseline": "baseline-09",
+      "before": "if stage not in self._responses:",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "session-next-stage",
+      "mutated_source_sha256": "3ef3c745bea06b4b209a354ff158b63286b29b33ebadeb1354e095b5ed761155",
+      "rationale": "The next-stage property must follow the prescribed order.",
+      "source": "src/pelicanbench/human_study.py",
+      "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+      "status": "killed",
+      "target": "CalibrationSession.next_stage",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+      ],
+      "trial": "session-next-stage/trial.json"
+    },
+    {
+      "after": "return True",
+      "baseline": "baseline-10",
+      "before": "return \"blind-recognition\" in self._responses",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "session-prompt-disclosure",
+      "mutated_source_sha256": "049a0855e7b5c81aa88b943722e1f1ed611754b173e278e5f40525b30a6b95d4",
+      "rationale": "Prompt disclosure must remain blocked before blind recognition.",
+      "source": "src/pelicanbench/human_study.py",
+      "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+      "status": "killed",
+      "target": "CalibrationSession.prompt_disclosure_permitted",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+      ],
+      "trial": "session-prompt-disclosure/trial.json"
+    },
+    {
+      "after": "if False:",
+      "baseline": "baseline-11",
+      "before": "if stage != self.next_stage:",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "session-submit-order",
+      "mutated_source_sha256": "2f97fd8257c4277b74106d7d775839521df10089d688b9e5155576200c155a6f",
+      "rationale": "Out-of-order submission must fail at the order gate.",
+      "source": "src/pelicanbench/human_study.py",
+      "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+      "status": "killed",
+      "target": "CalibrationSession.submit",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_session_property_state_and_blind_before_prompt_order"
+      ],
+      "trial": "session-submit-order/trial.json"
+    },
+    {
+      "after": "if False:",
+      "baseline": "baseline-12",
+      "before": "if stage in self._responses:",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "session-submit-lock",
+      "mutated_source_sha256": "80432908ce3a6a35f45941c480dbab214f4055bd6951cf52034b5084858c98e2",
+      "rationale": "Repeated submission must preserve the locked response and its receipt.",
+      "source": "src/pelicanbench/human_study.py",
+      "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+      "status": "killed",
+      "target": "CalibrationSession.submit",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_session_locked_response_and_export_retain_receipt"
+      ],
+      "trial": "session-submit-lock/trial.json"
+    },
+    {
+      "after": "\"responses\": {}",
+      "baseline": "baseline-13",
+      "before": "\"responses\": dict(self._responses)",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "session-export-responses",
+      "mutated_source_sha256": "82da64d7fe602a20138f58f4a6d0ebd23d29532b2f9212455307955c3363a94e",
+      "rationale": "Export must retain the actual locked response.",
+      "source": "src/pelicanbench/human_study.py",
+      "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+      "status": "killed",
+      "target": "CalibrationSession.export",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_session_locked_response_and_export_retain_receipt"
+      ],
+      "trial": "session-export-responses/trial.json"
+    },
+    {
+      "after": "return True",
+      "baseline": "baseline-14",
+      "before": "return not (self.missing_fields or self.invalid_fields or self.prohibited_fields)",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "response-validation-property",
+      "mutated_source_sha256": "8d4ac561eacc7ae2d646ce34d1836a06ba17679b9fdc133de96d9a8ed1019f38",
+      "rationale": "Missing required data must remain invalid.",
+      "source": "src/pelicanbench/human_study.py",
+      "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+      "status": "killed",
+      "target": "ResponseValidation.valid",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_response_validation_property_and_export_preserve_invalidity"
+      ],
+      "trial": "response-validation-property/trial.json"
+    },
+    {
+      "after": "value[\"valid\"] = True",
+      "baseline": "baseline-15",
+      "before": "value[\"valid\"] = self.valid",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "response-validation-export",
+      "mutated_source_sha256": "72ab5f184de514072d049ad63dcb9a4258c08311de4f20577ea90f72888037fa",
+      "rationale": "Serialization must retain invalidity.",
+      "source": "src/pelicanbench/human_study.py",
+      "source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+      "status": "killed",
+      "target": "ResponseValidation.as_dict",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_response_validation_property_and_export_preserve_invalidity"
+      ],
+      "trial": "response-validation-export/trial.json"
+    },
+    {
+      "after": "if False:",
+      "baseline": "baseline-16",
+      "before": "if self.attempts < 1:",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "model-outcome-attempts",
+      "mutated_source_sha256": "7be7255476dd61727e98a65c30e29be6554670ca96384374443becfad0575461",
+      "rationale": "Frozen outcome construction must reject inconsistent evidence.",
+      "source": "src/pelicanbench/qualification.py",
+      "source_sha256": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+      "status": "killed",
+      "target": "ModelQualificationOutcome.__post_init__",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts"
+      ],
+      "trial": "model-outcome-attempts/trial.json"
+    },
+    {
+      "after": "if False:",
+      "baseline": "baseline-16",
+      "before": "if self.first_attempt_success and not self.eventual_success:",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "model-outcome-first-attempt",
+      "mutated_source_sha256": "311278664bc3760c20b69ef20040d5a931068d3c01075538f63498033e66138d",
+      "rationale": "Frozen outcome construction must reject inconsistent evidence.",
+      "source": "src/pelicanbench/qualification.py",
+      "source_sha256": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+      "status": "killed",
+      "target": "ModelQualificationOutcome.__post_init__",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts"
+      ],
+      "trial": "model-outcome-first-attempt/trial.json"
+    },
+    {
+      "after": "if False:",
+      "baseline": "baseline-16",
+      "before": "if self.secure_render and not self.valid_svg:",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "model-outcome-secure-render",
+      "mutated_source_sha256": "7058db2bdbdff73265febc4ff5ba3a3f889264ce4937284c9cee1b5bc385578a",
+      "rationale": "Frozen outcome construction must reject inconsistent evidence.",
+      "source": "src/pelicanbench/qualification.py",
+      "source_sha256": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+      "status": "killed",
+      "target": "ModelQualificationOutcome.__post_init__",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_model_outcome_rejects_inconsistent_evidence_and_attempts"
+      ],
+      "trial": "model-outcome-secure-render/trial.json"
+    },
+    {
+      "after": "if False:",
+      "baseline": "baseline-17",
+      "before": "if not isinstance(getattr(self, field), bool):",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "judge-outcome-booleans",
+      "mutated_source_sha256": "12c51d79fffa4809de6043bbb58625d6c4a99825ba40249a6303efb7e18200c9",
+      "rationale": "A numeric truthy value is not a qualification boolean.",
+      "source": "src/pelicanbench/qualification.py",
+      "source_sha256": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+      "status": "killed",
+      "target": "JudgeQualificationOutcome.__post_init__",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_judge_outcome_requires_booleans_and_bounded_numeric_agreement"
+      ],
+      "trial": "judge-outcome-booleans/trial.json"
+    },
+    {
+      "after": "if False and (",
+      "baseline": "baseline-17",
+      "before": "if agreement is not None and (",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "judge-outcome-agreement",
+      "mutated_source_sha256": "d064bb5a878cc3ca142a1d60798470a663f3b63f3386c471634d942e1a6f3923",
+      "rationale": "Human agreement must be a finite number in [0,1], excluding bool.",
+      "source": "src/pelicanbench/qualification.py",
+      "source_sha256": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+      "status": "killed",
+      "target": "JudgeQualificationOutcome.__post_init__",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_judge_outcome_requires_booleans_and_bounded_numeric_agreement"
+      ],
+      "trial": "judge-outcome-agreement/trial.json"
+    },
+    {
+      "after": "if getattr(self, name) < 0:",
+      "baseline": "baseline-18",
+      "before": "if getattr(self, name) <= 0:",
+      "expectation": "killed",
+      "group": "decorated-method",
+      "id": "simon-policy-positive-bounds",
+      "mutated_source_sha256": "97d874b41d00662d2958c4b1ab0ac7a3710885bfc7ebaf33995a84c5fff93f0c",
+      "rationale": "All three corpus resource bounds must be positive, not zero.",
+      "source": "src/pelicanbench/simon_corpus.py",
+      "source_sha256": "a2c7a7596b99ad80e5797ae1df24ccd9e57ab7eb199f9136f5e9ca9cbe95d2e6",
+      "status": "killed",
+      "target": "SimonCorpusPolicy.__post_init__",
+      "tests": [
+        "tests/mutation/test_decorated_method_behaviors.py::test_simon_policy_enforces_every_positive_bound"
+      ],
+      "trial": "simon-policy-positive-bounds/trial.json"
+    }
+  ],
+  "complete": true,
+  "counts": {
+    "killed": 31,
+    "survived": 3
+  },
+  "decorated_class_inventory": [
+    {
+      "class": "GenerationResult",
+      "declared_methods": [],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/adapters.py",
+      "unselected_methods": []
+    },
+    {
+      "class": "AgentEvent",
+      "declared_methods": [],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/autonomous.py",
+      "unselected_methods": []
+    },
+    {
+      "class": "AutonomousRun",
+      "declared_methods": [],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/autonomous.py",
+      "unselected_methods": []
+    },
+    {
+      "class": "CanvasEnvironment",
+      "declared_methods": [
+        "CanvasEnvironment.reset",
+        "CanvasEnvironment.state",
+        "CanvasEnvironment.step",
+        "CanvasEnvironment.restore",
+        "CanvasEnvironment.to_svg",
+        "CanvasEnvironment._sanitize_element"
+      ],
+      "decorators": [
+        "dataclass(slots=True)"
+      ],
+      "selected_methods": [
+        "CanvasEnvironment.reset",
+        "CanvasEnvironment.state",
+        "CanvasEnvironment.step",
+        "CanvasEnvironment.restore",
+        "CanvasEnvironment.to_svg",
+        "CanvasEnvironment._sanitize_element"
+      ],
+      "source": "src/pelicanbench/canvas.py",
+      "unselected_methods": []
+    },
+    {
+      "class": "ContractVerification",
+      "declared_methods": [
+        "ContractVerification.as_dict"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/contracts.py",
+      "unselected_methods": [
+        "ContractVerification.as_dict"
+      ]
+    },
+    {
+      "class": "CandidateFinding",
+      "declared_methods": [
+        "CandidateFinding.as_dict"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/candidate.py",
+      "unselected_methods": [
+        "CandidateFinding.as_dict"
+      ]
+    },
+    {
+      "class": "CandidateValidationReport",
+      "declared_methods": [
+        "CandidateValidationReport.passed",
+        "CandidateValidationReport.as_dict"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/candidate.py",
+      "unselected_methods": [
+        "CandidateValidationReport.passed",
+        "CandidateValidationReport.as_dict"
+      ]
+    },
+    {
+      "class": "PromptRecord",
+      "declared_methods": [
+        "PromptRecord.from_mapping",
+        "PromptRecord.as_dict"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/empirical_nlp.py",
+      "unselected_methods": [
+        "PromptRecord.from_mapping",
+        "PromptRecord.as_dict"
+      ]
+    },
+    {
+      "class": "EntityMention",
+      "declared_methods": [
+        "EntityMention.as_dict"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/empirical_nlp.py",
+      "unselected_methods": [
+        "EntityMention.as_dict"
+      ]
+    },
+    {
+      "class": "PromptAnnotation",
+      "declared_methods": [
+        "PromptAnnotation.as_dict"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/empirical_nlp.py",
+      "unselected_methods": [
+        "PromptAnnotation.as_dict"
+      ]
+    },
+    {
+      "class": "ResponseValidation",
+      "declared_methods": [
+        "ResponseValidation.valid",
+        "ResponseValidation.as_dict"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [
+        "ResponseValidation.valid",
+        "ResponseValidation.as_dict"
+      ],
+      "source": "src/pelicanbench/human_study.py",
+      "unselected_methods": []
+    },
+    {
+      "class": "StageReceipt",
+      "declared_methods": [
+        "StageReceipt.as_dict"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/human_study.py",
+      "unselected_methods": [
+        "StageReceipt.as_dict"
+      ]
+    },
+    {
+      "class": "CalibrationSession",
+      "declared_methods": [
+        "CalibrationSession.completed_stages",
+        "CalibrationSession.next_stage",
+        "CalibrationSession.prompt_disclosure_permitted",
+        "CalibrationSession.submit",
+        "CalibrationSession.export"
+      ],
+      "decorators": [
+        "dataclass(slots=True)"
+      ],
+      "selected_methods": [
+        "CalibrationSession.completed_stages",
+        "CalibrationSession.next_stage",
+        "CalibrationSession.prompt_disclosure_permitted",
+        "CalibrationSession.submit",
+        "CalibrationSession.export"
+      ],
+      "source": "src/pelicanbench/human_study.py",
+      "unselected_methods": []
+    },
+    {
+      "class": "ProspectiveCell",
+      "declared_methods": [
+        "ProspectiveCell.as_dict"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/prospective.py",
+      "unselected_methods": [
+        "ProspectiveCell.as_dict"
+      ]
+    },
+    {
+      "class": "ProspectiveStage",
+      "declared_methods": [
+        "ProspectiveStage.as_dict"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/prospective.py",
+      "unselected_methods": [
+        "ProspectiveStage.as_dict"
+      ]
+    },
+    {
+      "class": "ProspectivePilotPlan",
+      "declared_methods": [
+        "ProspectivePilotPlan.summary"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/prospective.py",
+      "unselected_methods": [
+        "ProspectivePilotPlan.summary"
+      ]
+    },
+    {
+      "class": "ModelQualificationCell",
+      "declared_methods": [
+        "ModelQualificationCell.as_dict"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/qualification.py",
+      "unselected_methods": [
+        "ModelQualificationCell.as_dict"
+      ]
+    },
+    {
+      "class": "ModelQualificationOutcome",
+      "declared_methods": [
+        "ModelQualificationOutcome.__post_init__"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [
+        "ModelQualificationOutcome.__post_init__"
+      ],
+      "source": "src/pelicanbench/qualification.py",
+      "unselected_methods": []
+    },
+    {
+      "class": "ModelQualificationResult",
+      "declared_methods": [
+        "ModelQualificationResult.as_dict"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/qualification.py",
+      "unselected_methods": [
+        "ModelQualificationResult.as_dict"
+      ]
+    },
+    {
+      "class": "JudgeQualificationCell",
+      "declared_methods": [
+        "JudgeQualificationCell.as_dict"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/qualification.py",
+      "unselected_methods": [
+        "JudgeQualificationCell.as_dict"
+      ]
+    },
+    {
+      "class": "JudgeQualificationOutcome",
+      "declared_methods": [
+        "JudgeQualificationOutcome.__post_init__"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [
+        "JudgeQualificationOutcome.__post_init__"
+      ],
+      "source": "src/pelicanbench/qualification.py",
+      "unselected_methods": []
+    },
+    {
+      "class": "JudgeQualificationResult",
+      "declared_methods": [
+        "JudgeQualificationResult.as_dict"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/qualification.py",
+      "unselected_methods": [
+        "JudgeQualificationResult.as_dict"
+      ]
+    },
+    {
+      "class": "SimonCorpusPolicy",
+      "declared_methods": [
+        "SimonCorpusPolicy.__post_init__"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [
+        "SimonCorpusPolicy.__post_init__"
+      ],
+      "source": "src/pelicanbench/simon_corpus.py",
+      "unselected_methods": []
+    },
+    {
+      "class": "SimonAtomEntry",
+      "declared_methods": [
+        "SimonAtomEntry.as_dict"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/simon_corpus.py",
+      "unselected_methods": [
+        "SimonAtomEntry.as_dict"
+      ]
+    },
+    {
+      "class": "SimonAtomCorpus",
+      "declared_methods": [
+        "SimonAtomCorpus.summary"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/simon_corpus.py",
+      "unselected_methods": [
+        "SimonAtomCorpus.summary"
+      ]
+    },
+    {
+      "class": "SimulationStep",
+      "declared_methods": [
+        "SimulationStep.as_dict"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/simulation.py",
+      "unselected_methods": [
+        "SimulationStep.as_dict"
+      ]
+    },
+    {
+      "class": "SimulationReceipt",
+      "declared_methods": [
+        "SimulationReceipt.as_dict"
+      ],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/simulation.py",
+      "unselected_methods": [
+        "SimulationReceipt.as_dict"
+      ]
+    },
+    {
+      "class": "FaultInjection",
+      "declared_methods": [],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/simulation.py",
+      "unselected_methods": []
+    },
+    {
+      "class": "SVGInspection",
+      "declared_methods": [],
+      "decorators": [
+        "dataclass(frozen=True, slots=True)"
+      ],
+      "selected_methods": [],
+      "source": "src/pelicanbench/svg.py",
+      "unselected_methods": []
+    }
+  ],
+  "elapsed_seconds": 22.5045,
+  "evidence_level": "E2",
+  "exclusions": [
+    {
+      "reason": "Original 5103-case counts and 1526 survivor inventory remain unchanged. Eight source replays are reported separately.",
+      "scope": "native mutmut historical results"
+    },
+    {
+      "reason": "Expected equivalent survivors only under strictly ordered finite cutoffs; no general equivalence claim for malformed or unordered cutoffs.",
+      "scope": "range-native-02, range-native-03, range-native-07"
+    },
+    {
+      "reason": "The lane qualifies its intact-decorator mechanism and selected consequential behaviors; unselected methods are not tested or counted as killed.",
+      "scope": "decorated classes and methods outside the explicit case list"
+    },
+    {
+      "reason": "No invented source mutation for generated __init__, __eq__, or other compiler-generated methods.",
+      "scope": "dataclass-generated methods without source method bodies"
+    },
+    {
+      "reason": "Public synthetic source mutations provide technical E2 evidence only; they do not substitute for human or independent studies.",
+      "scope": "empirical visual robustness and independent scorer challenges"
+    }
+  ],
+  "expectations_met": true,
+  "finished_at": "2026-12-15T11:36:35.766847+00:00",
+  "group_counts": {
+    "decorated-method": {
+      "killed": 26
+    },
+    "native-survivor-recheck": {
+      "killed": 5,
+      "survived": 3
+    }
+  },
+  "input_sha256": {
+    "src/pelicanbench/__init__.py": "b89c1ba82fa1e7ee5958c0f1960dfee0f2bfc42f31e78e37b74e2782808529c3",
+    "src/pelicanbench/adapters.py": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+    "src/pelicanbench/assurance.py": "405a6c3b8efa71e366b2de030533ac6646ae7dab94fbaadd4fa0d929a9aafed5",
+    "src/pelicanbench/autonomous.py": "4f226f1ef1b92e27011b53763c1541d08fab437c0459639dde85836fa1f5f9a1",
+    "src/pelicanbench/blinding.py": "073d82d455a34783bd3fbe5331b0fbfd7d0cabe4b49cb6455b9c1ad2c4730298",
+    "src/pelicanbench/calibration.py": "146bc231c9e738f217e235808cf3d28b27aca038687102768f129e175e7fd8b1",
+    "src/pelicanbench/calibration_ops.py": "6eddc2fc6413df958d47dd04164397afa6c70f8d20eca6a35fc3644ac7c0f824",
+    "src/pelicanbench/campaign.py": "89697246994d6041401727fa5f4e769fee05336c3bb75251f4142512b0dfe1da",
+    "src/pelicanbench/campaign_store.py": "c72cb9a07094a08b1f8f18e76f40d741452162251eed0f734dea05fc1e0d233d",
+    "src/pelicanbench/campaign_worker.py": "2e7526b9cae696edef5c8417e700d78197e02930e78157e7ebae5e24b7717430",
+    "src/pelicanbench/candidate.py": "84ff31c85d8672e466643e5766af97c1720bc273382dca1b8e29aa19c551d2cd",
+    "src/pelicanbench/canvas.py": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+    "src/pelicanbench/challenge.py": "20f8a217df8b214c79c4c4a1d9f1351f466def11a2e2143b37d129083742dc7f",
+    "src/pelicanbench/cli.py": "d0444e7c8525e370573bad0f67b15160801925a4c8eaa5b0cab3af784ca77030",
+    "src/pelicanbench/coercion.py": "3dcb28e36b859984d03daf332f05ee29d300754a3ed10ad17b7d08658a126c55",
+    "src/pelicanbench/conductor_docs.py": "f5e8f543e7f67b3256964282bb344a18319062214ea160c3db20731c03266fe2",
+    "src/pelicanbench/contracts.py": "3887e73a62a3f9fe20dd74392baa2ce778cff11205bf9fd4bb017db5eb11625e",
+    "src/pelicanbench/corpus.py": "b6409037c2805e861666f4c3ce91bc0d8cb8fffd70311b0fd3f834cf2f68d5e9",
+    "src/pelicanbench/corpus_cli.py": "e2d0d6318dbb14a417ae41bd3f62d36498a4ea17a893fa7a5673d48d0f99a54c",
+    "src/pelicanbench/crossed_candidate.py": "a0c39f32aa98d076ddbc9e19edb9a5faae723bf60dd797ccc8508de07ba31788",
+    "src/pelicanbench/crossed_reml.py": "8e1f18272928ce8ff024401d72915e85688d2e2912833c4e9e0e98aa8262db3f",
+    "src/pelicanbench/crossed_scalable.py": "02ba5c7512250d78b5f580d03d766c52e4fabb472c98b5afa860c17cde652a06",
+    "src/pelicanbench/cycling.py": "4ca896b5701f743504c64d657e32196b5fc509a34aed3ec3cb663c2dd3cee90f",
+    "src/pelicanbench/cycling_cli.py": "da711eabf33cf49cd418aa16d74fc1d101b8dd3f8058150473592c9fcdd6ae6b",
+    "src/pelicanbench/design_assurance.py": "8809b4ff0336d498e25aceb2d527d995369813e0d2eebb82b916e91425a59d8d",
+    "src/pelicanbench/drift.py": "91773b8b3712fac52bee5621c1eec7b93cc692b4f477de2de2da7adba56be4fe",
+    "src/pelicanbench/ecosystem.py": "565cecd20291e00706ac4779d3f65e4b5010172b5ce6a0accdde75b6789d3413",
+    "src/pelicanbench/empirical_nlp.py": "7d968f9f4dc7b42403b451cab2cb6d3754f46fb4e1a3edfe2fe7411d3da9ad0d",
+    "src/pelicanbench/environments.py": "456fac066cefb34caa461548b25f9f6510abfd80b3fd69851e4cb7fe6df8fc07",
+    "src/pelicanbench/explorer.py": "56535a51031a52c0cfdb629f51b8c29410337e988b5aceedaf4fe3cc3f9649d6",
+    "src/pelicanbench/fuzzing.py": "84cc19460b9eaf6a1da2ef42d94207cbe18814779b03790fc775478837e76293",
+    "src/pelicanbench/hub_publication.py": "e517b62cc62921a3a4d40860b0c70f1fc9d486d1dd3e5b94d702cc38191c1604",
+    "src/pelicanbench/human_collection_http_v2.py": "af93c12ef309d2491cbe903ef54109416460d63ad547833029fbe0d0acaaa4d3",
+    "src/pelicanbench/human_collection_v2.py": "479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7",
+    "src/pelicanbench/human_eval.py": "a841f8b620449ea2fad74116757457a415a523212e80e53ee1ea04f65282e8d8",
+    "src/pelicanbench/human_reference.py": "56a019b2243d3865ca4bd2f3beefdb358197c81f4bd80db93268f909e22f5dc2",
+    "src/pelicanbench/human_study.py": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "src/pelicanbench/human_study_exchange.py": "bbf38bd6eae2e500bdabce990a450c435c15c579188119e37883199faf01991c",
+    "src/pelicanbench/image_analysis.py": "3cfa03774dbcbb9eecc24111591c8440180a7bd432526640a9f084a97badb30c",
+    "src/pelicanbench/interoperability.py": "7fcab77be36ff919706912e7ecac9f860137520d699418084054a6a545487b56",
+    "src/pelicanbench/io.py": "39b1f7c0dad9765ba2b51c0f0253ff98008c3283e1e141c5e2f28a76c4ae6014",
+    "src/pelicanbench/judge_calibration.py": "d36f6815c993a345c437a0d33e55426feaf629a80761a554148f82b03285d855",
+    "src/pelicanbench/judge_firewall.py": "fe8cd3a9d2d3c39190a7694578af6cd1fa62c8d3b6c07ba5bee552bb5c5315b6",
+    "src/pelicanbench/longitudinal.py": "21a18f7c74ace89204128480da6f90842ffe13ddecfd2435b1e21991e53cab32",
+    "src/pelicanbench/manifest.py": "e062c0e8e43f2408da091ddcabda2011f29857119185607a53bf258417dfd6e1",
+    "src/pelicanbench/media_contracts.py": "49f2c66e3b88aa18a3e32c84d24f8b2ac230748864c51ef2a857f9efea9dbe9c",
+    "src/pelicanbench/metamorphic.py": "42b036728b546cbbbc0cb2198da7171fbd8a4554cf1c3c6730f2f352cebf97ef",
+    "src/pelicanbench/mock_services.py": "7eb002338ba0b66af147f629b830a69554c91da676279c1eddd6ad688a5eef72",
+    "src/pelicanbench/models.py": "8f59118fe8c926a18125e8f64e2c435c3c939236c81b3c9345eba136c7996e3a",
+    "src/pelicanbench/ontology.py": "c1eb03c9ea3d4fbf6f67afae33787dfed0fb7ef41f47a6bd3215f8fa600aa8d7",
+    "src/pelicanbench/optional_runtime.py": "9682c542f779e1cedf07c6ede60a01bd5df176a5c8afe6c981c76c2377513ee3",
+    "src/pelicanbench/pilot.py": "6a833f851727cb97c56ff2a76cab97bd13e5042cf8b813a0d374c68eaf9043dc",
+    "src/pelicanbench/power_simulation.py": "652ff2065c79a441ccc7683cc7d75f2ced685e6c2f965cf5b3cce518e19df72d",
+    "src/pelicanbench/prospective.py": "13a0c261c116fcb0a690132ca765c2f0923e945e29d6650f0fd6f21c27b6e7f1",
+    "src/pelicanbench/protocol.py": "2b78a23c7dff8f0a90eb43dbd012e2db1b2ee70c5d89a35eea7df12b10c840d7",
+    "src/pelicanbench/provenance.py": "5af8a1c8d3c1a844869802c63594f5fa437da58acc806e4dd10526127f01926b",
+    "src/pelicanbench/publication.py": "dfd65c934817e87057b9a884500362896f9451f851396cd2da529a6f78ea5f8c",
+    "src/pelicanbench/publication_references.py": "98e8345d043d27ae5dfcd10918f4c9dcb1c585b360ddd07894b524bbf667c7b8",
+    "src/pelicanbench/qualification.py": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+    "src/pelicanbench/qualification_readiness.py": "22e14866e57f62756252a0832d73a689ab8d519dea0e343a12186acd7ffc938f",
+    "src/pelicanbench/qualification_runner.py": "26772ab65a18385d385b339b0cb896d3632f8af41f917071a49b5aa92c51c62d",
+    "src/pelicanbench/reassessment.py": "21543dcf8866d0b2fcdf3997d445f1308d6929dbfd6fa9c6c5feb4ab512e7ca8",
+    "src/pelicanbench/registry.py": "f009c3839bac34b61d292f023ab70ee7c82529aac9184f62831229bafb9c3b0b",
+    "src/pelicanbench/release_manifest.py": "bd3716522d0e353335c22614933cdd3087bbe47df490077c969c5ad5eb01658e",
+    "src/pelicanbench/release_packaging.py": "6a5444570c93e3bf1b8d8684c85de8923430da4befceea95d96de6eea4ac6b81",
+    "src/pelicanbench/release_records.py": "a8ae79b3722c8192d1ac9a8f29471a030e0b7cc44f3a3fb160ac6f924ea86664",
+    "src/pelicanbench/render.py": "223c3c8b63f3807ed70c256b9befb6c7346f5100a1cf63deb7a6b3b565182b02",
+    "src/pelicanbench/render_bridge.py": "36e5e8a430997ed1ea79a1b981d241b0bea255667343fcbf016f65a76b6d8c1a",
+    "src/pelicanbench/rendered_text_audit.py": "8a57f4da2b4d57c7ccf0d7e699e8a934ece6bcd98f981f6927c96c2c9dc44bd0",
+    "src/pelicanbench/repair.py": "7a09463525fb55dd1a13aeaa204a69b48457384dcb5f7574fa6039e572d63bce",
+    "src/pelicanbench/response_retention.py": "a66a2c4661998e85c3d04c030ef2d1cc914423a5035e6cb415cd42bd3b57d4b9",
+    "src/pelicanbench/runner.py": "3dee4af1143486d5cf49e6158ff719743c38fea6672d1d3d231713ed508d1c27",
+    "src/pelicanbench/scene_cli.py": "53cd00b9a468608aa2e1cd97738f0929509dc363385ba8e9834af0b4d37e0f3e",
+    "src/pelicanbench/scenes.py": "b612fa32bce81859c39985524236e953559d1a9faf700a868ff264aec91d8560",
+    "src/pelicanbench/scoring.py": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+    "src/pelicanbench/self_learning.py": "0a52d4fa6077eb676a3eee35e8f171702446137c3d310ba16eba986482e1017c",
+    "src/pelicanbench/semantic.py": "20669b902b91fe09579af02d2a18eb04b549fc37c1c2a182208e5f2637d96339",
+    "src/pelicanbench/simon_archive.py": "5b8da606f8e98ec3d73e62e59062f523fcb3cb223e7494c4ff95eaa54015a032",
+    "src/pelicanbench/simon_corpus.py": "a2c7a7596b99ad80e5797ae1df24ccd9e57ab7eb199f9136f5e9ca9cbe95d2e6",
+    "src/pelicanbench/simulation.py": "7d6a60a7e092ebc50da22ac45828de317ec25d2e7c462c28879a2a24433bb5e0",
+    "src/pelicanbench/source_rights.py": "e38217cb72063a87e6a72e5289065476a7aac2ba766ee0bf7d5e83b318839d3c",
+    "src/pelicanbench/statistics.py": "30bd67de61bb6caa384f6fdfb2222747b66e5a2fb029debdd2578eab36148f6d",
+    "src/pelicanbench/study_freeze.py": "a7ea32d11271eb9d88aa48ca0c28270896fa2e75b7a722e2611a02c35d256ac9",
+    "src/pelicanbench/svg.py": "f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f",
+    "src/pelicanbench/svg_namespace_audit.py": "2c3630fd4c9e73046adb14aebd249844d8eb180f3990bacdf5677401f2bea2ad",
+    "src/pelicanbench/t14_custody.py": "30e60da08988d8a3efe6954fecdd7555264b99f2f3bd1e4a46b9e93df07d047f",
+    "src/pelicanbench/t14_rating.py": "59a4e856b158dca424fa10bb9dfe6585f3c56b11c7241dd50db904367cd65e30",
+    "src/pelicanbench/t14_statistics.py": "62cae96da011730cefb95a49c4561bb74434789a25011118cb912dce03a10075",
+    "src/pelicanbench/taskgen.py": "a13d6ddaa70ef5de6f9d366366d2d484cfb75c36750ce7a30c70b8365e573845",
+    "src/pelicanbench/timeutil.py": "de999cd3bb2b476724c11747ffb9491acc6a761eb56f3fc12825197f99213fd4",
+    "src/pelicanbench/trajectory.py": "e31b584c4b4ffb3bea6692af4e0768a1f8b20ab9f52585dbc0c9b8fbf1dca1be",
+    "src/pelicanbench/validation.py": "ad7fd865e039b3993e43354c54cccfa072879e44135d69a6c9fe8e574fa6fa17",
+    "src/pelicanbench/verification.py": "51e2008bb713be62e344d3ae7d24621d3e91cec152b68cddfbaec012a2259d57",
+    "src/pelicanbench/workgraph.py": "5ced07c7993f586ea21a08fb296d436d4e500d4ce4a5281e97e98c3f04d19300",
+    "tests/mutation/test_decorated_method_behaviors.py": "01dc085dbbbfeeccff569a92612625610a1e51b463e5b7819af4ff1b018d06cc",
+    "tests/unit/test_scoring_range.py": "7211ad89f23a5d1a6000bb544c1e09c89efbc015ebc6b6c095e20eda37cdb7df"
+  },
+  "kind": "supplementary-source-mutation",
+  "native_mutmut_counts_unchanged": true,
+  "plan_sha256": "185494893e549e487d9efeadca37e975934c228ad37038ca83279faf7651f76e",
+  "python": "3.14.11 (main, Dec 11 2026, 14:43:08) [Clang 23.1.3 ]",
+  "runner_sha256": "c90409971b5376fad06a6410db25f997dbe09b03ef5c280a792e485bac029030",
+  "schema_version": "1.0.0",
+  "started_at": "2026-12-15T11:36:13.259781+00:00",
+  "timeout_seconds": 20.0,
+  "witness_plugin_sha256": "956f180614fc3053797594126ce6fcaab49468e925650cb1b217d3790e6a36a3"
+}

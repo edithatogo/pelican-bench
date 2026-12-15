@@ -1,0 +1,11 @@
+{
+  "started_at": "2026-12-15T12:23:43.711494+00:00",
+  "finished_at": "2026-12-15T12:25:28.846238+00:00",
+  "seconds": 105.1347644339985,
+  "returncode": 2,
+  "log": "artifacts/all-tracks-validation/full-harness.log",
+  "log_sha256": "sha256:f767acd157d9bc514c672f1c110dc338791cbc235a42c44084ece14f71d44c67",
+  "python": "/home/agent/pelican-alltracks-venv/bin/python",
+  "base_received_main": "973d9bbc17c041cf3fe2cd92c8814cc52e38a851",
+  "scope": "Complete working implementation and received maintenance source; commit and hosted reception remain separate."
+}

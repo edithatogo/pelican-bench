@@ -1,0 +1,58 @@
+{
+  "schema_version": "pelicanbench.historical-pr-reconciliation.v1",
+  "recorded_at": "2026-12-15T11:46:00Z",
+  "source": "Primary GitHub REST PR readbacks during the current task",
+  "decisions": [
+    {
+      "repository": "edithatogo/renovate-config",
+      "number": 15,
+      "url": "https://github.com/edithatogo/renovate-config/pull/15",
+      "state": "closed",
+      "merged": true,
+      "merged_at": "2026-12-07T02:21:10Z",
+      "closed_at": "2026-12-07T02:21:10Z",
+      "merge_commit_sha": "1625f6f5e8af9de00ca2ce9be929249a7dc6a3b1",
+      "head_sha": "ea0843e0e2bba9f5ffdc251c56252971b5a8df2a",
+      "base_sha": "19c8297137dd58de7dbc83ba9de187bf7dc67e5f"
+    },
+    {
+      "repository": "edithatogo/pelican-bench",
+      "number": 194,
+      "url": "https://github.com/edithatogo/pelican-bench/pull/194",
+      "state": "closed",
+      "merged": false,
+      "merged_at": null,
+      "closed_at": "2026-12-14T22:13:09Z",
+      "merge_commit_sha": null,
+      "head_sha": "4f26921c90418dc8971ed054291404ea49d2af1a",
+      "base_sha": "d94e5300531f83f9999e21038cd1a7ca640a9873"
+    },
+    {
+      "repository": "edithatogo/pelican-bench",
+      "number": 192,
+      "url": "https://github.com/edithatogo/pelican-bench/pull/192",
+      "state": "closed",
+      "merged": false,
+      "merged_at": null,
+      "closed_at": "2026-12-14T15:39:07Z",
+      "merge_commit_sha": null,
+      "head_sha": "a6e65c75a652d2e65aadd01dd2a26c45516c184f",
+      "base_sha": "975ee688f2e0c685d6e4b88b63ff89eef09a243e"
+    },
+    {
+      "repository": "edithatogo/pelican-bench",
+      "number": 197,
+      "url": "https://github.com/edithatogo/pelican-bench/pull/197",
+      "state": "closed",
+      "merged": true,
+      "merged_at": "2026-12-14T15:38:21Z",
+      "closed_at": "2026-12-14T15:38:21Z",
+      "merge_commit_sha": "d50dc36700206052453a5c357b493dc5d467e3bb",
+      "head_sha": "fcb4a24840796bbba69c6568b6a8684d5eea0324",
+      "base_sha": "2e215c6f1e9446d9033dc9911d7cc4d49a79a3a8"
+    }
+  ],
+  "old_failed_executions_retained": true,
+  "new_source_receiving_required": true,
+  "evidence_level": "E2"
+}
