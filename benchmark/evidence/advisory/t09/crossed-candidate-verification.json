@@ -1,0 +1,607 @@
+{
+  "all_requested_fits_succeeded": false,
+  "candidate_only": true,
+  "confirmatory_eligible": false,
+  "coverage_qualified": false,
+  "empirical_observations": 0,
+  "empirical_release_claim_permitted": false,
+  "evidence_level": "E2",
+  "limitations": [
+    "Original Gaussian simulations test this candidate's assumptions, not the real study distribution.",
+    "Nonnegative moment estimates can be biased at boundaries; these are not REML estimates.",
+    "Conditional intervals omit uncertainty from estimating variance components.",
+    "Coverage diagnostics and their Monte Carlo uncertainty are observations, not promotion criteria."
+  ],
+  "model_calls": 0,
+  "numpy_version": "2.5.2",
+  "preserved_protocol": {
+    "candidate_covered_by_lock": false,
+    "lock_sha256": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+    "valid": true
+  },
+  "python_version": "3.14.11",
+  "rng": "PCG64",
+  "runtime": {
+    "machine": "x86_64",
+    "openblas_num_threads_environment": "1",
+    "system": "Linux"
+  },
+  "schema_version": "pelicanbench.crossed-candidate-simulation.v1",
+  "seed": 20261215,
+  "settings": [
+    {
+      "boundary_fits": 0,
+      "coefficient_diagnostics": {
+        "animal[heron]": {
+          "bias": -0.0031541543394424617,
+          "bias_monte_carlo_standard_error": 0.0017048392866919804,
+          "conditional_interval_coverage": 0.8625,
+          "conditional_interval_coverage_count": 69,
+          "coverage_wilson_interval": [
+            0.7703289993301341,
+            0.9214528567566089
+          ],
+          "truth": -0.03
+        },
+        "evaluator_group[group0]": {
+          "bias": -0.0012550961263755893,
+          "bias_monte_carlo_standard_error": 0.0011460370838111494,
+          "conditional_interval_coverage": 0.8,
+          "conditional_interval_coverage_count": 64,
+          "coverage_wilson_interval": [
+            0.6995375627182918,
+            0.8729715595603922
+          ],
+          "truth": -0.01
+        },
+        "intercept": {
+          "bias": -0.0022653330500274674,
+          "bias_monte_carlo_standard_error": 0.0019675726548163313,
+          "conditional_interval_coverage": 0.8875,
+          "conditional_interval_coverage_count": 71,
+          "coverage_wilson_interval": [
+            0.7998178190762713,
+            0.9396731305336952
+          ],
+          "truth": 0.5
+        },
+        "interface_class[occupy]": {
+          "bias": 0.0007515083978049649,
+          "bias_monte_carlo_standard_error": 0.0016294607755678822,
+          "conditional_interval_coverage": 0.9,
+          "conditional_interval_coverage_count": 72,
+          "coverage_wilson_interval": [
+            0.8148931119389593,
+            0.9484523844326194
+          ],
+          "truth": -0.04
+        },
+        "mobile_object@occupy[canoe]": {
+          "bias": 0.0007981615083072213,
+          "bias_monte_carlo_standard_error": 0.0022496523898045116,
+          "conditional_interval_coverage": 0.9125,
+          "conditional_interval_coverage_count": 73,
+          "coverage_wilson_interval": [
+            0.8302320449152502,
+            0.9569679982179403
+          ],
+          "truth": -0.01
+        },
+        "mobile_object@ride[bicycle]": {
+          "bias": 0.0012050500522067264,
+          "bias_monte_carlo_standard_error": 0.00294023779058632,
+          "conditional_interval_coverage": 0.775,
+          "conditional_interval_coverage_count": 62,
+          "coverage_wilson_interval": [
+            0.6721321021639266,
+            0.8526679265915338
+          ],
+          "truth": 0.02
+        },
+        "model_id[A]": {
+          "bias": -0.0002709953940885478,
+          "bias_monte_carlo_standard_error": 0.00036989737007475215,
+          "conditional_interval_coverage": 0.95,
+          "conditional_interval_coverage_count": 76,
+          "coverage_wilson_interval": [
+            0.8783772379535699,
+            0.9803864454644557
+          ],
+          "truth": 0.06
+        },
+        "model_id[A]*interface_class[occupy]": {
+          "bias": 0.0003307116928771869,
+          "bias_monte_carlo_standard_error": 0.0004003941838855928,
+          "conditional_interval_coverage": 0.95,
+          "conditional_interval_coverage_count": 76,
+          "coverage_wilson_interval": [
+            0.8783772379535699,
+            0.9803864454644557
+          ],
+          "truth": -0.012
+        },
+        "prompt_formulation[explicit]": {
+          "bias": 0.00010823094618718137,
+          "bias_monte_carlo_standard_error": 0.00035033920227386565,
+          "conditional_interval_coverage": 0.975,
+          "conditional_interval_coverage_count": 78,
+          "coverage_wilson_interval": [
+            0.91335567014422,
+            0.9931171067970295
+          ],
+          "truth": -0.015
+        }
+      },
+      "coverage_denominator": "successful fits; every failed fit retained separately",
+      "coverage_qualified": false,
+      "design_counts": {
+        "artifacts": 64,
+        "group_counts": {
+          "rater": 4,
+          "replicate_artifact": 64,
+          "scenario": 8
+        },
+        "observations": 256,
+        "residual_degrees_of_freedom": 247
+      },
+      "failures": [],
+      "fitted": 80,
+      "mean_estimated_variances": {
+        "rater": 0.00037056740744441906,
+        "replicate_artifact": 0.0006243953597710804,
+        "residual": 0.00022481038531686398,
+        "scenario": 0.0018556595354710787
+      },
+      "requested": 80,
+      "setting": "balanced",
+      "variance_truths": {
+        "rater": 0.0004,
+        "replicate_artifact": 0.0006250000000000001,
+        "residual": 0.000225,
+        "scenario": 0.0016
+      }
+    },
+    {
+      "boundary_fits": 4,
+      "coefficient_diagnostics": {
+        "animal[heron]": {
+          "bias": 0.003460655100853604,
+          "bias_monte_carlo_standard_error": 0.0015118850386065116,
+          "conditional_interval_coverage": 0.8625,
+          "conditional_interval_coverage_count": 69,
+          "coverage_wilson_interval": [
+            0.7703289993301341,
+            0.9214528567566089
+          ],
+          "truth": -0.03
+        },
+        "evaluator_group[group0]": {
+          "bias": -0.001934379627502147,
+          "bias_monte_carlo_standard_error": 0.001054936547373394,
+          "conditional_interval_coverage": 0.8125,
+          "conditional_interval_coverage_count": 65,
+          "coverage_wilson_interval": [
+            0.7134167737100688,
+            0.8829468953302267
+          ],
+          "truth": -0.01
+        },
+        "intercept": {
+          "bias": 0.001984113687975241,
+          "bias_monte_carlo_standard_error": 0.0019159952977701956,
+          "conditional_interval_coverage": 0.9,
+          "conditional_interval_coverage_count": 72,
+          "coverage_wilson_interval": [
+            0.8148931119389593,
+            0.9484523844326194
+          ],
+          "truth": 0.5
+        },
+        "interface_class[occupy]": {
+          "bias": 0.0030698660740091396,
+          "bias_monte_carlo_standard_error": 0.0016883070269166206,
+          "conditional_interval_coverage": 0.8375,
+          "conditional_interval_coverage_count": 67,
+          "coverage_wilson_interval": [
+            0.7415709565930231,
+            0.9025018059704966
+          ],
+          "truth": -0.04
+        },
+        "mobile_object@occupy[canoe]": {
+          "bias": 0.0005824317377105608,
+          "bias_monte_carlo_standard_error": 0.0021244513362319835,
+          "conditional_interval_coverage": 0.8875,
+          "conditional_interval_coverage_count": 71,
+          "coverage_wilson_interval": [
+            0.7998178190762713,
+            0.9396731305336952
+          ],
+          "truth": -0.01
+        },
+        "mobile_object@ride[bicycle]": {
+          "bias": -0.00446638029955737,
+          "bias_monte_carlo_standard_error": 0.0022924822004186363,
+          "conditional_interval_coverage": 0.875,
+          "conditional_interval_coverage_count": 70,
+          "coverage_wilson_interval": [
+            0.7849719790084034,
+            0.9306644238399514
+          ],
+          "truth": 0.02
+        },
+        "model_id[A]": {
+          "bias": -0.0007319497151011661,
+          "bias_monte_carlo_standard_error": 0.0003580878787996564,
+          "conditional_interval_coverage": 0.9625,
+          "conditional_interval_coverage_count": 77,
+          "coverage_wilson_interval": [
+            0.895452799099549,
+            0.9871654310800887
+          ],
+          "truth": 0.06
+        },
+        "model_id[A]*interface_class[occupy]": {
+          "bias": -6.0203199186051556e-05,
+          "bias_monte_carlo_standard_error": 0.0004017731081896456,
+          "conditional_interval_coverage": 0.9375,
+          "conditional_interval_coverage_count": 75,
+          "coverage_wilson_interval": [
+            0.8618985123272558,
+            0.9730106243291581
+          ],
+          "truth": -0.012
+        },
+        "prompt_formulation[explicit]": {
+          "bias": 0.00036814956111376116,
+          "bias_monte_carlo_standard_error": 0.00034264054546288353,
+          "conditional_interval_coverage": 0.9875,
+          "conditional_interval_coverage_count": 79,
+          "coverage_wilson_interval": [
+            0.9325372992233135,
+            0.9977900244795478
+          ],
+          "truth": -0.015
+        }
+      },
+      "coverage_denominator": "successful fits; every failed fit retained separately",
+      "coverage_qualified": false,
+      "design_counts": {
+        "artifacts": 64,
+        "group_counts": {
+          "rater": 4,
+          "replicate_artifact": 64,
+          "scenario": 8
+        },
+        "observations": 176,
+        "residual_degrees_of_freedom": 167
+      },
+      "failures": [],
+      "fitted": 80,
+      "mean_estimated_variances": {
+        "rater": 0.00040825507052108816,
+        "replicate_artifact": 0.0006327546692092255,
+        "residual": 0.00022787011011564878,
+        "scenario": 0.0014534255185877306
+      },
+      "requested": 80,
+      "setting": "imbalanced",
+      "variance_truths": {
+        "rater": 0.0004,
+        "replicate_artifact": 0.0006250000000000001,
+        "residual": 0.000225,
+        "scenario": 0.0016
+      }
+    },
+    {
+      "boundary_fits": 18,
+      "coefficient_diagnostics": {
+        "animal[heron]": {
+          "bias": -0.0035561295855575797,
+          "bias_monte_carlo_standard_error": 0.0015637448321470066,
+          "conditional_interval_coverage": 0.8441558441558441,
+          "conditional_interval_coverage_count": 65,
+          "coverage_wilson_interval": [
+            0.7470629230044414,
+            0.9085412777751818
+          ],
+          "truth": -0.03
+        },
+        "evaluator_group[group0]": {
+          "bias": 0.0020236708138999275,
+          "bias_monte_carlo_standard_error": 0.0011002185665622076,
+          "conditional_interval_coverage": 0.7922077922077922,
+          "conditional_interval_coverage_count": 61,
+          "coverage_wilson_interval": [
+            0.6887958540760097,
+            0.8678492220576328
+          ],
+          "truth": -0.01
+        },
+        "intercept": {
+          "bias": -0.0007168944533932288,
+          "bias_monte_carlo_standard_error": 0.0020660331846314678,
+          "conditional_interval_coverage": 0.8701298701298701,
+          "conditional_interval_coverage_count": 67,
+          "coverage_wilson_interval": [
+            0.7771820531649647,
+            0.927901709937649
+          ],
+          "truth": 0.5
+        },
+        "interface_class[occupy]": {
+          "bias": 0.00022603534614022572,
+          "bias_monte_carlo_standard_error": 0.0016845813748121836,
+          "conditional_interval_coverage": 0.8311688311688312,
+          "conditional_interval_coverage_count": 64,
+          "coverage_wilson_interval": [
+            0.7322711067008882,
+            0.8985933129172399
+          ],
+          "truth": -0.04
+        },
+        "mobile_object@occupy[canoe]": {
+          "bias": -0.001108062093078145,
+          "bias_monte_carlo_standard_error": 0.002420320028923673,
+          "conditional_interval_coverage": 0.8571428571428571,
+          "conditional_interval_coverage_count": 66,
+          "coverage_wilson_interval": [
+            0.7620272983402657,
+            0.9183166836008526
+          ],
+          "truth": -0.01
+        },
+        "mobile_object@ride[bicycle]": {
+          "bias": 0.002035486216636381,
+          "bias_monte_carlo_standard_error": 0.002153856591870106,
+          "conditional_interval_coverage": 0.8311688311688312,
+          "conditional_interval_coverage_count": 64,
+          "coverage_wilson_interval": [
+            0.7322711067008882,
+            0.8985933129172399
+          ],
+          "truth": 0.02
+        },
+        "model_id[A]": {
+          "bias": -0.00015216852028817417,
+          "bias_monte_carlo_standard_error": 0.0003603177178756075,
+          "conditional_interval_coverage": 0.948051948051948,
+          "conditional_interval_coverage_count": 73,
+          "coverage_wilson_interval": [
+            0.8739071685752309,
+            0.9796152814963541
+          ],
+          "truth": 0.06
+        },
+        "model_id[A]*interface_class[occupy]": {
+          "bias": 0.00015120971913271962,
+          "bias_monte_carlo_standard_error": 0.0003777444010283735,
+          "conditional_interval_coverage": 0.961038961038961,
+          "conditional_interval_coverage_count": 74,
+          "coverage_wilson_interval": [
+            0.8916001812736711,
+            0.986662049959409
+          ],
+          "truth": -0.012
+        },
+        "prompt_formulation[explicit]": {
+          "bias": 9.058376361012154e-05,
+          "bias_monte_carlo_standard_error": 0.0003302393864800546,
+          "conditional_interval_coverage": 0.974025974025974,
+          "conditional_interval_coverage_count": 75,
+          "coverage_wilson_interval": [
+            0.9101541722024686,
+            0.9928478401921068
+          ],
+          "truth": -0.015
+        }
+      },
+      "coverage_denominator": "successful fits; every failed fit retained separately",
+      "coverage_qualified": false,
+      "design_counts": {
+        "artifacts": 64,
+        "group_counts": {
+          "evaluator_artifact": 256,
+          "rater": 4,
+          "replicate_artifact": 64,
+          "scenario": 8
+        },
+        "observations": 320,
+        "residual_degrees_of_freedom": 311
+      },
+      "failures": [
+        {
+          "reason": "positive residual variance is required; no artificial variance floor",
+          "seed": 20263227
+        },
+        {
+          "reason": "positive residual variance is required; no artificial variance floor",
+          "seed": 20263245
+        },
+        {
+          "reason": "positive residual variance is required; no artificial variance floor",
+          "seed": 20263275
+        }
+      ],
+      "fitted": 77,
+      "mean_estimated_variances": {
+        "evaluator_artifact": 9.144179795575355e-05,
+        "rater": 0.00032129816823238996,
+        "replicate_artifact": 0.0006234696692381326,
+        "residual": 0.00023704970223580816,
+        "scenario": 0.0015768124981019654
+      },
+      "requested": 80,
+      "setting": "repeated",
+      "variance_truths": {
+        "evaluator_artifact": 0.0001,
+        "rater": 0.0004,
+        "replicate_artifact": 0.0006250000000000001,
+        "residual": 0.000225,
+        "scenario": 0.0016
+      }
+    },
+    {
+      "boundary_fits": 3,
+      "coefficient_diagnostics": {
+        "animal[heron]": {
+          "bias": -0.0012201977990992448,
+          "bias_monte_carlo_standard_error": 0.001901397675651615,
+          "conditional_interval_coverage": 0.85,
+          "conditional_interval_coverage_count": 68,
+          "coverage_wilson_interval": [
+            0.7558677143867666,
+            0.9120595949383646
+          ],
+          "truth": -0.03
+        },
+        "evaluator_group[group0]": {
+          "bias": 0.0008453544698341618,
+          "bias_monte_carlo_standard_error": 0.0010105057839205488,
+          "conditional_interval_coverage": 0.8625,
+          "conditional_interval_coverage_count": 69,
+          "coverage_wilson_interval": [
+            0.7703289993301341,
+            0.9214528567566089
+          ],
+          "truth": -0.01
+        },
+        "intercept": {
+          "bias": 0.0023684667724287295,
+          "bias_monte_carlo_standard_error": 0.0020852965550663184,
+          "conditional_interval_coverage": 0.875,
+          "conditional_interval_coverage_count": 70,
+          "coverage_wilson_interval": [
+            0.7849719790084034,
+            0.9306644238399514
+          ],
+          "truth": 0.5
+        },
+        "interface_class[occupy]": {
+          "bias": 0.00226245490206088,
+          "bias_monte_carlo_standard_error": 0.001901908936767251,
+          "conditional_interval_coverage": 0.8625,
+          "conditional_interval_coverage_count": 69,
+          "coverage_wilson_interval": [
+            0.7703289993301341,
+            0.9214528567566089
+          ],
+          "truth": -0.04
+        },
+        "mobile_object@occupy[canoe]": {
+          "bias": 4.060401075117511e-05,
+          "bias_monte_carlo_standard_error": 0.0020473871772839526,
+          "conditional_interval_coverage": 0.85,
+          "conditional_interval_coverage_count": 68,
+          "coverage_wilson_interval": [
+            0.7558677143867666,
+            0.9120595949383646
+          ],
+          "truth": -0.01
+        },
+        "mobile_object@ride[bicycle]": {
+          "bias": 0.003412064449069576,
+          "bias_monte_carlo_standard_error": 0.002699416755075189,
+          "conditional_interval_coverage": 0.825,
+          "conditional_interval_coverage_count": 66,
+          "coverage_wilson_interval": [
+            0.7274245802116867,
+            0.8927936355902207
+          ],
+          "truth": 0.02
+        },
+        "model_id[A]": {
+          "bias": 0.00044838952659279454,
+          "bias_monte_carlo_standard_error": 0.00034922050522525537,
+          "conditional_interval_coverage": 0.9875,
+          "conditional_interval_coverage_count": 79,
+          "coverage_wilson_interval": [
+            0.9325372992233135,
+            0.9977900244795478
+          ],
+          "truth": 0.06
+        },
+        "model_id[A]*interface_class[occupy]": {
+          "bias": -0.0006110926874538751,
+          "bias_monte_carlo_standard_error": 0.00036350345535911217,
+          "conditional_interval_coverage": 0.9875,
+          "conditional_interval_coverage_count": 79,
+          "coverage_wilson_interval": [
+            0.9325372992233135,
+            0.9977900244795478
+          ],
+          "truth": -0.012
+        },
+        "model_id[A]*target_interaction": {
+          "bias": -0.0022880947978220515,
+          "bias_monte_carlo_standard_error": 0.0010729771546628317,
+          "conditional_interval_coverage": 0.975,
+          "conditional_interval_coverage_count": 78,
+          "coverage_wilson_interval": [
+            0.91335567014422,
+            0.9931171067970295
+          ],
+          "truth": 0.02
+        },
+        "prompt_formulation[explicit]": {
+          "bias": 0.0002481583946359705,
+          "bias_monte_carlo_standard_error": 0.0004534494352829292,
+          "conditional_interval_coverage": 0.875,
+          "conditional_interval_coverage_count": 70,
+          "coverage_wilson_interval": [
+            0.7849719790084034,
+            0.9306644238399514
+          ],
+          "truth": -0.015
+        },
+        "target_interaction": {
+          "bias": -0.010046375572019428,
+          "bias_monte_carlo_standard_error": 0.007213398466701258,
+          "conditional_interval_coverage": 0.7875,
+          "conditional_interval_coverage_count": 63,
+          "coverage_wilson_interval": [
+            0.6857784426940335,
+            0.8628761328230387
+          ],
+          "truth": 0.04
+        }
+      },
+      "coverage_denominator": "successful fits; every failed fit retained separately",
+      "coverage_qualified": false,
+      "design_counts": {
+        "artifacts": 64,
+        "group_counts": {
+          "rater": 4,
+          "replicate_artifact": 64,
+          "scenario": 8
+        },
+        "observations": 256,
+        "residual_degrees_of_freedom": 245
+      },
+      "failures": [],
+      "fitted": 80,
+      "mean_estimated_variances": {
+        "rater": 0.0004189724320029033,
+        "replicate_artifact": 0.0006638905656305347,
+        "residual": 0.00022399668278108792,
+        "scenario": 0.0016756487011331256
+      },
+      "requested": 80,
+      "setting": "target",
+      "variance_truths": {
+        "rater": 0.0004,
+        "replicate_artifact": 0.0006250000000000001,
+        "residual": 0.000225,
+        "scenario": 0.0016
+      }
+    }
+  ],
+  "simulations_per_setting": 80,
+  "source_hashes": {
+    "docs/v1-pilot-analysis-plan.md": "sha256:5d5a393ea239fdf1b3a9f73bc1ca0903544bd85b2d180360778877fa7d19a36e",
+    "scripts/verify_crossed_candidate.py": "sha256:0352652a73c926e98f2e08d0fe8cc2d1457cc4033473ef7b847e230a5bb45f05",
+    "src/pelicanbench/crossed_candidate.py": "sha256:a0c39f32aa98d076ddbc9e19edb9a5faae723bf60dd797ccc8508de07ba31788",
+    "src/pelicanbench/statistics.py": "sha256:30bd67de61bb6caa384f6fdfb2222747b66e5a2fb029debdd2578eab36148f6d"
+  },
+  "status": "completed-with-rejections"
+}

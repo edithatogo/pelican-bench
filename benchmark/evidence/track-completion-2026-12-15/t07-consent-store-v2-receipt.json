@@ -1,0 +1,190 @@
+{
+  "base_commit": "c8003b8a199f41b10e239e22c3267154b2e41ebc",
+  "collection_authorized": false,
+  "empirical_release_claim_permitted": false,
+  "evidence_level": "E2",
+  "focused_execution_passed": true,
+  "independent_review": "pending-on-integration",
+  "integrated_harness": "pending-parent-consolidated-run",
+  "limitations": [
+    "Capability possession does not prove human identity or consent comprehension.",
+    "Permitted free text remains potentially identifying; field validation is not deidentification.",
+    "Withdrawal erases local active payloads, not external exports, backups or physical snapshots.",
+    "Identity delivery, participant UI, HTTP/TLS/CSRF, private hosted storage and operational governance remain unqualified.",
+    "Synthetic responses are not participant observations or empirical calibration.",
+    "Local bearer authorization requires trusted out-of-band invitation delivery; it does not authenticate a person.",
+    "All permitted free text remains private. Arbitrary personal information inside valid fields is not reliably removed by this schema.",
+    "The process/filesystem owner and server-key custody are trusted; this is not isolation from a malicious administrator.",
+    "Keyed revocation tags, event commitments and capability-bound withdrawal retry metadata remain private minimal tombstones.",
+    "An independent current audit anchor is required to detect restoration of a valid old database prefix.",
+    "Network transport, CSRF/rate controls, accessible participant UI, identity recovery, private hosting and operational ownership remain unqualified.",
+    "Existing practice UI noncollection, governed V1 bytes, frozen T14 material and current r10 inputs are unchanged."
+  ],
+  "model_calls": 0,
+  "new_dependencies": [],
+  "new_external_credentials": false,
+  "next_gate": "Parent integrates this isolated commit, obtains independent review, reconciles generated views, and runs the authoritative full harness before marking the implementation subtask complete. T07-P2-W04 remains partial until its separate production acceptance criteria are met.",
+  "phase": "T07-P2",
+  "practice_ui_collects_data": false,
+  "production_qualified": false,
+  "protocol_verification": {
+    "checked_files": 61,
+    "errors": [],
+    "governed_inputs_modified": false,
+    "lock_refreshed": false,
+    "lock_sha256": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+    "mismatched_files": [],
+    "missing_files": [],
+    "protocol_revision": "PB-PROTOCOL-2026.08-r10",
+    "valid": true
+  },
+  "public_deployment_performed": false,
+  "qualification": {
+    "checks": [
+      "invitation-is-not-a-session",
+      "exact-document-consent-transaction",
+      "server-side-staged-views",
+      "canonical-return-validator-complete",
+      "durable-restart",
+      "absolute-session-expiry",
+      "independent-withdrawal-capability",
+      "owner-scoped-payload-erasure",
+      "idempotent-withdrawal",
+      "authenticated-audit-chain"
+    ],
+    "command": "PYTHONPATH=src python scripts/qualify_human_collection_v2.py --output artifacts/human-collection-v2-qualified",
+    "event_count_after": 27,
+    "event_count_before": 26,
+    "fixture_note": "Each run generates new synthetic UUIDs, blinding and bearer secrets. The 22-response study is fixed in shape; which slot receives a silent repeat and the keyed hashes can vary.",
+    "passed": true,
+    "private_demo_database_committed": false,
+    "runtime": {
+      "python": "3.14.11",
+      "sqlite": "3.55.0"
+    },
+    "synthetic_records_after_withdrawal": 11,
+    "synthetic_records_before_withdrawal": 22,
+    "synthetic_records_erased": 11
+  },
+  "real_participants": 0,
+  "recorded_on": "2026-12-15",
+  "retained_reports": [
+    {
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-replay.json",
+      "sha256": "sha256:a16e538fdc60f05b6b3fba88dbc1273a00f4ef1fd83271e8b7dc4315054c9eb0"
+    },
+    {
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-tests.txt",
+      "sha256": "sha256:0010d263c72c53dda6d0640328932ee11aeabb97f1317fc98264e905131a8208"
+    },
+    {
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-bandit.json",
+      "serialization_note": "One final LF added to the newly retained Bandit JSON; parsed findings and metadata are unchanged.",
+      "sha256": "sha256:d412dcd1f7eb56ac5166e821bcfd5a9eb1c8cc5b3fb62e9259f5ce35cee1db33"
+    }
+  ],
+  "schema_version": "pelicanbench.human-collection-service-review.v2",
+  "scope": "separately-versioned-local-service-components-synthetic-only",
+  "score_compatibility": "no-score-or-governed-protocol-change",
+  "source_files": [
+    {
+      "path": "src/pelicanbench/human_collection_v2.py",
+      "sha256": "sha256:51b82f2173431f4bb05165b95858f398aa27c8b9532a78c1a9f39f352479999d"
+    },
+    {
+      "path": "scripts/qualify_human_collection_v2.py",
+      "sha256": "sha256:dd9b5aac975fcef7336214f8f71c943130f0e5f61d9927ec1254093f85600491"
+    },
+    {
+      "path": "tests/integration/test_human_collection_v2.py",
+      "sha256": "sha256:83f57ce0f9285ef3d062a4200b61964facf4bbb03bcdedd6762f7d1faf873024"
+    },
+    {
+      "path": "docs/human-collection-service-v2.md",
+      "sha256": "sha256:460ab9edc2a9ede4d5cb9d4b3bdc54148da03017fff8b4ec2cd23b8c40f7b9e4"
+    },
+    {
+      "path": "src/pelicanbench/human_study.py",
+      "sha256": "sha256:5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9"
+    },
+    {
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "sha256": "sha256:bbf38bd6eae2e500bdabce990a450c435c15c579188119e37883199faf01991c"
+    }
+  ],
+  "validation": {
+    "bandit": {
+      "command": "uv tool run --offline --from bandit==1.9.4 bandit -q src/pelicanbench/human_collection_v2.py scripts/qualify_human_collection_v2.py -f json -o artifacts/human-collection-v2-bandit.json",
+      "errors": 0,
+      "findings": 0,
+      "nosec": 0,
+      "skipped_tests": 0,
+      "version": "1.9.4"
+    },
+    "basedpyright": {
+      "paths": [
+        "src/pelicanbench/human_collection_v2.py",
+        "scripts/qualify_human_collection_v2.py"
+      ],
+      "result": "0 errors, 0 warnings, 0 notes"
+    },
+    "focused_tests": {
+      "adversarial_cases": [
+        "cross-panel same-task blind prefix",
+        "repeat-stage and linked-pair prerequisites",
+        "exact consent document and boolean acceptance",
+        "invitation/session/withdrawal capability separation",
+        "idle/absolute/backwards-clock expiry",
+        "actual child process exit before transaction commit",
+        "concurrent identical submissions and conflicting retries",
+        "concurrent withdrawal versus response submission",
+        "owner-scoped erasure and no resurrection",
+        "raw token/key/recruitment-reference absence from database",
+        "response/event mutation rejection",
+        "independently retained anchor rejects old database replay",
+        "prepared media digest and owner access checks",
+        "malformed/contact/overflow/oversized response fields"
+      ],
+      "command": "PYTHONPATH=src python -m pytest tests/integration/test_human_collection_v2.py tests/integration/test_human_study_exchange.py tests/integration/test_human_study.py tests/unit/test_human_reference.py -o addopts= -q --tb=short --cov=pelicanbench.human_collection_v2 --cov-branch --cov-report=term-missing --cov-report=json:artifacts/human-collection-v2-coverage.json --cov-fail-under=0",
+      "coverage": {
+        "covered_branches": 118,
+        "covered_lines": 371,
+        "excluded_lines": 0,
+        "missing_branches": 22,
+        "missing_lines": 23,
+        "num_branches": 140,
+        "num_partial_branches": 22,
+        "num_statements": 394,
+        "percent_branches_covered": 84.28571428571429,
+        "percent_branches_covered_display": "84.29",
+        "percent_covered": 91.57303370786516,
+        "percent_covered_display": "91.57",
+        "percent_statements_covered": 94.16243654822335,
+        "percent_statements_covered_display": "94.16"
+      },
+      "coverage_note": "Focused execution does not replace the repository-wide 90% gate. That integrated harness remains pending.",
+      "new_service_cases": 35,
+      "result": "121 passed in 2.70s"
+    },
+    "repository_static_audit": {
+      "errors": 0,
+      "new_source_findings": 0,
+      "note": "This c800 isolated checkout preserves the existing warning baseline. Parent owns the disjoint current static-audit correction.",
+      "warnings": 71
+    },
+    "ruff": {
+      "check": "passed",
+      "format": "3 files already formatted"
+    },
+    "ty": {
+      "paths": [
+        "src/pelicanbench/human_collection_v2.py",
+        "scripts/qualify_human_collection_v2.py"
+      ],
+      "result": "All checks passed!"
+    }
+  },
+  "work_package": "T07-P2-W04",
+  "work_package_status": "partial",
+  "worktree_branch": "codex/t07-consent-store-20261215"
+}

@@ -813,3 +813,68 @@ acceptance or permission to submit a paper.
 `hf/openenv/evidence/2026-12-15/`, `docs/static-explorer-operations.md`,
 `docs/quality-engineering.md`, `docs/entire-provenance.md` and
 `publications/arxiv/reference-metadata-corrections.json`.
+
+## D050 — Complete executable service and application gaps without promoting evidence
+
+**Date:** 15 December 2026. **Status:** accepted engineering implementation;
+scientific, participant and operational acceptance remain separate decisions.
+
+The remainder review found executable work behind the broad T07, T09 and T15
+blockers. Implement those components on the same consolidated PR, retaining their
+explicit limits and testing their actual boundaries before changing track state.
+
+T07 receives a separately versioned local collection service using the existing
+prepared-study and response contracts. Consent acceptance, scoped bearer sessions,
+blind-before-prompt disclosure, transactional response locking and withdrawal must
+work with synthetic participants before any production claim. Independent review
+reproduced response substitution, deletion and expired-session revival after direct
+database edits. Bind retained responses to authenticated events and authenticate
+the complete mutable authorization/store state. Preserve the failed revisions and
+regressions; a plain response checksum or intact event chain alone is insufficient.
+An external audit anchor includes both the event head and state identity. This
+does not supply identity delivery, participant consent, private deployment,
+backup erasure or independent operational qualification.
+
+T09 receives an isolated Gaussian crossed-estimator candidate with explicit
+within-interface object contrasts, covariance components and repeated-rating
+identities. Keep the final likelihood, estimands and inference decision open.
+The 320 seeded synthetic draws retained three rejected fits and undercoverage for
+several conditional intervals. Do not suppress those outcomes, tune selected seeds
+or call the conditional intervals qualified. Record the remaining computational
+work: prospectively specified uncertainty/refitting, an established REML/finite-
+sample comparison, full planned allocation size and distributional sensitivity.
+The candidate cannot replace the frozen analysis or authorize empirical claims.
+
+T15 receives a bounded disposable application driver using the pinned official
+Penpot MCP/plugin, four predeclared cycling contexts, native editing/undo/reload
+and complete native exports. Local helper/browser contracts do not qualify the
+live application. GitHub Actions must retain the actual successful or failed
+trajectory and cleanup result. Diagnostic failures must not bypass cleanup, and
+loopback readiness must reject redirects. No real account, model call or production
+deployment is part of this qualification.
+
+Preserve the active bounded native mutation campaign when a meaningful new source
+update arrives, keeping the newest pending source for its own full qualification.
+This scheduling repair changes no configured module, test selection or time bound.
+Results continue to identify the exact tested source; the earlier campaign cannot
+qualify the queued tree.
+
+Retain every supplementary r10 CPU execution. The a4 and 9d runs have matching
+response hashes/statuses in all nine cells; the c800 run differs and includes two
+source-accepted documents whose malformed namespace the renderer rejects. The
+recorded platform difference does not establish causality. All runs failed the
+frozen qualification thresholds. A separately bounded namespace diagnostic may
+explain the public observation, but it changes no source gate, score, old outcome
+or model eligibility. Normative adoption requires compatibility and contamination
+review plus the existing promotion/amendment process.
+
+Actual OpenEnv source/client/container execution, complete receipt retention and
+cleanup now pass on the recorded 9d source. The 107 installed third-party package
+identities match the audited closure. This closes that engineering gate only;
+compute entitlement, production participant service and operating-system image
+qualification are not inferred.
+
+**Evidence:** `docs/tracks-t00-t20-review-2026-12-15.md`,
+`docs/human-collection-service-v2.md`, `docs/t09-crossed-estimator-candidate.md`,
+`adapters/penpot/qualification/README.md`, `docs/svg-namespace-candidate.md`
+and the immutable source-bound receipts referenced by those documents.

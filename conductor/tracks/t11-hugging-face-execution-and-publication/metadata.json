@@ -1,5 +1,5 @@
 {
-  "blocker": "Development dataset and static explorer are published with immutable read-back. The separate official OpenEnv SDK transport, two-session isolation and expiry/recovery passed local qualification; exact 107-package third-party audit is clean. Actual container Actions qualification and live compute deployment remain open; current personal account lacks the required PRO entitlement. The governed participant service/private store remains a separate requirement. The JSON replacement requires review before its maintenance window ends on 31 May 2027.",
+  "blocker": "Development dataset and repaired static explorer are published with immutable read-back. The official OpenEnv SDK transport and actual default-server Docker image passed hosted qualification, including retained receipts, isolation, expiry/recovery and an exact clean 107-package installed/audited closure. Live personal compute-Space deployment remains blocked by account entitlement; no hardware or billing upgrade was made. Production participant service/private-store qualification remains separate. Review the JSON replacement before its maintenance window ends on 31 May 2027.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "hf",
@@ -23,7 +23,9 @@
     "src/pelicanbench/optional_runtime.py",
     "hf/openenv/evidence/2026-12-15/shared-guard-extraction.json",
     "benchmark/evidence/track-completion-2026-12-15/hf-explorer-38870c9bbbc083b9d4fe5641b5e7ec88b603ba23-receipt.json",
-    "benchmark/evidence/track-completion-2026-12-15/hf-explorer-repaired-live-delivery.json"
+    "benchmark/evidence/track-completion-2026-12-15/hf-explorer-repaired-live-delivery.json",
+    "benchmark/evidence/track-completion-2026-12-15/t11-openenv-container-9d68ddf.json",
+    "benchmark/evidence/track-completion-2026-12-15/t11-openenv-hosted-9d68ddf-receipt.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -48,5 +50,5 @@
   "title": "Hugging Face execution and publication",
   "track_id": "T11",
   "type": "programme",
-  "updated_at": "2026-12-15T05:58:09.943291+00:00"
+  "updated_at": "2026-12-15T06:37:06.830742+00:00"
 }

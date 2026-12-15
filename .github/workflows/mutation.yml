@@ -10,7 +10,7 @@ permissions:
   contents: read
 concurrency:
   group: mutation-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -38,8 +38,8 @@ jobs:
           for revision in "$PB_BASE" "$PB_HEAD"; do
             [[ "$revision" =~ ^[0-9a-f]{40}$ ]] || exit 1
           done
-          # Compare the entire PR so a docs-only synchronize still replaces any
-          # qualification run cancelled by this workflow's concurrency policy.
+          # Compare the entire PR so full qualification remains required on the
+          # latest queued PR head, including a docs-only synchronize.
           if git diff --quiet "$PB_BASE" "$PB_HEAD" -- \
             .github/workflows/mutation.yml pyproject.toml uv.lock \
             scripts/run_mutation_campaign.py tests/unit/test_mutation_workspace.py; then

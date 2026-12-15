@@ -78,3 +78,22 @@ The original r8 receipt is retained separately from the pre-outcome r9 transport
 correction and later engineering changes. Seven extracted SVGs and their response
 hashes were retained; original response bodies were not separately retained, and
 the two incomplete-SVG errors have no response hash. No missing evidence is reconstructed.
+
+## Retained-response canary observation
+
+The separate r10 Actions run `49475693736` completed nine new cells and no
+resumes at source `a4bd000` (actual merge checkout `9b4af995`). All nine complete
+redacted message bodies were retained, including both incomplete-SVG generations;
+15,714 bytes in total, with no truncation or unavailable response. Offline replay
+verified every cell, run manifest and bound response artifact without invoking a
+model or changing the evidence. The result remains seven complete SVGs, four
+secure valid renders, three source-security rejections and two incomplete
+generations. Technical model qualification failed.
+
+Evidence: `benchmark/evidence/track-completion-2026-12-15/local-cpu-canary-r10-a4bd000-receipt.json`.
+The original r8 observation and its missing-message limitation remain unchanged.
+This engineering repeat is not panel promotion or independent human reproduction.
+
+### Subsequent r10 repetitions
+
+Run 49476763112 at c800 retained all nine bodies, with six complete SVGs, four source rejections, two accepted-source renderer failures and three incomplete generations. Run 49479664443 at 9d68 retained all nine bodies, with seven complete SVGs, three source rejections, four secure renders and two incomplete generations. All nine response hashes/statuses in the third r10 run match the first r10 run. The differing second run and all failures remain retained; recorded aws/azure platform strings alone do not establish the cause. Each run failed the original qualification thresholds, and none promotes the model or changes the prospective panel. All nine cells and bound artifacts were reverified offline without model calls or writes.

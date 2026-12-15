@@ -1,0 +1,30 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_public_receipt_recomputation_cannot_substitute_keyed_response_event[submit] _
+tests/integration/test_human_collection_v2.py:718: in test_public_receipt_recomputation_cannot_substitute_keyed_response_event
+    with pytest.raises(PermissionError, match="response.*event"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE PermissionError
+_ test_public_receipt_recomputation_cannot_substitute_keyed_response_event[audit] _
+tests/integration/test_human_collection_v2.py:718: in test_public_receipt_recomputation_cannot_substitute_keyed_response_event
+    with pytest.raises(PermissionError, match="response.*event"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE PermissionError
+_ test_public_receipt_recomputation_cannot_substitute_keyed_response_event[export] _
+tests/integration/test_human_collection_v2.py:718: in test_public_receipt_recomputation_cannot_substitute_keyed_response_event
+    with pytest.raises(PermissionError, match="response.*event"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE PermissionError
+_ test_public_receipt_recomputation_cannot_substitute_keyed_response_event[view] _
+tests/integration/test_human_collection_v2.py:718: in test_public_receipt_recomputation_cannot_substitute_keyed_response_event
+    with pytest.raises(PermissionError, match="response.*event"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'response.*event'
+E     Actual message: 'assignment is not ready for prompt disclosure'
+=========================== short test summary info ============================
+FAILED tests/integration/test_human_collection_v2.py::test_public_receipt_recomputation_cannot_substitute_keyed_response_event[submit]
+FAILED tests/integration/test_human_collection_v2.py::test_public_receipt_recomputation_cannot_substitute_keyed_response_event[audit]
+FAILED tests/integration/test_human_collection_v2.py::test_public_receipt_recomputation_cannot_substitute_keyed_response_event[export]
+FAILED tests/integration/test_human_collection_v2.py::test_public_receipt_recomputation_cannot_substitute_keyed_response_event[view]
+4 failed, 35 deselected in 0.20s

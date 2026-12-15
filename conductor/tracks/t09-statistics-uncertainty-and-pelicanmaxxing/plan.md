@@ -49,3 +49,12 @@ Matched judge sensitivity diagnostics retain whole task clusters, finite computa
 
 Implementation and validation receipts are recorded in
 [the consolidated completion plan](../../../docs/remaining-work-completion-2026-12-15.md).
+
+## Segregated crossed-estimator candidate — 15 December 2026
+
+- [x] Implement explicit nested-object contrasts, crossed scenario/artifact/evaluator covariance, repeated-rating identity and conditional GLS in a separate candidate module. Preserve all 61 locked r10 files.
+- [x] Review the candidate and run 41 focused tests, including independent ANOVA/GLS references and unidentified-design rejection. Retain all 320 seeded synthetic draws: 317 fits, three rejected zero-residual fits and observed undercoverage for several contrasts. The verification exits nonzero and does not qualify uncertainty.
+- [ ] Fix prospective coverage, precision, failure and runtime criteria; independently review an uncertainty procedure that refits variance components and compare with an established REML/finite-sample implementation. Qualify full planned allocation size, boundary cases and distributional departures.
+- [ ] Agree final outcome families/links, fixed/random allocation and inference; then qualify on prospective multi-model/human data and obtain independent statistical reproduction. A signature or data alone cannot close the remaining computational gap.
+
+Evidence: `docs/t09-crossed-estimator-candidate.md` and `benchmark/evidence/advisory/t09/crossed-candidate-verification.json`. The candidate neither replaces the frozen analysis nor constitutes a complete confirmatory estimator.

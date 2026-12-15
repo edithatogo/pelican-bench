@@ -1,5 +1,5 @@
 {
-  "blocker": "The source-label exploit and renderer bridge are fixture-verified; empirical human calibration and an independent scorer challenge remain outstanding.",
+  "blocker": "The source-label exploit and renderer bridge are fixture-verified. A separate bounded namespace candidate diagnoses malformed public-canary namespaces without altering frozen source acceptance, scores or eligibility. Compatibility review/promotion of that proposal, empirical human calibration and an independent scorer challenge remain outstanding.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/svg.py",
@@ -13,7 +13,11 @@
     "src/pelicanbench/metamorphic.py",
     "src/pelicanbench/render_bridge.py",
     "tests/test_metamorphic.py",
-    "tests/test_assurance_render_bridge.py"
+    "tests/test_assurance_render_bridge.py",
+    "src/pelicanbench/svg_namespace_audit.py",
+    "tests/unit/test_svg_namespace_audit.py",
+    "docs/svg-namespace-candidate.md",
+    "benchmark/evidence/track-completion-2026-12-15/t06-namespace-candidate-c8003b8.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -40,5 +44,5 @@
   "title": "Deterministic SVG integrity and structural scoring",
   "track_id": "T06",
   "type": "programme",
-  "updated_at": "2026-08-01T00:00:00Z"
+  "updated_at": "2026-12-15T07:06:48.411920+00:00"
 }

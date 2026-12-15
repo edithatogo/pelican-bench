@@ -1,0 +1,130 @@
+# Disposable native Penpot qualification
+
+Run **Native Penpot qualification** in GitHub Actions. It checks out the exact pull-request
+head and runs the official application, integrated MCP server and bundled plugin on a
+disposable runner. It makes **zero model calls** and creates only an upstream demo profile
+inside that stack. No hosted Penpot account, real participant, external credentials,
+paid service or production deployment is needed.
+
+The implementation is ready for hosted execution. Its presence and non-live tests do
+**not** establish that Penpot has passed. Only a successful `runtime-qualification.json`
+and its complete artifact bundle establish the bounded native fixture result.
+
+## Runtime and isolation
+
+`runtime.json` pins Penpot **2.20.0**, upstream commit
+`4651a5962ffe83925d775d1b80af4e702e9fab81`, and six Docker image index digests and
+Linux/amd64 manifest digests. These were read from Docker Hub's registry on 15 December
+2026. The four application images' configuration labels independently identify that
+same commit/release; the runner checks them again after pulling. The plugin comes from
+the pinned frontend image. Its actually loaded assets, live MCP tool definitions,
+browser version/executable hash and existing Playwright 1.66.0 lock are receipt-bound.
+No floating application tag is executed.
+
+`compose.json` is Docker Compose in JSON syntax, requiring no added parser dependency.
+It uses an internal network, CPU/memory/process limits and no host directory mounts.
+Only frontend port `127.0.0.1:9001` is published. Database and asset volumes are bounded
+temporary memory filesystems. Upstream PostgreSQL/Valkey entrypoints retain only the
+capabilities needed to initialize disposable storage and drop user; other services
+drop all capabilities. Every service disallows privilege escalation. The containers
+retain their upstream writable runtime filesystems; read-only-root compatibility is
+not claimed.
+
+Registration, mail, telemetry, external fonts/templates, developer REPLs, webhooks and
+the administration console are disabled. MCP remote/multi-user mode removes local
+filesystem tools. The actual tool list must be exactly the four ordinary upstream tools,
+and `export_shape` must not expose `filePath`. Browser HTTP/WebSocket traffic is restricted
+to the loopback application. Containers cannot reach external services during replay;
+image/browser installation precedes execution using the declared public sources.
+
+Limits are 160 MCP requests, 150 seconds per request, 20 minutes for the native trajectory,
+16 MiB per response/artifact and 128 MiB for native artifacts. Actions has a 40-minute
+limit including pulls/startup/cleanup. There are no automatic drawing retries. Failure
+ends replay and retains the dispatched requests and four predeclared context states,
+including failed and not-started contexts.
+
+## Required trajectory in each context
+
+The unchanged cycling experiment and `reference.mjs` define the four contexts. Each
+gets a separate native file and one trusted reference attempt. These engineering fixtures
+do not occupy model-comparison cells.
+
+1. Connect the bundled plugin with the visible MCP control. Use official management
+   methods to create/open a file and `execute_code` to construct native paths, ellipses
+   and a board.
+2. Retain initial object state, safe SVG, upstream PNG, browser screenshot and a native
+   `.penpot` project.
+3. Group the two wheels, translate the group and check expected coordinates and unchanged
+   unrelated objects. Use native undo twice; check restored geometry and removal of the
+   group object.
+4. Recolour the original frame blue to red while preserving its ID, path, geometry,
+   other styles and unrelated objects. Retain final state/SVG/PNG/project/browser output.
+   Verify native undo and redo of the colour edit.
+5. Delete the native eye, observe the stale-reference failure and restore it with undo.
+   Observe duplicate-attempt refusal without replacing the drawing.
+6. Close the tab, observe a disconnected-call failure, open a fresh tab and reconnect.
+   Check the original persisted file/page/object IDs and edited state after reload.
+
+The twelve deliberate tool failures stay in the action log and separate expected-failure
+records. Unexpected errors remain failures. Partial contexts, missing native projects,
+missing plugin identity or failed archive CRCs cannot produce a successful runtime receipt.
+The v3 `.penpot` ZIP members are checked without extracting them onto the filesystem.
+
+## Evidence and credentials
+
+Actions retains `penpot-native-<run-id>-<attempt>` for 90 days. It includes:
+
+- `runtime-qualification.json`: checkout commit/tree, image identities, actual container
+  settings, native archive integrity and cleanup outcome.
+- `native-qualification.json`: four context outcomes, source/plugin/tool/browser hashes,
+  expected/unexpected failures and an artifact inventory with sizes and SHA-256 hashes.
+- `mcp-*.json`: every dispatched request and actual response/error, including failures.
+- `context-*-initial.*` / `context-*-final.*`: native projects, SVGs, PNGs and state;
+  separate group/transform/undo/reopen observations and browser screenshots.
+- Bounded, redacted setup/container/cleanup logs. Any omitted log prefix is labelled.
+  Action bodies and project artifacts are never silently truncated.
+
+Random database/application secrets, the demo password, cookies and MCP key remain in a
+private temporary directory outside the upload tree, removed after teardown. Text is
+redacted for those exact values and protocol authentication fields before hashing/writing.
+Binary output containing a generated credential is rejected. Headers, browser auth state,
+HAR traces and the private redaction file are never uploaded. Native projects contain
+only the generated demo identity and project-authored vector fixtures.
+
+On failure, inspect the first retained failing action/container log, preserve the failed
+run and correct the interface/configuration defect in a new revision. Never overwrite
+or relabel a failed receipt. Upgrades require new image pins, identity checks and a full
+fresh replay. Rollback reruns the previous pinned revision on a new disposable stack.
+The repository maintainer owns this engineering qualification. Sustained production
+operation and independent replay remain separate acceptance gates.
+
+## Local checks and actual replay
+
+```sh
+node --test tests/contract/penpot_native_contract.mjs
+python -m pytest tests/contract/test_penpot_native.py tests/contract/test_penpot_reference.py
+```
+
+These are explicitly non-live checks of correlation, errors, state preservation, bounded
+decoding, credential redaction, artifact/archive integrity and declared isolation. The
+existing 27-case helper mock suite remains unchanged. Docker is not installed in the
+authoring environment, which has supplied no live Penpot qualification evidence.
+
+With Docker Compose and the locked browser installed, a clean machine can run the same
+actual replay using a **new** output directory:
+
+```sh
+python3 -B adapters/penpot/qualification/run_native.py --output artifacts/penpot-native
+```
+
+## Primary upstream contracts
+
+- [Release source and bundled MCP/plugin](https://github.com/penpot/penpot/tree/4651a5962ffe83925d775d1b80af4e702e9fab81/mcp)
+- [Official Compose topology](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/docker/images/docker-compose.yaml)
+- [Demo bootstrap used by upstream E2E tests](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/backend/test/e2e/helpers/auth.mjs)
+- [Native file export, grouping, save and file management API](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/plugins/libs/plugin-types/index.d.ts)
+- [Upstream stateless MCP wire test/protocol pin](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/mcp/packages/server/src/PenpotMcpServer.http.test.ts)
+
+A successful replay supplies E2 trusted-fixture evidence. Semantic calibration,
+participants, model results, scientific acceptance, animation, independent reproduction
+and production operation require their own evidence.

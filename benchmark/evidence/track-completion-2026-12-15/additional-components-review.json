@@ -1,0 +1,80 @@
+{
+  "archival_state": {
+    "active_requested_tracks": 18,
+    "new_scientific_promotion": false,
+    "requested_tracks": 21,
+    "scoped_archives": [
+      "T00",
+      "T01",
+      "T13"
+    ]
+  },
+  "base_commit": "9d68ddf4ef8c7e9e0d7222a8ac805cb716667d62",
+  "harness": {
+    "combined_line_branch_coverage_percent": 92.27,
+    "command": "OPENBLAS_NUM_THREADS=1 bash scripts/harness.sh",
+    "exit_code": 0,
+    "log": "benchmark/evidence/track-completion-2026-12-15/additional-components-harness.log",
+    "log_bytes": 40948,
+    "log_sha256": "d76e077258edd09f06e4c757ed9991b90c8f87d1ad87c2d7688a8891e49f890e",
+    "mutation_sentinels_killed": 9,
+    "mutation_sentinels_survived": 0,
+    "passed": true,
+    "public_api_type_completeness_percent": 93.8,
+    "taxonomy_groups": 11,
+    "tests_passed": 1816,
+    "tests_skipped": 2
+  },
+  "pending_hosted_qualification": [
+    "Actual four-context native Penpot trajectory",
+    "Full native mutation campaign on the relevant source",
+    "Protected final-head and receiving-main CI"
+  ],
+  "r10_locked_inputs_changed": false,
+  "recorded_at": "2026-12-15T07:20:04.655975+00:00",
+  "reports": {
+    "mutation-smoke": {
+      "passed": true,
+      "sha256": "c44ebc946e518bf7926c5b91d78ae51382ed89ca13e179099195148b3308bc60"
+    },
+    "prose-audit": {
+      "passed": true,
+      "sha256": "07b9972f7e01d08e204275093ec306f32d1483d0c88ec46529c15e4655dc2341"
+    },
+    "quality-gate": {
+      "passed": true,
+      "sha256": "8b31f548d0cbbb7f361b6589334f5e0109c22d90670990ac5b0d089dafb02a99"
+    },
+    "static-audit": {
+      "passed": true,
+      "sha256": "0b1ce3c4a481da3108c5da17435b615c3e13534b37bec00cd7d6cef0ccc104b6"
+    },
+    "test-taxonomy": {
+      "passed": true,
+      "sha256": "1f707e6186a303890b1ca37913ebc97e60b8555bf2fb808461b4b99ad5e9db77"
+    }
+  },
+  "review": {
+    "blocking_findings_remaining_in_reviewed_local_components": 0,
+    "candidate_limits_retained": [
+      "Crossed-estimator uncertainty undercoverage and three rejected fits",
+      "Dense candidate bound insufficient for complete planned judge allocation",
+      "Namespace diagnostic cannot change frozen acceptance or confer eligibility",
+      "Local consent transaction and synthetic store do not establish participant identity, real consent or production qualification"
+    ],
+    "fixed_findings": [
+      "Unauthenticated retained-response substitution",
+      "Undetected response deletion",
+      "Expired-session revival by stored-state edits",
+      "Rollback with an unchanged event head",
+      "Penpot diagnostics skipping cleanup/terminal evidence",
+      "Penpot loopback readiness following redirects"
+    ],
+    "independent_human_review_claimed": false,
+    "mechanism": "Conductor implementation/review plus separate Ponytail/agent reviews and root integration review"
+  },
+  "schema_version": "pelicanbench.additional-components-review.v1",
+  "scientific_or_publication_authority_changed": false,
+  "tested_staged_tree": "bf09edfa15e6aa865581c282fea76a0a9149d8f1",
+  "tree_scope": "Integrated code, component evidence and pre-gate status views, before this complete harness receipt and subsequent completion-state reconciliation. Final source is independently exercised by receiving Actions."
+}

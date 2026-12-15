@@ -1,5 +1,5 @@
 {
-  "blocker": "Four SVG cycling-context references have E2 artifact evidence and Penpot native helpers are implemented. Live Penpot state/reload/recovery and supplementary SVG/Penpot animation remain unqualified. Existing Canvas evidence is preserved; Krita is historical import only.",
+  "blocker": "Four SVG cycling-context references have E2 artifact evidence. A pinned disposable Penpot 2.20.0 Actions replay is implemented, but actual native state/reload/recovery and supplementary animation remain unqualified pending hosted evidence. Semantic calibration, independent replay and sustained operations remain separate gates. Canvas evidence is preserved; Krita is historical import only.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/canvas.py",
@@ -17,6 +17,11 @@
     "docs/four-stage-programme.md",
     "benchmark/experiments/four-stage-v1.json",
     "adapters/penpot/qualification/reference.mjs",
+    "adapters/penpot/qualification/README.md",
+    "adapters/penpot/qualification/runtime.json",
+    "adapters/penpot/qualification/native.mjs",
+    ".github/workflows/penpot-native.yml",
+    "tests/contract/test_penpot_native.py",
     "docs/cycling-context-programme.md",
     "benchmark/experiments/cycling-context-v1.json",
     "benchmark/evidence/advisory/t21/cycling-context/verification.json"
@@ -44,7 +49,7 @@
   "title": "Agentic drawing environments and application adapters",
   "track_id": "T15",
   "type": "programme",
-  "updated_at": "2026-12-14T21:10:02Z",
+  "updated_at": "2026-12-15T06:54:22Z",
   "work_packages": [
     {
       "acceptance": [

@@ -45,6 +45,11 @@ cycles or ancestry exceeding 64 visited shapes. These checks establish containme
 and reference consistency; they do not authenticate a checkpoint or qualify Penpot.
 The mock boundary suite is `tests/contract/penpot_reference_contract.mjs`.
 
+The [disposable native qualification](qualification/README.md) now supplies a pinned
+GitHub Actions implementation of this sequence using Penpot 2.20.0's official integrated
+MCP/plugin. It retains separate actual application evidence if run successfully. Its
+non-live boundary tests and configured workflow do not qualify Penpot on their own.
+
 ## Qualification sequence and retained evidence
 
 1. Pin the Penpot release or container digest, official MCP revision, plugin/API version,

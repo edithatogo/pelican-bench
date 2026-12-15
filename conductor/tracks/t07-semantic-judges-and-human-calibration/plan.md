@@ -31,7 +31,7 @@
 - [ ] Task: Execute the scoped governance conditions and consent process, recruit and evaluate the prespecified sample.
 - [ ] Task: Estimate judge-family, rater and task effects with uncertainty.
 
-**Current limitation:** Calibration design is E2 fixture-verified and scoped governance determinations are recorded; consent execution, recruitment, qualification of the human-rating runtime and store, and empirical analysis remain outstanding.
+**Current limitation:** Calibration design is E2 fixture-verified and scoped governance determinations are recorded. A separately versioned local consent, session and durable response service now has synthetic execution evidence; its combined integration gate is pending. Participant-facing production qualification, real consent execution, recruitment and empirical analysis remain outstanding.
 
 ## P3 Hardened
 
@@ -65,3 +65,40 @@ The exact governed protocol and determination are preserved. See the
 [current preparation guide](../../../docs/human-calibration-preparation.md) for the
 historical status/count correction and actual operator handoff. No participant
 data, production-store approval or empirical calibration is created by these tools.
+
+## Separately versioned collection service — 15 December 2026
+
+- [x] Task: Implement a versioned consent transaction, scoped expiring capabilities,
+  owner-only SQLite storage, immutable response writes and authenticated withdrawal.
+  The standalone synthetic replay, focused adversarial suites, independent agent
+  review and consolidated repository harness pass.
+- [x] Task: Verify cross-panel same-task blind-prefix locking, corresponding repeat
+  and linked pair prerequisites, crash rollback, concurrent submission/withdrawal,
+  durable restart and minimal withdrawal tombstones. Focused execution is recorded
+  in the [service receipt](../../../benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-receipt.json).
+- [x] Task: Fix the independently reproduced response/event binding defect. The
+  corrected store verifies each retained row against its unique authenticated event
+  before operations; its [separate correction receipt](../../../benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-integrity-fix.json)
+  preserves the failing regression and initial evidence. Independent fix review and
+  the combined harness passed.
+- [x] Task: Authenticate the complete mutable state after independent review also
+  reproduced undetected row deletion and session-expiry edits. A keyed transaction
+  checkpoint and full-state external anchor now cover the response inventory and
+  all authorization/withdrawal tables; see the [state correction receipt](../../../benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-state-fix.json).
+  Independent fix review and the combined harness passed.
+- [ ] Task: Integrate and independently qualify participant identity/invitation
+  delivery, accessible consent/withdrawal UI, network security, private hosted
+  storage, secret custody, recovery and backup/export erasure procedures.
+- [ ] Task: Execute the scoped governance and recruitment conditions with real
+  participants before collecting calibration observations.
+
+The [V2 contract](../../../docs/human-collection-service-v2.md) specifies the local
+service boundary and production limitations. This E2 exercise uses synthetic data
+only. Capability possession does not prove human identity or consent comprehension;
+free-text allowlists do not establish deidentification. The practice application,
+governed V1 files, frozen T14 material and all current protocol-lock inputs remain
+unchanged. T07-P2-W04 remains partial; no empirical or production gate is cleared.
+
+The combined source passed 1,816 tests with two explicit optional skips and
+92.27% combined coverage. The exact tested tree and full log are bound in
+`benchmark/evidence/track-completion-2026-12-15/additional-components-review.json`.

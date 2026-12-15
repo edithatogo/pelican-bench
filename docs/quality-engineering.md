@@ -134,10 +134,15 @@ campaign or a mutation score. The scheduled/manual job retains its complete targ
 and 120-minute budget, and surviving mutants and infrastructure failures require review.
 
 The infrastructure qualification trigger compares the complete pull-request diff
-from its current base to head. A later documentation-only push in the same
-infrastructure-changing PR therefore schedules a replacement full campaign if
-workflow concurrency cancels the preceding run. A green smoke-only run is never
-recorded as full mutation qualification.
+from its current base to head. Full qualification remains required on the latest
+queued head of an infrastructure-changing PR, including a documentation-only push.
+The workflow uses `cancel-in-progress: false` so an active bounded campaign can
+finish and retain its evidence while the latest source waits. GitHub's default
+single pending slot keeps the newest queued update; see its
+[concurrency documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
+An earlier source result is not qualification of a later queued tree. Targets,
+test selection and the 120-minute bound are unchanged. A green smoke-only run is
+never recorded as full mutation qualification.
 
 The selected e2e command-smoke helper explicitly gives its nested subprocess the
 canonical source path. Its integration and agent tests are also selected directly

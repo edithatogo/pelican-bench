@@ -70,3 +70,20 @@ The public development dataset and static explorer are published from source 53e
 
 Evidence: `hf/openenv/evidence/2026-12-15/receipt.json`,
 `benchmark/evidence/track-completion-2026-12-15/hf-openenv-deployment-preflight.json`.
+
+## Actual hosted container qualification
+
+- [x] Build and qualify the pinned deployment export under the actual default server.
+  Actions run `49479664380`, source `9d68ddf4`, passed 18 SDK/source tests,
+  17 official-client checks and all 17 checks inside the isolated image.
+- [x] Retain the bounded container receipt and remove the test container. The
+  downloaded 38-file artifact and all 27 deployment members verify; all 107
+  installed third-party packages match the clean audited closure. The actual
+  container runs as UID 1000 with no network, a read-only root, no capabilities,
+  no new privileges, 128 PIDs, two CPUs and 2 GiB memory.
+- [!] Live personal Docker-Space entitlement and production participant-service
+  qualification remain open. No billing/hardware upgrade or public deployment
+  was performed; this technical E2 result does not close the whole track.
+
+Evidence: `benchmark/evidence/track-completion-2026-12-15/t11-openenv-hosted-9d68ddf-receipt.json`.
+The earlier failed receipt-export observation remains separate.

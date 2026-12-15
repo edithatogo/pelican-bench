@@ -1,0 +1,452 @@
+{
+  "candidate_module_sha256": "sha256:bf60480ca095ec5004fab4bf91abd17e928269153df495533bcd27682c8a66d4",
+  "complete_svg_artifacts_audited": 6,
+  "diagnostic_matches": 2,
+  "diagnostic_mismatches": 4,
+  "human_promotion_performed": false,
+  "model_calls": 0,
+  "original_normative_results_unchanged": true,
+  "original_receipt": "benchmark/evidence/track-completion-2026-12-15/local-cpu-canary-r10-c8003b8-receipt.json",
+  "proposed_policy_scope": "Explicit SVG namespace on every element in the restricted standalone profile; separate from existing scoring.",
+  "recorded_at": "2026-12-15T06:45:17.420484+00:00",
+  "results": [
+    {
+      "artifact_file": "trial_1ab0c97ac3d44d6531fff1f5.svg",
+      "cell": "QCEL-2b83ab1f17717e8268ff",
+      "diagnostic": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 8,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 636,
+        "source_sha256": "sha256:95a1873c00859415420fbc448b0e2029fc49e11a45bce5f38c9eaa1ad081f9da"
+      }
+    },
+    {
+      "artifact_file": "trial_ed8d2cbe7369500190e4ab98.svg",
+      "cell": "QCEL-2d395d7f801ce32f8faf",
+      "diagnostic": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": false,
+        "elements_examined": 12,
+        "evidence_level": "E2",
+        "finding_count": 12,
+        "findings": [
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 0,
+            "local_name_excerpt": "svg",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 1,
+            "local_name_excerpt": "g",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 2,
+            "local_name_excerpt": "rect",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 3,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 4,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 5,
+            "local_name_excerpt": "path",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 6,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 7,
+            "local_name_excerpt": "rect",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 8,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 9,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 10,
+            "local_name_excerpt": "rect",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 11,
+            "local_name_excerpt": "rect",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          }
+        ],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 918,
+        "source_sha256": "sha256:6d41640487b5ea4e12fa75a6778ee7c5a78c2c7ae37a03ecc69b1cf7fc67e6e4"
+      }
+    },
+    {
+      "artifact_file": "trial_f3bce6f7958d56482e1868b6.svg",
+      "cell": "QCEL-70d3bc2676ac6139c10d",
+      "diagnostic": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 13,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 959,
+        "source_sha256": "sha256:bf76c8024c23dfeed8ad101e64b3d4b90841eec78eab69cc6cc27cb7a76d7d8b"
+      }
+    },
+    {
+      "artifact_file": "trial_be717af71c4936e517265759.svg",
+      "cell": "QCEL-9797155c25b7cde1834d",
+      "diagnostic": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": false,
+        "elements_examined": 14,
+        "evidence_level": "E2",
+        "finding_count": 14,
+        "findings": [
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 0,
+            "local_name_excerpt": "svg",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 1,
+            "local_name_excerpt": "defs",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 2,
+            "local_name_excerpt": "style",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 3,
+            "local_name_excerpt": "g",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 4,
+            "local_name_excerpt": "path",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 5,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 6,
+            "local_name_excerpt": "path",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 7,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 8,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 9,
+            "local_name_excerpt": "rect",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 10,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 11,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 12,
+            "local_name_excerpt": "rect",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 13,
+            "local_name_excerpt": "rect",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          }
+        ],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 1284,
+        "source_sha256": "sha256:c7f12bb8c42523bc66a0e3e2cb8578c84925c4e89865807b54703b73d02c7563"
+      }
+    },
+    {
+      "artifact_file": "trial_d55cad8b87da128d5f9f542a.svg",
+      "cell": "QCEL-a5c7edbdbb9dc64562b5",
+      "diagnostic": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": false,
+        "elements_examined": 13,
+        "evidence_level": "E2",
+        "finding_count": 13,
+        "findings": [
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 0,
+            "local_name_excerpt": "svg",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 1,
+            "local_name_excerpt": "rect",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 2,
+            "local_name_excerpt": "polygon",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 3,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 4,
+            "local_name_excerpt": "line",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 5,
+            "local_name_excerpt": "line",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 6,
+            "local_name_excerpt": "line",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 7,
+            "local_name_excerpt": "line",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 8,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 9,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 10,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 11,
+            "local_name_excerpt": "line",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 12,
+            "local_name_excerpt": "line",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          }
+        ],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 1105,
+        "source_sha256": "sha256:3bceb47449f261346a2fcf54fc3298d3294419a7924166fbd997d4313aee193e"
+      }
+    },
+    {
+      "artifact_file": "trial_3dd0396f122cf8d70bf345e5.svg",
+      "cell": "QCEL-ed9c93a3b52ee7c9108c",
+      "diagnostic": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": false,
+        "elements_examined": 14,
+        "evidence_level": "E2",
+        "finding_count": 14,
+        "findings": [
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 0,
+            "local_name_excerpt": "svg",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 1,
+            "local_name_excerpt": "defs",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 2,
+            "local_name_excerpt": "style",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 3,
+            "local_name_excerpt": "g",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 4,
+            "local_name_excerpt": "path",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 5,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 6,
+            "local_name_excerpt": "path",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 7,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 8,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 9,
+            "local_name_excerpt": "rect",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 10,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 11,
+            "local_name_excerpt": "circle",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 12,
+            "local_name_excerpt": "rect",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 13,
+            "local_name_excerpt": "rect",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          }
+        ],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 1265,
+        "source_sha256": "sha256:d5e21fa518a1cfda82dc8967bd08fd37a3c9cc66990eb580168dbfdf95487e79"
+      }
+    }
+  ],
+  "schema_version": "pelicanbench.svg-namespace-candidate-observation.v1",
+  "source_run_id": 49476763112
+}

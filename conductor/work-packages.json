@@ -131,7 +131,7 @@
       "acceptance_criteria": [
         "Each endpoint passes or is excluded."
       ],
-      "blocker": "The separate fixed CPU canary executed nine retained cells and failed qualification (four valid secure renders). Actual frozen contestant/judge endpoint qualification remains outstanding.",
+      "blocker": "The r8 and all three retained r10 supplementary CPU executions failed qualification. All nine complete redacted bodies are retained per r10 run; frozen contestant/judge endpoint qualification remains outstanding.",
       "description": "Run frozen canaries against selected endpoints.",
       "evidence": [
         "benchmark/evidence/snapshots/model-qualification-plan.json",
@@ -139,7 +139,10 @@
         ".github/workflows/local-cpu-canary.yml",
         "benchmark/models/local-cpu-canary.json",
         "docs/local-cpu-canary.md",
-        "benchmark/evidence/track-completion-2026-12-15/local-cpu-canary-r8-receipt.json"
+        "benchmark/evidence/track-completion-2026-12-15/local-cpu-canary-r8-receipt.json",
+        "benchmark/evidence/track-completion-2026-12-15/local-cpu-canary-r10-a4bd000-receipt.json",
+        "benchmark/evidence/track-completion-2026-12-15/local-cpu-canary-r10-c8003b8-receipt.json",
+        "benchmark/evidence/track-completion-2026-12-15/local-cpu-canary-r10-9d68ddf-receipt.json"
       ],
       "evidence_level": "E2",
       "id": "T10-P2-W04",
@@ -253,15 +256,20 @@
       "acceptance_criteria": [
         "A real trajectory is replayed."
       ],
-      "blocker": "Requires a supported application environment.",
+      "blocker": "Pinned disposable Penpot 2.20.0 Actions replay is implemented; an actual successful hosted create/inspect/group/transform/edit/undo/export/reload/reconnect receipt is still required.",
       "description": "Validate a supported real application trajectory.",
       "evidence": [
-        "docs/agentic-drawing.md"
+        "docs/agentic-drawing.md",
+        "adapters/penpot/qualification/README.md",
+        "adapters/penpot/qualification/runtime.json",
+        "adapters/penpot/qualification/native.mjs",
+        ".github/workflows/penpot-native.yml",
+        "tests/contract/test_penpot_native.py"
       ],
-      "evidence_level": "E0",
+      "evidence_level": "E1",
       "id": "T15-P2-W02",
       "phase": "P2",
-      "status": "planned",
+      "status": "partial",
       "title": "Validate a real structured-canvas application adapter",
       "track_id": "T15"
     },
@@ -299,13 +307,14 @@
       "acceptance_criteria": [
         "Outlined and raster attacks are detected."
       ],
-      "blocker": "Actual bounded OCR detected project-original path lettering with an imperfect transcription and also detected a false-positive letter in a clean triangle. Existing source security rejected the embedded raster control. Detector specificity and human adjudication remain unqualified; no advisory outcome grants judge eligibility. Hosted receiving execution remains a separate gate.",
+      "blocker": "Local and dedicated hosted native OCR controls executed and retained imperfect path-letter transcription plus a clean-control false positive. Detector specificity and human adjudication remain unqualified; no advisory outcome grants judge eligibility.",
       "description": "Detect non-text-node evaluator instructions.",
       "evidence": [
         "docs/judge-firewall.md",
         "src/pelicanbench/rendered_text_audit.py",
         "docs/rendered-text-advisory.md",
-        "benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-controls.json"
+        "benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-controls.json",
+        "benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-hosted-receipt.json"
       ],
       "evidence_level": "E2",
       "id": "T17-P2-W03",
@@ -369,7 +378,7 @@
         "No prohibited identifier field reaches the response store.",
         "Withdrawal erases the reporting participant's rows within the window."
       ],
-      "blocker": "Reference v2 is technically exercised; production consent, identity, private append-only storage, withdrawal and participant qualification remain incomplete.",
+      "blocker": "The separately versioned local service now exercises consent, scoped expiry, private immutable response writes and owner withdrawal with synthetic data; independent agent review and the complete combined local harness pass, with protected receiving checks separate. Participant-facing production identity/delivery, consent and withdrawal UI, hosted private operations, backup/export erasure and participant qualification remain incomplete.",
       "description": "Harden the reference Gradio interface into a governed production study: versioned consent gate before Stage 1, salted one-way rater hashing, server-side response schema validation, silent duplicate assignments, withdrawal/erasure handling and append-only writes to a private dataset store.",
       "evidence": [
         "hf/human-calibration/app.py",
@@ -377,7 +386,16 @@
         "docs/participant-governance-packet-rb05c3-2026-08-23.md",
         "docs/steward-handoff-runbook.md",
         "hf/human-calibration/reference_v2.py",
-        "src/pelicanbench/human_reference.py"
+        "src/pelicanbench/human_reference.py",
+        "src/pelicanbench/human_collection_v2.py",
+        "scripts/qualify_human_collection_v2.py",
+        "tests/integration/test_human_collection_v2.py",
+        "docs/human-collection-service-v2.md",
+        "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-receipt.json",
+        "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-replay.json",
+        "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-integrity-fix.json",
+        "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-state-fix.json",
+        "benchmark/evidence/track-completion-2026-12-15/additional-components-review.json"
       ],
       "evidence_level": "E2",
       "id": "T07-P2-W04",
