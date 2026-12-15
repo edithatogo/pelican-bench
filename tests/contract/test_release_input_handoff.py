@@ -3,8 +3,11 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import os
+import shutil
 import subprocess
 import sys
+import textwrap
 from pathlib import Path
 
 import pytest
@@ -108,6 +111,68 @@ def test_complete_source_and_artifact_handoff_round_trip(release_tree, tmp_path:
         "complete-release/SHA256SUMS",
         "complete-release/evidence/receipt.json",
     }
+
+
+@pytest.mark.parametrize("replacement", [None, "", "0", "01", "-1", "1.0", "2", "1\n2"])
+def test_publication_retry_verifies_the_producing_build_attempt(
+    release_tree, tmp_path: Path, replacement: str | None
+) -> None:
+    root, directory = release_tree
+    workflow = (ROOT / ".github/workflows/release.yml").read_text()
+
+    def command(name: str) -> str:
+        step = workflow.split(f"      - name: {name}\n", 1)[1].split("\n      - ", 1)[0]
+        return textwrap.dedent(step.split("        run: |\n", 1)[1])
+
+    for relative in ("scripts/check_release_inputs.py", ".github/workflows/release.yml"):
+        (root / relative).write_bytes((ROOT / relative).read_bytes())
+    shutil.copytree(directory, root / "dist")
+    output = tmp_path / "build-output"
+    environment = {
+        "PATH": str(Path(sys.executable).parent) + os.pathsep + os.defpath,
+        "GITHUB_REPOSITORY": IDENTITY["repository"],
+        "GITHUB_SHA": IDENTITY["commit"],
+        "GITHUB_REF_NAME": IDENTITY["tag"],
+        "GITHUB_RUN_ID": IDENTITY["run_id"],
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_OUTPUT": str(output),
+        "RUNNER_TEMP": str(tmp_path / "runner"),
+    }
+
+    def execute(script: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            ["bash", "-e", "-o", "pipefail", "-c", script],
+            cwd=root,
+            env=environment,
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
+        )
+
+    sealed = execute(command("Seal the source and workflow identity with every distribution byte"))
+    assert sealed.returncode == 0, sealed.stderr
+    assert output.read_text() == "run-attempt=1\n"
+    producing_attempt = dict(line.split("=", 1) for line in output.read_text().splitlines())[
+        "run-attempt"
+    ]
+    downloaded = Path(environment["RUNNER_TEMP"]) / "release-inputs"
+    shutil.copytree(root / "dist", downloaded / "dist")
+    shutil.copytree(root / "artifacts", downloaded / "artifacts")
+    environment["GITHUB_RUN_ATTEMPT"] = "2"
+    environment["RELEASE_BUILD_ATTEMPT"] = producing_attempt if replacement is None else replacement
+    verified = execute(
+        command("Verify source identity, exact inventory and both checksum manifests")
+    )
+    assert verified.returncode == (0 if replacement is None else 1), verified.stderr
+    if replacement is None:
+        assert '"status": "verified"' in verified.stdout
+    else:
+        assert not verified.stdout
+    assert "run-attempt: ${{ steps.handoff.outputs.run-attempt }}" in workflow
+    assert "RELEASE_BUILD_ATTEMPT: ${{ needs.build.outputs.run-attempt }}" in workflow
+    assert "artifact-ids: ${{ needs.build.outputs.artifact-id }}" in workflow
+    assert "digest-mismatch: error" in workflow
 
 
 @pytest.mark.parametrize("change", ["content", "missing", "extra"])

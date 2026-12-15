@@ -1,0 +1,336 @@
+{
+  "schema": "pelican-hosted-reception-observation-v1",
+  "repository": "edithatogo/pelican-bench",
+  "observed_at": "2026-12-15T14:55:16.194Z",
+  "head": "142c2182b84d090d42f6d46d359e3910c4813cef",
+  "scope": "Prior profiling repair, before the received release retry patch; not a claim about a later head.",
+  "checks": [
+    {
+      "id": 152624285809,
+      "name": "codecov/patch",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/runs/152624285809",
+      "started_at": "2026-12-15T14:49:16Z",
+      "completed_at": "2026-12-15T14:49:16Z"
+    },
+    {
+      "id": 152620404209,
+      "name": "vale",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/runs/152620404209",
+      "started_at": "2026-12-15T14:44:09Z",
+      "completed_at": "2026-12-15T14:44:09Z"
+    },
+    {
+      "id": 152619843060,
+      "name": "CodeQL",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/runs/152619843060",
+      "started_at": "2026-12-15T14:43:26Z",
+      "completed_at": "2026-12-15T14:43:29Z"
+    },
+    {
+      "id": 152619717874,
+      "name": "full-mutmut",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206488/job/152619717874",
+      "started_at": "2026-12-15T14:43:16Z",
+      "completed_at": "2026-12-15T14:43:15Z"
+    },
+    {
+      "id": 152619026702,
+      "name": "renovate / validate",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566208687/job/152619026702",
+      "started_at": "2026-12-15T14:43:22Z",
+      "completed_at": "2026-12-15T14:43:55Z"
+    },
+    {
+      "id": 152619016948,
+      "name": "python (3.14)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206448/job/152619016948",
+      "started_at": "2026-12-15T14:44:45Z",
+      "completed_at": "2026-12-15T14:48:17Z"
+    },
+    {
+      "id": 152619016869,
+      "name": "Tagged contracts (macos-15)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206302/job/152619016869",
+      "started_at": "2026-12-15T14:47:57Z",
+      "completed_at": "2026-12-15T14:48:10Z"
+    },
+    {
+      "id": 152619016751,
+      "name": "ontology-shacl",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206448/job/152619016751",
+      "started_at": "2026-12-15T14:44:47Z",
+      "completed_at": "2026-12-15T14:45:05Z"
+    },
+    {
+      "id": 152619016505,
+      "name": "rust",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206448/job/152619016505",
+      "started_at": "2026-12-15T14:44:35Z",
+      "completed_at": "2026-12-15T14:45:00Z"
+    },
+    {
+      "id": 152619016478,
+      "name": "python-quality",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206332/job/152619016478",
+      "started_at": "2026-12-15T14:43:49Z",
+      "completed_at": "2026-12-15T14:44:55Z"
+    },
+    {
+      "id": 152619016455,
+      "name": "installed-wheel",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206448/job/152619016455",
+      "started_at": "2026-12-15T14:44:33Z",
+      "completed_at": "2026-12-15T14:44:50Z"
+    },
+    {
+      "id": 152619016377,
+      "name": "qualify",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206443/job/152619016377",
+      "started_at": "2026-12-15T14:44:20Z",
+      "completed_at": "2026-12-15T14:50:14Z"
+    },
+    {
+      "id": 152619016341,
+      "name": "Tagged contracts (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206302/job/152619016341",
+      "started_at": "2026-12-15T14:44:06Z",
+      "completed_at": "2026-12-15T14:44:29Z"
+    },
+    {
+      "id": 152619016062,
+      "name": "Clean clone (macos-15)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206335/job/152619016062",
+      "started_at": "2026-12-15T14:45:18Z",
+      "completed_at": null
+    },
+    {
+      "id": 152619015937,
+      "name": "renderer-bridge",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206448/job/152619015937",
+      "started_at": "2026-12-15T14:44:14Z",
+      "completed_at": "2026-12-15T14:44:42Z"
+    },
+    {
+      "id": 152619015812,
+      "name": "prose",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206332/job/152619015812",
+      "started_at": "2026-12-15T14:43:59Z",
+      "completed_at": "2026-12-15T14:44:13Z"
+    },
+    {
+      "id": 152619015568,
+      "name": "smoke",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206488/job/152619015568",
+      "started_at": "2026-12-15T14:42:38Z",
+      "completed_at": "2026-12-15T14:43:15Z"
+    },
+    {
+      "id": 152619015480,
+      "name": "Clean clone (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206335/job/152619015480",
+      "started_at": "2026-12-15T14:44:23Z",
+      "completed_at": "2026-12-15T14:48:28Z"
+    },
+    {
+      "id": 152619015430,
+      "name": "qualify-original-controls",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206278/job/152619015430",
+      "started_at": "2026-12-15T14:43:44Z",
+      "completed_at": "2026-12-15T14:44:18Z"
+    },
+    {
+      "id": 152619015378,
+      "name": "audit",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206424/job/152619015378",
+      "started_at": "2026-12-15T14:43:02Z",
+      "completed_at": "2026-12-15T14:43:27Z"
+    },
+    {
+      "id": 152619014971,
+      "name": "trusted-reference-pilot",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206362/job/152619014971",
+      "started_at": "2026-12-15T14:42:41Z",
+      "completed_at": "2026-12-15T14:46:34Z"
+    },
+    {
+      "id": 152619014908,
+      "name": "prepare",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206240/job/152619014908",
+      "started_at": "2026-12-15T14:44:26Z",
+      "completed_at": "2026-12-15T14:45:33Z"
+    },
+    {
+      "id": 152619014581,
+      "name": "observe",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206223/job/152619014581",
+      "started_at": "2026-12-15T14:42:21Z",
+      "completed_at": "2026-12-15T14:42:20Z"
+    },
+    {
+      "id": 152619014232,
+      "name": "dependency-review",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206286/job/152619014232",
+      "started_at": "2026-12-15T14:42:52Z",
+      "completed_at": "2026-12-15T14:43:00Z"
+    },
+    {
+      "id": 152619014167,
+      "name": "extended-assurance",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206353/job/152619014167",
+      "started_at": "2026-12-15T14:44:05Z",
+      "completed_at": "2026-12-15T14:44:51Z"
+    },
+    {
+      "id": 152619013681,
+      "name": "privacy-and-secrets",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206204/job/152619013681",
+      "started_at": "2026-12-15T14:43:28Z",
+      "completed_at": "2026-12-15T14:43:57Z"
+    },
+    {
+      "id": 152619013586,
+      "name": "community-standards",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206212/job/152619013586",
+      "started_at": "2026-12-15T14:44:22Z",
+      "completed_at": "2026-12-15T14:44:48Z"
+    },
+    {
+      "id": 152619013425,
+      "name": "repohealth",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206212/job/152619013425",
+      "started_at": "2026-12-15T14:43:57Z",
+      "completed_at": "2026-12-15T14:44:06Z"
+    },
+    {
+      "id": 152619012808,
+      "name": "alint",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206212/job/152619012808",
+      "started_at": "2026-12-15T14:43:53Z",
+      "completed_at": "2026-12-15T14:44:00Z"
+    },
+    {
+      "id": 152619012675,
+      "name": "profile",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206238/job/152619012675",
+      "started_at": "2026-12-15T14:42:23Z",
+      "completed_at": "2026-12-15T14:42:52Z"
+    },
+    {
+      "id": 152619012091,
+      "name": "validate",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566206223/job/152619012091",
+      "started_at": "2026-12-15T14:43:02Z",
+      "completed_at": "2026-12-15T14:43:20Z"
+    },
+    {
+      "id": 152618959567,
+      "name": "Analyze (rust)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566189259/job/152618959567",
+      "started_at": "2026-12-15T14:44:05Z",
+      "completed_at": "2026-12-15T14:46:10Z"
+    },
+    {
+      "id": 152618959352,
+      "name": "Analyze (javascript-typescript)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566189259/job/152618959352",
+      "started_at": "2026-12-15T14:43:47Z",
+      "completed_at": "2026-12-15T14:44:34Z"
+    },
+    {
+      "id": 152618959300,
+      "name": "Analyze (actions)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566189259/job/152618959300",
+      "started_at": "2026-12-15T14:42:54Z",
+      "completed_at": "2026-12-15T14:43:35Z"
+    },
+    {
+      "id": 152618958884,
+      "name": "Analyze (python)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49566189259/job/152618958884",
+      "started_at": "2026-12-15T14:43:29Z",
+      "completed_at": "2026-12-15T14:44:21Z"
+    }
+  ],
+  "required_checks": [
+    "python (3.14)",
+    "python-quality",
+    "installed-wheel",
+    "privacy-and-secrets",
+    "renderer-bridge",
+    "rust",
+    "audit",
+    "ontology-shacl"
+  ],
+  "open_review_thread": "PRRT_kwDOTpzseM7EZ7mF",
+  "merge_claimed": false
+}

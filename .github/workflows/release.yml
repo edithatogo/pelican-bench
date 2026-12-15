@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 35
     outputs:
       artifact-id: ${{ steps.bundle.outputs.artifact-id }}
+      run-attempt: ${{ steps.handoff.outputs.run-attempt }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -96,6 +97,7 @@ jobs:
           target.write_text(''.join(rows), encoding='utf-8')
           PY
       - name: Seal the source and workflow identity with every distribution byte
+        id: handoff
         shell: bash
         run: |
           python3 -I -S scripts/check_release_inputs.py seal \
@@ -103,6 +105,7 @@ jobs:
             --tag "$GITHUB_REF_NAME" --run-id "$GITHUB_RUN_ID" \
             --run-attempt "$GITHUB_RUN_ATTEMPT" --asset-directory dist \
             --receipt artifacts/release-handoff.json
+          printf 'run-attempt=%s\n' "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - name: Retain this run's immutable release bundle
         id: bundle
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -149,12 +152,14 @@ jobs:
           path: ${{ runner.temp }}/release-inputs
           digest-mismatch: error
       - name: Verify source identity, exact inventory and both checksum manifests
+        env:
+          RELEASE_BUILD_ATTEMPT: ${{ needs.build.outputs.run-attempt }}
         shell: bash
         run: |
           python3 -I -S scripts/check_release_inputs.py verify \
             --repository "$GITHUB_REPOSITORY" --commit "$GITHUB_SHA" \
             --tag "$GITHUB_REF_NAME" --run-id "$GITHUB_RUN_ID" \
-            --run-attempt "$GITHUB_RUN_ATTEMPT" \
+            --run-attempt "$RELEASE_BUILD_ATTEMPT" \
             --asset-directory "$RUNNER_TEMP/release-inputs/dist" \
             --receipt "$RUNNER_TEMP/release-inputs/artifacts/release-handoff.json"
       - name: Attest the verified build artifacts

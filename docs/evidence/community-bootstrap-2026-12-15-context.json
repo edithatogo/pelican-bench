@@ -14,14 +14,14 @@
       "--output",
       "/home/agent/tmp/pelican-community-audit-restored/current-report.json"
     ],
-    "completed_at": "2026-12-15T14:15:51.717753+00:00",
+    "completed_at": "2026-12-15T14:53:52.887995+00:00",
     "exit_code": 0,
     "inspected_file_count": 50,
-    "started_at": "2026-12-15T14:15:51.396261+00:00",
+    "started_at": "2026-12-15T14:53:52.575186+00:00",
     "stderr": "",
     "stdout": ""
   },
-  "base_revision": "702ad2e9c91a49447d8c006592f1e4e278f43d98",
+  "base_revision": "142c2182b84d090d42f6d46d359e3910c4813cef",
   "content_identifier_format": "sha256:<lowercase hexadecimal digest>; file content and digest bytes are unchanged by this representation",
   "control_counts": {
     "not_applicable": 2,
@@ -61,7 +61,7 @@
     ".github/workflows/publication-preparation.yml": "sha256:9ba209d1cd8669ff6cfb820e618b455afa81e8c69e7ad33bf8b79f8bbcc2da18",
     ".github/workflows/publish-hf.yml": "sha256:279b43ba3bc32d02e1aa1861c528556320ac8402abf06d834f34f4b36d8df5d2",
     ".github/workflows/quality.yml": "sha256:1b162bbd77550a6b637b4cacc0b721ac9448a29d3b635235019d5b91bf47d139",
-    ".github/workflows/release.yml": "sha256:278792933a268939496a22aae6db16417c043e51a4a767e119b0b0dbd469156a",
+    ".github/workflows/release.yml": "sha256:00c592574531a8872eebac3d5770ccfba8a92c6dde473aee5fc62b51a38109fd",
     ".github/workflows/rendered-text-audit.yml": "sha256:59a17211ef6cc056cbc5afe55012791da2b45f74b3276e7b1cb9eff57614e75e",
     ".github/workflows/renovate.yml": "sha256:11eb1e26b9487363b14aa7aa2ceda9d7358eabdf622ba51d2742f241fb815667",
     ".github/workflows/repository-health.yml": "sha256:95a939a122ddcdd9f0183cf50d5564ed7fcf2584ad411cab80b6d244a5e936c7",
@@ -89,7 +89,7 @@
     "The current candidate includes the assurance-depth and profiling workflows. Their presence and structure do not establish receiving execution.",
     "A later edit to a hashed file requires the corresponding audit to be rerun."
   ],
-  "observed_at": "2026-12-15T14:15:51.717753+00:00",
+  "observed_at": "2026-12-15T14:53:52.887995+00:00",
   "report": {
     "path": "community-bootstrap-2026-12-15.json",
     "sha256": "cde3ab5d825d6e30cc0a73aaa27cf1e85a6aa25d1e3272bc745b3254cf2ee036"
@@ -103,7 +103,7 @@
       "wheel": "0.48.0"
     },
     "libyaml_enabled": false,
-    "observed_at": "2026-12-15T14:15:51.717753+00:00",
+    "observed_at": "2026-12-15T14:53:52.887995+00:00",
     "python": "3.15.2",
     "pyyaml": "6.0.4",
     "pyyaml_source_sha256": "sha256:e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a",

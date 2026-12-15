@@ -1,0 +1,45 @@
+{
+  "schema": "pelican-release-attempt-reception-v1",
+  "observed_at": "2026-12-15T14:55:16.286412+00:00",
+  "base_commit": "142c2182b84d090d42f6d46d359e3910c4813cef",
+  "source_comment": "https://github.com/edithatogo/pelican-bench/pull/249#issuecomment-7737040539",
+  "source_patch_sha256": "sha256:0ca7e72102fdf742a81d9c83a09b8dc8630d89b76805022c1f2cf5f8a7231430",
+  "received_without_modification": true,
+  "source_files_sha256": {
+    ".github/workflows/release.yml": "sha256:00c592574531a8872eebac3d5770ccfba8a92c6dde473aee5fc62b51a38109fd",
+    "tests/contract/test_release_input_handoff.py": "sha256:a9594bfc06ae9d8faefef589e95aa700d803f8a03dcb771688be1a169394b3c6",
+    "scripts/check_release_inputs.py": "sha256:c9ef0e74a10e3931175a029bcce02623465806cc4647bee06c0f2eb6b3f8d432"
+  },
+  "focused_execution": {
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "tests/contract/test_release_input_handoff.py",
+      "tests/contract/test_immutable_release_publication.py",
+      "-q"
+    ],
+    "tests": 70,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": "1.211",
+    "junit": "focused-tests.xml",
+    "junit_sha256": "sha256:bda6f806f94add3791b01556f15f401ed49557bd05ce0e85d49c028271386d4b"
+  },
+  "lint": {
+    "ruff_check": "passed",
+    "ruff_format_check": "passed"
+  },
+  "setup_note": "An initial command named a nonexistent test_release_readiness.py and exited4 before running tests; it was corrected to the discovered existing release contract file.",
+  "identity_change": "Publication uses the successful producing build attempt output rather than the current publication retry attempt.",
+  "preserved_controls": [
+    "Exact repository, tag, commit and run ID",
+    "Exact producing attempt validation",
+    "Artifact ID and download digest validation",
+    "Source and asset inventories and both checksum manifests",
+    "Isolated Python verification and separated privileged publication"
+  ],
+  "hosted_release_executed": false,
+  "status": "Local reception passed; independent review, integrated harness and hosted receiving checks are separate records."
+}
