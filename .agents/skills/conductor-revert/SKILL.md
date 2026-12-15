@@ -3,7 +3,7 @@ name: conductor-revert
 description: Safely reverts a track, phase or task using Git history and restores planning state.
 metadata:
   version: "1.1-pelicanbench.1"
-  upstream_commit: "f06add33b598f4262a190f234828dda551db70d7"
+  upstream_commit: "6e8f9a860bcdd6a2c423473c12e745200688c633"
 ---
 
 # Conductor Revert Skill

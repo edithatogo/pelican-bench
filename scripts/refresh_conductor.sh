@@ -1,11 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SHA="f06add33b598f4262a190f234828dda551db70d7"
-PLUGIN="$ROOT/.agents/plugins/conductor"
-
+# The index gitlink is the candidate dependency. The lock and review bind its
+# accepted source and local adaptations; a bot update cannot silently rewrite them.
 git -C "$ROOT" submodule update --init --checkout -- .agents/plugins/conductor
-git -C "$PLUGIN" fetch origin main --tags
-git -C "$PLUGIN" checkout --detach "$SHA"
-python "$ROOT/scripts/sync_conductor_install.py" --check
-echo "Installed exact Conductor snapshot $SHA"
+python "$ROOT/scripts/sync_conductor_install.py" "$@"

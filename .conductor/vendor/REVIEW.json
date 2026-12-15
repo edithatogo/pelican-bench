@@ -1,0 +1,33 @@
+{
+  "adapter_disposition": "Retain all six local skill bodies; reconcile provenance metadata only because the actual source diff changes no primary prompt.",
+  "adapter_snapshot_sha256": "88a8c597ee1e37e9840ed4e0fcbb8638a8b01e531a9d5fe066a62306df972e48",
+  "changed_upstream_paths": [
+    "skills/conductor-setup/assets/catalog.md"
+  ],
+  "decision": "accepted",
+  "from_commit": "f06add33b598f4262a190f234828dda551db70d7",
+  "implementation_base_commit": "8b26bf77dafff0a82c8a5542e305f331d7f83811",
+  "independent": true,
+  "inspection_date": "2026-12-16",
+  "reviewed_candidate_tree": "19d345b2630e0959b38fe0ccff414b9f85f071f1",
+  "reviewer": {
+    "identity": "/root/dependency_support",
+    "kind": "agent"
+  },
+  "schema_version": 1,
+  "scope_limits": [
+    "Catalogue links remain upstream discovery hints; this update does not install or execute the linked external skills.",
+    "The receipt binds repository source and adapter bytes, not a globally installed or marketplace-cached skill.",
+    "A receipt does not replace protected PR checks or the independently observed review it records.",
+    "This accepts the independent source and implementation review; the full harness, protected hosted checks and receiving-main verification remain subsequent gates."
+  ],
+  "summary": "Independently reviewed the staged implementation against its base, the actual f06add33b598f4262a190f234828dda551db70d7 to 6e8f9a860bcdd6a2c423473c12e745200688c633 upstream diff, and all six local adapters. The upstream delta is eleven catalogue URL corrections in one file; every primary prompt is unchanged. Byte comparison against the implementation base confirms that each local adapter changes only its upstream_commit metadata. Independently verified all 28 tracked source hashes, all six adapter hashes and the exact diff hash. Reviewed the indexed-gitlink refresh, read-only proposal, source and review binding, path checks and negative tests. The focused installation suite passed 22 tests. No substantive correctness, security or scope finding was identified. Accepted for the subsequent full harness and protected PR validation.",
+  "to_commit": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+  "upstream_diff_sha256": "7070c4b71ae0bebfed25b5e242cd441fa286333fb832ef42b92a1e660bf3e43f",
+  "upstream_snapshot_sha256": "678221779384f1ebed3cc9137a392df50a8f7b02d28741478d9314af369a2e62",
+  "validation": {
+    "command": ".venv/bin/python -m pytest tests/test_conductor_install.py -q",
+    "python_version": "3.14.11",
+    "result": "22 passed in 5.18s"
+  }
+}
