@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-15",
+  "evidence_level": "E2",
+  "fix": {
+    "cleanup": "separate always() step, including when receipt retention fails",
+    "maximum_receipt_bytes": 1048576,
+    "official_docker_limitation_source": "https://github.com/docker/cli/blob/master/docs/reference/commandline/container_cp.md#corner-cases",
+    "path": ".github/workflows/openenv-transport.yml",
+    "read_method": "docker exec as UID1000; bounded regular-file read; exact bytes after JSON/schema validation; temporary host output renamed only on success",
+    "runtime_and_security_steps_unchanged": true,
+    "sha256": "sha256:f4b7bbee82effeb87db5901dfe6f511dc1565e2b316fdb0cdd9597bbec6cade1"
+  },
+  "focused_validation": {
+    "actual_reader_cases_passed": [
+      "success-exact-bytes",
+      "failure-exact-bytes",
+      "invalid-json",
+      "wrong-schema",
+      "nonboolean-result",
+      "oversized",
+      "empty",
+      "symlink-rejected",
+      "directory-rejected",
+      "fifo-rejected"
+    ],
+    "local_docker_execution_performed": false,
+    "static_audit_errors": 0,
+    "static_audit_files": 851,
+    "static_audit_warnings": 71,
+    "yaml_and_all_shell_blocks_valid": true
+  },
+  "historical_receipts_rewritten": false,
+  "model_calls": 0,
+  "new_workflow_hosted_qualification_pending": true,
+  "observed_run": {
+    "attempt": 1,
+    "container_cleanup_step_completed": false,
+    "default_server_qualification_step_conclusion": "success",
+    "executed_commit": "f4b75c0f9c60da92ea2dc6fa0d40efe28fe923b9",
+    "failed_step": "Retain container evidence and remove the local test container",
+    "failure": "docker exec test found the tmpfs receipt, but docker cp could not export it.",
+    "full_container_receipt_retained": false,
+    "head_commit": "c8003b8a199f41b10e239e22c3267154b2e41ebc",
+    "job_id": 152310129671,
+    "run_id": 49476763114,
+    "source_tree": "6a3339868cd0a8a70dfe4a851abfe4d72cf7bf86",
+    "workflow_conclusion": "failure"
+  },
+  "operating_system_image_audit_performed": false,
+  "public_deployment_performed": false,
+  "publication_eligible": false,
+  "retained_results": {
+    "audited_third_party_packages": 107,
+    "bandit_findings": 0,
+    "container_image_id": "sha256:21c2fad6f786a8a35dcaf69108e58b3e304ef057fb1504706cf62f7b0d3ad5f0",
+    "container_isolation_observed": {
+      "cpus": 2,
+      "dropped_capabilities": [
+        "ALL"
+      ],
+      "memory_bytes": 2147483648,
+      "network": "none",
+      "no_new_privileges": true,
+      "pids": 128,
+      "root_filesystem_readonly": true,
+      "uid": "1000:1000"
+    },
+    "dependency_advisories": 0,
+    "dependency_audit_skips": 0,
+    "hosted_replay_seconds": 132.000310207,
+    "official_client_checks_passed": 17,
+    "sdk_and_source_unit_tests_passed": 18
+  },
+  "schema_version": "pelicanbench.openenv-receipt-retention-fix.v1",
+  "surviving_artifact": {
+    "artifact_id": 16849298617,
+    "deployment_files_including_manifest": 28,
+    "deployment_inventory_and_all_27_member_digests_verified": true,
+    "expires_at": "2027-03-15T06:08:48Z",
+    "retained_files": 37,
+    "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49476763114/artifacts/16849298617",
+    "zip_bytes": 176439,
+    "zip_download_and_digest_verified": true,
+    "zip_sha256": "sha256:d4e33327ed0ac6658da969bba69998f4f9ee7e2377405d87f56efa317119e769"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "account": {
+    "is_pro": false,
+    "name": "edithatogo",
+    "source": "fresh authenticated Hugging Face whoami response"
+  },
+  "deployment_attempted": false,
+  "existing_target_result": "not_found_or_not_visible",
+  "hourly_upgrade_requested": false,
+  "new_billing_or_plan_activated": false,
+  "provider_documentation": {
+    "creation_requirement": "Personal Docker Spaces require an existing PRO plan; CPU Basic has zero hourly cost but does not waive this plan requirement.",
+    "retrieved_at": "2026-12-15T05:01:52.765489+00:00",
+    "url": "https://huggingface.co/docs/hub/spaces-overview"
+  },
+  "qualified_existing_compute_runtime_available": false,
+  "recorded_at": "2026-12-15T05:01:52.765489+00:00",
+  "remaining_gate": "Actual image qualification, eligible account runtime, immutable publication read-back and live endpoint replay; no private participant service is claimed.",
+  "schema_version": "1.0.0",
+  "target": "edithatogo/pelican-bench-openenv"
+}

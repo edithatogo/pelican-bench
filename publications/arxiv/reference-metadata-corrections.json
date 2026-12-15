@@ -1,0 +1,18 @@
+{
+  "schema_version": "pelicanbench.publication-metadata-corrections.v1",
+  "corrections": [
+    {
+      "source_id": "rareinsights-agentic",
+      "prior_url": "https://rareinsights.substack.com/p/what-a-pelican-on-a-bike-can-tell",
+      "prior_title": "What a pelican on a bike can't tell you about AI",
+      "title": "What a Pelican on a Bike Can Tell Us About Agentic AI",
+      "creator": "Dylan A Mordaunt",
+      "published_at": "2026-04-19",
+      "verification_url": "https://rareinsights.substack.com/p/what-a-pelican-on-a-bike-can-tell",
+      "verified_on": "2026-12-15",
+      "verification_method": "primary-page-metadata",
+      "scope": "publication-bibliographic-metadata-only",
+      "human_review_performed": false
+    }
+  ]
+}

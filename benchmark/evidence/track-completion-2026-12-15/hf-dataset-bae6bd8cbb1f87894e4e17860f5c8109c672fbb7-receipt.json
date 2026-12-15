@@ -1,0 +1,17 @@
+{
+  "content_digest": "sha256:33f0cb60f2ed9d0322f431e11867e0ea7fceeb50830446b4defee19c646e335e",
+  "empirical_claim": false,
+  "evidence_level": "E2",
+  "files_verified": 8,
+  "participant_collection": false,
+  "provisioning_transport": "authenticated Hugging Face connector",
+  "remote_revision": "bae6bd8cbb1f87894e4e17860f5c8109c672fbb7",
+  "repository": "edithatogo/pelican-bench",
+  "repository_url": "https://huggingface.co/datasets/edithatogo/pelican-bench",
+  "schema_version": "1.0.0",
+  "source_commit": "53efee37b0d33df01c1c3d449c1e0a56d392b67b",
+  "surface": "dataset",
+  "verification": "immutable-commit-byte-readback",
+  "verified_at": "2026-12-15T04:09:00Z",
+  "visibility": "public"
+}

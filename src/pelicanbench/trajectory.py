@@ -2,11 +2,16 @@
 
 from __future__ import annotations
 
+import math
 from collections.abc import Iterable
 from dataclasses import dataclass
+from itertools import islice, pairwise
 from statistics import mean
+from typing import cast
 
 from .models import TrajectoryEvent
+
+MAX_TRAJECTORY_EVENTS = 10_000
 
 
 @dataclass(frozen=True, slots=True)
@@ -25,7 +30,12 @@ class TrajectoryMetrics:
 
 
 def evaluate_trajectory(events: Iterable[TrajectoryEvent]) -> TrajectoryMetrics:
-    values = list(events)
+    """Summarise an ordered trace; the legacy AUC field is a mean of scored steps."""
+    values = list(islice(events, MAX_TRAJECTORY_EVENTS + 1))
+    if len(values) > MAX_TRAJECTORY_EVENTS:
+        raise ValueError("trajectory exceeds 10,000 events")
+    if any(left.index >= right.index for left, right in pairwise(values)):
+        raise ValueError("trajectory event indices must be unique and strictly increasing")
     scores = [event.score for event in values if event.score is not None]
     regressions = 0
     recoveries = 0
@@ -70,11 +80,26 @@ def trajectory_utility(
     beta_cost: float = 0.01,
     gamma_regression: float = 0.02,
 ) -> float:
+    for value in cast(tuple[object, ...], (cost, alpha_improvement, beta_cost, gamma_regression)):
+        try:
+            valid = (
+                not isinstance(value, bool)
+                and isinstance(value, (int, float))
+                and math.isfinite(value)
+                and value >= 0
+            )
+        except OverflowError:
+            valid = False
+        if not valid:
+            raise ValueError("trajectory utility parameters must be finite nonnegative numbers")
     auc = metrics.area_under_curve or 0.0
     improvement = metrics.improvement or 0.0
-    return (
+    utility = (
         auc
         + alpha_improvement * improvement
         - beta_cost * cost
         - gamma_regression * metrics.regressions
     )
+    if not math.isfinite(utility):
+        raise ValueError("trajectory parameters do not produce a finite utility")
+    return utility

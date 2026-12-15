@@ -1,0 +1,154 @@
+{
+  "artifact": {
+    "bytes": 21607097,
+    "download_digest_verified": true,
+    "expires_at": "2027-03-15T06:29:24Z",
+    "files": 1223,
+    "id": 16853282806,
+    "sha256": "sha256:3dcce85c10a63a8f82a47c84c18a7df857c71527b7a7d85a806b616ab3bf83ad",
+    "uncompressed_bytes": 81122298
+  },
+  "evidence_level": "E2",
+  "execution": {
+    "complete_campaign": true,
+    "configured_targets": 14,
+    "killed": 3577,
+    "killed_fraction": 0.700960219478738,
+    "native_engine": "mutmut 3.7.0",
+    "statistics_complete": true,
+    "survived": 1526,
+    "suspicious": 0,
+    "targets_or_tests_removed": false,
+    "targets_with_generated_mutants": 13,
+    "tested": 5103,
+    "time_limit_minutes": 120,
+    "timeouts": 0,
+    "unattempted": 0,
+    "uncovered": 0
+  },
+  "github": {
+    "executed_merge_commit": "0a607e093b744d1fe91b34425d9478a88b64478f",
+    "head_commit": "9d68ddf4ef8c7e9e0d7222a8ac805cb716667d62",
+    "job_id": 152319960826,
+    "run_id": 49479664471,
+    "tree": "156a01828b198db1a34388a8aacc45f3a19464c5",
+    "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49479664471",
+    "workflow_conclusion": "success"
+  },
+  "independent_human_review": false,
+  "interpretation": "The native campaign completed. Its successful process exit is not a zero-survivor or threshold acceptance result. All 1,526 survivors remain recorded for triage; equivalent/diagnostic changes must not be silently removed. The pinned engine skips decorated classes: configured canvas.py has an empty result map despite containing CanvasEnvironment, and decorated classes in other targets also fall outside that generation path. This receipt records execution of the 9d source only, not later queued source or independent scientific validation.",
+  "modules": [
+    {
+      "killed": 509,
+      "metadata_sha256": "sha256:0a8f00d95f810d9aba407b14353a48a6772efb235d536eb048c44e1055b92d1b",
+      "module": "adapters.py",
+      "survived": 298,
+      "tested": 807
+    },
+    {
+      "killed": 275,
+      "metadata_sha256": "sha256:dad1259dff20eb9b4de0afbb373eabeb530692f01e1ea2f68068261a5a1fed55",
+      "module": "autonomous.py",
+      "survived": 89,
+      "tested": 364
+    },
+    {
+      "killed": 347,
+      "metadata_sha256": "sha256:2105d7a7dcd91f48e19c492a0a036f6f3720472d7315dc652e532a814a745dff",
+      "module": "candidate.py",
+      "survived": 62,
+      "tested": 409
+    },
+    {
+      "killed": 0,
+      "metadata_sha256": "sha256:8337af0c4106390d1c3bc4da61916adc36a117e653e1d7baa815d1ca882d6238",
+      "module": "canvas.py",
+      "survived": 0,
+      "tested": 0
+    },
+    {
+      "killed": 66,
+      "metadata_sha256": "sha256:e58f41a22cb26e04471bfa9cd43cc5be96baf3672a6a1ccf9877abfc4a1298da",
+      "module": "contracts.py",
+      "survived": 11,
+      "tested": 77
+    },
+    {
+      "killed": 271,
+      "metadata_sha256": "sha256:a0c2302f5f94c69e8aad29c4126dae6ad083ad2ae34a5e75216977a47afe3f04",
+      "module": "empirical_nlp.py",
+      "survived": 40,
+      "tested": 311
+    },
+    {
+      "killed": 333,
+      "metadata_sha256": "sha256:1875c7bc6c80f730ba7365e9b89c430c46a8d3ba75edd979d6b8f04132d31bd4",
+      "module": "human_study.py",
+      "survived": 76,
+      "tested": 409
+    },
+    {
+      "killed": 9,
+      "metadata_sha256": "sha256:bf0bd3333db2abc703c55b459c0a6c79bd7639fa3080deb962eb3ce738e5ed1b",
+      "module": "pilot.py",
+      "survived": 5,
+      "tested": 14
+    },
+    {
+      "killed": 168,
+      "metadata_sha256": "sha256:a9561c513976d91d0f767c91230bd9b58b10de02981576204b6d102821e2f0e4",
+      "module": "prospective.py",
+      "survived": 73,
+      "tested": 241
+    },
+    {
+      "killed": 395,
+      "metadata_sha256": "sha256:7946562c16fdd7372b7b895158f71571c8a58b8b97b660ee361583274377f28a",
+      "module": "qualification.py",
+      "survived": 62,
+      "tested": 457
+    },
+    {
+      "killed": 340,
+      "metadata_sha256": "sha256:313da860ce28ee8417c621c9166adce5e31f263769495ed12c86f010c3514579",
+      "module": "scoring.py",
+      "survived": 164,
+      "tested": 504
+    },
+    {
+      "killed": 261,
+      "metadata_sha256": "sha256:464f7fe48e4977cc75e36a6922a4b6ebee1b68b889722f3c39c8fd7020b9ef12",
+      "module": "simon_corpus.py",
+      "survived": 84,
+      "tested": 345
+    },
+    {
+      "killed": 97,
+      "metadata_sha256": "sha256:1f162f1cc8aeb89559c891966a44d7af5d95c9d051117a9548751801b9631b57",
+      "module": "simulation.py",
+      "survived": 37,
+      "tested": 134
+    },
+    {
+      "killed": 506,
+      "metadata_sha256": "sha256:ae8d6374ac484a2d37d9b09f6f9d12d2bec53b7e44a32b4278b8f323e92ff92e",
+      "module": "svg.py",
+      "survived": 525,
+      "tested": 1031
+    }
+  ],
+  "recorded_at": "2026-12-15T07:25:14.078838+00:00",
+  "remaining": [
+    "Determine why configured CanvasEnvironment produced no native mutation results and qualify that boundary",
+    "Review consequential survivors and add meaningful missing behavioral assertions",
+    "Qualify receiving source independently",
+    "Sustained fuzzing, rendered-injection adjudication and external challenge"
+  ],
+  "retained_survivor_inventory": {
+    "path": "benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-survivors-9d68ddf.txt",
+    "sha256": "sha256:52f854309fa297741129d621958c9123f01bc17386ccdb48229179a17a6a1f23"
+  },
+  "schema_version": "pelicanbench.native-mutation-hosted.v1",
+  "scientific_acceptance": false,
+  "statistics_sha256": "sha256:d26687234eee82ae448ef269edfd15474973db36b43432443259b00599acf5c4"
+}

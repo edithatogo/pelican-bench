@@ -239,6 +239,11 @@ def hierarchical_shrink_interactions(
 
 
 def replicate_reliability(observations: Iterable[Observation]) -> ReliabilitySummary:
+    """Descriptive variance ratio, requiring replicated cells and estimable variance.
+
+    Missing replication cannot be interpreted as zero within-cell variability.
+    This diagnostic does not replace a qualified crossed or hierarchical analysis.
+    """
     values = list(observations)
     if not values:
         raise ValueError("reliability requires observations")
@@ -246,11 +251,15 @@ def replicate_reliability(observations: Iterable[Observation]) -> ReliabilitySum
     for row in values:
         key = (row.model_id, *row.cell_id)
         cells.setdefault(key, []).append(row.score)
+    if len(cells) < 2 or any(len(scores) < 2 for scores in cells.values()):
+        raise ValueError("reliability requires at least two cells with replicates in every cell")
     cell_means = [mean(scores) for scores in cells.values()]
     within_variances = [pvariance(scores) for scores in cells.values() if len(scores) > 1]
     within = mean(within_variances) if within_variances else 0.0
     between = pvariance(cell_means) if len(cell_means) > 1 else 0.0
-    reliability = between / (between + within) if between + within > 0 else 1.0
+    if between + within <= 0:
+        raise ValueError("reliability is unestimable with zero total variance")
+    reliability = between / (between + within)
     return ReliabilitySummary(
         cells=len(cells),
         observations=len(values),

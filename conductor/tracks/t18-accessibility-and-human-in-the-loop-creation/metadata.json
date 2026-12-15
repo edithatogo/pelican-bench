@@ -1,34 +1,49 @@
 {
-  "blocker": "Privacy-minimised human-rating exchange is E2 fixture-verified, with scoped calibration governance determinations recorded. Accessibility co-design, recruitment and consent execution, qualification of the participant-facing runtime and rating store, and real human-in-the-loop studies remain outstanding. Materially changed study scopes require governance re-determination.",
+  "blocker": "The separate local practice UI has automated keyboard, reflow, session-isolation and safe-runtime evidence: the exact 67-package third-party closure audited clean and the guard precedes Gradio imports. Participant co-design, native assistive-technology evaluation, recruitment/consent execution, qualification of the participant runtime and private rating store, real human-in-the-loop studies and independent human review remain outstanding. Original scoped governance bytes are preserved; material study changes require re-determination. The JSON replacement requires review before its maintenance window ends on 31 May 2027.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "docs/accessibility-protocol.md",
     "src/pelicanbench/human_eval.py",
     "tests/test_human_eval_exchange.py",
-    "docs/human-evaluation-protocol.md"
+    "docs/human-evaluation-protocol.md",
+    "src/pelicanbench/human_reference.py",
+    "hf/human-calibration/reference_v2.py",
+    "tests/unit/test_human_reference.py",
+    "scripts/check_human_reference_browser.py",
+    "benchmark/evidence/track-completion-2026-12-15/t18-reference-browser-check.json",
+    "docs/human-interface-review-2026-12-15.md",
+    "src/pelicanbench/optional_runtime.py",
+    "hf/human-calibration/reference-v2-runtime",
+    "hf/human-calibration/requirements-reference-v2.txt",
+    "tests/unit/test_human_reference_runtime.py",
+    "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-qualification.json",
+    "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-audit.json",
+    "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-browser-check.json",
+    "docs/requested-tracks-review-2026-12-15.md",
+    "benchmark/evidence/requested-track-review-2026-12-15/review.json"
   ],
-  "evidence_definition": "implemented",
-  "evidence_level": "E1",
+  "evidence_definition": "fixture-verified",
+  "evidence_level": "E2",
   "github": {
-    "parent_issue": null,
+    "parent_issue": 122,
     "phase_issues": {
-      "P0": null,
-      "P1": null,
-      "P2": null,
-      "P3": null
+      "P0": 118,
+      "P1": 119,
+      "P2": 120,
+      "P3": 121
     }
   },
   "phase_status": {
     "P0": "complete",
     "P1": "complete",
     "P2": "complete",
-    "P3": "planned"
+    "P3": "partial"
   },
   "score_compatibility": "none-until-normative-release",
   "slug": "t18-accessibility-and-human-in-the-loop-creation",
-  "status": "validated",
+  "status": "in_progress",
   "title": "Accessibility and human-in-the-loop creation",
   "track_id": "T18",
   "type": "programme",
-  "updated_at": "2026-08-01T00:00:00Z"
+  "updated_at": "2026-12-15T09:06:47.674457+00:00"
 }

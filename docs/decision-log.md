@@ -707,3 +707,206 @@ inferred. Record prospective PB-AMD-007/r7 and preserve the r6 lock verbatim.
 `docs/v1-pilot-amendment-007.md`, the focused regression tests and the local native
 review records under `benchmark/evidence/completion-2026-12-15/pr207-local-native-review/`.
 The full harness and protected final-source Actions runs remain receiving gates.
+
+## D048 — Complete bounded engineering work and reconcile track closure
+
+**Context:** On 15 December 2026 the owner requested implementation, Conductor
+review, fixes and archival for T00–T20, using GitHub Actions and one consolidated
+change where possible. This continues the existing scoped scientific decisions.
+
+**Decision:** Implement and review the available engineering and remote technical
+work. Record AMD008 before the fixed supplementary local CPU canary. Retain actual
+failed outcomes, publish only the reviewed public development dataset and static
+explorer, and keep participant, frozen T14, empirical promotion and scientific
+release gates intact. Do not turn agent review into independent human evidence.
+
+The accepted **23 August 2026 T01 rights packet** binds five original inventory
+files and expressly closes its scoped P3 checkpoint. Its historical label `D042`
+collides with the later T14 decision of that name in this log; the dated packet
+and its exact hashes identify the rights acceptance. Preserve both historical
+records. Reconcile T01's stale planned checkpoint against that accepted E2 scope
+and archive after current verification. Its reviewers were separate agent runs,
+not independent human rights experts. Newly acquired MIT historical SVGs are
+quarantined candidates requiring their own admission; the earlier acceptance
+does not cover them. T00's existing scoped archive is retained, with the actual
+148-issue synchronization read-back replacing its stale blocked work package.
+
+**Closure rule:** Other tracks remain active wherever their phase or nested work
+package still requires actual participants, expert acceptance, independent
+reproduction, model campaigns, live application qualification or production
+history. Archiving does not waive those requirements. The work-graph validator
+now rejects archives with incomplete phases or work packages.
+
+**Compatibility and evidence:** See `docs/v1-pilot-amendment-008.md` and
+`docs/tracks-t00-t20-review-2026-12-15.md`. Candidate task identities, normative
+SVG weights and frozen T14 bytes remain unchanged. Historical diagnostic receipts
+remain available; agreement, reliability and trajectory comparisons must identify
+the corrected implementation revision.
+
+## D049 — Apply review findings and retain observed execution outcomes
+
+**Date:** 15 December 2026. **Status:** accepted engineering corrections; remaining
+scientific and operational decisions retain their stated gates.
+
+The first fixed GitHub Actions CPU canary completed all nine cells and failed
+model qualification. Preserve its r8 receipt, including four valid secure renders,
+three rejected complete SVGs and two incomplete generations. Do not reconstruct
+the original message bodies that were not retained. AMD009 records the HTTPS
+redirect repair and AMD010 introduces opt-in bounded, credential-redacted response
+retention for future execution. Complete and truncated records both require a
+valid full-content identity; truncation never implies full-body retention. Model
+requests, candidate panels and the initial negative result remain unchanged.
+
+Review of raw candidate SVG distribution found missing artifact-scoped source
+clearance. Remove those bytes from the receiving tree and retain immutable metadata
+and the historical analysis, without erasing prior Git history or inventing a new
+rights decision. Audit raw candidate files and typed metadata directly: a
+candidate label, nested object or scalar metadata field cannot waive the boundary.
+
+Receive the shared numeric privacy review through repository-standards #463 and
+pin its verified receiving commit. Preserve the unrelated image-source failure
+as a separate qualification result. The privacy action does not use that image.
+Do not weaken scanners or use a numeric false-positive review as source admission.
+
+Qualify the official OpenEnv transport as an isolated optional development surface.
+Use the maintained vendor-supported JSON compatibility replacement with an exact
+lock, full audit, identity/regression guard and maintenance expiry. Preserve the
+original failed audit. The scripted Canvas wrapper is not a benchmark scorer or
+human study service. Actual container execution is a hosted gate; a Python package
+audit does not qualify the base OS. The connected account has no PRO entitlement
+for a new Docker Space; no plan, billing or hardware upgrade is authorized here.
+
+Share the standard-library-only guard with the separate practice UI, verifying
+its exact locked and audited runtime before UI imports. Preserve all governed
+reference bytes and historical receipts. Re-run the established practice browser
+checks; a successful technical replay does not qualify participant operation.
+
+Repair the native mutation campaign's tracked-input staging, NumPy re-import,
+coverage path and pytest routing defects without removing configured target
+modules, test paths or assertions. Prove generated-code execution and retain
+campaign results from the actual source. A miniature killed-mutant test is not a
+full campaign. Qualify infrastructure changes through the same bounded full
+GitHub Actions lane used for scheduled/manual execution.
+
+Implement the optional rendered-text audit without changing the normative
+firewall or scorer. Bound the local process and canonical pixels, fix descendant
+cleanup, and retain actual transcription errors and clean-control false positives.
+The audit is a manual-review signal; no outcome grants judge eligibility or
+establishes malicious intent. Human adjudication and detector calibration remain
+open.
+
+The static explorer's nested-input guard and offline restore checks address its
+declared artifact-inspection scope. T13 may close at E2 only after its repaired
+source passes the full harness and immutable Hub publication/read-back. No human
+usability, future voting service or sustained E5 operation is inferred. Other
+tracks retain incomplete phases or work packages where their actual criteria
+remain unmet.
+
+Verify the current Entire binary and generated Codex hooks, but retain the actual
+`trust_review_needed` and absent-session result. Do not reconstruct earlier session
+provenance or upload transcripts. Correct the publication-only Substack title/date
+against its primary page while preserving the historical source registry and
+unverified SourceRight sidecar. Bibliographic metadata checking is not scholarly
+acceptance or permission to submit a paper.
+
+**Evidence:** `docs/tracks-t00-t20-review-2026-12-15.md`, the dated receipt directory,
+`hf/openenv/evidence/2026-12-15/`, `docs/static-explorer-operations.md`,
+`docs/quality-engineering.md`, `docs/entire-provenance.md` and
+`publications/arxiv/reference-metadata-corrections.json`.
+
+## D050 — Complete executable service and application gaps without promoting evidence
+
+**Date:** 15 December 2026. **Status:** accepted engineering implementation;
+scientific, participant and operational acceptance remain separate decisions.
+
+The remainder review found executable work behind the broad T07, T09 and T15
+blockers. Implement those components on the same consolidated PR, retaining their
+explicit limits and testing their actual boundaries before changing track state.
+
+T07 receives a separately versioned local collection service using the existing
+prepared-study and response contracts. Consent acceptance, scoped bearer sessions,
+blind-before-prompt disclosure, transactional response locking and withdrawal must
+work with synthetic participants before any production claim. Independent review
+reproduced response substitution, deletion and expired-session revival after direct
+database edits. Bind retained responses to authenticated events and authenticate
+the complete mutable authorization/store state. Preserve the failed revisions and
+regressions; a plain response checksum or intact event chain alone is insufficient.
+An external audit anchor includes both the event head and state identity. This
+does not supply identity delivery, participant consent, private deployment,
+backup erasure or independent operational qualification.
+
+T09 receives an isolated Gaussian crossed-estimator candidate with explicit
+within-interface object contrasts, covariance components and repeated-rating
+identities. Keep the final likelihood, estimands and inference decision open.
+The 320 seeded synthetic draws retained three rejected fits and undercoverage for
+several conditional intervals. Do not suppress those outcomes, tune selected seeds
+or call the conditional intervals qualified. Record the remaining computational
+work: prospectively specified uncertainty/refitting, an established REML/finite-
+sample comparison, full planned allocation size and distributional sensitivity.
+The candidate cannot replace the frozen analysis or authorize empirical claims.
+
+T15 receives a bounded disposable application driver using the pinned official
+Penpot MCP/plugin, four predeclared cycling contexts, native editing/undo/reload
+and complete native exports. Local helper/browser contracts do not qualify the
+live application. GitHub Actions must retain the actual successful or failed
+trajectory and cleanup result. Diagnostic failures must not bypass cleanup, and
+loopback readiness must reject redirects. No real account, model call or production
+deployment is part of this qualification.
+
+Preserve the active bounded native mutation campaign when a meaningful new source
+update arrives, keeping the newest pending source for its own full qualification.
+This scheduling repair changes no configured module, test selection or time bound.
+Results continue to identify the exact tested source; the earlier campaign cannot
+qualify the queued tree.
+
+Retain every supplementary r10 CPU execution. The a4 and 9d runs have matching
+response hashes/statuses in all nine cells; the c800 run differs and includes two
+source-accepted documents whose malformed namespace the renderer rejects. The
+recorded platform difference does not establish causality. All runs failed the
+frozen qualification thresholds. A separately bounded namespace diagnostic may
+explain the public observation, but it changes no source gate, score, old outcome
+or model eligibility. Normative adoption requires compatibility and contamination
+review plus the existing promotion/amendment process.
+
+Actual OpenEnv source/client/container execution, complete receipt retention and
+cleanup now pass on the recorded 9d source. The 107 installed third-party package
+identities match the audited closure. This closes that engineering gate only;
+compute entitlement, production participant service and operating-system image
+qualification are not inferred.
+
+**Evidence:** `docs/tracks-t00-t20-review-2026-12-15.md`,
+`docs/human-collection-service-v2.md`, `docs/t09-crossed-estimator-candidate.md`,
+`adapters/penpot/qualification/README.md`, `docs/svg-namespace-candidate.md`
+and the immutable source-bound receipts referenced by those documents.
+
+## D051 — Correct metadata and validation evidence boundaries
+
+**Date:** 15 December 2026. **Status:** implemented engineering review correction;
+final protected reception remains separate.
+
+The requested T01/T02/T03/T04/T05/T11/T18 review started from the existing
+PR #211, avoiding a duplicate implementation. Synthetic negative inputs
+reproduced three defects: source payloads in allowed bibliographic fields,
+unknown ontology references accepted as successful negative competency cases,
+and repeated feed records removed before duplicate accounting. Enforce bounded
+plain metadata and typed fields, validate references before logical evaluation,
+and count original feed records while retaining conflicting-content checks.
+An independent review also corrected a metadata false positive for spaced
+mathematical inequalities.
+
+**Compatibility:** the five accepted source inputs, 194 Simon metadata records,
+seven canonical ontology sources, all four canonical competency outcomes,
+dated archive report, task commitments, protocol locks and scoring are unchanged.
+Only malformed metadata, unresolved references and duplicate inventories receive
+different validation outcomes. These checks do not grant source permission,
+establish empirical annotation accuracy or promote a normative scoring heuristic.
+Existing T01 technical archival remains accepted; the other six tracks retain
+their documented human, source, deployment and operational requirements.
+
+The complete implementation harness passed 1,857 tests with two explicit optional
+skips, 92.29% combined coverage, eleven taxonomy groups and nine mutation
+sentinels. The T11 work-package summary now links actual hosted image and repaired
+explorer evidence while preserving the live endpoint gate.
+
+**Evidence:** `docs/requested-tracks-review-2026-12-15.md` and
+`benchmark/evidence/requested-track-review-2026-12-15/review.json`.

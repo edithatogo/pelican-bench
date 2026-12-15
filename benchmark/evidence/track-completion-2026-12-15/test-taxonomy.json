@@ -1,0 +1,85 @@
+{
+  "categories": [
+    {
+      "category": "unit",
+      "duration_seconds": 41.94,
+      "output_tail": "........................................................................ [ 43%]\n........................................................................ [ 51%]\n........................................................................ [ 58%]\n........................................................................ [ 65%]\n........................................................................ [ 72%]\n........................................................................ [ 80%]\n........................................................................ [ 87%]\n........................................................................ [ 94%]\n....................................................                     [100%]\n=========================== short test summary info ============================\nSKIPPED [1] tests/contract/test_ontology_shacl_runner.py:62: optional genuine SHACL engine unavailable; not SHACL success\n987 passed, 1 skipped, 567 deselected in 40.65s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "integration",
+      "duration_seconds": 6.251,
+      "output_tail": "........................................................................ [ 21%]\n........................................................................ [ 43%]\n........................................................................ [ 65%]\n........................................................................ [ 87%]\n........................................                                 [100%]\n328 passed in 5.55s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "e2e",
+      "duration_seconds": 7.058,
+      "output_tail": "................................                                         [100%]\n32 passed in 6.38s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "property",
+      "duration_seconds": 1.094,
+      "output_tail": ".....                                                                    [100%]\n5 passed in 0.53s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "mutation",
+      "duration_seconds": 0.712,
+      "output_tail": "..........                                                               [100%]\n10 passed in 0.21s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "edge",
+      "duration_seconds": 0.79,
+      "output_tail": "........................................................................ [ 51%]\n.....................................................................    [100%]\n141 passed in 0.28s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "dst",
+      "duration_seconds": 1.087,
+      "output_tail": "...                                                                      [100%]\n3 passed in 0.27s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "contract",
+      "duration_seconds": 1.073,
+      "output_tail": "......                                                                   [100%]\n6 passed in 0.58s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "metamorphic",
+      "duration_seconds": 1.335,
+      "output_tail": "..                                                                       [100%]\n2 passed in 0.43s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "agent",
+      "duration_seconds": 0.614,
+      "output_tail": "....                                                                     [100%]\n4 passed in 0.02s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "autonomous",
+      "duration_seconds": 0.509,
+      "output_tail": "..                                                                       [100%]\n2 passed in 0.02s",
+      "passed": true,
+      "returncode": 0
+    }
+  ],
+  "categories_passed": 11,
+  "categories_total": 11,
+  "passed": true,
+  "schema_version": "1.0.0"
+}

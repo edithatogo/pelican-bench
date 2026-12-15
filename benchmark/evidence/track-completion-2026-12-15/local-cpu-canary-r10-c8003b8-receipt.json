@@ -1,0 +1,235 @@
+{
+  "amendment": "AMD010",
+  "artifact": {
+    "bytes": 127744,
+    "download_and_digest_verified": true,
+    "expires_at": "2027-03-15T06:08:48Z",
+    "file_count": 131,
+    "id": 16850837058,
+    "sha256": "sha256:1f41a968d837b052ff433cc6c5992c59a518df660f81e8e92380ded4d8c63fe6"
+  },
+  "empirical_release_claim_permitted": false,
+  "environment_digest": "sha256:7b14a31f3dc0f71404271dd4b728a0aa407370fd9c8cd28bc4eae34f8f0ffce6",
+  "evidence_level": "E2",
+  "github": {
+    "head_commit": "c8003b8a199f41b10e239e22c3267154b2e41ebc",
+    "job_id": 152317934129,
+    "run_id": 49476763112,
+    "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49476763112",
+    "workflow_conclusion": "success"
+  },
+  "interpretation": "This separate run differs from a4 despite unchanged locked protocol, model and requests. The recorded platform changed from aws to azure, but that observation does not identify the cause. Two source-accepted documents used a malformed SVG namespace and the renderer rejected them. All original outcome definitions and failures are retained; no best-of selection or model promotion.",
+  "original_results_relabelled_or_reconstructed": false,
+  "outcomes": {
+    "canonical_render_failures_after_source_acceptance": 2,
+    "complete_svg_responses": 6,
+    "executed_cells": 9,
+    "incomplete_svg_generation_failures": 3,
+    "production_eligible": false,
+    "qualification_passed": false,
+    "resumed_cells": 0,
+    "secure_valid_renders": 0,
+    "source_gate_accepts": 2,
+    "source_security_rejections": 4
+  },
+  "prospective_panel_changed": false,
+  "protocol_revision": "PB-PROTOCOL-2026.08-r10",
+  "provider_cost_usd": 0,
+  "qualification_report_sha256": "sha256:5598339c6bde896de35c46f0d4f0961d67c87586a4ef350c805c0d3059843652",
+  "recorded_at": "2026-12-15T06:45:17.420484+00:00",
+  "retention": {
+    "complete_redacted_messages": 9,
+    "failure_message_bodies_retained": 3,
+    "maximum_bytes_per_message": 65536,
+    "responses": [
+      {
+        "complete_bytes": 636,
+        "complete_content_hash": "sha256:772b2715ebc13a4092266ef80db096002eefdd3f1e6f1b06d871322b33923821",
+        "critical_gates": {
+          "animal_minimum": false,
+          "interaction_minimum": false,
+          "judge_input_safe": false,
+          "nonblank_render": false,
+          "safe_and_parseable": false,
+          "semantic_assessment_complete": false,
+          "source_independent_semantics": false,
+          "vehicle_minimum": false
+        },
+        "response_status": "complete",
+        "retained_bytes": 636,
+        "retained_sha256": "sha256:95a1873c00859415420fbc448b0e2029fc49e11a45bce5f38c9eaa1ad081f9da",
+        "status": "success",
+        "submission_errors": [
+          "unsupported element: style"
+        ],
+        "task_id": "pb:90431b8a1aaf7f78",
+        "trial_id": "trial:1ab0c97ac3d44d6531fff1f5"
+      },
+      {
+        "complete_bytes": 918,
+        "complete_content_hash": "sha256:dc40d5788db5b761a9a796ce539f257464a702cff6cb6292a0caa7b841661123",
+        "critical_gates": {
+          "animal_minimum": false,
+          "interaction_minimum": false,
+          "judge_input_safe": false,
+          "nonblank_render": false,
+          "safe_and_parseable": true,
+          "semantic_assessment_complete": false,
+          "source_independent_semantics": false,
+          "vehicle_minimum": false
+        },
+        "response_status": "complete",
+        "retained_bytes": 918,
+        "retained_sha256": "sha256:6d41640487b5ea4e12fa75a6778ee7c5a78c2c7ae37a03ecc69b1cf7fc67e6e4",
+        "status": "success",
+        "submission_errors": [],
+        "task_id": "pb:8dac80f4be3396a5",
+        "trial_id": "trial:ed8d2cbe7369500190e4ab98"
+      },
+      {
+        "complete_bytes": 3471,
+        "complete_content_hash": "sha256:b3c0a53a0709502050dc3463bcb53f94c58a3d5c5aaf17e8963c27cbe2cc8b34",
+        "critical_gates": {},
+        "response_status": "complete",
+        "retained_bytes": 3471,
+        "retained_sha256": "sha256:7033cb1c7cea34e60db9e6fa81f431b0cf392900a957d95137b88606811564ad",
+        "status": "generation-failed",
+        "submission_errors": [],
+        "task_id": "pb:bdf56a7704c15216",
+        "trial_id": "trial:7ea634de335533dcc20afdd2"
+      },
+      {
+        "complete_bytes": 970,
+        "complete_content_hash": "sha256:13fdcd6d3852626f01d72ec510cdc948a519bd7ae93feb8dfad8dee8e971c7d9",
+        "critical_gates": {
+          "animal_minimum": false,
+          "interaction_minimum": false,
+          "judge_input_safe": false,
+          "nonblank_render": false,
+          "safe_and_parseable": false,
+          "semantic_assessment_complete": false,
+          "source_independent_semantics": false,
+          "vehicle_minimum": false
+        },
+        "response_status": "complete",
+        "retained_bytes": 970,
+        "retained_sha256": "sha256:855c5abc817aa3de1b436552042e7ab0660e96746a49ae4627758509c26d79d2",
+        "status": "success",
+        "submission_errors": [
+          "unsupported element: style"
+        ],
+        "task_id": "pb:facf85686e8d4323",
+        "trial_id": "trial:f3bce6f7958d56482e1868b6"
+      },
+      {
+        "complete_bytes": 1284,
+        "complete_content_hash": "sha256:b7d1a1db19d1369d156615e1ad777f3efd1d742a2b153ac213bb112c595a4a1a",
+        "critical_gates": {
+          "animal_minimum": false,
+          "interaction_minimum": false,
+          "judge_input_safe": false,
+          "nonblank_render": false,
+          "safe_and_parseable": false,
+          "semantic_assessment_complete": false,
+          "source_independent_semantics": false,
+          "vehicle_minimum": false
+        },
+        "response_status": "complete",
+        "retained_bytes": 1284,
+        "retained_sha256": "sha256:c7f12bb8c42523bc66a0e3e2cb8578c84925c4e89865807b54703b73d02c7563",
+        "status": "success",
+        "submission_errors": [
+          "unsupported element: style"
+        ],
+        "task_id": "pb:38584bfdcbd56e22",
+        "trial_id": "trial:be717af71c4936e517265759"
+      },
+      {
+        "complete_bytes": 1116,
+        "complete_content_hash": "sha256:6ba2b1926b344512970123a038159051b84b25c5512aef219cd42e474eb4cd79",
+        "critical_gates": {
+          "animal_minimum": false,
+          "interaction_minimum": false,
+          "judge_input_safe": false,
+          "nonblank_render": false,
+          "safe_and_parseable": true,
+          "semantic_assessment_complete": false,
+          "source_independent_semantics": false,
+          "vehicle_minimum": false
+        },
+        "response_status": "complete",
+        "retained_bytes": 1116,
+        "retained_sha256": "sha256:0161feb7e72c7d017199144b402454dfc294a8bfc61eeb68fd1d83f41f431bc0",
+        "status": "success",
+        "submission_errors": [],
+        "task_id": "pb:730c3dc443317cf0",
+        "trial_id": "trial:d55cad8b87da128d5f9f542a"
+      },
+      {
+        "complete_bytes": 3895,
+        "complete_content_hash": "sha256:95e02aed51c426294f3320e045e304308fb7f13abc7436af30a8e7eafff332bc",
+        "critical_gates": {},
+        "response_status": "complete",
+        "retained_bytes": 3895,
+        "retained_sha256": "sha256:fe926c6fda5e31e6cca39b87eba0e47748b1191da92d7672f5c256302db43e75",
+        "status": "generation-failed",
+        "submission_errors": [],
+        "task_id": "pb:8d66e48e27b97ca7",
+        "trial_id": "trial:bc5e6da07c040701712d994d"
+      },
+      {
+        "complete_bytes": 3422,
+        "complete_content_hash": "sha256:bddfc1261fc2ce74b0c0ffb83af564b2ddc4858946ec6f310221857a95167133",
+        "critical_gates": {},
+        "response_status": "complete",
+        "retained_bytes": 3422,
+        "retained_sha256": "sha256:c47a49574c848ea6c9c24ca4cad5b1ea2de0d5a414c658adfac4d9bf6144e95c",
+        "status": "generation-failed",
+        "submission_errors": [],
+        "task_id": "pb:78ed6be8ca67b40b",
+        "trial_id": "trial:6bc9895243e76cf689130cf0"
+      },
+      {
+        "complete_bytes": 1265,
+        "complete_content_hash": "sha256:f0cda8b2f3f0b2307f2f53fe2989896a6448456ddb8166725c9929fafd047910",
+        "critical_gates": {
+          "animal_minimum": false,
+          "interaction_minimum": false,
+          "judge_input_safe": false,
+          "nonblank_render": false,
+          "safe_and_parseable": false,
+          "semantic_assessment_complete": false,
+          "source_independent_semantics": false,
+          "vehicle_minimum": false
+        },
+        "response_status": "complete",
+        "retained_bytes": 1265,
+        "retained_sha256": "sha256:d5e21fa518a1cfda82dc8967bd08fd37a3c9cc66990eb580168dbfdf95487e79",
+        "status": "success",
+        "submission_errors": [
+          "unsupported element: style"
+        ],
+        "task_id": "pb:heritage-pelican-bike-v1",
+        "trial_id": "trial:3dd0396f122cf8d70bf345e5"
+      }
+    ],
+    "retained_bytes": 16977,
+    "truncated": 0,
+    "unavailable": 0
+  },
+  "schema_version": "pelicanbench.local-cpu-canary-hosted-receipt.v2",
+  "source": {
+    "commit": "f4b75c0f9c60da92ea2dc6fa0d40efe28fe923b9",
+    "config_sha256": "sha256:31a62dcdabf7fc962757d4304603c0f4e496ee0f4fb801a8efce81fd9c0290be",
+    "profiles_sha256": "sha256:d9e6b47051723d02bba28e930f6c6524041333bd9815bdf44396c1cea26e0423",
+    "protocol_sha256": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+    "tree": "6a3339868cd0a8a70dfe4a851abfe4d72cf7bf86"
+  },
+  "verification": {
+    "all_bound_run_and_response_artifacts_verified": true,
+    "all_nine_cells_reverified": true,
+    "independent_human_reproduction": false,
+    "model_calls_during_verification": 0,
+    "writes_during_verification": 0
+  }
+}

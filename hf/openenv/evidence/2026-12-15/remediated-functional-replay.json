@@ -1,0 +1,909 @@
+{
+  "checks": [
+    "official-sdk-client-round-trip",
+    "typed-schema-validation",
+    "canonical-state-hash-preserved",
+    "concurrent-session-isolation",
+    "two-session-capacity",
+    "invalid-group-atomicity",
+    "group-and-undo",
+    "episode-action-limit",
+    "reset-limit",
+    "capacity-reuse-after-close",
+    "malformed-wire-rejection",
+    "message-byte-limit",
+    "message-count-limit",
+    "browser-origin-rejection",
+    "unreviewed-wire-capability-rejection",
+    "idle-expiry-and-empty-capacity-recovery",
+    "absolute-expiry-with-activity-and-empty-capacity-recovery"
+  ],
+  "elapsed_seconds": 126.49476217799747,
+  "empirical_claim": false,
+  "environment": {
+    "packages": [
+      {
+        "name": "aiofile",
+        "version": "3.14.0"
+      },
+      {
+        "name": "annotated-doc",
+        "version": "0.0.7"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0"
+      },
+      {
+        "name": "anyio",
+        "version": "4.16.0"
+      },
+      {
+        "name": "attrs",
+        "version": "26.1.0"
+      },
+      {
+        "name": "audioop-lts",
+        "version": "0.2.2"
+      },
+      {
+        "name": "beartype",
+        "version": "0.23.1"
+      },
+      {
+        "name": "brotli",
+        "version": "1.2.1"
+      },
+      {
+        "name": "cachetools",
+        "version": "8.0.5"
+      },
+      {
+        "name": "caio",
+        "version": "1.0.0"
+      },
+      {
+        "name": "cairocffi",
+        "version": "1.7.1"
+      },
+      {
+        "name": "CairoSVG",
+        "version": "2.9.1"
+      },
+      {
+        "name": "certifi",
+        "version": "2026.11.20"
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1"
+      },
+      {
+        "name": "charset-normalizer",
+        "version": "3.5.3"
+      },
+      {
+        "name": "click",
+        "version": "8.5.1"
+      },
+      {
+        "name": "cryptography",
+        "version": "51.0.1"
+      },
+      {
+        "name": "cssselect2",
+        "version": "0.10.1"
+      },
+      {
+        "name": "cyclopts",
+        "version": "5.7.6"
+      },
+      {
+        "name": "defusedxml",
+        "version": "0.7.1"
+      },
+      {
+        "name": "dnspython",
+        "version": "2.9.2"
+      },
+      {
+        "name": "docstring_parser",
+        "version": "0.18.0"
+      },
+      {
+        "name": "email-validator",
+        "version": "2.4.0"
+      },
+      {
+        "name": "exceptiongroup",
+        "version": "1.3.2"
+      },
+      {
+        "name": "fastapi",
+        "version": "0.168.1"
+      },
+      {
+        "name": "fastmcp",
+        "version": "4.2.9"
+      },
+      {
+        "name": "fastmcp-slim",
+        "version": "4.2.9"
+      },
+      {
+        "name": "filelock",
+        "version": "4.6.1"
+      },
+      {
+        "name": "fsspec",
+        "version": "2026.9.0"
+      },
+      {
+        "name": "gradio",
+        "version": "6.33.0"
+      },
+      {
+        "name": "gradio_client",
+        "version": "2.7.2"
+      },
+      {
+        "name": "griffelib",
+        "version": "2.4.1"
+      },
+      {
+        "name": "groovy",
+        "version": "0.1.2"
+      },
+      {
+        "name": "h11",
+        "version": "0.16.0"
+      },
+      {
+        "name": "hf-gradio",
+        "version": "0.4.1"
+      },
+      {
+        "name": "hf-xet",
+        "version": "1.8.2"
+      },
+      {
+        "name": "httpcore",
+        "version": "1.0.9"
+      },
+      {
+        "name": "httpcore2",
+        "version": "2.18.1"
+      },
+      {
+        "name": "httpx",
+        "version": "0.29.0"
+      },
+      {
+        "name": "httpx2",
+        "version": "2.18.1"
+      },
+      {
+        "name": "huggingface_hub",
+        "version": "2.7.0"
+      },
+      {
+        "name": "idna",
+        "version": "3.22"
+      },
+      {
+        "name": "Jinja2",
+        "version": "3.1.6"
+      },
+      {
+        "name": "jiter",
+        "version": "0.19.0"
+      },
+      {
+        "name": "joserfc",
+        "version": "1.8.0"
+      },
+      {
+        "name": "jsonref",
+        "version": "1.1.0"
+      },
+      {
+        "name": "jsonschema",
+        "version": "4.26.0"
+      },
+      {
+        "name": "jsonschema-path",
+        "version": "0.5.0"
+      },
+      {
+        "name": "jsonschema-specifications",
+        "version": "2025.9.1"
+      },
+      {
+        "name": "markdown-it-py",
+        "version": "4.3.0"
+      },
+      {
+        "name": "MarkupSafe",
+        "version": "3.0.4"
+      },
+      {
+        "name": "mcp",
+        "version": "2.3.0"
+      },
+      {
+        "name": "mcp-types",
+        "version": "2.3.0"
+      },
+      {
+        "name": "mdurl",
+        "version": "0.1.2"
+      },
+      {
+        "name": "meteorjson",
+        "version": "3.13.0"
+      },
+      {
+        "name": "meteorjson-orjson",
+        "version": "0.1.0"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.5"
+      },
+      {
+        "name": "openai",
+        "version": "3.69.1"
+      },
+      {
+        "name": "openapi-pydantic",
+        "version": "0.6.0"
+      },
+      {
+        "name": "openenv",
+        "version": "1.0.0"
+      },
+      {
+        "name": "opentelemetry-api",
+        "version": "1.46.1"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4"
+      },
+      {
+        "name": "pandas",
+        "version": "3.1.2"
+      },
+      {
+        "name": "pathable",
+        "version": "0.6.0"
+      },
+      {
+        "name": "pelicanbench",
+        "version": "0.4.0a1"
+      },
+      {
+        "name": "pillow",
+        "version": "13.0.0"
+      },
+      {
+        "name": "platformdirs",
+        "version": "4.15.1"
+      },
+      {
+        "name": "py-key-value-aio",
+        "version": "0.5.0"
+      },
+      {
+        "name": "pycparser",
+        "version": "3.12"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4"
+      },
+      {
+        "name": "pydantic-settings",
+        "version": "2.16.4"
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.50.5"
+      },
+      {
+        "name": "pydub",
+        "version": "0.25.1"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0"
+      },
+      {
+        "name": "PyJWT",
+        "version": "2.15.1"
+      },
+      {
+        "name": "pyperclip",
+        "version": "1.11.0"
+      },
+      {
+        "name": "python-dateutil",
+        "version": "4.0.0"
+      },
+      {
+        "name": "python-dotenv",
+        "version": "1.2.4"
+      },
+      {
+        "name": "python-multipart",
+        "version": "0.0.34"
+      },
+      {
+        "name": "pytz",
+        "version": "2026.6"
+      },
+      {
+        "name": "PyYAML",
+        "version": "6.0.5"
+      },
+      {
+        "name": "referencing",
+        "version": "0.37.0"
+      },
+      {
+        "name": "requests",
+        "version": "2.34.2"
+      },
+      {
+        "name": "rich",
+        "version": "15.0.0"
+      },
+      {
+        "name": "rich-rst",
+        "version": "2.2.0"
+      },
+      {
+        "name": "rpds-py",
+        "version": "2026.9.1"
+      },
+      {
+        "name": "safehttpx",
+        "version": "0.1.8"
+      },
+      {
+        "name": "semantic-version",
+        "version": "2.10.0"
+      },
+      {
+        "name": "shellingham",
+        "version": "1.5.4"
+      },
+      {
+        "name": "sniffio",
+        "version": "1.3.1"
+      },
+      {
+        "name": "sse-starlette",
+        "version": "3.8.0"
+      },
+      {
+        "name": "starlette",
+        "version": "1.10.0"
+      },
+      {
+        "name": "tinycss2",
+        "version": "1.5.1"
+      },
+      {
+        "name": "tomli",
+        "version": "2.5.0"
+      },
+      {
+        "name": "tomli_w",
+        "version": "1.2.0"
+      },
+      {
+        "name": "tomlkit",
+        "version": "0.14.0"
+      },
+      {
+        "name": "tqdm",
+        "version": "4.70.1"
+      },
+      {
+        "name": "truststore",
+        "version": "0.10.5"
+      },
+      {
+        "name": "typer",
+        "version": "0.29.3"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.5"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.6"
+      },
+      {
+        "name": "uncalled-for",
+        "version": "0.7.0"
+      },
+      {
+        "name": "urllib3",
+        "version": "2.8.0"
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.57.0"
+      },
+      {
+        "name": "watchfiles",
+        "version": "1.3.0"
+      },
+      {
+        "name": "webencodings",
+        "version": "0.6.1"
+      },
+      {
+        "name": "websockets",
+        "version": "17.4"
+      }
+    ],
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.14.11"
+  },
+  "evidence_level": "E2",
+  "independent_reproduction": false,
+  "json_runtime": {
+    "compatibility_version": "0.1.0",
+    "key_cache_regression_passed": true,
+    "maintenance_end": "2027-05-31",
+    "meteorjson_version": "3.13.0",
+    "orjson_distribution_absent": true,
+    "orjson_import_is_meteorjson": true
+  },
+  "lifetimes": [
+    {
+      "check": "idle-expiry-and-empty-capacity-recovery",
+      "observed_after_seconds": 40.00276964000295,
+      "passed": true,
+      "response": {
+        "data": {
+          "code": "SESSION_ERROR",
+          "message": "Session expired or was closed; open a new connection"
+        },
+        "type": "error"
+      }
+    },
+    {
+      "check": "absolute-expiry-with-activity-and-empty-capacity-recovery",
+      "close_code": 1000,
+      "elapsed_seconds": 120.03521747999912,
+      "passed": true,
+      "successful_keepalive_state_responses": 11
+    }
+  ],
+  "limitations": [
+    "Local CPU fixture transport qualification, not native application or model qualification.",
+    "No public Space, pinned container image, authentication service or egress sandbox is established.",
+    "The replay covers real idle and absolute expiry, but does not establish a quota across reconnecting public users."
+  ],
+  "model_calls": 0,
+  "observations": [
+    {
+      "check": "first-reset",
+      "observation": {
+        "action_attempts": 0,
+        "actions_remaining": 32,
+        "canvas": {
+          "checkpoints": [],
+          "elements": {},
+          "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "steps": 0
+        },
+        "done": false,
+        "error": null,
+        "metadata": {},
+        "reward": 0.0
+      }
+    },
+    {
+      "check": "second-reset",
+      "observation": {
+        "action_attempts": 0,
+        "actions_remaining": 32,
+        "canvas": {
+          "checkpoints": [],
+          "elements": {},
+          "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "steps": 0
+        },
+        "done": false,
+        "error": null,
+        "metadata": {},
+        "reward": 0.0
+      }
+    },
+    {
+      "check": "add",
+      "observation": {
+        "action_attempts": 1,
+        "actions_remaining": 31,
+        "canvas": {
+          "checkpoints": [],
+          "elements": {
+            "wheel": {
+              "attributes": {
+                "cx": 20,
+                "cy": 20,
+                "r": 10
+              },
+              "tag": "circle"
+            }
+          },
+          "state_hash": "sha256:5e11829c04373cfb97dbe0bdd8708ae2b8f825c733f788e71b62e8753b5e7422",
+          "steps": 1
+        },
+        "done": false,
+        "error": null,
+        "metadata": {},
+        "reward": 0.01
+      }
+    },
+    {
+      "check": "invalid-group",
+      "observation": {
+        "action_attempts": 2,
+        "actions_remaining": 30,
+        "canvas": {
+          "checkpoints": [],
+          "elements": {
+            "wheel": {
+              "attributes": {
+                "cx": 20,
+                "cy": 20,
+                "r": 10
+              },
+              "tag": "circle"
+            }
+          },
+          "state_hash": "sha256:5e11829c04373cfb97dbe0bdd8708ae2b8f825c733f788e71b62e8753b5e7422",
+          "steps": 1
+        },
+        "done": false,
+        "error": "KeyError: 'missing'",
+        "metadata": {},
+        "reward": -0.05
+      }
+    },
+    {
+      "check": "group",
+      "observation": {
+        "action_attempts": 3,
+        "actions_remaining": 29,
+        "canvas": {
+          "checkpoints": [],
+          "elements": {
+            "wheel": {
+              "attributes": {
+                "cx": 20,
+                "cy": 20,
+                "r": 10
+              },
+              "group": "assembly",
+              "tag": "circle"
+            }
+          },
+          "state_hash": "sha256:be26d6eaa50d04727bbc183fb9f9393a1beb4969f7d9f13e825bd8a633d51a6c",
+          "steps": 2
+        },
+        "done": false,
+        "error": null,
+        "metadata": {},
+        "reward": 0.01
+      }
+    },
+    {
+      "check": "undo",
+      "observation": {
+        "action_attempts": 4,
+        "actions_remaining": 28,
+        "canvas": {
+          "checkpoints": [],
+          "elements": {
+            "wheel": {
+              "attributes": {
+                "cx": 20,
+                "cy": 20,
+                "r": 10
+              },
+              "tag": "circle"
+            }
+          },
+          "state_hash": "sha256:5e11829c04373cfb97dbe0bdd8708ae2b8f825c733f788e71b62e8753b5e7422",
+          "steps": 3
+        },
+        "done": false,
+        "error": null,
+        "metadata": {},
+        "reward": 0.01
+      }
+    },
+    {
+      "check": "action-budget-exhausted",
+      "observation": {
+        "action_attempts": 32,
+        "actions_remaining": 0,
+        "canvas": {
+          "checkpoints": [
+            "checkpoint-0",
+            "checkpoint-1",
+            "checkpoint-10",
+            "checkpoint-11",
+            "checkpoint-12",
+            "checkpoint-13",
+            "checkpoint-14",
+            "checkpoint-15",
+            "checkpoint-16",
+            "checkpoint-17",
+            "checkpoint-18",
+            "checkpoint-19",
+            "checkpoint-2",
+            "checkpoint-20",
+            "checkpoint-21",
+            "checkpoint-22",
+            "checkpoint-23",
+            "checkpoint-24",
+            "checkpoint-25",
+            "checkpoint-26",
+            "checkpoint-27",
+            "checkpoint-3",
+            "checkpoint-4",
+            "checkpoint-5",
+            "checkpoint-6",
+            "checkpoint-7",
+            "checkpoint-8",
+            "checkpoint-9"
+          ],
+          "elements": {
+            "wheel": {
+              "attributes": {
+                "cx": 20,
+                "cy": 20,
+                "r": 10
+              },
+              "tag": "circle"
+            }
+          },
+          "state_hash": "sha256:5e11829c04373cfb97dbe0bdd8708ae2b8f825c733f788e71b62e8753b5e7422",
+          "steps": 31
+        },
+        "done": true,
+        "error": null,
+        "metadata": {},
+        "reward": 0.01
+      }
+    },
+    {
+      "check": "post-terminal-action",
+      "observation": {
+        "action_attempts": 32,
+        "actions_remaining": 0,
+        "canvas": {
+          "checkpoints": [
+            "checkpoint-0",
+            "checkpoint-1",
+            "checkpoint-10",
+            "checkpoint-11",
+            "checkpoint-12",
+            "checkpoint-13",
+            "checkpoint-14",
+            "checkpoint-15",
+            "checkpoint-16",
+            "checkpoint-17",
+            "checkpoint-18",
+            "checkpoint-19",
+            "checkpoint-2",
+            "checkpoint-20",
+            "checkpoint-21",
+            "checkpoint-22",
+            "checkpoint-23",
+            "checkpoint-24",
+            "checkpoint-25",
+            "checkpoint-26",
+            "checkpoint-27",
+            "checkpoint-3",
+            "checkpoint-4",
+            "checkpoint-5",
+            "checkpoint-6",
+            "checkpoint-7",
+            "checkpoint-8",
+            "checkpoint-9"
+          ],
+          "elements": {
+            "wheel": {
+              "attributes": {
+                "cx": 20,
+                "cy": 20,
+                "r": 10
+              },
+              "tag": "circle"
+            }
+          },
+          "state_hash": "sha256:5e11829c04373cfb97dbe0bdd8708ae2b8f825c733f788e71b62e8753b5e7422",
+          "steps": 31
+        },
+        "done": true,
+        "error": "episode action limit reached",
+        "metadata": {},
+        "reward": -0.05
+      }
+    },
+    {
+      "check": "bounded-reset-0",
+      "observation": {
+        "action_attempts": 0,
+        "actions_remaining": 32,
+        "canvas": {
+          "checkpoints": [],
+          "elements": {},
+          "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "steps": 0
+        },
+        "done": false,
+        "error": null,
+        "metadata": {},
+        "reward": 0.0
+      }
+    },
+    {
+      "check": "bounded-reset-1",
+      "observation": {
+        "action_attempts": 0,
+        "actions_remaining": 32,
+        "canvas": {
+          "checkpoints": [],
+          "elements": {},
+          "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "steps": 0
+        },
+        "done": false,
+        "error": null,
+        "metadata": {},
+        "reward": 0.0
+      }
+    },
+    {
+      "check": "bounded-reset-2",
+      "observation": {
+        "action_attempts": 0,
+        "actions_remaining": 32,
+        "canvas": {
+          "checkpoints": [],
+          "elements": {},
+          "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "steps": 0
+        },
+        "done": false,
+        "error": null,
+        "metadata": {},
+        "reward": 0.0
+      }
+    },
+    {
+      "check": "capacity-reused-after-close",
+      "observation": {
+        "action_attempts": 0,
+        "actions_remaining": 32,
+        "canvas": {
+          "checkpoints": [],
+          "elements": {},
+          "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "steps": 0
+        },
+        "done": false,
+        "error": null,
+        "metadata": {},
+        "reward": 0.0
+      }
+    }
+  ],
+  "passed": true,
+  "provider_cost_usd": 0,
+  "publication_eligible": false,
+  "remote_deployment_performed": false,
+  "schema_version": "openenv-transport-qualification-v1",
+  "sdk": {
+    "package": "openenv",
+    "provenance_url": "https://pypi.org/project/openenv/1.0.0/",
+    "source_commit": "62dcba436b3b3bedcf8c9871abfc8d4b5603f1e4",
+    "version": "1.0.0",
+    "wheel_sha256": "a5075408c55416fcf2b4a1f6383fe9e3878c467c1ccd69051e712360f286156b"
+  },
+  "server_log_sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source": {
+    "commit": "53efee37b0d33df01c1c3d449c1e0a56d392b67b",
+    "files": [
+      {
+        "path": "hf/openenv/README.md",
+        "sha256": "sha256:cf7425f289b32899afe545cf101e86d73c912b26201dcdd59665cfb0c913b1e8"
+      },
+      {
+        "path": "hf/openenv/app.py",
+        "sha256": "sha256:e54cd3d7691cefa6b593152a0dd34ddf4d58978cc22c56509c7210553158a7ca"
+      },
+      {
+        "path": "hf/openenv/pelican_canvas_env/__init__.py",
+        "sha256": "sha256:4f1252c4fe1d88adbb77d3fd91a39808155f853d516bdcdaf5737ce133de1d8a"
+      },
+      {
+        "path": "hf/openenv/pelican_canvas_env/_json_runtime.py",
+        "sha256": "sha256:a2ae5e4c0d330dd727b496e428d0b036d110a2ab8cd75214b6012868dac45ae0"
+      },
+      {
+        "path": "hf/openenv/pelican_canvas_env/client.py",
+        "sha256": "sha256:8d4d32d6cf24a194340c0c20b872f26ef4dac5f75c04f21aa97289c71d596723"
+      },
+      {
+        "path": "hf/openenv/pelican_canvas_env/environment.py",
+        "sha256": "sha256:97c3a51c214d61339e2b7d813a32dcb91a6dcdfc87f5e794b0a9813c5401f47b"
+      },
+      {
+        "path": "hf/openenv/pelican_canvas_env/models.py",
+        "sha256": "sha256:9e77fb2ca38166c6436bebdaa93a739ab6e69a859ab08a3e876aa60638df3706"
+      },
+      {
+        "path": "hf/openenv/pelican_canvas_env/py.typed",
+        "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "hf/openenv/pelican_canvas_env/server.py",
+        "sha256": "sha256:a44a48ccb5939ab874842f8121424515b6bac4f23086056858b323bf29cfd823"
+      },
+      {
+        "path": "hf/openenv/pyproject.toml",
+        "sha256": "sha256:af835f542bcf2040fb634b80134a49a246ee8b83eda55dc233280dca2131183c"
+      },
+      {
+        "path": "hf/openenv/tests/test_environment.py",
+        "sha256": "sha256:96d268e5cf62d434fa92a8a0de7e01b1d428720cf94553f6419cc2da2bc5c632"
+      },
+      {
+        "path": "hf/openenv/uv.lock",
+        "sha256": "sha256:15b6a75eb38d8bf209ab33f1e8b739de103d72020a48a3458c0bbd93e8b22c7f"
+      },
+      {
+        "path": "hf/openenv/verify_session_lifetimes.py",
+        "sha256": "sha256:d524d36c02c8d2322b42c29c00e30964ca08c12734b0a9d722944e79b18c54b0"
+      },
+      {
+        "path": "hf/openenv/verify_transport.py",
+        "sha256": "sha256:52aeff4284b37e2ed53ea3a1b8bcd7121c112497586ab54a75d2c45c6220c0ae"
+      },
+      {
+        "path": "src/pelicanbench/canvas.py",
+        "sha256": "sha256:5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338"
+      },
+      {
+        "path": "src/pelicanbench/environments.py",
+        "sha256": "sha256:456fac066cefb34caa461548b25f9f6510abfd80b3fd69851e4cb7fe6df8fc07"
+      },
+      {
+        "path": "hf/openenv/runtime-sources.json",
+        "sha256": "sha256:4a39d9af70e38a42055be129f752087064b0b7563cfbcf071514d048f48894a3"
+      },
+      {
+        "path": ".github/workflows/openenv-transport.yml",
+        "sha256": "sha256:b49afea061c694d96bb81886399d3e6a952022d1fb2e330703f9389743b2826c"
+      }
+    ],
+    "tree": "828e048bca4dddc9f87f773a18f8b8031ae31d7e",
+    "working_tree_dirty": true
+  }
+}

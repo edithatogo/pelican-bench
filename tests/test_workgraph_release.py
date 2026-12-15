@@ -6,7 +6,9 @@ import runpy
 import shutil
 from pathlib import Path
 
-from pelicanbench.conductor_docs import generated_documents
+import pytest
+
+from pelicanbench.conductor_docs import generated_documents, render_track_registry
 from pelicanbench.release_manifest import build_release_manifest
 from pelicanbench.validation import (
     _validate_assurance,
@@ -34,7 +36,8 @@ def test_generated_conductor_views_and_issue_graph_are_current(root: Path):
     registry = (root / "conductor/tracks.md").read_text(encoding="utf-8")
     assert "- [x] **T00:" in registry
     assert "(archive/t00-foundation-governance-and-conductor/index.md)" in registry
-    assert "- [~] **T01:" in registry
+    assert "- [x] **T01:" in registry
+    assert "(archive/t01-history-prior-art-source-registry-and-rights/index.md)" in registry
 
 
 def test_release_manifest_records_assurance_work_graph_and_artifacts(root: Path, tmp_path: Path):
@@ -89,6 +92,37 @@ def _copy_repository(root: Path, destination: Path) -> Path:
             ),
         )
     )
+
+
+def test_started_tracks_are_visible_even_when_parent_label_is_validated(root, tmp_path):
+    project = _copy_repository(root, tmp_path / "repo")
+    track = (
+        project / "conductor/tracks/t03-animal-mobile-object-and-interface-ontologies/metadata.json"
+    )
+    value = json.loads(track.read_text())
+    value["status"] = "validated"
+    value["phase_status"] = {"P0": "complete", "P1": "complete", "P2": "complete", "P3": "planned"}
+    track.write_text(json.dumps(value))
+    assert "- [~] **T03:" in render_track_registry(project)
+    value["phase_status"] = dict.fromkeys(("P0", "P1", "P2", "P3"), "planned")
+    track.write_text(json.dumps(value))
+    assert "- [ ] **T03:" in render_track_registry(project)
+
+
+@pytest.mark.parametrize("incomplete", ["phase", "work-package"])
+def test_archived_tracks_cannot_hide_open_acceptance_work(root, tmp_path, incomplete):
+    project = _copy_repository(root, tmp_path / "repo")
+    if incomplete == "phase":
+        path = project / "conductor/archive/t00-foundation-governance-and-conductor/metadata.json"
+        value = json.loads(path.read_text())
+        value["phase_status"]["P3"] = "partial"
+    else:
+        path = project / "conductor/work-packages.json"
+        value = json.loads(path.read_text())
+        next(item for item in value["packages"] if item["id"] == "T00-P3-W01")["status"] = "blocked"
+    path.write_text(json.dumps(value))
+    with pytest.raises(ValueError, match="archived track T00 has an incomplete"):
+        build_issue_manifest(project)
 
 
 def test_validation_rejects_stale_generated_views(root: Path, tmp_path: Path):

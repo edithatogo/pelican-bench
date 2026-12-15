@@ -6,3 +6,5 @@
 *.py text eol=lf
 *.rs text eol=lf
 *.mojo text eol=lf
+# Preserve acquired candidate bytes, including original CRLF, for upstream hashes.
+data/candidates/licensed-history/*.svg -text -diff

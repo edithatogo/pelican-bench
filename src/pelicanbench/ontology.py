@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
-
-from .io import read_json
 
 FEATURE_TIERS = {
     "necessary",
@@ -17,6 +16,51 @@ FEATURE_TIERS = {
     "style-dependent",
     "prohibited",
 }
+MAX_ONTOLOGY_BYTES = 1024 * 1024
+MAX_ONTOLOGY_ENTRIES = 4096
+MAX_IDENTIFIER_LENGTH = 256
+MAX_JSON_DEPTH = 64
+
+
+def _identifier(value: Any, label: str) -> str:
+    if (
+        not isinstance(value, str)
+        or not value
+        or value != value.strip()
+        or len(value) > MAX_IDENTIFIER_LENGTH
+        or any(ord(character) < 32 or ord(character) == 127 for character in value)
+    ):
+        raise ValueError(f"{label} requires a non-empty bounded string identifier")
+    return value
+
+
+def _array(value: Any, label: str) -> list[Any] | tuple[Any, ...]:
+    if not isinstance(value, (list, tuple)):
+        raise TypeError(f"{label} must be an array")
+    if len(value) > MAX_ONTOLOGY_ENTRIES:
+        raise ValueError(f"{label} exceeds the ontology entry limit")
+    return value
+
+
+def _index_rows(value: Any, label: str) -> dict[str, dict[str, Any]]:
+    rows: dict[str, dict[str, Any]] = {}
+    for item in _array(value, label):
+        if not isinstance(item, dict):
+            raise TypeError(f"{label} entries must be objects")
+        identifier = _identifier(item.get("id"), label)
+        if identifier in rows:
+            raise ValueError(f"{label} require unique identifiers")
+        rows[identifier] = dict(item)
+    return rows
+
+
+def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    value: dict[str, Any] = {}
+    for key, child in pairs:
+        if key in value:
+            raise ValueError(f"duplicate JSON member {key!r}")
+        value[key] = child
+    return value
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,66 +73,110 @@ class Ontology:
 
     @classmethod
     def from_dict(cls, value: dict[str, Any]) -> Ontology:
+        if not isinstance(value, dict):
+            raise TypeError("ontology root must be an object")
         result = cls(
-            str(value["id"]),
-            str(value["version"]),
-            {str(item["id"]): item for item in value.get("concepts", [])},
-            {str(item["id"]): item for item in value.get("relations", [])},
-            tuple(value.get("competency_questions", [])),
+            _identifier(value.get("id"), "ontology"),
+            _identifier(value.get("version"), "ontology version"),
+            _index_rows(value.get("concepts", []), "concepts"),
+            _index_rows(value.get("relations", []), "relations"),
+            tuple(
+                _index_rows(value.get("competency_questions", []), "competency questions").values()
+            ),
         )
         result.validate()
         return result
 
     @classmethod
     def load(cls, path: str | Path) -> Ontology:
-        value = read_json(path)
-        if not isinstance(value, dict):
-            raise TypeError("ontology root must be an object")
+        with Path(path).open("rb") as handle:
+            payload = handle.read(MAX_ONTOLOGY_BYTES + 1)
+        if len(payload) > MAX_ONTOLOGY_BYTES:
+            raise ValueError("ontology exceeds the byte limit")
+        try:
+            value = json.loads(payload, object_pairs_hook=_unique_json_object)
+        except RecursionError as exc:
+            raise ValueError("ontology JSON nesting exceeds the parser limit") from exc
+        pending = [(value, 0)]
+        while pending:
+            child, depth = pending.pop()
+            if depth > MAX_JSON_DEPTH:
+                raise ValueError("ontology JSON nesting exceeds the depth limit")
+            if isinstance(child, dict):
+                pending.extend((item, depth + 1) for item in child.values())
+            elif isinstance(child, list):
+                pending.extend((item, depth + 1) for item in child)
         return cls.from_dict(value)
 
     def validate(self) -> None:
+        _identifier(self.ontology_id, "ontology")
+        _identifier(self.version, "ontology version")
+        for name, collection in (("concepts", self.concepts), ("relations", self.relations)):
+            if len(collection) > MAX_ONTOLOGY_ENTRIES:
+                raise ValueError(f"{name} exceeds the ontology entry limit")
+            for identifier, item in collection.items():
+                _identifier(identifier, name)
+                if not isinstance(item, dict) or item.get("id") != identifier:
+                    raise ValueError(f"{name} keys must match object identifiers")
+                for feature in _array(item.get("required_features", []), "required features"):
+                    _identifier(feature, "feature")
         for concept_id, concept in self.concepts.items():
             parent = concept.get("parent")
-            if parent is not None and parent not in self.concepts:
-                raise ValueError(f"unknown parent {parent!r} for {concept_id!r}")
-            for requirement in concept.get("feature_requirements", []):
-                tier = str(requirement.get("tier", ""))
-                if tier not in FEATURE_TIERS:
+            if parent is not None:
+                _identifier(parent, "parent")
+                if parent not in self.concepts:
+                    raise ValueError(f"unknown parent {parent!r} for {concept_id!r}")
+            requirements = _array(concept.get("feature_requirements", []), "feature requirements")
+            features: set[str] = set()
+            for requirement in requirements:
+                if not isinstance(requirement, dict):
+                    raise TypeError("feature requirements must be objects")
+                feature = _identifier(requirement.get("feature"), "feature")
+                if feature in features:
+                    raise ValueError(
+                        f"feature requirements need unique features for {concept_id!r}"
+                    )
+                features.add(feature)
+                tier = requirement.get("tier")
+                if not isinstance(tier, str) or tier not in FEATURE_TIERS:
                     raise ValueError(f"unknown feature tier {tier!r} for {concept_id!r}")
         for relation_id, relation in self.relations.items():
             inverse = relation.get("inverse")
-            if inverse is not None and inverse not in self.relations:
-                raise ValueError(f"unknown inverse {inverse!r} for {relation_id!r}")
-        question_ids = [str(item.get("id", "")) for item in self.competency_questions]
-        if any(not item for item in question_ids) or len(question_ids) != len(set(question_ids)):
-            raise ValueError("competency questions require unique non-empty identifiers")
+            if inverse is not None:
+                _identifier(inverse, "inverse")
+                if inverse not in self.relations:
+                    raise ValueError(f"unknown inverse {inverse!r} for {relation_id!r}")
+            for object_class in _array(
+                relation.get("allowed_object_classes", []), "object classes"
+            ):
+                _identifier(object_class, "object class")
+        _index_rows(self.competency_questions, "competency questions")
         self._assert_acyclic()
 
     def _assert_acyclic(self) -> None:
-        visiting: set[str] = set()
         visited: set[str] = set()
-
-        def visit(node: str) -> None:
-            if node in visiting:
-                raise ValueError(f"ontology inheritance cycle at {node}")
-            if node in visited:
-                return
-            visiting.add(node)
-            parent = self.concepts[node].get("parent")
-            if parent is not None:
-                visit(str(parent))
-            visiting.remove(node)
-            visited.add(node)
-
         for node in self.concepts:
-            visit(node)
+            if node in visited:
+                continue
+            visiting: set[str] = set()
+            current: str | None = node
+            while current is not None and current not in visited:
+                if current in visiting:
+                    raise ValueError(f"ontology inheritance cycle at {current}")
+                visiting.add(current)
+                current = self.concepts[current].get("parent")
+            visited.update(visiting)
 
     def ancestors(self, concept_id: str) -> tuple[str, ...]:
         if concept_id not in self.concepts:
             raise KeyError(concept_id)
         output: list[str] = []
+        seen = {concept_id}
         current = self.concepts[concept_id].get("parent")
         while current is not None:
+            if current in seen:
+                raise ValueError(f"ontology inheritance cycle at {current}")
+            seen.add(current)
             output.append(str(current))
             current = self.concepts[str(current)].get("parent")
         return tuple(output)
@@ -230,29 +318,46 @@ def evaluate_competency_cases(
     """Execute ontology compatibility competency cases.
 
     The function validates logical compatibility only. The natural-language question list
-    remains a review aid and does not affect the observed result.
+    remains a review aid and does not affect the observed result. Unknown references
+    are invalid cases, not evidence of logical incompatibility.
     """
 
     output: list[CompetencyCaseResult] = []
     seen: set[str] = set()
     for case in cases:
-        case_id = str(case.get("id", ""))
-        if not case_id or case_id in seen:
+        if len(output) >= MAX_ONTOLOGY_ENTRIES:
+            raise ValueError("competency cases exceed the ontology entry limit")
+        if not isinstance(case, dict):
+            raise TypeError("competency cases must be objects")
+        case_id = _identifier(case.get("id"), "competency case")
+        if case_id in seen:
             raise ValueError("competency cases require unique non-empty identifiers")
         seen.add(case_id)
-        expected = bool(case.get("expected_compatible"))
+        expected = case.get("expected_compatible")
+        if not isinstance(expected, bool):
+            raise ValueError("expected_compatible must be a boolean")
+        animal_id = _identifier(case.get("animal"), "animal")
+        mobile_id = _identifier(case.get("mobile_object"), "mobile object")
+        relation_id = _identifier(case.get("relation"), "relation")
+        for label, identifier, definitions in (
+            ("animal", animal_id, animal.concepts),
+            ("mobile object", mobile_id, mobile.concepts),
+            ("relation", relation_id, interface.relations),
+        ):
+            if identifier not in definitions:
+                raise ValueError(f"unknown {label} identifier {identifier!r}")
         error: str | None = None
         try:
             compose_scene(
                 animal,
                 mobile,
                 interface,
-                animal_id=str(case["animal"]),
-                mobile_id=str(case["mobile_object"]),
-                relation_id=str(case["relation"]),
+                animal_id=animal_id,
+                mobile_id=mobile_id,
+                relation_id=relation_id,
             )
             observed = True
-        except (KeyError, ValueError) as exc:
+        except ValueError as exc:
             observed = False
             error = str(exc)
         output.append(
@@ -264,6 +369,8 @@ def evaluate_competency_cases(
                 error=error,
             )
         )
+    if not output:
+        raise ValueError("competency cases must not be empty")
     return tuple(output)
 
 

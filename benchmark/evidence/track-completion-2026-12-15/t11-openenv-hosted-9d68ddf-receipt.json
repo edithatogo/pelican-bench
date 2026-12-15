@@ -1,0 +1,76 @@
+{
+  "artifact": {
+    "bytes": 181033,
+    "download_and_digest_verified": true,
+    "expires_at": "2027-03-15T06:29:24Z",
+    "files": 38,
+    "id": 16851835846,
+    "sha256": "sha256:848a4c0fb918866378a7050413728a0ee9bb8ea84b21319e9611268224f57542"
+  },
+  "container_cleanup_step_passed": true,
+  "container_report": {
+    "checks": 17,
+    "elapsed_seconds": 125.88296158399999,
+    "passed": true,
+    "path": "benchmark/evidence/track-completion-2026-12-15/t11-openenv-container-9d68ddf.json",
+    "sha256": "sha256:6779cd0e999b599c54a49cfbede762600497a9e27c7eb3b9fc648df9b4c0a092"
+  },
+  "dependency_audit": {
+    "advisories": 0,
+    "audited_third_party_packages": 107,
+    "installed_closure_matches_audit": true,
+    "report_sha256": "sha256:0753c531e1d3fd456bdbc13b6c49ca37c97dc859f334ec4b77481e80755c2114",
+    "skips": 0
+  },
+  "deployment": {
+    "all_member_bytes_and_hashes_verified": true,
+    "default_user": "1000:1000",
+    "files_with_manifest": 28,
+    "image_id": "sha256:829d207838bf84af56d611918164e05ec62d761d1b3786e6405a1d3bf5ff605b",
+    "member_files": 27,
+    "pins_sha256": "sha256:3e56998d884cdb7cf19237f2606d29cfefdda66c340a54cbde379694bddee774",
+    "source_backed_members_match_checkout": true
+  },
+  "earlier_failed_run_preserved": "benchmark/evidence/track-completion-2026-12-15/openenv-container-retention-fix.json",
+  "evidence_level": "E2",
+  "github": {
+    "attempt": 1,
+    "conclusion": "success",
+    "executed_commit": "0a607e093b744d1fe91b34425d9478a88b64478f",
+    "executed_tree": "156a01828b198db1a34388a8aacc45f3a19464c5",
+    "head_commit": "9d68ddf4ef8c7e9e0d7222a8ac805cb716667d62",
+    "job_id": 152319786742,
+    "merge_parents_verified": true,
+    "run_id": 49479664380,
+    "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49479664380"
+  },
+  "isolation": {
+    "cpus": 2,
+    "dropped_capabilities": [
+      "ALL"
+    ],
+    "host_mounts": false,
+    "memory_bytes": 2147483648,
+    "network": "none",
+    "no_new_privileges": true,
+    "pids_limit": 128,
+    "privileged": false,
+    "published_ports": false,
+    "readonly_root": true
+  },
+  "model_calls": 0,
+  "official_client_checks": 17,
+  "official_client_elapsed_seconds": 132.528694031,
+  "os_image_vulnerability_audit_performed": false,
+  "public_deployment_performed": false,
+  "publication_eligible": false,
+  "receipt_retention_step_passed": true,
+  "recorded_at": "2026-12-15T06:37:06.830742+00:00",
+  "remaining": [
+    "Live personal Docker Space requires account entitlement not currently available",
+    "Governed production participant runtime and private store remain separate",
+    "JSON replacement maintenance review due before 31 May 2027"
+  ],
+  "schema_version": "pelicanbench.openenv-hosted-qualification.v1",
+  "sdk_source_tests": 18
+}

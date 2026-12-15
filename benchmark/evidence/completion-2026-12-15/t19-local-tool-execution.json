@@ -1,0 +1,58 @@
+{
+  "authentext": {
+    "corrections": [
+      "Calibration is planned, not completed.",
+      "Versioned analysis plans are not evidence of external preregistration."
+    ],
+    "human_review_required": true,
+    "mode": "standard",
+    "original_manuscript_sha256": "3f737254b3eb2b5544a57064fdd651792800165038fc2073a2a9c3d77539cb56",
+    "passed": true,
+    "protected_spans": 12,
+    "revised_manuscript_sha256": "4254fc20e69f53e1f8eace3a7ac3230c33bd295a9a52c1e3d6e2008be8d58246",
+    "semantic_equivalence_proven": false
+  },
+  "evidence_level": "E2",
+  "local_provider_quality": {
+    "build_blocker": "Installed pdfLaTeX executable has no usable pdflatex.fmt; local qpdf is also unavailable.",
+    "hosted_verification_workflow": ".github/workflows/publication-preparation.yml",
+    "manifest_validation": "passed",
+    "result": "blocked",
+    "source_validation": "passed",
+    "tests": "passed"
+  },
+  "provider": {
+    "authentext_submodule": "5fe7204ef5e7c046babfe667479b71e6afac7f4a",
+    "commit": "18cb345a12664b9564e7c86f9b6e08ab31f8c234",
+    "repository": "edithatogo/repository-standards",
+    "sourceright_submodule": "f0c2c7c5dc9c2a25724e11985eb2b906d34c7c17"
+  },
+  "recorded_at": "2026-12-15T03:47:35Z",
+  "remaining": [
+    "Reference verification coverage",
+    "Empirical results",
+    "Authorship/category/licence decisions",
+    "External preregistration where required",
+    "Submission and public distribution"
+  ],
+  "schema_version": "1.0.0",
+  "sourceright": {
+    "binary_sha256": "9c4379be86a96cc8dc266b4011a6f8fcee3cd00b1e9720a87981ed31e9e5bc36",
+    "coverage_report": "executed",
+    "csl_validation": "passed",
+    "executed_version": "0.1.20",
+    "matches_provider_submodule": false,
+    "reference_count": 4,
+    "release_commit": "6df14bdda5d95c5ecfe619cd2e456cb47474e015",
+    "verification_entries_fabricated": false,
+    "verified_references": 0,
+    "warning_count": 8
+  },
+  "submission_performed": false,
+  "supplementary_preview": {
+    "engine": "Tectonic 0.17.0",
+    "pdf_sha256": "2714d9fd5ff6bdb49a040c91188365c92f8a6eb7745d47d47b2c0310e0ed1194",
+    "provider_pdf_audit_passed": false,
+    "result": "built"
+  }
+}

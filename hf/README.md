@@ -32,9 +32,15 @@ Hub client closure. The old orjson hold is removed from the explorer by eliminat
 its Gradio runtime, not by ignoring advisories or declaring orjson fixed.
 See [the dependency history](../docs/reproducible-environments.md#explorer-dependency-hold).
 
-The OpenEnv transport placeholder is ineligible for deployment: selecting it for
-audit or apply fails before authentication. It needs an implemented transport and
-qualified runtime configuration. The separate Gradio human-study reference also
-remains unpublished and outside this static viewer; production study, governance
-and dependency qualification are still required. No Hub publication is established
-by these local preparation commands.
+The optional OpenEnv transport now has a separately locked official SDK wrapper
+and real client/server qualification. Its compute deployment remains held:
+selecting it here for audit or apply fails before authentication until its image,
+eligible account and actual live endpoint are qualified. The separate Gradio
+human-study reference also remains unpublished and outside this static viewer;
+production study, governance and dependency qualification are still required.
+
+The development dataset and static explorer were actually published on 15 December
+2026 and verified at immutable Hub revisions. Their receipts and the concrete
+OpenEnv account-plan constraint are linked in
+[the current publication status](../docs/hugging-face-architecture.md#publication-status).
+Local preparation commands alone do not establish publication.

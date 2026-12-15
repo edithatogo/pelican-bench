@@ -1,0 +1,32 @@
+{
+  "observations": [
+    {
+      "observed_latest_version": "3.13.0",
+      "package": "orjson",
+      "relevant_requirements": [],
+      "source_response_sha256": "sha256:fd4d553daf2ac9a65fef507c06eea305e58f37278997976cbe7dd69daafda15e",
+      "url": "https://pypi.org/pypi/orjson/json"
+    },
+    {
+      "observed_latest_version": "6.33.0",
+      "package": "gradio",
+      "relevant_requirements": [
+        "gradio-client==2.7.2",
+        "hf-gradio<1.0,>=0.4.1",
+        "orjson~=3.0"
+      ],
+      "source_response_sha256": "sha256:9ac18ee6ffed61d632846569a0bfb3f770d7093864bfb505c72fef9932b2bbae",
+      "url": "https://pypi.org/pypi/gradio/json"
+    },
+    {
+      "observed_latest_version": "1.0.0",
+      "package": "openenv",
+      "relevant_requirements": [
+        "gradio>=4.0.0"
+      ],
+      "source_response_sha256": "sha256:6b5fecf7c445740dcf2aad88931ab336183edd9d1db98a4520ebeb5112b82fee",
+      "url": "https://pypi.org/pypi/openenv/json"
+    }
+  ],
+  "observed_date": "2026-12-15"
+}

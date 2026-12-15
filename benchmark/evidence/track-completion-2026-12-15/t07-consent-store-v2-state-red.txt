@@ -1,0 +1,28 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+__ test_external_anchor_binds_session_state_even_when_event_head_is_unchanged __
+tests/integration/test_human_collection_v2.py:810: in test_external_anchor_binds_session_state_even_when_event_head_is_unchanged
+    assert current["state_hmac_sha256"] != previous["state_hmac_sha256"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'state_hmac_sha256'
+___________ test_direct_session_expiry_edits_cannot_revive_a_bearer ____________
+tests/integration/test_human_collection_v2.py:794: in test_direct_session_expiry_edits_cannot_revive_a_bearer
+    with pytest.raises(PermissionError, match="authenticated state"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE PermissionError
+___ test_direct_response_deletion_cannot_preserve_authenticated_state[audit] ___
+tests/integration/test_human_collection_v2.py:776: in test_direct_response_deletion_cannot_preserve_authenticated_state
+    with pytest.raises(PermissionError, match="authenticated state"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE PermissionError
+__ test_direct_response_deletion_cannot_preserve_authenticated_state[export] ___
+tests/integration/test_human_collection_v2.py:776: in test_direct_response_deletion_cannot_preserve_authenticated_state
+    with pytest.raises(PermissionError, match="authenticated state"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE PermissionError
+=========================== short test summary info ============================
+FAILED tests/integration/test_human_collection_v2.py::test_external_anchor_binds_session_state_even_when_event_head_is_unchanged
+FAILED tests/integration/test_human_collection_v2.py::test_direct_session_expiry_edits_cannot_revive_a_bearer
+FAILED tests/integration/test_human_collection_v2.py::test_direct_response_deletion_cannot_preserve_authenticated_state[audit]
+FAILED tests/integration/test_human_collection_v2.py::test_direct_response_deletion_cannot_preserve_authenticated_state[export]
+4 failed, 41 deselected in 0.21s

@@ -1,0 +1,33 @@
+{
+  "baseline_commit": "9560ca732ac055e0c0d1867c717c39feccc5116f",
+  "changes": [
+    "Reject non-boolean public and heritage-inclusion flags before task generation; valid output bytes unchanged.",
+    "Reject reliability diagnostics with unreplicated cells, fewer than two cells or zero total variance; unchanged descriptive variance ratio for estimable input.",
+    "Require bounded strictly increasing unique trajectory indices and finite nonnegative utility inputs; preserve the existing mean-of-scored-steps proxy."
+  ],
+  "empirical_release_claim_permitted": false,
+  "evidence_level": "E2",
+  "gates_unchanged": [
+    "Prospective multi-model task calibration",
+    "Final hierarchical statistical and human-data validation",
+    "Empirical cross-task agent transfer"
+  ],
+  "schema_version": "1.0.0",
+  "source_hashes": {
+    "src/pelicanbench/statistics.py": "sha256:30bd67de61bb6caa384f6fdfb2222747b66e5a2fb029debdd2578eab36148f6d",
+    "src/pelicanbench/taskgen.py": "sha256:a13d6ddaa70ef5de6f9d366366d2d484cfb75c36750ce7a30c70b8365e573845",
+    "src/pelicanbench/trajectory.py": "sha256:e31b584c4b4ffb3bea6692af4e0768a1f8b20ab9f52585dbc0c9b8fbf1dca1be"
+  },
+  "task_generation_checks": {
+    "deterministic-100-task-sample": {
+      "bytes_equal": true,
+      "sha256": "sha256:3f752c8dbd4ac0ac93c154b9a197e3cca042500572736b7b461dd9d4c2f601a4",
+      "tasks": 100
+    },
+    "prespecified-33-task-pilot": {
+      "bytes_equal": true,
+      "sha256": "sha256:d105cbb89fb1861e3e81195122065ece087d95336e344e7ed36abe2614981c89",
+      "tasks": 33
+    }
+  }
+}

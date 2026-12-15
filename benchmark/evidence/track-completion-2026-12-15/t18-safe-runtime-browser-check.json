@@ -1,0 +1,32 @@
+{
+  "browser": "158.0.8127.0",
+  "checks": [
+    "Initial image loads; prompt is absent and no rating is preselected.",
+    "Visible keyboard focus; error uses a live alert and prompt stays hidden on invalid input.",
+    "First stage locks before prompt disclosure and criterion controls.",
+    "All three stages complete by keyboard; comparison starts unselected.",
+    "Stop/reset clears answers; text-supported practice is explicitly separate.",
+    "Second browser session has separate empty state.",
+    "320px reflow, 200% CSS zoom and reduced-motion checks pass.",
+    "No external browser requests, cookies or web-storage use observed."
+  ],
+  "collection_authorized": false,
+  "evidence_level": "E2",
+  "files": {
+    "benchmark/fixtures/svg/pelican-bicycle-broken.svg": "2f82c28a3c9d8d008dba1c280e30d38a5f4141dcb8126e5f6be6da624cd02487",
+    "benchmark/fixtures/svg/pelican-bicycle-valid.svg": "45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a",
+    "hf/human-calibration/reference_v2.css": "272446975238229ba8afd6c86ffd3761e750f41f9d217741f3956a8e5a3614ef",
+    "hf/human-calibration/reference_v2.py": "3c16f7c0db350485224773e48be50b67619e8cfbfe54234195a922c73c47bdcf",
+    "hf/human-calibration/requirements-reference-v2.txt": "824ee37183b372776395fbdbe7205275667607b2500257538f2d7f5b8fefe6cb",
+    "src/pelicanbench/human_reference.py": "56a019b2243d3865ca4bd2f3beefdb358197c81f4bd80db93268f909e22f5dc2",
+    "src/pelicanbench/human_study.py": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9"
+  },
+  "limits": [
+    "Automated technical practice checks; no participant co-design or usability result.",
+    "CSS zoom and live-region checks do not substitute for native zoom or screen-reader testing.",
+    "No production assignment, authentication, consent or private-store qualification."
+  ],
+  "participant_ratings_collected": 0,
+  "schema_version": "human-reference-browser-check/1.0",
+  "status": "passed"
+}

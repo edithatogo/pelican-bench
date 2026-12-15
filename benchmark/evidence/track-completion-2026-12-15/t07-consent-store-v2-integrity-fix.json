@@ -1,0 +1,200 @@
+{
+  "additional_independent_findings_pending": [
+    "Revision 2 authenticates extant records but does not detect direct deletion after dropping/restoring the response deletion trigger.",
+    "Revision 2 does not authenticate mutable session expiry/last_seen; direct edits can revive an expired capability.",
+    "The next correction must authenticate the complete mutable state and include its identity in external audit anchors."
+  ],
+  "collection_authorized": false,
+  "correction": [
+    "Each retained response references one unique response-locked event through an event_sequence foreign key, checked at transaction commit.",
+    "Every operation begins by verifying the authenticated event chain, the keyed commitment of the exact stored record, and equality between its committed ownership fields and SQL columns.",
+    "The response is inserted before its event inside the same immediate transaction with a deferred foreign key; process exit or any event failure rolls both back.",
+    "Withdrawal still deletes all owned response payloads and capability/consent/session/allocation state. Minimal private event commitments and withdrawal/revocation metadata remain.",
+    "Storage revision 2 rejects the earlier unreleased prototype configuration; no silent migration is attempted."
+  ],
+  "empirical_release_claim_permitted": false,
+  "evidence_level": "E2",
+  "focused_execution_passed": true,
+  "focused_tests": {
+    "additional_cases": [
+      "public receipt substitution rejected at audit",
+      "public receipt substitution rejected at export",
+      "public receipt substitution rejected at view",
+      "public receipt substitution rejected at submit",
+      "event link rebinding rejected",
+      "SQL rater ownership rebinding rejected"
+    ],
+    "command": "PYTHONPATH=src python -m pytest tests/integration/test_human_collection_v2.py tests/integration/test_human_study_exchange.py tests/integration/test_human_study.py tests/unit/test_human_reference.py -o addopts= -q --tb=short --cov=pelicanbench.human_collection_v2 --cov-branch --cov-report=term-missing --cov-report=json:artifacts/human-collection-v2-integrity-coverage.json --cov-fail-under=0",
+    "coverage": {
+      "covered_branches": 125,
+      "covered_lines": 379,
+      "excluded_lines": 0,
+      "missing_branches": 23,
+      "missing_lines": 24,
+      "num_branches": 148,
+      "num_partial_branches": 23,
+      "num_statements": 403,
+      "percent_branches_covered": 84.45945945945945,
+      "percent_branches_covered_display": "84.46",
+      "percent_covered": 91.47005444646098,
+      "percent_covered_display": "91.47",
+      "percent_statements_covered": 94.04466501240695,
+      "percent_statements_covered_display": "94.04"
+    },
+    "existing_crash_withdrawal_concurrency_disclosure_cases": "passed unchanged",
+    "full_repository_gate_not_substituted": true,
+    "new_service_cases": 41,
+    "result": "127 passed in 2.59s"
+  },
+  "independent_fix_review": "pending-parent-review",
+  "initial_implementation_commit": "0e0ab92607bedcc0ec56afbd131875fb091875ad",
+  "integrated_harness": "pending-parent-consolidated-run",
+  "limitations": [
+    "Capability possession does not prove human identity or consent comprehension.",
+    "Permitted free text remains potentially identifying; field validation is not deidentification.",
+    "Withdrawal erases local active payloads, not external exports, backups or physical snapshots.",
+    "Identity delivery, participant UI, HTTP/TLS/CSRF, private hosted storage and operational governance remain unqualified.",
+    "Synthetic responses are not participant observations or empirical calibration.",
+    "Process/filesystem ownership and key custody remain trusted. This correction authenticates retained response records; it is not a claim to isolate a malicious administrator.",
+    "Keyed tombstones and event commitments remain private operational metadata. Physical media, backup and exported-copy erasure require separately qualified operations.",
+    "Consent capture remains a capability-authenticated transaction rather than proof of human identity, comprehension or voluntary participation.",
+    "Independent fix review and the consolidated repository harness are pending; production study qualification and real human calibration remain open."
+  ],
+  "model_calls": 0,
+  "practice_ui_collects_data": false,
+  "preserved_initial_reports": [
+    {
+      "identical_to_initial_commit": true,
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-receipt.json",
+      "sha256": "sha256:78e962b456aa650fbf10c69969c628bffbf5c90e8b81bcf01223b57816adbfe2"
+    },
+    {
+      "identical_to_initial_commit": true,
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-replay.json",
+      "sha256": "sha256:a16e538fdc60f05b6b3fba88dbc1273a00f4ef1fd83271e8b7dc4315054c9eb0"
+    },
+    {
+      "identical_to_initial_commit": true,
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-tests.txt",
+      "sha256": "sha256:0010d263c72c53dda6d0640328932ee11aeabb97f1317fc98264e905131a8208"
+    },
+    {
+      "identical_to_initial_commit": true,
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-bandit.json",
+      "sha256": "sha256:d412dcd1f7eb56ac5166e821bcfd5a9eb1c8cc5b3fb62e9259f5ce35cee1db33"
+    }
+  ],
+  "production_qualified": false,
+  "protocol_verification": {
+    "checked_files": 61,
+    "errors": [],
+    "lock_refreshed": false,
+    "lock_sha256": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+    "mismatched_files": [],
+    "missing_files": [],
+    "protocol_revision": "PB-PROTOCOL-2026.08-r10",
+    "valid": true
+  },
+  "public_deployment_performed": false,
+  "real_participants": 0,
+  "recorded_on": "2026-12-15",
+  "reproduced_finding": {
+    "attack": "Drop responses_no_update, replace response text, recompute the public CalibrationSession receipt, restore the exact trigger SQL and commit without the server key.",
+    "initial_receipts_rewritten": false,
+    "initial_result": "The audit anchor remained unchanged; audit/export/submit accepted the substituted record. View failed only for ordinary pending blind prerequisites, not record integrity.",
+    "red_result": "4 failed, 35 deselected in 0.20s",
+    "red_test": "test_public_receipt_recomputation_cannot_substitute_keyed_response_event",
+    "reviewer": "independent parent agent; not a human participant or external steward"
+  },
+  "retained_reports": [
+    {
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-integrity-replay.json",
+      "sha256": "sha256:7e86b3771f11ded20cc30f1b9109055a9e449eb3fa02924604cbae481c3acf24"
+    },
+    {
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-integrity-tests.txt",
+      "sha256": "sha256:a243fe5d58b553e6d573dab86b7b511854f0642607c5ce0b1eac3c92a740feb5"
+    },
+    {
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-integrity-red.txt",
+      "sha256": "sha256:edcbe4bd379766797f893373f7a4ce93e9ed3b1a9ff9887728e1bbf6f01f48f6"
+    },
+    {
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-integrity-bandit.json",
+      "sha256": "sha256:53d8f0d2f6beba2acb1877628a173c5f321c6408e28643c3500f2f8c34db508a"
+    }
+  ],
+  "schema_version": "pelicanbench.human-collection-integrity-correction.v2",
+  "scope": "synthetic-local-retained-response-integrity-correction",
+  "source_files": [
+    {
+      "path": "src/pelicanbench/human_collection_v2.py",
+      "sha256": "sha256:fde1bdd93b4898f414d75635abbe2e65260e819323037788121253a865c5f84f"
+    },
+    {
+      "path": "scripts/qualify_human_collection_v2.py",
+      "sha256": "sha256:dd9b5aac975fcef7336214f8f71c943130f0e5f61d9927ec1254093f85600491"
+    },
+    {
+      "path": "tests/integration/test_human_collection_v2.py",
+      "sha256": "sha256:62a462648212829411c569921f3f3f5eba4aa98fd3582f9f33ab580f49c6230d"
+    },
+    {
+      "path": "docs/human-collection-service-v2.md",
+      "sha256": "sha256:9b86b0ea1f3b4a461d3b702a67fd709fe54d924cb3e5fd78e8441f78bdcee52d"
+    },
+    {
+      "path": "src/pelicanbench/human_study.py",
+      "sha256": "sha256:5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9"
+    },
+    {
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "sha256": "sha256:bbf38bd6eae2e500bdabce990a450c435c15c579188119e37883199faf01991c"
+    }
+  ],
+  "static_checks": {
+    "bandit": {
+      "errors": 0,
+      "findings": 0,
+      "nosec": 0,
+      "retained_serialization": "One final LF added to the newly retained Bandit JSON only; findings/metadata unchanged.",
+      "skipped_tests": 0,
+      "version": "1.9.4"
+    },
+    "basedpyright": "0 errors, 0 warnings, 0 notes",
+    "repository_static_audit": {
+      "errors": 0,
+      "new_source_findings": 0,
+      "warnings": 71
+    },
+    "ruff": "passed",
+    "ruff_format": "3 files already formatted",
+    "ty": "All checks passed!"
+  },
+  "storage_revision": 2,
+  "synthetic_replay": {
+    "after": 11,
+    "before": 22,
+    "checks": [
+      "invitation-is-not-a-session",
+      "exact-document-consent-transaction",
+      "server-side-staged-views",
+      "canonical-return-validator-complete",
+      "durable-restart",
+      "absolute-session-expiry",
+      "independent-withdrawal-capability",
+      "owner-scoped-payload-erasure",
+      "idempotent-withdrawal",
+      "authenticated-audit-chain"
+    ],
+    "command": "PYTHONPATH=src python scripts/qualify_human_collection_v2.py --output artifacts/human-collection-v2-integrity-qualified",
+    "erased": 11,
+    "passed": true,
+    "runtime": {
+      "python": "3.14.11",
+      "sqlite": "3.55.0"
+    }
+  },
+  "work_package": "T07-P2-W04",
+  "work_package_status": "partial"
+}

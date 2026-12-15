@@ -2,11 +2,21 @@
 
 ## Acquisition
 
-The tag archive is the authoritative discovery surface and reported 129 posts during the 2 August 2026 audit. An Atom-feed importer is implemented, but feed completeness must be tested against the archive rather than assumed.
+The tag archive is the authoritative discovery surface. It reported 129 posts during
+the 2 August 2026 audit. The dated 15 December acquisition enumerated all six index
+pages and found 164 distinct post URLs, matching the advertised count. The Atom feed
+contained only 30 of those posts: 134 archive entries were absent from the feed.
+These are bibliographic coverage counts, not completed commentary or NLP coverage.
+The page/Atom hashes, canonical URLs and retrieval times are retained in
+`data/sources/simon-archive-2026-12-15.json`.
 
 ```bash
-pelicanbench ingest-simon-atom \
+pelicanbench import-simon-atom \
   --output data/derived/simon-pelican-metadata.jsonl
+
+# Check every advertised archive page and compare the bounded feed.
+# Choose a new directory so earlier acquisitions remain available.
+python scripts/audit_simon_archive.py --output artifacts/simon-archive-new
 ```
 
 Default mode exports URL, title, dates, categories, stable record ID and content fixity only. It does not export post text. Raw content and derived NLP require a compatible source-registry decision; `metadata-only` fails closed.
@@ -20,6 +30,12 @@ A complete acquisition pipeline must:
 - keep post text, quoted third-party text and linked artifacts in separate rights classes;
 - record model, prompt and artifact links without silently downloading them; and
 - report archive-versus-feed coverage.
+
+The archive audit performs the bounded URL inventory and comparison, including a
+first-page byte recheck to detect a changing pagination window. It records incomplete,
+overlapping or inconsistent page coverage explicitly. It does not download linked
+artwork or persist article bodies. The dated capture does not establish that every
+idea has been extracted, nor that the historical source has granted new reuse rights.
 
 ## NLP layers
 

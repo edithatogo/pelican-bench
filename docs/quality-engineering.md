@@ -96,3 +96,55 @@ a second scheduled dependency updater. Hosted provider activity and current
 manager coverage must be evidenced separately; no competing Dependabot config.
 The shared validator is pinned, and any change to its caller shape requires
 review with the local repository-contract tests. See T12/#84.
+
+## Mutation workspace
+
+The scheduled and manual mutation job uses the locked mutation extra. A PR update
+that changes the mutation launcher, configuration, workflow or its regression
+tests also runs the complete campaign; unrelated PR updates retain the ordinary
+mutation smoke check. The full job has the existing 120-minute bound and runs:
+
+```sh
+python scripts/run_mutation_campaign.py
+```
+
+The launcher stages regular files from Git's tracked inventory, including initialized
+submodules, into a new `artifacts/mutmut-workspace` directory. It supplies the same complete
+inventory to mutmut's generated workspace. This includes policy, script, documentation and
+benchmark inputs required by the existing tests. Untracked files, local credentials, caches
+and installed Node packages are not copied. Missing or unresolved tracked files fail before
+execution. An existing output directory is retained and requires a different `--output` path.
+
+All configured mutation targets and selected tests remain in force. Test files read the
+clean staged snapshot when checking protocol hashes or repository policy. Behavioral imports
+use mutmut's generated `mutants/src` tree. A regression executed with the mutation extra
+asserts the imported module's actual path, checks unchanged canonical source bytes and
+requires a real behavior-changing mutant to be killed.
+
+The launcher preloads the existing NumPy dependency because mutmut 3.7.0 otherwise unloads
+and reimports its native extension between coverage and statistics collection. It also derives
+a temporary coverage configuration with absolute filenames for mutmut's covered-line lookup.
+That copy changes only `relative_files`; the ordinary coverage configuration, branch setting,
+source filters and 90% reporting threshold are preserved.
+
+The native statistics and results remain under `artifacts/mutmut-workspace/mutants`.
+`--max-children` and optional native mutant names support bounded diagnosis. A passing baseline,
+statistics collection or small killed-mutant witness does not establish a completed full
+campaign or a mutation score. The scheduled/manual job retains its complete target selection
+and 120-minute budget, and surviving mutants and infrastructure failures require review.
+
+The infrastructure qualification trigger compares the complete pull-request diff
+from its current base to head. Full qualification remains required on the latest
+queued head of an infrastructure-changing PR, including a documentation-only push.
+The workflow uses `cancel-in-progress: false` so an active bounded campaign can
+finish and retain its evidence while the latest source waits. GitHub's default
+single pending slot keeps the newest queued update; see its
+[concurrency documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
+An earlier source result is not qualification of a later queued tree. Targets,
+test selection and the 120-minute bound are unchanged. A green smoke-only run is
+never recorded as full mutation qualification.
+
+The selected e2e command-smoke helper explicitly gives its nested subprocess the
+canonical source path. Its integration and agent tests are also selected directly
+in the main native mutation process. The generated-code witness establishes that
+main-process boundary; it does not claim every nested subprocess imports mutants.

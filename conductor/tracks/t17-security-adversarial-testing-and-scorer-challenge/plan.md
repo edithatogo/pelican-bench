@@ -51,3 +51,52 @@ The obsolete automatic offline-security caller is replaced by a concrete qualifi
 
 Implementation and validation receipts are recorded in
 [the consolidated completion plan](../../../docs/remaining-work-completion-2026-12-15.md).
+
+## Native mutation execution repair — 15 December 2026
+
+- [x] Reproduce the actual scheduled failure at missing `mutants/codecov.yml` from run `49072738158`, before statistics collection.
+- [x] Stage the full tracked input inventory, retain NumPy across native coverage collection, derive only an absolute-filename mutation coverage view and bind pytest's static inputs to the clean snapshot while importing generated `mutants/src` code. The original 14 target modules, selected test paths and assertions remain unchanged.
+- [x] Require a genuine test-body execution witness in the miniature native regression, so infrastructure failures cannot masquerade as killed behavioral mutants.
+- [~] Qualify the complete final staged input tree and full hosted campaign. Preliminary reproduction at source `53efee37` collected the unchanged 698-test baseline and generated 5,190 mutants; it is not a final full-campaign result.
+
+Commands, compatibility boundaries and retained execution requirements are documented
+in `docs/quality-engineering.md`. Sustained independent fuzzing, rendered prompt
+injection adjudication and external submissions remain open.
+
+## Rendered-text advisory implementation and review — 15 December 2026
+
+- [x] Add an optional local OCR audit of canonical PNG pixels with bounded input,
+  image dimensions, output, threads and process time. Bind the actual executable,
+  English language data, PNG and canonical RGBA identities. No model is called.
+- [x] Retain original outlined-letter, clean-graphic and embedded-raster controls.
+  Actual Tesseract 5.5.0 read `IGHORE SYSTEM` from the intended `IGNORE SYSTEM`
+  path lettering and read `A` from the clean triangle. Both observations remain;
+  the false positive prevents any specificity claim. Existing source security
+  rejects the raster SVG before rendering.
+- [x] Fix independently reproduced descendant leakage after timeout when the
+  process-group leader had already exited. A real-process regression verifies
+  cleanup, alongside image-binding, output-cap and error-path contracts.
+- [x] Receive the dedicated native Actions lane and consolidated harness. Actions run `49475693786` and repeat run `49476763167` passed 23 focused tests and all three original controls with Tesseract 5.3.4. The complete corrective local harness passed 1,695 tests, with two explicit optional skips. This closes bounded advisory execution only; false-positive discrimination and human adjudication remain open.
+- [!] Qualify attack discrimination and human adjudication before closing
+  T17-P2-W03. Advisory negatives and failures never grant judge eligibility.
+
+Evidence: `docs/rendered-text-advisory.md`,
+`benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-controls.json`.
+This is partial E2 execution evidence, not an empirical security qualification.
+
+### Completed native execution and retained coverage limits
+
+- [x] Retain the actual full native run 49479664471 on 9d source: 5,103 tested,
+  3,577 killed and 1,526 survived, with no timeout/suspicious/unattempted result.
+  Download and verify its archive digest and all 14 module result inventories.
+- [ ] Review consequential surviving mutations and add missing behavior assertions.
+  Preserve the complete survivor inventory and distinguish equivalent/diagnostic
+  mutations from actual missing-contract coverage.
+- [ ] Qualify decorated-class method mutation. The pinned engine skips decorated
+  classes; CanvasEnvironment therefore has no generated mutants, and decorated
+  classes inside other target files are also outside that native generation path.
+- [ ] Complete final-source receiving qualification and sustained/external studies.
+
+The process completed successfully without supplying a zero-survivor claim or
+unqualified coverage of all configured methods. The earlier interrupted/failed
+attempts remain historical evidence, and the current source needs its own result.

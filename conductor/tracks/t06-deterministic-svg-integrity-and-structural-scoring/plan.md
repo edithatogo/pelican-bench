@@ -44,3 +44,10 @@
 ## Approved repository review remediation — 15 December 2026
 
 - [x] Implement and validate the applicable correctness, provenance and engineering repairs in [the consolidated review plan](../../../docs/review-remediation-2026-12-15.md). The complete local and hosted harnesses passed on the recorded implementation tree. Final reception requires the enforced PR checks; empirical, independent and frozen-evidence gates remain unchanged.
+
+## Separate namespace proposal — 15 December 2026
+
+- [x] Implement and independently review a bounded namespace-only diagnostic with 17 focused negative and positive tests. Apply it to all six retained complete c800 canary SVGs: two namespace matches and four mismatches, including the two source-accepted renderer failures.
+- [ ] Review a compatibility bridge and contamination record before any normative adoption. Namespace identity cannot grant safety, semantic validity or judge eligibility; no frozen source or result is changed.
+
+Evidence: `docs/svg-namespace-candidate.md` and `benchmark/evidence/track-completion-2026-12-15/t06-namespace-candidate-c8003b8.json`.

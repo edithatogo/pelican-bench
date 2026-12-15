@@ -26,8 +26,9 @@ def load_grammar(path: str | Path) -> dict[str, Any]:
     grammar = read_json(path)
     if not isinstance(grammar, dict):
         raise TypeError("task grammar must be an object")
-    validate_grammar(grammar)
-    return grammar
+    validated = cast(dict[str, Any], grammar)
+    validate_grammar(validated)
+    return validated
 
 
 def validate_grammar(grammar: dict[str, Any]) -> None:
@@ -306,9 +307,15 @@ def generate_design_tasks(
     relations = {item["id"]: item for item in grammar["relations"]}
     rng = random.Random(seed)  # nosec B311
     output: list[BenchmarkTask] = []
-    if design.get("include_heritage", True):
+    include_heritage = design.get("include_heritage", True)
+    if type(include_heritage) is not bool:
+        raise ValueError("include_heritage must be a boolean")
+    if include_heritage:
         output.append(heritage_task(release=str(design["release"]), seed=seed))
     for entry in design.get("scenarios", []):
+        public = entry.get("public", True)
+        if type(public) is not bool:
+            raise ValueError("design public flag must be a boolean")
         animal = animals[str(entry["animal"])]
         mobile_object = objects[str(entry["mobile_object"])]
         relation = relations[str(entry["relation"])]
@@ -325,7 +332,7 @@ def generate_design_tasks(
                 grammar_version=str(grammar["version"]),
                 viewpoint=str(entry.get("viewpoint", "side")),
                 style=str(entry.get("style", "simple vector illustration")),
-                public=bool(entry.get("public", True)),
+                public=public,
                 prompt_template=template,
                 prompt_variant=f"{entry.get('id', 'design')}-p{prompt_index + 1}",
                 condition=str(entry.get("condition", "one-shot-svg")),

@@ -1,0 +1,32 @@
+{
+  "archive_scope": "Bounded E2 static local-artifact inspector",
+  "completed_technical_gates": [
+    "Consolidated full harness",
+    "Independent agent review and descendant/depth fixes",
+    "Bounded browser interaction, mutation and performance checks",
+    "Exact offline payload recovery and replay",
+    "Immutable repaired publication and live HTTP asset read-back"
+  ],
+  "evidence": {
+    "benchmark/evidence/track-completion-2026-12-15/followup-implementation-review.json": "8ba1e49a39e3f8e16d53c5029f4cbe50eda8d0233d4638ff3a3d429f04e471dc",
+    "benchmark/evidence/track-completion-2026-12-15/hf-explorer-38870c9bbbc083b9d4fe5641b5e7ec88b603ba23-receipt.json": "5ebcb9f80beb50d4ee5669e36cb7b29646f65b92dad7681cf800f06919ea5c13",
+    "benchmark/evidence/track-completion-2026-12-15/hf-explorer-repaired-live-delivery.json": "4508aede104b998383b301faaedb67fd43c2dd1226418f0b2a3ab8f9157fe49e",
+    "benchmark/evidence/track-completion-2026-12-15/t13-static-operations.json": "1b5b4949b1e8a9634a904caab8b383b53a52cbd23fc8ab34e7e5ffb88a512e74"
+  },
+  "historical_observations_preserved": true,
+  "protected_receiving_checks": "Required before merging the consolidated PR; not inferred from local execution.",
+  "receiving_pull_request": "https://github.com/edithatogo/pelican-bench/pull/211",
+  "recorded_at": "2026-12-15T05:58:09.943291+00:00",
+  "recovery_baseline_hub_revision": "38870c9bbbc083b9d4fe5641b5e7ec88b603ba23",
+  "schema_version": "1.0.0",
+  "source_commit": "f86eec474d9a7972c40dbd4143b70095a252b590",
+  "status": "validated",
+  "tested_source_tree": "adf76f25e47544d9a5561d1d075848c778190c56",
+  "track_id": "T13",
+  "unestablished_claims": [
+    "Independent human usability evaluation",
+    "Prospective comparison or voting service",
+    "Sustained E5 operational history",
+    "Empirical benchmark validation"
+  ]
+}

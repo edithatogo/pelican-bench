@@ -1,0 +1,53 @@
+{
+  "blocker": "Archived scoped E2 rights controls reconcile the exact accepted 23 August five-input packet and current engineering review. Headless-agent reviews are not independent human/legal approval. New MIT SVG candidates, expanded metadata admission, empirical use and sustained operational drift remain separately governed.",
+  "created_at": "2026-08-01T00:00:00Z",
+  "evidence": [
+    "docs/history-and-prior-art.md",
+    "data/sources/source-registry.json",
+    "data/sources/rights-ledger.json",
+    "data/sources/operations-policy.json",
+    "docs/rights-audit-hardening.md",
+    "docs/rights-review-packet-t01-2026-08-19.md",
+    "docs/source-rights-lifecycle.md",
+    "docs/source-rights-incident-runbook.md",
+    "src/pelicanbench/source_rights.py",
+    "tests/edge/test_source_rights_limits.py",
+    "tests/property/test_source_rights_properties.py",
+    "tests/contract/test_source_rights_operations.py",
+    "tests/test_source_rights.py",
+    "scripts/check_rights.py",
+    "docs/source-history-completion-2026-12-15.md",
+    "benchmark/evidence/source-history-2026-12-15/current-rights-audit.json",
+    "data/candidates/licensed-history/manifest.json",
+    "tests/integration/test_licensed_history.py",
+    "docs/tracks-t00-t20-review-2026-12-15.md",
+    "docs/decision-log.md",
+    "docs/requested-tracks-review-2026-12-15.md",
+    "benchmark/evidence/requested-track-review-2026-12-15/review.json",
+    "tests/edge/test_bibliographic_rights_metadata.py"
+  ],
+  "evidence_definition": "fixture-verified",
+  "evidence_level": "E2",
+  "github": {
+    "parent_issue": 12,
+    "phase_issues": {
+      "P0": 8,
+      "P1": 9,
+      "P2": 10,
+      "P3": 11
+    }
+  },
+  "phase_status": {
+    "P0": "complete",
+    "P1": "complete",
+    "P2": "complete",
+    "P3": "complete"
+  },
+  "score_compatibility": "none-until-normative-release",
+  "slug": "t01-history-prior-art-source-registry-and-rights",
+  "status": "validated",
+  "title": "History, prior art, source registry and rights",
+  "track_id": "T01",
+  "type": "programme",
+  "updated_at": "2026-12-15T09:06:47.674457+00:00"
+}

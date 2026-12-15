@@ -109,7 +109,7 @@ unchanged local `pelicanbench.explorer.evaluate` API, documented in
 Removing Gradio removes orjson and its other exclusive dependencies from the lock.
 The empty `explorer` extra preserves installation compatibility. The publisher now
 audits the actual locked `hub` closure, validates the static asset allowlist/SDK,
-and rejects the unimplemented OpenEnv target before authentication. Use
+and rejects the separately unqualified OpenEnv compute deployment before authentication. Use
 `python scripts/setup_huggingface.py --target explorer --audit-only` for this check.
 Its default dry run remains offline. A passing audit establishes only the checked
 local dependency closure, not remote deployment or scientific release readiness.
@@ -121,6 +121,14 @@ The discoverers' [primary advisory](https://blog.trailofbits.com/2026/12/10/unpa
 recommends removing the dependency where possible and warns against downgrading as
 a workaround. The separate Gradio human-study reference remains unpublished; it
 requires its own supported, audited runtime and study controls before production use.
+
+The later optional OpenEnv leaf is distinct from that removed explorer runtime.
+Its official SDK requires an orjson interface; it uses the vendor-supported,
+exactly pinned MeteorJSON compatibility distribution with its own runtime guard
+and full hashed dependency audit, preserving the original failed audit as evidence.
+It does not reintroduce orjson into the runner or static viewer. See
+[`hf/openenv/README.md`](../hf/openenv/README.md) for the exact qualification,
+maintenance expiry and deployment limits.
 
 ## Remaining release evidence
 

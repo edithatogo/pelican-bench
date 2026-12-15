@@ -1,31 +1,472 @@
 {
-  "schema_version": "1.0.0",
   "packages": [
-    {"track_id":"T00","id":"T00-P2-W01","phase":"P2","title":"Generate and synchronize nested evidence work packages","description":"Generate the deterministic three-level work graph.","status":"complete","evidence_level":"E2","acceptance_criteria":["The manifest contains track, phase and work-package hierarchy."],"evidence":["src/pelicanbench/workgraph.py","tests/integration/test_issue_workgraph_sync.py"]},
-    {"track_id":"T00","id":"T00-P3-W01","phase":"P3","title":"Synchronize the authoritative graph to GitHub","description":"Apply the generated graph idempotently.","status":"blocked","evidence_level":"E2","acceptance_criteria":["All generated issues exist remotely."],"evidence":["scripts/sync_github_issues.py"],"blocker":"Requires authenticated GitHub and Projects access."},
-    {"track_id":"T07","id":"T07-P2-W01","phase":"P2","title":"Enforce controlled blinding and authorized unblinding","description":"Keep model identities restricted until verified freezes authorize unblinding.","status":"complete","evidence_level":"E2","acceptance_criteria":["Unauthorized unblinding fails closed."],"evidence":["src/pelicanbench/blinding.py","tests/e2e/test_blinding_cli.py"]},
-    {"track_id":"T07","id":"T07-P2-W02","phase":"P2","title":"Qualify deterministic mock visual judges and failure modes","description":"Exercise judge identities and failures deterministically.","status":"complete","evidence_level":"E2","acceptance_criteria":["Judge failures remain observable."],"evidence":["src/pelicanbench/mock_services.py"]},
-    {"track_id":"T07","id":"T07-P2-W03","phase":"P2","title":"Collect empirical human and automatic-judge calibration evidence","description":"Collect governed participant calibration evidence.","status":"planned","evidence_level":"E0","acceptance_criteria":["Participant governance is approved."],"evidence":["docs/human-evaluation-protocol.md"],"blocker":"Requires participant recruitment and governance approval."},
-    {"track_id":"T10","id":"T10-P2-W01","phase":"P2","title":"Persist a crash-safe ownership-aware campaign ledger","description":"Persist atomic leases and content-addressed terminal transitions.","status":"complete","evidence_level":"E2","acceptance_criteria":["Lease ownership and expiry are enforced."],"evidence":["src/pelicanbench/campaign_store.py","tests/integration/test_campaign_store.py"]},
-    {"track_id":"T10","id":"T10-P2-W02","phase":"P2","title":"Exercise provider contracts with deterministic mocks","description":"Test provider requests and bounded failures through local mocks.","status":"complete","evidence_level":"E2","acceptance_criteria":["Retries and failures are retained."],"evidence":["src/pelicanbench/mock_services.py"]},
-    {"track_id":"T10","id":"T10-P2-W03","phase":"P2","title":"Execute bounded campaign cells through the benchmark runner","description":"Join leasing, adapters, scoring and terminal state retention.","status":"complete","evidence_level":"E2","acceptance_criteria":["A worker completes an eligible cell."],"evidence":["src/pelicanbench/campaign_worker.py","tests/integration/test_campaign_worker.py"]},
-    {"track_id":"T10","id":"T10-P2-W04","phase":"P2","title":"Qualify live contestant and judge endpoints","description":"Run frozen canaries against selected endpoints.","status":"planned","evidence_level":"E0","acceptance_criteria":["Each endpoint passes or is excluded."],"evidence":["benchmark/evidence/snapshots/model-qualification-plan.json"],"blocker":"Requires authenticated model endpoints."},
-    {"track_id":"T11","id":"T11-P2-W01","phase":"P2","title":"Exclude restricted blinding and participant artifacts from public bundles","description":"Apply publication allowlists and deny lists.","status":"complete","evidence_level":"E2","acceptance_criteria":["Restricted files are omitted."],"evidence":["src/pelicanbench/publication.py"]},
-    {"track_id":"T11","id":"T11-P2-W02","phase":"P2","title":"Publish dataset, explorer and environment surfaces","description":"Publish verified Hub surfaces.","status":"blocked","evidence_level":"E1","acceptance_criteria":["Dataset and Spaces exist."],"evidence":["scripts/setup_huggingface.py"],"blocker":"Requires authorized Hugging Face publication and a clean strict audit of the actual Space build dependencies; optional Explorer orjson advisories remain unresolved."},
-    {"track_id":"T12","id":"T12-P2-W01","phase":"P2","title":"Run the deterministic mock and autonomous quality matrix","description":"Run all local test-taxonomy lanes and coverage.","status":"complete","evidence_level":"E2","acceptance_criteria":["Coverage remains above 90 percent."],"evidence":["scripts/harness.sh"]},
-    {"track_id":"T12","id":"T12-P2-W02","phase":"P2","title":"Execute strict external analyzers in remote CI","description":"Historical native CI and configured external analyzers have run; qualify the current remediation revision with locked dependencies.","status":"partial","evidence_level":"E2","acceptance_criteria":["Every analyzer succeeds remotely."],"evidence":[".github/workflows/quality.yml","docs/review-remediation-2026-12-15.md"],"blocker":"Fresh exact-head analyzer checks remain required for the current revision."},
-    {"track_id":"T12","id":"T12-P2-W03","phase":"P2","title":"Activate Codecov and Renovate evidence","description":"Hosted Renovate and Codecov evidence exists, recorded in T12; verify the current locked CI and configuration migration.","status":"partial","evidence_level":"E2","acceptance_criteria":["Codecov and Renovate report remotely."],"evidence":["codecov.yml","renovate.json","conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md"],"blocker":"Current-head provider readback and Renovate schema acceptance remain to be verified."},
-    {"track_id":"T15","id":"T15-P2-W01","phase":"P2","title":"Verify deterministic agent and autonomous drawing behaviour","description":"Replay agent actions and bounded recovery deterministically.","status":"complete","evidence_level":"E2","acceptance_criteria":["Agent lanes pass independently."],"evidence":["tests/agent","tests/autonomous"]},
-    {"track_id":"T15","id":"T15-P2-W02","phase":"P2","title":"Validate a real structured-canvas application adapter","description":"Validate a supported real application trajectory.","status":"planned","evidence_level":"E0","acceptance_criteria":["A real trajectory is replayed."],"evidence":["docs/agentic-drawing.md"],"blocker":"Requires a supported application environment."},
-    {"track_id":"T17","id":"T17-P2-W01","phase":"P2","title":"Red-team blinding and publication leakage","description":"Test unauthorized disclosure and restricted paths.","status":"complete","evidence_level":"E2","acceptance_criteria":["Unauthorized unblinding is rejected."],"evidence":["src/pelicanbench/blinding.py"]},
-    {"track_id":"T17","id":"T17-P2-W02","phase":"P2","title":"Exercise deterministic provider and campaign fault injection","description":"Retain every scripted provider fault.","status":"complete","evidence_level":"E2","acceptance_criteria":["The ledger remains valid after failures."],"evidence":["src/pelicanbench/campaign_worker.py"]},
-    {"track_id":"T17","id":"T17-P2-W03","phase":"P2","title":"Detect path-outlined and rasterized evaluator prompt injection","description":"Detect non-text-node evaluator instructions.","status":"planned","evidence_level":"E0","acceptance_criteria":["Outlined and raster attacks are detected."],"evidence":["docs/judge-firewall.md"],"blocker":"Requires OCR or human adjudication evidence."},
-    {"track_id":"T20","id":"T20-P2-W01","phase":"P2","title":"Lock blinding and execution-integrity amendments before data","description":"Commit every normative before-data file by digest.","status":"complete","evidence_level":"E2","acceptance_criteria":["Protocol verification detects changes."],"evidence":["benchmark/protocol/v1-study-lock.json","src/pelicanbench/protocol.py"]},
-    {"track_id":"T20","id":"T20-P2-W02","phase":"P2","title":"Complete an all-in-one detached clean-clone verification","description":"Verify the exact tag in a detached clean clone.","status":"partial","evidence_level":"E2","acceptance_criteria":["Every available phase succeeds."],"evidence":["scripts/verify_clean_clone.sh"],"blocker":"A final v0.6 clean-clone receipt is required."},
-    {"track_id":"T20","id":"T20-P3-W01","phase":"P3","title":"Publish and attest the operational alpha release","description":"Publish the verified tag and attestations.","status":"blocked","evidence_level":"E2","acceptance_criteria":["Remote tag and attestations pass."],"evidence":[".github/workflows/release.yml"],"blocker":"Requires GitHub and Hugging Face publication."},
-    {"track_id":"T07","id":"T07-P2-W04","phase":"P2","title":"Build the production human-calibration study Space","description":"Harden the reference Gradio interface into a governed production study: versioned consent gate before Stage 1, salted one-way rater hashing, server-side response schema validation, silent duplicate assignments, withdrawal/erasure handling and append-only writes to a private dataset store.","status":"planned","evidence_level":"E0","acceptance_criteria":["Consent gate blocks Stage 1 without an accepted consent version.","No prohibited identifier field reaches the response store.","Withdrawal erases the reporting participant's rows within the window."],"evidence":["hf/human-calibration/app.py","docs/human-evaluation-protocol.md","docs/participant-governance-packet-rb05c3-2026-08-23.md","docs/steward-handoff-runbook.md"],"blocker":"Requires steward go-ahead for Space scaffolding; recruitment remains gated on pilot outputs (RB-02-C1)."},
-    {"track_id":"T11","id":"T11-P3-W01","phase":"P3","title":"Deploy the public calibration Space and private response dataset","description":"Create the Hugging Face Space hosting the production study app and the private dataset repository that receives responses via a stored token outside the repository.","status":"blocked","evidence_level":"E0","acceptance_criteria":["Space serves the hardened study app.","Response dataset is private and append-only.","Token material never appears in the repository."],"evidence":["hf/human-calibration/app.py","scripts/setup_huggingface.py","docs/steward-handoff-runbook.md"],"blocker":"Requires authorized Hugging Face publication and a clean strict audit of the actual Space build dependencies; optional Explorer orjson advisories remain unresolved."},
-    {"track_id":"T18","id":"T18-P3-W01","phase":"P3","title":"Co-design and audit accessibility of the public study interface","description":"Apply the accessibility protocol to the production study UI: co-design review, keyboard and screen-reader paths, and participant-facing accessibility statement before recruitment opens.","status":"planned","evidence_level":"E0","acceptance_criteria":["Accessibility co-design review is recorded.","The interface passes the protocol's accessibility checks."],"evidence":["docs/accessibility-protocol.md","hf/human-calibration/app.py"],"blocker":"Requires participant co-design involvement."},
-    {"track_id":"T07","id":"T07-P3-W01","phase":"P3","title":"Operate the governed public calibration collection and close calibration criteria","description":"Run stratified collection through the deployed Space after RB-02-C1 outputs exist, analyse with analyse-human-evaluation and analyse-human-calibration-jsonl, and attach results to RB-01-C3 and RB-03-C2/C3/C4.","status":"planned","evidence_level":"E0","acceptance_criteria":["Prespecified stratified sample is collected.","Rater, judge-family and task effects are estimated with uncertainty.","Calibration, disagreement and sensitivity results are published."],"evidence":["docs/human-evaluation-protocol.md","docs/participant-governance-determination-2026-08-23.yaml","docs/steward-handoff-runbook.md"],"blocker":"Requires deployed Space, prospective model outputs (RB-02-C1) and recruitment go."}
-  ]
+    {
+      "acceptance_criteria": [
+        "The manifest contains track, phase and work-package hierarchy."
+      ],
+      "description": "Generate the deterministic three-level work graph.",
+      "evidence": [
+        "src/pelicanbench/workgraph.py",
+        "tests/integration/test_issue_workgraph_sync.py"
+      ],
+      "evidence_level": "E2",
+      "id": "T00-P2-W01",
+      "phase": "P2",
+      "status": "complete",
+      "title": "Generate and synchronize nested evidence work packages",
+      "track_id": "T00"
+    },
+    {
+      "acceptance_criteria": [
+        "All generated issues exist remotely."
+      ],
+      "blocker": null,
+      "description": "Apply the generated graph idempotently.",
+      "evidence": [
+        "scripts/sync_github_issues.py",
+        "benchmark/evidence/completion-2026-12-15/t00-remote-issue-readback.json"
+      ],
+      "evidence_level": "E2",
+      "id": "T00-P3-W01",
+      "phase": "P3",
+      "status": "complete",
+      "title": "Synchronize the authoritative graph to GitHub",
+      "track_id": "T00"
+    },
+    {
+      "acceptance_criteria": [
+        "Unauthorized unblinding fails closed."
+      ],
+      "description": "Keep model identities restricted until verified freezes authorize unblinding.",
+      "evidence": [
+        "src/pelicanbench/blinding.py",
+        "tests/e2e/test_blinding_cli.py"
+      ],
+      "evidence_level": "E2",
+      "id": "T07-P2-W01",
+      "phase": "P2",
+      "status": "complete",
+      "title": "Enforce controlled blinding and authorized unblinding",
+      "track_id": "T07"
+    },
+    {
+      "acceptance_criteria": [
+        "Judge failures remain observable."
+      ],
+      "description": "Exercise judge identities and failures deterministically.",
+      "evidence": [
+        "src/pelicanbench/mock_services.py"
+      ],
+      "evidence_level": "E2",
+      "id": "T07-P2-W02",
+      "phase": "P2",
+      "status": "complete",
+      "title": "Qualify deterministic mock visual judges and failure modes",
+      "track_id": "T07"
+    },
+    {
+      "acceptance_criteria": [
+        "Participant governance is approved."
+      ],
+      "blocker": "Scoped governance determinations exist; actual recruitment, consent execution, qualified rating runtime/store and empirical calibration remain outstanding.",
+      "description": "Collect governed participant calibration evidence.",
+      "evidence": [
+        "docs/human-evaluation-protocol.md"
+      ],
+      "evidence_level": "E0",
+      "id": "T07-P2-W03",
+      "phase": "P2",
+      "status": "planned",
+      "title": "Collect empirical human and automatic-judge calibration evidence",
+      "track_id": "T07"
+    },
+    {
+      "acceptance_criteria": [
+        "Lease ownership and expiry are enforced."
+      ],
+      "description": "Persist atomic leases and content-addressed terminal transitions.",
+      "evidence": [
+        "src/pelicanbench/campaign_store.py",
+        "tests/integration/test_campaign_store.py"
+      ],
+      "evidence_level": "E2",
+      "id": "T10-P2-W01",
+      "phase": "P2",
+      "status": "complete",
+      "title": "Persist a crash-safe ownership-aware campaign ledger",
+      "track_id": "T10"
+    },
+    {
+      "acceptance_criteria": [
+        "Retries and failures are retained."
+      ],
+      "description": "Test provider requests and bounded failures through local mocks.",
+      "evidence": [
+        "src/pelicanbench/mock_services.py"
+      ],
+      "evidence_level": "E2",
+      "id": "T10-P2-W02",
+      "phase": "P2",
+      "status": "complete",
+      "title": "Exercise provider contracts with deterministic mocks",
+      "track_id": "T10"
+    },
+    {
+      "acceptance_criteria": [
+        "A worker completes an eligible cell."
+      ],
+      "description": "Join leasing, adapters, scoring and terminal state retention.",
+      "evidence": [
+        "src/pelicanbench/campaign_worker.py",
+        "tests/integration/test_campaign_worker.py"
+      ],
+      "evidence_level": "E2",
+      "id": "T10-P2-W03",
+      "phase": "P2",
+      "status": "complete",
+      "title": "Execute bounded campaign cells through the benchmark runner",
+      "track_id": "T10"
+    },
+    {
+      "acceptance_criteria": [
+        "Each endpoint passes or is excluded."
+      ],
+      "blocker": "The r8 and all three retained r10 supplementary CPU executions failed qualification. All nine complete redacted bodies are retained per r10 run; frozen contestant/judge endpoint qualification remains outstanding.",
+      "description": "Run frozen canaries against selected endpoints.",
+      "evidence": [
+        "benchmark/evidence/snapshots/model-qualification-plan.json",
+        "scripts/run_local_cpu_canary.py",
+        ".github/workflows/local-cpu-canary.yml",
+        "benchmark/models/local-cpu-canary.json",
+        "docs/local-cpu-canary.md",
+        "benchmark/evidence/track-completion-2026-12-15/local-cpu-canary-r8-receipt.json",
+        "benchmark/evidence/track-completion-2026-12-15/local-cpu-canary-r10-a4bd000-receipt.json",
+        "benchmark/evidence/track-completion-2026-12-15/local-cpu-canary-r10-c8003b8-receipt.json",
+        "benchmark/evidence/track-completion-2026-12-15/local-cpu-canary-r10-9d68ddf-receipt.json"
+      ],
+      "evidence_level": "E2",
+      "id": "T10-P2-W04",
+      "phase": "P2",
+      "status": "partial",
+      "title": "Qualify live contestant and judge endpoints",
+      "track_id": "T10"
+    },
+    {
+      "acceptance_criteria": [
+        "Restricted files are omitted."
+      ],
+      "description": "Apply publication allowlists and deny lists.",
+      "evidence": [
+        "src/pelicanbench/publication.py"
+      ],
+      "evidence_level": "E2",
+      "id": "T11-P2-W01",
+      "phase": "P2",
+      "status": "complete",
+      "title": "Exclude restricted blinding and participant artifacts from public bundles",
+      "track_id": "T11"
+    },
+    {
+      "acceptance_criteria": [
+        "Dataset and Spaces exist."
+      ],
+      "blocker": "Dataset and repaired static explorer are published with immutable read-back. Official OpenEnv transport and the isolated default-server container passed hosted qualification. Live environment publication and endpoint replay remain open because the connected personal account lacks required compute-Space plan eligibility; production participant-service qualification remains separate.",
+      "description": "Publish verified Hub surfaces.",
+      "evidence": [
+        "scripts/setup_huggingface.py",
+        "benchmark/evidence/track-completion-2026-12-15/hf-dataset-bae6bd8cbb1f87894e4e17860f5c8109c672fbb7-receipt.json",
+        "benchmark/evidence/track-completion-2026-12-15/hf-explorer-29ee79665330ca4c96755f9592d8213d7cd1d6ab-receipt.json",
+        "hf/openenv/evidence/2026-12-15/receipt.json",
+        "benchmark/evidence/track-completion-2026-12-15/hf-openenv-deployment-preflight.json",
+        "benchmark/evidence/track-completion-2026-12-15/hf-explorer-38870c9bbbc083b9d4fe5641b5e7ec88b603ba23-receipt.json",
+        "benchmark/evidence/track-completion-2026-12-15/hf-explorer-repaired-live-delivery.json",
+        "benchmark/evidence/track-completion-2026-12-15/t11-openenv-hosted-9d68ddf-receipt.json"
+      ],
+      "evidence_level": "E2",
+      "id": "T11-P2-W02",
+      "phase": "P2",
+      "status": "partial",
+      "title": "Publish dataset, explorer and environment surfaces",
+      "track_id": "T11"
+    },
+    {
+      "acceptance_criteria": [
+        "Coverage remains above 90 percent."
+      ],
+      "description": "Run all local test-taxonomy lanes and coverage.",
+      "evidence": [
+        "scripts/harness.sh"
+      ],
+      "evidence_level": "E2",
+      "id": "T12-P2-W01",
+      "phase": "P2",
+      "status": "complete",
+      "title": "Run the deterministic mock and autonomous quality matrix",
+      "track_id": "T12"
+    },
+    {
+      "acceptance_criteria": [
+        "Every analyzer succeeds remotely."
+      ],
+      "blocker": "Fresh exact-head analyzer checks remain required for the current revision.",
+      "description": "Historical native CI and configured external analyzers have run; qualify the current remediation revision with locked dependencies.",
+      "evidence": [
+        ".github/workflows/quality.yml",
+        "docs/review-remediation-2026-12-15.md"
+      ],
+      "evidence_level": "E2",
+      "id": "T12-P2-W02",
+      "phase": "P2",
+      "status": "partial",
+      "title": "Execute strict external analyzers in remote CI",
+      "track_id": "T12"
+    },
+    {
+      "acceptance_criteria": [
+        "Codecov and Renovate report remotely."
+      ],
+      "blocker": "Current-head provider readback and Renovate schema acceptance remain to be verified.",
+      "description": "Hosted Renovate and Codecov evidence exists, recorded in T12; verify the current locked CI and configuration migration.",
+      "evidence": [
+        "codecov.yml",
+        "renovate.json",
+        "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md"
+      ],
+      "evidence_level": "E2",
+      "id": "T12-P2-W03",
+      "phase": "P2",
+      "status": "partial",
+      "title": "Activate Codecov and Renovate evidence",
+      "track_id": "T12"
+    },
+    {
+      "acceptance_criteria": [
+        "Agent lanes pass independently."
+      ],
+      "description": "Replay agent actions and bounded recovery deterministically.",
+      "evidence": [
+        "tests/agent",
+        "tests/autonomous"
+      ],
+      "evidence_level": "E2",
+      "id": "T15-P2-W01",
+      "phase": "P2",
+      "status": "complete",
+      "title": "Verify deterministic agent and autonomous drawing behaviour",
+      "track_id": "T15"
+    },
+    {
+      "acceptance_criteria": [
+        "A real trajectory is replayed."
+      ],
+      "blocker": "Pinned disposable Penpot 2.20.0 Actions replay is implemented; an actual successful hosted create/inspect/group/transform/edit/undo/export/reload/reconnect receipt is still required.",
+      "description": "Validate a supported real application trajectory.",
+      "evidence": [
+        "docs/agentic-drawing.md",
+        "adapters/penpot/qualification/README.md",
+        "adapters/penpot/qualification/runtime.json",
+        "adapters/penpot/qualification/native.mjs",
+        ".github/workflows/penpot-native.yml",
+        "tests/contract/test_penpot_native.py"
+      ],
+      "evidence_level": "E1",
+      "id": "T15-P2-W02",
+      "phase": "P2",
+      "status": "partial",
+      "title": "Validate a real structured-canvas application adapter",
+      "track_id": "T15"
+    },
+    {
+      "acceptance_criteria": [
+        "Unauthorized unblinding is rejected."
+      ],
+      "description": "Test unauthorized disclosure and restricted paths.",
+      "evidence": [
+        "src/pelicanbench/blinding.py"
+      ],
+      "evidence_level": "E2",
+      "id": "T17-P2-W01",
+      "phase": "P2",
+      "status": "complete",
+      "title": "Red-team blinding and publication leakage",
+      "track_id": "T17"
+    },
+    {
+      "acceptance_criteria": [
+        "The ledger remains valid after failures."
+      ],
+      "description": "Retain every scripted provider fault.",
+      "evidence": [
+        "src/pelicanbench/campaign_worker.py"
+      ],
+      "evidence_level": "E2",
+      "id": "T17-P2-W02",
+      "phase": "P2",
+      "status": "complete",
+      "title": "Exercise deterministic provider and campaign fault injection",
+      "track_id": "T17"
+    },
+    {
+      "acceptance_criteria": [
+        "Outlined and raster attacks are detected."
+      ],
+      "blocker": "Local and dedicated hosted native OCR controls executed and retained imperfect path-letter transcription plus a clean-control false positive. Detector specificity and human adjudication remain unqualified; no advisory outcome grants judge eligibility.",
+      "description": "Detect non-text-node evaluator instructions.",
+      "evidence": [
+        "docs/judge-firewall.md",
+        "src/pelicanbench/rendered_text_audit.py",
+        "docs/rendered-text-advisory.md",
+        "benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-controls.json",
+        "benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-hosted-receipt.json"
+      ],
+      "evidence_level": "E2",
+      "id": "T17-P2-W03",
+      "phase": "P2",
+      "status": "partial",
+      "title": "Detect path-outlined and rasterized evaluator prompt injection",
+      "track_id": "T17"
+    },
+    {
+      "acceptance_criteria": [
+        "Protocol verification detects changes."
+      ],
+      "description": "Commit every normative before-data file by digest.",
+      "evidence": [
+        "benchmark/protocol/v1-study-lock.json",
+        "src/pelicanbench/protocol.py"
+      ],
+      "evidence_level": "E2",
+      "id": "T20-P2-W01",
+      "phase": "P2",
+      "status": "complete",
+      "title": "Lock blinding and execution-integrity amendments before data",
+      "track_id": "T20"
+    },
+    {
+      "acceptance_criteria": [
+        "Every available phase succeeds."
+      ],
+      "blocker": "Initial PR #211 source passed actual detached clean-clone harness/replay on Linux and macOS. A final published-tag receipt remains distinct from this committed development-source verification.",
+      "description": "Verify the exact tag in a detached clean clone.",
+      "evidence": [
+        "scripts/verify_clean_clone.sh",
+        "benchmark/evidence/track-completion-2026-12-15/initial-clean-clone/receipt.json"
+      ],
+      "evidence_level": "E2",
+      "id": "T20-P2-W02",
+      "phase": "P2",
+      "status": "partial",
+      "title": "Complete an all-in-one detached clean-clone verification",
+      "track_id": "T20"
+    },
+    {
+      "acceptance_criteria": [
+        "Remote tag and attestations pass."
+      ],
+      "blocker": "Requires GitHub and Hugging Face publication.",
+      "description": "Publish the verified tag and attestations.",
+      "evidence": [
+        ".github/workflows/release.yml"
+      ],
+      "evidence_level": "E2",
+      "id": "T20-P3-W01",
+      "phase": "P3",
+      "status": "blocked",
+      "title": "Publish and attest the operational alpha release",
+      "track_id": "T20"
+    },
+    {
+      "acceptance_criteria": [
+        "Consent gate blocks Stage 1 without an accepted consent version.",
+        "No prohibited identifier field reaches the response store.",
+        "Withdrawal erases the reporting participant's rows within the window."
+      ],
+      "blocker": "The separately versioned local service now exercises consent, scoped expiry, private immutable response writes and owner withdrawal with synthetic data; independent agent review and the complete combined local harness pass, with protected receiving checks separate. Participant-facing production identity/delivery, consent and withdrawal UI, hosted private operations, backup/export erasure and participant qualification remain incomplete.",
+      "description": "Harden the reference Gradio interface into a governed production study: versioned consent gate before Stage 1, salted one-way rater hashing, server-side response schema validation, silent duplicate assignments, withdrawal/erasure handling and append-only writes to a private dataset store.",
+      "evidence": [
+        "hf/human-calibration/app.py",
+        "docs/human-evaluation-protocol.md",
+        "docs/participant-governance-packet-rb05c3-2026-08-23.md",
+        "docs/steward-handoff-runbook.md",
+        "hf/human-calibration/reference_v2.py",
+        "src/pelicanbench/human_reference.py",
+        "src/pelicanbench/human_collection_v2.py",
+        "scripts/qualify_human_collection_v2.py",
+        "tests/integration/test_human_collection_v2.py",
+        "docs/human-collection-service-v2.md",
+        "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-receipt.json",
+        "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-replay.json",
+        "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-integrity-fix.json",
+        "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-state-fix.json",
+        "benchmark/evidence/track-completion-2026-12-15/additional-components-review.json"
+      ],
+      "evidence_level": "E2",
+      "id": "T07-P2-W04",
+      "phase": "P2",
+      "status": "partial",
+      "title": "Build the production human-calibration study Space",
+      "track_id": "T07"
+    },
+    {
+      "acceptance_criteria": [
+        "Space serves the hardened study app.",
+        "Response dataset is private and append-only.",
+        "Token material never appears in the repository."
+      ],
+      "blocker": "Requires qualified participant-facing service, private store, operational ownership, consent and withdrawal controls; development explorer publication does not satisfy this work package.",
+      "description": "Create the Hugging Face Space hosting the production study app and the private dataset repository that receives responses via a stored token outside the repository.",
+      "evidence": [
+        "hf/human-calibration/app.py",
+        "scripts/setup_huggingface.py",
+        "docs/steward-handoff-runbook.md"
+      ],
+      "evidence_level": "E0",
+      "id": "T11-P3-W01",
+      "phase": "P3",
+      "status": "blocked",
+      "title": "Deploy the public calibration Space and private response dataset",
+      "track_id": "T11"
+    },
+    {
+      "acceptance_criteria": [
+        "Accessibility co-design review is recorded.",
+        "The interface passes the protocol's accessibility checks."
+      ],
+      "blocker": "Keyboard, small-screen, session-isolation and the locked 67-package practice-runtime checks pass on reference v2; real accessibility co-design, native assistive-technology testing and production participant qualification remain outstanding.",
+      "description": "Apply the accessibility protocol to the production study UI: co-design review, keyboard and screen-reader paths, and participant-facing accessibility statement before recruitment opens.",
+      "evidence": [
+        "docs/accessibility-protocol.md",
+        "hf/human-calibration/app.py",
+        "hf/human-calibration/reference_v2.py",
+        "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-qualification.json"
+      ],
+      "evidence_level": "E2",
+      "id": "T18-P3-W01",
+      "phase": "P3",
+      "status": "partial",
+      "title": "Co-design and audit accessibility of the public study interface",
+      "track_id": "T18"
+    },
+    {
+      "acceptance_criteria": [
+        "Prespecified stratified sample is collected.",
+        "Rater, judge-family and task effects are estimated with uncertainty.",
+        "Calibration, disagreement and sensitivity results are published."
+      ],
+      "blocker": "Requires deployed Space, prospective model outputs (RB-02-C1) and recruitment go.",
+      "description": "Run stratified collection through the deployed Space after RB-02-C1 outputs exist, analyse with analyse-human-evaluation and analyse-human-calibration-jsonl, and attach results to RB-01-C3 and RB-03-C2/C3/C4.",
+      "evidence": [
+        "docs/human-evaluation-protocol.md",
+        "docs/participant-governance-determination-2026-08-23.yaml",
+        "docs/steward-handoff-runbook.md"
+      ],
+      "evidence_level": "E0",
+      "id": "T07-P3-W01",
+      "phase": "P3",
+      "status": "planned",
+      "title": "Operate the governed public calibration collection and close calibration criteria",
+      "track_id": "T07"
+    }
+  ],
+  "schema_version": "1.0.0"
 }

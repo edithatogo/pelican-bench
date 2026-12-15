@@ -1,5 +1,5 @@
 {
-  "blocker": "Source-independent assessment, staged blind-first human calibration, deterministic sampling, privacy-minimised exchange and judge qualification planning are E2 fixture-verified. Scoped calibration governance determinations are recorded; recruitment, consent execution, qualification of the human-rating runtime and store, and empirical judge calibration remain outstanding. Material protocol changes require re-determination.",
+  "blocker": "Source-independent assessment, staged human preparation and a separately versioned local consent/session/response/withdrawal service have E2 synthetic evidence. Independent agent review and the full combined local harness passed; protected hosted reception remains separate. Participant-facing production identity, accessible consent/withdrawal UI, private hosted operations, real consent execution, recruitment and empirical judge calibration remain outstanding. Material protocol changes require re-determination.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/semantic.py",
@@ -20,17 +20,26 @@
     "tests/integration/test_qualification.py",
     "src/pelicanbench/human_study_exchange.py",
     "tests/integration/test_human_study_exchange.py",
-    "docs/human-calibration-preparation.md"
+    "docs/human-calibration-preparation.md",
+    "src/pelicanbench/human_collection_v2.py",
+    "scripts/qualify_human_collection_v2.py",
+    "tests/integration/test_human_collection_v2.py",
+    "docs/human-collection-service-v2.md",
+    "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-receipt.json",
+    "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-replay.json",
+    "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-integrity-fix.json",
+    "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-state-fix.json",
+    "benchmark/evidence/track-completion-2026-12-15/additional-components-review.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
   "github": {
-    "parent_issue": null,
+    "parent_issue": 53,
     "phase_issues": {
-      "P0": null,
-      "P1": null,
-      "P2": null,
-      "P3": null
+      "P0": 46,
+      "P1": 47,
+      "P2": 51,
+      "P3": 52
     }
   },
   "phase_status": {
@@ -45,5 +54,5 @@
   "title": "Semantic judges and human calibration",
   "track_id": "T07",
   "type": "programme",
-  "updated_at": "2026-12-15T00:00:00Z"
+  "updated_at": "2026-12-15T07:20:04.656970+00:00"
 }

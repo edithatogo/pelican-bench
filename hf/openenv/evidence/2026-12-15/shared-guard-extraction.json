@@ -1,0 +1,73 @@
+{
+  "audit_reused_without_rewriting": "hf/openenv/evidence/2026-12-15/remediated-dependency-audit.json",
+  "core_dependencies_added": [],
+  "date": "2026-12-15",
+  "empirical_claim": false,
+  "evidence_level": "E2",
+  "files": [
+    {
+      "path": "src/pelicanbench/optional_runtime.py",
+      "sha256": "sha256:9682c542f779e1cedf07c6ede60a01bd5df176a5c8afe6c981c76c2377513ee3"
+    },
+    {
+      "path": "tests/unit/test_optional_runtime.py",
+      "sha256": "sha256:9951111d697502adc8ee7ffdc00d17a75cbfc392db8ed705d529fcf1eea24ec2"
+    },
+    {
+      "path": "hf/openenv/pelican_canvas_env/_json_runtime.py",
+      "sha256": "sha256:a1440283ab98dc42fac939f73a8bfad3d303e2e4aad67d212f4bc581e29110e5"
+    },
+    {
+      "path": "hf/openenv/build_deployment.py",
+      "sha256": "sha256:ed70912ee6dfff66aca671a8ae395b3daa03af1e313786f166ece1636d541e75"
+    },
+    {
+      "path": "hf/openenv/verify_transport.py",
+      "sha256": "sha256:ee3ecc4b8c2fd7f09d3944b66ddbb19bc47e03f4f185a43fddc5f5c11f0ff2f0"
+    },
+    {
+      "path": "hf/openenv/tests/test_environment.py",
+      "sha256": "sha256:eb49feacb2f1238b2f2e3a3a7896d4cb666000976979bfb90f1e52b1d2b5be03"
+    },
+    {
+      "path": ".github/workflows/openenv-transport.yml",
+      "sha256": "sha256:79a070588776e518146e71f5f65dc01cbf8506d871e54bc950fff2bf1260162d"
+    },
+    {
+      "path": "hf/openenv/README.md",
+      "sha256": "sha256:f3b28091178d8c8e9f19747183bfac934bfc2bbd560aa16ce869cef7e7f313be"
+    }
+  ],
+  "guard_function_ast_identical_to_qualified_pre_extraction_guard": true,
+  "guard_function_ast_sha256": "sha256:4d4e8deb65a3cb980db42443b6c443e08e72ba2571e81ab015648bc1bcd9b5bf",
+  "model_calls": 0,
+  "openenv_audited_third_party_closure_count": 107,
+  "openenv_pyproject_bytes_unchanged": true,
+  "openenv_uv_lock_bytes_unchanged": true,
+  "optional_packages_loaded_at_shared_module_import": false,
+  "public_deployment_performed": false,
+  "schema_version": "optional-runtime-guard-extraction-v1",
+  "shared_api": "pelicanbench.optional_runtime.verify_json_runtime(*, today: date | None = None) -> dict[str, str | bool]",
+  "tests": {
+    "bandit_findings": 0,
+    "focused_typecheck_errors": 0,
+    "new_guard_boundary_pytests_passed": 6,
+    "prepared_container_source_files": 28,
+    "real_sdk_and_container_source_unit_tests_passed": 18,
+    "source_snapshot_import_and_real_sdk_action": {
+      "guard_source": "/workspace/scratch/58c625386c15/openenv-deployment-shared-guard/src/pelicanbench/optional_runtime.py",
+      "json_runtime": {
+        "compatibility_version": "0.1.0",
+        "key_cache_regression_passed": true,
+        "maintenance_end": "2027-05-31",
+        "meteorjson_version": "3.13.0",
+        "orjson_distribution_absent": true,
+        "orjson_import_is_meteorjson": true
+      },
+      "passed": true,
+      "source_snapshot_import_and_action": true
+    },
+    "upstream_missing_stub_warnings": 6
+  },
+  "validation_scope": "Changed import/shared-guard/export boundary only. The prior seventeen-check WebSocket/expiry replay and all historical receipts are preserved; final committed/container execution remains a GitHub Actions gate."
+}

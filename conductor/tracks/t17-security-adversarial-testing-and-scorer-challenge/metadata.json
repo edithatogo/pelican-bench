@@ -1,5 +1,5 @@
 {
-  "blocker": "The label-injection exploit, normative metamorphic challenges, bounded coverage-guided SVG fuzzing and mandatory mutation sentinels are E2 fixture-verified; sustained independent fuzzing, rendered prompt-injection studies, full mutmut execution and independent submissions remain outstanding.",
+  "blocker": "The 9d native mutation campaign completed 5,103 mutations (3,577 killed,1,526 survived), with 14 targets configured but only 13 producing mutants. The pinned engine skips decorated classes, including CanvasEnvironment; that generation gap and consequential survivor review remain open. Final receiving-source execution is separate. Native OCR controls retain an imperfect transcription and a clean-control false positive. Detector specificity, human rendered-injection adjudication, sustained independent fuzzing and external challenge remain outstanding.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/svg.py",
@@ -15,17 +15,31 @@
     "tests/test_metamorphic.py",
     "tests/test_svg_scoring.py",
     "tests/test_fuzzing.py",
-    "tests/mutation/test_mutation_sentinels.py"
+    "tests/mutation/test_mutation_sentinels.py",
+    "scripts/run_mutation_campaign.py",
+    "tests/unit/test_mutation_workspace.py",
+    "docs/quality-engineering.md",
+    "src/pelicanbench/rendered_text_audit.py",
+    "scripts/audit_rendered_text_controls.py",
+    "tests/unit/test_rendered_text_audit.py",
+    ".github/workflows/rendered-text-audit.yml",
+    "docs/rendered-text-advisory.md",
+    "benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-controls.json",
+    "benchmark/evidence/track-completion-2026-12-15/mutation-local-interrupted.json",
+    "benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-hosted-receipt.json",
+    "benchmark/evidence/track-completion-2026-12-15/receiving-correction-review.json",
+    "benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-9d68ddf-receipt.json",
+    "benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-survivors-9d68ddf.txt"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
   "github": {
-    "parent_issue": null,
+    "parent_issue": 117,
     "phase_issues": {
-      "P0": null,
-      "P1": null,
-      "P2": null,
-      "P3": null
+      "P0": 110,
+      "P1": 111,
+      "P2": 115,
+      "P3": 116
     }
   },
   "phase_status": {
@@ -42,5 +56,5 @@
   "title": "Security, adversarial testing and scorer challenge",
   "track_id": "T17",
   "type": "programme",
-  "updated_at": "2026-12-14T14:53:54Z"
+  "updated_at": "2026-12-15T07:30:54.796014+00:00"
 }

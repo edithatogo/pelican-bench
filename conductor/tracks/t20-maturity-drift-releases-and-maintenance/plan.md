@@ -25,7 +25,7 @@
 - [x] Task: Add independent, adversarial or property-oriented validation.
 - [x] Task: Measure uncertainty, repeatability and known limitations.
 - [x] Task: Add complete deterministic local release packaging and an aggregate QA receipt.
-- [ ] Task: Reproduce through the project harness and update evidence.
+- [x] Task: Reproduce through the project harness and update evidence. The corrective source passed the complete local harness; `benchmark/evidence/track-completion-2026-12-15/receiving-correction-review.json` binds its tree and log. Empirical and published-release acceptance remain separate.
 - [ ] Task: Phase verification and validated checkpoint.
 
 **Current limitation:** Drift and release contracts exist; multiple production releases are needed for operational validation.
@@ -49,3 +49,36 @@ The consolidated completion pass addresses dependency, runtime and release-evide
 
 Implementation and validation receipts are recorded in
 [the consolidated completion plan](../../../docs/remaining-work-completion-2026-12-15.md).
+
+### Immutable publication repair — 15 December 2026
+
+The tagged release workflow now preflights local names and existing remote asset
+digests, reuses identical assets, uploads only missing assets without replacement,
+and verifies the intended remote inventory after writing. The complete package is
+also retained in a deterministic archive with nested paths and its SHA-256
+manifest. Distribution checksums exclude their own output file.
+
+Targeted validation: `tests/contract/test_immutable_release_publication.py` and
+`tests/test_release_packaging.py`: **74 passed**. Ruff passed for both publisher
+and packaging scripts and the new contract tests. The tests cover collisions,
+conflicting existing bytes, idempotent retries, partial uploads, read-back
+tampering, authentication failures, unsafe version paths, incomplete or changed
+checksum inventories, and nested archive checksum verification. Independent review
+identified the unsafe prefix and unchecked manifest; both were fixed, including
+the existing omission of nested checksum manifests from the outer manifest.
+Failures while enumerating asset directories also replace any stale successful
+publication receipt with an explicitly unverified failure receipt.
+
+This is E2 fixture evidence. No GitHub release or tag was created or modified by
+the implementation pass. Full-harness reception, an actual immutable release,
+remote attestation evidence, and independent reproduction remain explicit gates;
+P2 and P3 are not promoted by this repair alone.
+
+The actual initial PR #211 clean-clone workflow `49459846050` passed on Linux and
+macOS, with 1,552 tests and three explicit skips on each platform. Downloaded
+artifact digests, complete harness logs and all eleven replay artifacts were
+reverified against the actual detached merge checkout `eb12141b`. Both platforms
+produced the same replay manifest and result hashes despite their observed native
+environment differences. This is committed development-source E2 reproduction,
+not an independently controlled study or verification of a future published tag.
+See `benchmark/evidence/track-completion-2026-12-15/initial-clean-clone/receipt.json`.

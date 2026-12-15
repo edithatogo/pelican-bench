@@ -2,11 +2,28 @@
 // ponytail: bounded local batches; use explicit paged exports for larger runs.
 export const MAX_BYTES = 2_000_000;
 export const MAX_RECORDS = 1000;
+export const MAX_DEPTH = 64;
+export const MAX_NODES = 100_000;
 const OUTCOMES = {passed: 'Passed recorded gates', failed: 'Failed recorded gates', unscored: 'Unscored trial'};
 
 function object(value) {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) throw new Error('Expected a JSON object.');
   return value;
+}
+
+function boundedJSON(value) {
+  const pending = [[value, 0]];
+  let visited = 0;
+  while (pending.length) {
+    const [current, depth] = pending.pop();
+    if (depth > MAX_DEPTH) throw new Error('Import exceeds the JSON depth limit.');
+    if (++visited > MAX_NODES) throw new Error('Import exceeds the JSON node limit.');
+    if (current !== null && typeof current === 'object') {
+      const children = Object.values(current);
+      if (visited + pending.length + children.length > MAX_NODES) throw new Error('Import exceeds the JSON node limit.');
+      for (const child of children) pending.push([child, depth + 1]);
+    }
+  }
 }
 
 function record(value) {
@@ -46,6 +63,9 @@ export function parseRecords(text) {
     values = text.split(/\r?\n/).filter(line => line.trim()).map(line => JSON.parse(line));
   }
   if (!values.length || values.length > MAX_RECORDS) throw new Error('Import requires 1–1,000 records.');
+  // Validate the whole parsed tree without recursive calls before keeping it.
+  // This also bounds the native JSON serialization used by the Inspect action.
+  boundedJSON(values);
   return values.map(record);
 }
 

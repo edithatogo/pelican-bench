@@ -1,0 +1,22 @@
+{
+  "audit": {
+    "artifact_count": 248,
+    "findings": [],
+    "passed": true
+  },
+  "empirical_release_claim_permitted": false,
+  "evidence_level": "E2",
+  "independent_source_permission": false,
+  "input_hashes": {
+    "data/derived/castillo-2026-prompt-corpus.jsonl": "sha256:58827ed65540e4bb828d5d72525fd2b2cae9a605c606f9a9224cd46036610d33",
+    "data/derived/simon-archive-metadata-2026-12-15.jsonl": "sha256:69492be7c9640cb12872b6e4d9102e0073c886de25cad7ac1a16fe37a13eab4a",
+    "data/derived/simon-feed-metadata-2026-12-15.jsonl": "sha256:973b37ed127a7a511a3c0642c21e49f28ea7841ff3b26cd413679f1beb5e789f",
+    "data/fixtures/corpus.jsonl": "sha256:bf9f559ef4fe467044f12adb0052730fde79fa233cc5f381cc5b786ebc9090e5",
+    "data/fixtures/historical-observations.jsonl": "sha256:858683f52118db73da21eb4ca89edb80421c08463f6e81f9e419415090dc73b6",
+    "data/sources/rights-ledger.json": "sha256:db3e940c1939947315baabb406804fc1cb915ba14f270254ab3466127d1bf73f",
+    "data/sources/source-registry.json": "sha256:2270abde106c3a5962f04947eb38f1d67472354456fb5e3a41d93ffd0024f793"
+  },
+  "observed_at": "2026-12-15T03:47:05.396845+00:00",
+  "schema_version": "1.0.0",
+  "scope": "Technical decision-to-use audit only. The dated accepted rights packet binds its original five inputs, not this expanded metadata inventory. Licensed SVG candidates remain outside the accepted ledger."
+}

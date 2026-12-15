@@ -1,0 +1,55 @@
+{
+  "executed_checkout_commit": "eb12141b42f5378d35702b9ad4de0cc74518bfe3",
+  "executed_tree": "828e048bca4dddc9f87f773a18f8b8031ae31d7e",
+  "human_usability_or_independent_scientific_acceptance": false,
+  "initial_security_findings": [
+    "Bandit B310 on artifact downloader; explicit HTTPS-only redirect handling prepared under AMD009.",
+    "Five exact Presidio numeric nonidentifier spans; received shared registry review in repository-standards PR463."
+  ],
+  "pr_head_commit": "53efee37b0d33df01c1c3d449c1e0a56d392b67b",
+  "recorded_at": "2026-12-15T04:37:25.198158+00:00",
+  "remaining_receiving_gate": "Full required checks on the final PR revision and receiving main.",
+  "required_receiving_checks_complete": false,
+  "schema_version": "1.0.0",
+  "workflows": {
+    "ci": {
+      "artifact": {
+        "bytes": 449621,
+        "id": 16841737846,
+        "sha256": "bcba3b3c079f0eb0cd76715c1cc956724b9848448e28a78433494c5f5301faac"
+      },
+      "codecov_uploaded": true,
+      "combined_line_branch_coverage_percent": 92.13,
+      "conclusion": "success",
+      "harness_ok": true,
+      "jobs": [
+        "python (3.14)",
+        "installed-wheel",
+        "ontology-shacl",
+        "rust",
+        "renderer-bridge"
+      ],
+      "mutation_sentinels_killed": 9,
+      "mutation_sentinels_survived": 0,
+      "python_job_id": 152253900531,
+      "run_id": 49459846122,
+      "tests_passed": 1552,
+      "tests_skipped": 3,
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49459846122"
+    },
+    "quality": {
+      "conclusion": "success",
+      "run_id": 49459846257,
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49459846257"
+    },
+    "static_explorer_interactions": {
+      "command": "node web/scene-renderer/explorer-smoke.mjs",
+      "conclusion": "success",
+      "job_id": 152253899862,
+      "run_id": 49459846172,
+      "scope": "Locked Chromium loopback interaction checks; hosted HTTP delivery recorded separately.",
+      "step_conclusion": "success",
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49459846172/job/152253899862"
+    }
+  }
+}

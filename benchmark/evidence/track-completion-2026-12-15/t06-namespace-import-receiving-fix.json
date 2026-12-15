@@ -1,0 +1,24 @@
+{
+  "correction": "Import the same ParseError class through the existing defusedxml package export. No parser or exception behavior, allowlist, scanner baseline or exclusion changed.",
+  "failed_job_id": 152344825738,
+  "failed_run_id": 49487230394,
+  "failed_source_head": "5b2bfe53947f169c96c5dc82fa7726fadf5f0970",
+  "finding": "Bandit B405 flags importing the standard-library XML module, including its ParseError exception. Actual parsing already uses defusedxml.iterparse with DTD/entities/external access forbidden.",
+  "normative_source_or_score_changed": false,
+  "older_diagnostic_receipt_rewritten": false,
+  "recorded_at": "2026-12-15T07:25:48.797943+00:00",
+  "same_exception_identity_observed": true,
+  "schema_version": "pelicanbench.namespace-import-correction.v1",
+  "source_sha256": "sha256:2c3630fd4c9e73046adb14aebd249844d8eb180f3990bacdf5677401f2bea2ad",
+  "verification": {
+    "bandit_command": "bandit -q -r src scripts -x tests -b .bandit-baseline.json",
+    "bandit_exit_code": 0,
+    "bandit_log": "benchmark/evidence/track-completion-2026-12-15/t06-namespace-import-receiving-fix.txt",
+    "bandit_log_sha256": "sha256:99d0bb1151c85ce866c66dc9b387d7760f9f0a8de77bcf26e6ae515681615d31",
+    "bandit_version": "1.9.4",
+    "namespace_tests_passed": 17,
+    "preexisting_baseline_and_nosec_warning_messages_retained": true,
+    "ruff": "passed",
+    "ty": "passed"
+  }
+}

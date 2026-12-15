@@ -20,7 +20,7 @@
 
 ## P2 Validated
 
-**Phase state:** `partial`
+**Phase state:** `complete`
 **Evidence level:** `E2` fixture-verified publication hand-off
 
 - [x] Task: Build a deterministic rights-aware hand-off bundle with manifest and checksums.
@@ -28,10 +28,10 @@
 - [x] Task: Add front-matter-aware Substack and template-shaped arXiv/OSF inputs.
 - [x] Task: Add a placeholder-bearing Postiz distribution template with an approval-gated manual-write contract.
 - [x] Task: Reproduce the publication bundle byte-for-byte through the harness.
-- [ ] Task: Execute the hand-offs against installed external tools and retain their reports.
-- [ ] Task: Phase verification and validated checkpoint.
+- [x] Task: Execute the hand-offs against installed external tools and retain their reports. SourceRight, Authentext and hosted central-provider receipts are retained; scholarly publication remains open.
+- [x] Task: Phase verification and validated checkpoint at E2 publication-preparation scope. The actual external-tool receipts, hosted PDF audit and consolidated full harness are retained. Scientific review and publication remain open.
 
-**Current limitation:** The hand-off is validated locally, but external preflights and publications have not executed and results sections cannot be completed before prospective benchmark runs.
+**Current limitation:** External preparation tools and the actual hosted PDF audit have executed. Authorship, scientific/reference review and publication are still open; results sections cannot be completed before prospective benchmark runs.
 
 ## P3 Hardened
 
@@ -78,4 +78,23 @@ test and repository checks do not establish that publication decisions are compl
 
 - [x] Verify repository-standards #437 is merged; advance the provider pin to received main `18cb345a12664b9564e7c86f9b6e08ab31f8c234`, including later policy/tool updates. This supersedes the candidate-only reception requirement above.
 - [~] Integrate existing PR #197 with the approved review remediation and run current consumer checks.
-- [ ] Run the external preparation tools on the actual reviewed manuscript; retain the separate publication and scientific decisions.
+- [x] Run the external preparation tools on the actual reviewed manuscript; retain the separate publication and scientific decisions. Actual SourceRight, Authentext and hosted central-provider execution are retained in the later P2 checkpoint below.
+
+## T00–T20 completion and review — 15 December 2026
+
+- [x] Implement the bounded engineering changes described in `docs/tracks-t00-t20-review-2026-12-15.md`. Evidence: `scripts/prepare_publication_provider.py`, `.github/workflows/publication-preparation.yml`, `benchmark/evidence/completion-2026-12-15/t19-local-tool-execution.json`, `benchmark/evidence/completion-2026-12-15/t19-authentext-verification.json`, `benchmark/evidence/completion-2026-12-15/t19-sourceright-validation.json`, `benchmark/evidence/completion-2026-12-15/t19-sourceright-coverage.json`.
+- [~] Complete receiving validation and retain actual remote receipts in the consolidated review.
+
+Actual SourceRight validation and Authentext protected-literal checks ran; the pinned publication provider passed its hosted tests, pdfLaTeX build and qpdf/font audit. The observed runtime is TeX Live 2023/Debian. Reference verification coverage, empirical results, authorship/category/licence decisions and actual scholarly publication remain outstanding.
+
+- [x] Execute the received central provider on the actual manuscript: run `49459846361` passed eight provider tests, built the two-page PDF and passed qpdf/font audit. The archive was downloaded and its digest reverified. Submission was not performed.
+
+## E2 preparation checkpoint — 15 December 2026
+
+P2 closes for deterministic publication preparation and actual external-tool
+execution, with the current full harness retained in `followup-implementation-review.json`.
+The receiving workflow rechecks the final consumer source before merge. The older
+candidate-provider checklist above remains a dated history; the received provider
+and its actual hosted manuscript build supersede its missing-execution state.
+P3 and whole-track archival remain open for scientific/reference verification,
+authorship/category/licence decisions, empirical results and publication.

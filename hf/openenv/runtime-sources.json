@@ -1,0 +1,61 @@
+{
+  "official_sdk_api_source": "https://github.com/openenv/OpenEnv/tree/62dcba436b3b3bedcf8c9871abfc8d4b5603f1e4/src/openenv",
+  "packages": [
+    {
+      "bytes": 904446,
+      "download_url": "https://files.pythonhosted.org/packages/8f/06/b802d2dc893d97dd580479ac2473091602a722afe983a33e3bcddcf74c3a/openenv-1.0.0-py3-none-any.whl",
+      "filename": "openenv-1.0.0-py3-none-any.whl",
+      "package": "openenv",
+      "provenance_url": "https://pypi.org/integrity/openenv/1.0.0/openenv-1.0.0-py3-none-any.whl/provenance",
+      "pypi_reported_publisher": {
+        "environment": "pypi",
+        "kind": "GitHub",
+        "repository": "openenv/OpenEnv",
+        "workflow": "publish-pypi.yml"
+      },
+      "sha256": "sha256:a5075408c55416fcf2b4a1f6383fe9e3878c467c1ccd69051e712360f286156b",
+      "source_commit": "62dcba436b3b3bedcf8c9871abfc8d4b5603f1e4",
+      "verification": "Downloaded bytes matched PyPI digest and the attestation subject; publisher/source were read from the PyPI-provided provenance. No independent Sigstore chain verification is claimed.",
+      "version": "1.0.0"
+    },
+    {
+      "bytes": 131918,
+      "download_url": "https://files.pythonhosted.org/packages/2e/71/b097f6d91cd6e08ca8e1b902a8deaf4be5cfee701fdb5b2dec318d8adb91/meteorjson-3.13.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "filename": "meteorjson-3.13.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "package": "meteorjson",
+      "provenance_url": "https://pypi.org/integrity/meteorjson/3.13.0/meteorjson-3.13.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl/provenance",
+      "pypi_reported_publisher": {
+        "environment": "pypi",
+        "kind": "GitHub",
+        "repository": "trailofbits/meteorjson",
+        "workflow": "artifact.yaml"
+      },
+      "sha256": "sha256:c8e024b2f490f69eae8cdcf7c1c6132bf832f091ff749b63e401daa60ae3312a",
+      "source_commit": "bdfa9aea7d3fc5b83f776465f6f19f447631c641",
+      "verification": "Downloaded bytes matched PyPI digest and the attestation subject; publisher/source were read from the PyPI-provided provenance. No independent Sigstore chain verification is claimed.",
+      "version": "3.13.0"
+    },
+    {
+      "bytes": 3712,
+      "download_url": "https://files.pythonhosted.org/packages/7e/27/8a3aabac89abee7eac62dec376244d9433224db29dbe7dfe4b9ca708f4c8/meteorjson_orjson-0.1.0-py3-none-any.whl",
+      "filename": "meteorjson_orjson-0.1.0-py3-none-any.whl",
+      "package": "meteorjson-orjson",
+      "provenance_url": "https://pypi.org/integrity/meteorjson-orjson/0.1.0/meteorjson_orjson-0.1.0-py3-none-any.whl/provenance",
+      "pypi_reported_publisher": {
+        "environment": "pypi",
+        "kind": "GitHub",
+        "repository": "trailofbits/meteorjson",
+        "workflow": "publish-orjson-compat.yaml"
+      },
+      "sha256": "sha256:a6fb3a285d6a8388b5aaf9de3ff721acedcb3b195a98c9767f4ede9998e6db40",
+      "source_commit": "bdfa9aea7d3fc5b83f776465f6f19f447631c641",
+      "verification": "Downloaded bytes matched PyPI digest and the attestation subject; publisher/source were read from the PyPI-provided provenance. No independent Sigstore chain verification is claimed.",
+      "version": "0.1.0"
+    }
+  ],
+  "recorded_date": "2026-12-15",
+  "replacement_documentation": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+  "replacement_maintenance_end": "2027-05-31",
+  "replacement_package_documentation": "https://pypi.org/project/meteorjson/3.13.0/",
+  "schema_version": "openenv-runtime-sources-v1"
+}

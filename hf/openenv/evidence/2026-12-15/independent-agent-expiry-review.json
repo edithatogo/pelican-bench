@@ -1,0 +1,48 @@
+{
+  "checks": [
+    {
+      "check": "idle-expiry-and-empty-capacity-recovery",
+      "observed_after_seconds": 40.04578477100222,
+      "passed": true,
+      "response": {
+        "data": {
+          "code": "SESSION_ERROR",
+          "message": "Session expired or was closed; open a new connection"
+        },
+        "type": "error"
+      }
+    },
+    {
+      "check": "absolute-expiry-with-periodic-activity-and-empty-capacity-recovery",
+      "close_code": 1000,
+      "elapsed_seconds": 120.00750857499952,
+      "passed": true,
+      "successful_keepalive_state_responses": 11
+    }
+  ],
+  "elapsed_seconds": 123.54991665600028,
+  "empirical_claim": false,
+  "independent_human_acceptance": false,
+  "json_runtime": {
+    "compatibility_version": "0.1.0",
+    "key_cache_regression_passed": true,
+    "maintenance_end": "2027-05-31",
+    "meteorjson_version": "3.13.0",
+    "orjson_distribution_absent": true,
+    "orjson_import_is_meteorjson": true
+  },
+  "model_calls": 0,
+  "passed": true,
+  "provider_cost_usd": 0,
+  "public_deployment": false,
+  "schema_version": "openenv-independent-expiry-review-v1",
+  "server_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_files": {
+    "hf/openenv/pelican_canvas_env/__init__.py": "4f1252c4fe1d88adbb77d3fd91a39808155f853d516bdcdaf5737ce133de1d8a",
+    "hf/openenv/pelican_canvas_env/_json_runtime.py": "a2ae5e4c0d330dd727b496e428d0b036d110a2ab8cd75214b6012868dac45ae0",
+    "hf/openenv/pelican_canvas_env/client.py": "8d4d32d6cf24a194340c0c20b872f26ef4dac5f75c04f21aa97289c71d596723",
+    "hf/openenv/pelican_canvas_env/environment.py": "97c3a51c214d61339e2b7d813a32dcb91a6dcdfc87f5e794b0a9813c5401f47b",
+    "hf/openenv/pelican_canvas_env/models.py": "9e77fb2ca38166c6436bebdaa93a739ab6e69a859ab08a3e876aa60638df3706",
+    "hf/openenv/pelican_canvas_env/server.py": "a44a48ccb5939ab874842f8121424515b6bac4f23086056858b323bf29cfd823"
+  }
+}

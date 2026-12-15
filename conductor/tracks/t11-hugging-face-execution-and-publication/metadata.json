@@ -1,5 +1,5 @@
 {
-  "blocker": "Hub dataset/Space publication and first-party model execution are locally specified and fixture-verified, but remote repositories remain absent and the candidate Qwen adapters have not completed an SVG canary.",
+  "blocker": "Development dataset and repaired static explorer are published with immutable read-back. The official OpenEnv SDK transport and actual default-server Docker image passed hosted qualification, including retained receipts, isolation, expiry/recovery and an exact clean 107-package installed/audited closure. Live personal compute-Space deployment remains blocked by account entitlement; no hardware or billing upgrade was made. Production participant service/private-store qualification remains separate. Review the JSON replacement before its maintenance window ends on 31 May 2027.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "hf",
@@ -9,30 +9,48 @@
     "hf/runtime-profiles.json",
     "src/pelicanbench/pilot.py",
     "benchmark/integrations/ecosystem-registry.json",
-    "docs/hugging-face-architecture.md"
+    "docs/hugging-face-architecture.md",
+    "src/pelicanbench/hub_publication.py",
+    "tests/test_hub_publication.py",
+    "tests/integration/test_hub_publication_preflight.py",
+    "benchmark/evidence/track-completion-2026-12-15/hf-dataset-bae6bd8cbb1f87894e4e17860f5c8109c672fbb7-receipt.json",
+    "benchmark/evidence/track-completion-2026-12-15/hf-explorer-29ee79665330ca4c96755f9592d8213d7cd1d6ab-receipt.json",
+    "benchmark/evidence/track-completion-2026-12-15/hf-explorer-live-delivery.json",
+    "hf/openenv/evidence/2026-12-15/receipt.json",
+    ".github/workflows/openenv-transport.yml",
+    "hf/openenv/build_deployment.py",
+    "benchmark/evidence/track-completion-2026-12-15/hf-openenv-deployment-preflight.json",
+    "src/pelicanbench/optional_runtime.py",
+    "hf/openenv/evidence/2026-12-15/shared-guard-extraction.json",
+    "benchmark/evidence/track-completion-2026-12-15/hf-explorer-38870c9bbbc083b9d4fe5641b5e7ec88b603ba23-receipt.json",
+    "benchmark/evidence/track-completion-2026-12-15/hf-explorer-repaired-live-delivery.json",
+    "benchmark/evidence/track-completion-2026-12-15/t11-openenv-container-9d68ddf.json",
+    "benchmark/evidence/track-completion-2026-12-15/t11-openenv-hosted-9d68ddf-receipt.json",
+    "docs/requested-tracks-review-2026-12-15.md",
+    "benchmark/evidence/requested-track-review-2026-12-15/review.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
   "github": {
-    "parent_issue": null,
+    "parent_issue": 79,
     "phase_issues": {
-      "P0": null,
-      "P1": null,
-      "P2": null,
-      "P3": null
+      "P0": 73,
+      "P1": 74,
+      "P2": 77,
+      "P3": 78
     }
   },
   "phase_status": {
     "P0": "complete",
     "P1": "complete",
-    "P2": "complete",
+    "P2": "partial",
     "P3": "planned"
   },
   "score_compatibility": "none-until-normative-release",
   "slug": "t11-hugging-face-execution-and-publication",
-  "status": "validated",
+  "status": "prototype",
   "title": "Hugging Face execution and publication",
   "track_id": "T11",
   "type": "programme",
-  "updated_at": "2026-08-01T00:00:00Z"
+  "updated_at": "2026-12-15T09:06:47.674457+00:00"
 }

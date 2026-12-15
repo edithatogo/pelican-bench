@@ -1,0 +1,24 @@
+{
+  "bootstrap_parent_revision": "376e57635d31a07b3195189a7efe3d31a6a60ef3",
+  "bootstrap_template_removed": [
+    "style.css"
+  ],
+  "content_digest": "sha256:e5dc51d3efec9c658ac73ccdda6d67212de4d8b6444994abf2c402c7deb122a7",
+  "empirical_claim": false,
+  "evidence_level": "E2",
+  "files_verified": 5,
+  "paid_hardware": false,
+  "participant_collection": false,
+  "provisioning_transport": "authenticated Hugging Face connector",
+  "remote_revision": "29ee79665330ca4c96755f9592d8213d7cd1d6ab",
+  "repository": "edithatogo/pelican-bench-explorer",
+  "repository_url": "https://huggingface.co/spaces/edithatogo/pelican-bench-explorer",
+  "runtime_stage": "RUNNING",
+  "schema_version": "1.0.0",
+  "sdk": "static",
+  "source_commit": "53efee37b0d33df01c1c3d449c1e0a56d392b67b",
+  "surface": "explorer",
+  "verification": "immutable-commit-byte-readback",
+  "verified_at": "2026-12-15T04:09:00Z",
+  "visibility": "public"
+}

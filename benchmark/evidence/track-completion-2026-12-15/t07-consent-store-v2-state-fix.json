@@ -1,0 +1,293 @@
+{
+  "additional_findings": [
+    {
+      "attack": "Drop and restore the exact responses_withdrawal_only trigger while deleting the response row.",
+      "prior_result": "Unchanged event anchor still passed; export accepted an empty response set.",
+      "reviewer": "independent Ponytail agent, not a human participant or external steward"
+    },
+    {
+      "attack": "After session expiry, directly update last_seen and expires_at without the server key.",
+      "prior_result": "The expired bearer became usable again despite the unchanged event anchor.",
+      "reviewer": "independent Ponytail agent, not a human participant or external steward"
+    },
+    {
+      "observation": "An event-only audit anchor cannot distinguish legitimate session activity or rollback of mutable state when no event is appended.",
+      "reviewer": "independent Ponytail agent"
+    }
+  ],
+  "authenticated_tables": [
+    "configuration",
+    "participants",
+    "allocations",
+    "invitations",
+    "consents",
+    "sessions",
+    "withdrawal_capabilities",
+    "withdrawal_receipts",
+    "revoked_subjects",
+    "responses",
+    "events",
+    "sqlite_sequence"
+  ],
+  "collection_authorized": false,
+  "correction": [
+    "The state authenticator covers all application-owned configuration, authorization, response, withdrawal and event rows, plus the SQLite response sequence counter; only the authenticator itself is excluded.",
+    "Before every operation, an immediate transaction checks configuration/schema bindings, the authenticated event chain, each retained record/event commitment and ownership binding, and the complete-state HMAC.",
+    "After a valid operation, that same transaction verifies record/event bindings again and updates the keyed state checkpoint before commit. Failure or process exit rolls all changes back.",
+    "Audit anchors now include state_hmac_sha256 alongside event count/head, so a valid older database with the same event head cannot satisfy the current independently retained state anchor.",
+    "Initialization creates schema, configuration and initial state authenticator in one transaction. Storage revision 3 rejects the unreleased earlier stores rather than silently migrating them.",
+    "Legitimate withdrawal authenticates the reduced payload state while retaining only the documented private commitments and tombstones."
+  ],
+  "empirical_release_claim_permitted": false,
+  "evidence_level": "E2",
+  "focused_execution_passed": true,
+  "focused_tests": {
+    "additional_cases": [
+      "response deletion rejected at audit and export",
+      "direct session-expiry extension rejected",
+      "valid older database with unchanged event head rejected by current state anchor",
+      "consent acceptance-time edit rejected",
+      "assignment ownership edit rejected",
+      "withdrawal deadline edit rejected",
+      "revocation tombstone deletion rejected"
+    ],
+    "command": "PYTHONPATH=src python -m pytest tests/integration/test_human_collection_v2.py tests/integration/test_human_study_exchange.py tests/integration/test_human_study.py tests/unit/test_human_reference.py -o addopts= -q --tb=short --cov=pelicanbench.human_collection_v2 --cov-branch --cov-report=term-missing --cov-report=json:artifacts/human-collection-v2-state-coverage.json --cov-fail-under=0",
+    "coverage": {
+      "covered_branches": 132,
+      "covered_lines": 396,
+      "excluded_lines": 0,
+      "missing_branches": 24,
+      "missing_lines": 25,
+      "num_branches": 156,
+      "num_partial_branches": 24,
+      "num_statements": 421,
+      "percent_branches_covered": 84.61538461538461,
+      "percent_branches_covered_display": "84.62",
+      "percent_covered": 91.50779896013864,
+      "percent_covered_display": "91.51",
+      "percent_statements_covered": 94.06175771971496,
+      "percent_statements_covered_display": "94.06"
+    },
+    "earlier_crash_withdrawal_concurrency_disclosure_and_row_binding_cases": "passed",
+    "full_repository_gate_not_substituted": true,
+    "new_service_cases": 49,
+    "result": "135 passed in 2.38s"
+  },
+  "independent_fix_review": {
+    "independent_human_or_production_review": false,
+    "kind": "separate-agent-code-review",
+    "result": "16 targeted adversarial/concurrency/disclosure tests passed; 33 deselected; no remaining blocking finding in assigned scope",
+    "reviewer": "Ponytail review agent",
+    "source_sha256": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7",
+    "tests_sha256": "sha256:17719f521b2ebf93b765a653037ea37ddf46db27489584d9ecc5cb63db42f9c8"
+  },
+  "initial_implementation_commit": "0e0ab92607bedcc0ec56afbd131875fb091875ad",
+  "integrated_harness": "pending-parent-consolidated-run",
+  "limitations": [
+    "Capability possession does not prove human identity or consent comprehension.",
+    "Permitted free text remains potentially identifying; field validation is not deidentification.",
+    "Withdrawal erases local active payloads, not external exports, backups or physical snapshots.",
+    "Identity delivery, participant UI, HTTP/TLS/CSRF, private hosted storage and operational governance remain unqualified.",
+    "Synthetic responses are not participant observations or empirical calibration.",
+    "The process/filesystem owner and server-key custody remain trusted. The state checkpoint is integrity protection, not isolation from an administrator who controls the service and its keys.",
+    "A full valid database snapshot can still be replayed without detection unless the operator supplies an independently retained current audit anchor. An anchor mismatch can also reflect legitimate activity since that exact snapshot.",
+    "Complete-state verification is bounded by this local store profile; production capacity and operational recovery remain unqualified.",
+    "Private tombstones and keyed event/state commitments remain; backup, physical-media and exported-copy erasure require separate operations.",
+    "The consolidated repository harness remains pending in this component receipt. Independent agent code review is complete; no participant-facing production service, real consent or empirical calibration is claimed."
+  ],
+  "model_calls": 0,
+  "practice_ui_collects_data": false,
+  "preserved_prior_reports": [
+    {
+      "identical_to_prior_commit": true,
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-bandit.json",
+      "sha256": "sha256:d412dcd1f7eb56ac5166e821bcfd5a9eb1c8cc5b3fb62e9259f5ce35cee1db33"
+    },
+    {
+      "identical_to_prior_commit": true,
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-integrity-bandit.json",
+      "sha256": "sha256:53d8f0d2f6beba2acb1877628a173c5f321c6408e28643c3500f2f8c34db508a"
+    },
+    {
+      "identical_to_prior_commit": true,
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-integrity-fix.json",
+      "sha256": "sha256:f2ac962c7fb82587e7fb90aa3645018ebdb04dc93a11285970a1aedadd26f23c"
+    },
+    {
+      "identical_to_prior_commit": true,
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-integrity-red.txt",
+      "sha256": "sha256:edcbe4bd379766797f893373f7a4ce93e9ed3b1a9ff9887728e1bbf6f01f48f6"
+    },
+    {
+      "identical_to_prior_commit": true,
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-integrity-replay.json",
+      "sha256": "sha256:7e86b3771f11ded20cc30f1b9109055a9e449eb3fa02924604cbae481c3acf24"
+    },
+    {
+      "identical_to_prior_commit": true,
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-integrity-tests.txt",
+      "sha256": "sha256:a243fe5d58b553e6d573dab86b7b511854f0642607c5ce0b1eac3c92a740feb5"
+    },
+    {
+      "identical_to_prior_commit": true,
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-receipt.json",
+      "sha256": "sha256:78e962b456aa650fbf10c69969c628bffbf5c90e8b81bcf01223b57816adbfe2"
+    },
+    {
+      "identical_to_prior_commit": true,
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-replay.json",
+      "sha256": "sha256:a16e538fdc60f05b6b3fba88dbc1273a00f4ef1fd83271e8b7dc4315054c9eb0"
+    },
+    {
+      "identical_to_prior_commit": true,
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-tests.txt",
+      "sha256": "sha256:0010d263c72c53dda6d0640328932ee11aeabb97f1317fc98264e905131a8208"
+    }
+  ],
+  "preserved_source_revisions": [
+    {
+      "apply_after": "c8003b8a199f41b10e239e22c3267154b2e41ebc",
+      "local_source_commit": "0e0ab92607bedcc0ec56afbd131875fb091875ad",
+      "patch_sha256": "sha256:8d56b94db7f853800123df757f510d8a64e3678fbaead237775bd813b8811679",
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-initial.patch.json",
+      "scope": "exact module/script/tests/documentation patch; local implementation commit IDs are not asserted to be remote GitHub commits",
+      "sha256": "sha256:1bfe7fa1068966a2c9b5266bed5508c8ae6554cd0c9eb81c982de9e6972c8601"
+    },
+    {
+      "apply_after": "0e0ab92607bedcc0ec56afbd131875fb091875ad",
+      "local_source_commit": "8ad9ecbc0cbaff4c1b956fa996c164b25055cee9",
+      "patch_sha256": "sha256:6b2deb3e5fc36e2016d3dc712c9f4e8c12986a96bc107e764a84056a5dd96a3f",
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-row-binding.patch.json",
+      "scope": "exact module/script/tests/documentation patch; local implementation commit IDs are not asserted to be remote GitHub commits",
+      "sha256": "sha256:648bdbc35b4794f9e158950d60c4e211918d45c06af9c0245808ef9133d8b88a"
+    }
+  ],
+  "prior_row_binding_commit": "8ad9ecbc0cbaff4c1b956fa996c164b25055cee9",
+  "production_qualified": false,
+  "protocol_verification": {
+    "checked_files": 61,
+    "errors": [],
+    "lock_refreshed": false,
+    "lock_sha256": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+    "mismatched_files": [],
+    "missing_files": [],
+    "protocol_revision": "PB-PROTOCOL-2026.08-r10",
+    "valid": true
+  },
+  "public_deployment_performed": false,
+  "real_participants": 0,
+  "recorded_on": "2026-12-15",
+  "red_execution": {
+    "cases": [
+      "response deletion at audit",
+      "response deletion at export",
+      "expired bearer revival",
+      "state identity absent from audit anchor"
+    ],
+    "implementation_commit": "8ad9ecbc0cbaff4c1b956fa996c164b25055cee9",
+    "result": "4 failed, 41 deselected in 0.21s"
+  },
+  "retained_reports": [
+    {
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-state-replay.json",
+      "sha256": "sha256:7eedb27c48e2d99c539fb8be2e554345c297751fa0a4447385fe7ec125157f4c"
+    },
+    {
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-state-tests.txt",
+      "sha256": "sha256:96c3ca7c72e448cb6c3bf18748cac07453e5ba0fd83b1a88e8e059d2d8d24bb5"
+    },
+    {
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-state-red.txt",
+      "sha256": "sha256:ddb8038ecdf5d3d6abe006f5396d0872d72dee581edd7e57528d138db71c0d3a"
+    },
+    {
+      "path": "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-state-bandit.json",
+      "sha256": "sha256:e52f05aa8422506fdaf92c75a19612d7e1fa576cb25c63d06a96e537b7ed05d0"
+    }
+  ],
+  "schema_version": "pelicanbench.human-collection-state-correction.v2",
+  "scope": "synthetic-local-complete-state-authentication-correction",
+  "source_files": [
+    {
+      "path": "src/pelicanbench/human_collection_v2.py",
+      "sha256": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7"
+    },
+    {
+      "path": "scripts/qualify_human_collection_v2.py",
+      "sha256": "sha256:dd9b5aac975fcef7336214f8f71c943130f0e5f61d9927ec1254093f85600491"
+    },
+    {
+      "path": "tests/integration/test_human_collection_v2.py",
+      "sha256": "sha256:17719f521b2ebf93b765a653037ea37ddf46db27489584d9ecc5cb63db42f9c8"
+    },
+    {
+      "path": "docs/human-collection-service-v2.md",
+      "sha256": "sha256:2c21db74b84267356e524f015ac9ef0da9d8d4e4dcc798c7005bdd255a05ecf1"
+    },
+    {
+      "path": "src/pelicanbench/human_study.py",
+      "sha256": "sha256:5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9"
+    },
+    {
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "sha256": "sha256:bbf38bd6eae2e500bdabce990a450c435c15c579188119e37883199faf01991c"
+    }
+  ],
+  "static_checks": {
+    "bandit": {
+      "errors": 0,
+      "findings": 0,
+      "nosec": 0,
+      "retained_serialization": "One final LF added to newly retained Bandit JSON; parsed findings/metadata unchanged.",
+      "skipped_tests": 0,
+      "version": "1.9.4"
+    },
+    "basedpyright": "0 errors, 0 warnings, 0 notes",
+    "repository_static_audit": {
+      "errors": 0,
+      "new_source_findings": 0,
+      "warnings": 71
+    },
+    "ruff": "passed",
+    "ruff_format": "3 files already formatted",
+    "ty": "All checks passed!"
+  },
+  "storage_revision": 3,
+  "synthetic_replay": {
+    "after": 11,
+    "audit_after": {
+      "events": 27,
+      "head_hash": "398869d0644d5b79af98108050def56d0874b61b5383076d9f9ff7cd9da972d9",
+      "schema_version": "pelicanbench.human-collection-service.v2",
+      "state_hmac_sha256": "8cd282c6597159f2b4b24fb46797162101d2228407512cceac790618db9ba2b6"
+    },
+    "audit_before": {
+      "events": 26,
+      "head_hash": "32157fb8a763f570d4e9d04e44c68719f93d30c20f8ed2e87efee44307245d72",
+      "schema_version": "pelicanbench.human-collection-service.v2",
+      "state_hmac_sha256": "be9015d152a8bdb7434f065b8c9db40c872747b1cb0e2ea0fcb0dc4aa15e45ba"
+    },
+    "before": 22,
+    "checks": [
+      "invitation-is-not-a-session",
+      "exact-document-consent-transaction",
+      "server-side-staged-views",
+      "canonical-return-validator-complete",
+      "durable-restart",
+      "absolute-session-expiry",
+      "independent-withdrawal-capability",
+      "owner-scoped-payload-erasure",
+      "idempotent-withdrawal",
+      "authenticated-audit-chain"
+    ],
+    "command": "PYTHONPATH=src python scripts/qualify_human_collection_v2.py --output artifacts/human-collection-v2-state-qualified",
+    "erased": 11,
+    "passed": true,
+    "runtime": {
+      "python": "3.14.11",
+      "sqlite": "3.55.0"
+    }
+  },
+  "work_package": "T07-P2-W04",
+  "work_package_status": "partial"
+}

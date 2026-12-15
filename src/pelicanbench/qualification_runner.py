@@ -18,6 +18,7 @@ from .io import content_hash, file_hash, read_json, read_jsonl, write_json
 from .judge_firewall import JudgeFirewallPolicy
 from .models import BenchmarkTask, RunManifest, ScoreCard, TrialRecord
 from .qualification import ModelQualificationOutcome, evaluate_model_qualification
+from .response_retention import ResponseRetentionPolicy, verify_response_retention
 from .runner import run_benchmark
 
 
@@ -200,6 +201,14 @@ def _retained_outcome(
 ) -> ModelQualificationOutcome:
     """Derive qualification from a verified retained run, not a receipt's flags."""
     manifest = RunManifest.model_validate(read_json(run_path / "run-manifest.json"))
+    retention_value = identity.get("response_retention")
+    response_retention = None
+    if retention_value is not None:
+        response_retention = ResponseRetentionPolicy(max_bytes=retention_value["max_bytes"])
+        if response_retention.as_dict() != retention_value:
+            raise ValueError("qualification response retention policy is malformed")
+    if manifest.configuration.get("response_retention") != retention_value:
+        raise ValueError("qualification response retention policy differs from its identity")
     for name in (
         "model_id",
         "model_revision",
@@ -210,6 +219,12 @@ def _retained_outcome(
         if getattr(manifest, name) != identity[name]:
             raise ValueError("qualification run identity does not match its execution")
     for artifact in manifest.artifacts:
+        if (
+            response_retention is not None
+            and artifact.path.startswith("responses/")
+            and artifact.bytes > response_retention.max_bytes
+        ):
+            raise ValueError("qualification response artifact exceeds its retention bound")
         _verified_file(run_path, artifact.model_dump())
     required = {"results.jsonl", "trials.jsonl", "failures.jsonl", "scorer-manifest.json"}
     if not required.issubset({artifact.path for artifact in manifest.artifacts}):
@@ -224,6 +239,8 @@ def _retained_outcome(
         or manifest.trial_ids != (trial.trial_id,)
     ):
         raise ValueError("qualification trial does not match its cell")
+    if response_retention is not None:
+        verify_response_retention(run_path, trial, response_retention, manifest.artifacts)
     score_value = records[0]["scorecard"]
     score = None if score_value is None else ScoreCard.model_validate(score_value)
     success = trial.status == "success"
@@ -261,9 +278,12 @@ def _qualification_inputs(
     adapter_configuration_hash: str,
     judge_policy: JudgeFirewallPolicy | None,
     evidence_context: Literal["operational-canary", "synthetic-fixture"],
+    response_retention: ResponseRetentionPolicy | None = None,
 ) -> tuple[dict[str, Any], dict[str, BenchmarkTask], dict[str, Any]]:
     if evidence_context not in {"operational-canary", "synthetic-fixture"}:
         raise ValueError("unsupported qualification evidence context")
+    if response_retention is not None and type(response_retention) is not ResponseRetentionPolicy:
+        raise ValueError("qualification requires a validated response retention policy")
     if not re.fullmatch(r"sha256:[0-9a-f]{64}", adapter_configuration_hash):
         raise ValueError("adapter_configuration_hash must be a prefixed SHA-256 digest")
     for field, value in (
@@ -297,6 +317,7 @@ def _qualification_inputs(
         "benchmark_commit": benchmark_commit,
         "environment_digest": environment_digest,
         "judge_policy_hash": (judge_policy or JudgeFirewallPolicy()).policy_hash,
+        **({"response_retention": response_retention.as_dict()} if response_retention else {}),
     }
     return selected, task_map, identity
 
@@ -332,6 +353,7 @@ def run_model_qualification(
     adapter_configuration_hash: str,
     judge_policy: JudgeFirewallPolicy | None = None,
     evidence_context: Literal["operational-canary", "synthetic-fixture"] = "operational-canary",
+    response_retention: ResponseRetentionPolicy | None = None,
 ) -> dict[str, Any]:
     """Execute real adapter canaries after the caller explicitly authorizes execution.
 
@@ -339,6 +361,8 @@ def run_model_qualification(
     Completed receipts resume only against identical inputs and intact artifacts.
     A partial run without a receipt is preserved and requires explicit recovery.
     """
+    if response_retention is not None and adapter.response_retention != response_retention:
+        raise ValueError("qualification response retention must match the adapter policy")
     selected, task_map, identity = _qualification_inputs(
         plan,
         tasks,
@@ -350,6 +374,7 @@ def run_model_qualification(
         adapter_configuration_hash=adapter_configuration_hash,
         judge_policy=judge_policy,
         evidence_context=evidence_context,
+        response_retention=response_retention,
     )
     root = Path(output)
     identity_hash = _prepare_identity(root, identity)
@@ -379,6 +404,7 @@ def run_model_qualification(
                 environment_digest=environment_digest,
                 judge_policy=judge_policy,
                 continue_on_error=True,
+                response_retention=response_retention,
             )
             outcome = _retained_outcome(run_path, cell=cell, identity=identity)
             manifest_path = run_path / "run-manifest.json"
@@ -412,6 +438,7 @@ def verify_retained_model_qualification(
     judge_policy: JudgeFirewallPolicy | None = None,
     expected_executed_cells: int | None = None,
     expected_resumed_cells: int | None = None,
+    response_retention: ResponseRetentionPolicy | None = None,
 ) -> dict[str, Any]:
     """Verify nine retained operational cells without execution or filesystem writes.
 
@@ -431,6 +458,7 @@ def verify_retained_model_qualification(
         adapter_configuration_hash=adapter_configuration_hash,
         judge_policy=judge_policy,
         evidence_context="operational-canary",
+        response_retention=response_retention,
     )
     if len(selected["cells"]) != 9:
         raise ValueError("retained qualification must contain exactly nine cells")

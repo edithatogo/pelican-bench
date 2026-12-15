@@ -1,0 +1,42 @@
+{
+  "application_url": "https://edithatogo-pelican-bench-explorer.static.hf.space/index.html",
+  "assets": [
+    {
+      "bytes": 3727,
+      "exact_source_bytes": false,
+      "http_status": 200,
+      "path": "index.html",
+      "response_url": "https://edithatogo-pelican-bench-explorer.static.hf.space/index.html",
+      "sha256": "1ad586d185c33f866e00be70f3518c4ddbe6c1292b8462a3b02ac052efff8bce",
+      "source_sha256": "d713f0f8623a44bb88d80985f36cbfc2d0628042769b715542a3f1486360a4b1"
+    },
+    {
+      "bytes": 5764,
+      "exact_source_bytes": true,
+      "http_status": 200,
+      "path": "explorer.mjs",
+      "response_url": "https://edithatogo-pelican-bench-explorer.static.hf.space/explorer.mjs",
+      "sha256": "7e1af076c59525e36189a7c2d4668e9365cfc5b4198f9733445e8ea2d3804b99",
+      "source_sha256": "7e1af076c59525e36189a7c2d4668e9365cfc5b4198f9733445e8ea2d3804b99"
+    },
+    {
+      "bytes": 2098,
+      "exact_source_bytes": true,
+      "http_status": 200,
+      "path": "styles.css",
+      "response_url": "https://edithatogo-pelican-bench-explorer.static.hf.space/styles.css",
+      "sha256": "862112de97ef0ab330a15481e6e1ed18e0530ce0e8c0691fb9cefb7ff7f1b92e",
+      "source_sha256": "862112de97ef0ab330a15481e6e1ed18e0530ce0e8c0691fb9cefb7ff7f1b92e"
+    }
+  ],
+  "html_note": "Hugging Face injects its platform bootstrap and social metadata into served HTML. Immutable repository read-back matches all five published source files; hosted JavaScript and CSS match source bytes exactly. No full served-HTML byte identity is claimed.",
+  "hub_commit": "29ee79665330ca4c96755f9592d8213d7cd1d6ab",
+  "human_usability_evidence": false,
+  "participant_service": false,
+  "recorded_at": "2026-12-15T04:27:29.466991+00:00",
+  "schema_version": "1.0.0",
+  "sdk": "static",
+  "source_commit": "53efee37b0d33df01c1c3d449c1e0a56d392b67b",
+  "space_url": "https://huggingface.co/spaces/edithatogo/pelican-bench-explorer",
+  "stage": "RUNNING"
+}

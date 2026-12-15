@@ -42,3 +42,28 @@ receipt, aggregate QA receipt and top-level `SHA256SUMS`. Local packaging does n
 that GitHub, Hugging Face, OSF, Substack or arXiv received the release.
 
 Sealed task bytes remain outside public artifacts until retirement. A release workflow or attestation file is only implementation evidence. It becomes operational evidence after the workflow has run successfully against the published commit and tag.
+
+## Immutable GitHub publication
+
+The tagged release workflow publishes through `scripts/publish_github_release.py`.
+Its default is a read-only preview; the release workflow explicitly enables writes.
+Before writing, the publisher validates the full local asset inventory, rejects
+duplicate basenames (including case-only collisions), and compares any existing
+remote assets by byte length and SHA-256. An existing different asset stops the
+operation. An identical asset is reused, and only missing assets are uploaded.
+Uploads never use `--clobber`. A concurrent upload of the same name therefore
+fails instead of replacing bytes. Creating a release requires the Git tag to
+exist, and the publisher verifies every intended asset again after publication.
+Failures retain a receipt without claiming verified publication.
+
+Release asset selection includes only top-level files from `dist` and
+`dist/complete-release`; nested evidence files retain their paths inside the
+deterministic `pelican-bench-<version>-complete-release.zip`. This archive includes
+the complete package's `SHA256SUMS`, whose file inventory and digests are checked
+before archiving, so nested evidence and publication bundles can be verified
+after extraction. Nested checksum manifests are themselves covered by the outer
+manifest, and archive version prefixes must be safe single path components.
+`PYTHON_DISTRIBUTION_SHA256SUMS` covers the
+top-level distributions, manifests and complete archive, excluding its own bytes.
+These local packaging and publisher tests establish E2 implementation evidence.
+They do not establish that a release was published or independently reproduced.

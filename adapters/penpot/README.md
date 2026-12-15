@@ -38,6 +38,18 @@ may leave partial work; keep its error and inspect the document rather than sile
 retrying creation. History blocks group edits for the application's undo UI; they do not
 claim to provide a programmatic undo or rollback API.
 
+Inspection also checks the supported checkpoint version and condition, a unique
+inventory of at most 1,024 shapes, the named attempt board and bicycle frame, and
+board ancestry before export or mutation. It permits intermediate groups and rejects
+cycles or ancestry exceeding 64 visited shapes. These checks establish containment
+and reference consistency; they do not authenticate a checkpoint or qualify Penpot.
+The mock boundary suite is `tests/contract/penpot_reference_contract.mjs`.
+
+The [disposable native qualification](qualification/README.md) now supplies a pinned
+GitHub Actions implementation of this sequence using Penpot 2.20.0's official integrated
+MCP/plugin. It retains separate actual application evidence if run successfully. Its
+non-live boundary tests and configured workflow do not qualify Penpot on their own.
+
 ## Qualification sequence and retained evidence
 
 1. Pin the Penpot release or container digest, official MCP revision, plugin/API version,

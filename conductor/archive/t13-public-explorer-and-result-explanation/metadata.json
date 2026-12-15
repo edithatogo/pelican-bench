@@ -1,0 +1,47 @@
+{
+  "blocker": "Archived bounded E2 static-inspector engineering scope after full harness verification and immutable publication/read-back of the reviewed depth/node repair. Human usability, prospective richer comparison/voting services and sustained E5 operation are not established by this closeout. Protected PR checks remain receiving gates.",
+  "created_at": "2026-08-01T00:00:00Z",
+  "evidence": [
+    "hf/space/index.html",
+    "hf/space/explorer.mjs",
+    "src/pelicanbench/explorer.py",
+    "tests/contract/test_static_explorer.py",
+    "web/scene-renderer/explorer-smoke.mjs",
+    "web/pelican-canvas",
+    "src/pelicanbench/hub_publication.py",
+    "benchmark/evidence/track-completion-2026-12-15/hf-explorer-29ee79665330ca4c96755f9592d8213d7cd1d6ab-receipt.json",
+    "benchmark/evidence/track-completion-2026-12-15/hf-explorer-live-delivery.json",
+    "benchmark/evidence/track-completion-2026-12-15/initial-hosted-engineering-receipt.json",
+    "docs/static-explorer-operations.md",
+    "tests/contract/static_explorer_contract.mjs",
+    "benchmark/evidence/track-completion-2026-12-15/t13-static-operations.json",
+    "benchmark/evidence/track-completion-2026-12-15/followup-implementation-review.json",
+    "benchmark/evidence/track-completion-2026-12-15/hf-explorer-38870c9bbbc083b9d4fe5641b5e7ec88b603ba23-receipt.json",
+    "benchmark/evidence/track-completion-2026-12-15/hf-explorer-repaired-live-delivery.json",
+    "benchmark/evidence/track-completion-2026-12-15/t13-scoped-closeout.json"
+  ],
+  "evidence_definition": "fixture-verified",
+  "evidence_level": "E2",
+  "github": {
+    "parent_issue": 92,
+    "phase_issues": {
+      "P0": 88,
+      "P1": 89,
+      "P2": 90,
+      "P3": 91
+    }
+  },
+  "phase_status": {
+    "P0": "complete",
+    "P1": "complete",
+    "P2": "complete",
+    "P3": "complete"
+  },
+  "score_compatibility": "none-until-normative-release",
+  "slug": "t13-public-explorer-and-result-explanation",
+  "status": "validated",
+  "title": "Public explorer and result explanation",
+  "track_id": "T13",
+  "type": "programme",
+  "updated_at": "2026-12-15T05:58:09.943291+00:00"
+}

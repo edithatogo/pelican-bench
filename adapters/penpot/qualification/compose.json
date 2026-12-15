@@ -1,0 +1,300 @@
+{
+  "services": {
+    "penpot-frontend": {
+      "platform": "linux/amd64",
+      "restart": "no",
+      "init": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pids_limit": 256,
+      "networks": [
+        "qualification"
+      ],
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "2m",
+          "max-file": "1"
+        }
+      },
+      "image": "penpotapp/frontend@sha256:5b4669098f62e3d4dffc1fb692322bb3a2e9ba2c9c8f314ae093e45841e2306e",
+      "mem_limit": "512m",
+      "cpus": 1,
+      "ports": [
+        "127.0.0.1:9001:8080"
+      ],
+      "volumes": [
+        "assets:/opt/data/assets:ro"
+      ],
+      "depends_on": [
+        "penpot-backend",
+        "penpot-mcp",
+        "penpot-exporter"
+      ],
+      "environment": {
+        "PENPOT_FLAGS": "enable-air-gapped-conf enable-demo-users enable-mcp enable-login-with-password enable-export-file-v3 disable-registration disable-email-verification disable-secure-session-cookies disable-onboarding disable-admin-console disable-telemetry disable-smtp disable-prepl-server disable-error-reporting disable-webhooks disable-google-fonts-provider disable-dashboard-templates-section",
+        "PENPOT_PUBLIC_URI": "http://127.0.0.1:9001",
+        "PENPOT_HTTP_SERVER_MAX_BODY_SIZE": "16777216",
+        "PENPOT_HTTP_SERVER_WORKER_PROCESSES": "1",
+        "PENPOT_HTTP_SERVER_WORKER_CONNECTIONS": "512",
+        "PENPOT_DISABLE_IPV6_LISTEN": "true"
+      }
+    },
+    "penpot-backend": {
+      "platform": "linux/amd64",
+      "restart": "no",
+      "init": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pids_limit": 256,
+      "networks": [
+        "qualification"
+      ],
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "2m",
+          "max-file": "1"
+        }
+      },
+      "image": "penpotapp/backend@sha256:0a851b670861bc58386c352bfa3b951af3b55842510951cb44a2c8019f7e5291",
+      "mem_limit": "2g",
+      "cpus": 2,
+      "volumes": [
+        "assets:/opt/data/assets"
+      ],
+      "depends_on": {
+        "penpot-postgres": {
+          "condition": "service_healthy"
+        },
+        "penpot-valkey": {
+          "condition": "service_healthy"
+        }
+      },
+      "environment": {
+        "PENPOT_FLAGS": "enable-demo-users enable-mcp enable-login-with-password enable-export-file-v3 disable-registration disable-email-verification disable-secure-session-cookies disable-onboarding disable-admin-console disable-telemetry disable-smtp disable-prepl-server disable-error-reporting disable-webhooks disable-google-fonts-provider disable-dashboard-templates-section",
+        "PENPOT_PUBLIC_URI": "http://127.0.0.1:9001",
+        "PENPOT_SECRET_KEY": "${PENPOT_QUALIFICATION_SECRET:?disposable secret required}",
+        "PENPOT_DATABASE_URI": "postgresql://penpot-postgres/penpot",
+        "PENPOT_DATABASE_USERNAME": "penpot",
+        "PENPOT_DATABASE_PASSWORD": "${PENPOT_QUALIFICATION_DB_PASSWORD:?disposable password required}",
+        "PENPOT_REDIS_URI": "redis://penpot-valkey/0",
+        "PENPOT_OBJECTS_STORAGE_BACKEND": "fs",
+        "PENPOT_OBJECTS_STORAGE_FS_DIRECTORY": "/opt/data/assets",
+        "PENPOT_TELEMETRY_ENABLED": "false",
+        "JAVA_TOOL_OPTIONS": "-Xms256m -Xmx1280m -XX:ActiveProcessorCount=2"
+      }
+    },
+    "penpot-mcp": {
+      "platform": "linux/amd64",
+      "restart": "no",
+      "init": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pids_limit": 256,
+      "networks": [
+        "qualification"
+      ],
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "2m",
+          "max-file": "1"
+        }
+      },
+      "image": "penpotapp/mcp@sha256:b47fb79fb8db9c2a15a4be6325a758f9d0c0ea6683967c73229266ba37b75f55",
+      "mem_limit": "512m",
+      "cpus": 1,
+      "environment": {
+        "PENPOT_MCP_REMOTE_MODE": "true",
+        "PENPOT_MCP_DEVENV": "false",
+        "PENPOT_MCP_REPL_ENABLE": "false",
+        "PENPOT_MCP_ALLOWED_HOSTS": "127.0.0.1,localhost,penpot-mcp",
+        "PENPOT_MCP_TOOL_TIMEOUT_S": "120",
+        "PENPOT_MCP_MAX_BODY_SIZE": "1mb",
+        "PENPOT_MCP_EXPORT_SHAPE_MAX_PARALLEL_REQUESTS": "1",
+        "PENPOT_MCP_LOG_LEVEL": "warn"
+      }
+    },
+    "penpot-exporter": {
+      "platform": "linux/amd64",
+      "restart": "no",
+      "init": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pids_limit": 256,
+      "networks": [
+        "qualification"
+      ],
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "2m",
+          "max-file": "1"
+        }
+      },
+      "image": "penpotapp/exporter@sha256:0f9594701fbdf085a1c143baf3660ff0c17db864201b4c2a7657651a29a5fe75",
+      "mem_limit": "1g",
+      "cpus": 1,
+      "shm_size": "128m",
+      "depends_on": {
+        "penpot-valkey": {
+          "condition": "service_healthy"
+        }
+      },
+      "environment": {
+        "PENPOT_FLAGS": "enable-demo-users enable-mcp enable-login-with-password enable-export-file-v3 disable-registration disable-email-verification disable-secure-session-cookies disable-onboarding disable-admin-console disable-telemetry disable-smtp disable-prepl-server disable-error-reporting disable-webhooks disable-google-fonts-provider disable-dashboard-templates-section",
+        "PENPOT_PUBLIC_URI": "http://127.0.0.1:9001",
+        "PENPOT_INTERNAL_URI": "http://penpot-frontend:8080",
+        "PENPOT_SECRET_KEY": "${PENPOT_QUALIFICATION_SECRET:?disposable secret required}",
+        "PENPOT_REDIS_URI": "redis://penpot-valkey/0",
+        "PENPOT_EXPORTER_MAX_CONCURRENT_JOBS": "1",
+        "PENPOT_EXPORTER_MAX_JOBS_PER_PROFILE": "1",
+        "PENPOT_WASM_WORKER_POOL_MIN": "1",
+        "PENPOT_WASM_WORKER_POOL_MAX": "1"
+      }
+    },
+    "penpot-postgres": {
+      "platform": "linux/amd64",
+      "restart": "no",
+      "init": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pids_limit": 256,
+      "networks": [
+        "qualification"
+      ],
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "2m",
+          "max-file": "1"
+        }
+      },
+      "image": "postgres@sha256:868b5ee219026c0f34c99d696d4494ccb3705cf1a18bed1e0b9de64d9c011ccd",
+      "mem_limit": "512m",
+      "cpus": 1,
+      "cap_add": [
+        "CHOWN",
+        "DAC_OVERRIDE",
+        "FOWNER",
+        "SETGID",
+        "SETUID"
+      ],
+      "volumes": [
+        "database:/var/lib/postgresql/data"
+      ],
+      "environment": {
+        "POSTGRES_INITDB_ARGS": "--data-checksums",
+        "POSTGRES_DB": "penpot",
+        "POSTGRES_USER": "penpot",
+        "POSTGRES_PASSWORD": "${PENPOT_QUALIFICATION_DB_PASSWORD:?disposable password required}"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "pg_isready",
+          "-U",
+          "penpot"
+        ],
+        "interval": "2s",
+        "timeout": "3s",
+        "retries": 60
+      }
+    },
+    "penpot-valkey": {
+      "platform": "linux/amd64",
+      "restart": "no",
+      "init": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pids_limit": 256,
+      "networks": [
+        "qualification"
+      ],
+      "logging": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "2m",
+          "max-file": "1"
+        }
+      },
+      "image": "valkey/valkey@sha256:d7fbb828d41b0d6859be1f33d53f65b5f7c3f07a4052e6b83b3b3664d2f147cd",
+      "mem_limit": "192m",
+      "cpus": 0.5,
+      "cap_add": [
+        "CHOWN",
+        "DAC_OVERRIDE",
+        "FOWNER",
+        "SETGID",
+        "SETUID"
+      ],
+      "command": [
+        "valkey-server",
+        "--maxmemory",
+        "128mb",
+        "--maxmemory-policy",
+        "volatile-lfu",
+        "--save",
+        "",
+        "--appendonly",
+        "no"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "valkey-cli",
+          "ping"
+        ],
+        "interval": "2s",
+        "timeout": "3s",
+        "retries": 60
+      }
+    }
+  },
+  "networks": {
+    "qualification": {
+      "internal": true
+    }
+  },
+  "volumes": {
+    "assets": {
+      "driver_opts": {
+        "type": "tmpfs",
+        "device": "tmpfs",
+        "o": "size=256m,mode=0777,nosuid,nodev,noexec"
+      }
+    },
+    "database": {
+      "driver_opts": {
+        "type": "tmpfs",
+        "device": "tmpfs",
+        "o": "size=512m,mode=0700,nosuid,nodev,noexec"
+      }
+    }
+  }
+}

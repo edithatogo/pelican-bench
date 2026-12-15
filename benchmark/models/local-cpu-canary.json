@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "supplementary-local-cpu-technical-canary",
+  "model": {
+    "model_id": "Qwen/Qwen3-4B-GGUF:Q4_K_M",
+    "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b:Qwen3-4B-Q4_K_M.gguf:7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+    "tracks": ["heritage-svg", "dynamic-svg"],
+    "access_type": "local-gguf",
+    "license_status": "open",
+    "remote_code_required": false,
+    "minimum_output_tokens": 2048,
+    "status": "candidate",
+    "notes": "Official Qwen GGUF, Q4_K_M quantization. A supplementary technical canary; not a Hermes adapter, frozen prospective-panel member or empirically calibrated model.",
+    "first_party": false,
+    "base_model": "Qwen/Qwen3-4B",
+    "runtime_profile": "qwen3-4b-gguf-q4-cpu-no-think-v1",
+    "inference_provider_status": "local-only",
+    "provenance_sources": [
+      "https://huggingface.co/Qwen/Qwen3-4B-GGUF/tree/bc640142c66e1fdd12af0bd68f40445458f3869b",
+      "https://github.com/ggml-org/llama.cpp/releases/tag/b13304"
+    ],
+    "evaluation_role": "candidate"
+  },
+  "artifacts": {
+    "weights": {
+      "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/Qwen3-4B-Q4_K_M.gguf",
+      "filename": "Qwen3-4B-Q4_K_M.gguf",
+      "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+      "bytes": 2497280256
+    },
+    "runtime": {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13304/llama-b13304-bin-ubuntu-x64.tar.gz",
+      "filename": "llama-b13304-bin-ubuntu-x64.tar.gz",
+      "sha256": "d7de277f65d7238fd8751d9e784e20a87e6db1b2c89204f0d042378ad310c805",
+      "bytes": 24341592
+    },
+    "model_license": {
+      "url": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/bc640142c66e1fdd12af0bd68f40445458f3869b/LICENSE",
+      "filename": "Qwen-Apache-2.0.txt",
+      "sha256": "5de36594c10839788a8c589443a8ef9d8b8d17c65a1b5807206ae037fc36c6bd",
+      "bytes": 11544
+    },
+    "runtime_license": {
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/2dbf557c41a1969a54e1118c9db61c1617ad84b1/LICENSE",
+      "filename": "llama-cpp-MIT.txt",
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+      "bytes": 1078
+    }
+  },
+  "runtime_source_commit": "2dbf557c41a1969a54e1118c9db61c1617ad84b1",
+  "authorization": {
+    "basis": "Repository owner instructed use of GitHub Actions and completion of the remaining tracks in this conversation on 15 December 2026.",
+    "recorded_by": "implementation-agent",
+    "purpose": "one fixed nine-task supplementary SVG canary per workflow run",
+    "maximum_requests": 9,
+    "maximum_generated_tokens": 18432,
+    "maximum_provider_cost_usd": 0,
+    "provider_credentials_permitted": false,
+    "paid_hardware_permitted": false,
+    "production_eligibility_promotion_permitted": false,
+    "prospective_panel_change_permitted": false
+  }
+}

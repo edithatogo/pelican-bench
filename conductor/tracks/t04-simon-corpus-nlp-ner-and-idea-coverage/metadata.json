@@ -1,5 +1,5 @@
 {
-  "blocker": "Corpus hardening, lifecycle and incident controls are fixture-verified; independent source/rights review, a backup corpus custodian and validated coverage against the complete source archive remain outstanding.",
+  "blocker": "The 15 December metadata-only acquisition covers all six advertised archive pages and 164 unique URLs; the 30-entry feed omits 134. Independent raw/derived source permission, appointment of a backup corpus custodian, the required 100-document double-annotated gold set and validated commentary idea coverage remain outstanding.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/corpus.py",
@@ -19,17 +19,26 @@
     "tests/integration/test_empirical_nlp_bridge.py",
     "tests/integration/test_simon_corpus.py",
     "tests/edge/test_simon_corpus_limits.py",
-    "tests/contract/test_simon_corpus_operations.py"
+    "tests/contract/test_simon_corpus_operations.py",
+    "src/pelicanbench/simon_archive.py",
+    "scripts/audit_simon_archive.py",
+    "data/sources/simon-archive-2026-12-15.json",
+    "data/derived/simon-archive-metadata-2026-12-15.jsonl",
+    "data/derived/simon-feed-metadata-2026-12-15.jsonl",
+    "tests/integration/test_simon_archive.py",
+    "docs/source-history-completion-2026-12-15.md",
+    "docs/requested-tracks-review-2026-12-15.md",
+    "benchmark/evidence/requested-track-review-2026-12-15/review.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
   "github": {
-    "parent_issue": null,
+    "parent_issue": 30,
     "phase_issues": {
-      "P0": null,
-      "P1": null,
-      "P2": null,
-      "P3": null
+      "P0": 24,
+      "P1": 26,
+      "P2": 27,
+      "P3": 29
     }
   },
   "phase_status": {
@@ -44,5 +53,5 @@
   "title": "Simon corpus NLP, NER and idea coverage",
   "track_id": "T04",
   "type": "programme",
-  "updated_at": "2026-08-05T00:16:00Z"
+  "updated_at": "2026-12-15T09:06:47.674457+00:00"
 }

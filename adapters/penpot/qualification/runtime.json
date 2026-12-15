@@ -1,0 +1,37 @@
+{
+  "schema_version": "0.1.0",
+  "condition_id": "penpot-app",
+  "application_version": "2.20.0",
+  "upstream_commit": "4651a5962ffe83925d775d1b80af4e702e9fab81",
+  "upstream_url": "https://github.com/penpot/penpot/tree/4651a5962ffe83925d775d1b80af4e702e9fab81",
+  "image_platform": "linux/amd64",
+  "image_digests_observed_date": "2026-12-15",
+  "image_digest_source": "Docker Hub registry v2 manifests (authenticated public pull, no image layers downloaded)",
+  "images": {
+    "penpot-frontend": "penpotapp/frontend@sha256:5b4669098f62e3d4dffc1fb692322bb3a2e9ba2c9c8f314ae093e45841e2306e",
+    "penpot-backend": "penpotapp/backend@sha256:0a851b670861bc58386c352bfa3b951af3b55842510951cb44a2c8019f7e5291",
+    "penpot-mcp": "penpotapp/mcp@sha256:b47fb79fb8db9c2a15a4be6325a758f9d0c0ea6683967c73229266ba37b75f55",
+    "penpot-exporter": "penpotapp/exporter@sha256:0f9594701fbdf085a1c143baf3660ff0c17db864201b4c2a7657651a29a5fe75",
+    "penpot-postgres": "postgres@sha256:868b5ee219026c0f34c99d696d4494ccb3705cf1a18bed1e0b9de64d9c011ccd",
+    "penpot-valkey": "valkey/valkey@sha256:d7fbb828d41b0d6859be1f33d53f65b5f7c3f07a4052e6b83b3b3664d2f147cd"
+  },
+  "platform_manifest_digests": {
+    "penpot-frontend": "sha256:a8dbddd09a181eaa0c65e3f644d414c266c06174afd43567759a2076b9c6e5d2",
+    "penpot-backend": "sha256:a2d70713267e46a8d196b2993ef94d194335ef3eb9c81266640a0142a3defaa9",
+    "penpot-mcp": "sha256:1617ea99f7686fb0a4806e03085a132aba01cbba60fceb4dae4eb3772fcf1677",
+    "penpot-exporter": "sha256:7a7374a251c9401371aa720c28ab5e150a94ad0a00201eeda53b012864459af2",
+    "penpot-postgres": "sha256:b14fdb40f71c4ccdaf0f01afb3207f1f7e50fe281ad7480fe24e9974632bd892",
+    "penpot-valkey": "sha256:714a930c76d0122f7233ef9a8a86341156e08db5cbeecb3ba8ca745d4e41d7cf"
+  },
+  "mcp_protocol_version": "2026-07-28",
+  "playwright_version": "1.66.0",
+  "playwright_lock": "web/scene-renderer/package-lock.json",
+  "scenario_ids": ["beach-footpath", "velodrome", "enduro-world-championships", "belgian-cobbled-classic"],
+  "model_calls": 0,
+  "maximum_mcp_calls": 160,
+  "maximum_response_bytes": 16777216,
+  "maximum_artifact_bytes": 16777216,
+  "maximum_total_artifact_bytes": 134217728,
+  "maximum_trajectory_seconds": 1200,
+  "qualification_scope": "Trusted static native reference fixtures only; no model, human, semantic validity, animation, independent replay, or production qualification."
+}

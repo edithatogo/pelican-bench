@@ -1,0 +1,403 @@
+{
+  "commit": "0a607e093b744d1fe91b34425d9478a88b64478f",
+  "empirical_claim": false,
+  "evidence_level": "E2",
+  "independent_reproduction": false,
+  "limitations": [
+    "Technical fixture reproduction on observed platforms; not independent study evidence.",
+    "Native operating systems are observed runner images, not immutable release images."
+  ],
+  "passed": true,
+  "receipts": [
+    {
+      "environment": {
+        "implementation": "CPython",
+        "native": {
+          "cairo": "1.18.4",
+          "configured_cairo_binary_sha256": "sha256:cc18a6634dafed3ef3a070a7b25699a43a4113b89d47af8f7c56c15652074b3e"
+        },
+        "packages": [
+          {
+            "name": "annotated-doc",
+            "version": "0.0.5"
+          },
+          {
+            "name": "annotated-types",
+            "version": "0.8.0"
+          },
+          {
+            "name": "attrs",
+            "version": "26.1.0"
+          },
+          {
+            "name": "basedpyright",
+            "version": "1.39.10"
+          },
+          {
+            "name": "cairocffi",
+            "version": "1.7.1"
+          },
+          {
+            "name": "CairoSVG",
+            "version": "2.9.1"
+          },
+          {
+            "name": "cffi",
+            "version": "2.1.1"
+          },
+          {
+            "name": "coverage",
+            "version": "7.15.4"
+          },
+          {
+            "name": "cssselect2",
+            "version": "0.9.0"
+          },
+          {
+            "name": "defusedxml",
+            "version": "0.7.1"
+          },
+          {
+            "name": "execnet",
+            "version": "2.1.2"
+          },
+          {
+            "name": "hypothesis",
+            "version": "6.165.10"
+          },
+          {
+            "name": "iniconfig",
+            "version": "2.3.0"
+          },
+          {
+            "name": "jsonschema",
+            "version": "4.26.0"
+          },
+          {
+            "name": "jsonschema-specifications",
+            "version": "2025.9.1"
+          },
+          {
+            "name": "markdown-it-py",
+            "version": "4.2.0"
+          },
+          {
+            "name": "mdurl",
+            "version": "0.1.2"
+          },
+          {
+            "name": "nodejs-wheel-binaries",
+            "version": "24.19.0"
+          },
+          {
+            "name": "numpy",
+            "version": "2.5.2"
+          },
+          {
+            "name": "packaging",
+            "version": "26.3"
+          },
+          {
+            "name": "pelicanbench",
+            "version": "0.4.0a1"
+          },
+          {
+            "name": "pillow",
+            "version": "13.0.0"
+          },
+          {
+            "name": "pluggy",
+            "version": "1.6.0"
+          },
+          {
+            "name": "pycparser",
+            "version": "3.0"
+          },
+          {
+            "name": "pydantic",
+            "version": "2.13.4"
+          },
+          {
+            "name": "pydantic_core",
+            "version": "2.46.4"
+          },
+          {
+            "name": "Pygments",
+            "version": "2.21.0"
+          },
+          {
+            "name": "pytest",
+            "version": "9.1.1"
+          },
+          {
+            "name": "pytest-cov",
+            "version": "7.1.0"
+          },
+          {
+            "name": "pytest-randomly",
+            "version": "4.1.0"
+          },
+          {
+            "name": "pytest-timeout",
+            "version": "2.4.0"
+          },
+          {
+            "name": "pytest-xdist",
+            "version": "3.8.0"
+          },
+          {
+            "name": "referencing",
+            "version": "0.37.0"
+          },
+          {
+            "name": "rich",
+            "version": "15.0.0"
+          },
+          {
+            "name": "rpds-py",
+            "version": "2026.6.3"
+          },
+          {
+            "name": "ruff",
+            "version": "0.16.4"
+          },
+          {
+            "name": "shellingham",
+            "version": "1.5.4"
+          },
+          {
+            "name": "sortedcontainers",
+            "version": "2.4.0"
+          },
+          {
+            "name": "tinycss2",
+            "version": "1.5.1"
+          },
+          {
+            "name": "ty",
+            "version": "0.0.74"
+          },
+          {
+            "name": "typer",
+            "version": "0.27.1"
+          },
+          {
+            "name": "typing-inspection",
+            "version": "0.4.4"
+          },
+          {
+            "name": "typing_extensions",
+            "version": "4.16.0"
+          },
+          {
+            "name": "webencodings",
+            "version": "0.6.1"
+          }
+        ],
+        "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+        "python": "3.14.10"
+      },
+      "environment_digest": "sha256:4bcd9239b0b3b3fdb9eebd1cab78c5b8397862758a1dff4bd914d0e27f7a8afc",
+      "file": "clean-clone-macos-15.json",
+      "replay_manifest_sha256": "sha256:783859745217508684f8ff464ea791125852694e7fed953a196b75c3b7f30407",
+      "sha256": "sha256:5a366a0af82d84d58c8380ea3b7ddb5173082af611644f9f03b8a44b436edcea"
+    },
+    {
+      "environment": {
+        "implementation": "CPython",
+        "native": {
+          "cairo": "1.18.0"
+        },
+        "packages": [
+          {
+            "name": "annotated-doc",
+            "version": "0.0.5"
+          },
+          {
+            "name": "annotated-types",
+            "version": "0.8.0"
+          },
+          {
+            "name": "attrs",
+            "version": "26.1.0"
+          },
+          {
+            "name": "basedpyright",
+            "version": "1.39.10"
+          },
+          {
+            "name": "cairocffi",
+            "version": "1.7.1"
+          },
+          {
+            "name": "CairoSVG",
+            "version": "2.9.1"
+          },
+          {
+            "name": "cffi",
+            "version": "2.1.1"
+          },
+          {
+            "name": "coverage",
+            "version": "7.15.4"
+          },
+          {
+            "name": "cssselect2",
+            "version": "0.9.0"
+          },
+          {
+            "name": "defusedxml",
+            "version": "0.7.1"
+          },
+          {
+            "name": "execnet",
+            "version": "2.1.2"
+          },
+          {
+            "name": "hypothesis",
+            "version": "6.165.10"
+          },
+          {
+            "name": "iniconfig",
+            "version": "2.3.0"
+          },
+          {
+            "name": "jsonschema",
+            "version": "4.26.0"
+          },
+          {
+            "name": "jsonschema-specifications",
+            "version": "2025.9.1"
+          },
+          {
+            "name": "markdown-it-py",
+            "version": "4.2.0"
+          },
+          {
+            "name": "mdurl",
+            "version": "0.1.2"
+          },
+          {
+            "name": "nodejs-wheel-binaries",
+            "version": "24.19.0"
+          },
+          {
+            "name": "numpy",
+            "version": "2.5.2"
+          },
+          {
+            "name": "packaging",
+            "version": "26.3"
+          },
+          {
+            "name": "pelicanbench",
+            "version": "0.4.0a1"
+          },
+          {
+            "name": "pillow",
+            "version": "13.0.0"
+          },
+          {
+            "name": "pluggy",
+            "version": "1.6.0"
+          },
+          {
+            "name": "pycparser",
+            "version": "3.0"
+          },
+          {
+            "name": "pydantic",
+            "version": "2.13.4"
+          },
+          {
+            "name": "pydantic_core",
+            "version": "2.46.4"
+          },
+          {
+            "name": "Pygments",
+            "version": "2.21.0"
+          },
+          {
+            "name": "pytest",
+            "version": "9.1.1"
+          },
+          {
+            "name": "pytest-cov",
+            "version": "7.1.0"
+          },
+          {
+            "name": "pytest-randomly",
+            "version": "4.1.0"
+          },
+          {
+            "name": "pytest-timeout",
+            "version": "2.4.0"
+          },
+          {
+            "name": "pytest-xdist",
+            "version": "3.8.0"
+          },
+          {
+            "name": "referencing",
+            "version": "0.37.0"
+          },
+          {
+            "name": "rich",
+            "version": "15.0.0"
+          },
+          {
+            "name": "rpds-py",
+            "version": "2026.6.3"
+          },
+          {
+            "name": "ruff",
+            "version": "0.16.4"
+          },
+          {
+            "name": "shellingham",
+            "version": "1.5.4"
+          },
+          {
+            "name": "sortedcontainers",
+            "version": "2.4.0"
+          },
+          {
+            "name": "tinycss2",
+            "version": "1.5.1"
+          },
+          {
+            "name": "ty",
+            "version": "0.0.74"
+          },
+          {
+            "name": "typer",
+            "version": "0.27.1"
+          },
+          {
+            "name": "typing-inspection",
+            "version": "0.4.4"
+          },
+          {
+            "name": "typing_extensions",
+            "version": "4.16.0"
+          },
+          {
+            "name": "webencodings",
+            "version": "0.6.1"
+          }
+        ],
+        "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+        "python": "3.14.10"
+      },
+      "environment_digest": "sha256:40cacc3fe8609e8310cbc761a0631ca7292c83947bf35cc4790996f81f471297",
+      "file": "clean-clone-ubuntu-24.04.json",
+      "replay_manifest_sha256": "sha256:783859745217508684f8ff464ea791125852694e7fed953a196b75c3b7f30407",
+      "sha256": "sha256:3609b8122e3400dddaf91670a6fd322bef93c623bc0fe4b5f10b24a0bc4d9ec7"
+    }
+  ],
+  "replay_artifacts_verified": true,
+  "replay_result_hash": "sha256:b51bae2a88d3c00459a979bed9ba9236e565bc20409a2ee7c51499dd63824947",
+  "schema_version": "1.0.0",
+  "tree": "156a01828b198db1a34388a8aacc45f3a19464c5",
+  "verification": "cross-environment-clean-clone"
+}

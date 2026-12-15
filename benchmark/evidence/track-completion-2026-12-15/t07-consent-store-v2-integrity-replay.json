@@ -1,0 +1,97 @@
+{
+  "audit_after": {
+    "events": 27,
+    "head_hash": "aefdda716b2a4e789da8486d047e37a2984a5513e7193ca2418e850f7106102d",
+    "schema_version": "pelicanbench.human-collection-service.v2"
+  },
+  "audit_before": {
+    "events": 26,
+    "head_hash": "be01857eda324e7e0d5b1fea30a696c91b0c4a861de1eff2fc5580abdff69fa4",
+    "schema_version": "pelicanbench.human-collection-service.v2"
+  },
+  "checks": [
+    "invitation-is-not-a-session",
+    "exact-document-consent-transaction",
+    "server-side-staged-views",
+    "canonical-return-validator-complete",
+    "durable-restart",
+    "absolute-session-expiry",
+    "independent-withdrawal-capability",
+    "owner-scoped-payload-erasure",
+    "idempotent-withdrawal",
+    "authenticated-audit-chain"
+  ],
+  "collection_authorized": false,
+  "empirical_release_claim_permitted": false,
+  "evidence_level": "E2",
+  "limitations": [
+    "Capability possession does not prove human identity or consent comprehension.",
+    "Permitted free text remains potentially identifying; field validation is not deidentification.",
+    "Withdrawal erases local active payloads, not external exports, backups or physical snapshots.",
+    "Identity delivery, participant UI, HTTP/TLS/CSRF, private hosted storage and operational governance remain unqualified.",
+    "Synthetic responses are not participant observations or empirical calibration."
+  ],
+  "manifest_hash": "sha256:054985b6f6ea8a7e5628a9ca51933c6fab12c7063f6a1c9bd90b3dd4e7b28f32",
+  "model_calls": 0,
+  "passed": true,
+  "prepared_counts": {
+    "assignments": 16,
+    "by_panel": {
+      "public": {
+        "assignments": 16,
+        "eligible_artifacts": 2,
+        "repeat_assignments": 2,
+        "stage_responses": 22
+      }
+    },
+    "by_stage": {
+      "blind-recognition": 6,
+      "pairwise-preference": 10,
+      "prompt-aware-criteria": 6
+    },
+    "candidate_artifacts": 2,
+    "repeat_assignments": 2,
+    "requested_artifacts": 2,
+    "selected_artifacts": 2,
+    "stage_responses": 22
+  },
+  "production_qualified": false,
+  "real_participants": 0,
+  "returned_rows_hash": "sha256:98d6dd3dfdbd04a0f313603a93b51f18c254b6ef360dcef3b58b5d04b882c1fb",
+  "runtime": {
+    "python": "3.14.11",
+    "sqlite": "3.55.0"
+  },
+  "schema_version": "pelicanbench.human-collection-qualification.v2",
+  "source_files": [
+    {
+      "path": "src/pelicanbench/human_collection_v2.py",
+      "sha256": "sha256:fde1bdd93b4898f414d75635abbe2e65260e819323037788121253a865c5f84f"
+    },
+    {
+      "path": "src/pelicanbench/human_study.py",
+      "sha256": "sha256:5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9"
+    },
+    {
+      "path": "src/pelicanbench/human_study_exchange.py",
+      "sha256": "sha256:bbf38bd6eae2e500bdabce990a450c435c15c579188119e37883199faf01991c"
+    },
+    {
+      "path": "scripts/qualify_human_collection_v2.py",
+      "sha256": "sha256:dd9b5aac975fcef7336214f8f71c943130f0e5f61d9927ec1254093f85600491"
+    }
+  ],
+  "synthetic_only": true,
+  "synthetic_records_after_withdrawal": 11,
+  "synthetic_records_before_withdrawal": 22,
+  "withdrawal": {
+    "at": 1800000061,
+    "event": {
+      "event_hash": "aefdda716b2a4e789da8486d047e37a2984a5513e7193ca2418e850f7106102d",
+      "sequence": 27
+    },
+    "external_copies_erased": false,
+    "responses_erased": 11,
+    "schema_version": "pelicanbench.human-collection-service.v2"
+  }
+}
