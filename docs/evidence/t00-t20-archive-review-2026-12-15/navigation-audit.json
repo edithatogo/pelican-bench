@@ -1,0 +1,70 @@
+{
+  "schema_version": "pelicanbench.archive-preview-navigation-audit.v1",
+  "preview_only": true,
+  "approved": false,
+  "source_commit": "493625694e360ae2dd963ef26dc14962befccbda",
+  "proposal_sha256": "sha256:b9dc8675ca10045109825215db772e4a33a836a94737b200835d557fe98a3904",
+  "documents_inspected": 422,
+  "navigation_destinations_inspected": 2110,
+  "scope": "Markdown inline/reference links and HTML href/src in tracked Markdown, HTML and YAML; code fences and inline code are excluded. Immutable commit URLs and raw quoted provenance paths remain historical.",
+  "original_active_path_links": [
+    {
+      "source": "conductor/archive/t12-ci-cd-supply-chain-and-entire-provenance/plan.md",
+      "line": 26,
+      "navigation_form": "inline",
+      "destination": "../../../conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md",
+      "resolved_project_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md",
+      "kind": "relative-file-link",
+      "target_exists_in_preview": true
+    },
+    {
+      "source": "conductor/archive/t12-ci-cd-supply-chain-and-entire-provenance/plan.md",
+      "line": 27,
+      "navigation_form": "inline",
+      "destination": "../../../conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/merge-conflict-detector-adoption-20261202.md",
+      "resolved_project_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/merge-conflict-detector-adoption-20261202.md",
+      "kind": "relative-file-link",
+      "target_exists_in_preview": true
+    },
+    {
+      "source": "conductor/archive/t12-ci-cd-supply-chain-and-entire-provenance/spec.md",
+      "line": 26,
+      "navigation_form": "inline",
+      "destination": "../../../conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md",
+      "resolved_project_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md",
+      "kind": "relative-file-link",
+      "target_exists_in_preview": true
+    },
+    {
+      "source": "conductor/archive/t12-ci-cd-supply-chain-and-entire-provenance/spec.md",
+      "line": 27,
+      "navigation_form": "inline",
+      "destination": "../../../conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/merge-conflict-detector-adoption-20261202.md",
+      "resolved_project_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/merge-conflict-detector-adoption-20261202.md",
+      "kind": "relative-file-link",
+      "target_exists_in_preview": true
+    },
+    {
+      "source": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/merge-conflict-detector-adoption-20261202.md",
+      "line": 19,
+      "navigation_form": "inline",
+      "destination": "spec.md",
+      "resolved_project_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/spec.md",
+      "kind": "relative-file-link",
+      "target_exists_in_preview": true
+    },
+    {
+      "source": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/merge-conflict-detector-adoption-20261202.md",
+      "line": 20,
+      "navigation_form": "inline",
+      "destination": "plan.md",
+      "resolved_project_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md",
+      "kind": "relative-file-link",
+      "target_exists_in_preview": true
+    }
+  ],
+  "broken_original_active_path_links": [],
+  "new_or_rebased_missing_navigation": [],
+  "files_modified": false,
+  "passed": true
+}

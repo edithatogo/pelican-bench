@@ -1,0 +1,1963 @@
+{
+  "all_changed_disk_files_match_index": true,
+  "applied_to_authoritative_repository": false,
+  "approved": false,
+  "authoritative_source_clean": true,
+  "entries": [
+    {
+      "after_blob": "git-sha1:88999a937a7801a2389d8a6afcbaaf963513c72a",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:8c4d78e04baffda30efe59565f5025fb77b0c409",
+      "before_mode": "100644",
+      "path": ".github/issues/manifest.json",
+      "status": "M",
+      "working_file_bytes": 321015,
+      "working_file_sha256": "sha256:fd5fcac52f09569273c2024982629dd2b6537715d65af9c147f417f2dfcdd61e"
+    },
+    {
+      "after_blob": "git-sha1:c67ae5d302a31e7a216123c9cb2b50d39d1c553b",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "PREVIEW-ONLY-NOT-APPROVED.md",
+      "status": "A",
+      "working_file_bytes": 322,
+      "working_file_sha256": "sha256:5736d8a5ac7ccbeb454642acd93b2dca9d8506f1084a196da753115cf09c069f"
+    },
+    {
+      "after_blob": "git-sha1:042c421830a6a99a0df0367ea32cd56bafa2fcea",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:17288cbb035571cc4010af7c9aab4bd5e9b58517",
+      "before_mode": "100644",
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/archive-handoff-proposal.json",
+      "status": "M",
+      "working_file_bytes": 650068,
+      "working_file_sha256": "sha256:b9dc8675ca10045109825215db772e4a33a836a94737b200835d557fe98a3904"
+    },
+    {
+      "after_blob": "git-sha1:0008400e3f1caa159c5322a65f8f8522dc3baa44",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/acceptance-transfers-t00-t20-20261215.json",
+      "status": "A",
+      "working_file_bytes": 595954,
+      "working_file_sha256": "sha256:1d95d8153cffdc269b1c0f01232e39e842b8b0afa4ca9039bafb3c02671eb7bf"
+    },
+    {
+      "after_blob": "git-sha1:15610dce0824c672cfca37d2efde53fd4389da00",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t06-deterministic-svg-integrity-and-structural-scoring/index.md",
+      "status": "A",
+      "working_file_bytes": 371,
+      "working_file_sha256": "sha256:4436524a160235adc3dacfd92e9da71b90f2f12ec6770e74b59788b3532bb934"
+    },
+    {
+      "after_blob": "git-sha1:ab930aa46009b111a007c4f5802f678106b5b48a",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t06-deterministic-svg-integrity-and-structural-scoring/metadata.json",
+      "status": "A",
+      "working_file_bytes": 2517,
+      "working_file_sha256": "sha256:31ac29e36b68b3859e0afbe0ec32a879090a561fe58bf285eb5fc8edf3b4081d"
+    },
+    {
+      "after_blob": "git-sha1:1ffc35d17791b69d32a24db5c0c1cdf8492ee8e2",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t06-deterministic-svg-integrity-and-structural-scoring/plan.md",
+      "status": "A",
+      "working_file_bytes": 3077,
+      "working_file_sha256": "sha256:42f80009f6cfde4e410884361af55f05bbe09b946ba10d9335a3eaa38d717cc9"
+    },
+    {
+      "after_blob": "git-sha1:4a212545a8d7c0c94743116a5d0917830e6824cd",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t06-deterministic-svg-integrity-and-structural-scoring/spec.md",
+      "status": "A",
+      "working_file_bytes": 3092,
+      "working_file_sha256": "sha256:e03a0d7b1059f0c276d036a97432242012a5315ec7fb3926fb7379f2e9340faf"
+    },
+    {
+      "after_blob": "git-sha1:935f287297afebcf7f0b50843a0750838b00508d",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t07-semantic-judges-and-human-calibration/index.md",
+      "status": "A",
+      "working_file_bytes": 378,
+      "working_file_sha256": "sha256:ae346b0e98b47aa11f308e369386b58dc11db22f0f2904c0b4e69c1d2c2d38e8"
+    },
+    {
+      "after_blob": "git-sha1:c2622ae9e84075ad23cd78e4ff8612f28bcd4272",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t07-semantic-judges-and-human-calibration/metadata.json",
+      "status": "A",
+      "working_file_bytes": 3559,
+      "working_file_sha256": "sha256:b199fd894af184ee2633e922f856c3c52647a4fc3b729178f75d9cd82bebb81a"
+    },
+    {
+      "after_blob": "git-sha1:b0ce9e0124b220f016c7e2d892c4ebdbcbf67fcf",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t07-semantic-judges-and-human-calibration/plan.md",
+      "status": "A",
+      "working_file_bytes": 5636,
+      "working_file_sha256": "sha256:91e724323cd04070e41e2efc4c1197ecd0349321815b347bffed99e74d84208f"
+    },
+    {
+      "after_blob": "git-sha1:f1eab62a4faac2f581d4c00d0b64dc7d73313aca",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t07-semantic-judges-and-human-calibration/spec.md",
+      "status": "A",
+      "working_file_bytes": 5651,
+      "working_file_sha256": "sha256:ad825b66680d800014db32191538834326617f48d6296bdbdc04a557d22479bc"
+    },
+    {
+      "after_blob": "git-sha1:11ba811838a0c6d2b9970832904174e707555449",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t08-dynamic-animal-and-mobile-object-task-grammar/index.md",
+      "status": "A",
+      "working_file_bytes": 370,
+      "working_file_sha256": "sha256:52b61f93eec006bde4f6f26335c675418f359541cac3f6262f749e99353d3b0a"
+    },
+    {
+      "after_blob": "git-sha1:2b753967621f5def121df41439cf3941344d58d1",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t08-dynamic-animal-and-mobile-object-task-grammar/metadata.json",
+      "status": "A",
+      "working_file_bytes": 1593,
+      "working_file_sha256": "sha256:da5cd0d1a239fa53cffee1d8a69a66d1a3e2745f54292cc7d79a609db0250ddb"
+    },
+    {
+      "after_blob": "git-sha1:d16eb8778f9304ca8964f6c519b0ffacd1d3c31f",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t08-dynamic-animal-and-mobile-object-task-grammar/plan.md",
+      "status": "A",
+      "working_file_bytes": 1704,
+      "working_file_sha256": "sha256:3d0f55e12001a7152bff852651bf797b7d5548d5ee03faddedfc41c3c2ac2877"
+    },
+    {
+      "after_blob": "git-sha1:6999d0ab858e95caf9f2b02a1b86d2c16817a782",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t08-dynamic-animal-and-mobile-object-task-grammar/spec.md",
+      "status": "A",
+      "working_file_bytes": 1719,
+      "working_file_sha256": "sha256:81d76b755de511f3cf0fff4b0c4dd24883665df99b5f22ad201984e23aea0903"
+    },
+    {
+      "after_blob": "git-sha1:be51ebaaed6c469eb4e8f004927025ca8dc4a344",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t09-statistics-uncertainty-and-pelicanmaxxing/index.md",
+      "status": "A",
+      "working_file_bytes": 368,
+      "working_file_sha256": "sha256:8c1d97715dda303f17197d225c93fc7a17b82250a89878d76416a3c813cb7f9d"
+    },
+    {
+      "after_blob": "git-sha1:c79be42fed02de1a9ac021a3b64851f3a245769e",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t09-statistics-uncertainty-and-pelicanmaxxing/metadata.json",
+      "status": "A",
+      "working_file_bytes": 2318,
+      "working_file_sha256": "sha256:ab009d08ef00d4f8ed37187a718b48829c73daadee5464f708ab2e3b4cdd4c4a"
+    },
+    {
+      "after_blob": "git-sha1:b464a9076a44aac21c8c44d9ce0c25908fa7ffaf",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t09-statistics-uncertainty-and-pelicanmaxxing/plan.md",
+      "status": "A",
+      "working_file_bytes": 3146,
+      "working_file_sha256": "sha256:6ed60055f31630d8ec533405e50a777798e97ec617fcf5c2fe3f1e250bec532b"
+    },
+    {
+      "after_blob": "git-sha1:f32676561df490779bc7e57a4134a7b8c276631c",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t09-statistics-uncertainty-and-pelicanmaxxing/spec.md",
+      "status": "A",
+      "working_file_bytes": 3161,
+      "working_file_sha256": "sha256:330a072699772e4ff9c3797b109a80067616f3ae801ef5313d6c90e6b174803f"
+    },
+    {
+      "after_blob": "git-sha1:feea1e17dfb841255276d385be6a98c93456b8a0",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t10-reproducible-runner-and-model-adapters/index.md",
+      "status": "A",
+      "working_file_bytes": 373,
+      "working_file_sha256": "sha256:51b8cd712cf481491a64a956c25dd2218c3c76a99c45e446372c2285e0fff914"
+    },
+    {
+      "after_blob": "git-sha1:d897a98b3f8466d93da3adfba5af596d881f0f20",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t10-reproducible-runner-and-model-adapters/metadata.json",
+      "status": "A",
+      "working_file_bytes": 2850,
+      "working_file_sha256": "sha256:927e3ef0a421371e818208516065784c54ace530ea47d53307fc07c12d0b3493"
+    },
+    {
+      "after_blob": "git-sha1:65911c4b96ed8fe438cfe12d5e9c1dcd12f5168b",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t10-reproducible-runner-and-model-adapters/plan.md",
+      "status": "A",
+      "working_file_bytes": 4219,
+      "working_file_sha256": "sha256:0b991b3c0fc531474b20270d7a90da59674ffd3a2eae6990e3ac1c582a4cddc9"
+    },
+    {
+      "after_blob": "git-sha1:df4635451dc4a368f2194ab11c0c03ac49c59d56",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t10-reproducible-runner-and-model-adapters/spec.md",
+      "status": "A",
+      "working_file_bytes": 4234,
+      "working_file_sha256": "sha256:82847150bb3b890a4d8ac2a8147013e9e9f4fa674391e7d1c296d3a500093997"
+    },
+    {
+      "after_blob": "git-sha1:524e46f1b2ac75523dadc3718a144cc01c55c759",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t12-ci-cd-supply-chain-and-entire-provenance/index.md",
+      "status": "A",
+      "working_file_bytes": 381,
+      "working_file_sha256": "sha256:55b2174991b4b546bcceceeff692d09d2131f8990e49ec7d27082f918d7fa6be"
+    },
+    {
+      "after_blob": "git-sha1:43b4611b30e755ae29fcdc46d249b0784be33564",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t12-ci-cd-supply-chain-and-entire-provenance/merge-conflict-detector-adoption-20261202.md",
+      "status": "A",
+      "working_file_bytes": 7995,
+      "working_file_sha256": "sha256:5472535b3630580537404a708c48b391d060622c82f513e07aa55f040b77eee5"
+    },
+    {
+      "after_blob": "git-sha1:60218fa5b236529149155002267559e3f8948966",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t12-ci-cd-supply-chain-and-entire-provenance/metadata.json",
+      "status": "A",
+      "working_file_bytes": 4925,
+      "working_file_sha256": "sha256:d75116ffffb52e35a535ecf1f5ec981073b4366d46f8a7287099c8ed5165b001"
+    },
+    {
+      "after_blob": "git-sha1:fce736c4a618366a3f8101f3a126ca6dc6390b6e",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t12-ci-cd-supply-chain-and-entire-provenance/plan.md",
+      "status": "A",
+      "working_file_bytes": 8351,
+      "working_file_sha256": "sha256:afc05da9b47feef2533e4f46eb8df7aa4a80e53b58655f82637834ca9a55cfc8"
+    },
+    {
+      "after_blob": "git-sha1:e9b5ad4f8de3bfb16168d403f4d302dc35e37827",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t12-ci-cd-supply-chain-and-entire-provenance/spec.md",
+      "status": "A",
+      "working_file_bytes": 8366,
+      "working_file_sha256": "sha256:a6f39901fbbfd4ac6dd6cfb77d19348f113b0fefe62929ea2713304a82b4492b"
+    },
+    {
+      "after_blob": "git-sha1:1a72deb1d467e5c25352ccf8519bd5c222bb7c25",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t14-diagnosis-repair-and-edit-locality/index.md",
+      "status": "A",
+      "working_file_bytes": 376,
+      "working_file_sha256": "sha256:de70c81417f8ed7adc542c62698ec5a6bd942ce285f764139a902c831df3e6ff"
+    },
+    {
+      "after_blob": "git-sha1:60880898f8014ee772e5ffc8f5b4ff1bc29a3082",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t14-diagnosis-repair-and-edit-locality/metadata.json",
+      "status": "A",
+      "working_file_bytes": 5147,
+      "working_file_sha256": "sha256:363cbfe2d976f85e4bc1986cc03e42c940bb6ee123ad85ba16b827dd9f0518d4"
+    },
+    {
+      "after_blob": "git-sha1:aed6e229461441bd90cf04b9dc2b274fc3dded71",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t14-diagnosis-repair-and-edit-locality/plan.md",
+      "status": "A",
+      "working_file_bytes": 8848,
+      "working_file_sha256": "sha256:cd2cf2405dc536b6aa5754963f99babd3e249b693246a911f3d3aafefe040d83"
+    },
+    {
+      "after_blob": "git-sha1:bb0c03e8e284e95ed1d839525034bf87e1c8aa6d",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t14-diagnosis-repair-and-edit-locality/spec.md",
+      "status": "A",
+      "working_file_bytes": 8863,
+      "working_file_sha256": "sha256:fb918a30bc9b524e87df3523c239d1afcab33d48a1ca6f407e5ebf92acc73a5d"
+    },
+    {
+      "after_blob": "git-sha1:6e53f7cd879a8be82b4be5ddca35e29d6e7e729c",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t15-agentic-drawing-environments-and-application-adapters/index.md",
+      "status": "A",
+      "working_file_bytes": 373,
+      "working_file_sha256": "sha256:40d972c87028744a3237fd9c548bbd7ede264736df4559cb63004aa00e7c2f50"
+    },
+    {
+      "after_blob": "git-sha1:bfc063218d3d6ebbbcc019dfab0d8d7da66e7716",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t15-agentic-drawing-environments-and-application-adapters/metadata.json",
+      "status": "A",
+      "working_file_bytes": 6157,
+      "working_file_sha256": "sha256:a6dd1c5b3239a479eed8f7b39fb592a48071e3e625565c62166fd6e3da9bc897"
+    },
+    {
+      "after_blob": "git-sha1:6d7d2d923d2858655aaf311fbb50540c3309965b",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t15-agentic-drawing-environments-and-application-adapters/plan.md",
+      "status": "A",
+      "working_file_bytes": 6313,
+      "working_file_sha256": "sha256:48ae8393af7eefc231bd44b29165e18164e1a96a93c0a8a13ce7c68c13606fc6"
+    },
+    {
+      "after_blob": "git-sha1:afeabec9a7f2be93cb2fa1843733af22c6a7cfba",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t15-agentic-drawing-environments-and-application-adapters/spec.md",
+      "status": "A",
+      "working_file_bytes": 6328,
+      "working_file_sha256": "sha256:89f5e114e91abb7292b2c8d7d1fd59b07a22bdd191c81a3966b2ecf3d75a8e6e"
+    },
+    {
+      "after_blob": "git-sha1:73ada128b2cb6907121c40b3c808f74b53029031",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t16-trajectories-self-learning-and-skill-acquisition/index.md",
+      "status": "A",
+      "working_file_bytes": 377,
+      "working_file_sha256": "sha256:e527d7235ae4a29615d88a206a83cbf0cbba7120558667db54d2662ccba696f9"
+    },
+    {
+      "after_blob": "git-sha1:e11c001e784f8daa03ed19fb6f9fadf65855c192",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t16-trajectories-self-learning-and-skill-acquisition/metadata.json",
+      "status": "A",
+      "working_file_bytes": 1394,
+      "working_file_sha256": "sha256:26d2b5d049cdf07cfed8daeb5d7a1c32defc9beaed5fc5e794f4c7931abb085f"
+    },
+    {
+      "after_blob": "git-sha1:e58e38c4d84f094247535cd7723233d076f8e0ff",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t16-trajectories-self-learning-and-skill-acquisition/plan.md",
+      "status": "A",
+      "working_file_bytes": 1275,
+      "working_file_sha256": "sha256:976e628c6c59e9da26b764c8ca49d17523eb1c6c4c099a0b62d548744b250ec0"
+    },
+    {
+      "after_blob": "git-sha1:f91db06a4586d14b4308efce86cf673fef3a44dd",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t16-trajectories-self-learning-and-skill-acquisition/spec.md",
+      "status": "A",
+      "working_file_bytes": 1290,
+      "working_file_sha256": "sha256:d3c85c0b5c3fca6a39850032d056f2e6a3bd1be8772ded938382e1476795f450"
+    },
+    {
+      "after_blob": "git-sha1:a3654c69bb0451a4f90024d7e248cadb06c6a2d5",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t17-security-adversarial-testing-and-scorer-challenge/index.md",
+      "status": "A",
+      "working_file_bytes": 376,
+      "working_file_sha256": "sha256:924e62d1850a07db95df0a0f293555ad701dc17b35b05674abde3e7ec976f9a4"
+    },
+    {
+      "after_blob": "git-sha1:279229ad1a47656ef3ccadba9258a2a2361420da",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t17-security-adversarial-testing-and-scorer-challenge/metadata.json",
+      "status": "A",
+      "working_file_bytes": 5649,
+      "working_file_sha256": "sha256:ca0caaed32fcf8afa6efdd687f1b50b808c10b600f34b55781a4e47451de0957"
+    },
+    {
+      "after_blob": "git-sha1:9e3b7478f8a1d5aae4feef783b124fd73aa415bf",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t17-security-adversarial-testing-and-scorer-challenge/plan.md",
+      "status": "A",
+      "working_file_bytes": 9328,
+      "working_file_sha256": "sha256:bcba6d12fda4ddecbe6c3430b712d04651925074cb3923fccd4969934cd970ca"
+    },
+    {
+      "after_blob": "git-sha1:ae2e706e078a6e79e14762dc96a4debea6e359b5",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t17-security-adversarial-testing-and-scorer-challenge/spec.md",
+      "status": "A",
+      "working_file_bytes": 9343,
+      "working_file_sha256": "sha256:196c03e3c1ab10d15a6b3eea71c3649a6410b99588a9c0847b84ef9f8d2aa5b8"
+    },
+    {
+      "after_blob": "git-sha1:e3818181e5e026dff2467b60038dbcd6ac3d1157",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t19-substack-arxiv-and-scholarly-publication/index.md",
+      "status": "A",
+      "working_file_bytes": 379,
+      "working_file_sha256": "sha256:5f905c7d605942e760ba89893d304347b7fafeaac8fd626806e2ed2a7556994a"
+    },
+    {
+      "after_blob": "git-sha1:6dbc395c006a8a474186f7e67abf8358c570feae",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t19-substack-arxiv-and-scholarly-publication/metadata.json",
+      "status": "A",
+      "working_file_bytes": 2966,
+      "working_file_sha256": "sha256:f4bf8fe5b1b4eb9fe9fe2ba7698adcf1f2b59c3dd1f43e9f424c5a72f6af61e5"
+    },
+    {
+      "after_blob": "git-sha1:b8fb3b40e44d904902a0024ea179cedc6c3fe55a",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t19-substack-arxiv-and-scholarly-publication/plan.md",
+      "status": "A",
+      "working_file_bytes": 4425,
+      "working_file_sha256": "sha256:7f1e7aa7640136340beac9d3bc5ae9ad65576e00a4f774c681aeca1c8760a147"
+    },
+    {
+      "after_blob": "git-sha1:a7c7cea1492978ca9874e3d3eb67e356ecaeaa1a",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t19-substack-arxiv-and-scholarly-publication/spec.md",
+      "status": "A",
+      "working_file_bytes": 4440,
+      "working_file_sha256": "sha256:44faad3b4b2ab7314ade8277fb0ec795011a70c0edfe4c905e7fa2941cca3ec6"
+    },
+    {
+      "after_blob": "git-sha1:aa7f9bb61b0cb46a65a3ef4f1702a99cedf065d0",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t20-maturity-drift-releases-and-maintenance/index.md",
+      "status": "A",
+      "working_file_bytes": 377,
+      "working_file_sha256": "sha256:45e0030c2f5804443c0261c82382b0bb52eed68b95b8b4affca83256e8c33cc5"
+    },
+    {
+      "after_blob": "git-sha1:9f0d4e6b2e1e4577524f12bf7056493f42e93ad7",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t20-maturity-drift-releases-and-maintenance/metadata.json",
+      "status": "A",
+      "working_file_bytes": 2637,
+      "working_file_sha256": "sha256:280ec8ea026cb916e54b0549ea852ad99b8a63d986078ac64a176d87e69be568"
+    },
+    {
+      "after_blob": "git-sha1:1fab744efb7763c949ac1c3690835870ba750334",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t20-maturity-drift-releases-and-maintenance/plan.md",
+      "status": "A",
+      "working_file_bytes": 3771,
+      "working_file_sha256": "sha256:bb9bac78fb3ae846d4aef387353b087a9ea68d60df53e04d622afa043c45d839"
+    },
+    {
+      "after_blob": "git-sha1:4790a6aa1511f00c7d8084d1d85caad0613ae61d",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/archive/t20-maturity-drift-releases-and-maintenance/spec.md",
+      "status": "A",
+      "working_file_bytes": 3786,
+      "working_file_sha256": "sha256:9f6a6276ad5b6b438accd2b48f17b1107ac7b156bcc43a2ad53b573dd7fc5d0e"
+    },
+    {
+      "after_blob": "git-sha1:20a4234bbcccc7f33e3d573b074da56ea3055618",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:c63aedcd77757dd15d732812b40265b5325699c1",
+      "before_mode": "100644",
+      "path": "conductor/status.md",
+      "status": "M",
+      "working_file_bytes": 18328,
+      "working_file_sha256": "sha256:3c4a59241000e340335c67f217ebb8de89ccb739a005662ff23e628cc515978e"
+    },
+    {
+      "after_blob": "git-sha1:ff3b0793c62a3f2cf0156958a60f2bc2f91574a1",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:eb0ec6e6ca91207825f6bca3a82dde7d7c3e5258",
+      "before_mode": "100644",
+      "path": "conductor/tracks.md",
+      "status": "M",
+      "working_file_bytes": 19810,
+      "working_file_sha256": "sha256:863ef876d63f92d55b081dad3ef8a4dd9b5c0f16990df8034d77c3aa44359523"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:9f9fdeccda4af11a86f66e30c4112ee436cadb32",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/index.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:a23759179bebc80eada0b0587e3f8ae996e7f47e",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/metadata.json",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:fb68324ffa9cc4ad76b4151b5c84d465e1c5be45",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/plan.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:a09afbb39789ad39ea2a98f23ca8052ab2e850d3",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/spec.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:138a91f8e022109b7b73d5980f49856c4364f28b",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t07-semantic-judges-and-human-calibration/index.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:b751f223c9cc3e49ba3c6890c1051ba3893bac54",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t07-semantic-judges-and-human-calibration/metadata.json",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:9f19aeee8fe96f921fa82b55b35047e2ec80c68e",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t07-semantic-judges-and-human-calibration/plan.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:070ccdb6d75c2495819f2a85dcf9c000167b7132",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t07-semantic-judges-and-human-calibration/spec.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:b6331386e782bb38d995f0a4cb2deff062ba313e",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t08-dynamic-animal-and-mobile-object-task-grammar/index.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:e9d2db81215ae18ffed366cd8ea39c83c6569458",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t08-dynamic-animal-and-mobile-object-task-grammar/metadata.json",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:86603026bf199e233a93eb8cc5e6eccc7f6d7547",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t08-dynamic-animal-and-mobile-object-task-grammar/plan.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:cdffede7ad9b365efa2ca4faf5ae0264f6660449",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t08-dynamic-animal-and-mobile-object-task-grammar/spec.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:612468241aae4189f6846ec379df06efe940e1bd",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t09-statistics-uncertainty-and-pelicanmaxxing/index.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:683062c678b51da714e1cae80aa3d6c5375d5d43",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t09-statistics-uncertainty-and-pelicanmaxxing/metadata.json",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:d1178873cc9567c9dd53d91e44a33069fc5dacdb",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t09-statistics-uncertainty-and-pelicanmaxxing/plan.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:a7328a2ef35f2b72ff53e74d39cdb520c8d98780",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t09-statistics-uncertainty-and-pelicanmaxxing/spec.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:9f10d1ab98e09f29c170fb447ed599c6ff18475c",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t10-reproducible-runner-and-model-adapters/index.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:7565252d05f82aa4f035758bcb3b91e5a94f6ead",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t10-reproducible-runner-and-model-adapters/metadata.json",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:89193ed61b661d3578f0c28d4914d9d47dfd7476",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:9440f488f0f509b8f8b6db86219a0d26fce1dd93",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t10-reproducible-runner-and-model-adapters/spec.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0343264f13b381c00bee50e69c6fb07a318464e1",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:72206af8393c9cd187c9927aba1ad6294b8dec9a",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/index.md",
+      "status": "M",
+      "working_file_bytes": 547,
+      "working_file_sha256": "sha256:5cee20d5a57092be23db57c99803ff129ae31d757e75edd3dc2086507caf72a3"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:d72a8288f28d1ccc16a9eb965ba756f69f84546f",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/metadata.json",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:0530d368d31b5d2a84c5d9869dbdce879a504ede",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t14-diagnosis-repair-and-edit-locality/index.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:11f1a85a9bce874991c2fe9cbb76ab0bc43cf015",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t14-diagnosis-repair-and-edit-locality/metadata.json",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:7e705324e3763aa1bd3658e3e3d4eb0bd37b6b50",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t14-diagnosis-repair-and-edit-locality/plan.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:9036a0ca5aa434d0f4c0015bf25405bb57d383d7",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t14-diagnosis-repair-and-edit-locality/spec.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:f3491e3225d142fc7c40acbb6ce1415f9af5cec9",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/index.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:84a91eaa2aaf08e033ed204939a1e57344aacf14",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/metadata.json",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:2c4a0a4fb01a548367332108273315266cee36d0",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:d5f86b4d904b56d98754e046cb6ecd812d68b7d3",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/spec.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:026874ea514fe2046f91030b268c24bf5332b3c7",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t16-trajectories-self-learning-and-skill-acquisition/index.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:2af093c906d099c0adf8628e77eee794af77b12a",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t16-trajectories-self-learning-and-skill-acquisition/metadata.json",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:971de3ee57c355ad46db3cff28019b5b98e0c9ef",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t16-trajectories-self-learning-and-skill-acquisition/plan.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:995f2269c3c5927278562bfe386639fabf51d6a3",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t16-trajectories-self-learning-and-skill-acquisition/spec.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:97a8e2870880b9e50f08f0a04b2eaaedfe6fec76",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/index.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:5187e05721abe792a9215893f9c90bcbc2b83ecb",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/metadata.json",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:9df66a961213aaa8bc44bc75c1981bad07174648",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:add06051a09f97c467a36af89ad67d1c6e91de51",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/spec.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:ce61ccfc949cc9d464df5e179b89befbf689b888",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t19-substack-arxiv-and-scholarly-publication/index.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:954cfef1c65412abc2d62a68dbcfb48477f5c3f2",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t19-substack-arxiv-and-scholarly-publication/metadata.json",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:0d028d1f8796086bd1b05e665c39e1141f448099",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t19-substack-arxiv-and-scholarly-publication/plan.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:bbc4e9e58d31cc53ab981b51751dd5b7089a0ab4",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t19-substack-arxiv-and-scholarly-publication/spec.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:820b3d7d3f4729762b88aecd42a35ad956f578a6",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t20-maturity-drift-releases-and-maintenance/index.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:dde868fe6a9f412a5309ba9023f659c5380784bc",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t20-maturity-drift-releases-and-maintenance/metadata.json",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:672367f4e952748bd63a921d40f4fd24a1606b69",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "after_mode": "000000",
+      "before_blob": "git-sha1:3f6d0bdbbbcbf96d752dec351179f00982d16d82",
+      "before_mode": "100644",
+      "path": "conductor/tracks/t20-maturity-drift-releases-and-maintenance/spec.md",
+      "status": "D"
+    },
+    {
+      "after_blob": "git-sha1:9af5e718fc7b64523cce6f40b359f59ddebfe8b1",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t28-svg-integrity-acceptance/index.md",
+      "status": "A",
+      "working_file_bytes": 574,
+      "working_file_sha256": "sha256:4008c44ee74f70123e76ec147395f289c0ab93f451c091d14df29da543b815da"
+    },
+    {
+      "after_blob": "git-sha1:9f9fdeccda4af11a86f66e30c4112ee436cadb32",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t28-svg-integrity-acceptance/inherited-index.md",
+      "status": "A",
+      "working_file_bytes": 269,
+      "working_file_sha256": "sha256:d7f601f0607696d12978a059bb286d7f566294c24932374d28fc85e30294e80e"
+    },
+    {
+      "after_blob": "git-sha1:a23759179bebc80eada0b0587e3f8ae996e7f47e",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t28-svg-integrity-acceptance/inherited-metadata.json",
+      "status": "A",
+      "working_file_bytes": 2495,
+      "working_file_sha256": "sha256:9caa8e43c8b856ac515f9876967810964ff8daea856410c3c51d64d06e09167c"
+    },
+    {
+      "after_blob": "git-sha1:fb68324ffa9cc4ad76b4151b5c84d465e1c5be45",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t28-svg-integrity-acceptance/inherited-plan.md",
+      "status": "A",
+      "working_file_bytes": 3590,
+      "working_file_sha256": "sha256:6380c955a69f403d87d90faa31e3bf14e5bc33cb96616c83279d818c6a4d384d"
+    },
+    {
+      "after_blob": "git-sha1:a09afbb39789ad39ea2a98f23ca8052ab2e850d3",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t28-svg-integrity-acceptance/inherited-spec.md",
+      "status": "A",
+      "working_file_bytes": 1999,
+      "working_file_sha256": "sha256:4094dae0a3d9369c1174cab5f8bb0dca35fda368f7a8790749f3770995128be1"
+    },
+    {
+      "after_blob": "git-sha1:4b0fb82cb187bb8374658fc0715bbdf4f97dac42",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t28-svg-integrity-acceptance/metadata.json",
+      "status": "A",
+      "working_file_bytes": 2839,
+      "working_file_sha256": "sha256:e51df8ea5060a2b977547c1aafa11d5e7d7eddae150e4138cc0c614e5bd22e55"
+    },
+    {
+      "after_blob": "git-sha1:9e962ddc2abb906b10436d66bb06b80686a3e0bb",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t28-svg-integrity-acceptance/plan.md",
+      "status": "A",
+      "working_file_bytes": 4411,
+      "working_file_sha256": "sha256:7336eb94fe13c4567c3e45ccc2cec8f3de235b52901ea3727db8b70d71affd07"
+    },
+    {
+      "after_blob": "git-sha1:68f5254fd200d3e822c71505ef650f3a7ae6222e",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t28-svg-integrity-acceptance/spec.md",
+      "status": "A",
+      "working_file_bytes": 2842,
+      "working_file_sha256": "sha256:b91bc6eeaf344a14848693895415aa4864185d00ce6e93262bbffc96879b1597"
+    },
+    {
+      "after_blob": "git-sha1:a41696107b5557e30a98fbcb36d6ee7d07412b40",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t29-semantic-calibration-acceptance/index.md",
+      "status": "A",
+      "working_file_bytes": 574,
+      "working_file_sha256": "sha256:95dd4f49740972bc657edd18fa35ef4bdd1eb7decd8c57fc860e088c50835ac0"
+    },
+    {
+      "after_blob": "git-sha1:138a91f8e022109b7b73d5980f49856c4364f28b",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t29-semantic-calibration-acceptance/inherited-index.md",
+      "status": "A",
+      "working_file_bytes": 248,
+      "working_file_sha256": "sha256:b4c6825faf2ceae593d5b592b1d1e3290c80e6cdc049adf8b3bd940f441b150d"
+    },
+    {
+      "after_blob": "git-sha1:b751f223c9cc3e49ba3c6890c1051ba3893bac54",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t29-semantic-calibration-acceptance/inherited-metadata.json",
+      "status": "A",
+      "working_file_bytes": 3529,
+      "working_file_sha256": "sha256:4182348a0bd71a9f9a1c45440ba8dd491187c251951cf9e0c4551536eba5b73c"
+    },
+    {
+      "after_blob": "git-sha1:9f19aeee8fe96f921fa82b55b35047e2ec80c68e",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t29-semantic-calibration-acceptance/inherited-plan.md",
+      "status": "A",
+      "working_file_bytes": 7664,
+      "working_file_sha256": "sha256:6f3a6bca59c24a54b458ec71be3ccf124732191c0c01ad512bd06aa5393396f1"
+    },
+    {
+      "after_blob": "git-sha1:070ccdb6d75c2495819f2a85dcf9c000167b7132",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t29-semantic-calibration-acceptance/inherited-spec.md",
+      "status": "A",
+      "working_file_bytes": 1978,
+      "working_file_sha256": "sha256:4edf7264cc1b67756d312f62198ae7684294166c2879c6c5b6ff7faac8b6910a"
+    },
+    {
+      "after_blob": "git-sha1:98ff1b0e43e2591f043a39353f0264fa4cfd2da9",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t29-semantic-calibration-acceptance/metadata.json",
+      "status": "A",
+      "working_file_bytes": 3880,
+      "working_file_sha256": "sha256:d23b595a3fe707f1bbcf35ccf6e932ee2796ea6d38254ec015cfa9fe347db1cd"
+    },
+    {
+      "after_blob": "git-sha1:d819fc32c5efc4e7470bf0c9f7696799d6a5bd7d",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t29-semantic-calibration-acceptance/plan.md",
+      "status": "A",
+      "working_file_bytes": 8591,
+      "working_file_sha256": "sha256:d8dbb1be98605e3db45d97bcae668799fe43a4aafbd7fa88c849618dc4fef2fa"
+    },
+    {
+      "after_blob": "git-sha1:55b3007acd1741b7a2b3e78fe6a40d8e8fc32126",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t29-semantic-calibration-acceptance/spec.md",
+      "status": "A",
+      "working_file_bytes": 2927,
+      "working_file_sha256": "sha256:7e42a19652941d75db59945fc6755b322db51ff08c4bfeb23e6b66f618b7188d"
+    },
+    {
+      "after_blob": "git-sha1:7de848e74a015e6888daa4c5c370195abc893317",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t30-task-grammar-acceptance/index.md",
+      "status": "A",
+      "working_file_bytes": 574,
+      "working_file_sha256": "sha256:b5cf60abd5d860cc00b3641ed14df54822e8ec4f075fadd080ab27c9c5235565"
+    },
+    {
+      "after_blob": "git-sha1:b6331386e782bb38d995f0a4cb2deff062ba313e",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t30-task-grammar-acceptance/inherited-index.md",
+      "status": "A",
+      "working_file_bytes": 276,
+      "working_file_sha256": "sha256:3795e8619af951bb38d5b9d0005a190b37f4206709230790c46df2b174091dda"
+    },
+    {
+      "after_blob": "git-sha1:e9d2db81215ae18ffed366cd8ea39c83c6569458",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t30-task-grammar-acceptance/inherited-metadata.json",
+      "status": "A",
+      "working_file_bytes": 1359,
+      "working_file_sha256": "sha256:a25014861b324e7188f503e8887fac369ad41a1239e49b0942a26550469c76e8"
+    },
+    {
+      "after_blob": "git-sha1:86603026bf199e233a93eb8cc5e6eccc7f6d7547",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t30-task-grammar-acceptance/inherited-plan.md",
+      "status": "A",
+      "working_file_bytes": 1711,
+      "working_file_sha256": "sha256:ebc9a2dc96624ba40e406bd95d5eba2742557863d120147fbe0e343f6ab2af97"
+    },
+    {
+      "after_blob": "git-sha1:cdffede7ad9b365efa2ca4faf5ae0264f6660449",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t30-task-grammar-acceptance/inherited-spec.md",
+      "status": "A",
+      "working_file_bytes": 2006,
+      "working_file_sha256": "sha256:761aa8607a6e3ddcfcea3c2fcd378d4d8ac0d6d449ab1de59594365f3eecebfb"
+    },
+    {
+      "after_blob": "git-sha1:036ce7a8f906182e26f7086ce5313b6990929739",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t30-task-grammar-acceptance/metadata.json",
+      "status": "A",
+      "working_file_bytes": 1702,
+      "working_file_sha256": "sha256:89ae66e5e4b701c5da860029757980cc7ce209e43b88bffc39c8270f811199d2"
+    },
+    {
+      "after_blob": "git-sha1:a4f3a14aa21efd907a54c35ccc7706f93c5a546d",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t30-task-grammar-acceptance/plan.md",
+      "status": "A",
+      "working_file_bytes": 2496,
+      "working_file_sha256": "sha256:ce93e67f7f907aaf881da7d7347f6ede062a9de58edda179553753d852bbd0ae"
+    },
+    {
+      "after_blob": "git-sha1:3aa8a3395dd2953faf5c37a92d9935a7213165de",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t30-task-grammar-acceptance/spec.md",
+      "status": "A",
+      "working_file_bytes": 2813,
+      "working_file_sha256": "sha256:6a88a0ff157f6952d89b77e7b5fb7e564963653389bbcfe28dec1b0e08560942"
+    },
+    {
+      "after_blob": "git-sha1:bb7341f83c296dd6b1b2532c72dfdb41b5985340",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t31-statistics-acceptance/index.md",
+      "status": "A",
+      "working_file_bytes": 574,
+      "working_file_sha256": "sha256:9266887f80261d8acd87de4ea69343a497a069fca936e6abbb879704b074d2be"
+    },
+    {
+      "after_blob": "git-sha1:612468241aae4189f6846ec379df06efe940e1bd",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t31-statistics-acceptance/inherited-index.md",
+      "status": "A",
+      "working_file_bytes": 263,
+      "working_file_sha256": "sha256:df7d65a307c6c138894dafc3c4766f696d42fbebf88f706adaa746143b53e576"
+    },
+    {
+      "after_blob": "git-sha1:683062c678b51da714e1cae80aa3d6c5375d5d43",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t31-statistics-acceptance/inherited-metadata.json",
+      "status": "A",
+      "working_file_bytes": 2441,
+      "working_file_sha256": "sha256:9f6077a2d17d6a2980e3962d3704500837ba1830304bc540bb0acb1c98786282"
+    },
+    {
+      "after_blob": "git-sha1:d1178873cc9567c9dd53d91e44a33069fc5dacdb",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t31-statistics-acceptance/inherited-plan.md",
+      "status": "A",
+      "working_file_bytes": 5431,
+      "working_file_sha256": "sha256:49c186ec281f613d4fd7c14a056161352ed57e1f0b75c8c0a5e1c78b91e1774a"
+    },
+    {
+      "after_blob": "git-sha1:a7328a2ef35f2b72ff53e74d39cdb520c8d98780",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t31-statistics-acceptance/inherited-spec.md",
+      "status": "A",
+      "working_file_bytes": 1993,
+      "working_file_sha256": "sha256:e0a5814f2b3bbaca53404e80d7eafaaff4154f89c3c62126047c4a6504f97b55"
+    },
+    {
+      "after_blob": "git-sha1:147f010c6f503fcd57f40a1889f2beeab3413be0",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t31-statistics-acceptance/metadata.json",
+      "status": "A",
+      "working_file_bytes": 2782,
+      "working_file_sha256": "sha256:2bdb951376627428926d8ae3154e92339bd90de4b40f29fb5831898839723d70"
+    },
+    {
+      "after_blob": "git-sha1:da5ec2c847a6c8a998863c12e66549e987477d5e",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t31-statistics-acceptance/plan.md",
+      "status": "A",
+      "working_file_bytes": 6345,
+      "working_file_sha256": "sha256:310812bdcb2d30a7d8e6e407903bfb60e55b664b679724a4cec320a3c68176c9"
+    },
+    {
+      "after_blob": "git-sha1:e9fa6707f37497df046a9bf416bcdc26e907f25c",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t31-statistics-acceptance/spec.md",
+      "status": "A",
+      "working_file_bytes": 2929,
+      "working_file_sha256": "sha256:26386dfae1f01745d39b02bbde74750967837eb85e56b8340e6186c1756c3ee8"
+    },
+    {
+      "after_blob": "git-sha1:2370e5c17937f7e4187b0579e8c8c6bea8fc3500",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t32-runner-provider-acceptance/index.md",
+      "status": "A",
+      "working_file_bytes": 574,
+      "working_file_sha256": "sha256:d2f5982abab059839d7a57a6792d1edd884cb55e91f82c524bbfdb7afe5e5bdf"
+    },
+    {
+      "after_blob": "git-sha1:9f10d1ab98e09f29c170fb447ed599c6ff18475c",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t32-runner-provider-acceptance/inherited-index.md",
+      "status": "A",
+      "working_file_bytes": 259,
+      "working_file_sha256": "sha256:00d3c79fb87a387b88bbdc47f67415c9479da2f48779dcf3509224e7baad3b15"
+    },
+    {
+      "after_blob": "git-sha1:7565252d05f82aa4f035758bcb3b91e5a94f6ead",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t32-runner-provider-acceptance/inherited-metadata.json",
+      "status": "A",
+      "working_file_bytes": 2823,
+      "working_file_sha256": "sha256:4878bd399e9d6ad7d37a137641b331223970999224e35cfa2cfb7f5d43e4da74"
+    },
+    {
+      "after_blob": "git-sha1:89193ed61b661d3578f0c28d4914d9d47dfd7476",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t32-runner-provider-acceptance/inherited-plan.md",
+      "status": "A",
+      "working_file_bytes": 7045,
+      "working_file_sha256": "sha256:70aaae19470f4545c03bfe422da8a934579b957c455d9421616967c58ae095d4"
+    },
+    {
+      "after_blob": "git-sha1:9440f488f0f509b8f8b6db86219a0d26fce1dd93",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t32-runner-provider-acceptance/inherited-spec.md",
+      "status": "A",
+      "working_file_bytes": 1989,
+      "working_file_sha256": "sha256:a341441222232c390bdbf93268106df73e61b42f3fe46400aa4f469f88d26dab"
+    },
+    {
+      "after_blob": "git-sha1:78035ad889a3989ebe9b82b6d591b8ad4b84d4b7",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t32-runner-provider-acceptance/metadata.json",
+      "status": "A",
+      "working_file_bytes": 3169,
+      "working_file_sha256": "sha256:fe429870029e4aeea1d585fe4aaa5493fccf22f955c51b79fa4ea44a23437df6"
+    },
+    {
+      "after_blob": "git-sha1:b85ccecff6043b68e3dc78a879ffbe4024aa6d68",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t32-runner-provider-acceptance/plan.md",
+      "status": "A",
+      "working_file_bytes": 7852,
+      "working_file_sha256": "sha256:1b2c85555dbd2e275a3dbd1b6556e13ca5a82aa7d670a880909d8f9cd1f3f6f5"
+    },
+    {
+      "after_blob": "git-sha1:19f2bc679f89b944fa8d1940d4e817b7c6e5ede1",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t32-runner-provider-acceptance/spec.md",
+      "status": "A",
+      "working_file_bytes": 2818,
+      "working_file_sha256": "sha256:a87b7ae986ffc9689ddb81363a98176c4bbdfb34eaa275f768efb22e4019062d"
+    },
+    {
+      "after_blob": "git-sha1:a7e8c9f925a619bb2c228c91b0095cb56853ea7a",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t33-supply-chain-provenance-acceptance/index.md",
+      "status": "A",
+      "working_file_bytes": 574,
+      "working_file_sha256": "sha256:beb8971a6bd913f45275a1dcd68c1f02820ce75535fb3cc4294d06cebf4a000f"
+    },
+    {
+      "after_blob": "git-sha1:72206af8393c9cd187c9927aba1ad6294b8dec9a",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t33-supply-chain-provenance-acceptance/inherited-index.md",
+      "status": "A",
+      "working_file_bytes": 244,
+      "working_file_sha256": "sha256:6b45b0fb084e81e8bb82b8b8eb38aaa83784da5509f6723f081ffe2b2fd80750"
+    },
+    {
+      "after_blob": "git-sha1:d72a8288f28d1ccc16a9eb965ba756f69f84546f",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t33-supply-chain-provenance-acceptance/inherited-metadata.json",
+      "status": "A",
+      "working_file_bytes": 5041,
+      "working_file_sha256": "sha256:33fdf9420711c876db6e66b51d46ff6371cd2c14e3ae94ea921c0bf7699576de"
+    },
+    {
+      "after_blob": "git-sha1:2b8d8f3cb344e21d5ef9a8eff8ff9fbdb8845758",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t33-supply-chain-provenance-acceptance/inherited-plan.md",
+      "status": "A",
+      "working_file_bytes": 11602,
+      "working_file_sha256": "sha256:886e6cb70bdcb2e08c47bbb066fe7e6d9c34036fdf972dc89e9be0283e163315"
+    },
+    {
+      "after_blob": "git-sha1:6a6e5cc14284e0c69cf27bd2ab24d8caab1a56a2",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t33-supply-chain-provenance-acceptance/inherited-spec.md",
+      "status": "A",
+      "working_file_bytes": 1974,
+      "working_file_sha256": "sha256:945408fc53e41a559861e0f2c84162955658b203a4c13c6403ee44a11f6d7e6e"
+    },
+    {
+      "after_blob": "git-sha1:43b4611b30e755ae29fcdc46d249b0784be33564",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t33-supply-chain-provenance-acceptance/merge-conflict-detector-adoption-20261202.md",
+      "status": "A",
+      "working_file_bytes": 7995,
+      "working_file_sha256": "sha256:5472535b3630580537404a708c48b391d060622c82f513e07aa55f040b77eee5"
+    },
+    {
+      "after_blob": "git-sha1:a0b8e30e2617d593615ed02244c99d5a119b7df7",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t33-supply-chain-provenance-acceptance/metadata.json",
+      "status": "A",
+      "working_file_bytes": 5395,
+      "working_file_sha256": "sha256:5055a6faa3a1067f9f7ba875b00bd5ad1eb3a2faa45ee94d7b74885ca9d0b876"
+    },
+    {
+      "after_blob": "git-sha1:9a199588cff8f3d27f396cd0a952ff08b1d7aa66",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t33-supply-chain-provenance-acceptance/plan.md",
+      "status": "A",
+      "working_file_bytes": 20578,
+      "working_file_sha256": "sha256:405791c8c6e3aeae0136741e05ec53b44826660db560088c4c5b2ac00c03e4d0"
+    },
+    {
+      "after_blob": "git-sha1:d6f4282db8cb31769260f2c7a1a260a49eb1804e",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t33-supply-chain-provenance-acceptance/spec.md",
+      "status": "A",
+      "working_file_bytes": 2900,
+      "working_file_sha256": "sha256:e63be0eacb0d05232e7782d61fd2722d050f45a446cee086a69aa6a68d3d6c0f"
+    },
+    {
+      "after_blob": "git-sha1:c4492d48bd7e26711d43b043eefb2e86dfdf675e",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t34-repair-calibration-acceptance/index.md",
+      "status": "A",
+      "working_file_bytes": 574,
+      "working_file_sha256": "sha256:a469c9cf7ac963ea5d6f5afcaa24e930d50d5f01ec9481a18b43ead5482496e1"
+    },
+    {
+      "after_blob": "git-sha1:0530d368d31b5d2a84c5d9869dbdce879a504ede",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t34-repair-calibration-acceptance/inherited-index.md",
+      "status": "A",
+      "working_file_bytes": 255,
+      "working_file_sha256": "sha256:cbcb76bc809f97dccebe1277319dfae13374e14fcd4f064156f1505dc2c8419f"
+    },
+    {
+      "after_blob": "git-sha1:11f1a85a9bce874991c2fe9cbb76ab0bc43cf015",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t34-repair-calibration-acceptance/inherited-metadata.json",
+      "status": "A",
+      "working_file_bytes": 5174,
+      "working_file_sha256": "sha256:f505935025ded8d47015185e9244d7bb11dbd76364449f8f6cbff59193c680cd"
+    },
+    {
+      "after_blob": "git-sha1:7e705324e3763aa1bd3658e3e3d4eb0bd37b6b50",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t34-repair-calibration-acceptance/inherited-plan.md",
+      "status": "A",
+      "working_file_bytes": 10685,
+      "working_file_sha256": "sha256:cf34b38f5ad482ca510b85d932741640ccdc99505424dc80ed7e911379421356"
+    },
+    {
+      "after_blob": "git-sha1:9036a0ca5aa434d0f4c0015bf25405bb57d383d7",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t34-repair-calibration-acceptance/inherited-spec.md",
+      "status": "A",
+      "working_file_bytes": 1985,
+      "working_file_sha256": "sha256:4e68fd4fd382f5b4efff6799288e2e6a9e70658cce7f2a3717d907471bedb498"
+    },
+    {
+      "after_blob": "git-sha1:5644a55a2139408db2c42acd3b8bee69a2abdb81",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t34-repair-calibration-acceptance/metadata.json",
+      "status": "A",
+      "working_file_bytes": 5523,
+      "working_file_sha256": "sha256:d3266a3f645ddf48e7458172386578ca1704f856d8aac137fa68877b8b09e3f6"
+    },
+    {
+      "after_blob": "git-sha1:ed01b036bafade55c517b61813c405c4b6a64be9",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t34-repair-calibration-acceptance/plan.md",
+      "status": "A",
+      "working_file_bytes": 11606,
+      "working_file_sha256": "sha256:50e015875d8a97afa6bdf5e7f1ae88fba4a2356fa2bb1df081fb8adcfc41062e"
+    },
+    {
+      "after_blob": "git-sha1:28bf784a01f05f82ae832816867a1914b5c285c1",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t34-repair-calibration-acceptance/spec.md",
+      "status": "A",
+      "working_file_bytes": 2928,
+      "working_file_sha256": "sha256:dbb0df9adb64a2fa720ab6f7a6f9ae1aa38cfabce778e8ede31e265ed761a0fb"
+    },
+    {
+      "after_blob": "git-sha1:75c0a798da914b31877dc9fd9d3f103815368cce",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t35-drawing-adapter-acceptance/index.md",
+      "status": "A",
+      "working_file_bytes": 574,
+      "working_file_sha256": "sha256:191f320b7d0b3fd0a6dea1381665b6adb6180e4b8250908c7f66e941123d207d"
+    },
+    {
+      "after_blob": "git-sha1:f3491e3225d142fc7c40acbb6ce1415f9af5cec9",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t35-drawing-adapter-acceptance/inherited-index.md",
+      "status": "A",
+      "working_file_bytes": 268,
+      "working_file_sha256": "sha256:75c6813a74d88dc3685b1d5d5590fac833dc0478d7c22080938bcdcc6007dcea"
+    },
+    {
+      "after_blob": "git-sha1:84a91eaa2aaf08e033ed204939a1e57344aacf14",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t35-drawing-adapter-acceptance/inherited-metadata.json",
+      "status": "A",
+      "working_file_bytes": 6187,
+      "working_file_sha256": "sha256:5f454934a324a527ff4a5e41c64b35d57bf12d386efefab8013f338b7850c418"
+    },
+    {
+      "after_blob": "git-sha1:2c4a0a4fb01a548367332108273315266cee36d0",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t35-drawing-adapter-acceptance/inherited-plan.md",
+      "status": "A",
+      "working_file_bytes": 9130,
+      "working_file_sha256": "sha256:ec85331cd3747a0bf6ae7f6b869a188dd758c758fe63cf9adb64af049a60708e"
+    },
+    {
+      "after_blob": "git-sha1:d5f86b4d904b56d98754e046cb6ecd812d68b7d3",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t35-drawing-adapter-acceptance/inherited-spec.md",
+      "status": "A",
+      "working_file_bytes": 5103,
+      "working_file_sha256": "sha256:d6238fbe00fcfa32acf3aba117130f8e1a9a15c0dc7112dea1771ae69f979052"
+    },
+    {
+      "after_blob": "git-sha1:c262756c5efa86e9757e96a212bc28c449aa1143",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t35-drawing-adapter-acceptance/metadata.json",
+      "status": "A",
+      "working_file_bytes": 4348,
+      "working_file_sha256": "sha256:23113fb80b803a76584142ebcf41a598b2585539b80663c059c4062dff382625"
+    },
+    {
+      "after_blob": "git-sha1:3eec61287a938953efc3d3126a76ff57d8f68e3c",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t35-drawing-adapter-acceptance/plan.md",
+      "status": "A",
+      "working_file_bytes": 10034,
+      "working_file_sha256": "sha256:0cc48d485f46855cfa29684c048d7e456567d21cbbb1b0e43e0e15d3cbdc41a1"
+    },
+    {
+      "after_blob": "git-sha1:a454393c41d8b0bce8731e3bea230ef3c27f332d",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t35-drawing-adapter-acceptance/spec.md",
+      "status": "A",
+      "working_file_bytes": 6029,
+      "working_file_sha256": "sha256:35ad7ef6e228e5222483d5cfd4d7d49b871d4a8fbdb24d279c5f9988630b42dd"
+    },
+    {
+      "after_blob": "git-sha1:2d6177b2d2de358364eb3b5e0ca827963e5cf2e1",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t36-trajectory-learning-acceptance/index.md",
+      "status": "A",
+      "working_file_bytes": 574,
+      "working_file_sha256": "sha256:4615d1303c5c8952b24062f0cbb07cb25c51b68bc05c7abe803333c3e04d2638"
+    },
+    {
+      "after_blob": "git-sha1:026874ea514fe2046f91030b268c24bf5332b3c7",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t36-trajectory-learning-acceptance/inherited-index.md",
+      "status": "A",
+      "working_file_bytes": 259,
+      "working_file_sha256": "sha256:fcaf51e58b158553161fbfb6ab1427ab58a2863c2cfb713c7ba9adc2bcb8d429"
+    },
+    {
+      "after_blob": "git-sha1:2af093c906d099c0adf8628e77eee794af77b12a",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t36-trajectory-learning-acceptance/inherited-metadata.json",
+      "status": "A",
+      "working_file_bytes": 1141,
+      "working_file_sha256": "sha256:fe314d5e64e38846df1685065d430f1a8ff6b0011dc69acfee14023b42bf000e"
+    },
+    {
+      "after_blob": "git-sha1:971de3ee57c355ad46db3cff28019b5b98e0c9ef",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t36-trajectory-learning-acceptance/inherited-plan.md",
+      "status": "A",
+      "working_file_bytes": 1864,
+      "working_file_sha256": "sha256:34fd4ad81f4e68014698d960065bba6b8ea8dc333cf54f2dd09b729cec6fe95f"
+    },
+    {
+      "after_blob": "git-sha1:995f2269c3c5927278562bfe386639fabf51d6a3",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t36-trajectory-learning-acceptance/inherited-spec.md",
+      "status": "A",
+      "working_file_bytes": 1989,
+      "working_file_sha256": "sha256:637b8df4b8c50862bd77f62d03361b329569c8d55c3ea66773b127397f0d9f22"
+    },
+    {
+      "after_blob": "git-sha1:2b62aaf6ba47ddd24142e19a70f6ad55e6680626",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t36-trajectory-learning-acceptance/metadata.json",
+      "status": "A",
+      "working_file_bytes": 1486,
+      "working_file_sha256": "sha256:0e31c1bb464e987b068f00785bcf0acb4e2d86b777a52f7f20875349f263d273"
+    },
+    {
+      "after_blob": "git-sha1:20f21638072d7787e67ae4d48eae899605a7b383",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t36-trajectory-learning-acceptance/plan.md",
+      "status": "A",
+      "working_file_bytes": 2663,
+      "working_file_sha256": "sha256:20dcb900d512a1bdffcef9f9ad80a9fc7f62cb67f6576d71dc9d013e94d2375b"
+    },
+    {
+      "after_blob": "git-sha1:8333547b2fba14c1c52607a3cf4d7e8794bbe62e",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t36-trajectory-learning-acceptance/spec.md",
+      "status": "A",
+      "working_file_bytes": 2810,
+      "working_file_sha256": "sha256:9804373374365b1b143ab30ff5b9a1d87a53c7541d26cb0a4d15df4dd462c488"
+    },
+    {
+      "after_blob": "git-sha1:ffc9aa91a9986b072d5dd43165e1a7e1c038f6f3",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t37-security-challenge-acceptance/index.md",
+      "status": "A",
+      "working_file_bytes": 574,
+      "working_file_sha256": "sha256:407eff517a845ee6bdeb521568dcf4d60e3dfe8e23060fea308e61fb1af2e45c"
+    },
+    {
+      "after_blob": "git-sha1:97a8e2870880b9e50f08f0a04b2eaaedfe6fec76",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t37-security-challenge-acceptance/inherited-index.md",
+      "status": "A",
+      "working_file_bytes": 271,
+      "working_file_sha256": "sha256:137ba6344889f8708639f40cf7d121adedb282a3db38c797e7376e9e0dfc914f"
+    },
+    {
+      "after_blob": "git-sha1:5187e05721abe792a9215893f9c90bcbc2b83ecb",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t37-security-challenge-acceptance/inherited-metadata.json",
+      "status": "A",
+      "working_file_bytes": 5716,
+      "working_file_sha256": "sha256:b3b7c38dac78be735496c5771fb5bb0e89beec45c3db87d86b52d8901bbd6f09"
+    },
+    {
+      "after_blob": "git-sha1:9df66a961213aaa8bc44bc75c1981bad07174648",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t37-security-challenge-acceptance/inherited-plan.md",
+      "status": "A",
+      "working_file_bytes": 10722,
+      "working_file_sha256": "sha256:893a1818cc9dc7a72b5acc70c49eeac2f1a86653755e7df8f4c8215caa39ddc0"
+    },
+    {
+      "after_blob": "git-sha1:add06051a09f97c467a36af89ad67d1c6e91de51",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t37-security-challenge-acceptance/inherited-spec.md",
+      "status": "A",
+      "working_file_bytes": 2001,
+      "working_file_sha256": "sha256:b8255b1c346a6031a45590e768f5e2f1343a73c611363249a69ef4c5e68b9d82"
+    },
+    {
+      "after_blob": "git-sha1:db236725cc8095caf717aa0839463172e9a0b7cd",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t37-security-challenge-acceptance/metadata.json",
+      "status": "A",
+      "working_file_bytes": 6060,
+      "working_file_sha256": "sha256:0a58a8f760d38e93a55a531214a4ba9a72d897299a239881aade547c1799441c"
+    },
+    {
+      "after_blob": "git-sha1:967283cf765e21a8dd3f9df8a6191ca1aaf9cdaf",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t37-security-challenge-acceptance/plan.md",
+      "status": "A",
+      "working_file_bytes": 11680,
+      "working_file_sha256": "sha256:718b1e65a163f595ab9dbe4cd14c3cf7f9fcf70c9753e8f850cbce7624a14b69"
+    },
+    {
+      "after_blob": "git-sha1:d3a5af2dca3c3b56bc07c738b03eb107312b0bc7",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t37-security-challenge-acceptance/spec.md",
+      "status": "A",
+      "working_file_bytes": 2981,
+      "working_file_sha256": "sha256:dce842ae1ddc375ee52fad3acd492fab281623e8a08cc85da5e233c84ca4e05d"
+    },
+    {
+      "after_blob": "git-sha1:47a62637f0b4db56162d9ca2a6667499319ffc73",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t38-scholarly-publication-acceptance/index.md",
+      "status": "A",
+      "working_file_bytes": 574,
+      "working_file_sha256": "sha256:7eb82ed33f675bfc649887819c6685d5575703e06a59080b3bac5109b04594e2"
+    },
+    {
+      "after_blob": "git-sha1:ce61ccfc949cc9d464df5e179b89befbf689b888",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t38-scholarly-publication-acceptance/inherited-index.md",
+      "status": "A",
+      "working_file_bytes": 267,
+      "working_file_sha256": "sha256:da9893790471a7a84e7465c182b22fac298390ebdfb6d002a45748db82adac3e"
+    },
+    {
+      "after_blob": "git-sha1:954cfef1c65412abc2d62a68dbcfb48477f5c3f2",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t38-scholarly-publication-acceptance/inherited-metadata.json",
+      "status": "A",
+      "working_file_bytes": 2959,
+      "working_file_sha256": "sha256:86dcf11732b7100f500332aa1e39cf33d7fcc54d818c308632b8dfef10ff7d29"
+    },
+    {
+      "after_blob": "git-sha1:0d028d1f8796086bd1b05e665c39e1141f448099",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t38-scholarly-publication-acceptance/inherited-plan.md",
+      "status": "A",
+      "working_file_bytes": 9920,
+      "working_file_sha256": "sha256:ca01d5aaf14ec50bd1065c94b9f22dd92ab8acf1a116c43276c102fa99f49ab1"
+    },
+    {
+      "after_blob": "git-sha1:bbc4e9e58d31cc53ab981b51751dd5b7089a0ab4",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t38-scholarly-publication-acceptance/inherited-spec.md",
+      "status": "A",
+      "working_file_bytes": 1997,
+      "working_file_sha256": "sha256:88f6a7b4eaa5d6cbb0e2a0edb0ff9c3bacd8d8e361712479d7dfc87807c012c5"
+    },
+    {
+      "after_blob": "git-sha1:04afdc5af5755d037c954b0ac26ac75ce0f87526",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t38-scholarly-publication-acceptance/metadata.json",
+      "status": "A",
+      "working_file_bytes": 3306,
+      "working_file_sha256": "sha256:8f43b8eb83140a8491f697a258b314589b0ed3eefdeb30bc9dcb35f50d658bb3"
+    },
+    {
+      "after_blob": "git-sha1:53162e315ef5daca01a576cf16174c2c4e7eba21",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t38-scholarly-publication-acceptance/plan.md",
+      "status": "A",
+      "working_file_bytes": 10829,
+      "working_file_sha256": "sha256:89f1a54a7f8b7d6b6d8a75fd685ab390402576e5741d1867aafcefea1e6ebea3"
+    },
+    {
+      "after_blob": "git-sha1:4884a420404f04b754d37535032b05c1c51cd8e8",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t38-scholarly-publication-acceptance/spec.md",
+      "status": "A",
+      "working_file_bytes": 2928,
+      "working_file_sha256": "sha256:9c8007f8c9f3941951f7ab2f3e2bffbf3813491ad02880d96e167e93375ed069"
+    },
+    {
+      "after_blob": "git-sha1:375d3d3fe27eac87597d57df311227adebcd5284",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t39-release-maintenance-acceptance/index.md",
+      "status": "A",
+      "working_file_bytes": 574,
+      "working_file_sha256": "sha256:c49e435ff4e36e14f5eb6aa74c36cc9c140a73b3ac49e88c6da5e96ecd7b62ba"
+    },
+    {
+      "after_blob": "git-sha1:820b3d7d3f4729762b88aecd42a35ad956f578a6",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t39-release-maintenance-acceptance/inherited-index.md",
+      "status": "A",
+      "working_file_bytes": 262,
+      "working_file_sha256": "sha256:1e6daa0ad3136f3f24cb73fa7c21486567c6bc48912a3b605c1b40ec4bd3fe8c"
+    },
+    {
+      "after_blob": "git-sha1:dde868fe6a9f412a5309ba9023f659c5380784bc",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t39-release-maintenance-acceptance/inherited-metadata.json",
+      "status": "A",
+      "working_file_bytes": 2637,
+      "working_file_sha256": "sha256:97aedaf8a9737a6a7adfffe553e9e7c892d77fe11629c95f312e9b3264839037"
+    },
+    {
+      "after_blob": "git-sha1:672367f4e952748bd63a921d40f4fd24a1606b69",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t39-release-maintenance-acceptance/inherited-plan.md",
+      "status": "A",
+      "working_file_bytes": 12311,
+      "working_file_sha256": "sha256:efeb054830ccd8c534c91659679cd63ebdab734ac663a4922acba4bcdb59e2f0"
+    },
+    {
+      "after_blob": "git-sha1:3f6d0bdbbbcbf96d752dec351179f00982d16d82",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t39-release-maintenance-acceptance/inherited-spec.md",
+      "status": "A",
+      "working_file_bytes": 1992,
+      "working_file_sha256": "sha256:2391b0f98f8a5ab47e433ece708baaa5a562860848e39b95d8b7674915cc1250"
+    },
+    {
+      "after_blob": "git-sha1:b1a05be6b28f69fbb99424ce2f9d0aaaeea56bc7",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t39-release-maintenance-acceptance/metadata.json",
+      "status": "A",
+      "working_file_bytes": 2982,
+      "working_file_sha256": "sha256:e47257e026b4bba44bbdde73a599932f03f37dc8afd7cf1926cdcf857cb9bf3e"
+    },
+    {
+      "after_blob": "git-sha1:0cbf8b740110c2f942f724c05f64f8547b54bf2d",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t39-release-maintenance-acceptance/plan.md",
+      "status": "A",
+      "working_file_bytes": 13254,
+      "working_file_sha256": "sha256:29e851844be6de7677b0552609e5f8da68c7a754ede036d9f5ca328971d04f48"
+    },
+    {
+      "after_blob": "git-sha1:5eed2122d6e838788fd81a8bf4b2443ce96c4de4",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:0000000000000000000000000000000000000000",
+      "before_mode": "000000",
+      "path": "conductor/tracks/t39-release-maintenance-acceptance/spec.md",
+      "status": "A",
+      "working_file_bytes": 2957,
+      "working_file_sha256": "sha256:0cb2e9320a69848a526336b1d0057a5e1924ab4ee990eea1f9114fd57bf6d152"
+    },
+    {
+      "after_blob": "git-sha1:2cc4ea4b64e7bde71b75bdcedbb5a478bc538e28",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:9aadbe2de69209053fd53cfb60d151c94c842d31",
+      "before_mode": "100644",
+      "path": "conductor/work-packages.json",
+      "status": "M",
+      "working_file_bytes": 21109,
+      "working_file_sha256": "sha256:098514d9e454b5ab8ba5739a1e4d54c676aee665d987540c447836ac982487af"
+    },
+    {
+      "after_blob": "git-sha1:f140c5957ef57a5d063d62e16d044e52eb9efa36",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:c1962e0e8b8ea4179de74b0f74f3edafe805750b",
+      "before_mode": "100644",
+      "path": "docs/t00-t20-archive-proposal-2026-12-15.md",
+      "status": "M",
+      "working_file_bytes": 8020,
+      "working_file_sha256": "sha256:62c1119c0f8301c9d34b8166d219df4e119b0b255c260155d4ba067cfa06e1d9"
+    },
+    {
+      "after_blob": "git-sha1:55d72054272985177b9ae3d1da0a1b83587fe4a6",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:10554e52ea35b676f0f1d45d992e03ccbd8ff944",
+      "before_mode": "100644",
+      "path": "src/pelicanbench/validation.py",
+      "status": "M",
+      "working_file_bytes": 57378,
+      "working_file_sha256": "sha256:d04472d08a1645537b67338ae9d4168842019e566d3135d2e55252d16a909c1c"
+    },
+    {
+      "after_blob": "git-sha1:0111e2499b6104815e51aabc565efe8a60028658",
+      "after_mode": "100644",
+      "before_blob": "git-sha1:da52682dd256b0311b86dcdb02cc29d99d4ddb7d",
+      "before_mode": "100644",
+      "path": "tests/test_workgraph_release.py",
+      "status": "M",
+      "working_file_bytes": 11845,
+      "working_file_sha256": "sha256:259a579516104b1c7f9024ee5ec2ce28c84ac31f82431623e2ab69e284422373"
+    }
+  ],
+  "entries_count": 202,
+  "git_diff_command": [
+    "git",
+    "diff",
+    "--cached",
+    "--raw",
+    "--no-abbrev",
+    "--no-renames",
+    "-z",
+    "HEAD",
+    "--"
+  ],
+  "no_unstaged_changes": true,
+  "preview_only": true,
+  "preview_staged_tree": "git-sha1:7d4bf277d1d114b1d46755d21c388c0d2025ecf0",
+  "raw_inventory_sha256": "sha256:ce120a3d43c2f38271b86b7fcdbdb547393d0d3b2f1db93590639e5fee5351e1",
+  "schema_version": "pelicanbench.archive-preview-index-inventory.v1",
+  "source_head": "git-sha1:493625694e360ae2dd963ef26dc14962befccbda",
+  "source_tree": "git-sha1:7861836510adc2eb905f74f018408f0b8c955cbd",
+  "staged_patch_sha256": "sha256:c95fe44ba36e53e818f0b445910a16e4b04a9e934360e43b46f8ddb770c57549",
+  "status_counts": {
+    "A": 148,
+    "D": 45,
+    "M": 9
+  }
+}

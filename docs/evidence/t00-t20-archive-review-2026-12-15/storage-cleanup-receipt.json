@@ -1,0 +1,38 @@
+{
+  "historical_receipts_or_logs_removed": false,
+  "preserved_prior_runs": [
+    "/tmp/pytest-of-agent/pytest-42",
+    "/tmp/pytest-of-agent/pytest-43"
+  ],
+  "reason": "The failed final preview harness exhausted the shared /tmp tmpfs. Only temporary pytest data born within this completed run was removed.",
+  "removed": [
+    {
+      "birth_epoch_seconds": 1797355500,
+      "birth_utc": "2026-12-15T17:25:00+00:00",
+      "bytes_before_removal": 609106529,
+      "path": "/tmp/pytest-of-agent/pytest-44"
+    },
+    {
+      "birth_epoch_seconds": 1797355612,
+      "birth_utc": "2026-12-15T17:26:52+00:00",
+      "bytes_before_removal": 410092376,
+      "path": "/tmp/pytest-of-agent/pytest-45"
+    },
+    {
+      "birth_epoch_seconds": 1797355635,
+      "birth_utc": "2026-12-15T17:27:15+00:00",
+      "bytes_before_removal": 10722,
+      "path": "/tmp/pytest-of-agent/pytest-46"
+    },
+    {
+      "birth_epoch_seconds": 1797355656,
+      "birth_utc": "2026-12-15T17:27:36+00:00",
+      "bytes_before_removal": 1550,
+      "path": "/tmp/pytest-of-agent/pytest-47"
+    }
+  ],
+  "run_end_utc": "2026-12-15T17:27:45.328972+00:00",
+  "run_start_utc": "2026-12-15T17:24:57.718814+00:00",
+  "schema_version": "pelicanbench.archive-preview-temp-cleanup.v1",
+  "source_or_preview_inputs_changed": false
+}

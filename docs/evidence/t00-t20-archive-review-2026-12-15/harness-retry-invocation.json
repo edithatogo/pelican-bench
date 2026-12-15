@@ -1,0 +1,29 @@
+{
+  "approved": false,
+  "command": [
+    "env",
+    "TMPDIR=/dev/shm/pelican-archive-final-harness-r2-0312",
+    "python",
+    "/tmp/run-pelican-archive-preview-full-harness-0312.py",
+    "/tmp/pelican-archive-preview-final-0312",
+    "/tmp/pelican-archive-preview-final-harness-r2-0312"
+  ],
+  "environment_change": {
+    "TMPDIR": "/dev/shm/pelican-archive-final-harness-r2-0312"
+  },
+  "preview_only": true,
+  "prior_attempt": {
+    "harness.log": "sha256:f1f2e543fb084a46a52091f524b3a1d84a0f706d1d9ba939b2fbcd2ef115c459",
+    "inputs-after.json": "sha256:ddf02306df453c22c521ac1ff2e88d17be4c0ce56123d0e38efc1a3f00587b1b",
+    "inputs-before.json": "sha256:ddf02306df453c22c521ac1ff2e88d17be4c0ce56123d0e38efc1a3f00587b1b",
+    "receipt.json": "sha256:36b69aacbc9d777927eec96aedfbd842163748889354d87077dcd45e41267e56"
+  },
+  "retry_reason": "Prior unchanged-source harness exited120 with ENOSPC in shared /tmp tmpfs.",
+  "schema_version": "pelicanbench.archive-preview-harness-retry.v1",
+  "script_unchanged": true,
+  "source_inputs_unchanged": true,
+  "staged_tree": "git-sha1:7d4bf277d1d114b1d46755d21c388c0d2025ecf0",
+  "temporary_root_free_bytes": 5225701376,
+  "test_assertions_and_limits_unchanged": true,
+  "tmp_free_bytes": 1206296576
+}

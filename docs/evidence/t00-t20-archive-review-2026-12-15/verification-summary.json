@@ -1,0 +1,190 @@
+{
+  "schema_version": "pelicanbench.archive-preview-retention.v1",
+  "repository": "edithatogo/pelican-bench",
+  "date": "2026-12-15",
+  "passed": true,
+  "scope": "Independent preservation and full-harness qualification of the unapproved archive preview only",
+  "archive_approved": false,
+  "archive_applied": false,
+  "source_commit": "493625694e360ae2dd963ef26dc14962befccbda",
+  "source_tree": "7861836510adc2eb905f74f018408f0b8c955cbd",
+  "receiving_merge": "8b934826a8c156f2cff4c01b7626994b50972c6d",
+  "receiving_tree_equal_to_source": true,
+  "proposal_sha256": "sha256:b9dc8675ca10045109825215db772e4a33a836a94737b200835d557fe98a3904",
+  "preview_tree": "7d4bf277d1d114b1d46755d21c388c0d2025ecf0",
+  "review_bundle": {
+    "filename": "pelican-bench-archive-review-20261215.zip",
+    "bytes": 1282770,
+    "sha256": "sha256:724f40b8b8cc9edd10e5fd1b67be27382b8d182a283a112fd48063d3d3ca1e7a",
+    "members": 37,
+    "retention": "Owner Library; complete staged patch, helpers, logs, all original input manifests and independent reviews"
+  },
+  "retained_files": {
+    "final-qualification.json": {
+      "source_path": "/tmp/pelican-final-archive-preview-independent-review-2026-12-15.json",
+      "bytes": 21151,
+      "sha256": "sha256:9e9f404caee5a1b70b54f89769e55cd4e5c532de3ceda51ba3f2d81b43cd7dad"
+    },
+    "final-preservation.json": {
+      "source_path": "/tmp/pelican-final-archive-preview-preservation-0312.json",
+      "bytes": 8956,
+      "sha256": "sha256:1d61cc32eb669ecee7aeb07dffc44ea792a629e61556716cc27945df1af5e11b"
+    },
+    "promotion-checklist-v2.md": {
+      "source_path": "/tmp/pelican-archive-promotion-checklist-2026-12-15-v2.md",
+      "bytes": 20390,
+      "sha256": "sha256:755518f9973d944a43c87fc12894f1a75f505c691a56d184803ce066c956fe28"
+    },
+    "preview-index-inventory.json": {
+      "source_path": "/tmp/pelican-archive-preview-final-review-0312/preview-index-inventory.json",
+      "bytes": 88577,
+      "sha256": "sha256:12646daa2b37adaf7319ca8fb82638aaca4bc3f34825358502d457019d6c78db"
+    },
+    "prepare-receipt.json": {
+      "source_path": "/tmp/pelican-archive-preview-final-review-0312/prepare-receipt.json",
+      "bytes": 1848,
+      "sha256": "sha256:8ccfe23213b29e0383e94f16ccf203715c4a527eee9e1928925efc7bad03bc2f"
+    },
+    "navigation-audit.json": {
+      "source_path": "/tmp/pelican-archive-preview-final-review-0312/navigation-audit.json",
+      "bytes": 3444,
+      "sha256": "sha256:64ae971eacb96507e437b9c14afe4be5682d3872e26de276d912d43aeec5d124"
+    },
+    "storage-cleanup-receipt.json": {
+      "source_path": "/tmp/pelican-archive-preview-final-review-0312/storage-cleanup-receipt.json",
+      "bytes": 1302,
+      "sha256": "sha256:0d469f8f08592381f1527b502d3290200a5ff9c1a9ac8e1dee4dbf998d905cad"
+    },
+    "generated-state-recovery.json": {
+      "source_path": "/tmp/pelican-archive-preview-final-review-0312/generated-state-recovery.json",
+      "bytes": 1069,
+      "sha256": "sha256:404c125cc2c6281aad684007b6544c9100f2f9414c8ac29283fc0d82de16007b"
+    },
+    "harness-retry-invocation.json": {
+      "source_path": "/tmp/pelican-archive-preview-final-review-0312/harness-retry-invocation.json",
+      "bytes": 1249,
+      "sha256": "sha256:08776a47567931829d0bbfaba092656cb4bb6e8471960019a4841c188f0d442b"
+    },
+    "r4-invocation.json": {
+      "source_path": "/tmp/pelican-archive-preview-final-review-0312/r4-invocation.json",
+      "bytes": 1007,
+      "sha256": "sha256:144af5f3886cb1277cf3074f43087a3eddbbc138ea90d57894d9b4684445d277"
+    },
+    "harness-inputs.json": {
+      "source_path": "/tmp/pelican-archive-preview-final-harness-r4-0312/inputs-before.json",
+      "bytes": 264069,
+      "sha256": "sha256:ddf02306df453c22c521ac1ff2e88d17be4c0ce56123d0e38efc1a3f00587b1b"
+    },
+    "attempt1-enospc/receipt.json": {
+      "source_path": "/tmp/pelican-archive-preview-final-harness-0312/receipt.json",
+      "bytes": 773,
+      "sha256": "sha256:36b69aacbc9d777927eec96aedfbd842163748889354d87077dcd45e41267e56"
+    },
+    "attempt1-enospc/harness.log": {
+      "source_path": "/tmp/pelican-archive-preview-final-harness-0312/harness.log",
+      "bytes": 36864,
+      "sha256": "sha256:f1f2e543fb084a46a52091f524b3a1d84a0f706d1d9ba939b2fbcd2ef115c459"
+    },
+    "attempt2-generated-output/receipt.json": {
+      "source_path": "/tmp/pelican-archive-preview-final-harness-r2-0312/receipt.json",
+      "bytes": 770,
+      "sha256": "sha256:4d25272eef255bd4545cd3a28e9063a9521966fdf307c75f08cf9dd6ce1c13ef"
+    },
+    "attempt2-generated-output/harness.log": {
+      "source_path": "/tmp/pelican-archive-preview-final-harness-r2-0312/harness.log",
+      "bytes": 21933,
+      "sha256": "sha256:4c7a463abde9c210a1df0b386ff63d961ddd911961b539f1ac20c365c46b5161"
+    },
+    "attempt3-startup/receipt.json": {
+      "source_path": "/tmp/pelican-archive-preview-final-harness-r3-0312/receipt.json",
+      "bytes": 769,
+      "sha256": "sha256:08f9a075bd4313d5952612242b17d9e72d04e7c2166fe97b05ee3b0ff9e33c8b"
+    },
+    "attempt3-startup/harness.log": {
+      "source_path": "/tmp/pelican-archive-preview-final-harness-r3-0312/harness.log",
+      "bytes": 156,
+      "sha256": "sha256:ef53b39e1f962606fe37fa3d71eb8ff6991c0200bc9c0fa46ea498ec796d4d70"
+    },
+    "attempt4-complete/receipt.json": {
+      "source_path": "/tmp/pelican-archive-preview-final-harness-r4-0312/receipt.json",
+      "bytes": 771,
+      "sha256": "sha256:1191cb0f3387d9e315178e6adc4713e007efb139a32f3b4aef57912a110d9fee"
+    },
+    "attempt4-complete/harness.log": {
+      "source_path": "/tmp/pelican-archive-preview-final-harness-r4-0312/harness.log",
+      "bytes": 45207,
+      "sha256": "sha256:4382befd177342bb394c33016ca11aa1f8aac62d7b7d24ab13748b7cd735a951"
+    },
+    "enospc-generated-test-taxonomy.json.raw": {
+      "source_path": "/tmp/pelican-archive-preview-final-review-0312/enospc-generated-test-taxonomy.json",
+      "bytes": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "attempts": [
+    {
+      "attempt": "attempt1-enospc",
+      "exit_code": 120,
+      "duration_seconds": 167.605,
+      "input_manifest": "harness-inputs.json",
+      "before_after_byte_identical": true
+    },
+    {
+      "attempt": "attempt2-generated-output",
+      "exit_code": 1,
+      "duration_seconds": 75.033,
+      "input_manifest": "harness-inputs.json",
+      "before_after_byte_identical": true
+    },
+    {
+      "attempt": "attempt3-startup",
+      "exit_code": 1,
+      "duration_seconds": 0.093,
+      "input_manifest": "harness-inputs.json",
+      "before_after_byte_identical": true
+    },
+    {
+      "attempt": "attempt4-complete",
+      "exit_code": 0,
+      "duration_seconds": 183.373,
+      "input_manifest": "harness-inputs.json",
+      "before_after_byte_identical": true
+    }
+  ],
+  "preservation": {
+    "original_files": 49,
+    "unfinished_plan_blocks": 78,
+    "protected_files": 44,
+    "release_blockers": 5,
+    "completed_packages": 14,
+    "unfinished_packages": 7,
+    "existing_unfinished_package_issues": [
+      50,
+      170,
+      171,
+      69,
+      114,
+      131,
+      133
+    ],
+    "proposed_new_parent_phase_identities_still_null": 60
+  },
+  "full_harness": {
+    "tests_passed": 2500,
+    "subtests_passed": 58,
+    "explicit_primary_skips": 8,
+    "combined_coverage_percent": 92.32,
+    "public_api_type_completeness_percent": 92.7,
+    "bounded_mutations_killed": 9,
+    "bounded_mutations_total": 9,
+    "taxonomy_categories_passed": 11,
+    "taxonomy_categories_total": 11,
+    "captured_source_inputs": 1892,
+    "captured_source_inputs_unchanged": true
+  },
+  "requirements_waived": false,
+  "evidence_levels_promoted": false,
+  "archive_validator_relaxed": false,
+  "remote_issue_mutations_performed": false,
+  "raw_failure_artifact_publication_note": "The exact zero-byte failed taxonomy output is retained with a .json.raw suffix so it remains inspectable raw failure evidence rather than a repository JSON document. Original failed output, bundle, logs and receipts remain unchanged."
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "pelicanbench.archive-preview-controlled-retry.v1",
+  "source_tree": "7d4bf277d1d114b1d46755d21c388c0d2025ecf0",
+  "source_inputs_and_wrapper_unchanged": true,
+  "TMPDIR": "/dev/shm/pelican-archive-final-harness-r4-0312",
+  "temporary_root_exists": true,
+  "free_bytes": 5225701376,
+  "generated_state_recovery_receipt": "generated-state-recovery.json",
+  "discarded_generated_report_preserved": true,
+  "failed_attempts_preserved": [
+    "/tmp/pelican-archive-preview-final-harness-0312",
+    "/tmp/pelican-archive-preview-final-harness-r2-0312",
+    "/tmp/pelican-archive-preview-final-harness-r3-0312"
+  ],
+  "r3_startup_error": "Root preflight found the report already quarantined by the interrupted agent; a subsequent invocation incorrectly named an uncreated TMPDIR and failed at mktemp before any tests. This invocation checks the existing recovery receipt and creates its new TMPDIR before launch.",
+  "archive_approved": false,
+  "test_assertions_or_limits_changed": false
+}

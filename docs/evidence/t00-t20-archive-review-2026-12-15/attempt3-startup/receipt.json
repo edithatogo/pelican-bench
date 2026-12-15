@@ -1,0 +1,16 @@
+{
+  "actual_import_path": "/tmp/pelican-archive-preview-final-0312/src/pelicanbench/__init__.py",
+  "archive_approved": false,
+  "base_head": "493625694e360ae2dd963ef26dc14962befccbda",
+  "changed_inputs": [],
+  "duration_seconds": 0.093,
+  "exit_code": 1,
+  "input_count": 1892,
+  "input_files_unchanged": true,
+  "inputs_after_sha256": "sha256:ddf02306df453c22c521ac1ff2e88d17be4c0ce56123d0e38efc1a3f00587b1b",
+  "inputs_before_sha256": "sha256:ddf02306df453c22c521ac1ff2e88d17be4c0ce56123d0e38efc1a3f00587b1b",
+  "live_privacy_provider": "44d047c547f64f36072c2dfef24f0e28db2ce93d",
+  "log_sha256": "sha256:ef53b39e1f962606fe37fa3d71eb8ff6991c0200bc9c0fa46ea498ec796d4d70",
+  "preview_index_tree": "7d4bf277d1d114b1d46755d21c388c0d2025ecf0",
+  "preview_only": true
+}

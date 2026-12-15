@@ -1,0 +1,478 @@
+{
+  "T12_compatibility": {
+    "files": [
+      {
+        "bytes": 1974,
+        "compatibility_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/spec.md",
+        "sha256": "sha256:945408fc53e41a559861e0f2c84162955658b203a4c13c6403ee44a11f6d7e6e",
+        "source_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/spec.md"
+      },
+      {
+        "bytes": 11602,
+        "compatibility_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md",
+        "sha256": "sha256:886e6cb70bdcb2e08c47bbb066fe7e6d9c34036fdf972dc89e9be0283e163315",
+        "source_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md"
+      },
+      {
+        "bytes": 7995,
+        "compatibility_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/merge-conflict-detector-adoption-20261202.md",
+        "sha256": "sha256:5472535b3630580537404a708c48b391d060622c82f513e07aa55f040b77eee5",
+        "source_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/merge-conflict-detector-adoption-20261202.md"
+      }
+    ],
+    "folder_exactly_index_spec_plan_adoption": true,
+    "independently_resolved_relative_endpoints": [
+      {
+        "destination": "../../../docs/review-remediation-2026-12-15.md",
+        "source": "plan.md",
+        "target": "docs/review-remediation-2026-12-15.md"
+      },
+      {
+        "destination": "../../../docs/remaining-work-completion-2026-12-15.md",
+        "source": "plan.md",
+        "target": "docs/remaining-work-completion-2026-12-15.md"
+      },
+      {
+        "destination": "spec.md",
+        "source": "merge-conflict-detector-adoption-20261202.md",
+        "target": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/spec.md"
+      },
+      {
+        "destination": "plan.md",
+        "source": "merge-conflict-detector-adoption-20261202.md",
+        "target": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md"
+      },
+      {
+        "destination": "../../workflow.md",
+        "source": "merge-conflict-detector-adoption-20261202.md",
+        "target": "conductor/workflow.md"
+      },
+      {
+        "destination": "../../../docs/decision-log.md",
+        "source": "merge-conflict-detector-adoption-20261202.md",
+        "target": "docs/decision-log.md"
+      },
+      {
+        "destination": "../../../docs/entire-provenance.md",
+        "source": "merge-conflict-detector-adoption-20261202.md",
+        "target": "docs/entire-provenance.md"
+      },
+      {
+        "destination": "../../archive/t12-ci-cd-supply-chain-and-entire-provenance/index.md",
+        "source": "index.md",
+        "target": "conductor/archive/t12-ci-cd-supply-chain-and-entire-provenance/index.md"
+      },
+      {
+        "destination": "../t33-supply-chain-provenance-acceptance/index.md",
+        "source": "index.md",
+        "target": "conductor/tracks/t33-supply-chain-provenance-acceptance/index.md"
+      }
+    ],
+    "no_metadata_json": true,
+    "same_depth": true
+  },
+  "approved": false,
+  "attempts": [
+    {
+      "attempt": "r1",
+      "duration_seconds": 167.605,
+      "exit_code": 120,
+      "files": {
+        "harness.log": {
+          "bytes": 36864,
+          "path": "/tmp/pelican-archive-preview-final-harness-0312/harness.log",
+          "sha256": "sha256:f1f2e543fb084a46a52091f524b3a1d84a0f706d1d9ba939b2fbcd2ef115c459"
+        },
+        "inputs-after.json": {
+          "bytes": 264069,
+          "path": "/tmp/pelican-archive-preview-final-harness-0312/inputs-after.json",
+          "sha256": "sha256:ddf02306df453c22c521ac1ff2e88d17be4c0ce56123d0e38efc1a3f00587b1b"
+        },
+        "inputs-before.json": {
+          "bytes": 264069,
+          "path": "/tmp/pelican-archive-preview-final-harness-0312/inputs-before.json",
+          "sha256": "sha256:ddf02306df453c22c521ac1ff2e88d17be4c0ce56123d0e38efc1a3f00587b1b"
+        },
+        "receipt.json": {
+          "bytes": 773,
+          "path": "/tmp/pelican-archive-preview-final-harness-0312/receipt.json",
+          "sha256": "sha256:36b69aacbc9d777927eec96aedfbd842163748889354d87077dcd45e41267e56"
+        }
+      },
+      "input_count": 1892,
+      "inputs_unchanged": true
+    },
+    {
+      "attempt": "r2",
+      "duration_seconds": 75.033,
+      "exit_code": 1,
+      "files": {
+        "harness.log": {
+          "bytes": 21933,
+          "path": "/tmp/pelican-archive-preview-final-harness-r2-0312/harness.log",
+          "sha256": "sha256:4c7a463abde9c210a1df0b386ff63d961ddd911961b539f1ac20c365c46b5161"
+        },
+        "inputs-after.json": {
+          "bytes": 264069,
+          "path": "/tmp/pelican-archive-preview-final-harness-r2-0312/inputs-after.json",
+          "sha256": "sha256:ddf02306df453c22c521ac1ff2e88d17be4c0ce56123d0e38efc1a3f00587b1b"
+        },
+        "inputs-before.json": {
+          "bytes": 264069,
+          "path": "/tmp/pelican-archive-preview-final-harness-r2-0312/inputs-before.json",
+          "sha256": "sha256:ddf02306df453c22c521ac1ff2e88d17be4c0ce56123d0e38efc1a3f00587b1b"
+        },
+        "receipt.json": {
+          "bytes": 770,
+          "path": "/tmp/pelican-archive-preview-final-harness-r2-0312/receipt.json",
+          "sha256": "sha256:4d25272eef255bd4545cd3a28e9063a9521966fdf307c75f08cf9dd6ce1c13ef"
+        }
+      },
+      "input_count": 1892,
+      "inputs_unchanged": true
+    },
+    {
+      "attempt": "r3",
+      "duration_seconds": 0.093,
+      "exit_code": 1,
+      "files": {
+        "harness.log": {
+          "bytes": 156,
+          "path": "/tmp/pelican-archive-preview-final-harness-r3-0312/harness.log",
+          "sha256": "sha256:ef53b39e1f962606fe37fa3d71eb8ff6991c0200bc9c0fa46ea498ec796d4d70"
+        },
+        "inputs-after.json": {
+          "bytes": 264069,
+          "path": "/tmp/pelican-archive-preview-final-harness-r3-0312/inputs-after.json",
+          "sha256": "sha256:ddf02306df453c22c521ac1ff2e88d17be4c0ce56123d0e38efc1a3f00587b1b"
+        },
+        "inputs-before.json": {
+          "bytes": 264069,
+          "path": "/tmp/pelican-archive-preview-final-harness-r3-0312/inputs-before.json",
+          "sha256": "sha256:ddf02306df453c22c521ac1ff2e88d17be4c0ce56123d0e38efc1a3f00587b1b"
+        },
+        "receipt.json": {
+          "bytes": 769,
+          "path": "/tmp/pelican-archive-preview-final-harness-r3-0312/receipt.json",
+          "sha256": "sha256:08f9a075bd4313d5952612242b17d9e72d04e7c2166fe97b05ee3b0ff9e33c8b"
+        }
+      },
+      "input_count": 1892,
+      "inputs_unchanged": true
+    },
+    {
+      "attempt": "r4",
+      "duration_seconds": 183.373,
+      "exit_code": 0,
+      "files": {
+        "harness.log": {
+          "bytes": 45207,
+          "path": "/tmp/pelican-archive-preview-final-harness-r4-0312/harness.log",
+          "sha256": "sha256:4382befd177342bb394c33016ca11aa1f8aac62d7b7d24ab13748b7cd735a951"
+        },
+        "inputs-after.json": {
+          "bytes": 264069,
+          "path": "/tmp/pelican-archive-preview-final-harness-r4-0312/inputs-after.json",
+          "sha256": "sha256:ddf02306df453c22c521ac1ff2e88d17be4c0ce56123d0e38efc1a3f00587b1b"
+        },
+        "inputs-before.json": {
+          "bytes": 264069,
+          "path": "/tmp/pelican-archive-preview-final-harness-r4-0312/inputs-before.json",
+          "sha256": "sha256:ddf02306df453c22c521ac1ff2e88d17be4c0ce56123d0e38efc1a3f00587b1b"
+        },
+        "receipt.json": {
+          "bytes": 771,
+          "path": "/tmp/pelican-archive-preview-final-harness-r4-0312/receipt.json",
+          "sha256": "sha256:1191cb0f3387d9e315178e6adc4713e007efb139a32f3b4aef57912a110d9fee"
+        }
+      },
+      "input_count": 1892,
+      "inputs_unchanged": true
+    }
+  ],
+  "authoritative_archive_applied": false,
+  "authority": {
+    "authoritative_source_mutations": false,
+    "canonical_transfer_relations_added": false,
+    "decision": null,
+    "generated_metadata_approved": false,
+    "proposal_approved": false,
+    "registry_approved": false,
+    "remote_issue_mutations": false
+  },
+  "bindings": {
+    "complete_inventory": {
+      "bytes": 88577,
+      "path": "/tmp/pelican-archive-preview-final-review-0312/preview-index-inventory.json",
+      "sha256": "sha256:12646daa2b37adaf7319ca8fb82638aaca4bc3f34825358502d457019d6c78db"
+    },
+    "exact_failed_generated_output": {
+      "bytes": 0,
+      "path": "/tmp/pelican-archive-preview-final-review-0312/enospc-generated-test-taxonomy.json",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "execution_wrapper": {
+      "bytes": 2987,
+      "path": "/tmp/run-pelican-archive-preview-full-harness-0312.py",
+      "sha256": "sha256:05d21a1aecbab7f944b785a04a7f74e0af29f787a6ed41f138b0f539abcd1299"
+    },
+    "generated_state_recovery": {
+      "bytes": 1069,
+      "path": "/tmp/pelican-archive-preview-final-review-0312/generated-state-recovery.json",
+      "sha256": "sha256:404c125cc2c6281aad684007b6544c9100f2f9414c8ac29283fc0d82de16007b"
+    },
+    "helper": {
+      "bytes": 27637,
+      "path": "/tmp/prepare-pelican-archive-preview-0312.py",
+      "sha256": "sha256:fefc6739b826c198ac58a6001422a9d2e465aaf8de17d0b4432f639a8779c0e7"
+    },
+    "navigation_audit": {
+      "bytes": 3444,
+      "path": "/tmp/pelican-archive-preview-final-review-0312/navigation-audit.json",
+      "sha256": "sha256:64ae971eacb96507e437b9c14afe4be5682d3872e26de276d912d43aeec5d124"
+    },
+    "preliminary_review": {
+      "bytes": 6705,
+      "path": "/tmp/pelican-preliminary-archive-preview-independent-review-0312.json",
+      "sha256": "sha256:26bb93deec3302c025b911b373492827d3223dffdd7d016c747822d16617b7d5"
+    },
+    "prepare_receipt": {
+      "bytes": 1848,
+      "path": "/tmp/pelican-archive-preview-final-review-0312/prepare-receipt.json",
+      "sha256": "sha256:8ccfe23213b29e0383e94f16ccf203715c4a527eee9e1928925efc7bad03bc2f"
+    },
+    "preservation_review": {
+      "bytes": 8956,
+      "path": "/tmp/pelican-final-archive-preview-preservation-0312.json",
+      "sha256": "sha256:1d61cc32eb669ecee7aeb07dffc44ea792a629e61556716cc27945df1af5e11b"
+    },
+    "promotion_checklist_v2": {
+      "bytes": 20390,
+      "path": "/tmp/pelican-archive-promotion-checklist-2026-12-15-v2.md",
+      "sha256": "sha256:755518f9973d944a43c87fc12894f1a75f505c691a56d184803ce066c956fe28"
+    },
+    "proposal": {
+      "bytes": 650068,
+      "path": "/tmp/pelican-archive-proposal-final-0312/benchmark/evidence/t00-t20-finalization-2026-12-15/archive-handoff-proposal.json",
+      "sha256": "sha256:b9dc8675ca10045109825215db772e4a33a836a94737b200835d557fe98a3904"
+    },
+    "proposal_markdown": {
+      "bytes": 8020,
+      "path": "/tmp/pelican-archive-proposal-final-0312/docs/t00-t20-archive-proposal-2026-12-15.md",
+      "sha256": "sha256:62c1119c0f8301c9d34b8166d219df4e119b0b255c260155d4ba067cfa06e1d9"
+    },
+    "r4_invocation": {
+      "bytes": 1007,
+      "path": "/tmp/pelican-archive-preview-final-review-0312/r4-invocation.json",
+      "sha256": "sha256:144af5f3886cb1277cf3074f43087a3eddbbc138ea90d57894d9b4684445d277"
+    },
+    "reconciliation_review": {
+      "bytes": 890,
+      "path": "/tmp/pelican-final-source-reconciliation-check-0312.json",
+      "sha256": "sha256:60a7c574677430d3b854d22e0554f1dba95dd1f5e9e9fdc4d9766c24dbb2e037"
+    },
+    "staged_diff": {
+      "bytes": 2412712,
+      "path": "/tmp/pelican-archive-preview-final-review-0312/preview-staged-diff.patch",
+      "sha256": "sha256:c95fe44ba36e53e818f0b445910a16e4b04a9e934360e43b46f8ddb770c57549"
+    }
+  },
+  "code_boundary": {
+    "exact_count_substitutions_only": true,
+    "helper_unchanged_from_reviewed_corrected_preliminary": true,
+    "only_preview_code_changes": [
+      "src/pelicanbench/validation.py",
+      "tests/test_workgraph_release.py"
+    ],
+    "strict_archive_validator_unchanged": true
+  },
+  "failure_history": {
+    "r1": "Exit 120 after primary tests and 9/9 bounded mutation controls: shared /tmp filesystem exhausted (Errno 28).",
+    "r2": "Exit 1: three primary tests correctly rejected the zero-byte ignored artifacts/test-taxonomy.json left by r1; 2497 other tests and 58 subtests passed, with eight explicit skips.",
+    "r3": "Exit 1 before any tests: invocation named an uncreated TMPDIR, so mktemp failed.",
+    "r4": "The same source/index/assertions/limits passed after preserving and quarantining only the ignored zero-byte report and creating a separate task-owned temporary directory. No earlier attempt was relabeled successful."
+  },
+  "final_qualification": {
+    "all_1892_before_after_current_input_hashes_match": true,
+    "bounded_mutation_killed": 9,
+    "bounded_mutation_total": 9,
+    "combined_coverage_percent": 92.32,
+    "completion_marker": "HARNESS_OK",
+    "existing_project_identities_ready": 178,
+    "exit_code": 0,
+    "explicit_skips": [
+      "SKIPPED [1] tests/contract/test_ontology_shacl_runner.py:62: optional genuine SHACL engine unavailable; not SHACL success",
+      "SKIPPED [1] tests/contract/test_repository_maintenance.py:527: Pinned source is exercised in the dedicated maintenance validation job",
+      "SKIPPED [1] tests/contract/test_repository_maintenance.py:467: Pinned source is exercised in the dedicated maintenance validation job",
+      "SKIPPED [1] tests/contract/test_repository_maintenance.py:501: Pinned source is exercised in the dedicated maintenance validation job",
+      "SKIPPED [1] tests/contract/test_repository_maintenance.py:484: Pinned source is exercised in the dedicated maintenance validation job",
+      "SKIPPED [1] tests/contract/test_repository_maintenance.py:513: Pinned source is exercised in the dedicated maintenance validation job",
+      "SKIPPED [1] tests/contract/test_repository_maintenance.py:437: Pinned source is exercised in the dedicated maintenance validation job",
+      "SKIPPED [1] tests/unit/test_mutation_workspace.py:143: requires the lock-pinned optional mutation extra",
+      "Vale lane skipped: executable unavailable; repository-native prose audit passed.",
+      "Rust lane skipped: cargo unavailable.",
+      "Mojo lane skipped: compiler unavailable.",
+      "Nightly Rust lane skipped: nightly toolchain unavailable.",
+      "Free-threaded lane skipped: interpreter found but pytest is unavailable.",
+      "Entire runtime check skipped: CLI unavailable; project settings are validated."
+    ],
+    "input_inventory_covers_all_regular_files_in_preview_tree": true,
+    "issue_work_items": 238,
+    "new_parent_phase_identities_unallocated": 60,
+    "primary_skips": 8,
+    "primary_tests_passed": 2500,
+    "quality_gates": {
+      "coverage_combined": true,
+      "coverage_line": true,
+      "evidence_complete": true,
+      "mutation_smoke": true,
+      "prose_audit": true,
+      "static_audit": true,
+      "test_taxonomy": true
+    },
+    "stage_headers": [
+      "== Syntax ==",
+      "== Unit, malicious, integration, and contract tests ==",
+      "== Repository contracts and release assurance ==",
+      "== First-party ecosystem and model qualification audit ==",
+      "== GitHub work graph dry run ==",
+      "== Prospective candidate, empirical bridge, and canary commitments ==",
+      "== Deterministic model and judge qualification plans ==",
+      "== Deterministic staged prospective execution plan ==",
+      "== Normative scorer metamorphic challenge ==",
+      "== Bounded deterministic SVG mutation fuzzing ==",
+      "== Coverage-guided SVG mutation fuzzing ==",
+      "== Cross-renderer bridge ==",
+      "== Deterministic fixture replay ==",
+      "== Deterministic SBOM ==",
+      "== Deterministic publication hand-off ==",
+      "== repository-standards verification receipt ==",
+      "== Dependency-free quality, prose, toolchain, mutation, and taxonomy gates ==",
+      "== Ruff ==",
+      "== Ty (fast type check) ==",
+      "== Pyright ==",
+      "== Pyright public-API type completeness =="
+    ],
+    "subtests_passed": 58,
+    "taxonomy_passed": 11,
+    "taxonomy_total": 11,
+    "unchanged_gitlink": ".agents/plugins/conductor"
+  },
+  "findings": [],
+  "limits": [
+    "This is a local full-harness qualification of the exact unapproved preview. Earlier hosted source receipts are historical and do not execute hypothetical archive metadata or the two count substitutions.",
+    "No owner scope decision, acceptance-transfer approval, authoritative archive application or remote issue move is supplied by these receipts.",
+    "All 78 incomplete blocks and unfinished implementation/scientific/human/release obligations remain binding; delivered engineering artifacts alone define the proposed predecessor scope.",
+    "The source retention review used the committed disposition and local original ZIPs; it did not independently refetch Library durability. No omitted raw SVG candidate strings are reproduced here.",
+    "Optional unavailable tools and eight primary-suite skips are preserved explicitly. The 9/9 bounded mutation lane is not a new full native mutation campaign."
+  ],
+  "passed": true,
+  "preparation_source_commit": "git-sha1:493625694e360ae2dd963ef26dc14962befccbda",
+  "preparation_source_tree": "git-sha1:7861836510adc2eb905f74f018408f0b8c955cbd",
+  "preservation": {
+    "all_12_registry_transfer_snapshots_equal_proposal": true,
+    "all_24_generated_metadata_match_exact_expected_records": true,
+    "all_60_new_parent_phase_ids_null": true,
+    "all_original_parent_phase_ids_preserved": true,
+    "all_other_16_manifest_tracks_unchanged": true,
+    "completed_packages_retained_original": 14,
+    "embedded_package_records_compared": 1,
+    "global_package_records_compared": 26,
+    "incomplete_blocks": 78,
+    "incomplete_blocks_by_track": {
+      "T06": 6,
+      "T07": 8,
+      "T08": 5,
+      "T09": 7,
+      "T10": 5,
+      "T12": 7,
+      "T14": 5,
+      "T15": 7,
+      "T16": 5,
+      "T17": 8,
+      "T19": 4,
+      "T20": 11
+    },
+    "original_inherited_files": 49,
+    "phases": 160,
+    "protected_anchor_files": 44,
+    "receiving_evidence_files": 5,
+    "release_blockers": 5,
+    "same_issue_packages": [
+      {
+        "original_id": "T07-P2-W03",
+        "preview_id": "T29-P2-W03",
+        "same_issue_number": 50,
+        "status": "planned"
+      },
+      {
+        "original_id": "T07-P2-W04",
+        "preview_id": "T29-P2-W04",
+        "same_issue_number": 170,
+        "status": "partial"
+      },
+      {
+        "original_id": "T07-P3-W01",
+        "preview_id": "T29-P3-W01",
+        "same_issue_number": 171,
+        "status": "planned"
+      },
+      {
+        "original_id": "T10-P2-W04",
+        "preview_id": "T32-P2-W04",
+        "same_issue_number": 69,
+        "status": "partial"
+      },
+      {
+        "original_id": "T17-P2-W03",
+        "preview_id": "T37-P2-W03",
+        "same_issue_number": 114,
+        "status": "partial"
+      },
+      {
+        "original_id": "T20-P2-W02",
+        "preview_id": "T39-P2-W02",
+        "same_issue_number": 131,
+        "status": "partial"
+      },
+      {
+        "original_id": "T20-P3-W01",
+        "preview_id": "T39-P3-W01",
+        "same_issue_number": 133,
+        "status": "blocked"
+      }
+    ],
+    "source_dependencies": 11,
+    "tracks": 40,
+    "unfinished_packages_unchanged_except_id_owner": 7,
+    "work_items": 238,
+    "work_packages": 33
+  },
+  "preview_tree": "git-sha1:7d4bf277d1d114b1d46755d21c388c0d2025ecf0",
+  "read_only": true,
+  "receiving_merge": {
+    "commit": "git-sha1:8b934826a8c156f2cff4c01b7626994b50972c6d",
+    "ordinary_receiving_merge_is_not_scope_approval": true,
+    "parents": [
+      "git-sha1:b62653069ac255ce2844ff41b142bf8f45564190",
+      "git-sha1:493625694e360ae2dd963ef26dc14962befccbda"
+    ],
+    "tree": "git-sha1:7861836510adc2eb905f74f018408f0b8c955cbd",
+    "tree_identical_to_preparation_source": true
+  },
+  "remote_mutations": false,
+  "review_date": "2026-12-15",
+  "reviewer": "review_code_fixes",
+  "reviewer_reexecuted_tests": false,
+  "schema_version": "pelicanbench.final-archive-preview-independent-review.v1",
+  "scope_decision": null,
+  "scope_wording": {
+    "all_inherited_requirements_and_blocks_verbatim": true,
+    "archive_boundary": "Delivered engineering artifacts only; complete phase values explicitly hypothetical and unapproved.",
+    "unfinished_implementation_remains_explicit": {
+      "T09": "Computational/inference qualification remains: all seven diagnostic settings retain a 17/20 coefficient below the predeclared 90-percent floor. Final outcomes/allocation, prospective data and independent statistical reproduction remain separate.",
+      "T14": "Preserve D044 and separate collection/analysis/unblinding/promotion authorities. A participant-specific production route remains contingent unimplemented scope; generic T07 operations do not complete it. Human calibration and independent recovery remain open.",
+      "T20": "Single version authority; F05 authorized-release SBOM/audit/attestation/reproduction; security-update writer ownership; persistent deposit/registry; structured CLI logging/retention; representative performance/noise budgets; independent study and sustained production history."
+    }
+  }
+}
