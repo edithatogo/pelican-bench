@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "assessment_status": "provisional",
+  "repository": "edithatogo/pelican-bench",
+  "repository_id": "1318907000",
+  "workflow_commit": "bee3e1cce466e16a0f79fbb9bc6a0d598b0758c5",
+  "run_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49570382173",
+  "run_attempt": "1",
+  "scan_job_result": "failure",
+  "scan_step_outcome": "failure",
+  "scanner_action": "fair-software/howfairis-github-action@4c11146488125aa6e1531184eed51d781bcd5871",
+  "scanner_input": "https://github.com/edithatogo/pelican-bench",
+  "scanner_commit_binding": "remote default branch; exact observed commit is not exposed by the action",
+  "runtime_reproducibility": "upstream base image and package resolutions are mutable",
+  "components": {
+    "repository": "unknown",
+    "license": "unknown",
+    "registry": "unknown",
+    "citation": "unknown",
+    "checklist": "unknown"
+  },
+  "component_evidence": "Review the upstream console results in the scan job; this action exposes no structured component outputs.",
+  "exit_status_meaning": "Normal howfairis exit status checks README badge consistency; success does not mean all five recommendations are met.",
+  "fair_pass_claimed": false,
+  "owner_acceptance_claimed": false
+}

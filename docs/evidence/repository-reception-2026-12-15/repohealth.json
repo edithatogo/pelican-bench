@@ -1,0 +1,468 @@
+{
+  "schema_version": "1.0",
+  "version": "0.5.3",
+  "repo_path": "/home/runner/work/pelican-bench/pelican-bench",
+  "timestamp": "2026-12-15T15:01:57Z",
+  "duration_ms": 189,
+  "score": 89,
+  "max_score": 100,
+  "raw_max": 96,
+  "grade": "A-",
+  "categories": [
+    {
+      "name": "docs",
+      "label": "Documentation",
+      "score": 15,
+      "max_score": 15
+    },
+    {
+      "name": "tests",
+      "label": "Testing",
+      "score": 16,
+      "max_score": 20
+    },
+    {
+      "name": "cicd",
+      "label": "CI/CD",
+      "score": 15,
+      "max_score": 15
+    },
+    {
+      "name": "deps",
+      "label": "Dependencies",
+      "score": 8,
+      "max_score": 9
+    },
+    {
+      "name": "security",
+      "label": "Security",
+      "score": 9,
+      "max_score": 10
+    },
+    {
+      "name": "stats",
+      "label": "Code Statistics",
+      "score": 3,
+      "max_score": 5
+    },
+    {
+      "name": "activity",
+      "label": "Activity",
+      "score": 12,
+      "max_score": 15
+    },
+    {
+      "name": "todo",
+      "label": "TODO / Technical Debt",
+      "score": 7,
+      "max_score": 7
+    }
+  ],
+  "checks": [
+    {
+      "id": "DOC-01",
+      "category": "docs",
+      "name": "README exists",
+      "status": "full",
+      "points": 4,
+      "max_points": 4,
+      "details": "README.md found",
+      "suggestion": ""
+    },
+    {
+      "id": "DOC-02",
+      "category": "docs",
+      "name": "README has content",
+      "status": "full",
+      "points": 2,
+      "max_points": 2,
+      "details": "README has substantive content with sections",
+      "suggestion": ""
+    },
+    {
+      "id": "DOC-03",
+      "category": "docs",
+      "name": "LICENSE exists",
+      "status": "full",
+      "points": 3,
+      "max_points": 3,
+      "details": "LICENSE found",
+      "suggestion": ""
+    },
+    {
+      "id": "DOC-04",
+      "category": "docs",
+      "name": "CONTRIBUTING exists",
+      "status": "full",
+      "points": 2,
+      "max_points": 2,
+      "details": "CONTRIBUTING.md found",
+      "suggestion": ""
+    },
+    {
+      "id": "DOC-05",
+      "category": "docs",
+      "name": "CODE_OF_CONDUCT exists",
+      "status": "full",
+      "points": 1,
+      "max_points": 1,
+      "details": "CODE_OF_CONDUCT.md found",
+      "suggestion": ""
+    },
+    {
+      "id": "DOC-06",
+      "category": "docs",
+      "name": "SECURITY.md exists",
+      "status": "full",
+      "points": 2,
+      "max_points": 2,
+      "details": "SECURITY.md found",
+      "suggestion": ""
+    },
+    {
+      "id": "DOC-07",
+      "category": "docs",
+      "name": "CHANGELOG exists",
+      "status": "full",
+      "points": 1,
+      "max_points": 1,
+      "details": "CHANGELOG.md found",
+      "suggestion": ""
+    },
+    {
+      "id": "TST-01",
+      "category": "tests",
+      "name": "Test files detected",
+      "status": "full",
+      "points": 8,
+      "max_points": 8,
+      "details": "169 test files",
+      "suggestion": ""
+    },
+    {
+      "id": "TST-02",
+      "category": "tests",
+      "name": "Test directory exists",
+      "status": "full",
+      "points": 2,
+      "max_points": 2,
+      "details": "hf/openenv/tests/",
+      "suggestion": ""
+    },
+    {
+      "id": "TST-03",
+      "category": "tests",
+      "name": "Test framework configured",
+      "status": "none",
+      "points": 0,
+      "max_points": 4,
+      "details": "No test framework configuration found",
+      "suggestion": "Configure a test framework for your project"
+    },
+    {
+      "id": "TST-04",
+      "category": "tests",
+      "name": "Coverage config exists",
+      "status": "full",
+      "points": 3,
+      "max_points": 3,
+      "details": "codecov.yml",
+      "suggestion": ""
+    },
+    {
+      "id": "TST-05",
+      "category": "tests",
+      "name": "Test-to-source ratio",
+      "status": "full",
+      "points": 3,
+      "max_points": 3,
+      "details": "169 test files / 191 source files (88%)",
+      "suggestion": ""
+    },
+    {
+      "id": "CI-01",
+      "category": "cicd",
+      "name": "CI configuration exists",
+      "status": "full",
+      "points": 6,
+      "max_points": 6,
+      "details": "GitHub Actions",
+      "suggestion": ""
+    },
+    {
+      "id": "CI-02",
+      "category": "cicd",
+      "name": "CI runs tests",
+      "status": "full",
+      "points": 4,
+      "max_points": 4,
+      "details": "Test command found in CI",
+      "suggestion": ""
+    },
+    {
+      "id": "CI-03",
+      "category": "cicd",
+      "name": "CI runs linter",
+      "status": "full",
+      "points": 3,
+      "max_points": 3,
+      "details": "Linter found in CI",
+      "suggestion": ""
+    },
+    {
+      "id": "CI-04",
+      "category": "cicd",
+      "name": "CI runs build",
+      "status": "full",
+      "points": 2,
+      "max_points": 2,
+      "details": "Build command found in CI",
+      "suggestion": ""
+    },
+    {
+      "id": "DEP-01",
+      "category": "deps",
+      "name": "Lockfile exists",
+      "status": "full",
+      "points": 4,
+      "max_points": 4,
+      "details": "Cargo.lock found",
+      "suggestion": ""
+    },
+    {
+      "id": "DEP-02",
+      "category": "deps",
+      "name": "Package manager detected",
+      "status": "full",
+      "points": 2,
+      "max_points": 2,
+      "details": "Cargo.toml found",
+      "suggestion": ""
+    },
+    {
+      "id": "DEP-03",
+      "category": "deps",
+      "name": "Lockfile freshness",
+      "status": "partial",
+      "points": 1,
+      "max_points": 2,
+      "details": "Cargo.lock not updated in over 90 days",
+      "suggestion": "Update your dependencies to keep the lockfile current"
+    },
+    {
+      "id": "DEP-05",
+      "category": "deps",
+      "name": "Dependency count",
+      "status": "skipped",
+      "points": 0,
+      "max_points": 1,
+      "details": "Could not parse dependency manifest",
+      "suggestion": ""
+    },
+    {
+      "id": "SEC-02",
+      "category": "security",
+      "name": "No secrets in repo",
+      "status": "full",
+      "points": 4,
+      "max_points": 4,
+      "details": "No secret patterns detected in source files",
+      "suggestion": ""
+    },
+    {
+      "id": "SEC-03",
+      "category": "security",
+      "name": ".gitignore covers secrets",
+      "status": "partial",
+      "points": 1,
+      "max_points": 2,
+      "details": ".gitignore covers some but not all secret patterns",
+      "suggestion": "Add .env, *.pem, *.key, and credentials entries to .gitignore"
+    },
+    {
+      "id": "SEC-04",
+      "category": "security",
+      "name": "Dependency pinning",
+      "status": "full",
+      "points": 2,
+      "max_points": 2,
+      "details": "Cargo.lock pins dependency versions",
+      "suggestion": ""
+    },
+    {
+      "id": "SEC-05",
+      "category": "security",
+      "name": "Branch protection indicators",
+      "status": "full",
+      "points": 2,
+      "max_points": 2,
+      "details": ".github/CODEOWNERS found",
+      "suggestion": ""
+    },
+    {
+      "id": "STAT-01",
+      "category": "stats",
+      "name": "Source files exist",
+      "status": "full",
+      "points": 1,
+      "max_points": 1,
+      "details": "202 source files",
+      "suggestion": ""
+    },
+    {
+      "id": "STAT-02",
+      "category": "stats",
+      "name": "Language diversity",
+      "status": "full",
+      "points": 1,
+      "max_points": 1,
+      "details": "6 languages",
+      "suggestion": ""
+    },
+    {
+      "id": "STAT-03",
+      "category": "stats",
+      "name": "Comment ratio",
+      "status": "none",
+      "points": 0,
+      "max_points": 2,
+      "details": "1% comment ratio",
+      "suggestion": "Add comments to explain non-obvious code (currently \u003c5%)"
+    },
+    {
+      "id": "STAT-04",
+      "category": "stats",
+      "name": "No vendor bloat",
+      "status": "full",
+      "points": 1,
+      "max_points": 1,
+      "details": "No vendor bloat detected",
+      "suggestion": ""
+    },
+    {
+      "id": "ACT-01",
+      "category": "activity",
+      "name": "Recent commit",
+      "status": "full",
+      "points": 5,
+      "max_points": 5,
+      "details": "today",
+      "suggestion": ""
+    },
+    {
+      "id": "ACT-02",
+      "category": "activity",
+      "name": "Commit frequency",
+      "status": "full",
+      "points": 3,
+      "max_points": 3,
+      "details": "117 commits in last 6 months",
+      "suggestion": ""
+    },
+    {
+      "id": "ACT-03",
+      "category": "activity",
+      "name": "Contributors",
+      "status": "partial",
+      "points": 1,
+      "max_points": 3,
+      "details": "5 contributors",
+      "suggestion": "Increase contributor count to improve bus factor"
+    },
+    {
+      "id": "ACT-04",
+      "category": "activity",
+      "name": "Release exists",
+      "status": "full",
+      "points": 2,
+      "max_points": 2,
+      "details": "5 release tags",
+      "suggestion": ""
+    },
+    {
+      "id": "ACT-05",
+      "category": "activity",
+      "name": "Bus factor",
+      "status": "partial",
+      "points": 1,
+      "max_points": 2,
+      "details": "bus factor 2",
+      "suggestion": "Spread knowledge across more contributors"
+    },
+    {
+      "id": "TODO-01",
+      "category": "todo",
+      "name": "TODO/FIXME count",
+      "status": "full",
+      "points": 3,
+      "max_points": 3,
+      "details": "0 TODO/FIXME markers found",
+      "suggestion": ""
+    },
+    {
+      "id": "TODO-02",
+      "category": "todo",
+      "name": "TODO density per KLOC",
+      "status": "full",
+      "points": 2,
+      "max_points": 2,
+      "details": "0.0 TODO/FIXME markers per KLOC",
+      "suggestion": ""
+    },
+    {
+      "id": "TODO-03",
+      "category": "todo",
+      "name": "No critical TODO markers",
+      "status": "full",
+      "points": 2,
+      "max_points": 2,
+      "details": "No critical TODO markers found",
+      "suggestion": ""
+    }
+  ],
+  "suggestions": [
+    {
+      "check_id": "TST-03",
+      "impact": 4,
+      "message": "Configure a test framework for your project"
+    },
+    {
+      "check_id": "ACT-03",
+      "impact": 2,
+      "message": "Increase contributor count to improve bus factor"
+    },
+    {
+      "check_id": "STAT-03",
+      "impact": 2,
+      "message": "Add comments to explain non-obvious code (currently \u003c5%)"
+    },
+    {
+      "check_id": "ACT-05",
+      "impact": 1,
+      "message": "Spread knowledge across more contributors"
+    },
+    {
+      "check_id": "DEP-03",
+      "impact": 1,
+      "message": "Update your dependencies to keep the lockfile current"
+    },
+    {
+      "check_id": "SEC-03",
+      "impact": 1,
+      "message": "Add .env, *.pem, *.key, and credentials entries to .gitignore"
+    }
+  ],
+  "languages": {
+    "CSS": 5,
+    "HTML": 6,
+    "JSON": 403,
+    "JavaScript": 2,
+    "Markdown": 279,
+    "Python": 348,
+    "Rust": 2,
+    "Shell": 8,
+    "TOML": 7,
+    "YAML": 47
+  },
+  "files_analyzed": 1496
+}

@@ -1,0 +1,236 @@
+{
+  "schema_version": "pelican-reception-documentation-independent-review-v1",
+  "review_date": "2026-12-15",
+  "reviewer": "security_fair_audit",
+  "branch": "docs/standards-reception-20261215",
+  "scope": "Read-only review of the documentation-only standards reception and compact evidence. No runtime tests, repository edits or remote mutations performed by this reviewer.",
+  "verdict": "No unresolved blocking findings in the reviewed bytes. Two wording findings and the pending advisory cross-reference are resolved.",
+  "reviewed_files": [
+    {
+      "path": "docs/repository-reception-2026-12-15.md",
+      "sha256": "sha256:3f022cb8c279db6b01093dc61593ffd4c37e59f2b9b9fabd9bd12f0a667e5771",
+      "bytes": 10391,
+      "same_as_index": true
+    },
+    {
+      "path": "docs/fair-software.md",
+      "sha256": "sha256:fdeabf97ab54108af771a3329662dd29e7f3375fbf8628ab856714717853c31d",
+      "bytes": 13687,
+      "same_as_index": true
+    },
+    {
+      "path": "docs/repository-standards.md",
+      "sha256": "sha256:a87d2cd16cecf61bd373245030ea1e95c51f562c76b6b230f8672c811cad5c69",
+      "bytes": 19597,
+      "same_as_index": true
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/alint.json",
+      "sha256": "sha256:81210c090a549f79da6e236f73ffae178a22083c1ed728fe3c0316b03594ee73",
+      "bytes": 4381,
+      "same_as_index": true
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/community-gate.json",
+      "sha256": "sha256:f25790134e001be36f4ca5bea9e07db262dec21458912f60dc78aaf763f116df",
+      "bytes": 2166,
+      "same_as_index": true
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/fair-original-observation.json",
+      "sha256": "sha256:1b275b0b0a7a01c6efdb4a37ea0c5f803b4f99ddea2e50ec30b9e8427fbe5d03",
+      "bytes": 1245,
+      "same_as_index": true
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/fair-reconciliation.json",
+      "sha256": "sha256:84c60c7744eabc73d1f5a7433b53a7e78796e1532ab74eb50886d4320e2899c9",
+      "bytes": 8714,
+      "same_as_index": true
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/final-pr-checks-complete.json",
+      "sha256": "sha256:31f0103b0ea4bd55613ccfec4e020e21ce3f43d55faf33a5ca7058aae09e059a",
+      "bytes": 8488,
+      "same_as_index": true
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/final-pr-health-depth.json",
+      "sha256": "sha256:45e0bb1b5d252d73bdd06d34bf6b41edf1fdb7d7d0eb02dad91a88f0df30871a",
+      "bytes": 4017,
+      "same_as_index": true
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/github-community-profile.json",
+      "sha256": "sha256:9bc64570cfc2175b3484fb00a6a637892b9332eadf4bbd556c3d3761425fe0be",
+      "bytes": 1581,
+      "same_as_index": true
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/health-artifact-verification.json",
+      "sha256": "sha256:782f23b0ceea39009575849f9ea7a92fb78da28dcf9f8d3878bdd515ca2ef3d7",
+      "bytes": 414,
+      "same_as_index": true
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/orjson-applicability.json",
+      "sha256": "sha256:b894c0773d8bb3b1c65de61164fa78d2262779e395d3b9a218787f44bbe853d6",
+      "bytes": 11779,
+      "same_as_index": true
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/protected-integration.json",
+      "sha256": "sha256:fda142875b707ccc508399c5b239667452828f357649512977e097146058b5d7",
+      "bytes": 11353,
+      "same_as_index": true
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/receiving-checks.json",
+      "sha256": "sha256:70c6bac29035e137e8262e47a631108e415768207151603a0c76f553feac26c2",
+      "bytes": 13321,
+      "same_as_index": true
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/repohealth.json",
+      "sha256": "sha256:90a6f4b567051797d6e4c3a8a6e6ad53ce05dc3d161278188834702672fff6db",
+      "bytes": 10816,
+      "same_as_index": true
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/scorecard-artifact-verification.json",
+      "sha256": "sha256:cfd98223c3d4e691a8929f89e9ec2ef3a500c9c67763a718abada983a6350064",
+      "bytes": 364,
+      "same_as_index": true
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/scorecard-observation.json",
+      "sha256": "sha256:f36ce91693f4fef1968b34fc380093ed7f0befdae7e04e0e6a59ca693a5f38c5",
+      "bytes": 7429,
+      "same_as_index": true
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/scorecard-public.json",
+      "sha256": "sha256:7a68915a0238f8639f6000e5322111b67166302f420d46eb4d558dcdaa4e0608",
+      "bytes": 14214,
+      "same_as_index": true
+    }
+  ],
+  "source_tree_bindings": {
+    "bee3e1cce466e16a0f79fbb9bc6a0d598b0758c5": "1880a25c539d274db0f8edc4c3caebec77befd23",
+    "6a7cfcf449f6fe29207fc9b9cfd506683913c816": "1880a25c539d274db0f8edc4c3caebec77befd23"
+  },
+  "scorecard": {
+    "all_18_scores_reconciled": true,
+    "scores": {
+      "Code-Review": 0,
+      "Maintained": 10,
+      "Dependency-Update-Tool": 10,
+      "Dangerous-Workflow": 10,
+      "Packaging": -1,
+      "Security-Policy": 10,
+      "Token-Permissions": 10,
+      "Binary-Artifacts": 10,
+      "Pinned-Dependencies": 5,
+      "CII-Best-Practices": 0,
+      "Signed-Releases": -1,
+      "License": 10,
+      "Branch-Protection": 4,
+      "Vulnerabilities": 6,
+      "SAST": 0,
+      "Fuzzing": 0,
+      "Contributors": 6,
+      "CI-Tests": 10
+    },
+    "overall_score": 6.6,
+    "engine": {
+      "version": "v5.7.0",
+      "commit": "d7552fb3cdc05e9f6426177d3328887304fce554"
+    },
+    "public_analysis_commit": "bee3e1cce466e16a0f79fbb9bc6a0d598b0758c5",
+    "negative_one_values_remain_unavailable": true,
+    "pinning_parser_limitation_retained": true,
+    "all_106_actions_claim_limited_to_detected_references": true,
+    "agent_review_not_claimed_as_github_human_approval": true,
+    "no_best_practices_certification_claim": true
+  },
+  "fair": {
+    "five_components": {
+      "repository": "detected",
+      "license": "detected",
+      "registry": "not_detected",
+      "citation": "detected",
+      "checklist": "not_detected"
+    },
+    "scanner_job_conclusion": "failure",
+    "receipt_job_conclusion": "success",
+    "exit_1_interpretation": "Earlier independently verified against retained howfairis 0.14.2 CLI source and console: missing README badge. Job failure is directly observed; numeric code is source-backed interpretation.",
+    "remote_analyzed_commit_bound": false,
+    "moving_default_branch_limitation_retained": true,
+    "original_structured_component_fields_remain_unknown": true,
+    "copied_reconciliation_and_original_receipt_byte_equal_private_records": true,
+    "recent_readme_warning_is_heuristic": true,
+    "legacy_checklist_and_registry_pattern_limits_retained": true,
+    "central_status": "requested",
+    "local_assessment": "provisional",
+    "owner_acceptance_transition": false
+  },
+  "advisory_interpretation": {
+    "cross_reference_present": true,
+    "separate_review": "docs/evidence/repository-reception-2026-12-15/orjson-applicability.json",
+    "scope_checked": "Prose agrees with the separate applicability review: historical findings retained; supported locked closures distinguished from generic installation and legacy unguarded app; no unique Scorecard attribution claim; maintenance deadline retained.",
+    "additional_advisory_disposition_invented": false,
+    "new_runtime_audit_performed_by_this_review": false
+  },
+  "engineering_scope": {
+    "configured_and_executed_controls_distinguished": true,
+    "final_pr_and_main_observations_distinguished": true,
+    "health_heuristics_not_relabelled": true,
+    "old_harness_receipts_keep_source_scope": true,
+    "generated_cases_not_claimed_unique": true,
+    "full_mutation_campaign_not_claimed_recomputed": true,
+    "release_creation_or_scientific_promotion_claimed": false,
+    "research_rights_release_and_owner_gates_preserved": true,
+    "blender_two_final_head_attempts_confirmed": [
+      {
+        "path": "/home/agent/tmp/pelican-hosted-6a7cfcf-20261215/trusted-pilot-attempt1.json",
+        "sha256": "sha256:3423fbfda7e814eb53fe182d6e4ae8476082864184f923ecd404aa039c72fd12",
+        "run_id": 49569442841,
+        "job_id": 152630641070
+      },
+      {
+        "path": "/home/agent/tmp/pelican-hosted-6a7cfcf-20261215/trusted-pilot-attempt2.json",
+        "sha256": "sha256:d497aa2a5886d339329444fa9ce8b7bf53d0c6fc049adb84c126e8010271694f",
+        "run_id": 49569442841,
+        "job_id": 152632598620
+      }
+    ]
+  },
+  "source_links": {
+    "existing_local_targets_checked": 89,
+    "missing_local_targets": [],
+    "external_links_inspected": 27,
+    "external_check_scope": "Run/PR/source URL identities compared with retained evidence and cited files; no new network crawl or blanket external availability assertion."
+  },
+  "resolved_findings": [
+    {
+      "id": "DOC-1",
+      "finding": "The 26 detected pip commands were overgeneralized as bootstrap commands; prose omitted the scanner parse limitation.",
+      "resolution": "Final text uses detected pip commands and discloses openenv-transport.yml:207 coverage limitation."
+    },
+    {
+      "id": "DOC-2",
+      "finding": "FAIR registry/checklist detection negatives were called unmet in the introduction.",
+      "resolution": "Final introduction says not detected, consistent with the narrow detector scope."
+    },
+    {
+      "id": "DOC-3",
+      "finding": "Pending advisory interpretation lacked a concrete cross-reference during the first read.",
+      "resolution": "Final dependency-advisory section links the independent orjson-applicability.json and preserves its limits."
+    }
+  ],
+  "limits": [
+    "This review is not fresh runtime qualification, release acceptance, FAIR validation or owner approval.",
+    "Hosted conclusions are reconciled from retained API reports and logs; earlier independent FAIR, release and assurance reviews retain their own observation times and source scopes.",
+    "Raw logs remain outside the repository for parent archival; compact JSON is not a replacement for the original records."
+  ]
+}

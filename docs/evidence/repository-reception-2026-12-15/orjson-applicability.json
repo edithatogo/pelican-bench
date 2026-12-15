@@ -1,0 +1,306 @@
+{
+  "schema_version": "pelican-scorecard-orjson-applicability-v1",
+  "observed_at_utc": "2026-12-15T15:13:26.683723+00:00",
+  "repository": "edithatogo/pelican-bench",
+  "merge_commit": "bee3e1cce466e16a0f79fbb9bc6a0d598b0758c5",
+  "source_tree": "1880a25c539d274db0f8edc4c3caebec77befd23",
+  "classification": "Valid findings in preserved historical dependency snapshots; the affected orjson distribution is absent from the supported locked runtime closures inspected.",
+  "published_scorecard_findings_preserved": true,
+  "advisories_ignored_or_suppressed": false,
+  "repository_mutations_performed": false,
+  "advisories": [
+    {
+      "id": "PYSEC-2026-4403",
+      "url": "https://api.osv.dev/v1/vulns/PYSEC-2026-4403",
+      "summary": "Hash collisions in orjson.loads() can substitute one JSON object key for another",
+      "aliases": [
+        "CVE-2026-111182",
+        "GHSA-8w9h-qcf8-jg86"
+      ],
+      "package": "orjson",
+      "ecosystem_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "2.0.10"
+            },
+            {
+              "last_affected": "3.13.0"
+            }
+          ]
+        }
+      ],
+      "listed_affected_versions_among_snapshots": [
+        "3.12.0",
+        "3.13.0"
+      ],
+      "current_fixed_pypi_version_in_record": null,
+      "withdrawn": null
+    },
+    {
+      "id": "PYSEC-2026-4404",
+      "url": "https://api.osv.dev/v1/vulns/PYSEC-2026-4404",
+      "summary": "Heap buffer overflow in orjson.dumps() when serializing strings followed by numbers",
+      "aliases": [
+        "CVE-2026-111186",
+        "GHSA-gxwc-9pfr-x84p"
+      ],
+      "package": "orjson",
+      "ecosystem_ranges": [],
+      "listed_affected_versions_among_snapshots": [
+        "3.12.0",
+        "3.13.0"
+      ],
+      "current_fixed_pypi_version_in_record": null,
+      "withdrawn": null
+    },
+    {
+      "id": "PYSEC-2026-4405",
+      "url": "https://api.osv.dev/v1/vulns/PYSEC-2026-4405",
+      "summary": "Use-after-free in orjson.loads() when decoding a released memoryview",
+      "aliases": [
+        "CVE-2026-111189",
+        "GHSA-xx49-6mph-j9xm"
+      ],
+      "package": "orjson",
+      "ecosystem_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "3.5.0"
+            },
+            {
+              "last_affected": "3.13.0"
+            }
+          ]
+        }
+      ],
+      "listed_affected_versions_among_snapshots": [
+        "3.12.0",
+        "3.13.0"
+      ],
+      "current_fixed_pypi_version_in_record": null,
+      "withdrawn": null
+    },
+    {
+      "id": "PYSEC-2026-4406",
+      "url": "https://api.osv.dev/v1/vulns/PYSEC-2026-4406",
+      "summary": "Heap buffer overflow in orjson.dumps() when closing nested arrays",
+      "aliases": [
+        "CVE-2026-120506",
+        "GHSA-x24x-6cph-g679"
+      ],
+      "package": "orjson",
+      "ecosystem_ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "3.8.4"
+            },
+            {
+              "last_affected": "3.8.9"
+            },
+            {
+              "introduced": "3.10.6"
+            },
+            {
+              "last_affected": "3.13.0"
+            }
+          ]
+        }
+      ],
+      "listed_affected_versions_among_snapshots": [
+        "3.12.0",
+        "3.13.0"
+      ],
+      "current_fixed_pypi_version_in_record": null,
+      "withdrawn": null
+    }
+  ],
+  "package_registry_observation": {
+    "url": "https://pypi.org/pypi/orjson/json",
+    "observed_at_utc": "2026-12-15T15:09:01.617824+00:00",
+    "latest_reported_version": "3.13.0",
+    "no_safe_upgrade_version_claimed": true
+  },
+  "historical_manifest_matches": [
+    {
+      "path": "benchmark/evidence/review-2026-12-15/dependency-explorer-requirements.txt",
+      "package": "orjson",
+      "version": "3.12.0",
+      "advisories": [
+        "PYSEC-2026-4403",
+        "PYSEC-2026-4404",
+        "PYSEC-2026-4405",
+        "PYSEC-2026-4406"
+      ],
+      "line": 355,
+      "sha256": "sha256:1123faf2c12d1d98d7c30373168a0d5b6ceaf5fd0724e60ca9feee90f4cc3d26"
+    },
+    {
+      "path": "benchmark/evidence/track-completion-2026-12-15/t18-reference-runtime-requirements.txt",
+      "package": "orjson",
+      "version": "3.13.0",
+      "advisories": [
+        "PYSEC-2026-4403",
+        "PYSEC-2026-4404",
+        "PYSEC-2026-4405",
+        "PYSEC-2026-4406"
+      ],
+      "line": 34,
+      "sha256": "sha256:f3e3f5798952feb231c5684f0b74c11159d4109e28000c84ae859534412eae53"
+    },
+    {
+      "path": "hf/openenv/evidence/2026-12-15/original-audited-requirements.txt",
+      "package": "orjson",
+      "version": "3.13.0",
+      "advisories": [
+        "PYSEC-2026-4403",
+        "PYSEC-2026-4404",
+        "PYSEC-2026-4405",
+        "PYSEC-2026-4406"
+      ],
+      "line": 596,
+      "sha256": "sha256:6fdc805eab6c8ab9e8e984b5cf5c117a6fa76435b1cd37ace0657753cccd63f9"
+    }
+  ],
+  "attribution": {
+    "scorecard_engine": "v5.7.0",
+    "scorecard_engine_commit": "d7552fb3cdc05e9f6426177d3328887304fce554",
+    "scorecard_retains_per_file_vulnerability_locations": false,
+    "source_url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/clients/osv.go",
+    "extractor_url": "https://github.com/google/osv-scalibr/blob/c80efcc25cd9/extractor/filesystem/language/python/requirements/requirements.go",
+    "extractor_rule": "Recursive scan of .txt files whose basename contains requirements. Scorecard deduplicates advisory IDs and discards source locations.",
+    "independent_reproduction": {
+      "scanner": "osv-scanner 2.7.1",
+      "bundled_scalibr": "0.5.3",
+      "binary_sha256": "sha256:fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8",
+      "exit_code": 1,
+      "matched_historical_files": 3,
+      "unique_advisories": 4,
+      "file_advisory_matches": 12,
+      "scope": "Requirements extractor only, recursive, no transitive resolution or call analysis. Confirms historical file attribution; does not replace or reproduce the complete Scorecard engine.",
+      "report": "archived-requirements-osv.json"
+    }
+  },
+  "current_lockfiles": [
+    {
+      "path": "uv.lock",
+      "sha256": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064",
+      "package_entries": 66,
+      "orjson_distribution_present": false,
+      "replacement_packages": []
+    },
+    {
+      "path": "hf/openenv/uv.lock",
+      "sha256": "sha256:15b6a75eb38d8bf209ab33f1e8b739de103d72020a48a3458c0bbd93e8b22c7f",
+      "package_entries": 112,
+      "orjson_distribution_present": false,
+      "replacement_packages": [
+        {
+          "name": "meteorjson",
+          "version": "3.13.0"
+        },
+        {
+          "name": "meteorjson-orjson",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    {
+      "path": "hf/human-calibration/reference-v2-runtime/uv.lock",
+      "sha256": "sha256:3585f866dd434be5cf47c53671981baa7dd91bea094e20fd872de5ff80299166",
+      "package_entries": 71,
+      "orjson_distribution_present": false,
+      "replacement_packages": [
+        {
+          "name": "meteorjson",
+          "version": "3.13.0"
+        },
+        {
+          "name": "meteorjson-orjson",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  ],
+  "supported_runtime_mitigation": {
+    "optional_projects": [
+      "hf/openenv",
+      "hf/human-calibration/reference-v2-runtime"
+    ],
+    "resolver": "uv==0.11.8 with --locked",
+    "excluded_distribution": "orjson",
+    "replacement": "meteorjson[orjson]==3.13.0",
+    "compatibility_distribution": "meteorjson-orjson==0.1.0",
+    "vendor_package_metadata": "https://pypi.org/pypi/meteorjson/3.13.0/json",
+    "maintenance_end": "2027-05-31",
+    "shared_guard": "src/pelicanbench/optional_runtime.py",
+    "guard_rejects": [
+      "Any installed orjson distribution",
+      "Replacement or compatibility versions other than the pinned versions",
+      "orjson import resolving to a different module than meteorjson",
+      "Failure of the disclosed key-cache collision regression",
+      "Startup after 2027-05-31"
+    ],
+    "guard_order": {
+      "human_reference": "reference_v2.py invokes the guard before Gradio imports.",
+      "openenv": "pelican_canvas_env.__init__ imports _json_runtime before client/models and their SDK imports."
+    },
+    "container_boundary": "Explicit source allowlist excludes historical evidence. Preparation rejects orjson exports. Executed image qualification requires installed packages to equal the audited closure and rejects an orjson distribution."
+  },
+  "current_hosted_evidence": {
+    "tested_pr_head": "6a7cfcf449f6fe29207fc9b9cfd506683913c816",
+    "actual_pr_checkout": "cba84212a45c11feccd3bc647c8662fba854d33e",
+    "tested_tree": "1880a25c539d274db0f8edc4c3caebec77befd23",
+    "tree_identical_to_received_merge_verified_via_github_api": true,
+    "core_security": {
+      "run_id": 49569442870,
+      "job_id": 152630667428,
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49569442870",
+      "conclusion": "success",
+      "audit_tool": "pip-audit==2.10.1",
+      "audit_scope": "Hash-locked root dev+hub export; strict, no-deps, disable-pip, require-hashes; no ignored advisories",
+      "audit_result": "No known vulnerabilities found"
+    },
+    "openenv": {
+      "run_id": 49569442827,
+      "job_id": 152630641487,
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49569442827",
+      "conclusion": "success",
+      "closure_audit_result": "No known vulnerabilities found",
+      "real_replacement_and_expiry_test": "passed",
+      "runtime_guard_reported": {
+        "orjson_distribution_absent": true,
+        "orjson_import_is_meteorjson": true,
+        "key_cache_regression_passed": true,
+        "maintenance_end": "2027-05-31"
+      },
+      "actual_default_container_server_qualification": "passed"
+    }
+  },
+  "retained_human_reference_evidence": {
+    "receipt": "benchmark/evidence/track-completion-2026-12-15/t18-safe-runtime-qualification.json",
+    "receipt_sha256": "sha256:8f1c611a0faa22eae7be9505aab9258b5e438b862ecb8ed8bc046296b195abe9",
+    "all_recorded_source_and_evidence_hashes_match_received_tree": true,
+    "hashes_checked": 22,
+    "audited_third_party_packages": 67,
+    "known_vulnerabilities": 0,
+    "ignored_advisories": [],
+    "installed_closure_matches_audit": true,
+    "browser_check_groups_passed": 8,
+    "new_runtime_or_browser_campaign_run_by_this_review": false
+  },
+  "limits_and_followup": [
+    "Scorecard findings remain visible and historical evidence is unchanged. Archived orjson versions are not claimed safe.",
+    "Generic pip install gradio/openenv or dependency-resolving pip install -r does not enforce the uv exclusion and can reinstall the vulnerable distribution. These are unsupported paths for the safe-runtime claim; supported launchers reject that state.",
+    "The original governed hf/human-calibration/app.py imports Gradio without the new guard. It is retained historical source outside the supported v2 safe-runtime claim; its governance status is not security qualification.",
+    "The replacement maintenance window ends 2027-05-31 and startup fails thereafter. A reviewed supported dependency plan is required before expiry.",
+    "Audit success concerns known advisories in the audited package closure at execution, not absence of all defects, OS vulnerabilities or arbitrary installed environments.",
+    "No production OpenEnv or participant-study deployment is established by this review.",
+    "Current evidence supports retaining the existing mitigation; no additional package change is justified solely to remove these historical Scorecard findings."
+  ]
+}

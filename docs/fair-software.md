@@ -13,6 +13,12 @@ at `44d047c547f64f36072c2dfef24f0e28db2ce93d`, with assessment status
 binds the protected integration. This registration does not promote the local
 assessment to validated or accepted.
 
+The subsequent [receiving observation](repository-reception-2026-12-15.md#fair-observations)
+records the actual default-branch run after PR #249 merged. It found repository,
+licence and citation metadata, did not detect registry or checklist badges, and
+exited 1 because the README had no FAIR badge. These findings refine the hosted
+observation; they do not validate the complete ARDC/FAIR4RS assessment.
+
 The [estate policy](https://github.com/edithatogo/repository-standards/blob/main/docs/fair-research-software-standard.md)
 distinguishes requested, provisional, validated and accepted evidence. Hosted
 observations and an independently reviewed assessment are still required before
@@ -52,11 +58,20 @@ an observation was retained, not that PelicanBench passed FAIR assessment.
 
 | howfairis component | Hosted result at this review | Local evidence to inspect |
 | --- | --- | --- |
-| Public version-controlled source | Unknown; no hosted receipt attached | Public repository, source history and exact Git revision. |
-| Recognised licence | Unknown | Complete [Apache-2.0 licence](../LICENSE), [NOTICE](../NOTICE) and separate third-party rights. |
-| Software registry | Unknown | No verified software-registry listing is claimed. Package metadata and a GitHub URL do not establish one. |
-| Citation | Unknown | [CITATION.cff](../CITATION.cff) and [CodeMeta](../codemeta.json); no invented paper or persistent identifier. |
-| Quality checklist | Unknown | [Contribution requirements](../CONTRIBUTING.md), [quality contract](quality-engineering.md) and the evidence below; recognition by this checker remains unobserved. |
+| Public version-controlled source | Met in the received console observation | Public repository and source history. The action does not expose the exact remote commit it inspected. |
+| Recognised licence | Met | Complete [Apache-2.0 licence](../LICENSE), [NOTICE](../NOTICE) and separate third-party rights. |
+| Software registry | Not detected | The checker mainly searches README badge patterns. No independently verified software-registry listing is claimed. |
+| Citation | Met; CFF and CodeMeta detected | The checker tests URL existence. [CITATION.cff](../CITATION.cff) and [CodeMeta](../codemeta.json) have separate schema/semantic review; no paper or persistent identifier is invented. |
+| Quality checklist | Not detected | The checker recognises a legacy Core Infrastructure Best Practices badge. [Contribution requirements](../CONTRIBUTING.md) and the [quality contract](quality-engineering.md) are separate evidence. |
+
+These component observations come from
+[run 49570382173](https://github.com/edithatogo/pelican-bench/actions/runs/49570382173)
+using howfairis 0.14.2. The scanner build and measurement completed; the absent
+FAIR README badge caused its exit status 1. The receipt job succeeded and retained
+that failed scan status. The original structured component fields remain unknown
+because the action exposes no such outputs; the independent reconciliation
+records the console findings separately. Its recent-README caching warning does
+not demonstrate that stale content was actually served.
 
 ## ARDC checklist: evidence-backed desk assessment
 
@@ -112,9 +127,9 @@ mapping identifies supporting evidence and the unresolved scope of each group.
 
 ## Evidence needed for the next assessment
 
-1. Receive the repository changes and attach the exact published commit and
-   hosted advisory run. Reconcile each console result as observed, unmet or
-   unknown, retaining its supporting log and any service failures.
+1. Use the [received commit and hosted observation](repository-reception-2026-12-15.md)
+   as the current engineering record. Preserve the scan's failed exit status,
+   unmet detection results and source-binding limits in later reassessments.
 2. Independently review the ARDC answers, actual licence scope, author identity
    and release reproducibility. Do not promote a result from badge consistency.
 3. Reconcile the existing `v0.6.0-alpha.1` tag with package/CFF metadata still

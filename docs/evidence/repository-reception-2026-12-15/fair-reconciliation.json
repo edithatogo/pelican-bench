@@ -1,0 +1,224 @@
+{
+  "binding_limits": {
+    "checker_target": "remote default branch",
+    "exact_observed_source_commit": "not exposed",
+    "recent_readme_warning": true,
+    "results_are_timestamped_observations_not_exact_commit_attestations": true,
+    "warning_meaning": "Heuristic based on a recent README commit within five minutes; not proof that stale content was served.",
+    "workflow_commit_bound": true
+  },
+  "components": {
+    "checklist": {
+      "limit": "Only the legacy bestpractices.coreinfrastructure.org/projects/<digits>/badge regex is recognised; repository quality contracts, ARDC and Scorecard are not evaluated.",
+      "log_line": 248,
+      "matched_checks": [],
+      "observed": "not_detected",
+      "unmatched_checks": [
+        "has_core_infrastructures_badge"
+      ]
+    },
+    "citation": {
+      "limit": "CFF and CodeMeta retrieval succeeded; content/schema validity and author identity not checked.",
+      "log_line": 242,
+      "matched_checks": [
+        "has_citationcff_file",
+        "has_codemeta_file"
+      ],
+      "observed": "recognised",
+      "unmatched_checks": [
+        "has_citation_file",
+        "has_zenodo_badge",
+        "has_zenodo_metadata_file"
+      ]
+    },
+    "license": {
+      "limit": "GitHub license endpoint succeeded; no legal or complete third-party-rights review.",
+      "log_line": 229,
+      "matched_checks": [
+        "has_license"
+      ],
+      "observed": "recognised",
+      "unmatched_checks": []
+    },
+    "registry": {
+      "limit": "Configured README badge patterns and GitHub Marketplace only; not a universal catalogue search.",
+      "log_line": 231,
+      "matched_checks": [],
+      "observed": "not_detected",
+      "unmatched_checks": [
+        "has_ascl_badge",
+        "has_bintray_badge",
+        "has_conda_badge",
+        "has_cran_badge",
+        "has_crates_badge",
+        "has_maven_badge",
+        "has_npm_badge",
+        "has_pypi_badge",
+        "has_rsd_badge",
+        "is_on_github_marketplace"
+      ]
+    },
+    "repository": {
+      "limit": "Public repository detected; archival longevity not assessed.",
+      "log_line": 227,
+      "matched_checks": [
+        "has_open_repository"
+      ],
+      "observed": "recognised",
+      "unmatched_checks": []
+    }
+  },
+  "displayed_pattern": "\u25cf \u25cf \u25cb \u25cf \u25cb",
+  "failure": {
+    "action_build_succeeded": true,
+    "component_service_error_reported": false,
+    "console_reason": "README lacks the fair-software.eu badge.",
+    "measurement_completed": true,
+    "numeric_exit_from_reviewed_cli": 1,
+    "numeric_exit_separately_exposed_in_job_metadata": false,
+    "semantics": "Version 0.14.2 exits with its badge-consistency result after measurement. An equal badge can return zero even when components are false."
+  },
+  "fair_validated_or_accepted_claimed": false,
+  "interpretation": "Three recommendations recognised and two not detected by this checker; not an aggregate FAIR/FAIR4RS score or certification.",
+  "jobs": [
+    {
+      "conclusion": "failure",
+      "id": 152633985522,
+      "name": "Observe public FAIR recommendations"
+    },
+    {
+      "conclusion": "success",
+      "id": 152634485193,
+      "name": "Record the advisory outcome"
+    }
+  ],
+  "published_source_files_sha256": {
+    ".github/workflows/fair-software.yml": "sha256:a36e0cf17616a87a977aa419258899b0e3d3b63502fcc50dd636e81274f5ee2c",
+    "CITATION.cff": "sha256:5e35e99176106a0294b9f9de8f5711e98ad590a7e403b2dc453c90030976e0a7",
+    "LICENSE": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "README.md": "sha256:68864642d7d28d24ae40c22243c640fc6411eef79a62bbcb83d47717bb9d09c6",
+    "codemeta.json": "sha256:1e9452c20e41bb75c8dbca9ab945151c212fa194d22b792eadb66833ab899cb7",
+    "docs/fair-software.md": "sha256:96c945ad33bd845e19c65899153f21d505898305566250a8acf97dd962056e31"
+  },
+  "raw_evidence": {
+    "artifacts.json": "sha256:35523be0b42399886d8428590387383b8ddb9df317cb4b62df7f742dce3425a0",
+    "fair-software-observation-49570382173.zip": "sha256:21f648dd2128391441384fca91ff298fa8787ed1beb13727c8db46f24e087777",
+    "fair-software-observation.json": "sha256:1b275b0b0a7a01c6efdb4a37ea0c5f803b4f99ddea2e50ec30b9e8427fbe5d03",
+    "howfairis-0.14.2-py3-none-any.whl": "sha256:7433c6061aceebc2126dcf9a8809b501138ca6a42d362c618f094fc1af482b11",
+    "jobs.json": "sha256:d1b935c0e7799d9be6c3094f968226cc61782958770c91fb77e8a17fd4e8eaf6",
+    "receipt-job-152634485193.log": "sha256:8ffb7958aabd85c32551c3105a95accbd986912ba73b872d5f123077f24bc95f",
+    "run.json": "sha256:0e330edefa9c30be129fb129a77565280319cbf7b75c660039599288d092e5fd",
+    "scanner-job-152633985522.log": "sha256:48b569a90afeec7a9f0a5878c0fd9fb0d2ef13f85d2f5735c87ce5459a106397"
+  },
+  "raw_evidence_note": "Retained outside the repository. Logs are the connector-decoded UTF-8 text; artifact ZIP bytes matched GitHub SHA256. Raw logs are not embedded here.",
+  "receipt": {
+    "artifact_id": 16894037698,
+    "fair_pass_claimed": false,
+    "original_component_fields": "all unknown, preserved unchanged",
+    "owner_acceptance_claimed": false,
+    "retained_scan_job_and_step_result": "failure",
+    "workflow_commit_matches": true,
+    "zip_bytes": 794,
+    "zip_digest_independently_verified": true,
+    "zip_sha256": "sha256:21f648dd2128391441384fca91ff298fa8787ed1beb13727c8db46f24e087777"
+  },
+  "registry_status_advanced": false,
+  "remaining_ardc_fair4rs_issues": [
+    {
+      "ardc": [
+        "f:q0",
+        "r:q1"
+      ],
+      "area": "Registry/indexing",
+      "fair4rs": [
+        "F4"
+      ],
+      "gap": "Verify an appropriate software-catalogue record. The central estate governance opt-in is not equivalent to software-catalogue registration."
+    },
+    {
+      "ardc": [
+        "f:q1",
+        "a:q1",
+        "a:q4"
+      ],
+      "area": "Persistent version identity/preservation",
+      "fair4rs": [
+        "F1",
+        "F1.1",
+        "F1.2",
+        "A2"
+      ],
+      "gap": "Verify archival deposit and persistent version identifiers. Neither this run nor merged CFF/CodeMeta establishes a DOI or preserved release."
+    },
+    {
+      "ardc": [
+        "i:q1"
+      ],
+      "area": "Version migration",
+      "fair4rs": [
+        "F1.2",
+        "R1"
+      ],
+      "gap": "Metadata is package 0.4.0a1 and CFF/CodeMeta 0.4.0-alpha.1. Reconcile the documented v0.6 alpha tag discrepancy through the reviewed release/migration process, preserving historical tags and protocol evidence."
+    },
+    {
+      "ardc": [
+        "i:q2",
+        "r:q0"
+      ],
+      "area": "Reconstruction/reproduction",
+      "fair4rs": [
+        "R2",
+        "R3"
+      ],
+      "gap": "Complete native/application runtime reconstruction and independent scientific reproduction remain broader than locked dependencies and qualified fixture executions."
+    },
+    {
+      "ardc": [
+        "r:q2"
+      ],
+      "area": "Checklist and rights assessment",
+      "fair4rs": [
+        "R1.1",
+        "R1.2",
+        "R3"
+      ],
+      "gap": "Assess a chosen quality checklist and scoped rights evidence. The legacy badge detector does not validate either; do not add decorative badges or skip rules."
+    },
+    {
+      "ardc": [
+        "provisional desk assessment"
+      ],
+      "area": "Assessment status",
+      "fair4rs": [
+        "F2",
+        "F3",
+        "R1"
+      ],
+      "gap": "Published-source reconciliation and independent assessment remain distinct from owner acceptance. No validated/accepted transition follows from this advisory."
+    }
+  ],
+  "repository": "edithatogo/pelican-bench",
+  "repository_or_remote_mutations": false,
+  "reviewed_and_merged_tree": "1880a25c539d274db0f8edc4c3caebec77befd23",
+  "reviewed_at_utc": "2026-12-15T15:10:45.132912+00:00",
+  "reviewed_pr_head": "6a7cfcf449f6fe29207fc9b9cfd506683913c816",
+  "run": {
+    "attempt": 1,
+    "conclusion": "failure",
+    "event": "push",
+    "id": 49570382173,
+    "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49570382173"
+  },
+  "runtime": {
+    "action": "fair-software/howfairis-github-action@4c11146488125aa6e1531184eed51d781bcd5871",
+    "base_image_digest_observed": "sha256:c99b6eb43b3ac4d750db3d6e8b22268d5ea9a99deead7218ce3deda7f2ca029c",
+    "installed_version_from_log": "howfairis 0.14.2",
+    "installed_wheel_bytes_independently_attested": false,
+    "internally_locked": false,
+    "same_version_wheel_reviewed_sha256": "sha256:7433c6061aceebc2126dcf9a8809b501138ca6a42d362c618f094fc1af482b11",
+    "wheel_metadata_source": "https://pypi.org/pypi/howfairis/0.14.2/json"
+  },
+  "schema": "pelican-fair-hosted-reconciliation-v1",
+  "workflow_commit": "bee3e1cce466e16a0f79fbb9bc6a0d598b0758c5"
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "pelican-hosted-health-depth-observation-v1",
+  "head": "6a7cfcf449f6fe29207fc9b9cfd506683913c816",
+  "merge_checkout": "cba84212a45c11feccd3bc647c8662fba854d33e",
+  "health_run": "https://github.com/edithatogo/pelican-bench/actions/runs/49569443071",
+  "alint": {
+    "failing_rules": 0,
+    "passing_rules": 18,
+    "total_violations": 0,
+    "total_analysis_failures": 0,
+    "has_errors": false,
+    "has_warnings": false
+  },
+  "repohealth": {
+    "score": 89,
+    "grade": "A-",
+    "version": "0.5.3",
+    "duration_ms": 215
+  },
+  "repohealth_skips": [
+    "DEP-05"
+  ],
+  "community_gate": {
+    "conformant": true,
+    "passed_controls": 7
+  },
+  "hypothesis": {
+    "properties": 10,
+    "passing_cases": 9064,
+    "failing_cases": 0,
+    "invalid_cases": 455,
+    "test_functions_passed": 13,
+    "unique_input_count_claimed": false,
+    "run": "https://github.com/edithatogo/pelican-bench/actions/runs/49569443341"
+  },
+  "fuzz": {
+    "campaigns": 6,
+    "cases": 1140,
+    "all_passed": true,
+    "seeds": [
+      17,
+      20260801,
+      20261215
+    ],
+    "guided_line_counts": [
+      359,
+      356,
+      357
+    ]
+  },
+  "profile": {
+    "tests_passed": 5,
+    "status": "passed",
+    "run": "https://github.com/edithatogo/pelican-bench/actions/runs/49569443329"
+  },
+  "source_receipts": {
+    "trusted-pilot-attempt1.json": "sha256:3423fbfda7e814eb53fe182d6e4ae8476082864184f923ecd404aa039c72fd12",
+    "profile.log": "sha256:109d480b8e49f75c9a7f531d212338c9126b2f62f7f77e9337563d4a00d2cac1",
+    "extended-assurance.log": "sha256:2fe2fb0004e82703d19366bb806f7d1ea6078cf1984f88ddfa0c06d9c1571ceb",
+    "community-standards.log": "sha256:b86f1aa52a0cc8a802d7b635ffe6acbf86383590eca144a7ade17fb60eb60815",
+    "alint.log": "sha256:28d6116d7f9549f1c98e381b989fb8eb90ccbebd123013dfd7c45484c4a33d29",
+    "repohealth.log": "sha256:53be264bc6b23767cda1e1dc320d8cddae1b61655786a4084fd497af2d87515d",
+    "community.zip": "sha256:efb2102f74d5c04d3fe34fc5b99c5b1f3d1e133a9d04957ebcb826ef6b289728",
+    "alint.zip": "sha256:bf190a55226e5c425e61734300a328fb018b7c246af3f7c28f45e0fd4d1d39c4",
+    "repohealth.zip": "sha256:e3ee0fbe6bcd4103ff86efa444c4b576ddda328d68cc8b22a6049cbc9875d969",
+    "community/metadata.json": "sha256:9ae74332738984037bd57a0063977a65ac700770347531d94c704499b61f03b8",
+    "community/report.json": "sha256:7dbd744e41032dd4bedd53dbe26c51d93f4a9e591d6d060295df7b5614c6714f",
+    "alint/workflow.sha256": "sha256:274a76f957245b7460bff125e6ff2711320c036d25603c52c2665182d4699828",
+    "alint/version.txt": "sha256:1b601ce3f129379f5d342b5e366aee2b158d8823317cb38146c21206e06a076f",
+    "alint/source-status.txt": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "alint/source-revision.txt": "sha256:bbc54896891322776cd95dc751dbcdb2240da9542b15817f6d79c348c645a323",
+    "alint/report.json": "sha256:81210c090a549f79da6e236f73ffae178a22083c1ed728fe3c0316b03594ee73",
+    "alint/observed-at.txt": "sha256:d8f6e52ea53c4c8b6ba0d637a967869087f6985788a120195027cbb0b47d5fbf",
+    "alint/config.sha256": "sha256:77d557e3e4060a15a53fcae85bbea2be3ff656295eaf022bcb0a7314897b25a2",
+    "alint/binary.sha256": "sha256:029cee171d78cae0ec30624fa9fa4662760ee798dc24e2660eb7c6507fab0a1c",
+    "repohealth/workflow.sha256": "sha256:274a76f957245b7460bff125e6ff2711320c036d25603c52c2665182d4699828",
+    "repohealth/version.txt": "sha256:09fc8ad9dce0626aad2821df5403c6cb0ea5049bd47198c366caf62b30a1fec0",
+    "repohealth/source-status.txt": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "repohealth/source-revision.txt": "sha256:bbc54896891322776cd95dc751dbcdb2240da9542b15817f6d79c348c645a323",
+    "repohealth/report.json": "sha256:716ca2d01addc103905406e2d3f7f54518572b8b2ecfc0cd2505a420b77c2e2d",
+    "repohealth/observed-at.txt": "sha256:0294dca1a194d83433c69bb4b5fd51789e039eb775ca3a3d1510e33cac524fa3",
+    "repohealth/binary.sha256": "sha256:fc3d3c01e25cbd59e769468bb667c15ebdaf8f60a7c537a25cdb459d049dcdbb"
+  }
+}
