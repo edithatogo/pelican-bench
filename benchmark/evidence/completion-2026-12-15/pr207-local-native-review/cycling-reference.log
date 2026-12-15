@@ -1,0 +1,26 @@
+svg-reference: passed
+threejs-reference: passed
+blender-reference: passed
+seal-svg-beach-footpath: passed
+seal-svg-velodrome: passed
+seal-svg-enduro-world-championships: passed
+seal-svg-belgian-cobbled-classic: passed
+capture-threejs-beach-footpath: passed
+seal-threejs-beach-footpath: passed
+capture-threejs-velodrome: passed
+seal-threejs-velodrome: passed
+capture-threejs-enduro-world-championships: passed
+seal-threejs-enduro-world-championships: passed
+capture-threejs-belgian-cobbled-classic: passed
+seal-threejs-belgian-cobbled-classic: passed
+capture-blender-beach-footpath: passed
+seal-blender-beach-footpath: passed
+capture-blender-velodrome: passed
+seal-blender-velodrome: passed
+capture-blender-enduro-world-championships: passed
+seal-blender-enduro-world-championships: passed
+capture-blender-belgian-cobbled-classic: passed
+seal-blender-belgian-cobbled-classic: passed
+replay-threejs-beach-footpath: passed
+replay-blender-beach-footpath: passed
+{"passed": true, "bundles": 12, "output": "/workspace/scratch/58c625386c15/pr207-native-review-20261215/cycling-reference"}

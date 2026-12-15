@@ -6,7 +6,9 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import subprocess
+
+# Subprocess entry points are fixed and never invoke a shell; see each call below.
+import subprocess  # nosec B404
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
@@ -75,7 +77,8 @@ def run_actions_qualification(
         }
     environment = observe_qualification_environment(root)
     environment_path = write_json(output / "runtime-environment.json", environment)
-    actual_commit = subprocess.run(
+    # Literal, read-only Git arguments use the controlled Actions runner PATH.
+    actual_commit = subprocess.run(  # nosec B603 B607
         ["git", "rev-parse", "HEAD"], cwd=root, text=True, capture_output=True, check=True
     ).stdout.strip()
     configuration.setdefault("benchmark_commit", actual_commit)
@@ -139,7 +142,9 @@ def run_actions_qualification(
         result["execution_started"] = True
         with (output / "execution.log").open("x", encoding="utf-8") as log:
             try:
-                completed = subprocess.run(
+                # Only a ready canary dispatched on main reaches this fixed module.
+                # This interpreter receives separate argv values without a shell.
+                completed = subprocess.run(  # nosec B603
                     command,
                     cwd=root,
                     stdout=log,
