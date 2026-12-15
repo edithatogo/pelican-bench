@@ -2,7 +2,7 @@
 
 ## Overview
 
-Qualify native vector construction through Penpot's upstream MCP and Plugin API, retaining PelicanCanvas as the deterministic reference and Krita as historical proof-of-concept evidence only.
+Qualify native vector construction through Penpot's upstream MCP and Plugin API, including the four cycling contexts, while retaining PelicanCanvas as the deterministic reference and Krita as historical evidence only.
 
 ## Intended inference and scope
 
@@ -16,6 +16,14 @@ They do not qualify Penpot or another live application. The frozen one-shot SVG 
 study and public heritage identifiers remain unchanged. See
 [`docs/four-stage-programme.md`](../../../docs/four-stage-programme.md).
 
+The separate `pelican-cycling-context/0.1` experiment pairs beach footpath,
+velodrome, mountain-bike enduro championship and Belgian cobbled classic briefs
+across media. T15 owns its contextual 2D reference work and native Penpot
+qualification. Supplementary `svg-video` and `penpot-app-video` remain outside
+the 24 primary cells; an upstream temporal path must be qualified before a
+Penpot animation claim. See
+[`docs/cycling-context-programme.md`](../../../docs/cycling-context-programme.md).
+
 ## MoSCoW requirements
 
 ### Must
@@ -28,6 +36,9 @@ study and public heritage identifiers remain unchanged. See
 - Record the feedback and budget policy before model execution; retain every attempt.
 - Keep source labels separate from rendered semantic assessment and uphold the judge firewall.
 - Preserve sealed tasks, rights provenance and the existing SVG study commitments.
+- Use the versioned cycling-context brief unchanged across paired authoring routes.
+- Distinguish independent creation attempts from frames, derivatives and transfer tasks.
+- Keep contextual integrity, semantic quality and temporal findings separate.
 
 ### Should
 
@@ -39,6 +50,7 @@ study and public heritage identifiers remain unchanged. See
 
 - Add a separately versioned Figma comparison through its official integration.
 - Add an Inkscape editing condition after qualifying its actual control surface.
+- Qualify supplementary animated 2D output without inflating the primary 24-cell matrix.
 
 ### Won't in this slice
 
@@ -60,6 +72,10 @@ flowchart TD
 
 ## Acceptance evidence
 
+`T15-P1-W01` defines the contextual SVG/Penpot reference slice and any supplementary
+2D animation. Retain source/native state, setting identity and explicit evidence
+status. A scripted vector fixture is not a real Penpot trajectory or model trial.
+
 The existing `T15-P2-W02` owns real-application validation. A qualification receipt
 must bind the selected runtime to an observed create/inspect/edit/export/reload
 trajectory. Include a stale reference or tool failure and recovery, exported SVG
@@ -75,7 +91,8 @@ edits from one artifact remain observations within one run.
 Reuse T02/T10 identities and failure records, T07 judging/calibration, T14 edit
 locality, T17 isolation/firewall controls and T20 release evidence. Existing
 foundation fixes retain their owners. The extension adds an experiment and has no
-SVG V1 score or identity change.
+SVG V1 score or identity change. The cycling catalogue also preserves the earlier
+four-stage experiment and r5 reference evidence.
 
 Application state loss, export drift, changing cloud services, high-bandwidth code
 tools and undisclosed model delegation can confound comparisons. Record and test

@@ -1,0 +1,10 @@
+threejs-smoke: passed
+blender-reference: passed
+seal-threejs-initial: passed
+seal-threejs-colour-edit: passed
+seal-threejs-planar-negative: passed
+render-blender-initial: passed
+seal-blender-initial: passed
+render-blender-colour-edit: passed
+seal-blender-colour-edit: passed
+{"passed": true, "output": "/workspace/scratch/58c625386c15/pr207-native-review-20261215/scene-reference", "bundles": 5}

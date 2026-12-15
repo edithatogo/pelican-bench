@@ -25,4 +25,4 @@ GitHub Actions with immutable commit pins, artifact attestations, dependency-awa
 
 ## Frontend
 
-A dependency-light TypeScript and HTML PelicanCanvas prototype and a Gradio Hub explorer for V1. A larger frontend framework can be selected only after the interaction model stabilises.
+A dependency-light TypeScript and HTML PelicanCanvas prototype and a static HTML/JavaScript Hub explorer for saved V1 results. The canonical Python evaluator remains the local SVG scoring path. The separate human-calibration Gradio example is a reference interface and is not qualified for participant collection. A larger frontend framework can be selected only after the interaction model stabilises.

@@ -31,7 +31,8 @@
 - [x] Task: Add a generic OpenAI-compatible adapter for Ollama, llama.cpp, MLX and compatible gateways.
 - [x] Task: Version model-specific runtime prompts independently from model eligibility.
 - [x] Task: Generate a deterministic 297-cell pilot plan while retaining qualification-required cells.
-- [ ] Task: Validate the policies against real provider failures and a second-environment clean-clone rerun.
+- [x] Task: Verify technical fixture reproduction in Linux and macOS clean clones; received with #206.
+- [ ] Task: Validate the policies against real provider failures and independently reproduce the study.
 
 **Current limitation:** Retry, resume and failure-retention contracts are E2 fixture-verified; provider and independent reproduction evidence remain open.
 
@@ -54,3 +55,14 @@ Clean-clone verification installs the reviewed development lock into a fresh ext
 
 Implementation and validation receipts are recorded in
 [the consolidated completion plan](../../../docs/remaining-work-completion-2026-12-15.md).
+
+## Actions qualification continuation — 15 December 2026
+
+The offline readiness report binds the actual source, current protocol, explicit
+runtime profile and measured local environment, and lists missing endpoint,
+revision, terms, price, credential and scoped authorization inputs. The
+[GitHub Actions workflow](../../../docs/qualification-actions.md) retains this
+report on PRs and main. Only an explicit main-branch dispatch can execute one ready
+nine-cell canary; retained run receipts are verified before completion is reported.
+Preparation alone does not execute a provider, admit the full campaign or qualify
+empirical validity. Current profile coverage and operational inputs remain explicit.

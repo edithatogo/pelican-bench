@@ -1,0 +1,104 @@
+{
+  "application_qualified": false,
+  "artifacts": {
+    "beach-footpath.mp4": {
+      "bytes": 130422,
+      "sha256": "sha256:c1a22b984fdb6ba275ca9d6f8e7911afffc19c52d58a6752dc3c170dd8de5638"
+    },
+    "belgian-cobbled-classic.mp4": {
+      "bytes": 167797,
+      "sha256": "sha256:e695df6b33d7cf0046122e777a892a00c5615f3041efe72b6bb53bf2d7a1df29"
+    },
+    "contact-sheet.png": {
+      "bytes": 417577,
+      "sha256": "sha256:1440a79423445f4d59a95eeb3fd3b21ef0be2c31af187854e74ccc57d06b533a"
+    },
+    "cycling-blender-reference-20261215.tar.xz": {
+      "bytes": 7373468,
+      "files": 340,
+      "sha256": "sha256:04d283899674c0f54262a0ef1b515969c82169e9365775d7767ca5ee62d8e610"
+    },
+    "cycling-threejs-svg-reference-20261215.tar.xz": {
+      "bytes": 7253820,
+      "files": 354,
+      "sha256": "sha256:22b5bd1e37ce61f7faf6ca67b3c4f9cf3efad433c828718706dc5ebf5d7fd570"
+    },
+    "enduro-world-championships.mp4": {
+      "bytes": 148206,
+      "sha256": "sha256:2ccd756b26ddedc25443dbb3fec6c48bd011ee5de7e2ae01a369bdc23b075e71"
+    },
+    "harness.log": {
+      "bytes": 18700,
+      "sha256": "sha256:a1c64b6b099abeaf9ab1b652837326af774cebde5e78b18a600393cc76121a10"
+    },
+    "node-tests.log": {
+      "bytes": 1225,
+      "sha256": "sha256:f190cd7ba9ad2742578cfa84747802ba463cedb0a075bb5e2d5eac2fb1e972d9"
+    },
+    "pilot-receipt.json": {
+      "bytes": 52340,
+      "sha256": "sha256:1fa2673998531e8aa93337966c461ceb59f81e9288bae275e6c023b2d45fe165"
+    },
+    "velodrome.mp4": {
+      "bytes": 134282,
+      "sha256": "sha256:ef267a203e3b95a1e0b85043018774cfe376b965cce5b55267c2a95a4fef3cc3"
+    }
+  },
+  "checks": {
+    "archive_bundles_reverified": 12,
+    "archived_four_stage_receipts_unchanged": 5,
+    "branch_coverage_percent": 91.18,
+    "full_harness": "passed",
+    "model_attempts": 0,
+    "native_blender_reopens": 4,
+    "native_static_and_animated_reexports_equal": true,
+    "node_tests_passed": 8,
+    "python_tests_passed": 971,
+    "python_tests_skipped": 1,
+    "reference_bundles_verified": 12,
+    "replay_files_equal_per_producer": 53,
+    "same_runtime_capture_replays": 2,
+    "skipped_test_reason": "optional genuine SHACL engine unavailable locally; no local SHACL success claimed",
+    "static_2d_previews": 4,
+    "static_3d_views": 32,
+    "type_completeness_percent": 93.6,
+    "video_frames": 384,
+    "videos": 8
+  },
+  "empirical_claim_permitted": false,
+  "evidence_kind": "reference-fixture",
+  "evidence_level": "E2",
+  "experiment_id": "pelican-cycling-context/0.1",
+  "implementation_base_commit": "d94e5300531f83f9999e21038cd1a7ca640a9873",
+  "local_lanes_unavailable": [
+    "Vale (repository-native prose audit passed)",
+    "Rust (required CI lane retained)",
+    "Mojo",
+    "nightly Rust",
+    "free-threaded Python",
+    "Entire CLI (project settings validated)"
+  ],
+  "recorded_at": "2026-12-14T21:10:02Z",
+  "schema_version": "0.1.0",
+  "source_bindings": {
+    ".github/workflows/scene-fixtures.yml": "sha256:787c49cd67defe39f1d8f6088b8e5e889455eaf3b01ac72e9fb1d1af2e9fdb4e",
+    "adapters/penpot/qualification/reference.mjs": "sha256:1f944377519e5c1d5ea1eb6ca4592b18bb5d35cdf851a8f1de92e16ec785783e",
+    "benchmark/experiments/cycling-context-v1.json": "sha256:26e52b118fe04dd06e95817bfbe4f200a55d1ce29c420f7b2d3964ee1d21493d",
+    "scripts/build_blender_cycling_fixture.py": "sha256:448d7e3143b0459228e1c12441f1a2d4cd5859f810fec73d52de64f76d064412",
+    "scripts/build_blender_scene_fixture.py": "sha256:56ea373539e131b67e18d90114cd97faa2bf1be4b1d32b092ba2becd3e25b5a7",
+    "scripts/build_cycling_svg_fixtures.py": "sha256:6038340c89ce3fca24df9f3ce88358dff6ab5b7d66ec09f1c38d6f5aa888b433",
+    "scripts/run_cycling_reference_pilot.py": "sha256:c19d49e431a93b4973c755c48b45d3513cee378f9ccb2bac7d9980d08da581ba",
+    "src/pelicanbench/cycling.py": "sha256:97707e3883910e7c0fcfa9f44132c3a02bc17b530caa46309b1a07d0ea3a8b1a",
+    "src/pelicanbench/cycling_cli.py": "sha256:da711eabf33cf49cd418aa16d74fc1d101b8dd3f8058150473592c9fcdd6ae6b",
+    "src/pelicanbench/scenes.py": "sha256:b612fa32bce81859c39985524236e953559d1a9faf700a868ff264aec91d8560",
+    "src/pelicanbench/validation.py": "sha256:169bfed53c4f7d5dd1864869b182f112ca9249d4e0769d592cbff062512072f7",
+    "uv.lock": "sha256:22d6595d64d46c1aea2f8d3e7663e49f1afdfc1eb595394ce90b99fe1988d5fc",
+    "web/scene-renderer/cli.mjs": "sha256:81623dabbf1a067a494ad0e0650d37ab606482cd7e5cec9dc63a983ad0510f01",
+    "web/scene-renderer/cycling-cli.mjs": "sha256:dfc96c32951f7b538663f815800cd06dc7a341ab95a777c6385a77ed1c330e43",
+    "web/scene-renderer/cycling-fixtures.mjs": "sha256:6231827399d68c06e34db3d30ce66a6fe96a21cfa4bb0f7e54ff300992adcd6e",
+    "web/scene-renderer/cycling-viewer.mjs": "sha256:4417aed35ec74b027401c8061aa98b7af3b2a114c23c9db97f624be6e39c0be5",
+    "web/scene-renderer/cycling.html": "sha256:cd237278aa06746f6b6d782d2f9339b53beaa57a33b99cb7987b018ee803700f",
+    "web/scene-renderer/fixtures.mjs": "sha256:f2179f486cddd058548db25bbea2a48e780664a069c1fe961c430d22ac98f8dc",
+    "web/scene-renderer/package-lock.json": "sha256:c48ee29e9aa26ef0c70504c51c9099eaef6f919021361e8f5ec41d6f1318752c"
+  }
+}

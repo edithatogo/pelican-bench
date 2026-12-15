@@ -589,6 +589,42 @@ protocol lock, with no protocol amendment or regenerated historical scene eviden
 **Sources and owners:** `docs/four-stage-programme.md`,
 `benchmark/experiments/four-stage-v1.json`, T15 (existing `T15-P2-W02`) and T21.
 
+## D046 — Pair four cycling contexts across static and temporal media
+
+**Date:** 15 December 2026. **Status:** accepted experimental engineering scope.
+
+**Decision:** add `pelican-cycling-context/0.1` as a separate experiment: beach
+footpath, velodrome, mountain-bike enduro world championships, and a Belgian
+cobbled one-day classic. Each has SVG/Penpot static 2D, Three.js/Blender static
+3D, and Three.js/Blender 3D video conditions: 24 primary cells per model and
+independent replicate. SVG and Penpot animation are supplementary routes rather
+than assumed capabilities. The heritage prompt, frozen V1/r5 contracts and
+`pelican-four-stage/0.1` remain unchanged.
+
+**Implementation:** reuse the existing trusted rider, native vector helpers,
+Blender/Three.js exporters, bounded artifact checks and common capture approach.
+A separate video profile samples 48 frames at 12 fps over four seconds from a
+frozen animated GLB. FFmpeg encodes the frames; a hash-bound ffprobe report
+records the resulting stream. Keep native projects, static views, animation,
+frame hashes, runtime/source identities, failures and complete inventories.
+Standalone `pelicanbench.cycling_cli` avoids changing the locked V1 CLI.
+
+**Inference:** an independent creation attempt is the experimental unit. Views,
+frames and edits are repeated observations. Reusing a static scene for a video
+is a declared transfer arm, and the trusted engineering pilot uses that reuse
+without pretending to fill independent model cells. A format-valid video is
+not proof of coherent riding. Fixed-gear track motion, downhill coasting, tyre
+contact, terrain response, identity and scene recognition need visual ratings
+and calibration. No fixture receipt permits model ranking or live application
+qualification.
+
+**Ownership:** extend T15's existing application qualification and T21's media
+work. Use generic race contexts with project-authored geometry; no event logos,
+historical rider likenesses or third-party race footage are required. Source
+references and prospective assessment criteria are recorded in
+`docs/cycling-context-programme.md` and
+`benchmark/experiments/cycling-context-v1.json`.
+
 ## 13 December 2026 — Consolidated arXiv preparation provider
 
 **Decision:** use `edithatogo/repository-standards/publishing/arxiv` for the
@@ -635,3 +671,39 @@ supply the missing PelicanBench runner and scanner evidence.
 focused regression tests and current renderer conformance. Final integrated and
 native checks are recorded with the receiving PR. No human observations, live
 paid provider executions, releases or external publication were manufactured.
+
+## D047 — Receive cycling work and complete the governed preparation handoffs
+
+**Date:** 15 December 2026. **Status:** accepted engineering scope; empirical gates remain open.
+
+**Decision:** reconcile the existing cycling PR #207 with main after #206 and keep
+the continuation in that receiving PR. Preserve the five original static receipts,
+the twelve cycling reference bundles, historical r5/r6 evidence and the current
+SVG task commitment. Keep the locked static explorer and external environment
+installation in the scene workflow while adding the pinned cycling Blender lane.
+
+The numerical-video review reproduced an unbounded exponent allocation before
+`Fraction` conversion. Accept only bounded integer, decimal and rational ffprobe
+forms before conversion; malformed reports produce invalid receipts. Reverify
+the historical archives and fresh static/video exports without relabeling scripted
+Blender fixtures as live MCP qualification.
+
+Implement the missing three-stage preparation command by reusing the existing
+sampler, same-task pair generator and stage receipts. Validate actual PNG bytes,
+strict response fields and numeric types, blinded presentation, task-scoped rater
+slots, repeats, assignment ownership and receipt chains. Require all same-task
+blind answers before prompt disclosure, including repeats and cross-panel reuse.
+Keep production storage, recruitment, consent execution and accessibility open.
+Preserve the exact governed protocol and determination bytes; clarify historical
+status and workload assumptions in the separate implementation guide.
+
+Use GitHub Actions for the actual source/runtime readiness report and explicit
+bounded model-canary execution. Reuse the existing executor and verify retained
+receipts before accepting its completion. Provider configuration and scoped
+authorization are external inputs; no model, credential, price or spending cap is
+inferred. Record prospective PB-AMD-007/r7 and preserve the r6 lock verbatim.
+
+**Evidence:** `docs/human-calibration-preparation.md`, `docs/qualification-actions.md`,
+`docs/v1-pilot-amendment-007.md`, the focused regression tests and the local native
+review records under `benchmark/evidence/completion-2026-12-15/pr207-local-native-review/`.
+The full harness and protected final-source Actions runs remain receiving gates.

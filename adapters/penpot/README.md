@@ -67,3 +67,24 @@ continue through the existing SVG/state artifact path.
 - [History blocks](https://doc.plugins.penpot.app/interfaces/HistoryContext)
 
 Reviewed 15 December 2026. No live account, deployment, or application session is assumed.
+
+## Cycling settings
+
+The optional third argument to `createReference` adds an editable context using native
+paths and ellipses. Use `beach-footpath`, `velodrome`, `enduro-world-championships`, or
+`belgian-cobbled-classic`:
+
+```javascript
+return await createReference(penpot, "cycling-beach-001", "beach-footpath");
+```
+
+The returned checkpoint includes the scenario and `pelican-cycling-context/0.1`
+experiment identity. Retain it and use the same inspect/edit/reopen sequence above.
+This creates native scene objects rather than importing a flattened image. Each context
+must still pass live save/reopen/edit/recovery qualification. These trusted reference
+functions are not model attempts and cannot fill the primary comparison cells.
+
+The new standalone `python -m pelicanbench.cycling_cli` module records cycling artifacts.
+Penpot static attempts require the native project, safe SVG export, canonical preview,
+and action/observation trajectory. Penpot video is a supplementary planned route;
+no native timeline or video-export capability is assumed.

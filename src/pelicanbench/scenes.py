@@ -421,6 +421,44 @@ def _error_text(error: Exception) -> str:
     return f"{type(error).__name__}: {error}"[:2_000]
 
 
+def _verify_artifact_inventory(
+    root: Path,
+    manifest: str,
+    artifacts: tuple[ArtifactRecord, ...],
+    selected: set[str | None],
+) -> dict[str, bytes]:
+    """Check complete bounded inventories for both experimental bundle contracts."""
+    found: set[str] = set()
+    for index, path in enumerate(root.rglob("*")):
+        if index >= MAX_ARTIFACTS * 2:
+            raise ValueError("bundle exceeds the directory-entry budget")
+        if path.is_symlink():
+            raise ValueError("symlink entries are forbidden")
+        if path.is_file():
+            found.add(path.relative_to(root).as_posix())
+        elif not path.is_dir():
+            raise ValueError("bundle contains a nonregular filesystem entry")
+    expected = {item.path for item in artifacts}
+    if manifest in expected:
+        raise ValueError("the submission manifest cannot list itself as an artifact")
+    if found != expected | {manifest}:
+        raise ValueError(
+            f"bundle coverage mismatch; unlisted={sorted(found - expected - {manifest})[:8]}, missing={sorted(expected - found)[:8]}"
+        )
+    retained: dict[str, bytes] = {}
+    total = 0
+    for artifact in artifacts:
+        raw = _read_bounded(_bundle_file(root, artifact.path), MAX_FILE_BYTES)
+        total += len(raw)
+        if total > MAX_BUNDLE_BYTES:
+            raise ValueError("bundle exceeds the total byte budget")
+        if len(raw) != artifact.bytes or content_hash(raw) != artifact.sha256:
+            raise ValueError(f"artifact size or hash mismatch: {artifact.path}")
+        if artifact.path in selected:
+            retained[artifact.path] = raw
+    return retained
+
+
 def verify_scene_bundle(
     bundle_root: str | Path, manifest: str = "scene-submission.json"
 ) -> SceneReceipt:
@@ -462,40 +500,13 @@ def verify_scene_bundle(
         submission_hash = content_hash(
             {**submission.model_dump(mode="json"), "artifacts": inventory}
         )
-        found: set[str] = set()
-        for index, path in enumerate(root.rglob("*")):
-            if index >= MAX_ARTIFACTS * 2:
-                raise ValueError("bundle exceeds the directory-entry budget")
-            if path.is_symlink():
-                raise ValueError("symlink entries are forbidden")
-            if path.is_file():
-                found.add(path.relative_to(root).as_posix())
-            elif not path.is_dir():
-                raise ValueError("bundle contains a nonregular filesystem entry")
-        expected = {item.path for item in submission.artifacts}
-        if manifest in expected:
-            raise ValueError("the submission manifest cannot list itself as an artifact")
-        if found != expected | {manifest}:
-            raise ValueError(
-                f"bundle coverage mismatch; unlisted={sorted(found - expected - {manifest})[:8]}, missing={sorted(expected - found)[:8]}"
-            )
-        retained: dict[str, bytes] = {}
         selected = {
             submission.native_path,
             submission.exchange_path,
             submission.trajectory_path,
             submission.validator_report_path,
         }
-        total = 0
-        for artifact in submission.artifacts:
-            raw = _read_bounded(_bundle_file(root, artifact.path), MAX_FILE_BYTES)
-            total += len(raw)
-            if total > MAX_BUNDLE_BYTES:
-                raise ValueError("bundle exceeds the total byte budget")
-            if len(raw) != artifact.bytes or content_hash(raw) != artifact.sha256:
-                raise ValueError(f"artifact size or hash mismatch: {artifact.path}")
-            if artifact.path in selected:
-                retained[artifact.path] = raw
+        retained = _verify_artifact_inventory(root, manifest, submission.artifacts, selected)
         if submission.attempt_status == "success":
             assert submission.native_path is not None and submission.exchange_path is not None  # nosec B101
             native = retained[submission.native_path]

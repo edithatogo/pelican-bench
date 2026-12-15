@@ -1,0 +1,354 @@
+{
+  "$defs": {
+    "ArtifactRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "bytes": {
+          "minimum": 0,
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "media_type": {
+          "title": "Media Type",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "media_type",
+        "sha256",
+        "bytes"
+      ],
+      "title": "ArtifactRecord",
+      "type": "object"
+    },
+    "VideoSpec": {
+      "additionalProperties": false,
+      "description": "Fixed capture policy and ordered artifact roles, including partial failures.",
+      "properties": {
+        "animation_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Animation Path"
+        },
+        "duration_seconds": {
+          "const": 4,
+          "default": 4,
+          "title": "Duration Seconds",
+          "type": "integer"
+        },
+        "ffprobe_report_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ffprobe Report Path"
+        },
+        "fps": {
+          "const": 12,
+          "default": 12,
+          "title": "Fps",
+          "type": "integer"
+        },
+        "frame_count": {
+          "const": 48,
+          "default": 48,
+          "title": "Frame Count",
+          "type": "integer"
+        },
+        "frames": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 48,
+          "title": "Frames",
+          "type": "array"
+        },
+        "height": {
+          "const": 512,
+          "default": 512,
+          "title": "Height",
+          "type": "integer"
+        },
+        "metadata_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metadata Path"
+        },
+        "movie_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Movie Path"
+        },
+        "profile_id": {
+          "const": "cycling-context-video/0.1",
+          "default": "cycling-context-video/0.1",
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "validator_report_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Validator Report Path"
+        },
+        "width": {
+          "const": 512,
+          "default": 512,
+          "title": "Width",
+          "type": "integer"
+        }
+      },
+      "title": "VideoSpec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One cycling creation attempt and all of its retained observations.",
+  "properties": {
+    "artifacts": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ArtifactRecord"
+      },
+      "maxItems": 128,
+      "title": "Artifacts",
+      "type": "array"
+    },
+    "attempt_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "title": "Attempt Id",
+      "type": "string"
+    },
+    "attempt_status": {
+      "enum": [
+        "success",
+        "failed"
+      ],
+      "title": "Attempt Status",
+      "type": "string"
+    },
+    "condition_id": {
+      "enum": [
+        "svg-code",
+        "penpot-app",
+        "threejs-code",
+        "blender-app",
+        "threejs-video",
+        "blender-app-video",
+        "blender-bpy-reference",
+        "blender-bpy-video-reference"
+      ],
+      "title": "Condition Id",
+      "type": "string"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error"
+    },
+    "evidence_kind": {
+      "enum": [
+        "reference-fixture",
+        "model-attempt"
+      ],
+      "title": "Evidence Kind",
+      "type": "string"
+    },
+    "exchange_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Exchange Path"
+    },
+    "experiment_id": {
+      "const": "pelican-cycling-context/0.1",
+      "default": "pelican-cycling-context/0.1",
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "media_stage": {
+      "enum": [
+        "static-2d",
+        "static-3d",
+        "video-3d"
+      ],
+      "title": "Media Stage",
+      "type": "string"
+    },
+    "native_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Native Path"
+    },
+    "preview_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Preview Path"
+    },
+    "render_metadata_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Render Metadata Path"
+    },
+    "runtime": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "maxProperties": 64,
+      "minProperties": 4,
+      "title": "Runtime",
+      "type": "object"
+    },
+    "scenario_id": {
+      "enum": [
+        "beach-footpath",
+        "velodrome",
+        "enduro-world-championships",
+        "belgian-cobbled-classic"
+      ],
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "0.1.0",
+      "default": "0.1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "trajectory_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trajectory Path"
+    },
+    "validator_report_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Validator Report Path"
+    },
+    "video": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/VideoSpec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "view_paths": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 4,
+      "title": "View Paths",
+      "type": "array"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "media_stage",
+    "condition_id",
+    "attempt_id",
+    "attempt_status",
+    "evidence_kind",
+    "runtime"
+  ],
+  "title": "CyclingSubmission",
+  "type": "object"
+}

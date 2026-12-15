@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-08-01T00:00:00Z",
-  "hierarchy": "22 parent track issues with 88 native phase sub-issues, 30 nested work-package issues, plus 5 cross-track release blockers",
+  "hierarchy": "22 parent track issues with 88 native phase sub-issues, 33 nested work-package issues, plus 5 cross-track release blockers",
   "release_blockers": [
     {
       "body": "## Cross-track release blocker\n\n**Blocker:** RB-01 — Measurement validity\n**State:** `partial`\n**Evidence level:** `E2`\n**Linked tracks:** T06, T07, T17\n\nPrevent source metadata, invisible geometry and implementation choices from masquerading as rendered semantic quality.\n\n## Closure criteria\n\n- [x] **RB-01-C1** All semantic dimensions are derived from the canonical render or blinded human assessment. (`complete`)\n- [x] **RB-01-C2** The normative metamorphic suite passes, and the canonical fixture has no material CairoSVG-to-Inkscape rendering difference. (`complete`)\n- [ ] **RB-01-C3** Automatic semantic dimensions are calibrated against blinded human judgements. (`planned`)\n- [ ] **RB-01-C4** An independent scorer challenge finds no known critical exploit. (`planned`)\n\n## Current evidence\n\n- `benchmark/fixtures/adversarial/semantic-label-injection.svg`\n- `benchmark/fixtures/adversarial/visible-judge-prompt-injection.svg`\n- `benchmark/judges/firewall-policy.json`\n- `src/pelicanbench/judge_firewall.py`\n- `src/pelicanbench/metamorphic.py`\n- `src/pelicanbench/render.py`\n- `src/pelicanbench/render_bridge.py`\n- `src/pelicanbench/scoring.py`\n- `src/pelicanbench/semantic.py`\n- `tests/test_assurance_render_bridge.py`\n- `tests/test_judge_firewall.py`\n- `tests/test_metamorphic.py`\n- `tests/test_svg_scoring.py`\n\n## Criterion evidence\n\n- **RB-01-C1:** `src/pelicanbench/judge_firewall.py`\n- **RB-01-C1:** `src/pelicanbench/scoring.py`\n- **RB-01-C1:** `src/pelicanbench/semantic.py`\n- **RB-01-C1:** `tests/test_judge_firewall.py`\n- **RB-01-C1:** `tests/test_svg_scoring.py`\n- **RB-01-C2:** `src/pelicanbench/metamorphic.py`\n- **RB-01-C2:** `src/pelicanbench/render_bridge.py`\n- **RB-01-C2:** `tests/test_metamorphic.py`\n- **RB-01-C2:** `tests/test_assurance_render_bridge.py`\n- **RB-01-C3:** `docs/human-evaluation-protocol.md`\n- **RB-01-C3:** `src/pelicanbench/calibration.py`\n- **RB-01-C4:** `docs/scorer-challenge.md`\n\nThis issue is managed from `conductor/release-blockers.json`.\n",
@@ -652,7 +652,7 @@
       "track_id": "T09"
     },
     {
-      "blocker": "Failure retention, model and judge qualification, deterministic 2,178-cell prospective planning, bounded retries, secret minimisation and research-object outputs are E2 fixture-verified. Native clean-clone verification is a technical E2 receiving gate in PR #206; real provider behaviour and independent study reproduction remain outstanding.",
+      "blocker": "The nine-cell executor and offline runtime/budget readiness handoff are implemented; GitHub Actions retains the actual checkout and runtime report. Linux/macOS clean-clone technical verification was received in PR #206. Real provider execution requires an exact registered model profile, endpoint/revision, applicable credential and current terms/cost authorization. Independent study reproduction remains outstanding.",
       "evidence_level": "E2",
       "parent_body": "## Conductor track\n\n**Track:** T10 — Reproducible runner and model adapters\n**Specification:** [`conductor/tracks/t10-reproducible-runner-and-model-adapters/spec.md`](../blob/main/conductor/tracks/t10-reproducible-runner-and-model-adapters/spec.md)\n**Plan:** [`conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md`](../blob/main/conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md)\n**Evidence level:** `E2`\n**Nested work packages:** 4\n\nThe parent remains open until P3 is complete. Phase issues are the maturity graph; their nested work packages are executable, evidence-specific deliverables.\n",
       "parent_issue": 72,
@@ -682,7 +682,7 @@
           "work_packages": []
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T10 — Reproducible runner and model adapters\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md`](../blob/main/conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md)\n**Nested work packages:** 4\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nFailure retention, model and judge qualification, deterministic 2,178-cell prospective planning, bounded retries, secret minimisation and research-object outputs are E2 fixture-verified. Native clean-clone verification is a technical E2 receiving gate in PR #206; real provider behaviour and independent study reproduction remain outstanding.\n",
+          "body": "## Conductor phase\n\n**Track:** T10 — Reproducible runner and model adapters\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md`](../blob/main/conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md)\n**Nested work packages:** 4\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nThe nine-cell executor and offline runtime/budget readiness handoff are implemented; GitHub Actions retains the actual checkout and runtime report. Linux/macOS clean-clone technical verification was received in PR #206. Real provider execution requires an exact registered model profile, endpoint/revision, applicable credential and current terms/cost authorization. Independent study reproduction remains outstanding.\n",
           "issue_number": 70,
           "phase": "P2",
           "status": "partial",
@@ -727,7 +727,7 @@
           ]
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T10 — Reproducible runner and model adapters\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md`](../blob/main/conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nFailure retention, model and judge qualification, deterministic 2,178-cell prospective planning, bounded retries, secret minimisation and research-object outputs are E2 fixture-verified. Native clean-clone verification is a technical E2 receiving gate in PR #206; real provider behaviour and independent study reproduction remain outstanding.\n",
+          "body": "## Conductor phase\n\n**Track:** T10 — Reproducible runner and model adapters\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md`](../blob/main/conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nThe nine-cell executor and offline runtime/budget readiness handoff are implemented; GitHub Actions retains the actual checkout and runtime report. Linux/macOS clean-clone technical verification was received in PR #206. Real provider execution requires an exact registered model profile, endpoint/revision, applicable credential and current terms/cost authorization. Independent study reproduction remains outstanding.\n",
           "issue_number": 71,
           "phase": "P3",
           "status": "planned",
@@ -1001,37 +1001,47 @@
       "track_id": "T14"
     },
     {
-      "blocker": "Canvas, simulation and bounded reference-agent contracts retain E2 fixture evidence. The expanded Penpot condition is an unqualified upstream candidate; official native operations, live state/reload and recovery still require runtime receipts. Krita is historical import only.",
+      "blocker": "Four SVG cycling-context references have E2 artifact evidence and Penpot native helpers are implemented. Live Penpot state/reload/recovery and supplementary SVG/Penpot animation remain unqualified. Existing Canvas evidence is preserved; Krita is historical import only.",
       "evidence_level": "E2",
-      "parent_body": "## Conductor track\n\n**Track:** T15 — Agentic drawing environments and application adapters\n**Specification:** [`conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/spec.md`](../blob/main/conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/spec.md)\n**Plan:** [`conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md`](../blob/main/conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md)\n**Evidence level:** `E2`\n**Nested work packages:** 2\n\nThe parent remains open until P3 is complete. Phase issues are the maturity graph; their nested work packages are executable, evidence-specific deliverables.\n",
+      "parent_body": "## Conductor track\n\n**Track:** T15 — Agentic drawing environments and application adapters\n**Specification:** [`conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/spec.md`](../blob/main/conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/spec.md)\n**Plan:** [`conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md`](../blob/main/conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md)\n**Evidence level:** `E2`\n**Nested work packages:** 3\n\nThe parent remains open until P3 is complete. Phase issues are the maturity graph; their nested work packages are executable, evidence-specific deliverables.\n",
       "parent_issue": 104,
       "parent_title": "[T15] Agentic drawing environments and application adapters",
       "path": "conductor/tracks/t15-agentic-drawing-environments-and-application-adapters",
       "phase_status": {
-        "P0": "partial",
+        "P0": "complete",
         "P1": "partial",
         "P2": "partial",
         "P3": "planned"
       },
       "phases": [
         {
-          "body": "## Conductor phase\n\n**Track:** T15 — Agentic drawing environments and application adapters\n**Phase:** P0\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md`](../blob/main/conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n",
+          "body": "## Conductor phase\n\n**Track:** T15 — Agentic drawing environments and application adapters\n**Phase:** P0\n**State:** `complete`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md`](../blob/main/conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n",
           "issue_number": 98,
           "phase": "P0",
-          "status": "partial",
+          "status": "complete",
           "title": "[T15/P0] Contract: Agentic drawing environments and application adapters",
           "work_packages": []
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T15 — Agentic drawing environments and application adapters\n**Phase:** P1\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md`](../blob/main/conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n",
+          "body": "## Conductor phase\n\n**Track:** T15 — Agentic drawing environments and application adapters\n**Phase:** P1\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md`](../blob/main/conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md)\n**Nested work packages:** 1\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n",
           "issue_number": 99,
           "phase": "P1",
           "status": "partial",
           "title": "[T15/P1] Prototype: Agentic drawing environments and application adapters",
-          "work_packages": []
+          "work_packages": [
+            {
+              "body": "## Conductor work package\n\n**Package:** T15-P1-W01 — Add contextual vector references and supplementary 2D animation\n**Track:** T15 — Agentic drawing environments and application adapters\n**Phase:** P1\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md`](../blob/main/conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md)\n\nUse four shared cycling briefs for source/native vector artifacts; keep optional SVG/Penpot animation separate from the primary 24 cells.\n\n## Acceptance criteria\n\n- [ ] Four generic setting briefs retain independent condition and semantic-pair identities.\n- [ ] Actual SVG/native outputs, source, renders and failures have runtime-bound reference evidence.\n- [ ] Supplementary animated 2D output has separate timing and artifact evidence without inflating the primary matrix.\n- [ ] Scripted references do not qualify a live Penpot application or a model generation run.\n\n## Evidence\n\n- `docs/cycling-context-programme.md`\n- `benchmark/experiments/cycling-context-v1.json`\n- `scripts/build_cycling_svg_fixtures.py`\n- `adapters/penpot/qualification/reference.mjs`\n- `tests/test_cycling_svg_fixtures.py`\n- `benchmark/evidence/advisory/t21/cycling-context/verification.json`\n\n## Current constraint\n\nFour contextual SVG outputs are verified. Live Penpot native state/reopen/recovery and supplementary 2D animation receipts remain pending; application qualification stays under T15-P2-W02.\n\nThis issue is generated from the track's `metadata.json`.\n",
+              "evidence_level": "E2",
+              "id": "T15-P1-W01",
+              "issue_number": null,
+              "phase": "P1",
+              "status": "partial",
+              "title": "[T15-P1-W01] Add contextual vector references and supplementary 2D animation"
+            }
+          ]
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T15 — Agentic drawing environments and application adapters\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md`](../blob/main/conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md)\n**Nested work packages:** 2\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nCanvas, simulation and bounded reference-agent contracts retain E2 fixture evidence. The expanded Penpot condition is an unqualified upstream candidate; official native operations, live state/reload and recovery still require runtime receipts. Krita is historical import only.\n",
+          "body": "## Conductor phase\n\n**Track:** T15 — Agentic drawing environments and application adapters\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md`](../blob/main/conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md)\n**Nested work packages:** 2\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nFour SVG cycling-context references have E2 artifact evidence and Penpot native helpers are implemented. Live Penpot state/reload/recovery and supplementary SVG/Penpot animation remain unqualified. Existing Canvas evidence is preserved; Krita is historical import only.\n",
           "issue_number": 102,
           "phase": "P2",
           "status": "partial",
@@ -1058,7 +1068,7 @@
           ]
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T15 — Agentic drawing environments and application adapters\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md`](../blob/main/conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nCanvas, simulation and bounded reference-agent contracts retain E2 fixture evidence. The expanded Penpot condition is an unqualified upstream candidate; official native operations, live state/reload and recovery still require runtime receipts. Krita is historical import only.\n",
+          "body": "## Conductor phase\n\n**Track:** T15 — Agentic drawing environments and application adapters\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md`](../blob/main/conductor/tracks/t15-agentic-drawing-environments-and-application-adapters/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nFour SVG cycling-context references have E2 artifact evidence and Penpot native helpers are implemented. Live Penpot state/reload/recovery and supplementary SVG/Penpot animation remain unqualified. Existing Canvas evidence is preserved; Krita is historical import only.\n",
           "issue_number": 103,
           "phase": "P3",
           "status": "planned",
@@ -1066,7 +1076,7 @@
           "work_packages": []
         }
       ],
-      "summary": "Qualify native vector construction through Penpot's upstream MCP and Plugin API, retaining PelicanCanvas as the deterministic reference and Krita as historical proof-of-concept evidence only.",
+      "summary": "Qualify native vector construction through Penpot's upstream MCP and Plugin API, including the four cycling contexts, while retaining PelicanCanvas as the deterministic reference and Krita as historical evidence only.",
       "title": "Agentic drawing environments and application adapters",
       "track_id": "T15"
     },
@@ -1393,9 +1403,9 @@
       "track_id": "T20"
     },
     {
-      "blocker": "Static scene intake and trusted Three.js/Blender-Python reference slices are E2 fixture-verified with retained native exports, fixed views and native Blender reopen receipts. Live Penpot/Blender MCP, untrusted execution, calibrated spatial judging, model attempts and independent reproduction remain unqualified. Frozen SVG V1 is unchanged.",
+      "blocker": "The original static and new four-context static/video reference slices are E2 verified. Live Penpot/Blender MCP, untrusted execution, calibrated temporal/spatial judging, model attempts and independent reproduction remain unqualified. The SVG V1 task commitment, historical r5 receipts and original experiment are preserved; current SVG protocol amendments from main remain authoritative.",
       "evidence_level": "E2",
-      "parent_body": "## Conductor track\n\n**Track:** T21 — Video, animation, 3D and cross-application transfer\n**Specification:** [`conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/spec.md`](../blob/main/conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/spec.md)\n**Plan:** [`conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md`](../blob/main/conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md)\n**Evidence level:** `E2`\n**Nested work packages:** 4\n\nThe parent remains open until P3 is complete. Phase issues are the maturity graph; their nested work packages are executable, evidence-specific deliverables.\n",
+      "parent_body": "## Conductor track\n\n**Track:** T21 — Video, animation, 3D and cross-application transfer\n**Specification:** [`conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/spec.md`](../blob/main/conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/spec.md)\n**Plan:** [`conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md`](../blob/main/conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md)\n**Evidence level:** `E2`\n**Nested work packages:** 6\n\nThe parent remains open until P3 is complete. Phase issues are the maturity graph; their nested work packages are executable, evidence-specific deliverables.\n",
       "parent_issue": 140,
       "parent_title": "[T21] Video, animation, 3D and cross-application transfer",
       "path": "conductor/tracks/t21-video-animation-3d-and-cross-application-transfer",
@@ -1415,7 +1425,7 @@
           "work_packages": []
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T21 — Video, animation, 3D and cross-application transfer\n**Phase:** P1\n**State:** `complete`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md`](../blob/main/conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md)\n**Nested work packages:** 2\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n",
+          "body": "## Conductor phase\n\n**Track:** T21 — Video, animation, 3D and cross-application transfer\n**Phase:** P1\n**State:** `complete`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md`](../blob/main/conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md)\n**Nested work packages:** 4\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n",
           "issue_number": 137,
           "phase": "P1",
           "status": "complete",
@@ -1438,11 +1448,29 @@
               "phase": "P1",
               "status": "complete",
               "title": "[T21-P1-W02] Replay trusted Three.js and Blender reference scenes in one viewer"
+            },
+            {
+              "body": "## Conductor work package\n\n**Package:** T21-P1-W03 — Verify four contextual static scenes under a new profile\n**Track:** T21 — Video, animation, 3D and cross-application transfer\n**Phase:** P1\n**State:** `complete`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md`](../blob/main/conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md)\n\nExtend the public pelican reference to beach, velodrome, mountain-bike enduro and Belgian cobbled classic contexts while preserving the original static receipts.\n\n## Acceptance criteria\n\n- [x] Each context exports an inspectable static scene with source/native provenance and the declared four-view profile.\n- [x] Native/project and export failures are retained; scripted Blender output is labelled as reference evidence.\n- [x] Existing SVG V1 and r5 artifacts, identities and validation contracts remain unchanged.\n- [x] Static views derived from a video creation are linked derivatives, not additional independent attempts.\n\n## Evidence\n\n- `docs/cycling-context-programme.md`\n- `benchmark/experiments/cycling-context-v1.json`\n- `src/pelicanbench/cycling.py`\n- `scripts/run_cycling_reference_pilot.py`\n- `tests/test_cycling.py`\n- `benchmark/evidence/advisory/t21/cycling-context/verification.json`\n\n## Current constraint\n\nNo package-specific blocker declared.\n\nThis issue is generated from the track's `metadata.json`.\n",
+              "evidence_level": "E2",
+              "id": "T21-P1-W03",
+              "issue_number": null,
+              "phase": "P1",
+              "status": "complete",
+              "title": "[T21-P1-W03] Verify four contextual static scenes under a new profile"
+            },
+            {
+              "body": "## Conductor work package\n\n**Package:** T21-P1-W04 — Verify frozen animation and bound video evidence\n**Track:** T21 — Video, animation, 3D and cross-application transfer\n**Phase:** P1\n**State:** `complete`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md`](../blob/main/conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md)\n\nCapture four-second reference clips as 48 ordered 512-square frames at 12 fps, preserving native timelines, exported animation, video and timing/hash evidence.\n\n## Acceptance criteria\n\n- [x] A frozen animated asset is sampled at t_i=i/12 for i=0..47 with the declared fixed camera and no repeated endpoint.\n- [x] Missing/out-of-order frames and mismatched video/probe bindings fail the integrity contract.\n- [x] Failed attempts retain their outcome independently of whether their evidence records pass integrity checks.\n- [x] Frame count, hashes and source diagnostics do not confer semantic motion, application or empirical qualification.\n\n## Evidence\n\n- `docs/cycling-context-programme.md`\n- `benchmark/experiments/cycling-context-v1.json`\n- `src/pelicanbench/cycling.py`\n- `scripts/run_cycling_reference_pilot.py`\n- `tests/test_cycling.py`\n- `benchmark/evidence/advisory/t21/cycling-context/verification.json`\n\n## Current constraint\n\nNo package-specific blocker declared.\n\nThis issue is generated from the track's `metadata.json`.\n",
+              "evidence_level": "E2",
+              "id": "T21-P1-W04",
+              "issue_number": null,
+              "phase": "P1",
+              "status": "complete",
+              "title": "[T21-P1-W04] Verify frozen animation and bound video evidence"
             }
           ]
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T21 — Video, animation, 3D and cross-application transfer\n**Phase:** P2\n**State:** `planned`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md`](../blob/main/conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md)\n**Nested work packages:** 2\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nStatic scene intake and trusted Three.js/Blender-Python reference slices are E2 fixture-verified with retained native exports, fixed views and native Blender reopen receipts. Live Penpot/Blender MCP, untrusted execution, calibrated spatial judging, model attempts and independent reproduction remain unqualified. Frozen SVG V1 is unchanged.\n",
+          "body": "## Conductor phase\n\n**Track:** T21 — Video, animation, 3D and cross-application transfer\n**Phase:** P2\n**State:** `planned`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md`](../blob/main/conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md)\n**Nested work packages:** 2\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nThe original static and new four-context static/video reference slices are E2 verified. Live Penpot/Blender MCP, untrusted execution, calibrated temporal/spatial judging, model attempts and independent reproduction remain unqualified. The SVG V1 task commitment, historical r5 receipts and original experiment are preserved; current SVG protocol amendments from main remain authoritative.\n",
           "issue_number": 138,
           "phase": "P2",
           "status": "planned",
@@ -1458,7 +1486,7 @@
               "title": "[T21-P2-W01] Qualify official Blender MCP application control"
             },
             {
-              "body": "## Conductor work package\n\n**Package:** T21-P2-W02 — Run a locked operational pilot and calibrate spatial assessment\n**Track:** T21 — Video, animation, 3D and cross-application transfer\n**Phase:** P2\n**State:** `planned`\n**Evidence level:** `E0`\n**Plan:** [`conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md`](../blob/main/conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md)\n\nRetain real model attempts and repeated edits under a prespecified policy before comparative or independently reproduced claims.\n\n## Acceptance criteria\n\n- [ ] Model/tool/runtime, input, feedback, assets, budget and view identities are committed before attempts.\n- [ ] Every success and failure is retained; views and edits do not inflate independent sample counts.\n- [ ] Semantic and spatial assessment has separate human/judge calibration evidence.\n- [ ] Independent replay is obtained before claiming E4.\n\n## Evidence\n\n- `benchmark/experiments/four-stage-v1.json`\n- `docs/four-stage-programme.md`\n\n## Current constraint\n\nNo operational model campaign or calibrated 3D evaluation has been executed; existing foundation assurance work retains its owners.\n\nThis issue is generated from the track's `metadata.json`.\n",
+              "body": "## Conductor work package\n\n**Package:** T21-P2-W02 — Run a locked operational pilot and calibrate spatial assessment\n**Track:** T21 — Video, animation, 3D and cross-application transfer\n**Phase:** P2\n**State:** `planned`\n**Evidence level:** `E0`\n**Plan:** [`conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md`](../blob/main/conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md)\n\nRetain real model attempts and repeated edits under separately locked static and cycling-context protocols; calibrate new temporal questions before comparison or independently reproduced claims.\n\n## Acceptance criteria\n\n- [ ] Model/tool/runtime, input, feedback, assets, budget and view identities are committed before attempts.\n- [ ] Every success and failure is retained; views and edits do not inflate independent sample counts.\n- [ ] Semantic and spatial assessment has separate human/judge calibration evidence.\n- [ ] Independent replay is obtained before claiming E4.\n- [ ] Cycling-context temporal questions are calibrated separately; frames, views and transfer derivatives are not independent creation attempts.\n\n## Evidence\n\n- `benchmark/experiments/four-stage-v1.json`\n- `docs/four-stage-programme.md`\n- `docs/cycling-context-programme.md`\n- `benchmark/experiments/cycling-context-v1.json`\n\n## Current constraint\n\nNo operational model campaign or calibrated 3D evaluation has been executed; existing foundation assurance work retains its owners.\n\nThis issue is generated from the track's `metadata.json`.\n",
               "evidence_level": "E0",
               "id": "T21-P2-W02",
               "issue_number": null,
@@ -1469,7 +1497,7 @@
           ]
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T21 — Video, animation, 3D and cross-application transfer\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md`](../blob/main/conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nStatic scene intake and trusted Three.js/Blender-Python reference slices are E2 fixture-verified with retained native exports, fixed views and native Blender reopen receipts. Live Penpot/Blender MCP, untrusted execution, calibrated spatial judging, model attempts and independent reproduction remain unqualified. Frozen SVG V1 is unchanged.\n",
+          "body": "## Conductor phase\n\n**Track:** T21 — Video, animation, 3D and cross-application transfer\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md`](../blob/main/conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nThe original static and new four-context static/video reference slices are E2 verified. Live Penpot/Blender MCP, untrusted execution, calibrated temporal/spatial judging, model attempts and independent reproduction remain unqualified. The SVG V1 task commitment, historical r5 receipts and original experiment are preserved; current SVG protocol amendments from main remain authoritative.\n",
           "issue_number": 139,
           "phase": "P3",
           "status": "planned",
@@ -1477,7 +1505,7 @@
           "work_packages": []
         }
       ],
-      "summary": "Implement the static Three.js and Blender scene routes for the four-stage programme, using one GLB assessment path before expanding to animation, rigs or cross-application transfer.",
+      "summary": "Extend the evidenced static Three.js and Blender reference paths to four cycling settings and bounded video, using separate profiles and attempt identities while preserving the prior static experiment.",
       "title": "Video, animation, 3D and cross-application transfer",
       "track_id": "T21"
     }

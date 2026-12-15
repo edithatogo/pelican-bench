@@ -1,0 +1,53 @@
+{
+  "blender_source": "Observed system Blender 4.3.2; not the checksum-pinned official CI archive; built-in build hash reports Unknown.",
+  "chromium": {
+    "executable": "/tmp/chromium",
+    "executable_sha256": "sha256:78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+    "package_lock_sha256": "sha256:a7860e6e7cf55875e57e5073cdecdd979d7557c46fd1f8607fa13283701b3f1e",
+    "source": "@sparticuz/chromium@158.0.1 isolated npm lock; managed Playwright download HTTP403"
+  },
+  "dirty_worktree": true,
+  "empirical_claim_permitted": false,
+  "final_head_qualification": false,
+  "head": "2ad2c7c4e478db2dd860133991bd7efa30a52046",
+  "local_native_executables": {
+    "blender": {
+      "path": "/usr/bin/blender",
+      "sha256": "sha256:0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4"
+    },
+    "ffmpeg": {
+      "path": "/usr/bin/ffmpeg",
+      "sha256": "sha256:51ed6e2755d9e0a99607670e0783784be02bde417c933e7fc41ec5693b450983"
+    },
+    "ffprobe": {
+      "path": "/usr/bin/ffprobe",
+      "sha256": "sha256:026397cbb06826b42acfaf121526b77b4b08645ef4dd394a43ac0d0b8233f5b1"
+    },
+    "node": {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "sha256": "sha256:564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd"
+    }
+  },
+  "merge_head": "e2775420e18ce93283dab7de928ae0c8d070007b",
+  "project_version": "0.4.0a1",
+  "python": "3.14.11 (main, Dec 11 2026, 14:43:08) [Clang 23.1.3 ]",
+  "recorded_at": "2026-12-15T01:36:03.293826+00:00",
+  "source_sha256": {
+    ".github/workflows/scene-fixtures.yml": "sha256:fadf81208f244b803e77ae63da48e80efeccf82a75360d901d4459761c21120e",
+    "scripts/build_blender_cycling_fixture.py": "sha256:448d7e3143b0459228e1c12441f1a2d4cd5859f810fec73d52de64f76d064412",
+    "scripts/build_blender_scene_fixture.py": "sha256:56ea373539e131b67e18d90114cd97faa2bf1be4b1d32b092ba2becd3e25b5a7",
+    "scripts/build_cycling_svg_fixtures.py": "sha256:6038340c89ce3fca24df9f3ce88358dff6ab5b7d66ec09f1c38d6f5aa888b433",
+    "scripts/run_cycling_reference_pilot.py": "sha256:c19d49e431a93b4973c755c48b45d3513cee378f9ccb2bac7d9980d08da581ba",
+    "scripts/run_scene_reference_pilot.py": "sha256:f801aafc4c27ce5e3cc24dcb95821aa515ef5881c50aba00e288f735ca36e403",
+    "src/pelicanbench/cycling.py": "sha256:4ca896b5701f743504c64d657e32196b5fc509a34aed3ec3cb663c2dd3cee90f",
+    "src/pelicanbench/scenes.py": "sha256:b612fa32bce81859c39985524236e953559d1a9faf700a868ff264aec91d8560",
+    "src/pelicanbench/validation.py": "sha256:db566da629959dc22d266a621f24c50b7203dd051708399d7573711176975173",
+    "uv.lock": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064",
+    "web/scene-renderer/cli.mjs": "sha256:81623dabbf1a067a494ad0e0650d37ab606482cd7e5cec9dc63a983ad0510f01",
+    "web/scene-renderer/cycling-cli.mjs": "sha256:dfc96c32951f7b538663f815800cd06dc7a341ab95a777c6385a77ed1c330e43",
+    "web/scene-renderer/cycling-fixtures.mjs": "sha256:6231827399d68c06e34db3d30ce66a6fe96a21cfa4bb0f7e54ff300992adcd6e",
+    "web/scene-renderer/cycling-viewer.mjs": "sha256:4417aed35ec74b027401c8061aa98b7af3b2a114c23c9db97f624be6e39c0be5",
+    "web/scene-renderer/package-lock.json": "sha256:c48ee29e9aa26ef0c70504c51c9099eaef6f919021361e8f5ec41d6f1318752c"
+  },
+  "status_at_start": "M  .github/issues/manifest.json\nM  .github/workflows/ci.yml\nA  .github/workflows/clean-clone.yml\nM  .github/workflows/mutation.yml\nM  .github/workflows/nightly.yml\nM  .github/workflows/publish-hf.yml\nM  .github/workflows/quality.yml\nM  .github/workflows/release.yml\nM  .github/workflows/scene-fixtures.yml\nM  .github/workflows/security.yml\nM  .github/workflows/sync-issues.yml\nM  .github/workflows/test-taxonomy.yml\nA  benchmark/evidence/completion-2026-12-15/engineering-acceptance.json\nA  benchmark/evidence/completion-2026-12-15/macos-cairo-1.18.6-failure.json\nA  benchmark/evidence/completion-2026-12-15/macos-e2e-watchdog-failure.json\nM  benchmark/protocol/amendments.jsonl\nA  benchmark/protocol/archive/v1-study-lock-r5.json\nM  benchmark/protocol/lock-spec.json\nM  benchmark/protocol/v1-study-lock.json\nM  benchmark/toolchains/renderer-current.json\nM  conductor/learning-ledger.jsonl\nM  conductor/status.md\n M conductor/tech-stack.md\nM  conductor/tracks.md\nM  conductor/tracks/t07-semantic-judges-and-human-calibration/metadata.json\nM  conductor/tracks/t07-semantic-judges-and-human-calibration/plan.md\nM  conductor/tracks/t09-statistics-uncertainty-and-pelicanmaxxing/plan.md\nM  conductor/tracks/t10-reproducible-runner-and-model-adapters/metadata.json\nM  conductor/tracks/t10-reproducible-runner-and-model-adapters/plan.md\nM  conductor/tracks/t11-hugging-face-execution-and-publication/plan.md\nM  conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md\nM  conductor/tracks/t13-public-explorer-and-result-explanation/index.md\nM  conductor/tracks/t13-public-explorer-and-result-explanation/metadata.json\nM  conductor/tracks/t13-public-explorer-and-result-explanation/plan.md\nM  conductor/tracks/t13-public-explorer-and-result-explanation/spec.md\nM  conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md\nM  conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/metadata.json\nM  conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md\n M conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/metadata.json\n M conductor/tracks/t21-video-animation-3d-and-cross-application-transfer/spec.md\n M docs/cycling-context-programme.md\nM  docs/decision-log.md\nM  docs/hugging-face-architecture.md\n M docs/human-calibration-operations.md\nM  docs/model-and-judge-qualification-execution.md\nA  docs/offline-security-qualification.md\nA  docs/remaining-work-completion-2026-12-15.md\nM  docs/reproducible-environments.md\nM  docs/review-remediation-2026-12-15.md\nA  docs/v1-pilot-amendment-006.md\nM  hf/README.md\nM  hf/openenv/README.md\nM  hf/space/README.md\nD  hf/space/app.py\nA  hf/space/explorer.mjs\nA  hf/space/index.html\nD  hf/space/requirements.txt\nA  hf/space/styles.css\nM  pyproject.toml\nM  renovate.json\nA  scripts/compare_clean_clones.py\nM  scripts/generate_sbom.py\nM  scripts/harness.sh\nA  scripts/install_reference_cairo.sh\nM  scripts/run_test_matrix.py\nM  scripts/setup_huggingface.py\nM  scripts/verify_clean_clone.sh\nMM src/pelicanbench/cli.py\n M src/pelicanbench/cycling.py\n M src/pelicanbench/human_study.py\nM  src/pelicanbench/judge_calibration.py\nM  src/pelicanbench/qualification.py\nM  src/pelicanbench/release_packaging.py\nM  src/pelicanbench/validation.py\nA  tests/contract/static_explorer_contract.mjs\nA  tests/contract/test_static_explorer.py\nA  tests/e2e/test_judge_sensitivity_cli.py\nM  tests/integration/test_hub_publication_preflight.py\nA  tests/integration/test_judge_sensitivity.py\nM  tests/integration/test_qualification.py\nA  tests/test_clean_clone_replay.py\n M tests/test_cycling.py\nA  tests/test_generate_sbom.py\nM  tests/test_release_packaging.py\nM  tests/test_renovate_authority.py\nM  tests/unit/test_quality_configuration.py\nM  uv.lock\nA  web/scene-renderer/explorer-smoke.mjs\n?? docs/human-calibration-preparation.md\n?? docs/v1-pilot-amendment-007.md\n?? src/pelicanbench/human_study_exchange.py"
+}

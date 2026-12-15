@@ -4,7 +4,10 @@ on:
     paths:
       - '.github/workflows/scene-fixtures.yml'
       - 'src/pelicanbench/scene*.py'
+      - 'src/pelicanbench/cycling*.py'
+      - 'src/pelicanbench/validation.py'
       - 'scripts/*scene*.py'
+      - 'scripts/*cycling*.py'
       - 'web/scene-renderer/**'
       - 'hf/space/**'
       - 'src/pelicanbench/explorer.py'
@@ -13,6 +16,11 @@ on:
       - 'tests/integration/test_hub_publication_preflight.py'
       - 'adapters/penpot/qualification/**'
       - 'tests/test_scene*.py'
+      - 'tests/test_cycling*.py'
+      - 'tests/test_schema_generation.py'
+      - 'benchmark/schemas/cycling-*.schema.json'
+      - 'benchmark/schemas/ffprobe-evidence.schema.json'
+      - 'benchmark/experiments/cycling-context-v1.json'
       - 'benchmark/schemas/scene-*.schema.json'
       - 'benchmark/experiments/four-stage-v1.json'
       - 'pyproject.toml'
@@ -50,7 +58,7 @@ jobs:
         run: |
           npm ci --prefix web/scene-renderer
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends blender python3-numpy
+          sudo apt-get install --yes --no-install-recommends blender python3-numpy ffmpeg
           blender --background --factory-startup --python-exit-code 1 --python-expr 'import numpy; print("Blender NumPy:", numpy.__version__)'
           cd web/scene-renderer
           npx playwright install --with-deps chromium
@@ -59,18 +67,39 @@ jobs:
       - name: Check scene contracts and native helper syntax
         run: |
           python -m pytest -q tests/test_scenes.py tests/test_scene_cli.py tests/test_schema_generation.py
+          python -m pytest -q tests/test_cycling*.py
           node --check adapters/penpot/qualification/reference.mjs
           npm test --prefix web/scene-renderer
           mkdir -p artifacts
           npm sbom --prefix web/scene-renderer --sbom-format cyclonedx --omit=dev > artifacts/scene-renderer-sbom.cdx.json
       - name: Produce and verify trusted reference bundles
         run: python scripts/run_scene_reference_pilot.py --output artifacts/scene-reference-ci
+      - name: Install pinned cycling reference Blender
+        # Keep the existing static pilot on its previous apt runtime. The new
+        # animation exporter requires the verified SCENE/unsplit options.
+        run: |
+          PB_BLENDER_ARCHIVE="$RUNNER_TEMP/blender-4.3.2-linux-x64.tar.xz"
+          PB_BLENDER_DIR="$RUNNER_TEMP/blender-cycling-4.3.2"
+          curl --fail --location --retry 3 \
+            https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz \
+            --output "$PB_BLENDER_ARCHIVE"
+          # Official blender-4.3.2.sha256, reviewed 15 December 2026.
+          printf '%s  %s\n' 4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6 "$PB_BLENDER_ARCHIVE" | sha256sum --check -
+          mkdir -p "$PB_BLENDER_DIR"
+          tar --extract --xz --file "$PB_BLENDER_ARCHIVE" --strip-components=1 --directory "$PB_BLENDER_DIR"
+          "$PB_BLENDER_DIR/blender" --version
+      - name: Produce cycling scenes and video evidence
+        run: |
+          python scripts/run_cycling_reference_pilot.py \
+            --output artifacts/cycling-reference-ci \
+            --blender "$RUNNER_TEMP/blender-cycling-4.3.2/blender"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: scene-reference-evidence
           path: |
             artifacts/scene-reference-ci/
+            artifacts/cycling-reference-ci/
             artifacts/scene-renderer-sbom.cdx.json
             artifacts/explorer-smoke/
           if-no-files-found: warn

@@ -6,6 +6,11 @@ It turns a memorable model demonstration into a reproducible research programme.
 
 > **Status:** `v0.4.0-alpha.1` is the prospective-pilot and quality-engineering alpha. It retains the measurement-validity repair and ecosystem contracts, then adds a committed 113-prompt candidate benchmark, an exact 48-prompt empirical replication bridge, deterministic 2,178-cell multi-model planning, staged human calibration, rights-aware corpus ingestion, eleven independent test classes, branch-aware coverage above 90%, mutation sentinels, Codecov, Renovate, Vale, and strict linting and typing gates. It is E2 fixture-verified, not yet prospectively executed, human-calibrated, remotely published or independently reproduced.
 
+The current execution handoffs are [SVG qualification in GitHub Actions](docs/qualification-actions.md)
+and [staged human-study preparation and return validation](docs/human-calibration-preparation.md).
+They expose missing runtime and collection controls while retaining actual source,
+artifact and response-integrity bindings.
+
 ## Why this exists
 
 Simon Willison has repeatedly used “a pelican riding a bicycle” as a compact test of LLM-generated SVG capability. Dylan Mordaunt subsequently explored the same problem through agentic drawing and argued that the attempts, feedback loops and contact sheets reveal more than a single selected image. PelicanBench preserves that history while expanding it into a dynamic benchmark that can ask whether systems:
@@ -40,8 +45,8 @@ flowchart LR
 Run the deterministic fixture benchmark after installing the package and development dependencies:
 
 ```bash
-python -m pip install uv==0.11.8
-uv sync --locked --extra dev
+python -m pip install uv==0.13.13
+uv sync --frozen --extra dev
 source .venv/bin/activate
 pelicanbench validate-repo
 pelicanbench validate-v1-candidate
@@ -59,7 +64,7 @@ bash scripts/harness.sh
 ```
 
 The committed `uv.lock` records the reviewed project dependency set. CI installs it with
-`uv sync --locked`; lock changes must pass the renderer and protocol binding checks.
+`uv sync --frozen`; lock changes must pass the renderer and protocol binding checks.
 The wheel includes the public fixture and is exercised from an isolated installation outside
 the checkout. See [`docs/reproducible-environments.md`](docs/reproducible-environments.md).
 
@@ -121,6 +126,46 @@ extension.
 The [15 December reference evidence](benchmark/evidence/advisory/t21/README.md) includes
 the native projects, fixed views, replay receipts and a contact sheet. The fixture slice
 is E2 verified; live application qualification and calibrated model comparisons remain open.
+
+## Cycling contexts: 2D, 3D and video
+
+The additive [`pelican-cycling-context/0.1`](docs/cycling-context-programme.md)
+experiment pairs four settings across the existing authoring routes:
+
+| Setting | Static 2D | Static 3D | Video |
+|---|---|---|---|
+| Beach footpath beside sand and sea | SVG / Penpot | Three.js / Blender | Three.js / Blender |
+| Banked velodrome | SVG / Penpot | Three.js / Blender | Three.js / Blender |
+| Mountain-bike enduro world championships | SVG / Penpot | Three.js / Blender | Three.js / Blender |
+| Belgian cobbled one-day classic | SVG / Penpot | Three.js / Blender | Three.js / Blender |
+
+The [catalogue](benchmark/experiments/cycling-context-v1.json) defines 24 primary
+cells per model and independent replicate. Native application qualification and
+model evaluation remain separate from the trusted reference pipeline. Frames,
+views and edits are repeated observations; they do not inflate the number of
+independent attempts. SVG/Penpot animation is a supplementary planned route.
+
+With the same dependencies as the scene pilot, plus FFmpeg and ffprobe:
+
+```bash
+uv run --frozen python scripts/run_cycling_reference_pilot.py --output artifacts/cycling-pilot
+uv run --frozen python -m pelicanbench.cycling_cli verify \
+  --bundle artifacts/cycling-pilot/threejs/beach-footpath
+```
+
+The pilot creates 12 reference bundles: four SVG scenes and eight Three.js/Blender
+video bundles retaining their linked static views. Each video uses 48 frames over
+four seconds at 12 fps, with a frozen animated GLB, native source/project, encoded
+MP4, exact frame inventory and ffprobe evidence. The Blender producer uses native
+Python for diagnostic fixtures; it is not a live Blender MCP attempt. These
+artifacts demonstrate the engineering path, not calibrated scene recognition,
+physical correctness or model performance. Existing SVG V1 and four-stage
+protocols remain intact.
+
+The [reference evidence](benchmark/evidence/advisory/t21/cycling-context/README.md)
+includes a contact sheet, playable clips, all 12 complete bundles and observed
+verification results. T21's contextual static/video prototype is E2 verified;
+T15's live application and supplementary animation work remains partial.
 
 ## Conductor and agent workflow
 

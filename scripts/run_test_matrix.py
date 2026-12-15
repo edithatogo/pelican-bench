@@ -52,6 +52,21 @@ DEFAULT_CATEGORY_TIMEOUT_SECONDS = 60
 CATEGORY_TIMEOUT_SECONDS = {"unit": 600, "e2e": 180}
 
 CATEGORIES = tuple(CATEGORY_SELECTORS)
+MAX_FAILURE_OUTPUT_CHARS = 65_536
+
+
+def _failure_output(output: str) -> str:
+    """Keep failure evidence in the printed report and its retained harness log."""
+    if len(output) <= MAX_FAILURE_OUTPUT_CHARS:
+        return output
+    marker = (
+        f"\n... [failure output truncated at {MAX_FAILURE_OUTPUT_CHARS} characters; "
+        "middle omitted] ...\n"
+    )
+    available = MAX_FAILURE_OUTPUT_CHARS - len(marker)
+    head_chars = available // 2
+    tail_chars = available - head_chars
+    return output[:head_chars] + marker + output[-tail_chars:]
 
 
 def run_category(root: Path, category: str) -> CategoryResult:
@@ -78,10 +93,7 @@ def run_category(root: Path, category: str) -> CategoryResult:
             category=category,
             returncode=124,
             duration_seconds=round(duration, 3),
-            output_tail=(
-                f"category timed out after {timeout_seconds}s\n"
-                + "\n".join(output.splitlines()[-11:])
-            ),
+            output_tail=_failure_output(f"category timed out after {timeout_seconds}s\n{output}"),
         )
     duration = time.monotonic() - started
     output = (completed.stdout + "\n" + completed.stderr).strip()
@@ -89,7 +101,13 @@ def run_category(root: Path, category: str) -> CategoryResult:
         category=category,
         returncode=completed.returncode,
         duration_seconds=round(duration, 3),
-        output_tail="\n".join(output.splitlines()[-12:]),
+        # Keep the existing report field/schema; failures need their traceback,
+        # not just the final lines of a potentially long pytest assertion diff.
+        output_tail=(
+            _failure_output(output)
+            if completed.returncode
+            else "\n".join(output.splitlines()[-12:])
+        ),
     )
 
 

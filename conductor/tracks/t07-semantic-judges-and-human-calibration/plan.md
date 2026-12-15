@@ -52,3 +52,16 @@ The legacy raw-agreement helper is diagnostic E2 only. Explicit matched judge-or
 
 Implementation and validation receipts are recorded in
 [the consolidated completion plan](../../../docs/remaining-work-completion-2026-12-15.md).
+
+## Governed preparation continuation — 15 December 2026
+
+The staged preparation/import path now verifies input render bytes, derives actual
+eligible assignments and repeats, separates blinded materials from restricted
+maps, and validates returned ownership, stage order and receipt chains. All blind
+responses for the same rater/task precede prompt disclosure. Strict response types
+reject Boolean ratings, overflow and arbitrary additional contact fields.
+
+The exact governed protocol and determination are preserved. See the
+[current preparation guide](../../../docs/human-calibration-preparation.md) for the
+historical status/count correction and actual operator handoff. No participant
+data, production-store approval or empirical calibration is created by these tools.

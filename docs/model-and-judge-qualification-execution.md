@@ -1,5 +1,10 @@
 # Model and judge qualification execution
 
+For the current automated execution handoff, see
+[SVG qualification through GitHub Actions](qualification-actions.md). Its retained
+readiness report identifies concrete missing runtime and budget inputs before any
+model call; actual execution reuses the nine-cell command below.
+
 ## Two distinct execution paths
 
 `run_fixture_model_qualification` exercises deterministic persistence, resumption and gate

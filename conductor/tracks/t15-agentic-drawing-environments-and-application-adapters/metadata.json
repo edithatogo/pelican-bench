@@ -1,5 +1,5 @@
 {
-  "blocker": "Canvas, simulation and bounded reference-agent contracts retain E2 fixture evidence. The expanded Penpot condition is an unqualified upstream candidate; official native operations, live state/reload and recovery still require runtime receipts. Krita is historical import only.",
+  "blocker": "Four SVG cycling-context references have E2 artifact evidence and Penpot native helpers are implemented. Live Penpot state/reload/recovery and supplementary SVG/Penpot animation remain unqualified. Existing Canvas evidence is preserved; Krita is historical import only.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/canvas.py",
@@ -16,7 +16,10 @@
     "docs/agentic-drawing.md",
     "docs/four-stage-programme.md",
     "benchmark/experiments/four-stage-v1.json",
-    "adapters/penpot/qualification/reference.mjs"
+    "adapters/penpot/qualification/reference.mjs",
+    "docs/cycling-context-programme.md",
+    "benchmark/experiments/cycling-context-v1.json",
+    "benchmark/evidence/advisory/t21/cycling-context/verification.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -30,16 +33,41 @@
     }
   },
   "phase_status": {
-    "P0": "partial",
+    "P0": "complete",
     "P1": "partial",
     "P2": "partial",
     "P3": "planned"
   },
-  "score_compatibility": "additive-experiment-no-svg-v1-change",
+  "score_compatibility": "additive-context-experiment-no-svg-v1-or-r5-change",
   "slug": "t15-agentic-drawing-environments-and-application-adapters",
   "status": "prototype",
   "title": "Agentic drawing environments and application adapters",
   "track_id": "T15",
   "type": "programme",
-  "updated_at": "2026-12-14T15:29:02.880103Z"
+  "updated_at": "2026-12-14T21:10:02Z",
+  "work_packages": [
+    {
+      "acceptance": [
+        "Four generic setting briefs retain independent condition and semantic-pair identities.",
+        "Actual SVG/native outputs, source, renders and failures have runtime-bound reference evidence.",
+        "Supplementary animated 2D output has separate timing and artifact evidence without inflating the primary matrix.",
+        "Scripted references do not qualify a live Penpot application or a model generation run."
+      ],
+      "blocker": "Four contextual SVG outputs are verified. Live Penpot native state/reopen/recovery and supplementary 2D animation receipts remain pending; application qualification stays under T15-P2-W02.",
+      "evidence": [
+        "docs/cycling-context-programme.md",
+        "benchmark/experiments/cycling-context-v1.json",
+        "scripts/build_cycling_svg_fixtures.py",
+        "adapters/penpot/qualification/reference.mjs",
+        "tests/test_cycling_svg_fixtures.py",
+        "benchmark/evidence/advisory/t21/cycling-context/verification.json"
+      ],
+      "evidence_level": "E2",
+      "id": "T15-P1-W01",
+      "phase": "P1",
+      "status": "partial",
+      "summary": "Use four shared cycling briefs for source/native vector artifacts; keep optional SVG/Penpot animation separate from the primary 24 cells.",
+      "title": "Add contextual vector references and supplementary 2D animation"
+    }
+  ]
 }

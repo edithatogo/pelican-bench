@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "evidence_kind": "observed-ci-failure",
+  "recorded_at": "2026-12-15T02:35:41Z",
+  "repository": "edithatogo/pelican-bench",
+  "pull_request": 207,
+  "head_commit": "98e62cc5b008ccf9a47c43ed1b8cb75c9e6674f1",
+  "run_id": 49445953532,
+  "job_id": 152207053329,
+  "job_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49445953532/job/152207053329",
+  "job_conclusion": "failure",
+  "platform": "macos-15",
+  "observations": {
+    "cairo_version": "1.18.4",
+    "primary_tests_passed": 1280,
+    "primary_tests_skipped": 3,
+    "primary_test_duration_seconds": 153.07,
+    "combined_coverage_percent": 91.82,
+    "mutation_sentinels_killed": 9,
+    "mutation_sentinels_total": 9,
+    "taxonomy_categories_passed": 10,
+    "taxonomy_categories_total": 11,
+    "failed_category": "unit",
+    "unit_returncode": 1,
+    "unit_duration_seconds": 96.981,
+    "unit_tests_failed": 1,
+    "unit_tests_passed": 896,
+    "unit_tests_skipped": 3,
+    "unit_tests_deselected": 383,
+    "e2e_tests_passed": 32,
+    "e2e_duration_seconds": 81.934,
+    "watchdog_timeout": false,
+    "cross_platform_comparison": "skipped-after-dependency-failure"
+  },
+  "retained_artifact": {
+    "artifact_id": 16837100725,
+    "name": "clean-clone-macos-15",
+    "byte_length": 9167,
+    "sha256": "sha256:99419667c44aad27da5dcee6ae55735130dc927ccf788d4537e948e670791419",
+    "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49445953532/artifacts/16837100725",
+    "contains": "Bound harness log, including the final twelve stdout lines from the failed unit category."
+  },
+  "diagnosis": {
+    "confirmed_failure": "The repeated unit category exited with one failing test after the primary full suite passed. Its retained diagnostic ends with an expanded project path list.",
+    "matching_assertion_inferred": "tests/unit/test_qualification_readiness.py::test_no_configuration_reports_all_registered_candidates_without_execution",
+    "exact_failed_node_id_retained": false,
+    "exact_changed_path_retained": false,
+    "limitation": "The twelve-line category tail omitted the failing node ID and differing entry. The uploaded artifact contains the same truncated tail; the temporary clone was removed.",
+    "root_cause_proven": false,
+    "git_metadata_hypothesis": "The matching assertion compares all paths including the fixture's .git directory. Git administrative activity is a plausible explanation, not an observed differing entry.",
+    "existing_controls": "Production Git calls already disable optional locks and fsmonitor. No correction to those controls was indicated.",
+    "bounded_local_reproduction": "Twenty-five fresh fixtures on Git 2.56.1 passed the original path-list assertion."
+  },
+  "follow_up": [
+    "Strengthen the intended no-write test by comparing project paths, entry types and file contents, excluding only the fixture root's .git administrative directory.",
+    "Keep ignored artifacts, untracked application files, .gitignore, empty directories and symlink targets within the comparison.",
+    "Preserve bounded failure diagnostics in the printed taxonomy report and retained harness log.",
+    "Require a fresh macOS clean-clone run and Linux/macOS byte comparison on the corrected head."
+  ],
+  "production_defect_established": false,
+  "empirical_release_claim_permitted": false
+}

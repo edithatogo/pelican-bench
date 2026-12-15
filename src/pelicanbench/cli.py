@@ -321,6 +321,31 @@ def analyse_judge_sensitivity_command(
     _emit_json(payload, output)
 
 
+@app.command("model-qualification-readiness")
+def model_qualification_readiness_command(
+    root: Path = Path(),
+    configuration: Annotated[Path | None, typer.Option("--configuration")] = None,
+    runtime_profiles: Path = Path("hf/runtime-profiles.json"),
+    model_id: str | None = None,
+    checked_on: Annotated[str | None, typer.Option(help="Explicit UTC date, YYYY-MM-DD")] = None,
+    output: Path | None = None,
+) -> None:
+    """Report concrete canary prerequisites without invoking a model."""
+    from .qualification_readiness import build_qualification_readiness
+
+    try:
+        payload = build_qualification_readiness(
+            root,
+            configuration=read_json(configuration) if configuration is not None else None,
+            runtime_profiles=runtime_profiles,
+            model_id=model_id,
+            checked_on=checked_on,
+        )
+    except (ValueError, OSError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    _emit_json(payload, output)
+
+
 @app.command("run-model-qualification")
 def run_model_qualification_command(
     base_url: Annotated[str, typer.Option(help="Configured local or hosted compatible endpoint")],
@@ -431,6 +456,65 @@ def analyse_human_calibration_jsonl_command(
 ) -> None:
     payload = analyse_calibration_responses(read_jsonl(source))
     _emit_json(payload, output)
+
+
+@app.command("plan-human-calibration-study")
+def plan_human_calibration_study_command(
+    candidates: Annotated[Path, typer.Option(help="Explicit calibration candidate JSONL")],
+    artifact_manifest: Annotated[Path, typer.Option(help="Actual canonical PNG bindings")],
+    artifact_root: Annotated[Path, typer.Option(help="Directory containing the bound renders")],
+    output: Annotated[Path, typer.Option(help="New preparation bundle directory")],
+    study_id: Annotated[str, typer.Option(help="Explicit study preparation identifier")],
+    consent_version: Annotated[
+        str, typer.Option(help="Consent version for this prepared exchange")
+    ],
+    root: Path = Path(),
+    study_spec: Path = Path("benchmark/human-calibration/study-spec.json"),
+    blinding_key_environment: str = "PB_STUDY_BLINDING_KEY",
+) -> None:
+    """Prepare a blinded staged exchange; do not collect or fabricate responses."""
+    from .human_study_exchange import prepare_human_calibration_study
+
+    try:
+        payload = prepare_human_calibration_study(
+            read_jsonl(candidates),
+            read_json(study_spec if study_spec.is_absolute() else root / study_spec),
+            read_json(artifact_manifest),
+            artifact_root=artifact_root,
+            output_directory=output,
+            study_id=study_id,
+            consent_version=consent_version,
+            blinding_key=_required_secret(blinding_key_environment),
+            protocol_path=root / "docs/human-evaluation-protocol.md",
+            governance_path=root / "docs/participant-governance-determination-2026-08-23.yaml",
+        )
+    except (ValueError, OSError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    _emit_json(payload)
+
+
+@app.command("validate-human-calibration-returns")
+def validate_human_calibration_returns_command(
+    source: Annotated[Path, typer.Option(help="Returned staged response JSONL")],
+    bundle: Annotated[Path, typer.Option(help="Previously prepared exchange directory")],
+    expected_manifest_hash: Annotated[
+        str, typer.Option(help="Independently retained preparation-manifest SHA-256")
+    ],
+    output: Path | None = None,
+) -> None:
+    """Check returned assignments and receipt chains against their prepared bundle."""
+    from .human_study_exchange import validate_human_calibration_returns
+
+    try:
+        payload = validate_human_calibration_returns(
+            read_jsonl(source),
+            bundle_directory=bundle,
+            expected_manifest_hash=expected_manifest_hash,
+        )
+    except (ValueError, OSError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    _emit_json(payload, output)
+    raise typer.Exit(0 if payload["valid"] else 1)
 
 
 @app.command("import-simon-atom")

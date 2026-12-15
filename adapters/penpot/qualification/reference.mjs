@@ -29,13 +29,16 @@ export function inspectReference(penpot, checkpoint) {
   };
 }
 
-export async function createReference(penpot, attemptId) {
+export async function createReference(penpot, attemptId, scenarioId = null) {
   if (!penpot.currentFile || !penpot.currentPage) {
     throw new Error("Open a disposable Penpot file before qualification");
   }
   if (typeof attemptId !== "string" || !/^[a-zA-Z0-9_-]{1,80}$/.test(attemptId)) {
     throw new Error("Use an explicit attempt ID containing letters, digits, - or _");
   }
+  if (scenarioId !== null && ![
+    "beach-footpath", "velodrome", "enduro-world-championships", "belgian-cobbled-classic",
+  ].includes(scenarioId)) throw new Error("Unknown cycling scenario");
   const name = `PelicanBench-reference-${attemptId}`;
   if (penpot.currentPage.findShapes({ name }).length) {
     throw new Error("Attempt already exists; inspect it or use a new attempt ID");
@@ -67,6 +70,56 @@ export async function createReference(penpot, attemptId) {
       board.appendChild(shape); shapes.push(shape);
       return shape;
     };
+    // Native paths/ellipses keep the scene editable through the same official API.
+    // These trusted helpers exercise plumbing; agents must author their own attempts.
+    if (scenarioId !== null) {
+      path("sky", "M0 0H640V480H0Z", "#dcecf2", null);
+      if (scenarioId === "beach-footpath") {
+        path("sea", "M0 230H640V335H0Z", "#5ca7bb", null);
+        path("shore", "M0 315Q300 295 640 320V365H0Z", "#dfce9e", null);
+        path("paved-footpath", "M0 355H640V480H0Z", "#bac3c4", null);
+        path("path-edge", "M0 355H640 M0 470H640", null, "#f7f4ea", 8);
+        path("waves", "M0 265Q80 250 160 265T320 265T480 265T640 265", null, "#e9f7f4", 4);
+        ellipse("sun", 530, 30, 60, 60, "#f4d774", null);
+      } else if (scenarioId === "velodrome") {
+        path("stands", "M0 90H640V220H0Z", "#687a8e", null);
+        path("seating", "M0 120H640 M0 160H640 M0 200H640", null, "#aab6c2", 8);
+        ellipse("banked-oval", -50, 210, 740, 330, "#c69c65", null);
+        ellipse("sprinter-line", -15, 232, 670, 280, null, "#c84747");
+        ellipse("stayer-line", 15, 240, 610, 230, null, "#3f7fa1");
+        ellipse("infield", 55, 250, 530, 150, "#759c91", "#e7e9df");
+      } else if (scenarioId === "enduro-world-championships") {
+        path("mountains", "M0 210L100 90L230 190L390 55L640 200V480H0Z", "#7e9b8d", null);
+        path("forest-floor", "M0 300Q300 270 640 395V480H0Z", "#617f55", null);
+        path("technical-trail", "M0 350Q340 330 640 440V480H0V440Z", "#aa8057", null);
+        for (const x of [40, 95, 560, 610]) {
+          path(`tree-trunk-${x}`, `M${x} 180V335`, null, "#705b42", 9);
+          path(`tree-${x}`, `M${x} 130L${x-40} 240H${x+40}Z`, "#416b50", null);
+        }
+        path("course-tape", "M0 332L640 412 M0 458L350 478", null, "#f5ece1", 5);
+        path("rock", "M45 427L61 404L83 413L90 432Z M535 465L548 445L575 451L580 470Z", "#777d76", null);
+      } else {
+        path("fields", "M0 230Q300 190 640 260V360H0Z", "#7e956d", null);
+        for (const x of [25, 120, 530]) {
+          path(`brick-house-${x}`, `M${x} 160H${x+75}V315H${x}Z`, "#a77860", null);
+          path(`roof-${x}`, `M${x-10} 160L${x+37} 115L${x+85} 160Z`, "#5f646b", null);
+          path(`windows-${x}`, `M${x+12} 180H${x+30}V210H${x+12}Z M${x+45} 180H${x+63}V210H${x+45}Z`, "#d9e0dd", null);
+        }
+        path("cobbled-road", "M0 350H640V480H0Z", "#787e80", null);
+        for (let row = 0; row < 6; row += 1) {
+          for (let col = 0; col < 16; col += 1) {
+            const x = col * 43 - (row % 2) * 21;
+            const y = 353 + row * 23;
+            path(`cobble-${row}-${col}`, `M${x} ${y}h37v17h-37Z`, "#989d9b", null);
+          }
+        }
+        path("race-barrier", "M8 348V312H90V348 M555 348V312H635V348", null, "#d7ddda", 4);
+        path("flag-pole", "M20 300V210", null, "#6b706c", 3);
+        path("flag-black", "M22 212H40V253H22Z", "#242a2c", null);
+        path("flag-yellow", "M40 212H58V253H40Z", "#e5c54c", null);
+        path("flag-red", "M58 212H76V253H58Z", "#bc4341", null);
+      }
+    }
     ellipse("rear-wheel", 140, 300, 140, 140, null, "#263238");
     ellipse("front-wheel", 375, 300, 140, 140, null, "#263238");
     const frame = path("bicycle-frame",
@@ -80,10 +133,18 @@ export async function createReference(penpot, attemptId) {
     path("beak-and-pouch", "M415 93 L540 110 L420 135 Z", "#eba83d", "#263238");
     ellipse("eye", 400, 85, 8, 8, "#263238", null);
     path("leg-to-pedal", "M315 260 L305 315 L330 370", null, "#d98b32", 10);
+    if (scenarioId === "enduro-world-championships") {
+      path("suspension-fork", "M410 300L445 370 M418 299L453 370", null, "#526978", 6);
+      path("rear-shock", "M295 300L310 310L295 320L315 330", null, "#758896", 4);
+    }
     checkpoint = {
       schema_version: "0.1.0", condition_id: "penpot-app", attempt_id: attemptId,
       file_id: penpot.currentFile.id, page_id: penpot.currentPage.id,
       board_id: board.id, frame_id: frame.id, shape_ids: shapes.map((shape) => shape.id),
+      ...(scenarioId === null ? {} : {
+        experiment_id: "pelican-cycling-context/0.1", scenario_id: scenarioId,
+        media_stage: "static-2d",
+      }),
     };
   } finally {
     penpot.history.undoBlockFinish(transaction);

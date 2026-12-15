@@ -1,5 +1,5 @@
 {
-  "blocker": "Failure retention, model and judge qualification, deterministic 2,178-cell prospective planning, bounded retries, secret minimisation and research-object outputs are E2 fixture-verified. Native clean-clone verification is a technical E2 receiving gate in PR #206; real provider behaviour and independent study reproduction remain outstanding.",
+  "blocker": "The nine-cell executor and offline runtime/budget readiness handoff are implemented; GitHub Actions retains the actual checkout and runtime report. Linux/macOS clean-clone technical verification was received in PR #206. Real provider execution requires an exact registered model profile, endpoint/revision, applicable credential and current terms/cost authorization. Independent study reproduction remains outstanding.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/runner.py",
@@ -21,7 +21,11 @@
     "tests/test_runner_manifest.py",
     "tests/integration/test_prospective_plan.py",
     "tests/integration/test_qualification.py",
-    "tests/e2e/test_pilot_quality_cli.py"
+    "tests/e2e/test_pilot_quality_cli.py",
+    "src/pelicanbench/qualification_readiness.py",
+    "scripts/run_model_qualification_actions.py",
+    ".github/workflows/model-qualification.yml",
+    "docs/qualification-actions.md"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -46,5 +50,5 @@
   "title": "Reproducible runner and model adapters",
   "track_id": "T10",
   "type": "programme",
-  "updated_at": "2026-08-02T00:00:00Z"
+  "updated_at": "2026-12-15T00:00:00Z"
 }
