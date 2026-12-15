@@ -23,6 +23,7 @@ import urllib.request
 import zipfile
 from collections.abc import Callable, Sequence
 from contextlib import suppress
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -473,22 +474,373 @@ def collect_readiness_diagnostics(
                 record["timeout_seconds"] = error.timeout
 
 
+def _native_require(condition: bool, message: str) -> None:
+    if not condition:
+        raise ValueError(f"native project {message}")
+
+
+def _native_equal(left: Any, right: Any) -> bool:
+    """Preserve JSON types while allowing equal finite integer/float representations."""
+    if type(left) in (int, float) and type(right) in (int, float):
+        return left == right
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        return left.keys() == right.keys() and all(
+            _native_equal(value, right[key]) for key, value in left.items()
+        )
+    if isinstance(left, list):
+        return len(left) == len(right) and all(map(_native_equal, left, right))
+    return left == right
+
+
+def _native_json(data: bytes) -> dict[str, Any]:
+    """Read bounded unambiguous JSON; duplicate keys and nonfinite numbers are invalid."""
+    _native_require(0 < len(data) <= 2 * 1024 * 1024, "JSON size outside bound")
+
+    def pairs(items: list[tuple[str, Any]]) -> dict[str, Any]:
+        result: dict[str, Any] = {}
+        for key, value in items:
+            _native_require(key not in result, "JSON contains a duplicate key")
+            result[key] = value
+        return result
+
+    def finite(value: str) -> float:
+        number = float(value)
+        _native_require(math.isfinite(number), "JSON contains a nonfinite number")
+        return number
+
+    try:
+        result = json.loads(
+            data, object_pairs_hook=pairs, parse_float=finite, parse_constant=finite
+        )
+    except (UnicodeError, json.JSONDecodeError) as error:
+        raise ValueError("native project JSON is malformed") from error
+    _native_require(isinstance(result, dict), "JSON object required")
+    return result
+
+
+def _native_path(value: str) -> list[str | Decimal]:
+    """Compare the pinned serializer's explicit M/L/C/Z commands without rounding."""
+    _native_require(isinstance(value, str) and 0 < len(value) <= 1024 * 1024, "path bound")
+    token = r"[MLCZ]|[+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?"
+    matches = list(re.finditer(token, value))
+    tokens = [match.group() for match in matches]
+    previous_end = 0
+    for index, match in enumerate(matches):
+        gap = value[previous_end : match.start()]
+        between_numbers = (
+            index > 0 and tokens[index - 1] not in "MLCZ" and tokens[index] not in "MLCZ"
+        )
+        if between_numbers:
+            valid_gap = re.fullmatch(r"[ \t\r\n]*(?:,[ \t\r\n]*)?", gap) is not None
+            valid_gap = valid_gap and (bool(gap) or tokens[index].startswith(("+", "-", ".")))
+        else:
+            valid_gap = re.fullmatch(r"[ \t\r\n]*", gap) is not None
+        _native_require(valid_gap, "unparsed path content or invalid separator")
+        previous_end = match.end()
+    _native_require(
+        re.fullmatch(r"[ \t\r\n]*", value[previous_end:]) is not None,
+        "unparsed path content or trailing separator",
+    )
+    _native_require(bool(tokens) and tokens[0] == "M", "path must begin with M")
+    result: list[str | Decimal] = []
+    index = 0
+    arity = {"M": 2, "L": 2, "C": 6, "Z": 0}
+    while index < len(tokens):
+        command = tokens[index]
+        _native_require(command in arity, "path command or arity mismatch")
+        count = arity[command]
+        arguments = tokens[index + 1 : index + 1 + count]
+        _native_require(
+            len(arguments) == count and not any(item in arity for item in arguments),
+            "path command or arity mismatch",
+        )
+        result.extend([command, *(Decimal(item) for item in arguments)])
+        index += 1 + count
+    return result
+
+
+def _native_styles(value: Any, kind: str) -> list[dict[str, Any]]:
+    _native_require(isinstance(value, list), "style list required")
+    result = []
+    for row in value:
+        _native_require(isinstance(row, dict), "style object required")
+        # The pinned Plugin API exposes absent optional fields as null, and exposes
+        # the stored equal-sided stroke widths as strokeWidthType="simple".
+        item = {key: val for key, val in row.items() if val is not None}
+        if kind == "strokes" and "strokeWidthType" not in item:
+            _native_require(
+                "strokeWidth" in item
+                and all(
+                    _native_equal(item.get("strokeWidth" + side), item["strokeWidth"])
+                    for side in ("Top", "Right", "Bottom", "Left")
+                ),
+                "missing simple stroke-width representation",
+            )
+            item["strokeWidthType"] = "simple"
+        result.append(item)
+    return result
+
+
+def _native_geometry(shape: dict[str, Any], expected: dict[str, Any], *, path: bool) -> None:
+    keys = ("x", "y", "width", "height")
+    values = [expected[key] for key in keys]
+    _native_require(
+        all(type(value) in (int, float) and math.isfinite(value) for value in values),
+        "finite geometry required",
+    )
+    x, y, width, height = values
+    _native_require(width >= 0 and height >= 0, "negative geometry extent")
+    _native_require(
+        _native_equal(
+            shape["selrect"],
+            {
+                **dict(zip(keys, values, strict=True)),
+                "x1": x,
+                "y1": y,
+                "x2": x + width,
+                "y2": y + height,
+            },
+        )
+        and _native_equal(
+            shape["points"],
+            [
+                {"x": x, "y": y},
+                {"x": x + width, "y": y},
+                {"x": x + width, "y": y + height},
+                {"x": x, "y": y + height},
+            ],
+        )
+        and all(_native_equal(shape[key], None if path else expected[key]) for key in keys),
+        "geometry differs from recorded state",
+    )
+    identity = {"a": 1, "b": 0, "c": 0, "d": 1, "e": 0, "f": 0}
+    _native_require(
+        _native_equal(shape["transform"], identity)
+        and _native_equal(shape["transformInverse"], identity)
+        and _native_equal(shape["rotation"], 0)
+        and shape["flipX"] is None
+        and shape["flipY"] is None,
+        "unexpected transform in the restored reference scene",
+    )
+
+
+def _native_snapshot(output: Path, number: int, phase: str, scenario: str) -> tuple[dict, bytes]:
+    path = output / f"context-{number}-{phase}.json"
+    _native_require(
+        not path.is_symlink() and path.is_file() and path.stat().st_size <= 2 * 1024 * 1024,
+        "missing or unbounded recorded state",
+    )
+    data = path.read_bytes()
+    state = _native_json(data)
+    _native_require(
+        state.get("schema_version") == "0.1.0"
+        and state.get("condition_id") == "penpot-app"
+        and state.get("scenario_id") == scenario
+        and state.get("attempt_id") == f"native-{scenario}"
+        and state.get("experiment_id") == "pelican-cycling-context/0.1"
+        and state.get("media_stage") == "static-2d",
+        "state context identity mismatch",
+    )
+    ids = state.get("shape_ids")
+    shapes = state.get("shapes")
+    uuid = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
+    _native_require(
+        isinstance(ids, list)
+        and 1 <= len(ids) <= 1024
+        and all(isinstance(item, str) and re.fullmatch(uuid, item) for item in ids)
+        and len(set(ids)) == len(ids)
+        and isinstance(shapes, list)
+        and all(isinstance(shape, dict) for shape in shapes)
+        and [shape.get("id") for shape in shapes] == ids,
+        "state shape identities are missing, duplicated or reordered",
+    )
+    identity = [state.get(key) for key in ("file_id", "page_id", "board_id", "frame_id")]
+    _native_require(
+        all(isinstance(item, str) and re.fullmatch(uuid, item) for item in identity)
+        and len(set(identity)) == 4
+        and state["frame_id"] in ids
+        and not set(identity[:3]).intersection(ids)
+        and "00000000-0000-0000-0000-000000000000" not in [*identity, *ids],
+        "state file/page/board/frame identities are invalid",
+    )
+    return state, data
+
+
+def _native_scene(native: zipfile.ZipFile, state: dict[str, Any]) -> dict[str, Any]:
+    """Bind the one-file, one-page reference fixture to its editable v3 JSON objects."""
+    names = set(native.namelist())
+
+    def read(name: str) -> dict[str, Any]:
+        _native_require(name in names, "required editable member is missing")
+        _native_require(
+            native.getinfo(name).file_size <= 2 * 1024 * 1024, "JSON size outside bound"
+        )
+        return _native_json(native.read(name))
+
+    file_id, page_id = state["file_id"], state["page_id"]
+    board_id, frame_id = state["board_id"], state["frame_id"]
+    zero = "00000000-0000-0000-0000-000000000000"
+    prefix = f"files/{file_id}/pages/{page_id}/"
+    expected_ids = {zero, board_id, *state["shape_ids"]}
+    _native_require(
+        {name for name in names if re.fullmatch(r"files/[^/]+\.json", name)}
+        == {f"files/{file_id}.json"}
+        and {name for name in names if re.fullmatch(r"files/[^/]+/pages/[^/]+\.json", name)}
+        == {prefix[:-1] + ".json"}
+        and {name for name in names if "/pages/" in name and name != prefix[:-1] + ".json"}
+        == {prefix + shape_id + ".json" for shape_id in expected_ids},
+        "editable file/page/shape member inventory differs from the state",
+    )
+    manifest, file = read("manifest.json"), read(f"files/{file_id}.json")
+    page = read(prefix[:-1] + ".json")
+    _native_require(
+        manifest.get("type") == "penpot/export-files"
+        and type(manifest.get("version")) is int
+        and manifest.get("version") == 1
+        and manifest.get("generatedBy") == "penpot/2.20.0"
+        and len(manifest.get("files", [])) == 1
+        and manifest["files"][0].get("id") == file_id
+        and manifest["files"][0].get("name") == state["attempt_id"]
+        and manifest.get("relations") == []
+        and file.get("id") == file_id
+        and file.get("name") == state["attempt_id"]
+        and page.get("id") == page_id,
+        "manifest or file/page identity mismatch",
+    )
+    objects = {shape_id: read(prefix + shape_id + ".json") for shape_id in expected_ids}
+    for shape_id, shape in objects.items():
+        _native_require(
+            shape.get("id") == shape_id and shape.get("pageId") == page_id,
+            "object identity differs from its member and page",
+        )
+    root, board = objects[zero], objects[board_id]
+    for shape, children in ((root, [board_id]), (board, state["shape_ids"])):
+        _native_require(
+            shape.get("type") == "frame"
+            and shape.get("parentId") == zero
+            and shape.get("frameId") == zero
+            and shape.get("shapes") == children,
+            "root/board hierarchy or stacking order mismatch",
+        )
+    _native_require(
+        board.get("name") == f"PelicanBench-reference-{state['attempt_id']}"
+        and _native_equal(board.get("fills"), [{"fillColor": "#ffffff", "fillOpacity": 1}])
+        and board.get("strokes") == []
+        and board.get("hideFillOnExport", False) is False,
+        "reference board identity or style mismatch",
+    )
+    _native_geometry(board, {"x": 0, "y": 0, "width": 640, "height": 480}, path=False)
+    _native_geometry(root, {"x": 0, "y": 0, "width": 0.01, "height": 0.01}, path=False)
+    allowed = {
+        "id",
+        "name",
+        "type",
+        "x",
+        "y",
+        "width",
+        "height",
+        "selrect",
+        "points",
+        "transform",
+        "transformInverse",
+        "rotation",
+        "flipX",
+        "flipY",
+        "parentId",
+        "frameId",
+        "pageId",
+        "fills",
+        "strokes",
+        "constraintsH",
+        "constraintsV",
+        "proportion",
+        "proportionLock",
+    }
+    for recorded in state["shapes"]:
+        shape = objects[recorded["id"]]
+        kind = recorded["type"]
+        _native_require(
+            kind in ("path", "ellipse")
+            and shape.get("type") == {"path": "path", "ellipse": "circle"}[kind]
+            and shape.get("name") == recorded["name"]
+            and shape.get("parentId") == board_id
+            and shape.get("frameId") == board_id
+            and set(shape) == (allowed | ({"content"} if kind == "path" else set())),
+            "shape type, identity, hierarchy or field set mismatch",
+        )
+        _native_geometry(shape, recorded, path=kind == "path")
+        for style in ("fills", "strokes"):
+            _native_require(
+                _native_equal(
+                    _native_styles(shape[style], style), _native_styles(recorded[style], style)
+                ),
+                "shape style differs from recorded state",
+            )
+        if kind == "path":
+            _native_require(
+                _native_path(shape["content"]) == _native_path(recorded["d"]),
+                "path commands or coordinates differ from recorded state",
+            )
+    _native_require(
+        objects[frame_id]["name"] == "bicycle-frame" and objects[frame_id]["type"] == "path",
+        "original editable bicycle frame required",
+    )
+    return {"page": page, "objects": objects}
+
+
+def _native_colour_change(before: dict[str, Any]) -> dict[str, Any]:
+    _native_require(
+        bool(before["strokes"])
+        and all(stroke.get("strokeColor") == "#2575c4" for stroke in before["strokes"]),
+        "blue starting frame required",
+    )
+    return {
+        **before,
+        "strokes": [{**stroke, "strokeColor": "#db3545"} for stroke in before["strokes"]],
+    }
+
+
 def verify_native_exports(output: Path) -> list[dict[str, Any]]:
-    """Validate CRCs of the bounded v3 project archives without extracting any member."""
+    """Verify bounded ZIP integrity and editable scene/state correspondence without extraction."""
     results: list[dict[str, Any]] = []
-    for number in range(1, 5):
+    scenarios = json.loads((HERE / "runtime.json").read_text())["scenario_ids"]
+    _native_require(
+        len(scenarios) == 4 and len(set(scenarios)) == 4, "four distinct contexts required"
+    )
+    for number, scenario in enumerate(scenarios, 1):
+        observations = []
         for phase in ("initial", "final"):
             archive = output / f"context-{number}-{phase}.penpot"
             if archive.is_symlink() or not archive.is_file():
                 raise ValueError(f"missing native project: {archive.name}")
+            _native_require(
+                64 <= archive.stat().st_size <= 16 * 1024 * 1024, "archive size outside bound"
+            )
             with zipfile.ZipFile(archive) as native:
                 members = native.infolist()
                 if not members or len(members) > 10_000:
                     raise ValueError("native project member count outside bound")
                 if sum(member.file_size for member in members) > 64 * 1024 * 1024:
                     raise ValueError("native project expansion outside bound")
+                _native_require(
+                    len(set(native.namelist())) == len(members)
+                    and all(
+                        "\\" not in member.filename
+                        and not set(member.filename.split("/")).intersection({"", ".", ".."})
+                        for member in members
+                    ),
+                    "duplicate or ambiguous member path",
+                )
                 if native.testzip() is not None:
                     raise ValueError("native project failed its CRC check")
+                try:
+                    state, state_bytes = _native_snapshot(output, number, phase, scenario)
+                    scene = _native_scene(native, state)
+                except (KeyError, TypeError, IndexError) as error:
+                    raise ValueError("native project malformed semantic record") from error
+                observations.append((state, scene))
             results.append(
                 {
                     "path": archive.name,
@@ -497,8 +849,44 @@ def verify_native_exports(output: Path) -> list[dict[str, Any]]:
                     "members": len(members),
                     "crc_verified": True,
                     "extracted": False,
+                    "semantic_verification": {
+                        "contract_version": "0.1.0",
+                        "state_path": f"context-{number}-{phase}.json",
+                        "state_sha256": hashlib.sha256(state_bytes).hexdigest(),
+                        "file_id": state["file_id"],
+                        "page_id": state["page_id"],
+                        "board_id": state["board_id"],
+                        "frame_id": state["frame_id"],
+                        "shape_count": len(state["shape_ids"]),
+                        "identity_geometry_paths_styles_and_hierarchy_verified": True,
+                    },
                 }
             )
+        (initial, first), (final, last) = observations
+        _native_require(
+            _native_equal(
+                {key: value for key, value in initial.items() if key not in {"shapes", "svg"}},
+                {key: value for key, value in final.items() if key not in {"shapes", "svg"}},
+            )
+            and _native_equal(
+                final["shapes"],
+                [
+                    _native_colour_change(shape) if shape["id"] == initial["frame_id"] else shape
+                    for shape in initial["shapes"]
+                ],
+            )
+            and _native_equal(last["page"], first["page"])
+            and _native_equal(
+                last["objects"],
+                {
+                    key: _native_colour_change(shape) if key == initial["frame_id"] else shape
+                    for key, shape in first["objects"].items()
+                },
+            ),
+            "initial/final objects differ beyond the frame-only colour change",
+        )
+        for record in results[-2:]:
+            record["semantic_verification"]["frame_only_colour_change"] = True
     return results
 
 
@@ -650,8 +1038,25 @@ def finalize_runtime(
 def main() -> int:
     """Keep failure evidence, remove disposable services and return the observed result."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--output", type=Path)
+    mode.add_argument(
+        "--verify-exports",
+        type=Path,
+        help="read back eight existing projects and states; no application launch",
+    )
     args = parser.parse_args()
+    if args.verify_exports is not None:
+        print(
+            json.dumps(
+                {
+                    "application_replay_executed": False,
+                    "native_exports": verify_native_exports(args.verify_exports),
+                },
+                indent=2,
+            )
+        )
+        return 0
     output = args.output.resolve()
     if output.exists():
         raise ValueError("use a fresh output directory; qualification never replaces evidence")

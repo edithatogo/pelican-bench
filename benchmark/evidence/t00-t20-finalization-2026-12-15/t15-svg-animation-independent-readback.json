@@ -1,0 +1,222 @@
+{
+  "archive": {
+    "bytes": 9951040,
+    "hard_links": 406,
+    "inventory_entries_verified": 661,
+    "inventory_sha256": "sha256:24b79a6a90944a1b576ccf7adc0a42fd25a8d7a069b2797ee7e49abc46bb85a2",
+    "members": 662,
+    "path": "benchmark/evidence/advisory/t15/svg-animation/reference-capture-20261215.tar.xz",
+    "qualification_sha256": "sha256:6c2968ca4fcff1802a8b063a8c2453ca3968393f303e5fa2f74d4e84f64c37a5",
+    "read_method": "Validated regular members and archive-internal hardlinks resolved in memory; no extraction to archive-chosen paths",
+    "regular_members": 256,
+    "sha256": "sha256:60a17eb650b124c482165f36351ce513f46d54955496006ddba6b5b33f127286",
+    "symlinks_or_devices": 0
+  },
+  "captures": [
+    {
+      "bundle": "beach-footpath",
+      "capture_sha256": "sha256:4d8c729a8d88d52c0ae7973cdd9cfb444f13032b9b8ae5515fe45d3aa0d52d25",
+      "codec": "h264",
+      "declaration_sha256": "sha256:b1a9b118a71fe659f81aa37e7dff4176ab947d29f5b1f905016ecf9e2bbcc474",
+      "declared_and_observed_times_match": true,
+      "fresh_ffprobe": {
+        "average_frame_rate": "12/1",
+        "decoded_frames": 48,
+        "duration_seconds": 4.0,
+        "height": 512,
+        "stream_count": 1,
+        "width": 512
+      },
+      "png_frames_decoded": 48,
+      "video_sha256": "sha256:82704a0dc6f0c17cd8c12ed0ac24e40fc01c1930835292d25825252e4ee29218"
+    },
+    {
+      "bundle": "belgian-cobbled-classic",
+      "capture_sha256": "sha256:86061a78d030a50be7dd107fc3c0c48b16e8befb7297a9f96efc81f60e45f3fb",
+      "codec": "h264",
+      "declaration_sha256": "sha256:f70d9c2d692bd32a1c3ea6980451f8fbb53c0096bb55d4e6ac43d6a6ebff33e4",
+      "declared_and_observed_times_match": true,
+      "fresh_ffprobe": {
+        "average_frame_rate": "12/1",
+        "decoded_frames": 48,
+        "duration_seconds": 4.0,
+        "height": 512,
+        "stream_count": 1,
+        "width": 512
+      },
+      "png_frames_decoded": 48,
+      "video_sha256": "sha256:8fb676fc66be371bad072d02a664306beead5480d0e97d2acaaf45879ef6270e"
+    },
+    {
+      "bundle": "enduro-world-championships",
+      "capture_sha256": "sha256:2fe4e5a1d56179580eb7398ce1da7c86fe8d0b991ae29c1f62e2668c0a4a09aa",
+      "codec": "h264",
+      "declaration_sha256": "sha256:717cb77dcbfccba3b39a10dfd8b220fe7ba4d93c774f81952c3f704d94410938",
+      "declared_and_observed_times_match": true,
+      "fresh_ffprobe": {
+        "average_frame_rate": "12/1",
+        "decoded_frames": 48,
+        "duration_seconds": 4.0,
+        "height": 512,
+        "stream_count": 1,
+        "width": 512
+      },
+      "png_frames_decoded": 48,
+      "video_sha256": "sha256:37ea06e63a7e6886ec72cac2494619f935da0c6121818445c7c5d53acc9964f8"
+    },
+    {
+      "bundle": "replay-beach-footpath",
+      "capture_sha256": "sha256:1c6ec893023a0f7de64551d7b6ee995070c793a823a2e6be8f4108059c6c85d9",
+      "codec": "h264",
+      "declaration_sha256": "sha256:b1a9b118a71fe659f81aa37e7dff4176ab947d29f5b1f905016ecf9e2bbcc474",
+      "declared_and_observed_times_match": true,
+      "fresh_ffprobe": {
+        "average_frame_rate": "12/1",
+        "decoded_frames": 48,
+        "duration_seconds": 4.0,
+        "height": 512,
+        "stream_count": 1,
+        "width": 512
+      },
+      "png_frames_decoded": 48,
+      "video_sha256": "sha256:82704a0dc6f0c17cd8c12ed0ac24e40fc01c1930835292d25825252e4ee29218"
+    },
+    {
+      "bundle": "velodrome",
+      "capture_sha256": "sha256:3d10249eae067f9fd1fe9a715cb3ac2813f3e96026a4cda8beced88ac711e16a",
+      "codec": "h264",
+      "declaration_sha256": "sha256:ad5a67c8368c55165694124b32741357549d67d2e4e259d75831f1427c03c2d3",
+      "declared_and_observed_times_match": true,
+      "fresh_ffprobe": {
+        "average_frame_rate": "12/1",
+        "decoded_frames": 48,
+        "duration_seconds": 4.0,
+        "height": 512,
+        "stream_count": 1,
+        "width": 512
+      },
+      "png_frames_decoded": 48,
+      "video_sha256": "sha256:971bce1eb3e7d26cfdcdf4b1ed5858ae4749acf620e03b5f054c2ca68256e3c0"
+    }
+  ],
+  "final_mp4_videos_decoded": 5,
+  "final_png_frames_decoded": 240,
+  "fresh_reader": {
+    "ffprobe_sha256": "sha256:026397cbb06826b42acfaf121526b77b4b08645ef4dd394a43ac0d0b8233f5b1",
+    "ffprobe_version": "ffprobe version 7.1.6-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers",
+    "python": "3.14.11"
+  },
+  "passed": true,
+  "privacy": {
+    "all_attempts_mp4_members": 11,
+    "all_attempts_png_members": 553,
+    "binary_privacy_coverage_claimed": false,
+    "limitation": "Hash verification and media decoding establish integrity only. Text scanning does not inspect image or video content.",
+    "text_scan_performed_in_this_review": false,
+    "unsupported_binary_members_for_text_scan": 564
+  },
+  "producer": {
+    "current_sha256": "sha256:30a87d1bb75d7286f4427ca68b96d927ea1b128de5a375a736e8454e7022d6fd",
+    "only_changes": "Two assert statements replaced with equivalent explicit ValueError guards so malformed fixtures are rejected under python -O",
+    "retained_capture_recaptured_with_current_producer": false,
+    "retained_sha256": "sha256:df074c773f0bdd40cc6bbada59f7f234ac413b3c9dd63b3e4247df2edc7b1a66"
+  },
+  "recovery_status": "Fresh verification of preserved archive and current restored files; not a reconstruction of lost receipt bytes",
+  "regenerated_current_sources": [
+    {
+      "file": "animation.svg",
+      "matches_retained_bytes": true,
+      "scenario": "beach-footpath",
+      "sha256": "sha256:230b0f9cd0e1280c869f55b06232f6a65d390b4a3c0bd7bed2f69b3da80266be"
+    },
+    {
+      "file": "parent-static.svg",
+      "matches_retained_bytes": true,
+      "scenario": "beach-footpath",
+      "sha256": "sha256:2dd93857ed3282c8f29afb32e31341e4e448313142ba7339c5186b320612c70b"
+    },
+    {
+      "file": "animation.svg",
+      "matches_retained_bytes": true,
+      "scenario": "belgian-cobbled-classic",
+      "sha256": "sha256:2dcfee5a9e29f0944459b1a23554024d564d91d0707461d6d59ec643fa5183cd"
+    },
+    {
+      "file": "parent-static.svg",
+      "matches_retained_bytes": true,
+      "scenario": "belgian-cobbled-classic",
+      "sha256": "sha256:2d961e1993ffaf445dc526940125bb5a839f8b48c2bbb38b1945c6bca477bac8"
+    },
+    {
+      "file": "animation.svg",
+      "matches_retained_bytes": true,
+      "scenario": "enduro-world-championships",
+      "sha256": "sha256:d9f92cb7a587be91cdeb3eee38dbae6c5dc58bd722292d13c5f3ad3e8f46b130"
+    },
+    {
+      "file": "parent-static.svg",
+      "matches_retained_bytes": true,
+      "scenario": "enduro-world-championships",
+      "sha256": "sha256:047ee4177a3d31a9a9b33a05a2db7b17898a7b87a6d7503be3468b9cee0f1a73"
+    },
+    {
+      "file": "animation.svg",
+      "matches_retained_bytes": true,
+      "scenario": "velodrome",
+      "sha256": "sha256:92a1987c0fa8e2dc3fc592d4760036d13f0401e184ec368f4e780ca0126611b2"
+    },
+    {
+      "file": "parent-static.svg",
+      "matches_retained_bytes": true,
+      "scenario": "velodrome",
+      "sha256": "sha256:099d525a3d713d7a01812c68a3aab80e7da076753ec7c81a0dea6508a6d52765"
+    }
+  ],
+  "review_date": "2026-12-15",
+  "same_runtime_beach_replay": {
+    "independent_reproduction": false,
+    "matching_frame_bytes": 48,
+    "matching_video_bytes": true
+  },
+  "schema_version": "pelicanbench.t15-svg-animation-independent-readback.v1",
+  "scope": {
+    "empirical_claim_permitted": false,
+    "evidence_level": "E2",
+    "independent_creations": 0,
+    "independent_reproduction": false,
+    "model_calls": 0,
+    "new_browser_capture_performed": false,
+    "penpot_animation_qualified": false,
+    "physics_assessed": false,
+    "primary_cell_count_unchanged": 24,
+    "scope": "Supplementary trusted public authored SVG/SMIL reference capture and current artifact integrity readback",
+    "semantics_assessed": false
+  },
+  "unchanged_runtime_and_source_inputs": [
+    {
+      "matches_retained_bytes_and_declarations": true,
+      "path": "web/scene-renderer/svg-animation-cli.mjs",
+      "sha256": "sha256:120ad7c59de8e05a4107e4e2293f40efd8b39a641a17a56931b74646b15647ef"
+    },
+    {
+      "matches_retained_bytes_and_declarations": true,
+      "path": "scripts/build_cycling_svg_fixtures.py",
+      "sha256": "sha256:6038340c89ce3fca24df9f3ce88358dff6ab5b7d66ec09f1c38d6f5aa888b433"
+    },
+    {
+      "matches_retained_bytes_and_declarations": true,
+      "path": "benchmark/experiments/cycling-context-v1.json",
+      "sha256": "sha256:26e52b118fe04dd06e95817bfbe4f200a55d1ce29c420f7b2d3964ee1d21493d"
+    },
+    {
+      "matches_retained_bytes_and_declarations": true,
+      "path": "benchmark/fixtures/svg/pelican-bicycle-valid.svg",
+      "sha256": "sha256:45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a"
+    },
+    {
+      "matches_retained_bytes_and_declarations": true,
+      "path": "web/scene-renderer/package-lock.json",
+      "sha256": "sha256:c48ee29e9aa26ef0c70504c51c9099eaef6f919021361e8f5ec41d6f1318752c"
+    }
+  ]
+}

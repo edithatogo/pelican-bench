@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "kind": "receipt-content-identifier-serialization-review",
+  "original_commit": "f646322ffa5336028079e8836720f1e0cc5caaf0",
+  "original_blob": "5edd2bd43490fd15e9c431bef5709b01f2b985d2",
+  "only_explicit_digest_prefixes_and_provenance_added": true,
+  "all_execution_facts_and_source_digests_preserved": true,
+  "original_bytes_available_at_immutable_git_blob": true,
+  "current_receipt_content_id": "sha256:83e2452012807255091574a5a9dae9783a20759e5ed9a452da40d71ecac77f8d",
+  "source_rights_decision": false,
+  "scanner_rules_changed": false
+}

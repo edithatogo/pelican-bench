@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "kind": "t00-t20-archive-scanner-recovery-candidate",
+  "date": "2026-12-15",
+  "status": "new_live_qualification_required",
+  "repository": "edithatogo/pelican-bench",
+  "checkout_base": "f646322ffa5336028079e8836720f1e0cc5caaf0",
+  "recovery": {
+    "reason": "Execution environment was lost before the third actual six-archive scan result could be collected. The fresh environment has a reconstructed candidate.",
+    "method": "Reconstructed from retained implementation inputs and recorded follow-up patches; normalized with repository Ruff configuration.",
+    "known_prior_scanner_sha256": "6c1f754ad535401ab07c916255f5105ab471c18bdd0a9987c73a581126dcc8b8",
+    "matches_prior_scanner_bytes": false,
+    "prior_r3_result_verified": false,
+    "prior_results_apply_to_this_candidate": false
+  },
+  "files": [
+    {
+      "path": "scripts/scan_evidence_archives.py",
+      "sha256": "2bb53d662ec2fde55ff0f33b01cffcd749f58608e2a48d4f019bac6d473bd065",
+      "blob_sha": "70b206a8e04145930c4fcb71410362b95cd31751",
+      "bytes": 27038
+    },
+    {
+      "path": "tests/contract/test_evidence_archive_privacy.py",
+      "sha256": "7533d8530f2aba3c76bdb8d945e5a6a74a7fd29e6e3fd5cdee97bc44debfb921",
+      "blob_sha": "cc2898ab2e29e453b5e9739324472abb0380528c",
+      "bytes": 17283
+    },
+    {
+      "path": "scripts/run_source_mutation_campaign.py",
+      "sha256": "a6dd74657d60916d8d19fe0d108127b014b50c4bc3ebd6dbcc09dc87e602e197",
+      "blob_sha": "dedda38f67bcac5b7c45e36f9faba5d1d362d6a3",
+      "bytes": 20245
+    }
+  ],
+  "retained_boundaries": [
+    "Only selected added or changed benchmark/evidence ZIP blobs in an explicit base..head range are covered. Historical binaries and non-ZIP artifacts remain outside this supplementary claim.",
+    "Read Git blobs without modifying original evidence. Reject unsafe paths, links, duplicate member names, encryption, unsupported metadata or compression, non-text members, malformed streams and resource-limit violations.",
+    "Scan original UTF-8 member bytes in bounded overlapping chunks and per-member metadata under original sensitivity directories. Preserve individual archive and member path components as literal UTF-8 strings for real recognizer tokenization.",
+    "Invoke the exact verified provider under an isolated interpreter; require complete selected/scanned counts and no skipped members. Sanitize provider output; redact all member-related paths when either scanner blocks.",
+    "Retain all historical qualification material. An uncollected or failed scan is not a pass."
+  ],
+  "local_verification": {
+    "python": "3.14.11",
+    "command": "PYTHONPATH=/tmp/pelican-bench-0312 /tmp/pelican-0312-venv/bin/python -m pytest -q tests/contract/test_evidence_archive_privacy.py tests/contract/test_source_mutation_campaign.py --junitxml=/tmp/pelican-recovery-owned-contracts-0312.xml",
+    "passed": 74,
+    "skipped": 1,
+    "failed": 0,
+    "elapsed_seconds": 4.39,
+    "skip_reason": "The explicit live qualified provider/runtime settings were not supplied; the actual filename recognizer control remains pending.",
+    "junit_sha256": "02c37d53772758dc0c50b3d2ad7d2dbbe26bd0aa5fabdcfe0bb5b6964d36e2c7",
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "bandit": "not executed; Bandit executable absent in restored runtime; no dependency installation attempted"
+  },
+  "t17_comment_only_bridge": {
+    "baseline_sha256": "c90409971b5376fad06a6410db25f997dbe09b03ef5c280a792e485bac029030",
+    "current_sha256": "a6dd74657d60916d8d19fe0d108127b014b50c4bc3ebd6dbcc09dc87e602e197",
+    "ast_equal": true,
+    "ast_sha256": "8c72f4951daf9401197a9b4196f53ef7e78ea594b24cf333aa5063b6856399a3"
+  },
+  "required_next_verification": [
+    "Independent review of recovered candidate.",
+    "Repeat actual pinned-provider data-body, filename-only, non-data advisory and Gitleaks negative controls against this candidate; no skipped live controls.",
+    "Repeat actual six introduced text ZIP scan for d7f128830a7f5c89248ce22fcb6e300b773ed187..f646322ffa5336028079e8836720f1e0cc5caaf0 against the received provider revision.",
+    "Run full Bandit and repository harness before track implementation/review completion.",
+    "Bind any final evidence to its actual scanner, provider and repository source digests."
+  ],
+  "remote_recovery": {
+    "created_unreferenced_blobs_only": true,
+    "refs_mutated": false,
+    "commits_created": false,
+    "pull_requests_mutated": false
+  }
+}

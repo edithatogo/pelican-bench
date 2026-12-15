@@ -61,13 +61,21 @@ This bounded maintenance change moves the existing arXiv preparation hand-off to
 `repository-standards/publishing/arxiv`. It does not change benchmark tasks,
 scores, empirical claims, rights decisions or publication authority.
 
-Acceptance before receiving this consumer:
+Historical acceptance before receiving this consumer, reconciled on 15 December:
+PR #197 merged at `d50dc36700206052453a5c357b493dc5d467e3bb`; the central provider
+is received at the pin recorded below. Main `79e2581` passed the full harness.
+Hosted preparation run `49532940743` at source `e74ccb0` passed the actual provider
+tests, manuscript build and reference-tool execution. Its artifact omitted the two
+hidden SourceRight files; that separate retention defect is being corrected in
+PR #246 and is not treated as a complete final-source receipt.
 
-- [~] The generated local quality command selects the central publication component even when its checkout path contains spaces.
-- [~] The ecosystem registry retains the historical donor identity and requires the successor's publication interfaces.
-- [~] Publication bundles remain deterministic and external writes remain disabled.
-- [!] The existing full harness and the consumer's own hosted checks qualify the final candidate.
-- [ ] The central provider is received on main before this consumer is merged.
+The original failed local attempt below remains historical evidence.
+
+- [x] The generated local quality command selects the central publication component even when its checkout path contains spaces.
+- [x] The ecosystem registry retains the historical donor identity and requires the successor's publication interfaces.
+- [x] Publication bundles remain deterministic and external writes remain disabled.
+- [x] The existing full harness and the consumer's own hosted checks qualify the final candidate.
+- [x] The central provider is received on main before this consumer is merged.
 
 The local candidate passed all 12 focused publication/ecosystem tests and Ruff
 on Python 3.15.2 after initializing the pinned Conductor submodule. The full
@@ -90,7 +98,7 @@ test and repository checks do not establish that publication decisions are compl
 ## 15 December 2026 — Receiving revision reconciliation
 
 - [x] Verify repository-standards #437 is merged; advance the provider pin to received main `18cb345a12664b9564e7c86f9b6e08ab31f8c234`, including later policy/tool updates. This supersedes the candidate-only reception requirement above.
-- [~] Integrate existing PR #197 with the approved review remediation and run current consumer checks.
+- [x] Integrate existing PR #197 with the approved review remediation and run current consumer checks. Received main `79e2581` and the primary PR readback are retained in the all-tracks evidence directory; PR #246 has its own final receiving gate.
 - [x] Run the external preparation tools on the actual reviewed manuscript; retain the separate publication and scientific decisions. Actual SourceRight, Authentext and hosted central-provider execution are retained in the later P2 checkpoint below.
 
 ## T00–T20 completion and review — 15 December 2026

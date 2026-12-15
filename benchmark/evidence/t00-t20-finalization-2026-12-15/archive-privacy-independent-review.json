@@ -1,0 +1,200 @@
+{
+  "schema_version": "pelicanbench.archive-privacy-independent-review-recovery.v1",
+  "review_date": "2026-12-15",
+  "recovery_status": "Reconstructed historical review summary; original complete receipt bytes were not recovered",
+  "historical_reviewed_scanner_sha256": "6c1f754ad535401ab07c916255f5105ab471c18bdd0a9987c73a581126dcc8b8",
+  "historical_reviewed_test_sha256": "4608bcf21afb704f2d377f63409b9ab3fefc2e21aa413855c1290f425d1cbdc4",
+  "historical_provider_revision": "06f3168283aee04c51c3591918913285a66af918",
+  "historical_tests": {
+    "passed": 47,
+    "skipped": 0,
+    "seconds": 3.9,
+    "evidence": "Recorded successful tool output from the pre-reset environment"
+  },
+  "findings": [
+    {
+      "id": "AR-01",
+      "status": "fixed_in_historical_reviewed_source",
+      "issue": "Root-level aggregate metadata lost original data-path sensitivity for filename-only identifiers",
+      "correction": "Per-member metadata remains under original sensitive parent directories"
+    },
+    {
+      "id": "AR-02",
+      "status": "fixed_in_historical_reviewed_source",
+      "issue": "Blocking receipts could expose identifiers contained in raw archive/member paths",
+      "correction": "All archive/member/chunk/metadata paths are redacted on blocking findings and retained only as digests"
+    },
+    {
+      "id": "AR-03",
+      "status": "fixed_in_historical_reviewed_source",
+      "issue": "The real email recognizer rejected slash-prefixed path text and missed filename-only email identifiers",
+      "correction": "Literal UTF-8 archive_path_components and member_path_components arrays provide separate original filename values under sensitive parent directories"
+    }
+  ],
+  "historical_review_scope": [
+    "Selected changed text ZIPs at immutable base/head revisions",
+    "Strict ZIP header agreement, CRC, byte-boundary and directory validation",
+    "Canonical paths, regular files only, no archive extraction API or member execution",
+    "Bounded decompression, strict UTF-8 chunks and overlap",
+    "Provider source/revision binding, isolated interpreter, restricted environment, fixed subprocess arguments and deadlines",
+    "Complete selected/scanned counts, zero unsupported skips, scanner exit/report consistency",
+    "Sanitized receipts with no raw provider diagnostics"
+  ],
+  "historical_live_negative_controls": {
+    "gitleaks_sha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+    "observations": [
+      {
+        "case": "data_body_identifier",
+        "coverage_complete": true,
+        "expected_status": "blocking_findings",
+        "files_scanned": 2,
+        "observed_status": "blocking_findings",
+        "paths_redacted": true,
+        "scanners": {
+          "privacy": {
+            "advisory_findings": 0,
+            "blocking_findings": 1,
+            "exit_code": 1,
+            "files_scanned": 2,
+            "files_selected": 2,
+            "report_sha256": "be389e77388d5ca2e110a94c7a06866ad7e6fc81de64286bf0fce5872d525d5b",
+            "reviewed_nonidentifier_count": 0
+          },
+          "secrets": {
+            "detected_finding_count": 0,
+            "exit_code": 0,
+            "finding_count": 0,
+            "report_sha256": "43784e9af772eb04a6f7614447a9acbeea9e29c11c23aeb7e163d12eae8b32b7",
+            "reviewed_nonsecret_count": 0
+          }
+        },
+        "synthetic_contact_in_receipt": false,
+        "synthetic_secret_in_receipt": false
+      },
+      {
+        "case": "data_filename_identifier",
+        "coverage_complete": true,
+        "expected_status": "blocking_findings",
+        "files_scanned": 2,
+        "observed_status": "blocking_findings",
+        "paths_redacted": true,
+        "scanners": {
+          "privacy": {
+            "advisory_findings": 0,
+            "blocking_findings": 1,
+            "exit_code": 1,
+            "files_scanned": 2,
+            "files_selected": 2,
+            "report_sha256": "89e311a558da5e35f76babfecca334acf1db0327c06a461f908ff2e4752c896f",
+            "reviewed_nonidentifier_count": 0
+          },
+          "secrets": {
+            "detected_finding_count": 0,
+            "exit_code": 0,
+            "finding_count": 0,
+            "report_sha256": "43784e9af772eb04a6f7614447a9acbeea9e29c11c23aeb7e163d12eae8b32b7",
+            "reviewed_nonsecret_count": 0
+          }
+        },
+        "synthetic_contact_in_receipt": false,
+        "synthetic_secret_in_receipt": false
+      },
+      {
+        "case": "nonsensitive_contact_identifier",
+        "coverage_complete": true,
+        "expected_status": "scanned",
+        "files_scanned": 2,
+        "observed_status": "scanned",
+        "paths_redacted": false,
+        "scanners": {
+          "privacy": {
+            "advisory_findings": 1,
+            "blocking_findings": 0,
+            "exit_code": 0,
+            "files_scanned": 2,
+            "files_selected": 2,
+            "report_sha256": "4f5554a46bb32de1974f1aeab9423a8e5d518c731f96df07da41f1718e0f9b26",
+            "reviewed_nonidentifier_count": 0
+          },
+          "secrets": {
+            "detected_finding_count": 0,
+            "exit_code": 0,
+            "finding_count": 0,
+            "report_sha256": "43784e9af772eb04a6f7614447a9acbeea9e29c11c23aeb7e163d12eae8b32b7",
+            "reviewed_nonsecret_count": 0
+          }
+        },
+        "synthetic_contact_in_receipt": false,
+        "synthetic_secret_in_receipt": false
+      },
+      {
+        "case": "synthetic_secret_canary",
+        "coverage_complete": true,
+        "expected_status": "blocking_findings",
+        "files_scanned": 2,
+        "observed_status": "blocking_findings",
+        "paths_redacted": true,
+        "scanners": {
+          "privacy": {
+            "advisory_findings": 0,
+            "blocking_findings": 0,
+            "exit_code": 0,
+            "files_scanned": 2,
+            "files_selected": 2,
+            "report_sha256": "e58c4f5fd37d6cab066473c52a5cd14f6d953051ed8f7ada876aca2686eb0187",
+            "reviewed_nonidentifier_count": 0
+          },
+          "secrets": {
+            "detected_finding_count": 1,
+            "exit_code": 1,
+            "finding_count": 1,
+            "report_sha256": "1304d94de79fa800a8394fb543c22285d422b33adde9c6543aeb02d491ba24d6",
+            "reviewed_nonsecret_count": 0
+          }
+        },
+        "synthetic_contact_in_receipt": false,
+        "synthetic_secret_in_receipt": false
+      }
+    ],
+    "passed": true,
+    "provider_revision": "06f3168283aee04c51c3591918913285a66af918",
+    "runner_sha256": "6c1f754ad535401ab07c916255f5105ab471c18bdd0a9987c73a581126dcc8b8",
+    "runtime_python": "/tmp/pelican-privacy-runtime-0312/venv/bin/python",
+    "schema_version": "pelicanbench.archive-privacy-real-negative-controls.v1",
+    "scope": "Actual pinned provider Presidio/Gitleaks on four synthetic changed-ZIP canaries; no original six-archive coverage claim"
+  },
+  "historical_malformed_archive_controls": [
+    {
+      "case": "aliased_local_header",
+      "outcome": "member_header_mismatch"
+    },
+    {
+      "case": "local_compressed_size_mismatch",
+      "outcome": "member_header_mismatch"
+    },
+    {
+      "case": "unclaimed_local_extra",
+      "outcome": "member_header_mismatch"
+    },
+    {
+      "case": "invalid_central_header",
+      "outcome": "BadZipFile"
+    },
+    {
+      "case": "central_count_mismatch",
+      "outcome": "unsupported_zip_directory"
+    }
+  ],
+  "historical_final_review_result": "No remaining blocking code finding in the reviewed source after three repairs",
+  "restored_candidate_status": "The separately reconstructed archive scanner has different bytes and requires fresh independent qualification",
+  "current_candidate_qualified_by_this_receipt": false,
+  "actual_six_archive_coverage_claimed": false,
+  "whole_repository_privacy_claimed": false,
+  "t15_binary_media_privacy_claimed": false,
+  "limitations": [
+    "This receipt preserves historical observations; it is not a fresh scan or byte-exact recovery of the prior complete review receipt",
+    "The final six-archive re-run result was not recovered by this reviewer",
+    "Text scanning does not establish privacy coverage of images or videos"
+  ]
+}
+

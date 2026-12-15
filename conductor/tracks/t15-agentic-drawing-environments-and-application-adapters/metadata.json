@@ -1,5 +1,5 @@
 {
-  "blocker": "Four SVG cycling-context references have E2 artifact evidence. A pinned disposable Penpot 2.20.0 Actions replay is implemented, but actual native state/reload/recovery and supplementary animation remain unqualified pending hosted evidence. Semantic calibration, independent replay and sustained operations remain separate gates. Canvas evidence is preserved; Krita is historical import only.",
+  "blocker": "Four static Penpot contexts passed actual pinned native construction, inspection, edit, grouping, transform, undo, export, reload and reconnect checks, with all eight native projects and 374 shape snapshots verified. The declared UI export path is qualified at E2; the upstream Plugin API export remains explicitly unqualified. Current consolidated receiving, semantic calibration, independent replay and production remain open; supplementary temporal qualification is separate.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/canvas.py",
@@ -25,7 +25,25 @@
     "docs/cycling-context-programme.md",
     "benchmark/experiments/cycling-context-v1.json",
     "benchmark/evidence/advisory/t21/cycling-context/verification.json",
-    "benchmark/evidence/track-completion-2026-12-15/t15-native-5b2bfe5-startup-correction.json"
+    "benchmark/evidence/track-completion-2026-12-15/t15-native-5b2bfe5-startup-correction.json",
+    "benchmark/evidence/track-completion-2026-12-15/t15-406c011-native-qualified/native-qualification.json",
+    "benchmark/evidence/track-completion-2026-12-15/t15-406c011-native-qualified/runtime-qualification.json",
+    "benchmark/evidence/all-tracks-2026-12-15/t15/penpot-native-export-independent-review.json",
+    "benchmark/evidence/track-completion-2026-12-15/t15-406c011-native-qualified/semantic-readback.json",
+    "benchmark/evidence/all-tracks-2026-12-15/t15/penpot-semantic-guard-independent-review.json",
+    "benchmark/evidence/all-tracks-2026-12-15/validation/attempt2-full-harness-receipt.json",
+    "docs/t00-t20-finalization-2026-12-15.md",
+    "docs/svg-animation-reference.md",
+    "scripts/build_cycling_svg_animation.py",
+    "web/scene-renderer/svg-animation-cli.mjs",
+    "web/scene-renderer/svg-animation-test.mjs",
+    "tests/test_cycling_svg_animation.py",
+    "benchmark/evidence/advisory/t15/svg-animation/qualification.json",
+    "benchmark/evidence/advisory/t15/svg-animation/reference-capture-20261215.tar.xz",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/recovery-summary.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/t15-svg-animation-independent-readback.json",
+    "benchmark/evidence/all-tracks-2026-12-15/t15/hosted-f646322-semantic-readback.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/t15-animation-guard-review.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -50,7 +68,7 @@
   "title": "Agentic drawing environments and application adapters",
   "track_id": "T15",
   "type": "programme",
-  "updated_at": "2026-12-15T07:34:21.557813+00:00",
+  "updated_at": "2026-12-15T12:41:33.761420+00:00",
   "work_packages": [
     {
       "acceptance": [
@@ -59,14 +77,25 @@
         "Supplementary animated 2D output has separate timing and artifact evidence without inflating the primary matrix.",
         "Scripted references do not qualify a live Penpot application or a model generation run."
       ],
-      "blocker": "Four contextual SVG outputs are verified. Live Penpot native state/reopen/recovery and supplementary 2D animation receipts remain pending; application qualification stays under T15-P2-W02.",
+      "blocker": "Four contextual SVG outputs and actual native Penpot construction, save/reopen and recovery are verified. Supplementary 2D animation evidence remains open as a separately scoped path; final consolidated receiving remains pending.",
       "evidence": [
         "docs/cycling-context-programme.md",
         "benchmark/experiments/cycling-context-v1.json",
         "scripts/build_cycling_svg_fixtures.py",
         "adapters/penpot/qualification/reference.mjs",
         "tests/test_cycling_svg_fixtures.py",
-        "benchmark/evidence/advisory/t21/cycling-context/verification.json"
+        "benchmark/evidence/advisory/t21/cycling-context/verification.json",
+        "docs/t00-t20-finalization-2026-12-15.md",
+        "docs/svg-animation-reference.md",
+        "scripts/build_cycling_svg_animation.py",
+        "web/scene-renderer/svg-animation-cli.mjs",
+        "web/scene-renderer/svg-animation-test.mjs",
+        "tests/test_cycling_svg_animation.py",
+        "benchmark/evidence/advisory/t15/svg-animation/qualification.json",
+        "benchmark/evidence/advisory/t15/svg-animation/reference-capture-20261215.tar.xz",
+        "benchmark/evidence/t00-t20-finalization-2026-12-15/recovery-summary.json",
+        "benchmark/evidence/t00-t20-finalization-2026-12-15/t15-svg-animation-independent-readback.json",
+        "benchmark/evidence/t00-t20-finalization-2026-12-15/t15-animation-guard-review.json"
       ],
       "evidence_level": "E2",
       "id": "T15-P1-W01",

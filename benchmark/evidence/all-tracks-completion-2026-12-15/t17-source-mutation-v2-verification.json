@@ -1,0 +1,115 @@
+{
+  "actual_fault_results": {
+    "baseline_failures": 0,
+    "cases": 54,
+    "decorated_killed": 46,
+    "elapsed_seconds": 44.2298,
+    "infrastructure_errors": 0,
+    "killed": 51,
+    "native_source_recheck_equivalent_survivors": 3,
+    "native_source_recheck_killed": 5,
+    "survived": 3,
+    "timeouts": 0,
+    "unattempted": 0
+  },
+  "canonical_bindings": {
+    "benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-9d68ddf-receipt.json": {
+      "equals_main_anchor": true,
+      "sha256": "95c52727d4bee1110556ca827b92b9b9c85b473493a7211d64029128f0f8f3d4"
+    },
+    "benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-survivors-9d68ddf.txt": {
+      "equals_main_anchor": true,
+      "sha256": "52f854309fa297741129d621958c9123f01bc17386ccdb48229179a17a6a1f23"
+    },
+    "benchmark/protocol/lock-spec.json": {
+      "equals_main_anchor": true,
+      "sha256": "a101739c14ed0191efc6b9909b688553c00bfaf40d6eb01aecc51f1632790623"
+    },
+    "benchmark/protocol/v1-study-lock.json": {
+      "equals_main_anchor": true,
+      "sha256": "31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59"
+    },
+    "src/pelicanbench/candidate.py": {
+      "equals_main_anchor": true,
+      "sha256": "84ff31c85d8672e466643e5766af97c1720bc273382dca1b8e29aa19c551d2cd"
+    },
+    "src/pelicanbench/canvas.py": {
+      "equals_main_anchor": true,
+      "sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338"
+    },
+    "src/pelicanbench/contracts.py": {
+      "equals_main_anchor": true,
+      "sha256": "3887e73a62a3f9fe20dd74392baa2ce778cff11205bf9fd4bb017db5eb11625e"
+    },
+    "src/pelicanbench/empirical_nlp.py": {
+      "equals_main_anchor": true,
+      "sha256": "7d968f9f4dc7b42403b451cab2cb6d3754f46fb4e1a3edfe2fe7411d3da9ad0d"
+    },
+    "src/pelicanbench/human_study.py": {
+      "equals_main_anchor": true,
+      "sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9"
+    },
+    "src/pelicanbench/prospective.py": {
+      "equals_main_anchor": true,
+      "sha256": "13a0c261c116fcb0a690132ca765c2f0923e945e29d6650f0fd6f21c27b6e7f1"
+    },
+    "src/pelicanbench/qualification.py": {
+      "equals_main_anchor": true,
+      "sha256": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e"
+    },
+    "src/pelicanbench/scoring.py": {
+      "equals_main_anchor": true,
+      "sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c"
+    },
+    "src/pelicanbench/simon_corpus.py": {
+      "equals_main_anchor": true,
+      "sha256": "a2c7a7596b99ad80e5797ae1df24ccd9e57ab7eb199f9136f5e9ca9cbe95d2e6"
+    },
+    "src/pelicanbench/simulation.py": {
+      "equals_main_anchor": true,
+      "sha256": "7d6a60a7e092ebc50da22ac45828de317ec25d2e7c462c28879a2a24433bb5e0"
+    }
+  },
+  "current_sources": {
+    "benchmark/mutation/source-campaign-v2.json": "8d6c4c1a9e2a887b96507e8450f6a82003dfac28e6d7e1a67319db1622e25298",
+    "scripts/run_source_mutation_campaign.py": "c90409971b5376fad06a6410db25f997dbe09b03ef5c280a792e485bac029030",
+    "scripts/source_mutation_witness.py": "956f180614fc3053797594126ce6fcaab49468e925650cb1b217d3790e6a36a3",
+    "tests/contract/test_source_mutation_campaign.py": "6bd21e3a98ea007c4014ad08799df44765b4a4811c97692fae8f10ab5eda219c",
+    "tests/mutation/test_decorated_receipt_behaviors.py": "d0880310e758d66280147de6679c9c04ee3284a4787eb4bf5274040f679eb0f2"
+  },
+  "declared_method_inventory": {
+    "classes_without_declared_methods": 5,
+    "declared_methods": 36,
+    "decorated_classes": 29,
+    "modules": 14,
+    "selected_methods": 36,
+    "unselected_methods": 0
+  },
+  "evidence_level": "E2",
+  "execution_retention": {
+    "path": "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-v2-r1/retention.json",
+    "sha256": "952ac9a2f079e6af3fdeca3e2e692399350e897029d7870ca26127bc79ec2069"
+  },
+  "green_focused_tests": {
+    "command": "/home/agent/pelican-alltracks-venv/bin/python -m pytest -q tests/contract/test_source_mutation_campaign.py tests/mutation/test_decorated_method_behaviors.py tests/mutation/test_decorated_receipt_behaviors.py tests/unit/test_scoring_range.py",
+    "result": "77 passed in 4.14s"
+  },
+  "limits": [
+    "All explicit declared bodies are reached; unenumerated fault variants and generated dataclass methods are not claimed as tested.",
+    "Native historical counts remain unchanged; final-source native receiving campaign remains separate.",
+    "No empirical visual robustness, independent human challenge or scientific promotion is established."
+  ],
+  "recorded_at": "2026-12-15T12:14:43.047374+00:00",
+  "red_before_v2_plan": {
+    "failure": "missing v2 plan; all 20 new synthetic behavior baselines passed",
+    "result": "1 failed, 20 passed in 0.26s"
+  },
+  "ruff": "check and format passed",
+  "schema_version": "1.0.0",
+  "test_first_scope": "New behavior contracts were established on unchanged canonical source before creating v2; all 20 new isolated fault hypotheses subsequently failed their selected witnessed test calls. No production-source defect or fix is claimed.",
+  "v1_evidence_unchanged": {
+    "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r2/execution.zip": "7b4f7c5f1abf364acfadba9978299b359e5055ab45881d8269952d24fa7300a7",
+    "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r2/receipt.json": "a23ff0ba37cd3ba1a547e5653816be219346e8cff315ba808ff701548d265481",
+    "benchmark/mutation/source-campaign-v1.json": "185494893e549e487d9efeadca37e975934c228ad37038ca83279faf7651f76e"
+  }
+}

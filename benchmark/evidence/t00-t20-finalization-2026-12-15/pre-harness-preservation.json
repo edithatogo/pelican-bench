@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0",
+  "anchor": "79e258124f34c3d98b6677dc2c9a9f736e2e3d80",
+  "protected_file_count": 44,
+  "protected_files": [
+    {
+      "path": "conductor/tracks/t22-contract-operational-acceptance/index.md",
+      "sha256": "sha256:9de01155b2dfa04fa84aa6ce88b5f4d94fbabc0768b7735f6eac519e6b496215",
+      "bytes": 520
+    },
+    {
+      "path": "conductor/tracks/t22-contract-operational-acceptance/inherited-metadata.json",
+      "sha256": "sha256:e56c071635e896773e75f434c45122fe8d9e9d25a111a1401efae8082844d03d",
+      "bytes": 1900
+    },
+    {
+      "path": "conductor/tracks/t22-contract-operational-acceptance/inherited-plan.md",
+      "sha256": "sha256:916bb960ccb322b1260854be8cfa0460fd07bbd41a10dece7ee54f7c839f7e75",
+      "bytes": 3803
+    },
+    {
+      "path": "conductor/tracks/t22-contract-operational-acceptance/inherited-spec.md",
+      "sha256": "sha256:92d739adfc26fa625445f2f72719e513a04860bf88e59faf0056999ff05e4da5",
+      "bytes": 3168
+    },
+    {
+      "path": "conductor/tracks/t22-contract-operational-acceptance/metadata.json",
+      "sha256": "sha256:f9da556a47a2b2bbd43ebc85fb03a37a3c246ef30c853fed76f05ad7df8537df",
+      "bytes": 2694
+    },
+    {
+      "path": "conductor/tracks/t22-contract-operational-acceptance/plan.md",
+      "sha256": "sha256:ebfd4ba22ce4ce71523377d860621409d396310f2e21aedbbcf1ef952820ab5b",
+      "bytes": 3015
+    },
+    {
+      "path": "conductor/tracks/t22-contract-operational-acceptance/spec.md",
+      "sha256": "sha256:b78834a4fe338bbb4d64e724c76921f4cfae4762a3c8c878490087d3b4b62286",
+      "bytes": 2065
+    },
+    {
+      "path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/index.md",
+      "sha256": "sha256:b0e5048631e4f43b51df0619b439354a5f8a322da76cb8e67f9fd4bb65ca7145",
+      "bytes": 524
+    },
+    {
+      "path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/inherited-metadata.json",
+      "sha256": "sha256:fc01c840b128995cf5b1b20de56976f4a518c97e3a070d880093dbeec01e7dba",
+      "bytes": 1790
+    },
+    {
+      "path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/inherited-plan.md",
+      "sha256": "sha256:9d36e8c340767fa3357378bea66a70dcfbe81e71308c0e909c88927e3e460e39",
+      "bytes": 3506
+    },
+    {
+      "path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/inherited-spec.md",
+      "sha256": "sha256:24e738cadb159d5fb9563152345da192c84a20820ad533c55fff309b34d0fbd6",
+      "bytes": 2017
+    },
+    {
+      "path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/metadata.json",
+      "sha256": "sha256:f343f8a7dedfed090c55ebf14e50ccaa7212238619585ae43a194426de77eb9c",
+      "bytes": 2575
+    },
+    {
+      "path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/plan.md",
+      "sha256": "sha256:fd0bc3a1313626ad79998c8fee0d5d602f0b855eb6bbcc8f836621f195fa9660",
+      "bytes": 2276
+    },
+    {
+      "path": "conductor/tracks/t23-ontology-empirical-and-namespace-acceptance/spec.md",
+      "sha256": "sha256:e98cbdb0882efd6db2eef3f3eebc467a8715efd9d4284ca533a03ce5e4fec668",
+      "bytes": 2067
+    },
+    {
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/index.md",
+      "sha256": "sha256:104973977dca2d31c9c349fba30cfc603c13abea46afd9ff58142621237d9d24",
+      "bytes": 517
+    },
+    {
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/inherited-corpus-method.md",
+      "sha256": "sha256:859d1284b66944e02d8c468bd8aceef9339768e64457075d851390bd9ceb461d",
+      "bytes": 4405
+    },
+    {
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/inherited-metadata.json",
+      "sha256": "sha256:7aa06eade3774738f067506ec04a0917455dc6d3b9501d85fccacffe92b3eda7",
+      "bytes": 2323
+    },
+    {
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/inherited-plan.md",
+      "sha256": "sha256:23a84919f1780b9e7b0ceeb2c22d2706787ffaeb66c0f2ac66f88875fcef86b6",
+      "bytes": 3925
+    },
+    {
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/inherited-spec.md",
+      "sha256": "sha256:6fea4f260c2ec40a28f57fbfb056edc7f1c1b59d81b7db17bb1c2263db82bf24",
+      "bytes": 2007
+    },
+    {
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/metadata.json",
+      "sha256": "sha256:a118c0a7067498e034bca1006ec5ef1ff9c1f95d074b312781faf8f4ba7a9a11",
+      "bytes": 3004
+    },
+    {
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/plan.md",
+      "sha256": "sha256:385850655509324fcabb5d2e3a663cdc1060fba51b524dd1a24202dd8d574acd",
+      "bytes": 6927
+    },
+    {
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/spec.md",
+      "sha256": "sha256:ccfcc3778a9aa64c29487a1c4999f136fb3db9c58a8caa48901661c04561a299",
+      "bytes": 2102
+    },
+    {
+      "path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/index.md",
+      "sha256": "sha256:6dc28f0284ebe8bef9f821f8391d7ef708b9efb42b8b655d848bc374d7b3c030",
+      "bytes": 542
+    },
+    {
+      "path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/inherited-metadata.json",
+      "sha256": "sha256:9b342a3a7def8d0429e4180aa2254feb2e20c22f13a04fec5b6d9c4b0f9fd6af",
+      "bytes": 1700
+    },
+    {
+      "path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/inherited-plan.md",
+      "sha256": "sha256:84d8542bff3cc68d58567a8f0a26f38e11b836d8e7e60eb41647ac3a3a9bb3ab",
+      "bytes": 3888
+    },
+    {
+      "path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/inherited-spec.md",
+      "sha256": "sha256:f30cf7b4d76aafea557332fa1d5d9df9099f4ae9526806a36c20606e46aa264b",
+      "bytes": 1979
+    },
+    {
+      "path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/metadata.json",
+      "sha256": "sha256:070b4bcacd094f020f71f8d830eba0de503dd026d066cf162362e42d1506af37",
+      "bytes": 2490
+    },
+    {
+      "path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/plan.md",
+      "sha256": "sha256:6efc3e5cdfd43595711c5a243ab3fc2d6d06eaa9c7b7eabfeb600399381a8359",
+      "bytes": 2868
+    },
+    {
+      "path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/spec.md",
+      "sha256": "sha256:40fee1592a93b79799ea1f1d68951cce239a26c3d89dfafd5f2c5a7b735673d9",
+      "bytes": 2098
+    },
+    {
+      "path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/index.md",
+      "sha256": "sha256:203844988c415c3850cff5a3bbfada2719db9a05fc2a919e67f587e389a39f29",
+      "bytes": 536
+    },
+    {
+      "path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/inherited-metadata.json",
+      "sha256": "sha256:2729bb75675389f06896af56862263ddfc288d5cefe4407226f86d9f88ecaf0e",
+      "bytes": 2862
+    },
+    {
+      "path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/inherited-plan.md",
+      "sha256": "sha256:cc2688dc4432ee5194991aee0b068ce86494b4b36bd5ae566085fd5b240e1b9e",
+      "bytes": 7308
+    },
+    {
+      "path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/inherited-spec.md",
+      "sha256": "sha256:6dbee40ca7e8dee616187cdc565e0ced1db60b1620963b29b89e7dba5cc97b23",
+      "bytes": 1985
+    },
+    {
+      "path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/metadata.json",
+      "sha256": "sha256:cce6a85b7fc7022a20e5908aa84c72a7776208819e9d1fab3e0bcef6d8ab9d68",
+      "bytes": 3496
+    },
+    {
+      "path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/plan.md",
+      "sha256": "sha256:fc0e44fb26ccfed82bbceda3ed0a383dff776af392a1f30d5ccb6e4b57f0b25b",
+      "bytes": 3099
+    },
+    {
+      "path": "conductor/tracks/t26-hosted-deployment-and-operational-acceptance/spec.md",
+      "sha256": "sha256:dd4a0a1cfdea6dedc32e8a048124b01b097a16eb98cdf16404a310ab1c7aa4cd",
+      "bytes": 2159
+    },
+    {
+      "path": "conductor/tracks/t27-participant-and-accessibility-acceptance/index.md",
+      "sha256": "sha256:1104a463bbc4fb6f562d17524e4792be42f932f7f3d3b9b209644fc6ed519abe",
+      "bytes": 529
+    },
+    {
+      "path": "conductor/tracks/t27-participant-and-accessibility-acceptance/inherited-metadata.json",
+      "sha256": "sha256:0c6d4fe7a04a218b59890e0195bade078d7ecd6445cf4e4227967b20e9012ef2",
+      "bytes": 2385
+    },
+    {
+      "path": "conductor/tracks/t27-participant-and-accessibility-acceptance/inherited-plan.md",
+      "sha256": "sha256:fc413ae486989fb334ca8a6784030a4c69d8eae73ef6beb9286417f7e7967237",
+      "bytes": 4075
+    },
+    {
+      "path": "conductor/tracks/t27-participant-and-accessibility-acceptance/inherited-spec.md",
+      "sha256": "sha256:26a4b7bc7980c7f037141e3cd5dd4ac71314292b5f94c0d8014cc944c11d1f7d",
+      "bytes": 1995
+    },
+    {
+      "path": "conductor/tracks/t27-participant-and-accessibility-acceptance/metadata.json",
+      "sha256": "sha256:3b8af4d39f3dd24a0580dd52722225efc713b1984e8d1d110d047ca38b756d5e",
+      "bytes": 2908
+    },
+    {
+      "path": "conductor/tracks/t27-participant-and-accessibility-acceptance/plan.md",
+      "sha256": "sha256:9ecc8b71452b99a17596bb1515bbae5585b560b15529ad9f5b6f5be4c49559b9",
+      "bytes": 2456
+    },
+    {
+      "path": "conductor/tracks/t27-participant-and-accessibility-acceptance/spec.md",
+      "sha256": "sha256:45f39b1ff0cca4d7c6d8c1ac84fc2bf0f74c4cd5125284e9e8e5291f9a91d227",
+      "bytes": 2148
+    },
+    {
+      "path": "conductor/acceptance-transfers.json",
+      "sha256": "sha256:3083f7887b12fec963f5e91faa2a2eca41afc7a0612f695b4159c31d5aa89914",
+      "bytes": 41675
+    }
+  ],
+  "all_protected_bytes_identical": true,
+  "release_blockers_identical_to_received_main": "bee3e1cce466e16a0f79fbb9bc6a0d598b0758c5",
+  "release_blockers_sha256": "sha256:bf29747f0bf688b064eadbe50f906a7d254de9ce35fdf637b87b459903f35598",
+  "exact_received_main_file_count": 155,
+  "all_exact_received_main_files_still_identical": true,
+  "scope": "Pre-harness preservation check; no acceptance or receiving status promotion."
+}

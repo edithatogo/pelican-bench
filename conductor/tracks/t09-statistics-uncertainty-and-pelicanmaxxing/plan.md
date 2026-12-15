@@ -54,7 +54,31 @@ Implementation and validation receipts are recorded in
 
 - [x] Implement explicit nested-object contrasts, crossed scenario/artifact/evaluator covariance, repeated-rating identity and conditional GLS in a separate candidate module. Preserve all 61 locked r10 files.
 - [x] Review the candidate and run 41 focused tests, including independent ANOVA/GLS references and unidentified-design rejection. Retain all 320 seeded synthetic draws: 317 fits, three rejected zero-residual fits and observed undercoverage for several contrasts. The verification exits nonzero and does not qualify uncertainty.
-- [ ] Fix prospective coverage, precision, failure and runtime criteria; independently review an uncertainty procedure that refits variance components and compare with an established REML/finite-sample implementation. Qualify full planned allocation size, boundary cases and distributional departures.
+- [~] Fix prospective coverage, precision, failure and runtime criteria; independently review an uncertainty procedure that refits variance components and compare with an established REML/finite-sample implementation. Qualify full planned allocation size, boundary cases and distributional departures.
 - [ ] Agree final outcome families/links, fixed/random allocation and inference; then qualify on prospective multi-model/human data and obtain independent statistical reproduction. A signature or data alone cannot close the remaining computational gap.
 
 Evidence: `docs/t09-crossed-estimator-candidate.md` and `benchmark/evidence/advisory/t09/crossed-candidate-verification.json`. The candidate neither replaces the frozen analysis nor constitutes a complete confirmatory estimator.
+
+## Reviewed scalable candidate — 15 December 2026
+
+The separate grouped-precision and REML modules implement full variance-component
+refitting without changing the original candidate, statistical API or frozen
+protocol. Seven actual statsmodels 0.14.6 comparisons pass, including the original
+failed seeds. The fixed scale allocation of 1,152 artifacts and 3,456 ratings
+completed 199/199 refits in 109.77 seconds using 97.53 MiB. This identifiable synthetic
+case uses two evaluators in each of three fixed families; it does not qualify an
+allocation with one evaluator per family.
+
+All 140 predeclared diagnostic datasets produced estimates and intervals, but
+the unchanged coverage floor fails: some coefficients cover 17/20 datasets.
+Every numerical result matches the retained r2 execution. The reviewed replay
+retains 41,580 bootstrap optimizer-start records, including 190 rejected starts
+inside successful refits. Runtime/resource execution passes; interval coverage,
+power, prospective allocation and scientific acceptance remain open.
+
+Actual source, plans, runtime, seeds, failed attempts, complete execution bytes and
+independent engineering review are bound in
+`benchmark/evidence/advisory/t09/crossed-reml-reviewed-summary.json` and its linked
+retention inventory. The 80 core tests pass without adding SciPy to the project
+lock; the actual external comparison uses its separately pinned optional runtime.
+The complete integrated harness remains a separate receiving gate.

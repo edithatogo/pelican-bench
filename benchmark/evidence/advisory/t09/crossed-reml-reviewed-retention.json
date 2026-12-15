@@ -1,0 +1,21 @@
+{
+  "archive": {
+    "bytes": 5795842,
+    "path": "benchmark/evidence/advisory/t09/crossed-reml-reviewed-execution.zip",
+    "sha256": "badebdc45e78e6301aa3af977fb752581eaa1a923268ed01ac0d764f15125662"
+  },
+  "deterministic_repack_verified": true,
+  "lossless_member_digest_verification": true,
+  "members": {
+    "crossed-reml-simulation-reviewed.draws.jsonl": {
+      "bytes": 21020762,
+      "sha256": "36390c1bdc101c1bc72eaa44fa73d9b100329f403ec9002915537a1cfd34c45c"
+    },
+    "crossed-reml-simulation-reviewed.json": {
+      "bytes": 42232575,
+      "sha256": "0776870a51db59c47b5b77f1d5dc56df300ab591b1aa6595d668c0f9c87752af"
+    }
+  },
+  "schema_version": "pelicanbench.t09-lossless-execution-retention.v1",
+  "scope": "All 140 outer fits, 13,860 bootstrap refits and their complete fixed-start diagnostics; original JSON and journal bytes retained unchanged."
+}

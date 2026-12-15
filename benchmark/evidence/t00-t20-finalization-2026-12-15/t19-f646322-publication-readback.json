@@ -1,0 +1,470 @@
+{
+  "schema_version": "pelicanbench.t19-source-equivalent-artifact-readback.v1",
+  "observed_on": "2026-12-15",
+  "observer": "/root/track_acceptance",
+  "evidence_level": "E2",
+  "conclusion": "Complete prior hosted publication artifact independently read back; all 49 enumerated publication inputs are byte-identical at receiving head f646322.",
+  "qualification_scope": "Source-equivalent historical technical preparation. The publication workflow did not run at f646322; this receipt is not a new hosted execution and does not qualify later uncommitted source.",
+  "receiving_source": {
+    "commit": "f646322ffa5336028079e8836720f1e0cc5caaf0",
+    "tree": "669674c4665a233e74ae8a75b05a5867b78fdd2a",
+    "hosted_publication_run_at_this_commit": false
+  },
+  "historical_execution": {
+    "repository": "edithatogo/pelican-bench",
+    "run_id": 49535088931,
+    "job_id": 152509164583,
+    "run_attempt": 1,
+    "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49535088931/job/152509164583",
+    "workflow": ".github/workflows/publication-preparation.yml",
+    "event": "pull_request",
+    "conclusion": "success",
+    "head_commit": "406c011cc36e61ff8b206227ce626a027fd8c88c",
+    "head_tree": "e98a7aebfbec1fba7aecc073902b819be6ff5968",
+    "executed_merge_commit": "6e57626a9f963b87ad7850a349dc2371b62d42f0",
+    "created_at": "2026-12-15T12:00:41Z",
+    "updated_at": "2026-12-15T12:03:30Z",
+    "provider_repository": "edithatogo/repository-standards",
+    "provider_commit": "18cb345a12664b9564e7c86f9b6e08ab31f8c234",
+    "source_date_epoch": "1797292800"
+  },
+  "artifact": {
+    "id": 16876863745,
+    "name": "publication-preparation-evidence",
+    "bytes": 180371,
+    "sha256": "a239cfaad38db9fb8bd90a64502fd03e6d3aaac89213650d340eff3f7d786fb8",
+    "github_digest_verified": true,
+    "zip_crc_verified": true,
+    "zip_members": 64,
+    "expires_at": "2027-03-15T12:00:41Z"
+  },
+  "source_equivalence": {
+    "input_files": 49,
+    "copied_source_files_verified_in_bundle": 39,
+    "all_input_bytes_identical": true,
+    "selection": "All required publication-bundle copied files from the source destination_map, plus workflow, exporter/staging scripts, direct Python helper modules, package initializer, pyproject.toml and uv.lock.",
+    "files": [
+      {
+        "path": ".github/workflows/publication-preparation.yml",
+        "sha256": "d8d8adfe38abdc47582c44e23ae1dde0588b35eb5a8b6cf695c00a5c31ba2e2c",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": null,
+        "archived_source_copy_matches": null
+      },
+      {
+        "path": "CITATION.cff",
+        "sha256": "9cc645d8a1cd253465e6c47c5a2c6245f355b5c6b122fa1e263a501ebb0f691d",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "metadata/CITATION.cff",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "benchmark/assurance-case.json",
+        "sha256": "61b2ad00a5d3ca1d34bc09c8ca5069edcc0e947ea8388c36fea7984f918887e7",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "evidence/assurance-case.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "benchmark/evidence/snapshots/castillo-2026-design-coverage.json",
+        "sha256": "bfb7a193cddf772cd8bb9ffcb67efbfef4c2cf47fb9831297c576216c7b7c203",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "evidence/castillo-2026-design-coverage.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "benchmark/evidence/snapshots/castillo-2026-empirical-nlp-report.json",
+        "sha256": "ec23a12b39085984b4533ba632332795c92fe8f9b8454b979e9531b697992b93",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "evidence/castillo-2026-empirical-nlp-report.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "benchmark/evidence/snapshots/judge-qualification-plan.json",
+        "sha256": "1dac921bd0c8c5db12058980d5e2e08720f86726a176f04dd8d9b60b41b18a24",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "evidence/judge-qualification-plan.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "benchmark/evidence/snapshots/model-qualification-plan.json",
+        "sha256": "ef3fb1b1ada3126e14e74e3d6242e45e72f2936f8fdc06329dd9966e7aa88704",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "evidence/model-qualification-plan.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "benchmark/evidence/snapshots/prospective-pilot-plan.json",
+        "sha256": "485d516ac4c860b24695d38ba50c00418810707565ff431def439f206d040d15",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "evidence/prospective-pilot-plan.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "benchmark/human-calibration/study-spec.json",
+        "sha256": "a14b9fc8c5c753f572cfbc3aab0ed93d69a0aa42ec157aad4c9d45fa682ffd74",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "candidate/human-calibration-study-spec.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "benchmark/integrations/ecosystem-registry.json",
+        "sha256": "ffc45ee71163819a91ab7d10363c43cc1646306d0046000237e76d32caea5b53",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "evidence/ecosystem-registry.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "benchmark/judges/canary-manifest.json",
+        "sha256": "6a488cd8bb4d2be063f2e1124f1cd48ded229256673eba319175584da4e460ac",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "candidate/judge-canary-manifest.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "benchmark/judges/prospective-panel.json",
+        "sha256": "584b834d228b6172d2a47a87feccb8be8a2daec47f5f93f588e66e8116a48fd2",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "candidate/prospective-judge-panel.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "benchmark/models/prospective-panel.json",
+        "sha256": "4da4af3acdad0a786fafa88455a96d21a3c7a67b2e0e04e871575f1dd509bc2d",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "candidate/prospective-model-panel.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "benchmark/ontologies/interoperability-profile.json",
+        "sha256": "2c675dd6a1bd924ce1b741cfba1823d12cbcf032317881547d819b3e3c394a8d",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "evidence/ontology-interoperability-profile.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "benchmark/tasks/v1-candidate-canary.jsonl",
+        "sha256": "395c0e6e063642df4eda79e9a60dc9756ed31b6ce4e09deec03e8add58be02d7",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "candidate/v1-candidate-canary.jsonl",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "benchmark/tasks/v1-candidate-commitment.json",
+        "sha256": "fe24830bbf20fd4ccfa7c6c294df2b4523435104d505074777fb607651ecc25b",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "candidate/v1-candidate-commitment.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "benchmark/tasks/v1-candidate-design.json",
+        "sha256": "42e036d7e86c4ad419687f4df7648dc0cbd63770af93153905bd99f5079c88e5",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "candidate/v1-candidate-design.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "benchmark/tasks/v1-candidate.jsonl",
+        "sha256": "ff1702201c02d92171b88ab9d6c70ae28e9a517a9fe5e0422bc28797691e40a2",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "candidate/v1-candidate.jsonl",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "benchmark/tasks/v1-pilot-commitment.json",
+        "sha256": "9371b676a6ad811db53f7941094212d81ecd10d415d39712239fec1908b93768",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "evidence/historical/v1-pilot-commitment.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "data/sources/rights-ledger.json",
+        "sha256": "b18303304ff8711204725845c5ccc66087e2d0a838a451337728b8d1524d49ee",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "sources/rights-ledger.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "data/sources/source-registry.json",
+        "sha256": "cd64b01d908021cead56425339603320777f0113077a0e7d9e04f666bf670067",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "sources/source-registry.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "docs/benchmark-card.md",
+        "sha256": "cc7a037d81980fd4b2bfc4ee146e20384b15317b23688fa1deb9db1b412afa1e",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "documentation/benchmark-card.md",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "docs/data-card.md",
+        "sha256": "df80af626cf984f682dd599e1ef3ba8a5b33aafd149a123f7ea4d7085f791a98",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "documentation/data-card.md",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "docs/empirical-basis.md",
+        "sha256": "56573e11861f299369440ad65cdc8165474783323dd8feab57483d40b8731384",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "documentation/empirical-basis.md",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "docs/human-evaluation-protocol.md",
+        "sha256": "b1d666083e925f105f4c59cf0516b1fa00ecf80a2a9dbe1dc8d74ee4cec6f6be",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "documentation/human-evaluation-protocol.md",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "docs/scorer-card.md",
+        "sha256": "ea406efe8aa7ae417c4e00446798ef8d9cbc9a70abd272b92da5a090947b6e46",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "documentation/scorer-card.md",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "docs/v1-pilot-amendment-001.md",
+        "sha256": "d1c9431d149c4a6d0bf1cbc2fd4dcb382d94ec103d5fc0f17ce074b3bfd439dd",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "documentation/v1-pilot-amendment-001.md",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "docs/v1-pilot-analysis-plan.md",
+        "sha256": "5d5a393ea239fdf1b3a9f73bc1ca0903544bd85b2d180360778877fa7d19a36e",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "documentation/v1-pilot-analysis-plan.md",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "publications/arxiv/main.tex",
+        "sha256": "4254fc20e69f53e1f8eace3a7ac3230c33bd295a9a52c1e3d6e2008be8d58246",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "arxiv/paper/main.tex",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "publications/arxiv/metadata.json",
+        "sha256": "c89481e534296fdcc8978a8619028149d661d45374a1f8320aa6bcf983ba0811",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "arxiv/paper/metadata.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "publications/arxiv/reference-evidence/bbinwang-pelican-bicycle.json",
+        "sha256": "d1288bfaa47b31940687ad4d4fb2065fbcd0c8a40969c94f8091390645d6e5af",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "arxiv/paper/reference-evidence/bbinwang-pelican-bicycle.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "publications/arxiv/reference-evidence/krita-cli.json",
+        "sha256": "b72361b83deefde917d73761c556c0803e0871e26d446efc8f539b58b03cf21b",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "arxiv/paper/reference-evidence/krita-cli.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "publications/arxiv/reference-evidence/rareinsights-agentic.json",
+        "sha256": "9e3ae3fd08d0f4954b379f14ac8319ed329d4b034b045c267bb29417a531a2ad",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "arxiv/paper/reference-evidence/rareinsights-agentic.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "publications/arxiv/reference-evidence/sergio-hf-post.json",
+        "sha256": "d810b187b6e6f81127416f80e77371a501019fb461f087a6fc313d5d207234bd",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "arxiv/paper/reference-evidence/sergio-hf-post.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "publications/arxiv/reference-evidence/simon-tag-archive.json",
+        "sha256": "60080f3270ce304072fc74503d1dda748ad22b89bd6e59291132b5db2f138716",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "arxiv/paper/reference-evidence/simon-tag-archive.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "publications/arxiv/reference-metadata-corrections.json",
+        "sha256": "60a80b86433d2c7235cfddfc78732dc418569d9ed6d0ddf9b713ddb5ffe2ef3c",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "arxiv/paper/reference-metadata-corrections.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "publications/arxiv/reference-verification.json",
+        "sha256": "2d46e64ea35bf1be64b6af6d0ff8cd21a10ae5b114072bf2bec773338367d17b",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "arxiv/paper/reference-verification.json",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "publications/arxiv/references.bib",
+        "sha256": "ce5fdaec24923c5a6cf0a6a1a4d193bf50ed18aa3d9423d0f09b41fe0b2c5142",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "arxiv/paper/references.bib",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "publications/substack/post-01-draft.md",
+        "sha256": "ad6069602327d33cbea3ab55a4ca30ec235f74dca3091ec86ebe968debbd39d7",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "substack/post-01-draft.md",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "publications/substack/series-outline.md",
+        "sha256": "6bad67342d55cd12c89d9e93ed02597831517fd8f14adaf8921db79d496e9682",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": "substack/series-outline.md",
+        "archived_source_copy_matches": true
+      },
+      {
+        "path": "pyproject.toml",
+        "sha256": "65341d5ed17f2bd9f3c165463fe22ba1f9c3a4f594ef2205691b90e794ff97c3",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": null,
+        "archived_source_copy_matches": null
+      },
+      {
+        "path": "scripts/build_publication_bundle.py",
+        "sha256": "382d684afd62c91847b1e0e1689014dc8cbe3ddc093d03afd332c382fe4d0550",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": null,
+        "archived_source_copy_matches": null
+      },
+      {
+        "path": "scripts/prepare_publication_provider.py",
+        "sha256": "73c67e3d3be4379e27ed3fe2ce9239f1b45303a911304dfec1ba9021daf9081f",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": null,
+        "archived_source_copy_matches": null
+      },
+      {
+        "path": "src/pelicanbench/__init__.py",
+        "sha256": "b89c1ba82fa1e7ee5958c0f1960dfee0f2bfc42f31e78e37b74e2782808529c3",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": null,
+        "archived_source_copy_matches": null
+      },
+      {
+        "path": "src/pelicanbench/io.py",
+        "sha256": "39b1f7c0dad9765ba2b51c0f0253ff98008c3283e1e141c5e2f28a76c4ae6014",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": null,
+        "archived_source_copy_matches": null
+      },
+      {
+        "path": "src/pelicanbench/publication.py",
+        "sha256": "b71373cdabe3d5ea39910b36f22ee23d85dff500d2b8eb97a61af05cd3244efb",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": null,
+        "archived_source_copy_matches": null
+      },
+      {
+        "path": "src/pelicanbench/publication_references.py",
+        "sha256": "98e8345d043d27ae5dfcd10918f4c9dcb1c585b360ddd07894b524bbf667c7b8",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": null,
+        "archived_source_copy_matches": null
+      },
+      {
+        "path": "src/pelicanbench/timeutil.py",
+        "sha256": "de999cd3bb2b476724c11747ffb9491acc6a761eb56f3fc12825197f99213fd4",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": null,
+        "archived_source_copy_matches": null
+      },
+      {
+        "path": "uv.lock",
+        "sha256": "68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064",
+        "identical_at_both_commits": true,
+        "archived_bundle_path": null,
+        "archived_source_copy_matches": null
+      }
+    ]
+  },
+  "bundle_readback": {
+    "manifest_files": 48,
+    "all_hashes_and_sizes_verified": true,
+    "bundle_hash": "sha256:b378d8ca73306522ad9e7de77652f1979ed7426c1bf26fe18cd07646820f1cd7",
+    "bundle_hash_recomputed": true,
+    "sha256sums_entries": 49,
+    "all_sha256sums_verified": true,
+    "hidden_sourceright_workspace_retained": true,
+    "manifest_sha256": "6084bbfe7a923d669640cee45dd8afccdd004e0c8928d2986822f040b0da01a2",
+    "sidecar_sha256": "e58fde799c1ebf1a55d1dd06521af7b6a197691b5bd1014f9c931ce38ea523d1",
+    "external_writes_executed": false
+  },
+  "pdf_and_source_package": {
+    "pdf_sha256": "7aa73f11b44a1898d2c01e374ba66ca76059c16ed5ebfac16b47fef0bf0395ca",
+    "pdf_bytes": 82780,
+    "pdf_pages": 2,
+    "embedded_fonts": 6,
+    "all_fonts_embedded": true,
+    "local_pdfinfo_and_pdffonts_readback": true,
+    "qpdf_historical_job_result": "No syntax or stream encoding errors found",
+    "qpdf_rerun_during_readback": false,
+    "source_archive_sha256": "761885cd162ec558f6b99c559af301070ef988524f04e5f9bd0862ae4b11aa7f",
+    "source_archive_members": [
+      "main.tex",
+      "references.bib"
+    ],
+    "source_archive_matches_bundle": true,
+    "readiness_status": "ready_for_human_review",
+    "human_gates": [
+      "confirm authorship, affiliations, ORCID, funding, and conflicts",
+      "compare canonical, cleaner, and collector outputs and review every source diff",
+      "review Textstat readability evidence without treating generic scores as scientific quality thresholds",
+      "select the arXiv category, license, and endorsement path",
+      "review the final source package and PDF",
+      "perform the authenticated arXiv upload"
+    ]
+  },
+  "sourceright": {
+    "version": "sourceright 0.1.20",
+    "binary_sha256_bound_by_workflow_and_job": "9c4379be86a96cc8dc266b4011a6f8fcee3cd00b1e9720a87981ed31e9e5bc36",
+    "validation_ok": true,
+    "validation_diagnostics": [],
+    "validation_sha256": "a0a1b76617f52debe9cc6fa0df93972527a196a820c21c4720dd6eac7a0a7c81",
+    "report_sha256": "6d2ffe5ce5e8d8b7b94fe190ad215151b9faae00d2ea32c6f1a8fc3fb3b466b7",
+    "summary": {
+      "total_references": 5,
+      "verified_references": 5,
+      "review_queue_count": 5,
+      "unresolved_count": 0,
+      "conflict_count": 0,
+      "ai_risk_issue_count": 5,
+      "error_count": 0,
+      "warning_count": 5,
+      "info_count": 5
+    },
+    "all_five_references_remain_queued": true,
+    "review_decisions_recorded": 0
+  },
+  "job_log_evidence": [
+    "2026-12-15T12:02:22.8703087Z HEAD is now at 6e57626 Merge 406c011cc36e61ff8b206227ce626a027fd8c88c into 79e258124f34c3d98b6677dc2c9a9f736e2e3d80",
+    "2026-12-15T12:02:22.8762174Z [command]/usr/bin/git log -1 --format=%H",
+    "2026-12-15T12:02:22.8783545Z 6e57626a9f963b87ad7850a349dc2371b62d42f0",
+    "2026-12-15T12:02:23.7047196Z HEAD is now at 18cb345 Standardise Rust-first reasoning boundaries and reuse rcagent evidence gate (#449)",
+    "2026-12-15T12:02:23.7081472Z [command]/usr/bin/git log -1 --format=%H",
+    "2026-12-15T12:02:23.7105324Z 18cb345a12664b9564e7c86f9b6e08ab31f8c234",
+    "2026-12-15T12:03:18.8043407Z make -C artifacts/publication-provider/publishing/arxiv quality",
+    "2026-12-15T12:03:20.7141624Z No syntax or stream encoding errors found; the file may still contain",
+    "2026-12-15T12:03:25.4311927Z SHA256 digest of uploaded artifact is a239cfaad38db9fb8bd90a64502fd03e6d3aaac89213650d340eff3f7d786fb8",
+    "2026-12-15T12:03:26.0606571Z Artifact publication-preparation-evidence has been successfully uploaded! Final size is 180371 bytes. Artifact ID is 16876863745"
+  ],
+  "prior_receipt": "benchmark/evidence/all-tracks-2026-12-15/t19/hosted-406c011-readback.json",
+  "prior_incomplete_artifact_retained": "benchmark/evidence/all-tracks-2026-12-15/t19/hosted-e74ccb0-readback.json",
+  "interpretation": "Actual locked-provider LaTeX/PDF packaging and SourceRight metadata checks are supported by complete retained artifacts. Five references remain queued with no human decisions. Scientific claim support, authorship, category/license decisions, human editorial review and authenticated scholarly publication remain incomplete.",
+  "external_publication_performed": false,
+  "human_review_performed": false,
+  "scientific_acceptance": false,
+  "rights_promoted": false,
+  "current_uncommitted_source_tested": false
+}

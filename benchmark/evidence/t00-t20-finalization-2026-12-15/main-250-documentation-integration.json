@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "previous_main": "bee3e1cce466e16a0f79fbb9bc6a0d598b0758c5",
+  "received_main": "e1c47a47c7599a844452dc0bea5c99e23fde0d21",
+  "received_pr": 250,
+  "scope": "Nineteen documentation/evidence files only. Implementation, tests, workflows, dependency locks and frozen protocol inputs are unchanged from the locally qualified combined source. Historical249 integration and harness receipts retain their original source bindings.",
+  "exact_received_files": [
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/alint.json",
+      "sha256": "sha256:81210c090a549f79da6e236f73ffae178a22083c1ed728fe3c0316b03594ee73",
+      "bytes": 4381,
+      "blob": "86ee12c7be5a60b9c9efa37fc89e28bd877ecdc0"
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/community-gate.json",
+      "sha256": "sha256:f25790134e001be36f4ca5bea9e07db262dec21458912f60dc78aaf763f116df",
+      "bytes": 2166,
+      "blob": "22fe6a224adcfc6b2c4351bc6907e49591969761"
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/fair-original-observation.json",
+      "sha256": "sha256:1b275b0b0a7a01c6efdb4a37ea0c5f803b4f99ddea2e50ec30b9e8427fbe5d03",
+      "bytes": 1245,
+      "blob": "c1e2a08bf373f03b77864ba050bef8b70f135fab"
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/fair-reconciliation.json",
+      "sha256": "sha256:84c60c7744eabc73d1f5a7433b53a7e78796e1532ab74eb50886d4320e2899c9",
+      "bytes": 8714,
+      "blob": "f7b9de77eb3840b37223026d8ce2cdb67e51eebc"
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/final-pr-checks-complete.json",
+      "sha256": "sha256:31f0103b0ea4bd55613ccfec4e020e21ce3f43d55faf33a5ca7058aae09e059a",
+      "bytes": 8488,
+      "blob": "e3e37c34e7c8544a096bd9ac213ed14f791a963e"
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/final-pr-health-depth.json",
+      "sha256": "sha256:45e0bb1b5d252d73bdd06d34bf6b41edf1fdb7d7d0eb02dad91a88f0df30871a",
+      "bytes": 4017,
+      "blob": "910b95ed657b502ff516fdf95ab35588b9255d30"
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/github-community-profile.json",
+      "sha256": "sha256:9bc64570cfc2175b3484fb00a6a637892b9332eadf4bbd556c3d3761425fe0be",
+      "bytes": 1581,
+      "blob": "1b26fd39b429e07c01cdaea29b791c6670aba0ae"
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/health-artifact-verification.json",
+      "sha256": "sha256:782f23b0ceea39009575849f9ea7a92fb78da28dcf9f8d3878bdd515ca2ef3d7",
+      "bytes": 414,
+      "blob": "b254f5dd2befe625f45f9952af86a3deb5b58be0"
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/independent-documentation-review.json",
+      "sha256": "sha256:2040282c5d3d1e90a349a29f18b50635d039d319e78f98ddcffbff43dba38fd9",
+      "bytes": 10248,
+      "blob": "c28910a0f90e6e74f75d09a62ac7380b52c284ab"
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/orjson-applicability.json",
+      "sha256": "sha256:b894c0773d8bb3b1c65de61164fa78d2262779e395d3b9a218787f44bbe853d6",
+      "bytes": 11779,
+      "blob": "05b174dc5b737cdc563cd94a51475226dd01a2c1"
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/protected-integration.json",
+      "sha256": "sha256:fda142875b707ccc508399c5b239667452828f357649512977e097146058b5d7",
+      "bytes": 11353,
+      "blob": "68bd5b973763049f2c071be901e33ef99ff7e433"
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/receiving-checks.json",
+      "sha256": "sha256:70c6bac29035e137e8262e47a631108e415768207151603a0c76f553feac26c2",
+      "bytes": 13321,
+      "blob": "96ccebf9abc2c83785902f6245b72d00800c7246"
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/repohealth.json",
+      "sha256": "sha256:90a6f4b567051797d6e4c3a8a6e6ad53ce05dc3d161278188834702672fff6db",
+      "bytes": 10816,
+      "blob": "8bac1ac892d448f3fcfb1a927e3d3aeeb2f316c6"
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/scorecard-artifact-verification.json",
+      "sha256": "sha256:cfd98223c3d4e691a8929f89e9ec2ef3a500c9c67763a718abada983a6350064",
+      "bytes": 364,
+      "blob": "93b8c0367d9b1093db4abe1d438b16139fdc2e29"
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/scorecard-observation.json",
+      "sha256": "sha256:f36ce91693f4fef1968b34fc380093ed7f0befdae7e04e0e6a59ca693a5f38c5",
+      "bytes": 7429,
+      "blob": "1bd598163e2dacbe41a425e98d7fde58a967f59f"
+    },
+    {
+      "path": "docs/evidence/repository-reception-2026-12-15/scorecard-public.json",
+      "sha256": "sha256:7a68915a0238f8639f6000e5322111b67166302f420d46eb4d558dcdaa4e0608",
+      "bytes": 14214,
+      "blob": "2ab4d4dac28dbe7d51b70fabd1cc923795740aee"
+    },
+    {
+      "path": "docs/fair-software.md",
+      "sha256": "sha256:fdeabf97ab54108af771a3329662dd29e7f3375fbf8628ab856714717853c31d",
+      "bytes": 13687,
+      "blob": "437a96648b2ace9712bd8fed037ea92a7d5a204f"
+    },
+    {
+      "path": "docs/repository-reception-2026-12-15.md",
+      "sha256": "sha256:3f022cb8c279db6b01093dc61593ffd4c37e59f2b9b9fabd9bd12f0a667e5771",
+      "bytes": 10391,
+      "blob": "ca4ceaa5e97c7d08a7819a056b0713f145dd73a8"
+    },
+    {
+      "path": "docs/repository-standards.md",
+      "sha256": "sha256:a87d2cd16cecf61bd373245030ea1e95c51f562c76b6b230f8672c811cad5c69",
+      "bytes": 19597,
+      "blob": "7df90ac3f02311fd834dc8bb8dfada70349e76b2"
+    }
+  ],
+  "implementation_inputs_changed": false,
+  "prior_main_files_superseded": [
+    "docs/fair-software.md",
+    "docs/repository-standards.md"
+  ],
+  "validation_required": "Current prose audit, generated-view contracts and actual hosted receiving; no additional local implementation test run is inferred or needed for these documentation-only changes."
+}

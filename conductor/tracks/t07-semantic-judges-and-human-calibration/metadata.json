@@ -31,7 +31,17 @@
     "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-state-fix.json",
     "benchmark/evidence/track-completion-2026-12-15/additional-components-review.json",
     "benchmark/evidence/requested-track-followup-2026-12-15/t11-t18-http-browser-receiving.json",
-    "benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json"
+    "benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json",
+    "docs/t00-t20-finalization-2026-12-15.md",
+    "docs/human-collection-operations-v2.md",
+    "src/pelicanbench/human_collection_operations_v2.py",
+    "scripts/qualify_human_collection_operations_v2.py",
+    "tests/integration/test_human_collection_operations_v2.py",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/t07-operations-implementation-receipt.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/t07-operations-qualification.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/t07-operations-independent-review.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/t07-operations-independent-controls.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/t07-operations-focused-tests.xml"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",

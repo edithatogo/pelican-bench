@@ -8,7 +8,11 @@ from pathlib import Path
 
 import pytest
 
-from pelicanbench.conductor_docs import generated_documents, render_track_registry
+from pelicanbench.conductor_docs import (
+    generated_documents,
+    render_status,
+    render_track_registry,
+)
 from pelicanbench.release_manifest import build_release_manifest
 from pelicanbench.validation import (
     _validate_assurance,
@@ -51,10 +55,120 @@ def test_release_manifest_records_assurance_work_graph_and_artifacts(root: Path,
     )
     assert manifest["release"]["ready"] is True
     assert manifest["release"]["tag_points_at_head"] is False
-    assert manifest["work_graph"]["work_item_count"] == 145
+    assert manifest["work_graph"]["work_package_count"] == 33
+    assert manifest["work_graph"]["work_item_count"] == 178
     assert manifest["benchmark"]["task_count"] == 33
     assert manifest["artifacts"][0]["sha256"].startswith("sha256:")
     assert len(manifest["key_files"]) >= 6
+
+
+@pytest.mark.parametrize(
+    ("global_count", "embedded_count", "expected_packages", "expected_items"),
+    [(0, 0, 0, 11), (2, 0, 2, 13), (0, 3, 3, 14), (2, 3, 5, 16)],
+)
+def test_work_item_totals_include_variable_nested_packages(
+    tmp_path: Path,
+    global_count: int,
+    embedded_count: int,
+    expected_packages: int,
+    expected_items: int,
+) -> None:
+    project = tmp_path / "graph"
+    project.mkdir()
+
+    def write_json(relative: str, value: object) -> None:
+        path = project / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(value), encoding="utf-8")
+
+    for track_id, area, status in (
+        ("T98", "tracks", "planned"),
+        ("T99", "archive", "complete"),
+    ):
+        relative = f"conductor/{area}/{track_id.lower()}-fixture"
+        metadata: dict[str, object] = {
+            "track_id": track_id,
+            "title": f"{track_id} fixture",
+            "phase_status": dict.fromkeys(("P0", "P1", "P2", "P3"), status),
+            "evidence_level": "E0",
+        }
+        if track_id == "T99" and embedded_count:
+            metadata["work_packages"] = [
+                {
+                    "id": f"T99-P3-W{index + 1:02d}",
+                    "title": f"Embedded package {index + 1}",
+                    "phase": "P3",
+                    "status": "complete",
+                }
+                for index in range(embedded_count)
+            ]
+        write_json(f"{relative}/metadata.json", metadata)
+        (project / relative / "spec.md").write_text(
+            "# Fixture\n\n## Overview\n\nA minimal work-graph fixture.\n", encoding="utf-8"
+        )
+    if global_count:
+        write_json(
+            "conductor/work-packages.json",
+            {
+                "packages": [
+                    {
+                        "id": f"T98-P1-W{index + 1:02d}",
+                        "track_id": "T98",
+                        "title": f"Global package {index + 1}",
+                        "phase": "P1",
+                        "status": "planned",
+                    }
+                    for index in range(global_count)
+                ]
+            },
+        )
+    write_json(
+        "conductor/release-blockers.json",
+        {
+            "blockers": [
+                {
+                    "id": "RB-FIXTURE",
+                    "title": "Fixture blocker",
+                    "summary": "One blocker is counted independently of packages.",
+                    "closure_criteria": [],
+                }
+            ]
+        },
+    )
+    issue_manifest = build_issue_manifest(
+        project, generated_at="2026-01-01T00:00:00Z", preserve_numbers=False
+    )
+    # Older serialized manifests can omit empty work-package arrays.
+    for track in issue_manifest["tracks"]:
+        for phase in track["phases"]:
+            if not phase["work_packages"]:
+                del phase["work_packages"]
+    write_json(".github/issues/manifest.json", issue_manifest)
+    write_json(
+        "benchmark/assurance-case.json",
+        {"release_profiles": {"fixture": {"required_claims": []}}, "claims": []},
+    )
+    write_json("benchmark/tasks/v1-pilot-commitment.json", {})
+    write_json("benchmark/scorer-challenges/known-exploits.json", {"exploits": []})
+    (project / "constraints").mkdir()
+    (project / "constraints/reference-environment.txt").write_text("fixture\n", encoding="utf-8")
+    (project / "pyproject.toml").write_text(
+        '[project]\nname = "graph-fixture"\nversion = "0.0.0"\n', encoding="utf-8"
+    )
+
+    manifest = build_release_manifest(project, profile="fixture")
+
+    assert manifest["work_graph"] == {
+        "track_count": 2,
+        "phase_count": 8,
+        "work_package_count": expected_packages,
+        "release_blocker_count": 1,
+        "work_item_count": expected_items,
+    }
+    assert (
+        "2 parent tracks + 8 phase issues + "
+        f"{expected_packages} work-package issues + 1 release blockers = {expected_items}."
+    ) in render_status(project)
 
 
 def test_sbom_contains_source_and_dependency_relationships(root: Path):

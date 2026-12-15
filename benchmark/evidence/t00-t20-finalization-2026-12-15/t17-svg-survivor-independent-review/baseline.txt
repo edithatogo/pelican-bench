@@ -1,0 +1,10 @@
+INDEPENDENT_IMPORT_BEFORE {"path": "<isolated-review>/baseline/src/pelicanbench/svg.py", "sha256": "sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f"}
+..............................                                           [100%]INDEPENDENT_IMPORT_AFTER {"path": "<isolated-review>/baseline/src/pelicanbench/svg.py", "sha256": "sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f"}
+
+=============================== warnings summary ===============================
+test_svg_survivor_regressions.py:11
+  <isolated-review>/baseline/test_svg_survivor_regressions.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+30 passed, 1 warning in 0.02s

@@ -1,0 +1,76 @@
+{
+  "external_copies_erased": false,
+  "network_calls": 0,
+  "observations": [
+    {
+      "case": "live-object-retains-newer-independent-anchor-floor",
+      "checkpoint_inspection_also_rejected": true,
+      "independent_anchor_was_not_rolled_back": true,
+      "old_grant_denied_after_storage_rollback": true,
+      "old_grant_denied_before_storage_rollback": true,
+      "passed": true
+    },
+    {
+      "case": "journal-fifo-bounded-refusal",
+      "exit_code": 42,
+      "passed": true,
+      "timed_out": false
+    },
+    {
+      "case": "actual-process-loss-before-unlink",
+      "committed_active_rows_erased": true,
+      "exit_code": 73,
+      "expired_new_withdrawal_and_recovery_denied": true,
+      "only_pre_withdrawal_anchor_retained": true,
+      "passed": true,
+      "pending_intent_confirmed_before_reopen": true,
+      "restart_after_original_deadline_completed_existing_erasure": true,
+      "timed_out": false,
+      "unmanaged_external_erasure_claimed": false
+    },
+    {
+      "case": "actual-process-loss-after-unlink",
+      "committed_active_rows_erased": true,
+      "exit_code": 73,
+      "expired_new_withdrawal_and_recovery_denied": true,
+      "only_pre_withdrawal_anchor_retained": true,
+      "passed": true,
+      "pending_intent_confirmed_before_reopen": true,
+      "restart_after_original_deadline_completed_existing_erasure": true,
+      "timed_out": false,
+      "unmanaged_external_erasure_claimed": false
+    },
+    {
+      "active_rows_preserved": 13,
+      "case": "signed-empty-publication-orphan-erased-before-export",
+      "passed": true
+    },
+    {
+      "ambiguous_reopen_denied_before_cleanup": true,
+      "case": "actual-process-loss-after-journal-before-sqlite-commit",
+      "exit_code": 75,
+      "managed_copy_preserved": true,
+      "passed": true,
+      "timed_out": false,
+      "uncommitted_database_preserved": true
+    }
+  ],
+  "passed": true,
+  "production_qualified": false,
+  "real_participants": 0,
+  "review_date": "2026-12-15",
+  "runtime": {
+    "interpreter": "/tmp/pelican-0312-venv/bin/python",
+    "python": "3.14.11",
+    "sqlite": "3.55.0"
+  },
+  "schema_version": "pelicanbench.t07-operations-independent-controls.v1",
+  "scope": "Independent focused rechecks of the four reported defects and a real-process ambiguous-commit negative control",
+  "source_sha256": {
+    "docs/human-collection-operations-v2.md": "sha256:61a1212f5fd745890814e42257fe6bc84a968c0da2a98b396ea8d9a0ff5a5890",
+    "scripts/qualify_human_collection_operations_v2.py": "sha256:0e57cb7573eff8ad99a5b6e9ca92136c8b78a2001b1acae1fe37d6e53fd6832b",
+    "src/pelicanbench/human_collection_operations_v2.py": "sha256:75b9dadf7de199284a6b1d6a949a0e79e8270fc98e8357f6e181bff375613c01",
+    "tests/integration/test_human_collection_operations_v2.py": "sha256:473e84f89d54e730e33093f4e95b850226f863164c6413cb14e13933cb0b782e"
+  },
+  "sources_unchanged_during_execution": true
+}

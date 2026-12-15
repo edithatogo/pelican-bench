@@ -6,9 +6,14 @@ disposable runner. It makes **zero model calls** and creates only an upstream de
 inside that stack. No hosted Penpot account, real participant, external credentials,
 paid service or production deployment is needed.
 
-The implementation is ready for hosted execution. Its presence and non-live tests do
-**not** establish that Penpot has passed. Only a successful `runtime-qualification.json`
-and its complete artifact bundle establish the bounded native fixture result.
+The pinned native fixture passed all four cycling contexts in
+[run `49535088966`](https://github.com/edithatogo/pelican-bench/actions/runs/49535088966)
+at source `406c011cc36e61ff8b206227ce626a027fd8c88c`. Its actual runtime/native receipts,
+source hashes, 267 action/artifact hashes and eight native archives were read back and
+verified. This establishes bounded E2 application evidence for the declared contract.
+Semantic calibration, animation, independent replay, empirical model/participant trials
+and production operation remain separate. The broken plugin `File.export` method is
+explicitly excluded; native file export uses the declared visible application UI below.
 
 ## Runtime and isolation
 
@@ -88,6 +93,8 @@ The twelve deliberate tool failures stay in the action log and separate expected
 records. Unexpected errors remain failures. Partial contexts, missing native projects,
 missing plugin identity or failed archive CRCs cannot produce a successful runtime receipt.
 The v3 `.penpot` ZIP members are checked without extracting them onto the filesystem.
+Qualification also requires the editable JSON objects inside each archive to match the
+recorded API state and the initial/final pair to contain only the declared frame-colour edit.
 
 ### Native-file download contract 0.2.0
 
@@ -114,8 +121,47 @@ retention; every browser temporary download is deleted, with cancellation on fai
 Cancellation and deletion each have a five-second cleanup deadline. Deletion is still
 attempted when cancellation fails or stalls; either cleanup failure rejects the export.
 The driver records each UI dispatch and outcome, closes the completed export dialog,
-and retains all eight native project archives for the unchanged CRC/expansion checks.
+and retains all eight native project archives for CRC/expansion and semantic checks.
 There is no automatic drawing retry or synthetic replacement archive.
+
+### Editable archive correspondence contract 0.1.0
+
+The runtime reads each initial/final `.penpot` archive together with its recorded
+`context-*-initial.json` or `context-*-final.json` API snapshot. It requires the original
+file, page, board, frame and shape IDs; exactly the declared scene objects; and the original
+root/board hierarchy and stacking order. Native object geometry, selection bounds, corner
+points and identity transforms must match. Fills and strokes must match, and all path
+commands and coordinates must match without a numeric tolerance. Duplicate ZIP names,
+ambiguous paths, duplicate JSON keys, missing objects and nonfinite numbers reject readback.
+Comparisons preserve JSON types, so booleans cannot stand in for numeric values; the
+manifest version must be an integer. Path numbers must use the ASCII SVG grammar,
+including valid separators, while legitimate signed and exponent forms remain accepted.
+
+Comparison accounts only for the pinned representations observed in the actual archive:
+native `circle` is the API's `ellipse`, path geometry is stored in `selrect`, absent optional
+style fields appear as API nulls, and equal-sided stored strokes expose API
+`strokeWidthType: simple`. Explicit M/L/C/Z path numbers are compared as decimal values,
+so `0` and `0.0` agree without rounding different coordinates. Unexpected shape fields
+are rejected by this bounded reference contract.
+
+The complete before/after native page and object records must remain equal except for
+the original bicycle frame's blue `#2575c4` strokes becoming red `#db3545`; API snapshots
+must independently show that same limited edit. File timestamps, revision counters and
+optional preview thumbnails are not scene objects and are not used to establish this
+correspondence. The runtime records both archive and snapshot hashes for every pair and
+cannot qualify the application if any semantic check fails.
+
+For readback of already retained evidence, place the eight named `.penpot` files and their
+eight matching JSON snapshots in one directory, then run:
+
+```bash
+python3 adapters/penpot/qualification/run_native.py --verify-exports retained-native-evidence
+```
+
+This read-only mode emits the comparison receipt, launches no application and changes no
+evidence. It does not establish a fresh application replay. Archives remain limited to
+16 MiB compressed, 64 MiB expanded and 10,000 members; each parsed JSON document is at
+most 2 MiB, and the declared scene contains at most 1,024 shapes.
 
 ## Evidence and credentials
 
@@ -146,6 +192,44 @@ fresh replay. Rollback reruns the previous pinned revision on a new disposable s
 The repository maintainer owns this engineering qualification. Sustained production
 operation and independent replay remain separate acceptance gates.
 
+## Observed native fixture result
+
+The successful run made 89 MCP requests and retained all twelve expected tool failures,
+with no unexpected failures or browser errors. Each context passed native creation,
+inspection, grouping, translation, undo, the controlled colour edit, before/after native
+and image export, stale-reference recovery, duplicate refusal and tab reconnect/save/reload.
+
+| Cycling context | Native shapes | Result |
+| --- | ---: | --- |
+| Beach footpath | 18 | All 15 declared checks passed |
+| Velodrome | 18 | All 15 declared checks passed |
+| Mountain-bike enduro championship | 27 | All 15 declared checks passed |
+| Belgian cobbled classic | 124 | All 15 declared checks passed |
+
+Artifact `16876573268` is 2,933,377 bytes, with SHA-256
+`b962c290d494c1ea8b6e8f110c6d2698f818e54a031c34c4740a140422278447`.
+Readback verified all 289 outer ZIP members by CRC, every declared artifact's bytes/hash,
+all eight source paths and all eight native project ZIPs. The browser was Chromium
+`160.0.8195.19` under the existing Playwright `1.66.0` lock. The fixed-origin health
+check reached HTTP 200 at 20.036 seconds. The relay peaked at ten connections and
+reserved 69,486,885 forwarded bytes, with no rejected connections, transport errors,
+idle closures or exceeded limits. Its listener shut down successfully, and all
+disposable containers/volumes/network were removed.
+
+The source-bound compact record is
+`benchmark/evidence/track-completion-2026-12-15/t15-406c011-native-qualified/observation.json`,
+with the exact native and runtime receipts alongside it. GitHub retains the complete
+artifact until 15 March 2027. Archive readback is separate from independent application
+reproduction; the latter remains unqualified.
+
+An additive semantic readback of that same retained artifact verified all 374 shape
+snapshots across the eight native projects, including IDs, geometry, paths, styles,
+hierarchy and the frame-only colour change. Its source-bound result is
+`benchmark/evidence/track-completion-2026-12-15/t15-406c011-native-qualified/semantic-readback.json`.
+The original successful runtime receipt remains unchanged: its executed source checked
+archive integrity. The new semantic guard was executed against those retained native
+bytes; a fresh hosted replay at the guard's source revision is a separate receiving check.
+
 ## Local checks and actual replay
 
 The [first actual hosted attempt](https://github.com/edithatogo/pelican-bench/actions/runs/49487230723),
@@ -158,9 +242,9 @@ Artifact `16854073493` retains that failed receipt and logs (archive SHA-256
 `345dc7da9f08ed33196cdb422b1b147f7427922cdf201cfd57767bab3689bded`);
 the runtime receipt has `application_qualified: false` and `cleanup_succeeded: true`.
 The supported frontend air-gapped mode corrects this configuration defect without
-changing image pins, allowing egress or relaxing the trajectory. A fresh hosted replay
-must establish whether the corrected revision passes; no native context passed in the
-first attempt.
+changing image pins, allowing egress or relaxing the trajectory. A fresh replay was
+required after that correction; no native context passed in the first attempt.
+The later successful run is retained as separate evidence.
 
 The later hosted attempts at `cba32800` (run `49489741435`) and `b7ee1d33`
 (run `49504475554`) also failed. The latest retained archive
@@ -182,7 +266,7 @@ two literal `/dev/tcp` requests retain only a status line, capped at 1,024 bytes
 three-second read and ten-second process timeout. They consult no proxy configuration
 and cannot follow redirects. A diagnostic failure is retained and cannot bypass teardown. These probes do
 not change the network, timeout, fixed host origin or HTTP-200 acceptance rule.
-The next actual replay must establish whether native application qualification passes.
+These diagnostic probes did not themselves qualify a native context.
 
 The diagnostic checkpoint at `60aae98f65fa5488b57f289240a7a73da7b71213`,
 [run `49528707579`](https://github.com/edithatogo/pelican-bench/actions/runs/49528707579),
@@ -193,7 +277,8 @@ because the pinned frontend does not contain curl. The failed receipt and artifa
 `16872304755` (SHA-256
 `7f7d45be1684c669e48c278e54c7eb832a8000ea0b9b498a74c4e81b410f4605`)
 remain unchanged. The relay and fixed Bash probes address these observed boundaries.
-An actual fresh replay is still required; the correction itself does not qualify a context.
+At that checkpoint, an actual fresh replay was still required; the correction itself
+did not qualify a context.
 
 The relay checkpoint at `e74ccb020bb610ddb0ef9d892e243caa38d2113f`, run
 `49532940765`, reached HTTP 200 after 24.025 seconds and then executed eight actual MCP
@@ -202,8 +287,8 @@ The relay peaked at nine connections, forwarded 12,493,957 reserved bytes, recor
 transport errors or exceeded limits, and shut down successfully before successful
 container teardown. Artifact `16876880987` has SHA-256
 `53b9b061af7c80feaf3fe6ddb4698f60d7c83ee21036ce6b65223f633fdfe147`.
-This establishes the corrected transport boundary; the native application remains
-unqualified until the full four-context replay passes.
+That checkpoint established the corrected transport boundary but did not qualify a
+native context. The subsequent successful four-context run is reported separately above.
 
 ```sh
 node --test tests/contract/penpot_native_contract.mjs
@@ -213,7 +298,7 @@ python -m pytest tests/contract/test_penpot_native.py tests/contract/test_penpot
 These are explicitly non-live checks of correlation, errors, state preservation, bounded
 decoding, credential redaction, artifact/archive integrity and declared isolation. The
 existing 27-case helper mock suite remains unchanged. Docker is not installed in the
-authoring environment, which has supplied no live Penpot qualification evidence.
+authoring environment; the live evidence above comes from the hosted runner.
 
 With Docker Compose and the locked browser installed, a clean machine can run the same
 actual replay using a **new** output directory:

@@ -1,0 +1,391 @@
+{
+  "application_qualified": true,
+  "artifact": {
+    "bytes": 2933377,
+    "crc_verified": true,
+    "created_at": "2026-12-15T12:06:28Z",
+    "expanded_bytes": 10875255,
+    "expires_at": "2027-03-15T12:00:41Z",
+    "id": 16876573268,
+    "name": "penpot-native-49535088966-1",
+    "sha256": "b962c290d494c1ea8b6e8f110c6d2698f818e54a031c34c4740a140422278447",
+    "zip_members": 289
+  },
+  "browser": {
+    "executable_sha256": "eee6647fcd39aee31cbc3e343fc9bf36193baf72d7d984bd6cbf4d131711fcf9",
+    "playwright": "1.66.0",
+    "version": "160.0.8195.19"
+  },
+  "browser_errors": [],
+  "cleanup_succeeded": true,
+  "conclusion": "success",
+  "evidence_level": "E2",
+  "expected_tool_failures": 12,
+  "github_job_id": 152509164938,
+  "github_run_attempt": 1,
+  "github_run_id": 49535088966,
+  "human_review_performed": false,
+  "independent_readback": {
+    "artifact_hash_size_mismatches": [],
+    "declared_artifacts_verified": 267,
+    "method": "Bounded in-memory ZIP read from the actual GitHub artifact; no project ZIP member was extracted. This readback is not an independent application replay.",
+    "native_project_archives_independently_crc_checked": 8,
+    "native_project_member_expansion_limits_verified": true,
+    "source_hashes_verified": {
+      ".github/workflows/penpot-native.yml": "b02cbd671716006e42330a71216bb96a0b310e4c6ebe710d4ca7211e7a57512e",
+      "adapters/penpot/qualification/compose.json": "c3b60a783bed67f2aa561e06e686b9e0afb59042ac66ec828f00b54db997363a",
+      "adapters/penpot/qualification/native.mjs": "662a318aac0048de6fc4bdde8c1cbc55b8253fc004e1615f02f883a757df4ad9",
+      "adapters/penpot/qualification/reference.mjs": "33679fbedf61a4e93aa25c8cb226eda078a910c3de77cbc117a4c1562a176ea6",
+      "adapters/penpot/qualification/run_native.py": "fb2a3053d390661c244f58f22bda4c5c94b83b9e757247208277e1e9d127aced",
+      "adapters/penpot/qualification/runtime.json": "28579822426e6f773267be7dfe4fec77458be3c20cc2c056e04342ec92d93bca",
+      "benchmark/experiments/cycling-context-v1.json": "26e52b118fe04dd06e95817bfbe4f200a55d1ce29c420f7b2d3964ee1d21493d",
+      "web/scene-renderer/package-lock.json": "c48ee29e9aa26ef0c70504c51c9099eaef6f919021361e8f5ec41d6f1318752c"
+    },
+    "source_mismatches": []
+  },
+  "independent_reproduction": false,
+  "local_regressions": {
+    "node_contracts_passed": 13,
+    "python_contracts_passed": 62,
+    "review_fixes": [
+      "Reject fractional and boolean integral relay bounds before creating a listener.",
+      "Bound cancellation/deletion and attempt deletion after cancellation stalls; preserve both original and cleanup failures."
+    ]
+  },
+  "loopback_transport": {
+    "container_id": "a7944a57a067a56be592c2c9fce26f51f3783776063333f96306aefa776526d2",
+    "effective_ports": {},
+    "image_id": "sha256:dc7f1820948386266d79115258c017b81d7bb92cab002c9579293a55def68d3c",
+    "listen_host": "127.0.0.1",
+    "listen_port": 9001,
+    "mode": "bounded-host-loopback-relay",
+    "network_id": "f00443d2f3384406b99c660e234332a0d56239786d1656ab06215ce120d15d1d",
+    "network_internal": true,
+    "network_name": "pelicanbench-penpot-qualification_qualification",
+    "relay": {
+      "active_connections": 0,
+      "byte_limit_exceeded": false,
+      "connect_send_timeout_seconds": 3,
+      "connection_rejections": 0,
+      "idle_closes": 0,
+      "idle_seconds": 180,
+      "maximum_chunk_bytes": 65536,
+      "maximum_connections": 32,
+      "maximum_forward_bytes": 1073741824,
+      "peak_connections": 10,
+      "reserved_forward_bytes": 69486885,
+      "shutdown_succeeded": true,
+      "transport_errors": 0
+    },
+    "requested_ports": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "9001"
+        }
+      ]
+    },
+    "target_host": "172.18.0.7",
+    "target_port": 8080
+  },
+  "mcp_calls": 89,
+  "model_calls": 0,
+  "native_exports": [
+    {
+      "bytes": 18107,
+      "crc_verified": true,
+      "extracted": false,
+      "members": 23,
+      "path": "context-1-initial.penpot",
+      "sha256": "7c07f613fa74cac08365fa9bfb6d92a9445e8eb137bb4441a1f4c220d003d4a4"
+    },
+    {
+      "bytes": 18107,
+      "crc_verified": true,
+      "extracted": false,
+      "members": 23,
+      "path": "context-1-final.penpot",
+      "sha256": "bdbf38c374e11ef5c22899f642c019e72dd8ecd962b8e3e9e31f1752907f0570"
+    },
+    {
+      "bytes": 121927,
+      "crc_verified": true,
+      "extracted": false,
+      "members": 26,
+      "path": "context-2-initial.penpot",
+      "sha256": "ba556a05db8df096b3fa59c5d4101935f5c4bdc03debee0cc25a5d2d4fcc3f5f"
+    },
+    {
+      "bytes": 18043,
+      "crc_verified": true,
+      "extracted": false,
+      "members": 23,
+      "path": "context-2-final.penpot",
+      "sha256": "e15d4b05f76fdb35b878fc2f57af2acac3ff8485aee3f6eca1100ece87932c21"
+    },
+    {
+      "bytes": 112507,
+      "crc_verified": true,
+      "extracted": false,
+      "members": 35,
+      "path": "context-3-initial.penpot",
+      "sha256": "a4ca52c32a1d219a4c8d8520b1a3523d23dba8aa83c1599701d066748a699f7f"
+    },
+    {
+      "bytes": 25409,
+      "crc_verified": true,
+      "extracted": false,
+      "members": 32,
+      "path": "context-3-final.penpot",
+      "sha256": "09625f8f16c98817e2d26ee85933f9406fda91f66f17cbc8327916e1e0aa7ec9"
+    },
+    {
+      "bytes": 160854,
+      "crc_verified": true,
+      "extracted": false,
+      "members": 132,
+      "path": "context-4-initial.penpot",
+      "sha256": "6abd7cb4b833accf321e47ebdaec4a9c75eb9e69c820ee9e795c151b92ff122e"
+    },
+    {
+      "bytes": 100034,
+      "crc_verified": true,
+      "extracted": false,
+      "members": 129,
+      "path": "context-4-final.penpot",
+      "sha256": "8566bbaf9dce5c0dabb20a774f2c4d0d46d29193a676f55cf76cfb6293bf511c"
+    }
+  ],
+  "native_project_export": {
+    "contract_version": "0.2.0",
+    "download_cleanup_timeout_ms_per_operation": 5000,
+    "download_read_timeout_ms": 150000,
+    "download_start_timeout_ms": 150000,
+    "format": "binfile-v3",
+    "library_policy": "include-libraries",
+    "maximum_bytes": 16777216,
+    "method": "official-visible-file-download",
+    "plugin_File_export_qualified": false,
+    "temporary_download_policy": "delete after consumption; cancel and delete on failure",
+    "upstream_failure_run": "49532940765"
+  },
+  "observation_failures": [],
+  "observed_at": "2026-12-15T12:09:19.780809+00:00",
+  "observer": "/root/remaining_t04_t05",
+  "previous_failures_retained": [
+    "benchmark/evidence/track-completion-2026-12-15/t15-native-60aae98-readiness-failure.json",
+    "benchmark/evidence/track-completion-2026-12-15/t15-e74ccb0-native-failure/observation.json"
+  ],
+  "production_deployment": false,
+  "qualification_scope": "Pinned disposable trusted static native vector fixtures, four cycling contexts, declared MCP/Plugin API controls plus native UI file export contract0.2.0; zero model calls.",
+  "readiness": {
+    "attempts": 11,
+    "maximum_seconds": 300,
+    "observations": [
+      {
+        "attempt": 1,
+        "elapsed_seconds": 0.0,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 2,
+        "elapsed_seconds": 2.007,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 3,
+        "elapsed_seconds": 4.015,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 4,
+        "elapsed_seconds": 6.019,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 5,
+        "elapsed_seconds": 8.023,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 6,
+        "elapsed_seconds": 10.028,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 7,
+        "elapsed_seconds": 12.03,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 8,
+        "elapsed_seconds": 14.031,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 9,
+        "elapsed_seconds": 16.033,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 10,
+        "elapsed_seconds": 18.035,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 11,
+        "elapsed_seconds": 20.036,
+        "http_status": 200
+      }
+    ],
+    "proxy_environment_present": [],
+    "proxy_policy": "disabled",
+    "ready": true,
+    "redirect_policy": "reject",
+    "url": "http://127.0.0.1:9001/readyz"
+  },
+  "retained_receipts": {
+    "native-qualification.json": "7900d8d302728c41b08d10f09bba45641c546379b1b9862c1d50bb2e73241660",
+    "native-replay.log": "bbb8f69025863a647cbacf4bb09abbeccc0f31c51ca70196ebaa74b8ea16de4d",
+    "runtime-qualification.json": "eb9049537340369a732444fa6966e5c7ff34bc981e3468603754619455de21c8"
+  },
+  "scenarios": [
+    {
+      "artifact_prefix": "context-1",
+      "attempt_id": "native-beach-footpath",
+      "checks": [
+        "native-create",
+        "native-inspect",
+        "group",
+        "transform",
+        "undo-transform",
+        "undo-group",
+        "colour-edit-preservation",
+        "native-export-before-after",
+        "png-svg-export",
+        "undo-redo-colour",
+        "stale-reference-failure",
+        "undo-deletion",
+        "duplicate-refusal",
+        "closed-tab-failure",
+        "reconnect-save-reload"
+      ],
+      "file_id": "63650a86-4d0b-80e7-8009-19a9d608feba",
+      "native_shape_count": 18,
+      "passed": true,
+      "scenario_id": "beach-footpath",
+      "status": "passed"
+    },
+    {
+      "artifact_prefix": "context-2",
+      "attempt_id": "native-velodrome",
+      "checks": [
+        "native-create",
+        "native-inspect",
+        "group",
+        "transform",
+        "undo-transform",
+        "undo-group",
+        "colour-edit-preservation",
+        "native-export-before-after",
+        "png-svg-export",
+        "undo-redo-colour",
+        "stale-reference-failure",
+        "undo-deletion",
+        "duplicate-refusal",
+        "closed-tab-failure",
+        "reconnect-save-reload"
+      ],
+      "file_id": "63650a86-4d0b-80e7-8009-19a9f6f747f0",
+      "native_shape_count": 18,
+      "passed": true,
+      "scenario_id": "velodrome",
+      "status": "passed"
+    },
+    {
+      "artifact_prefix": "context-3",
+      "attempt_id": "native-enduro-world-championships",
+      "checks": [
+        "native-create",
+        "native-inspect",
+        "group",
+        "transform",
+        "undo-transform",
+        "undo-group",
+        "colour-edit-preservation",
+        "native-export-before-after",
+        "png-svg-export",
+        "undo-redo-colour",
+        "stale-reference-failure",
+        "undo-deletion",
+        "duplicate-refusal",
+        "closed-tab-failure",
+        "reconnect-save-reload"
+      ],
+      "file_id": "63650a86-4d0b-80e7-8009-19aa0ecee434",
+      "native_shape_count": 27,
+      "passed": true,
+      "scenario_id": "enduro-world-championships",
+      "status": "passed"
+    },
+    {
+      "artifact_prefix": "context-4",
+      "attempt_id": "native-belgian-cobbled-classic",
+      "checks": [
+        "native-create",
+        "native-inspect",
+        "group",
+        "transform",
+        "undo-transform",
+        "undo-group",
+        "colour-edit-preservation",
+        "native-export-before-after",
+        "png-svg-export",
+        "undo-redo-colour",
+        "stale-reference-failure",
+        "undo-deletion",
+        "duplicate-refusal",
+        "closed-tab-failure",
+        "reconnect-save-reload"
+      ],
+      "file_id": "63650a86-4d0b-80e7-8009-19aa2bb57845",
+      "native_shape_count": 124,
+      "passed": true,
+      "scenario_id": "belgian-cobbled-classic",
+      "status": "passed"
+    }
+  ],
+  "schema_version": "pelicanbench.t15-native-qualified-observation.v1",
+  "scientific_acceptance": false,
+  "source_commit": "406c011cc36e61ff8b206227ce626a027fd8c88c",
+  "source_tree": "e98a7aebfbec1fba7aecc073902b819be6ff5968",
+  "unexpected_failures": [],
+  "unqualified_scopes": [
+    "Plugin File.export method",
+    "Rendered semantic calibration",
+    "Supplementary animation",
+    "Independent application reproduction",
+    "Empirical participant or model trials",
+    "Sustained production operation"
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "schema_version": "pelicanbench.native-mutation-hosted.v2",
+  "observed_on": "2026-12-15",
+  "observer": "/root/track_acceptance",
+  "evidence_level": "E2",
+  "scope": "Complete native mutmut result readback for PR #248 source f646322, with the actual merge checkout recorded separately. This receipt does not test later local or remote source.",
+  "github": {
+    "repository": "edithatogo/pelican-bench",
+    "run_id": 49542740365,
+    "run_attempt": 1,
+    "job_id": 152536223245,
+    "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49542740365/job/152536223245",
+    "event": "pull_request",
+    "workflow": ".github/workflows/mutation.yml",
+    "workflow_conclusion": "success",
+    "job_conclusion": "success",
+    "head_commit": "f646322ffa5336028079e8836720f1e0cc5caaf0",
+    "head_tree": "669674c4665a233e74ae8a75b05a5867b78fdd2a",
+    "executed_merge_commit": "cbc7b62da83b978d7a2594f0ce2653aaa7a3f2cb",
+    "executed_merge_tree": "669674c4665a233e74ae8a75b05a5867b78fdd2a",
+    "head_and_merge_trees_identical": true,
+    "created_at": "2026-12-15T12:43:36Z",
+    "updated_at": "2026-12-15T13:14:16Z"
+  },
+  "artifact": {
+    "id": 16884210090,
+    "name": "mutmut-results",
+    "bytes": 30616133,
+    "sha256": "94435a081e04e8caed0a83bcd07e040a5899059eb3fc14256c1d5d706463a141",
+    "github_digest_verified": true,
+    "expires_at": "2027-03-15T12:43:36Z",
+    "zip_crc_verified": true,
+    "files": 1525,
+    "uncompressed_bytes": 115418699
+  },
+  "execution": {
+    "native_engine": "mutmut 3.7.0",
+    "python": "CPython 3.14.10",
+    "command": "python scripts/run_mutation_campaign.py",
+    "complete_campaign": true,
+    "statistics_complete": true,
+    "configured_targets": 14,
+    "targets_with_generated_mutants": 13,
+    "tested": 5112,
+    "killed": 3591,
+    "survived": 1521,
+    "killed_fraction": 0.7024647887323944,
+    "timeouts": 0,
+    "suspicious": 0,
+    "unattempted": 0,
+    "uncovered": 0,
+    "type_check_error_entries": 0,
+    "all_mutants_have_duration_records": true,
+    "metadata_exit_codes": {
+      "0_survived": 1521,
+      "1_killed": 3591
+    },
+    "time_limit_minutes": 120,
+    "targets_or_tests_removed": false
+  },
+  "statistics": {
+    "archive_path": "mutmut-workspace/mutants/mutmut-stats.json",
+    "sha256": "06e1fd3fa96bdc999566c7abeba990e34dc6c13f36adb82709c635a83d2c3ac2",
+    "git_commit": "cbc7b62da83b978d7a2594f0ce2653aaa7a3f2cb",
+    "tested_functions_with_stats": 96,
+    "timed_tests": 1143,
+    "stats_time_seconds": 84.209052141,
+    "config_fingerprint": {
+      "test_execution": "c7b3409dbea5",
+      "test_selection": "ff6f513c0e17",
+      "timeout": "d3052321fdc3",
+      "type_check": "2e38e77b22c3"
+    },
+    "watched_file_hashes": {
+      "pyproject.toml": "65341d5ed17f",
+      "uv.lock": "68406aa5256a"
+    },
+    "watched_hash_prefixes_match_head_and_archive": true
+  },
+  "source_bindings": [
+    {
+      "path": ".github/workflows/mutation.yml",
+      "sha256": "cfdfebb2e49c95188723f2410b636fac7facd12866620359e9254f12c7cc231b",
+      "artifact_copy_present": false,
+      "artifact_copy_matches_head": null
+    },
+    {
+      "path": "scripts/run_mutation_campaign.py",
+      "sha256": "a2bcf8f2e80bd2c085429f916e68ac909778c78eb4b807d46ff4328f584c5cfc",
+      "artifact_copy_present": true,
+      "artifact_copy_matches_head": true
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "65341d5ed17f2bd9f3c165463fe22ba1f9c3a4f594ef2205691b90e794ff97c3",
+      "artifact_copy_present": true,
+      "artifact_copy_matches_head": true
+    },
+    {
+      "path": "uv.lock",
+      "sha256": "68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064",
+      "artifact_copy_present": true,
+      "artifact_copy_matches_head": true
+    },
+    {
+      "path": "tests/unit/test_mutation_workspace.py",
+      "sha256": "2510fd606cd9cdd6ebd00e1e6fc8da025470ed74f06e5c0df99552e651f1a65b",
+      "artifact_copy_present": true,
+      "artifact_copy_matches_head": true
+    },
+    {
+      "path": "tests/unit/test_scoring_range.py",
+      "sha256": "7211ad89f23a5d1a6000bb544c1e09c89efbc015ebc6b6c095e20eda37cdb7df",
+      "artifact_copy_present": true,
+      "artifact_copy_matches_head": true
+    }
+  ],
+  "test_snapshot": {
+    "tracked_test_files": 182,
+    "archive_copies_match_head": true,
+    "missing_paths": [],
+    "mismatched_paths": [],
+    "inventory_sha256": "6528b5e15759941e73d4c3e58ccc5b77ece9128cedb6c1672e106c8086744f85",
+    "inventory_encoding": "UTF-8, git ls-tree path order, each line: <sha256 of head blob>  <path>\\n"
+  },
+  "modules": [
+    {
+      "module": "adapters.py",
+      "tested": 807,
+      "killed": 509,
+      "survived": 298,
+      "metadata_sha256": "113809482f76fb014add453fc3b1ab88a37eff2972a25cf0cc16b8216df34768",
+      "head_source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d"
+    },
+    {
+      "module": "autonomous.py",
+      "tested": 364,
+      "killed": 275,
+      "survived": 89,
+      "metadata_sha256": "ab750b5e9bc781d532d6967c0fa26b004b064996daddd3d896569a817db3adf0",
+      "head_source_sha256": "4f226f1ef1b92e27011b53763c1541d08fab437c0459639dde85836fa1f5f9a1"
+    },
+    {
+      "module": "candidate.py",
+      "tested": 409,
+      "killed": 347,
+      "survived": 62,
+      "metadata_sha256": "42d782893a1eb488ab7dd4d9e1de30f8dfb95021114480a3f9cc61b5808e62ec",
+      "head_source_sha256": "84ff31c85d8672e466643e5766af97c1720bc273382dca1b8e29aa19c551d2cd"
+    },
+    {
+      "module": "canvas.py",
+      "tested": 0,
+      "killed": 0,
+      "survived": 0,
+      "metadata_sha256": "8337af0c4106390d1c3bc4da61916adc36a117e653e1d7baa815d1ca882d6238",
+      "head_source_sha256": "5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338"
+    },
+    {
+      "module": "contracts.py",
+      "tested": 77,
+      "killed": 66,
+      "survived": 11,
+      "metadata_sha256": "8c2677bf1be7e9909f87ee65c004368c53b08ce28801bd1d52c4d49f2d679e1b",
+      "head_source_sha256": "3887e73a62a3f9fe20dd74392baa2ce778cff11205bf9fd4bb017db5eb11625e"
+    },
+    {
+      "module": "empirical_nlp.py",
+      "tested": 311,
+      "killed": 271,
+      "survived": 40,
+      "metadata_sha256": "13167d85d00e0cf518c890ad58d8d270f3d20a1727fd285a069ea1d91a9abb50",
+      "head_source_sha256": "7d968f9f4dc7b42403b451cab2cb6d3754f46fb4e1a3edfe2fe7411d3da9ad0d"
+    },
+    {
+      "module": "human_study.py",
+      "tested": 409,
+      "killed": 334,
+      "survived": 75,
+      "metadata_sha256": "13796558c9378971a1875c8323620b21b147f7e2691716a3b9ecfaabc4cbe575",
+      "head_source_sha256": "5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9"
+    },
+    {
+      "module": "pilot.py",
+      "tested": 14,
+      "killed": 9,
+      "survived": 5,
+      "metadata_sha256": "735378f37fad5c8aa19a494e2b67bc5a8bd72e685403e9b9741ba64f3f6af8f5",
+      "head_source_sha256": "6a833f851727cb97c56ff2a76cab97bd13e5042cf8b813a0d374c68eaf9043dc"
+    },
+    {
+      "module": "prospective.py",
+      "tested": 241,
+      "killed": 168,
+      "survived": 73,
+      "metadata_sha256": "9ef1a278ce3378ef45cb5e81c4300a368f8b5d33e080e39d0d81f92660f38657",
+      "head_source_sha256": "13a0c261c116fcb0a690132ca765c2f0923e945e29d6650f0fd6f21c27b6e7f1"
+    },
+    {
+      "module": "qualification.py",
+      "tested": 457,
+      "killed": 395,
+      "survived": 62,
+      "metadata_sha256": "df10cdb28e306b4f7d7a29eeaceb30162cc407387182e5fb10f128df2a75c1af",
+      "head_source_sha256": "67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e"
+    },
+    {
+      "module": "scoring.py",
+      "tested": 513,
+      "killed": 354,
+      "survived": 159,
+      "metadata_sha256": "b23bc088fba695725b083b724eff3416c491ebdc4999eb905adaf0685ae3e90e",
+      "head_source_sha256": "ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c"
+    },
+    {
+      "module": "simon_corpus.py",
+      "tested": 345,
+      "killed": 261,
+      "survived": 84,
+      "metadata_sha256": "91ce7181a79ecc3f88bc013969b21953ef7ac598f75a3e7f624798d495e73086",
+      "head_source_sha256": "a2c7a7596b99ad80e5797ae1df24ccd9e57ab7eb199f9136f5e9ca9cbe95d2e6"
+    },
+    {
+      "module": "simulation.py",
+      "tested": 134,
+      "killed": 97,
+      "survived": 37,
+      "metadata_sha256": "86bf85ab387c65e5c629f14a388a1ad00fa22a3a474f09de15aa9cec6440c10e",
+      "head_source_sha256": "7d6a60a7e092ebc50da22ac45828de317ec25d2e7c462c28879a2a24433bb5e0"
+    },
+    {
+      "module": "svg.py",
+      "tested": 1031,
+      "killed": 505,
+      "survived": 526,
+      "metadata_sha256": "b2269f7c8bd7d9f4e18389c669d785a2927a67f28a86e77727cda033bb8d4ecc",
+      "head_source_sha256": "f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f"
+    }
+  ],
+  "retained_survivor_inventory": {
+    "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-native-f646322-survivors.txt",
+    "bytes": 104708,
+    "sha256": "8aebfce86559b5bf9af75c5b2f769842f02a9122f94fc7b92d31025a169c970e",
+    "entries": 1521,
+    "unique_entries": 1521,
+    "complete_native_results_preserved_verbatim": true,
+    "exactly_matches_all_metadata_exit_zero_keys": true,
+    "survivors_reclassified": false
+  },
+  "comparison_with_prior": {
+    "receipt": "benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-9d68ddf-receipt.json",
+    "receipt_sha256": "95c52727d4bee1110556ca827b92b9b9c85b473493a7211d64029128f0f8f3d4",
+    "head_commit": "9d68ddf4ef8c7e9e0d7222a8ac805cb716667d62",
+    "prior_counts": {
+      "tested": 5103,
+      "killed": 3577,
+      "survived": 1526
+    },
+    "count_deltas": {
+      "tested": 9,
+      "killed": 14,
+      "survived": -5
+    },
+    "changed_module_counts": [
+      {
+        "module": "human_study.py",
+        "tested": 0,
+        "killed": 1,
+        "survived": -1
+      },
+      {
+        "module": "scoring.py",
+        "tested": 9,
+        "killed": 14,
+        "survived": -5
+      },
+      {
+        "module": "svg.py",
+        "tested": 0,
+        "killed": -1,
+        "survived": 1
+      }
+    ],
+    "interpretation": "Aggregate count differences only. Mutant identity correspondence and causal explanations across changed sources are not asserted."
+  },
+  "job_log_evidence": [
+    {
+      "pattern": "git log -1",
+      "count": 1,
+      "lines": [
+        "2026-12-15T12:44:16.6646365Z [command]/usr/bin/git log -1 --format=%H"
+      ]
+    },
+    {
+      "pattern": "cbc7b62",
+      "count": 4,
+      "lines": [
+        "2026-12-15T12:44:12.5803725Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +cbc7b62da83b978d7a2594f0ce2653aaa7a3f2cb:refs/remotes/pull/248/merge",
+        "2026-12-15T12:44:15.6278360Z  * [new ref]         cbc7b62da83b978d7a2594f0ce2653aaa7a3f2cb -> pull/248/merge",
+        "2026-12-15T12:44:15.7518399Z HEAD is now at cbc7b62 Merge f646322ffa5336028079e8836720f1e0cc5caaf0 into d7f128830a7f5c89248ce22fcb6e300b773ed187",
+        "2026-12-15T12:44:16.6662437Z cbc7b62da83b978d7a2594f0ce2653aaa7a3f2cb"
+      ]
+    },
+    {
+      "pattern": "CPython 3.14",
+      "count": 1,
+      "lines": [
+        "2026-12-15T12:44:23.1530501Z Using CPython 3.14.10 interpreter at: /opt/hostedtoolcache/Python/3.14.10/x64/bin/python"
+      ]
+    },
+    {
+      "pattern": "mutmut==",
+      "count": 1,
+      "lines": [
+        "2026-12-15T12:44:25.0478924Z  + mutmut==3.7.0"
+      ]
+    },
+    {
+      "pattern": "Run python scripts/run_mutation_campaign",
+      "count": 1,
+      "lines": [
+        "2026-12-15T12:44:25.0560594Z ##[group]Run python scripts/run_mutation_campaign.py"
+      ]
+    },
+    {
+      "pattern": "python scripts/run_mutation_campaign.py",
+      "count": 2,
+      "lines": [
+        "2026-12-15T12:44:25.0560594Z ##[group]Run python scripts/run_mutation_campaign.py",
+        "2026-12-15T12:44:25.0561005Z python scripts/run_mutation_campaign.py"
+      ]
+    },
+    {
+      "pattern": "done",
+      "count": 4,
+      "lines": [
+        "2026-12-15T12:45:20.4696890Z     done in 53834ms (14 files mutated, 80 ignored, 0 unmodified)",
+        "2026-12-15T12:46:53.2666146Z     done",
+        "2026-12-15T12:47:24.8288451Z     done",
+        "2026-12-15T12:47:25.4229595Z     done"
+      ]
+    },
+    {
+      "pattern": "5112/5112",
+      "count": 1,
+      "lines": [
+        "2026-12-15T13:14:10.0681344Z ⠙ 5112/5112  🎉 3591 🫥 0  ⏰ 0  🤔 0  🙁 1521  🔇 0  🧙 0"
+      ]
+    },
+    {
+      "pattern": "Export mutation results",
+      "count": 0,
+      "lines": []
+    },
+    {
+      "pattern": "Artifact name is valid",
+      "count": 1,
+      "lines": [
+        "2026-12-15T13:14:11.8543007Z Artifact name is valid!"
+      ]
+    },
+    {
+      "pattern": "Finalizing artifact upload",
+      "count": 1,
+      "lines": [
+        "2026-12-15T13:14:14.0161460Z Finalizing artifact upload"
+      ]
+    },
+    {
+      "pattern": "SHA256 digest",
+      "count": 1,
+      "lines": [
+        "2026-12-15T13:14:14.0159314Z SHA256 digest of uploaded artifact is 94435a081e04e8caed0a83bcd07e040a5899059eb3fc14256c1d5d706463a141"
+      ]
+    },
+    {
+      "pattern": "Artifact mutmut-results",
+      "count": 2,
+      "lines": [
+        "2026-12-15T13:14:14.5073281Z Artifact mutmut-results successfully finalized. Artifact ID 16884210090",
+        "2026-12-15T13:14:14.5074053Z Artifact mutmut-results has been successfully uploaded! Final size is 30616133 bytes. Artifact ID is 16884210090"
+      ]
+    },
+    {
+      "pattern": "success",
+      "count": 2,
+      "lines": [
+        "2026-12-15T13:14:14.5073281Z Artifact mutmut-results successfully finalized. Artifact ID 16884210090",
+        "2026-12-15T13:14:14.5074053Z Artifact mutmut-results has been successfully uploaded! Final size is 30616133 bytes. Artifact ID is 16884210090"
+      ]
+    }
+  ],
+  "interpretation": "The full native campaign and artifact export completed successfully. Successful infrastructure execution does not establish zero survivors, a mutation acceptance threshold, or scientific qualification. All 1,521 native survivors remain preserved for review. canvas.py still has zero generated native mutants; the pinned native engine decorator coverage limitation and separately reported intact-decorator source campaign remain distinct.",
+  "remaining": [
+    "Review consequential native survivors with behavioral evidence; do not remove or reclassify them merely to improve the reported count.",
+    "Receive any subsequent source changes on their own tested source identity.",
+    "Complete attack discrimination/human adjudication, independent external challenge, and sustained operational security gates."
+  ],
+  "independent_human_review": false,
+  "scientific_acceptance": false,
+  "current_uncommitted_source_tested": false
+}

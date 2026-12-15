@@ -1,0 +1,189 @@
+{
+  "executions": [
+    {
+      "assertion_failures": 0,
+      "case": "baseline",
+      "exit_code": 0,
+      "failure_test_ids": [],
+      "infrastructure_errors": 0,
+      "isolated_import_verified_before_and_after": true,
+      "log": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-svg-survivor-rechecks/baseline.txt",
+      "log_sha256": "sha256:871db1c33d86437af546c7099a7e68973bd95c3706762451e657f422f904c77b",
+      "passed": 30,
+      "skipped": 0,
+      "source_sha256": "sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f",
+      "test_sha256": "sha256:833945398f0f5b3e0e9826be6522904b9645047f0066f153ff6a50c6c9b9280b",
+      "tests": 30
+    },
+    {
+      "assertion_failures": 18,
+      "case": "external-reference-case-normalization",
+      "exit_code": 1,
+      "failure_test_ids": [
+        "test_allowed_gradient_rejects_external_reference[literal-http]",
+        "test_allowed_gradient_rejects_external_reference[literal-https]",
+        "test_allowed_gradient_rejects_external_reference[literal-file]",
+        "test_allowed_gradient_rejects_external_reference[literal-ftp]",
+        "test_allowed_gradient_rejects_external_reference[literal-data]",
+        "test_allowed_gradient_rejects_external_reference[literal-javascript]",
+        "test_allowed_gradient_rejects_external_reference[uppercase-http]",
+        "test_allowed_gradient_rejects_external_reference[uppercase-https]",
+        "test_allowed_gradient_rejects_external_reference[uppercase-file]",
+        "test_allowed_gradient_rejects_external_reference[uppercase-ftp]",
+        "test_allowed_gradient_rejects_external_reference[uppercase-data]",
+        "test_allowed_gradient_rejects_external_reference[uppercase-javascript]",
+        "test_allowed_gradient_rejects_external_reference[padded-http]",
+        "test_allowed_gradient_rejects_external_reference[padded-https]",
+        "test_allowed_gradient_rejects_external_reference[padded-file]",
+        "test_allowed_gradient_rejects_external_reference[padded-ftp]",
+        "test_allowed_gradient_rejects_external_reference[padded-data]",
+        "test_allowed_gradient_rejects_external_reference[padded-javascript]"
+      ],
+      "infrastructure_errors": 0,
+      "isolated_import_verified_before_and_after": true,
+      "log": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-svg-survivor-rechecks/external-reference-case-normalization.txt",
+      "log_sha256": "sha256:d3c8350c764ee3f721e79f9f5ffda2142a0fd9b2fe8e0b5a7eee65425f42c2df",
+      "passed": 12,
+      "skipped": 0,
+      "source_sha256": "sha256:c46a286a9c617f8632af8528a6a32e324bb6698586c54632c2edfd6125b11c52",
+      "test_sha256": "sha256:833945398f0f5b3e0e9826be6522904b9645047f0066f153ff6a50c6c9b9280b",
+      "tests": 30
+    },
+    {
+      "assertion_failures": 4,
+      "case": "offset-non-square-viewbox",
+      "exit_code": 1,
+      "failure_test_ids": [
+        "test_offset_non_square_viewbox_classifies_geometry[left-of-offset]",
+        "test_offset_non_square_viewbox_classifies_geometry[right-of-width]",
+        "test_offset_non_square_viewbox_classifies_geometry[above-offset]",
+        "test_offset_non_square_viewbox_classifies_geometry[below-height]"
+      ],
+      "infrastructure_errors": 0,
+      "isolated_import_verified_before_and_after": true,
+      "log": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-svg-survivor-rechecks/offset-non-square-viewbox.txt",
+      "log_sha256": "sha256:6107a9a0ea763d289d2d42d66cda8b9dd777cdd244c0dd41570df16d56ee8d89",
+      "passed": 26,
+      "skipped": 0,
+      "source_sha256": "sha256:6bce723cd2d7181fcc3f1e0b4dbed9ffa307ba2ff36a1aab9b1f9566000c46dd",
+      "test_sha256": "sha256:833945398f0f5b3e0e9826be6522904b9645047f0066f153ff6a50c6c9b9280b",
+      "tests": 30
+    }
+  ],
+  "kind": "Focused behavioral regressions and isolated source perturbation qualification",
+  "limitations": [
+    "The original 1521-survivor inventory and its native counts remain unchanged",
+    "Hosted full native mutation CI on the final head must supply actual engine outcomes",
+    "Two selected perturbations do not establish that broader survivors are triaged or equivalent",
+    "This adds no empirical attack-discrimination, human-adjudication, independent-challenge or sustained-operation evidence",
+    "T09 computational qualification and T14's contingent participant-production route remain active separate scope"
+  ],
+  "method": {
+    "baseline_first": true,
+    "failure_scope_checked": true,
+    "import_path_and_source_hash_checked_in_actual_pytest_process": true,
+    "isolated_source_copy_files": [
+      "__init__.py",
+      "models.py",
+      "io.py",
+      "svg.py"
+    ],
+    "native_engine_executed": false,
+    "network_or_render_execution": false,
+    "production_source_modified": false,
+    "test_file_copied_byte_identically": true
+  },
+  "mutations": [
+    {
+      "after": "value.strip().upper()",
+      "before": "value.strip().lower()",
+      "case": "external-reference-case-normalization",
+      "expected_failures": 18,
+      "failure_test": "test_allowed_gradient_rejects_external_reference",
+      "function": "_is_external_reference",
+      "matches_retained_function_ast_after_name_normalization": true,
+      "mutant_id": "pelicanbench.svg.x__is_external_reference__mutmut_2",
+      "native_function": "x__is_external_reference__mutmut_2",
+      "perturbed_source_sha256": "sha256:c46a286a9c617f8632af8528a6a32e324bb6698586c54632c2edfd6125b11c52",
+      "retained_function_sha256": "sha256:775ae975f92a3212f8f021c1bb63837620ac2df715b1c76471644fd3e478b456",
+      "retained_native_exit_code": 0
+    },
+    {
+      "after": "root.attrib.get(\"XXviewBoxXX\", \"\")",
+      "before": "root.attrib.get(\"viewBox\", \"\")",
+      "case": "offset-non-square-viewbox",
+      "expected_failures": 4,
+      "failure_test": "test_offset_non_square_viewbox_classifies_geometry",
+      "function": "_view_box",
+      "matches_retained_function_ast_after_name_normalization": true,
+      "mutant_id": "pelicanbench.svg.x__view_box__mutmut_9",
+      "native_function": "x__view_box__mutmut_9",
+      "perturbed_source_sha256": "sha256:6bce723cd2d7181fcc3f1e0b4dbed9ffa307ba2ff36a1aab9b1f9566000c46dd",
+      "retained_function_sha256": "sha256:24175ee303a5a20bb918d9c7f29ab3eb9b07c0bac487a2151660be185b96493c",
+      "retained_native_exit_code": 0
+    }
+  ],
+  "passed": true,
+  "result": "Baseline passed all 30 tests; each exact retained mutant body caused only the intended behavioral assertions to fail",
+  "retained_native_binding": {
+    "archive_sha256": "sha256:94435a081e04e8caed0a83bcd07e040a5899059eb3fc14256c1d5d706463a141",
+    "archive_verified_unchanged": true,
+    "canonical_svg_source_sha256": "sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f",
+    "metadata_member": "mutmut-workspace/mutants/src/pelicanbench/svg.py.meta",
+    "metadata_member_sha256": "sha256:b2269f7c8bd7d9f4e18389c669d785a2927a67f28a86e77727cda033bb8d4ecc",
+    "original_counts": {
+      "killed": 3591,
+      "survived": 1521,
+      "tested": 5112
+    },
+    "original_counts_changed": false,
+    "original_evidence_files_verified_unchanged": {
+      "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-independent-review.json": "sha256:f10333319501929315fe1c00fcfc5790df5e57d591858a1f59963a2097f94088",
+      "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r1/execution.zip": "sha256:dfeac125c41cbee23c126687bc684b78ba55cb442541c6c980da2ebd4f972558",
+      "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r1/receipt.json": "sha256:bce5f33e9bcf1ebf16ea89e2a01f07307f2e2bd9e4e44d171ab2b3492ee3f348",
+      "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r1/retention.json": "sha256:43263f10d7848664c63faf03094140e705f7cf95ce0e1ca41d2c0b8ace4642ff",
+      "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r1/trials.json": "sha256:de68ce6f498b30ed53aa0021ba234791985eec8a834a510f2a3cef3e8046e5dc",
+      "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r2/execution.zip": "sha256:7b4f7c5f1abf364acfadba9978299b359e5055ab45881d8269952d24fa7300a7",
+      "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r2/receipt.json": "sha256:a23ff0ba37cd3ba1a547e5653816be219346e8cff315ba808ff701548d265481",
+      "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r2/retention.json": "sha256:7abac02bbb36130d45cded92d2dfd6bda28894beded3fcbd5b986d6ed63845a6",
+      "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r2/trials.json": "sha256:7a5332ae3f179c205fd64a5d0c2ee7bc404bb72cd8a74849b84c5d4157d0ba98",
+      "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-v2-independent-review.json": "sha256:427c482667329cd22dca18ad4be49bf86ece238e5ffda0efe2c0ddf06b8d6e81",
+      "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-v2-r1/execution.zip": "sha256:80d23f0cadbf780694b181f4111a562ec1b0ca141399d118c74490183a611eac",
+      "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-v2-r1/receipt.json": "sha256:46b8c69164880aa23b81a4b2bed10c411bb584e2eacb2e3ac0206aee75d69f7c",
+      "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-v2-r1/retention.json": "sha256:952ac9a2f079e6af3fdeca3e2e692399350e897029d7870ca26127bc79ec2069",
+      "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-v2-r1/trials.json": "sha256:8f0319f456fff18e63ccddaaa29c0c961a88d4801b22676e16f6176f10425e7b",
+      "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-v2-verification.json": "sha256:bc0e1c22bc89c1288a4fc29594ff8ea88a4ae962ae25ac1aac5377b84b9febfb",
+      "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-verification.json": "sha256:8a3a978177d1d9021c72d5bfc9a76cb65f67e676044c4d407aef6e02e13ab59f",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-native-f646322-receipt.json": "sha256:f3b199d341d2be00dace8c494bd466fe34a2e7f21c46dce2477107398652b7d2",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-native-f646322-survivors.txt": "sha256:8aebfce86559b5bf9af75c5b2f769842f02a9122f94fc7b92d31025a169c970e",
+      "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-source-mutation-final-receipt.json": "sha256:2753b67f78295d6030bef68f15d57e2dd98e421155b19925b4c9db5468a9c846",
+      "benchmark/evidence/track-completion-2026-12-15/mutation-local-interrupted.json": "sha256:b6c019f90603150ff1a91e0c4f75a19c484494db1bff7922b6963db0d18672f0",
+      "benchmark/evidence/track-completion-2026-12-15/mutation-local-interrupted.log": "sha256:b2c45a8f0edd878d1ee479c0f832fab739de9c052bb30f69d00d30afba69316e",
+      "benchmark/evidence/track-completion-2026-12-15/mutation-smoke.json": "sha256:761ab4380909104305c63536d5a3ac975c9f53b856b737ade49e5c04a4e65bbf",
+      "benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-9d68ddf-receipt.json": "sha256:95c52727d4bee1110556ca827b92b9b9c85b473493a7211d64029128f0f8f3d4",
+      "benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-survivors-9d68ddf.txt": "sha256:52f854309fa297741129d621958c9123f01bc17386ccdb48229179a17a6a1f23"
+    },
+    "source_member": "mutmut-workspace/mutants/src/pelicanbench/svg.py",
+    "source_member_sha256": "sha256:031392c5a93f898ba50e8fae1a49feabbe4157c2ca894575fb4c6a88639c966c"
+  },
+  "review_date": "2026-12-15",
+  "runtime": {
+    "defusedxml": "0.7.1",
+    "interpreter": "/tmp/pelican-0312-venv/bin/python",
+    "pydantic": "2.13.4",
+    "pytest": "9.1.1",
+    "python": "3.14.11",
+    "third_party_pytest_plugin_autoload": false
+  },
+  "schema_version": "pelicanbench.t17-consequential-svg-source-rechecks.v1",
+  "scope": "Two previously surviving native mutant bodies reproduced as isolated source perturbations; not a native mutmut execution",
+  "source_sha256": {
+    "pyproject.toml": "sha256:65341d5ed17f2bd9f3c165463fe22ba1f9c3a4f594ef2205691b90e794ff97c3",
+    "src/pelicanbench/__init__.py": "sha256:b89c1ba82fa1e7ee5958c0f1960dfee0f2bfc42f31e78e37b74e2782808529c3",
+    "src/pelicanbench/io.py": "sha256:39b1f7c0dad9765ba2b51c0f0253ff98008c3283e1e141c5e2f28a76c4ae6014",
+    "src/pelicanbench/models.py": "sha256:8f59118fe8c926a18125e8f64e2c435c3c939236c81b3c9345eba136c7996e3a",
+    "src/pelicanbench/svg.py": "sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f",
+    "tests/unit/test_svg_survivor_regressions.py": "sha256:833945398f0f5b3e0e9826be6522904b9645047f0066f153ff6a50c6c9b9280b",
+    "uv.lock": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064"
+  }
+}

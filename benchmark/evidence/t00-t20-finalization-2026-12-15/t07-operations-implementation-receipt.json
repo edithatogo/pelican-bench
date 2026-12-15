@@ -1,0 +1,215 @@
+{
+  "architectural_decisions": [
+    "Use a new opt-in authenticated store profile, with no legacy migration; exact configuration binding makes the unchanged base class reject operations-managed stores.",
+    "Cover copy inventory and subject associations in the authenticated database state and persist erasure intent before any external unlink.",
+    "Keep a bounded authenticated checkpoint journal outside SQLite/managed-backup scope, validate it under the writer lock before cleanup, and retain each live instance's verified checkpoint floor.",
+    "Accept authenticated forward progress from a preceding independent checkpoint after process loss; refuse any uncertain precommit journal/database mismatch.",
+    "Invalidate the whole registered copy on withdrawal, erase only private owned regular files, and keep external/physical-remnant erasure claims false."
+  ],
+  "authorization": {
+    "collection_authorized": false,
+    "external_copies_erased": false,
+    "frozen_protocol_changed": false,
+    "model_calls": 0,
+    "network_calls": 0,
+    "production_qualified": false,
+    "public_host_enabled": false,
+    "raw_credentials_retained_in_public_artifacts": false,
+    "real_participants": 0
+  },
+  "baseline_failures": {
+    "copies_after_withdrawal": {
+      "active_rows": 0,
+      "external_copies_erased": false,
+      "old_backup_rejected_with_fresh_external_anchor": true,
+      "previous_export_rows": 11,
+      "retained_backup_rows": 11
+    },
+    "expired_grant_after_restart": {
+      "assignments": "invalid or expired consent session",
+      "recovery_method_present": false,
+      "reinvite": "subject is already enrolled or has withdrawn"
+    },
+    "expired_invitation": {
+      "consent": "invalid or expired invitation",
+      "other_subject_slot": "assignment is already owned",
+      "same_subject_reinvite": "subject is already enrolled or has withdrawn"
+    },
+    "kind": "synthetic-t07-portable-operations-gap-probe",
+    "network_used": false,
+    "participant_data_used": false,
+    "source_sha256": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7"
+  },
+  "bounds": {
+    "active_pending_copy_byte_budget": 268435456,
+    "copy_bytes": 134217728,
+    "copy_files": 32,
+    "journal_record_bytes": 8192,
+    "journal_records": 8192,
+    "lifetime_copy_records": 512,
+    "managed_erasure_scope": "Registered owned local files and authenticated publication orphans in the managed directory; physical remnants, unmanaged exports, external backups and downloads are unverified.",
+    "rollback_limitation": "If the independent checkpoint is still old, coordinated rollback of SQLite and the recovery journal to that already anchored state can be undetectable. A newer external or live verified checkpoint detects that rollback.",
+    "uncertain_commit": "A complete or partial journal write without matching SQLite commit causes refusal; there is no automatic truncation, reset or restore."
+  },
+  "date_context": "Australia/Brisbane client date",
+  "evidence_level": "E2",
+  "execution": {
+    "focused_tests": {
+      "command": "PYTHONPATH=src python -m pytest -q -o addopts= tests/integration/test_human_collection_operations_v2.py tests/integration/test_human_collection_v2.py tests/integration/test_human_collection_http_v2.py --tb=short --junitxml=<retained report>",
+      "errors": 0,
+      "failed_cases": [],
+      "failures": 0,
+      "new_cases": 40,
+      "raw_report_sha256": "sha256:904a20c285cd03358501415272d308db73c133f2a0be114d24128951a0bbcfc2",
+      "report": "benchmark/evidence/t00-t20-finalization-2026-12-15/t07-operations-focused-tests.xml",
+      "seconds": 9.166,
+      "skips": 0,
+      "tests": 137,
+      "unchanged_core_http_cases": 97
+    },
+    "runtime": {
+      "python": "3.14.11",
+      "sqlite": "3.55.0"
+    },
+    "standalone_qualification": {
+      "managed_copies_erased": 2,
+      "passed": true,
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t07-operations-qualification.json",
+      "sha256": "sha256:705a325690f40d13ae3425ff35bfdd1a4372bb5b33ae145e15f6c298a6b3d7be",
+      "synthetic_rows_after": 9,
+      "synthetic_rows_before": 22
+    },
+    "static_checks": {
+      "basedpyright": "0 errors, 0 warnings, 0 notes for new module and qualification script",
+      "ruff_check": "passed for both new Python sources and new integration tests",
+      "ruff_format_check": "passed for all three new Python files",
+      "security_scan": "root owns the final consolidated Bandit gate; no new suppression",
+      "ty": "passed for new module and qualification script"
+    }
+  },
+  "independent_findings_before_fixes": [
+    {
+      "probes": [
+        {
+          "case": "process-loss-after-intent-before-new-anchor",
+          "managed_copy_still_present": true,
+          "message": "store does not match the independently retained audit anchor",
+          "reopen": "PermissionError"
+        },
+        {
+          "case": "zero-byte-signed-orphan",
+          "copy_sizes": [
+            0
+          ],
+          "message": "managed copy directory or operation is unsafe",
+          "next_export": "PermissionError",
+          "orphans_remain": 1
+        }
+      ],
+      "scope": "pre-freeze independent bounded crash probes",
+      "source_sha256": "sha256:da5547e65abdf470e9cd69e75a6de25d58921a8cccccb6d8eaa92d0a7707034f"
+    },
+    {
+      "observations": [
+        {
+          "assignment_count": 8,
+          "case": "coordinated-rollback-after-open-with-newer-external-anchor",
+          "old_grant_denied_before_rollback": true,
+          "old_grant_revived": true
+        },
+        {
+          "blocked_until_terminated": true,
+          "bounded_refusal": false,
+          "case": "journal-fifo-substitution",
+          "child_exit": -15
+        }
+      ],
+      "scope": "Independent focused journal negative controls; generated private fixtures only",
+      "source_sha256": "sha256:a82799af9406a832b05077a205ed775999d1763a93825af29033220218138cb4"
+    }
+  ],
+  "independent_review": {
+    "remaining_blocking_findings_in_bounded_scope": 0,
+    "reported_controls": [
+      "newer retained live-instance checkpoint rejects coordinated database+journal rollback and prior grant",
+      "FIFO journal substitution refuses promptly",
+      "real process exit before unlink recovers from preceding retained anchor after original deadline",
+      "real process exit after unlink recovers from preceding retained anchor after original deadline",
+      "zero-byte signed publication orphan erased while existing synthetic response rows remain",
+      "real process exit after journal fsync before SQLite commit refuses reopening before cleanup"
+    ],
+    "reviewer_role": "separate code-review agent",
+    "separate_receipt": "benchmark/evidence/t00-t20-finalization-2026-12-15/t07-operations-independent-review.json",
+    "source_sha256": "sha256:75b9dadf7de199284a6b1d6a949a0e79e8270fc98e8357f6e181bff375613c01"
+  },
+  "red_first_regressions": [
+    {
+      "errors": 0,
+      "failed_cases": [
+        "test_real_process_exit_recovers_from_pre_withdrawal_anchor_after_deadline[after-unlink]",
+        "test_operations_profile_requires_anchor_and_accepts_only_verified_forward_progress",
+        "test_real_process_exit_recovers_from_pre_withdrawal_anchor_after_deadline[before-unlink]",
+        "test_empty_owned_orphan_from_first_write_failure_is_erased"
+      ],
+      "failures": 4,
+      "raw_report_sha256": "sha256:297951201ca1b337dd450a402dfd6fd40dcd9b251f94392ed29dbb95c6cd61f8",
+      "seconds": 0.854,
+      "skips": 0,
+      "source_hash_recorded": false,
+      "stage": "before_authenticated_forward_journal_and_empty_orphan_fix",
+      "tests": 4
+    },
+    {
+      "errors": 0,
+      "failed_cases": [
+        "test_open_service_retains_newer_independent_anchor_against_coordinated_rollback",
+        "test_fifo_journal_substitution_is_rejected_without_blocking"
+      ],
+      "failures": 2,
+      "raw_report_sha256": "sha256:c12b25295899fc65fc9c3dd62876a05343e3c30fd35fd68228f542143fa00863",
+      "seconds": 2.169,
+      "skips": 0,
+      "source_sha256": "sha256:a82799af9406a832b05077a205ed775999d1763a93825af29033220218138cb4",
+      "stage": "before_retained_live_anchor_and_nonblocking_read_fix",
+      "tests": 2
+    }
+  ],
+  "remaining_acceptance": [
+    "Repository-wide final harness and actual receiving CI on the integrated candidate.",
+    "Actual participant identity verification and secure invitation/recovery delivery.",
+    "Private hosting, authenticated infrastructure and operational secret custody/rotation.",
+    "Managed procedures and independently retained checkpoints for external backups and copies.",
+    "Accessibility co-design and native assistive-technology qualification.",
+    "Authorized real participant collection, comprehension and governance acceptance."
+  ],
+  "report_date": "2026-12-15",
+  "schema_version": "pelicanbench.t07-portable-operations-implementation-review.v1",
+  "scope": "Opt-in portable collection recovery and owned local-copy erasure; synthetic qualification only",
+  "source_hashes": {
+    "docs/human-collection-operations-v2.md": "sha256:61a1212f5fd745890814e42257fe6bc84a968c0da2a98b396ea8d9a0ff5a5890",
+    "scripts/qualify_human_collection_operations_v2.py": "sha256:0e57cb7573eff8ad99a5b6e9ca92136c8b78a2001b1acae1fe37d6e53fd6832b",
+    "src/pelicanbench/human_collection_operations_v2.py": "sha256:75b9dadf7de199284a6b1d6a949a0e79e8270fc98e8357f6e181bff375613c01",
+    "tests/integration/test_human_collection_operations_v2.py": "sha256:473e84f89d54e730e33093f4e95b850226f863164c6413cb14e13933cb0b782e"
+  },
+  "source_recovery_blobs": {
+    "docs/human-collection-operations-v2.md": "37285e7eea17f91703243935767edaf10c81a656",
+    "scripts/qualify_human_collection_operations_v2.py": "4e04316905df90a1c4a288df5741f0f682860a38",
+    "src/pelicanbench/human_collection_operations_v2.py": "dc669867e0e19bcca0f2b24784ec9253f8626bc7",
+    "tests/integration/test_human_collection_operations_v2.py": "a06264fe0f2e50cf8e891ad1c491edfa1fabd9d2"
+  },
+  "status": "focused_implementation_and_independent_review_passed; repository_wide_harness_and_receiving_pending",
+  "unchanged_original_sources": {
+    "src/pelicanbench/human_collection_http_v2.py": {
+      "byte_identical_to_revision": "f646322ffa5336028079e8836720f1e0cc5caaf0",
+      "sha256": "sha256:af93c12ef309d2491cbe903ef54109416460d63ad547833029fbe0d0acaaa4d3"
+    },
+    "src/pelicanbench/human_collection_v2.py": {
+      "byte_identical_to_revision": "f646322ffa5336028079e8836720f1e0cc5caaf0",
+      "sha256": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7"
+    },
+    "src/pelicanbench/human_study_exchange.py": {
+      "byte_identical_to_revision": "f646322ffa5336028079e8836720f1e0cc5caaf0",
+      "sha256": "sha256:bbf38bd6eae2e500bdabce990a450c435c15c579188119e37883199faf01991c"
+    }
+  }
+}

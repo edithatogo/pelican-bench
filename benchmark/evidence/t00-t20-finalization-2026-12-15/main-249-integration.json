@@ -1,0 +1,651 @@
+{
+  "base": "d7f128830a7f5c89248ce22fcb6e300b773ed187",
+  "received_main": "bee3e1cce466e16a0f79fbb9bc6a0d598b0758c5",
+  "exact_received_files": [
+    {
+      "path": ".alint.yml",
+      "sha256": "sha256:e2674b9610c9127694a6a4c74caa0f2ad3a05c325374121f6155a5a482b5fad1"
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "sha256:0fd61a5c6450294273aca4f49e2854917702c5942db5427f581260ae780f2399"
+    },
+    {
+      "path": ".github/DISCUSSION_TEMPLATE/announcements.yml",
+      "sha256": "sha256:40ed168e49d6e9682dd5e187d51770815066aed738a7f427a14389d107cd7056"
+    },
+    {
+      "path": ".github/DISCUSSION_TEMPLATE/general.yml",
+      "sha256": "sha256:ea7b9a9180e5e2b8c8e9ac34ef3b8e9853a99eced566f79514113bb39121a895"
+    },
+    {
+      "path": ".github/DISCUSSION_TEMPLATE/ideas.yml",
+      "sha256": "sha256:20fab6453c274e882d9fa8c3b34428fa91777ad385fe806e6437f7aec7379edd"
+    },
+    {
+      "path": ".github/DISCUSSION_TEMPLATE/q-a.yml",
+      "sha256": "sha256:4fef778ee76f1060d0139cdbb3ba15999f9e0d0ee451016f356a5ebe6f770033"
+    },
+    {
+      "path": ".github/DISCUSSION_TEMPLATE/show-and-tell.yml",
+      "sha256": "sha256:8d962ce8582e7dc8b4ee2d21320e7fe1fad2abef1b6b896029d72d0419e2ca2c"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug.yml",
+      "sha256": "sha256:6200535189f973b211f053e313f20bd1e7b407faf8cc2765037d681f9f14d871"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "sha256": "sha256:7bd808a3c052cb88d7f26aa42b1978008e0f4bbe3372ebddd4271d03e365e1ab"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/documentation.yml",
+      "sha256": "sha256:4fb402ea56cc726b5f08c6f3c3a189a106a69e14b9674738e70e7135e66f7e8c"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature.yml",
+      "sha256": "sha256:5379299e6aecc503abc42b82ae670d2e4e8649934d57d398e4404a599d93494b"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/scorer-challenge.yml",
+      "sha256": "sha256:b154ab6e6a99499bae6b946ee150669c8ffb598123bd96c27d55d19853528768"
+    },
+    {
+      "path": ".github/community-bootstrap.json",
+      "sha256": "sha256:85b07c46269deae39805767f0a8d2b0640eaa31438bb9affa0e923b5db974c74"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "sha256": "sha256:3e9b2d831f64221737025ae86b0c1c90dd8c8c02ee8b6ae5c0fcfaa736911dfe"
+    },
+    {
+      "path": ".github/workflows/assurance-depth.yml",
+      "sha256": "sha256:d25b0e0b7161ea4f09cf3694d612d3a8a96f729f16793aeab7a405f33d42c533"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "sha256:17e54b56a9491034ac1d395670cf163a92a9be4dd870df64aaaab161bb826a81"
+    },
+    {
+      "path": ".github/workflows/dependency-review.yml",
+      "sha256": "sha256:dd5167e93e877590bb4485223b689342d89c06b8c451eeeab68545e11705b7e4"
+    },
+    {
+      "path": ".github/workflows/fair-software.yml",
+      "sha256": "sha256:a36e0cf17616a87a977aa419258899b0e3d3b63502fcc50dd636e81274f5ee2c"
+    },
+    {
+      "path": ".github/workflows/nightly.yml",
+      "sha256": "sha256:450695d7748c8d014c154278b194f4fe5abe0892fd2b23e39a7176baeb335258"
+    },
+    {
+      "path": ".github/workflows/openenv-transport.yml",
+      "sha256": "sha256:737ea6ae4314843de12b56a91509ce38defeb07610b67dd0e380d5cab15358b6"
+    },
+    {
+      "path": ".github/workflows/profiling.yml",
+      "sha256": "sha256:21bfabd6b52551d4f27769b4f81fdd6dfe29acfdc0efe69c9cc229baa9254fb8"
+    },
+    {
+      "path": ".github/workflows/publication-preparation.yml",
+      "sha256": "sha256:9ba209d1cd8669ff6cfb820e618b455afa81e8c69e7ad33bf8b79f8bbcc2da18"
+    },
+    {
+      "path": ".github/workflows/publish-hf.yml",
+      "sha256": "sha256:279b43ba3bc32d02e1aa1861c528556320ac8402abf06d834f34f4b36d8df5d2"
+    },
+    {
+      "path": ".github/workflows/quality.yml",
+      "sha256": "sha256:1b162bbd77550a6b637b4cacc0b721ac9448a29d3b635235019d5b91bf47d139"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "sha256": "sha256:00c592574531a8872eebac3d5770ccfba8a92c6dde473aee5fc62b51a38109fd"
+    },
+    {
+      "path": ".github/workflows/rendered-text-audit.yml",
+      "sha256": "sha256:59a17211ef6cc056cbc5afe55012791da2b45f74b3276e7b1cb9eff57614e75e"
+    },
+    {
+      "path": ".github/workflows/renovate.yml",
+      "sha256": "sha256:11eb1e26b9487363b14aa7aa2ceda9d7358eabdf622ba51d2742f241fb815667"
+    },
+    {
+      "path": ".github/workflows/repository-health.yml",
+      "sha256": "sha256:95a939a122ddcdd9f0183cf50d5564ed7fcf2584ad411cab80b6d244a5e936c7"
+    },
+    {
+      "path": ".github/workflows/scorecard.yml",
+      "sha256": "sha256:c8b5990a229b441aeffc15208a8b6df9616d692e21e95d65dbdd68551ed15c41"
+    },
+    {
+      "path": ".github/workflows/security.yml",
+      "sha256": "sha256:b5d205bbe7527305cb00c240dd8d7b3f0a17c48055b3fac26e50261f9291088b"
+    },
+    {
+      "path": ".github/workflows/sync-issues.yml",
+      "sha256": "sha256:ea225d60986581f6fd71f506706fc8d802cbb888af0d0d00f45c4f9fb9666dd5"
+    },
+    {
+      "path": ".github/workflows/tagged-contract-recovery.yml",
+      "sha256": "sha256:d84c7dd12c68195c3588c5b174e0583bea72267f967c021d3369264f706c21ba"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "sha256:59b4a7c03e59e54b55b178e658fc7a5ee3fd6e9aec55284c3d07fece31f0cc0a"
+    },
+    {
+      "path": "CITATION.cff",
+      "sha256": "sha256:5e35e99176106a0294b9f9de8f5711e98ad590a7e403b2dc453c90030976e0a7"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "sha256": "sha256:397b77c02ac387d7df2490329771df83e7dec590ef5df36e2cb258aec3047d9a"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "sha256:24d5267eb22135ca3beecb34ccef141cbe8ccb67deb504746974b5c94106ab44"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "sha256:d8bf1cbfd5ba47cfb6f5115a836256400931818ac8f5bef24409aea143922fc2"
+    },
+    {
+      "path": "README.md",
+      "sha256": "sha256:68864642d7d28d24ae40c22243c640fc6411eef79a62bbcb83d47717bb9d09c6"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "sha256:666143cb2856c3ef25ec121a4217a9841bb8a1bbc8918c016287b517a23ff515"
+    },
+    {
+      "path": "SUPPORT.md",
+      "sha256": "sha256:f5dd53547225b0445b998ba0176aa3d9d3cb85abbb2948d08c9994b4b9dc196b"
+    },
+    {
+      "path": "codemeta.json",
+      "sha256": "sha256:1e9452c20e41bb75c8dbca9ab945151c212fa194d22b792eadb66833ab899cb7"
+    },
+    {
+      "path": "docs/data-card.md",
+      "sha256": "sha256:de8048af8fe07eb68b3c5f13ec7e4b12c160f99ce37a7ad08ebf56c13a5df9a8"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/cprofile.txt",
+      "sha256": "sha256:b2f8115e7071db80fa6cfdb07b8c3f3c44cdf23e57235b0d771e0cade8677b95"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/frozen-protocol.json",
+      "sha256": "sha256:b158b49999b01b7ae1961b5777e0569d04d21533290c45e135ec89c5fef1291c"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/full-harness.json",
+      "sha256": "sha256:d6a736af182e2759a60b3a1e096118685daaa961d1bd75bd15e8ccc816d3c6a0"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/full-harness.log",
+      "sha256": "sha256:fe5b632b88b4b80f02ea7404f7059a72007d3e5b668f1fc20d2ac9f1fc2d949f"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/guided-17.json",
+      "sha256": "sha256:765524e2c83d32cca07cc97888d58d2ccb191c4bb380bba5090d0756fd6d1b13"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/guided-17.log",
+      "sha256": "sha256:765524e2c83d32cca07cc97888d58d2ccb191c4bb380bba5090d0756fd6d1b13"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/guided-20260801.json",
+      "sha256": "sha256:a0a1b4a11f79ea93ba50d15184f75bc2398b051546de8d7b03d5f1cb4c968124"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/guided-20260801.log",
+      "sha256": "sha256:a0a1b4a11f79ea93ba50d15184f75bc2398b051546de8d7b03d5f1cb4c968124"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/guided-20261215.json",
+      "sha256": "sha256:2ba070cfea100c014afb22bfa465f2712f6122beac11c6c23ac30cc21f6c7a80"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/guided-20261215.log",
+      "sha256": "sha256:2ba070cfea100c014afb22bfa465f2712f6122beac11c6c23ac30cc21f6c7a80"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/independent-review.json",
+      "sha256": "sha256:f775a786cc1c23cb696fbbab3f2106b42d6c2ed86306c3e5b646587d700f5d6b"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/mutation-smoke.json",
+      "sha256": "sha256:2b40afd71f9e647face1363439bfe21b855616477e8a1fe466a5f2ca6490eca2"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/positive-execution.json",
+      "sha256": "sha256:918e6f4d3b861fecc7560638f43a30ceaf76a2833216afcb4e63f34bc3e22535"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/profile-tests.txt",
+      "sha256": "sha256:783a2ffe74d6521276d5db9faaefb7bd9b24297ff0d303ec18a89934b448afb8"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/profile.json",
+      "sha256": "sha256:ef2a951d815df5a3dfb6984c402aabd97a01475dd97320917d94acea43b5dcc7"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/profiling-runtime-review.json",
+      "sha256": "sha256:d1e52abeec1ad731db38f792ff82a5dbb06d406a77648cb48d03f68f53b102c7"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/properties.xml",
+      "sha256": "sha256:b03b6cb6f9335c7f012f58fe8efea395b0e9fd315f4203e761858f78f33cac8f"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/property-statistics.txt",
+      "sha256": "sha256:21cbdb3449059f408c394d70071a155f631d8dfe97078dcee056e50f4fffacda"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/quality-gate.json",
+      "sha256": "sha256:56d27802edcc99e3e78500543902bf18b774c04265c258f25dd0fee425b20e17"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/release-retry/focused-tests.xml",
+      "sha256": "sha256:bda6f806f94add3791b01556f15f401ed49557bd05ce0e85d49c028271386d4b"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/release-retry/full-harness.json",
+      "sha256": "sha256:69f6d8a8f6f86a9e42dd9578e9f836df595f37abbb9b27cf3d5106e32e8d7815"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/release-retry/full-harness.log",
+      "sha256": "sha256:322e53f586d203b504b70757f2209d06f058913f69b00cde65185d2522226f4e"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/release-retry/independent-review.json",
+      "sha256": "sha256:df7179e871fff0882feff4c9ac0bdfb2b6596aa50e38f3a31b395c886264ab13"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/release-retry/mutation-smoke.json",
+      "sha256": "sha256:1048bad2f3b51c4849855f8387ea355d98b3b535c1b9d24a96e39cea38ba9c90"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/release-retry/patch-reception.json",
+      "sha256": "sha256:7cf9db183626804d63e269ba2527acb2baf20d42670e33b776479737fa4d3743"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/release-retry/prior-head-hosted-observation.json",
+      "sha256": "sha256:57c03a62bc1cdb8348a38d93e7bff8740846fba50a33b87f2dccf04f1fa86130"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/release-retry/quality-gate.json",
+      "sha256": "sha256:56d27802edcc99e3e78500543902bf18b774c04265c258f25dd0fee425b20e17"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/release-retry/test-taxonomy.json",
+      "sha256": "sha256:fe6dcb3b43e64231f0350241d4a018b10793d39cda6d0d502df0a38fd9de83ec"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/release-retry/toolchain-preflight.json",
+      "sha256": "sha256:2d549729d8603df2f472a1a6b63c67bae17af4253f0b9993698f4f5a4fb3c5ed"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/runtime-fix/free-threaded-conformance-attempt1.json",
+      "sha256": "sha256:c30ba95bb11e6eb1774e6cb80c336f614821c9721a3a59e1888648716b984bb8"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/runtime-fix/free-threaded-conformance-attempt1.log",
+      "sha256": "sha256:34ef19c72f022f36e6a5efcb52eafdf3f06022b00efa7391cd29418acf2f80de"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/runtime-fix/free-threaded-conformance.json",
+      "sha256": "sha256:dcba440b83f58744d8028359f0257ed135fd25d053ebd03bb1a8b0fafda579be"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/runtime-fix/free-threaded-conformance.log",
+      "sha256": "sha256:819a94055528184a22d393ef0adb3eb654de9e52ade71233b17005424c542a95"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/runtime-fix/full-harness.json",
+      "sha256": "sha256:1db1faae1c75f94b211af040ef624fa68b4c116023dc11fa7bbc8564a4a57e2e"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/runtime-fix/full-harness.log",
+      "sha256": "sha256:ebbf14a2b7ccf898a42d8b0ea66656434647bbe4bdd6f4eb0ac0c3331914e799"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/runtime-fix/independent-free-threaded-tests.xml",
+      "sha256": "sha256:7f30cdc554ac0e69fe0944fd1bd1dd3fea38f33719da9e9f330e764fc8c914d8"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/runtime-fix/independent-review.json",
+      "sha256": "sha256:62605bcc809380a157658fa1792732517ba811b34eba97750f96a543a1528482"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/runtime-fix/mutation-smoke.json",
+      "sha256": "sha256:7db49f8c434bf6c196ae05a9e748c769e01e75f120fcb40303dc21eb27fda559"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/runtime-fix/quality-gate.json",
+      "sha256": "sha256:56d27802edcc99e3e78500543902bf18b774c04265c258f25dd0fee425b20e17"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/runtime-fix/test-taxonomy.json",
+      "sha256": "sha256:d16c450fb989893fe3dd468cf3ebbcc3cb18f00dd464c728ec08260df82e19c5"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/runtime-fix/toolchain-preflight.json",
+      "sha256": "sha256:2d549729d8603df2f472a1a6b63c67bae17af4253f0b9993698f4f5a4fb3c5ed"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/seeded-17.json",
+      "sha256": "sha256:0a9dfaded030255ec4b767b8e5e085fc523dd5a34d9e1dba1fbc8e3c9720e2f9"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/seeded-17.log",
+      "sha256": "sha256:0a9dfaded030255ec4b767b8e5e085fc523dd5a34d9e1dba1fbc8e3c9720e2f9"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/seeded-20260801.json",
+      "sha256": "sha256:a157ea165aaed5c256589ee416953eddf009d19d8026100c29e84c866b3a978d"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/seeded-20260801.log",
+      "sha256": "sha256:a157ea165aaed5c256589ee416953eddf009d19d8026100c29e84c866b3a978d"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/seeded-20261215.json",
+      "sha256": "sha256:1b961238a0f7a9011eeb658c94536167b7fab9dac80b77fa185975af90fc8da8"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/seeded-20261215.log",
+      "sha256": "sha256:1b961238a0f7a9011eeb658c94536167b7fab9dac80b77fa185975af90fc8da8"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/staged-secrets-scan.json",
+      "sha256": "sha256:f067e6da42a48f17c4ea5b586680dc70d958a55cb4137fb6e3214748379b9a47"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/test-taxonomy.json",
+      "sha256": "sha256:6839603acddc956aa6a747a6849ad5a3fef8e27b9b281e8b6effd5b2b5a208ba"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/toolchain-preflight.json",
+      "sha256": "sha256:2d549729d8603df2f472a1a6b63c67bae17af4253f0b9993698f4f5a4fb3c5ed"
+    },
+    {
+      "path": "docs/evidence/assurance-depth-2026-12-15/trusted-pilot-download-attempt-1.json",
+      "sha256": "sha256:fca8794aa4e34caa3b79c822c69516a2f23f9b0cd2eba4ee37b127c7c9e88980"
+    },
+    {
+      "path": "docs/evidence/citation-validation-2026-12-15.json",
+      "sha256": "sha256:7463760364ec3aa2ad0e2f7ae047533ce717ff5fa9964cecf901b731fa02a63a"
+    },
+    {
+      "path": "docs/evidence/codeql-alert-1-2026-12-15.json",
+      "sha256": "sha256:8c18ce3817723cb3ebe9dbb1e83733277a712924f5c9d5487937fe26fcd4f807"
+    },
+    {
+      "path": "docs/evidence/community-bootstrap-2026-12-15-context.json",
+      "sha256": "sha256:9ddc3d08f3c753ff3b777fe7722d679bbb2c8227c246d21f3f322c49e19eda9e"
+    },
+    {
+      "path": "docs/evidence/community-bootstrap-2026-12-15.json",
+      "sha256": "sha256:cde3ab5d825d6e30cc0a73aaa27cf1e85a6aa25d1e3272bc745b3254cf2ee036"
+    },
+    {
+      "path": "docs/evidence/fair-software-2026-12-15.json",
+      "sha256": "sha256:c0aea9897fec6563d931c778303d11e26c3d933b445a9fe5e929fa64876661b8"
+    },
+    {
+      "path": "docs/evidence/harness-attempt-1-2026-12-15.json",
+      "sha256": "sha256:66b36a5c1307e9a4915959a30d2f218f9de5d07ad07328f8b9861596f7bc8b67"
+    },
+    {
+      "path": "docs/evidence/harness-attempt-1-2026-12-15.log",
+      "sha256": "sha256:dbd2f327ee6062771cd6d129838d49b92545ea06ed5c3bddf317f4ff6bad036d"
+    },
+    {
+      "path": "docs/evidence/harness-reviewed-2026-12-15.json",
+      "sha256": "sha256:ddbb49eb9ab9109d81c3c02f804551fd26434757e438ec404d63bf79673f35c6"
+    },
+    {
+      "path": "docs/evidence/harness-reviewed-2026-12-15.log",
+      "sha256": "sha256:688e9a952b2744f01da19cf32deeb15e645611f5b0c66be0af14aceca70853a4"
+    },
+    {
+      "path": "docs/evidence/homepage-independent-review-2026-12-15.json",
+      "sha256": "sha256:e7de3e7194d53fbef008af350455e484a4f65ebfcb8a685ca18bb12eb6bb0772"
+    },
+    {
+      "path": "docs/evidence/privacy-policy-reception-2026-12-15.json",
+      "sha256": "sha256:c5c11d31f91bc23dd137925a1465a862961781490d7334bb648767d7eb94afed"
+    },
+    {
+      "path": "docs/evidence/quality-gate-2026-12-15.json",
+      "sha256": "sha256:6cd7e68b5eebf3226983c542eb109ab515ed497a74599dae48302beaf5ebcf00"
+    },
+    {
+      "path": "docs/evidence/release-boundary-review-2026-12-15.json",
+      "sha256": "sha256:7e0ccc3f5c9064c1403eef6a1cbe9bd14ca625775f8eb488b0f8881260f2f2a8"
+    },
+    {
+      "path": "docs/evidence/renovate-validator-review-2026-12-15.json",
+      "sha256": "sha256:3ea0b6b67a713aec00ab12df1c44fe02eb7eb350e26433cd922654c053bd6746"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/alint-evidence/binary.sha256",
+      "sha256": "sha256:4c40142246a20065060759167e306efc849bd570d9645f4cd5a6a9a6ef3e8f2b"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/alint-evidence/config.sha256",
+      "sha256": "sha256:77d557e3e4060a15a53fcae85bbea2be3ff656295eaf022bcb0a7314897b25a2"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/alint-evidence/observed-at.txt",
+      "sha256": "sha256:76a176ab09902feeed20d2db22b3846066a4c706bd6feeab49c25495346c505c"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/alint-evidence/report.json",
+      "sha256": "sha256:81210c090a549f79da6e236f73ffae178a22083c1ed728fe3c0316b03594ee73"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/alint-evidence/source-revision.txt",
+      "sha256": "sha256:352fa8ac4f4b794503918d2e756a61c3ff56d18e9fd50dcc467597e056e3b2f8"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/alint-evidence/source-status.txt",
+      "sha256": "sha256:f0ec453fddfc40531522652ce894bad98bb0ce6bd7d6943344066485d210c002"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/alint-evidence/version.txt",
+      "sha256": "sha256:1b601ce3f129379f5d342b5e366aee2b158d8823317cb38146c21206e06a076f"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/alint-evidence/workflow.sha256",
+      "sha256": "sha256:274a76f957245b7460bff125e6ff2711320c036d25603c52c2665182d4699828"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/alint-execution.json",
+      "sha256": "sha256:a90a71870a6efce5f2300db513a03b5b29db0a2828376e4276577e3afebf1d79"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/alint-summary.md",
+      "sha256": "sha256:87f0eef774095446edd426c4b6407f0c91e3cc3828de3295e989d51512663f6d"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/candidate-files.json",
+      "sha256": "sha256:21651f46f3961832dc7015638445c3cebd98bc12908202561497b0c6d951f909"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/execution-summary.json",
+      "sha256": "sha256:abf42305d45213c3cc86e27dcbe62a691b753af31bafdecaea6162b6f8037955"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/initial-negative-controls.json",
+      "sha256": "sha256:deac1eab0360c7ef2946a5a1871110ee4c9bafe75df9f04ed6925203ddc7d5e7"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/repohealth-evidence/binary.sha256",
+      "sha256": "sha256:fb00e624c67739bfad6136f324f7eab39c6ea9e1b3427991cd38354a860e42f3"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/repohealth-evidence/observed-at.txt",
+      "sha256": "sha256:76a176ab09902feeed20d2db22b3846066a4c706bd6feeab49c25495346c505c"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/repohealth-evidence/report.json",
+      "sha256": "sha256:c738f10955d4ed0e9d0bb8ece7fa343f81c16059ec5fde4cf0307af7d810c989"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/repohealth-evidence/source-revision.txt",
+      "sha256": "sha256:352fa8ac4f4b794503918d2e756a61c3ff56d18e9fd50dcc467597e056e3b2f8"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/repohealth-evidence/source-status.txt",
+      "sha256": "sha256:f0ec453fddfc40531522652ce894bad98bb0ce6bd7d6943344066485d210c002"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/repohealth-evidence/version.txt",
+      "sha256": "sha256:09fc8ad9dce0626aad2821df5403c6cb0ea5049bd47198c366caf62b30a1fec0"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/repohealth-evidence/workflow.sha256",
+      "sha256": "sha256:274a76f957245b7460bff125e6ff2711320c036d25603c52c2665182d4699828"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/repohealth-execution.json",
+      "sha256": "sha256:dde89ae7d371a5d6065f621286583e4a3a0bbda9cb90ac998b4bbcdfba9cba2e"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/repohealth-summary.md",
+      "sha256": "sha256:3fe48894ce78a23f61ab12cdbfece5ff15770b472fa1953da54ccd301ff17fab"
+    },
+    {
+      "path": "docs/evidence/repository-health-2026-12-15/reviewed-report-guard-controls.json",
+      "sha256": "sha256:ccc4bacfaa14666a1ccf54a14891f10f1df84cb7b6caa6350697ffb84305ca9f"
+    },
+    {
+      "path": "docs/evidence/security-insights-2026-12-15.json",
+      "sha256": "sha256:2344030f23ad80ccae8602ced590a79819cb91ed79d0a3f19e717f867ff5103b"
+    },
+    {
+      "path": "docs/evidence/workflow-lifecycle-2026-12-15.json",
+      "sha256": "sha256:1b6a5e8d092eb8f9120b04f3d2a465a97208f908520accd5eaea619f303de31b"
+    },
+    {
+      "path": "docs/fair-software.md",
+      "sha256": "sha256:96c945ad33bd845e19c65899153f21d505898305566250a8acf97dd962056e31"
+    },
+    {
+      "path": "docs/getting-started.md",
+      "sha256": "sha256:ad4756a37917d04c7415c72793eac1478530256f531c9f0c617b44e2ed29543c"
+    },
+    {
+      "path": "docs/operational-procedures.md",
+      "sha256": "sha256:3bfb6df4c2e963750ae19e4940fc9bc3fcc5a984ce6dbb3a2e7ae7e467aac419"
+    },
+    {
+      "path": "docs/profiling.md",
+      "sha256": "sha256:2c021aa46a626254c810cdd8dc4e589007221256fc4a763881486e4f701d7c83"
+    },
+    {
+      "path": "docs/programme-overview.md",
+      "sha256": "sha256:fb1c7d0cbe12c3e517316441273982a23cf2a449e6d46b9551d446e49cb09ee5"
+    },
+    {
+      "path": "docs/quality-engineering.md",
+      "sha256": "sha256:76a449ea6fa4bf70ebc345df710d3f64cd165ae782199b476acac8e166cde6f1"
+    },
+    {
+      "path": "docs/release-policy.md",
+      "sha256": "sha256:3b74d3552b870bca2405d0e62912d4647b13fd69728eb772fe274683fe8463fc"
+    },
+    {
+      "path": "docs/repository-maintenance.md",
+      "sha256": "sha256:8e525cbef9f7c41e2a25b0dec4ab39e3b1891a8693d659b94ed7d4df296b0ef9"
+    },
+    {
+      "path": "docs/repository-standards.md",
+      "sha256": "sha256:1a3fabdb19aa71990e22ba9c98348c5b1662d83a329810d8eed905cf4f507f02"
+    },
+    {
+      "path": "scripts/check_release_inputs.py",
+      "sha256": "sha256:c9ef0e74a10e3931175a029bcce02623465806cc4647bee06c0f2eb6b3f8d432"
+    },
+    {
+      "path": "scripts/profile_fixture.py",
+      "sha256": "sha256:96e024ee70ee65dc56af876764548632b6a8244ace9ce00dd0e4affbd1c32055"
+    },
+    {
+      "path": "scripts/publish_github_release.py",
+      "sha256": "sha256:cec16868ccc8cc7017fcdbf2a2622c6a745e8a39e17bd952f83df220f04e67b6"
+    },
+    {
+      "path": "security-insights.yml",
+      "sha256": "sha256:4a6817bdd635d6bd114074c422cbb9b234727225f487bffecc0fb93847d9817b"
+    },
+    {
+      "path": "src/pelicanbench/provenance.py",
+      "sha256": "sha256:2042d77dacd3ed922dbed058b22971209d31e8a6a4b83c08df81bb1073fb63ed"
+    },
+    {
+      "path": "src/pelicanbench/validation.py",
+      "sha256": "sha256:1b5337af18f9cbe0e7c038edf5cc690239ee562cbc621b707239016eac80da45"
+    },
+    {
+      "path": "tests/contract/test_release_input_handoff.py",
+      "sha256": "sha256:a9594bfc06ae9d8faefef589e95aa700d803f8a03dcb771688be1a169394b3c6"
+    },
+    {
+      "path": "tests/property/test_core_properties.py",
+      "sha256": "sha256:2637f482e4b6ad4167514eb882097bf3090efafb86e9ffe81c80a90ab4f1a68e"
+    },
+    {
+      "path": "tests/property/test_generated_safety_properties.py",
+      "sha256": "sha256:c778db6eda9ac36dd7b847b4609aa430a21a7d8b62dfd28d99db3309f1185d8b"
+    },
+    {
+      "path": "tests/property/test_source_rights_properties.py",
+      "sha256": "sha256:350ebe8e26d95b1faf219cb7d25c421de9078378bf8a6401678521a302adf889"
+    },
+    {
+      "path": "tests/test_renovate_authority.py",
+      "sha256": "sha256:5b788a4952f69a93cd55fc77cabe1e33a02b826fa0612d4106a909691008fc2e"
+    },
+    {
+      "path": "tests/test_runner_manifest.py",
+      "sha256": "sha256:9ddddfa3efbde729c0b69d5e0b01c256999efa495806e95470d2135cd6ecf95f"
+    },
+    {
+      "path": "tests/unit/test_fixture_profile.py",
+      "sha256": "sha256:4475464bd9245be0ff5db7a1b5b4f7905d7ad6fe4fff1a929145bfeccc4898f6"
+    }
+  ],
+  "identical_paths": [],
+  "pending_overlaps": [],
+  "resolved_overlaps": [
+    {
+      "path": ".github/workflows/privacy-secrets.yml",
+      "resolution": "Retain independently reviewed supplemental scanner and paired44d provider; incoming baseline provider change is identical.",
+      "resolved_sha256": "sha256:681fd222d0343f237b4627137f048f7aeb29949f0e6c437807de034c20dd5550"
+    },
+    {
+      "path": "conductor/learning-ledger.jsonl",
+      "resolution": "Retain both branches; append incoming three records byte-for-byte.",
+      "resolved_sha256": "sha256:1c5381906dc1d77037bee92d6454184009c74002be16efd42f6ab3a17655516d"
+    },
+    {
+      "path": "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+      "resolution": "Retain continuation and append every new main requirement byte-for-byte, with original incomplete markers.",
+      "resolved_sha256": "sha256:76c5643dcd812d1197582d3eccd763ab91e8221b53bf4f1295fc22f5ace06029"
+    },
+    {
+      "path": "docs/decision-log.md",
+      "resolution": "Retain both branches and D056. Index parallel main D054 as D057 with explicit provenance and original heading anchor preserved.",
+      "resolved_sha256": "sha256:7dd48e0a2e5cbc7c4f6e6c9fb41c8f9172fb59374e2839b7a4a03073153d7299"
+    }
+  ],
+  "scope": "Main integration only. Historical source-bound executions remain bound to their original revisions; full integrated harness and hosted receiving remain required."
+}

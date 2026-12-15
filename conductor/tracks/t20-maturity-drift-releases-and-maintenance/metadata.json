@@ -14,7 +14,14 @@
     "tests/contract/test_immutable_release_publication.py",
     "benchmark/evidence/track-completion-2026-12-15/initial-clean-clone/receipt.json",
     "benchmark/evidence/requested-track-followup-2026-12-15/cross-platform-receiving-verification.json",
-    "benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json"
+    "benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json",
+    "docs/t00-t20-finalization-2026-12-15.md",
+    "src/pelicanbench/release_manifest.py",
+    "tests/test_workgraph_release.py",
+    "benchmark/evidence/all-tracks-2026-12-15/validation/attempt2-full-harness-receipt.json",
+    "benchmark/evidence/all-tracks-2026-12-15/validation/attempt2-serialization-review.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/recovery-summary.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/count-reconstruction-check.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",

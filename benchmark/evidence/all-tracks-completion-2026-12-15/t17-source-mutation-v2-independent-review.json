@@ -1,0 +1,82 @@
+{
+  "empirical_release_claim_permitted": false,
+  "evidence_hashes": {
+    "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-v2-r1/execution.zip": "80d23f0cadbf780694b181f4111a562ec1b0ca141399d118c74490183a611eac",
+    "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-v2-r1/receipt.json": "46b8c69164880aa23b81a4b2bed10c411bb584e2eacb2e3ac0206aee75d69f7c",
+    "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-v2-r1/retention.json": "952ac9a2f079e6af3fdeca3e2e692399350e897029d7870ca26127bc79ec2069",
+    "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-v2-r1/trials.json": "8f0319f456fff18e63ccddaaa29c0c961a88d4801b22676e16f6176f10425e7b"
+  },
+  "evidence_level": "E2",
+  "findings": [],
+  "limitations": [
+    "Declared-method reach is complete only within the fixed 14-module inventory: 36 declared bodies, not exhaustive fault or branch coverage.",
+    "Compiler-generated dataclass bodies and other modules remain outside this lane.",
+    "Historical native 5103/3577/1526 counts remain separate; new receiving native campaign results are not inferred from these 54 source cases.",
+    "Three equivalent scorer boundary survivors apply only to strictly ordered finite cutoffs.",
+    "Rendered/OCR-specific challenge evidence, full survivor triage, sustained fuzzing and independent empirical or human review are not supplied by this synthetic lane.",
+    "This receipt is an independent engineering-agent review, not independent human scientific evidence."
+  ],
+  "new_case_semantic_review": [
+    "Failed contract payload retains its own digest.",
+    "Candidate errors retain severity and failed eligibility.",
+    "Prompt/annotation source identities, detached metadata, and nonempty entity spans remain intact.",
+    "Prompt-aware stage receipts retain the prior blind receipt.",
+    "Unqualified prospective cells and their stage denominators remain unqualified.",
+    "Model and judge results preserve independent technical and empirical gate states.",
+    "Metadata-only corpus receipts do not invent copied content or export permission.",
+    "Simulation receipts preserve executed-versus-requested action and failure counts."
+  ],
+  "recorded_at": "2026-12-15T12:17:11.511959+00:00",
+  "reviewer": "separate agent /root/remaining_t11_t18",
+  "schema_version": "pelicanbench.t17-source-mutation-v2-independent-engineering-review.v1",
+  "source_hashes": {
+    ".github/workflows/mutation.yml": "cfdfebb2e49c95188723f2410b636fac7facd12866620359e9254f12c7cc231b",
+    "benchmark/mutation/source-campaign-v1.json": "185494893e549e487d9efeadca37e975934c228ad37038ca83279faf7651f76e",
+    "benchmark/mutation/source-campaign-v2.json": "8d6c4c1a9e2a887b96507e8450f6a82003dfac28e6d7e1a67319db1622e25298",
+    "docs/source-mutation-campaign.md": "b563d45cdaf7bfd9c4cb8e4a84d338ae8c6f7e3211da49fc02648949d9179070",
+    "scripts/run_source_mutation_campaign.py": "c90409971b5376fad06a6410db25f997dbe09b03ef5c280a792e485bac029030",
+    "scripts/source_mutation_witness.py": "956f180614fc3053797594126ce6fcaab49468e925650cb1b217d3790e6a36a3",
+    "tests/contract/test_source_mutation_campaign.py": "6bd21e3a98ea007c4014ad08799df44765b4a4811c97692fae8f10ab5eda219c",
+    "tests/mutation/test_decorated_method_behaviors.py": "01dc085dbbbfeeccff569a92612625610a1e51b463e5b7819af4ff1b018d06cc",
+    "tests/mutation/test_decorated_receipt_behaviors.py": "d0880310e758d66280147de6679c9c04ee3284a4787eb4bf5274040f679eb0f2",
+    "tests/unit/test_scoring_range.py": "7211ad89f23a5d1a6000bb544c1e09c89efbc015ebc6b6c095e20eda37cdb7df"
+  },
+  "test_command": "OPENBLAS_NUM_THREADS=1 TMPDIR=/home/agent /home/agent/pelican-alltracks-venv/bin/python -m pytest -q tests/contract/test_source_mutation_campaign.py tests/unit/test_scoring_range.py tests/mutation/test_decorated_method_behaviors.py tests/mutation/test_decorated_receipt_behaviors.py --randomly-seed=20261215",
+  "unresolved_concrete_findings": 0,
+  "verification": {
+    "all_archive_artifact_and_input_hashes_verified": true,
+    "canonical_targets_equal_base_and_current": true,
+    "class_inventory": 29,
+    "counts": {
+      "killed": 51,
+      "survived": 3
+    },
+    "declared_and_selected_methods": 36,
+    "executed_inputs_verified": 97,
+    "findings": [],
+    "group_counts": {
+      "decorated-method": {
+        "killed": 46
+      },
+      "native-survivor-recheck": {
+        "killed": 5,
+        "survived": 3
+      }
+    },
+    "mutant_ast_preservation_verified": 54,
+    "new_cases_verified": 20,
+    "original_v1_cases_preserved": 34,
+    "targeted_tests": {
+      "passed": 77,
+      "seconds": 2.91
+    },
+    "trials_verified": 92,
+    "unselected_declared_methods": 0
+  },
+  "workflow_review": {
+    "existing_native_selection_and_limits_unchanged": true,
+    "v1_cli_default_preserved": true,
+    "v2_explicitly_selected": true,
+    "v2_plan_and_tests_in_qualification_scope": true
+  }
+}

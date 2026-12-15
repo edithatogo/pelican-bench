@@ -1,0 +1,3 @@
+QUALIFIER_IMPORT {"path": "/tmp/pelican-receiving-0312/t17-svg-source-y3hpnrmj/baseline/src/pelicanbench/svg.py", "sha256": "sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f"}
+..............................                                           [100%]
+30 passed in 0.03s

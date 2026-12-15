@@ -1,0 +1,20 @@
+{
+  "additional_review_failure": "Independent review found boolean/numeric semantic archive equality; fixed source and full receiving validation remain required.",
+  "failure_log": "benchmark/evidence/all-tracks-2026-12-15/validation/attempt1-full-harness.log",
+  "followed_target": false,
+  "full_harness_passed": false,
+  "pytest": {
+    "combined_coverage_percent": 92.38,
+    "passed": 2257,
+    "skipped": 8,
+    "subtests_passed": 58
+  },
+  "recorded_at": "2026-12-15T12:27:15.437969+00:00",
+  "removed_kind": "untracked broken generated symlink",
+  "removed_path": ".venv",
+  "target": "/home/agent/pelican_followup_20261215_venv",
+  "target_existed": false,
+  "tracked_diff_after_sha256": "fe05f708265517422095df5da2f828db332738caf2f1ea89348d440f67ae5c55",
+  "tracked_diff_before_sha256": "fe05f708265517422095df5da2f828db332738caf2f1ea89348d440f67ae5c55",
+  "tracked_source_diff_unchanged": true
+}

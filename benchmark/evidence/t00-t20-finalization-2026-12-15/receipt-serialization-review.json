@@ -1,0 +1,129 @@
+{
+  "change": "Insert an explicit SHA-256 algorithm label into five independently verified public-source checksum values; preserve every execution fact and all other bytes.",
+  "files": [
+    {
+      "canonical_bytes": 5094,
+      "canonical_receipt_sha256": "sha256:b16b03391f64154657bca972cbd40b6b2738bc16d9b1748136b09fd8a9508bc5",
+      "inserted_at_byte_offset": 4582,
+      "inserted_utf8": "sha256:",
+      "inverse_restores_every_original_byte": true,
+      "json_path": [
+        "provider_sha256",
+        "scripts/secrets_scan.py"
+      ],
+      "only_one_digest_label_changed": true,
+      "original_blob": "git-sha1:d98406bac8149b292de0caed52137b8f3b2e4110",
+      "original_bytes": 5087,
+      "original_finding_line": 128,
+      "original_receipt_sha256": "sha256:9c3ce6afa0aec32bc8fb5ab7ba172f68ef3c5f0bc561dd0e13e4e6cd09cd1f09",
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/archive-privacy-current-negative-controls.json",
+      "source_bytes": 18982,
+      "source_evidence_path": "https://github.com/edithatogo/repository-standards/blob/8310d1007d5da7fdf8d5e66555d8c015e46bc3a7/scripts/secrets_scan.py",
+      "source_field_digest": "sha256:a64465d41bb1337da4f1948b7a7e0d8c5a7a672d75bcfcbe0f6a19fc65c54924",
+      "source_git_blob": "git-sha1:a313cc454b302b9f0852711c2860cc34505b890e",
+      "source_independently_recomputed": true
+    },
+    {
+      "canonical_bytes": 5138,
+      "canonical_receipt_sha256": "sha256:61176392f55ca4a06e0b247809e98d2237291af7bf4b72dcfdd78b78cd225974",
+      "inserted_at_byte_offset": 3514,
+      "inserted_utf8": "sha256:",
+      "inverse_restores_every_original_byte": true,
+      "json_path": [
+        "provider_sha256",
+        "scripts/secrets_scan.py"
+      ],
+      "only_one_digest_label_changed": true,
+      "original_blob": "git-sha1:6936d2f118bccee16828307edbb8d09ec804fc2d",
+      "original_bytes": 5131,
+      "original_finding_line": 79,
+      "original_receipt_sha256": "sha256:c4a7fb7fb6d0e4eda28050012970bdbf3cb7bbd2d63586e7ccb2ee6a739fa33f",
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/archive-privacy-current-independent-review.json",
+      "source_bytes": 18982,
+      "source_evidence_path": "https://github.com/edithatogo/repository-standards/blob/8310d1007d5da7fdf8d5e66555d8c015e46bc3a7/scripts/secrets_scan.py",
+      "source_field_digest": "sha256:a64465d41bb1337da4f1948b7a7e0d8c5a7a672d75bcfcbe0f6a19fc65c54924",
+      "source_git_blob": "git-sha1:a313cc454b302b9f0852711c2860cc34505b890e",
+      "source_independently_recomputed": true
+    },
+    {
+      "canonical_bytes": 2856,
+      "canonical_receipt_sha256": "sha256:9d2fe01d8a65c16aed7a5b74a7c58c0ad1e6c5894613f81c8edec24507b21f00",
+      "inserted_at_byte_offset": 307,
+      "inserted_utf8": "sha256:",
+      "inverse_restores_every_original_byte": true,
+      "json_path": [
+        "reviewed_file_sha256",
+        ".github/workflows/privacy-secrets.yml"
+      ],
+      "only_one_digest_label_changed": true,
+      "original_blob": "git-sha1:09713e733faacb19483a9665900ebc42704aa60f",
+      "original_bytes": 2849,
+      "original_finding_line": 6,
+      "original_receipt_sha256": "sha256:e2ffde7fef29111e96d354a79f785d9d399020205d07a61dc7f6ec10923f35ad",
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/workflow-review.json",
+      "source_bytes": 3134,
+      "source_evidence_path": "benchmark/evidence/t00-t20-finalization-2026-12-15/historical-privacy-workflow-source.yml",
+      "source_field_digest": "sha256:4f3bf2e99219ddf58caea488b83c1bec33d0f5f1b6dc9e1f50844e25b65f2904",
+      "source_independently_recomputed": true
+    },
+    {
+      "canonical_bytes": 2735,
+      "canonical_receipt_sha256": "sha256:c0a2dfa6cd484260970cbc3cb67e8dae92558b1114cf75b1ab65c88a34fe1bce",
+      "inserted_at_byte_offset": 2362,
+      "inserted_utf8": "sha256:",
+      "inverse_restores_every_original_byte": true,
+      "json_path": [
+        "reviewed_files_sha256",
+        ".github/workflows/privacy-secrets.yml"
+      ],
+      "only_one_digest_label_changed": true,
+      "original_blob": "git-sha1:acbba9bed22391d219985417d0251bb03bfe0471",
+      "original_bytes": 2728,
+      "original_finding_line": 66,
+      "original_receipt_sha256": "sha256:761ebbf8509330ce73bf0dfce3406f6bc1ac76b8edeb9a5c915a3354ed94eb28",
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/workflow-current-review.json",
+      "source_bytes": 3134,
+      "source_evidence_path": "benchmark/evidence/t00-t20-finalization-2026-12-15/reviewed-privacy-workflow-8310d10.yml",
+      "source_field_digest": "sha256:f01b723788fb46f973d3ae412713f69b2f086e67c3df3ef824e8c94b047ed4d7",
+      "source_independently_recomputed": true
+    },
+    {
+      "canonical_bytes": 786553,
+      "canonical_receipt_sha256": "sha256:179e6e69dd37dd4d86b8e14d3ec1d114cdecf5221d289c515691bfc714c93cdf",
+      "inserted_at_byte_offset": 785652,
+      "inserted_utf8": "sha256:",
+      "inverse_restores_every_original_byte": true,
+      "json_path": [
+        "provider_sha256",
+        "scripts/secrets_scan.py"
+      ],
+      "only_one_digest_label_changed": true,
+      "original_blob": "git-sha1:e5c82da0b6ac2b8f4e4cdd33f66a6122837c6139",
+      "original_bytes": 786546,
+      "original_finding_line": 16136,
+      "original_receipt_sha256": "sha256:ca875ffdf7311e040b306de408bc895df9728ed1a035763e8f4d21957eefea06",
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/privacy-archives-recovered-8310d10.json",
+      "source_bytes": 18982,
+      "source_evidence_path": "https://github.com/edithatogo/repository-standards/blob/8310d1007d5da7fdf8d5e66555d8c015e46bc3a7/scripts/secrets_scan.py",
+      "source_field_digest": "sha256:a64465d41bb1337da4f1948b7a7e0d8c5a7a672d75bcfcbe0f6a19fc65c54924",
+      "source_git_blob": "git-sha1:a313cc454b302b9f0852711c2860cc34505b890e",
+      "source_independently_recomputed": true
+    }
+  ],
+  "historical_workflow_source_recovery": {
+    "later_than_recovery_summary": true,
+    "method": "Independently reconstruct current supplemental workflow with only both provider revisions restored to the known historical pin; exact SHA-256 equality proves the recovered source bytes.",
+    "original_complete_review_receipt_recovered": false,
+    "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/historical-privacy-workflow-source.yml",
+    "provider_revision": "1de3e2df249ea8971145324b2a22b7e7e9b9740a",
+    "sha256": "sha256:4f3bf2e99219ddf58caea488b83c1bec33d0f5f1b6dc9e1f50844e25b65f2904"
+  },
+  "inverse_recipe": "For each canonical file, verify its canonical SHA-256, verify the seven ASCII bytes sha256: at inserted_at_byte_offset, remove those seven bytes and verify original_receipt_sha256 and original_blob. This reconstructs the complete original byte serialization.",
+  "original_hash_references": "Hashes in prior review receipts refer to the original captured serialization. This manifest maps those unchanged historical bindings to the canonical repository files. No original execution counts, outcomes, provider revisions or source identities change.",
+  "passed": true,
+  "required_final_history_constraint": "The unreferenced recovery checkpoint fd94a3be850d5086eb6c92ff17c2b85e026f9f93 must not be an ancestor of the final published head. It preserves pre-serialization recovery objects only; the consolidated implementation continues from the observed f646322 branch head.",
+  "review_date": "2026-12-15",
+  "scanner_configuration_changed": false,
+  "schema_version": "1.0.0",
+  "secret_exclusion_added": false
+}

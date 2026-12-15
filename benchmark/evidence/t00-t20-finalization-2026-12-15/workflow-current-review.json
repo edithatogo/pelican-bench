@@ -1,0 +1,71 @@
+{
+  "fresh_checks": {
+    "actual_bash_base_guard": [
+      {
+        "case": "valid_sha",
+        "exit_code": 0,
+        "passed": true
+      },
+      {
+        "case": "zero_sha",
+        "exit_code": 2,
+        "passed": true
+      },
+      {
+        "case": "missing",
+        "exit_code": 2,
+        "passed": true
+      },
+      {
+        "case": "short",
+        "exit_code": 2,
+        "passed": true
+      },
+      {
+        "case": "nonhex",
+        "exit_code": 2,
+        "passed": true
+      },
+      {
+        "case": "shell_metacharacters",
+        "exit_code": 2,
+        "passed": true
+      }
+    ],
+    "paired_pin_contract_tests": {
+      "passed": 2,
+      "seconds": 0.01
+    }
+  },
+  "historical_receipt": "workflow-review.json",
+  "historical_receipt_is_not_current_qualification": true,
+  "limitations": [
+    "Configuration review and local controls do not replace a hosted workflow run",
+    "No whole-repository or binary-media privacy completeness is asserted"
+  ],
+  "paired_action_and_provider_revision_match": true,
+  "passed": true,
+  "provider_action_sha256": "9eee83545e2aaa059770b1a7d7a8ba19d863ae753d1fdc7320972c5a7b07a173",
+  "provider_revision": "8310d1007d5da7fdf8d5e66555d8c015e46bc3a7",
+  "qualified_provider_python_version": "3.15.2",
+  "remaining_blocking_findings": [],
+  "review_date": "2026-12-15",
+  "review_status": "Current restored workflow and final qualified provider pin independently reviewed",
+  "reviewed_controls": [
+    "Existing baseline privacy scan remains first and its failure is not suppressed",
+    "Read-only repository permissions and checkout without persisted credentials",
+    "Supplemental scan runs only for pull_request, push and merge_group",
+    "Explicit event base, nonzero SHA validation and actual checked-out HEAD",
+    "Provider cloned into runner temporary storage at the same immutable revision as the baseline action",
+    "Existing checksum-locked provider Python and Gitleaks runtime is reused",
+    "Only the fixed sanitized archive receipt is uploaded on success or failure",
+    "Scheduled and manual baseline scans retain their existing scope without archive-completeness claims",
+    "Renovate excludes this workflow from independent updates of the paired repository-standards action pin"
+  ],
+  "reviewed_files_sha256": {
+    ".github/workflows/privacy-secrets.yml": "sha256:f01b723788fb46f973d3ae412713f69b2f086e67c3df3ef824e8c94b047ed4d7",
+    "renovate.json": "fd24c53cdf3368682016e22b6992ae93a68b622dc0bbc598534a40a6b2a4a9f0",
+    "tests/contract/test_privacy_workflow_config.py": "1dc52bfcf3c43e8b2e6759300a92949bb870ea9ab4de45d126a46f92cb3150c5"
+  },
+  "schema_version": "pelicanbench.privacy-workflow-current-independent-review.v1"
+}

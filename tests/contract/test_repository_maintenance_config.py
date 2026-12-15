@@ -99,6 +99,7 @@ class MaintenanceConfigurationTests(unittest.TestCase):
             {
                 ".github/workflows/repository-maintenance.yml",
                 ".github/workflows/merge-conflict-reconcile.yml",
+                ".github/workflows/privacy-secrets.yml",
             },
         )
 
