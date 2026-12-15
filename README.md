@@ -70,6 +70,11 @@ the checkout. See [`docs/reproducible-environments.md`](docs/reproducible-enviro
 
 The complete local and CI quality contract is documented in [`docs/quality-engineering.md`](docs/quality-engineering.md). Missing local analyzers are recorded as deferred evidence rather than treated as passing.
 
+[Repository maintenance](docs/repository-maintenance.md) combines the shared
+Renovate policy, protected dependency auto-merges, scheduled PR/CI diagnosis,
+conflict preparation and a bounded coding-agent work queue. Its runbook separates
+observed automation from the shared AI lane that still requires a worker.
+
 
 ## Measurement validity
 

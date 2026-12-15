@@ -1,0 +1,102 @@
+name: Repository maintenance
+
+on:
+  pull_request:
+    paths:
+      - '.github/repository-maintenance.json'
+      - '.github/workflows/repository-maintenance.yml'
+      - '.github/workflows/merge-conflict-reconcile.yml'
+      - '.github/workflows/renovate.yml'
+      - 'renovate.json'
+      - 'scripts/repository_maintenance.py'
+      - 'tests/contract/test_repository_maintenance*.py'
+  push:
+    branches: [main]
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_run: # zizmor: ignore[dangerous-triggers] Wakeup only; trusted main and central source, no triggering-run artifacts or PR execution.
+    workflows: ['CI', 'Static quality and prose', 'Security', 'Privacy and secrets', 'Clean-clone reproduction']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repository-maintenance-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'observer' }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the proposed source with read-only permissions
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: consumer
+          persist-credentials: false
+      - name: Check out the immutable standards source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/repository-standards
+          ref: 6b9674be130517fcad26ee6225bb2f9c1c6fe5af
+          path: standards
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.15.3'
+      - name: Verify the adapter and immutable source compatibility
+        env:
+          PB_MAINTENANCE_STANDARDS_ROOT: ${{ github.workspace }}/standards
+        run: |
+          python consumer/scripts/repository_maintenance.py --standards-root standards --validate-only
+          python -m unittest discover -s consumer/tests/contract -p 'test_repository_maintenance*.py' -v
+          PYTHONPATH=standards/scripts python -m unittest discover -s standards/tests -p test_pr_integration_plan.py -v
+          PYTHONPATH=standards/scripts python -m unittest discover -s standards/tests -p test_public_ci_failure_intake.py -v
+
+  observe:
+    if: github.event_name != 'pull_request' && github.repository == 'edithatogo/pelican-bench'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+      checks: read
+      statuses: read
+    steps:
+      - name: Check out trusted default-branch maintenance code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: consumer
+          persist-credentials: false
+      - name: Check out the immutable standards source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: edithatogo/repository-standards
+          ref: 6b9674be130517fcad26ee6225bb2f9c1c6fe5af
+          path: standards
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.15.3'
+      - name: Collect bounded observations and unexecuted agent handoffs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python consumer/scripts/repository_maintenance.py \
+            --standards-root standards \
+            --output-dir artifacts/repository-maintenance
+      - name: Retain sanitized maintenance evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: repository-maintenance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/repository-maintenance/*.json
+          if-no-files-found: error
+          retention-days: 14

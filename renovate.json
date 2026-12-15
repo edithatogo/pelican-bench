@@ -2,13 +2,13 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:best-practices",
+    "github>edithatogo/renovate-config",
     "helpers:pinGitHubActionDigests",
     ":semanticCommits",
     ":enableVulnerabilityAlerts",
-    "schedule:weekly",
     ":dependencyDashboard"
   ],
-  "timezone": "Australia/Sydney",
+  "timezone": "Australia/Brisbane",
   "labels": [
     "dependencies"
   ],
@@ -16,13 +16,14 @@
   "prConcurrentLimit": 5,
   "prHourlyLimit": 2,
   "rangeStrategy": "pin",
-  "rebaseWhen": "conflicted",
+  "rebaseWhen": "behind-base-branch",
   "rollbackPrs": true,
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": [
       "before 6am on monday"
-    ]
+    ],
+    "automerge": false
   },
   "enabledManagers": [
     "pep621",
@@ -36,6 +37,13 @@
     "enabled": true
   },
   "packageRules": [
+    {
+      "description": "Benchmark runtime, renderers, workflow permissions and frozen provenance require review",
+      "matchPackageNames": [
+        "*"
+      ],
+      "automerge": false
+    },
     {
       "description": "Keep GitHub Actions immutable",
       "matchManagers": [
@@ -52,15 +60,15 @@
       "matchPackageNames": [
         "coverage",
         "hypothesis",
-        "mypy",
+        "basedpyright",
         "mutmut",
-        "pyright",
         "pytest",
         "pytest-cov",
         "pytest-randomly",
         "pytest-timeout",
         "pytest-xdist",
-        "ruff"
+        "ruff",
+        "ty"
       ],
       "groupName": "Python quality tooling"
     },
@@ -84,7 +92,56 @@
         "requires-python"
       ],
       "enabled": false
+    },
+    {
+      "description": "Allow native protected automerge only for reviewed quality-tool patches and pins",
+      "matchManagers": [
+        "pep621"
+      ],
+      "matchPackageNames": [
+        "coverage",
+        "hypothesis",
+        "basedpyright",
+        "mutmut",
+        "pytest",
+        "pytest-cov",
+        "pytest-randomly",
+        "pytest-timeout",
+        "pytest-xdist",
+        "ruff",
+        "ty"
+      ],
+      "matchUpdateTypes": [
+        "patch",
+        "pin"
+      ],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true,
+      "groupName": "Python quality tooling patches",
+      "matchFileNames": [
+        "pyproject.toml"
+      ],
+      "matchDepTypes": [
+        "project.optional-dependencies"
+      ]
+    },
+    {
+      "description": "Update the shared maintenance source, workflow input and lock together in one reviewed PR",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "edithatogo/repository-standards"
+      ],
+      "matchFileNames": [
+        ".github/workflows/merge-conflict-reconcile.yml",
+        ".github/workflows/repository-maintenance.yml"
+      ],
+      "enabled": false
     }
   ],
-  "enabled": true
+  "enabled": true,
+  "dependencyDashboard": true,
+  "automerge": false
 }

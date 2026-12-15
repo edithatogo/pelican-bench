@@ -1,12 +1,11 @@
 name: Merge conflict reconciliation
 
 on:
-  pull_request_target: # zizmor: ignore[dangerous-triggers] Read-only observer; central source only; no PR execution or inherited secrets.
-    types: [opened, reopened, synchronize, edited, closed, ready_for_review, converted_to_draft, labeled, unlabeled]
+  # Completed native CI wakes the observer without pull_request_target.
   push:
     branches: ["main"]
   workflow_run: # zizmor: ignore[dangerous-triggers] Wakeup only; no triggering-run artifacts, code or success-based authority.
-    workflows: ['CI']
+    workflows: ['CI', 'Static quality and prose', 'Security', 'Privacy and secrets', 'Clean-clone reproduction']
     types: [completed]
   workflow_dispatch:
   schedule:
@@ -22,6 +21,6 @@ concurrency:
 
 jobs:
   reconcile:
-    uses: edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@815472862ddc38564816363f1d7d98a9a83306dd
+    uses: edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@6b9674be130517fcad26ee6225bb2f9c1c6fe5af
     with:
-      standards_revision: 815472862ddc38564816363f1d7d98a9a83306dd
+      standards_revision: 6b9674be130517fcad26ee6225bb2f9c1c6fe5af

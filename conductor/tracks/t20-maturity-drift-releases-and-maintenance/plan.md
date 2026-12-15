@@ -82,3 +82,26 @@ produced the same replay manifest and result hashes despite their observed nativ
 environment differences. This is committed development-source E2 reproduction,
 not an independently controlled study or verification of a future published tag.
 See `benchmark/evidence/track-completion-2026-12-15/initial-clean-clone/receipt.json`.
+
+## Repository standards maintenance — 15 December 2026
+
+The owner requested the shared self-maintenance setup, including deterministic
+and agentic PR management. This work package installs the components described
+in [the maintenance runbook](../../../docs/repository-maintenance.md).
+
+- [x] Adopt the shared Renovate preset with a quality-tool patch/pin auto-merge allowlist and preserve existing required checks.
+- [x] Update the pinned conflict observer and replace the rejected public `pull_request_target` event.
+- [x] Install deterministic PR/CI intake and bounded agent handoffs from the reviewed central source.
+- [x] Verify the adapter, source bindings and negative cases: 44 local contract tests, 11 central planner tests and 36 central intake tests passed on the pinned source. Independent agent review closed the native hold, dependency-scope, intake fairness and cursor error-path gaps. The fairness regression runs against the actual pinned collector.
+
+Initial setup qualification completed with `HARNESS_OK` after the execution
+runtime was restored following an initial exit 137. The receiving PR must pass
+the full harness and other required checks on its final reviewed commit before
+merge.
+Its PR and merge commit workflow records retain the final qualification and
+first receiving observer outcome; a green planner job alone is not operational
+acceptance.
+
+Unattended model execution remains unavailable in the shared shadow-only lane.
+The queue records that no agent has executed it. Sustained maintenance history,
+scientific validation and release acceptance retain their existing P2/P3 states.
