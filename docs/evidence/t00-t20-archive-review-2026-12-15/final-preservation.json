@@ -1,0 +1,217 @@
+{
+  "T12_compatibility": {
+    "files": [
+      {
+        "bytes": 1974,
+        "compatibility_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/spec.md",
+        "sha256": "sha256:945408fc53e41a559861e0f2c84162955658b203a4c13c6403ee44a11f6d7e6e",
+        "source_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/spec.md"
+      },
+      {
+        "bytes": 11602,
+        "compatibility_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md",
+        "sha256": "sha256:886e6cb70bdcb2e08c47bbb066fe7e6d9c34036fdf972dc89e9be0283e163315",
+        "source_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md"
+      },
+      {
+        "bytes": 7995,
+        "compatibility_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/merge-conflict-detector-adoption-20261202.md",
+        "sha256": "sha256:5472535b3630580537404a708c48b391d060622c82f513e07aa55f040b77eee5",
+        "source_path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/merge-conflict-detector-adoption-20261202.md"
+      }
+    ],
+    "folder_exactly_index_spec_plan_adoption": true,
+    "no_metadata_json": true,
+    "same_depth": true
+  },
+  "all_202_changed_modes_blobs_and_disk_bytes_verified": true,
+  "approved": false,
+  "authoritative_source_bound_inputs_unchanged": true,
+  "authority": {
+    "authoritative_source_mutations": false,
+    "canonical_transfer_relations_added": false,
+    "decision": null,
+    "generated_metadata_approved": false,
+    "proposal_approved": false,
+    "registry_approved": false,
+    "remote_issue_mutations": false
+  },
+  "bindings": {
+    "complete_inventory": {
+      "bytes": 88577,
+      "path": "/tmp/pelican-archive-preview-final-review-0312/preview-index-inventory.json",
+      "sha256": "sha256:12646daa2b37adaf7319ca8fb82638aaca4bc3f34825358502d457019d6c78db"
+    },
+    "helper": {
+      "bytes": 27637,
+      "path": "/tmp/prepare-pelican-archive-preview-0312.py",
+      "sha256": "sha256:fefc6739b826c198ac58a6001422a9d2e465aaf8de17d0b4432f639a8779c0e7"
+    },
+    "navigation_audit": {
+      "bytes": 3444,
+      "path": "/tmp/pelican-archive-preview-final-review-0312/navigation-audit.json",
+      "sha256": "sha256:64ae971eacb96507e437b9c14afe4be5682d3872e26de276d912d43aeec5d124"
+    },
+    "preliminary_review": {
+      "bytes": 6705,
+      "path": "/tmp/pelican-preliminary-archive-preview-independent-review-0312.json",
+      "sha256": "sha256:26bb93deec3302c025b911b373492827d3223dffdd7d016c747822d16617b7d5"
+    },
+    "prepare_receipt": {
+      "bytes": 1848,
+      "path": "/tmp/pelican-archive-preview-final-review-0312/prepare-receipt.json",
+      "sha256": "sha256:8ccfe23213b29e0383e94f16ccf203715c4a527eee9e1928925efc7bad03bc2f"
+    },
+    "proposal": {
+      "bytes": 650068,
+      "path": "/tmp/pelican-archive-proposal-final-0312/benchmark/evidence/t00-t20-finalization-2026-12-15/archive-handoff-proposal.json",
+      "sha256": "sha256:b9dc8675ca10045109825215db772e4a33a836a94737b200835d557fe98a3904"
+    },
+    "proposal_markdown": {
+      "bytes": 8020,
+      "path": "/tmp/pelican-archive-proposal-final-0312/docs/t00-t20-archive-proposal-2026-12-15.md",
+      "sha256": "sha256:62c1119c0f8301c9d34b8166d219df4e119b0b255c260155d4ba067cfa06e1d9"
+    },
+    "reconciliation_review": {
+      "bytes": 890,
+      "path": "/tmp/pelican-final-source-reconciliation-check-0312.json",
+      "sha256": "sha256:60a7c574677430d3b854d22e0554f1dba95dd1f5e9e9fdc4d9766c24dbb2e037"
+    },
+    "staged_diff": {
+      "bytes": 2412712,
+      "path": "/tmp/pelican-archive-preview-final-review-0312/preview-staged-diff.patch",
+      "sha256": "sha256:c95fe44ba36e53e818f0b445910a16e4b04a9e934360e43b46f8ddb770c57549"
+    }
+  },
+  "change_counts": {
+    "A": 148,
+    "D": 45,
+    "M": 9
+  },
+  "code_boundary": {
+    "exact_count_substitutions_only": true,
+    "helper_unchanged_from_reviewed_corrected_preliminary": true,
+    "only_preview_code_changes": [
+      "src/pelicanbench/validation.py",
+      "tests/test_workgraph_release.py"
+    ],
+    "strict_archive_validator_unchanged": true
+  },
+  "current_source_checkout": {
+    "changes": [
+      {
+        "bytes": 650068,
+        "path": "/tmp/pelican-bench-0312/benchmark/evidence/t00-t20-finalization-2026-12-15/archive-handoff-proposal.json",
+        "sha256": "sha256:b9dc8675ca10045109825215db772e4a33a836a94737b200835d557fe98a3904"
+      },
+      {
+        "bytes": 8020,
+        "path": "/tmp/pelican-bench-0312/docs/t00-t20-archive-proposal-2026-12-15.md",
+        "sha256": "sha256:62c1119c0f8301c9d34b8166d219df4e119b0b255c260155d4ba067cfa06e1d9"
+      }
+    ],
+    "clean": false,
+    "explanation": "Parent independently copied these exact final unapproved packet outputs only after the final preview was frozen. All proposal-bound original/dependency/receiving/protected bytes still equal committed source 4936256. No source, active-track, archive or registry changes were made by this review."
+  },
+  "findings": [],
+  "index_matches_existing_tree_object": true,
+  "no_unstaged_or_untracked_preview_changes": true,
+  "passed": true,
+  "preservation": {
+    "all_12_registry_transfer_snapshots_equal_proposal": true,
+    "all_24_generated_metadata_match_exact_expected_records": true,
+    "all_60_new_parent_phase_ids_null": true,
+    "all_original_parent_phase_ids_preserved": true,
+    "all_other_16_manifest_tracks_unchanged": true,
+    "completed_packages_retained_original": 14,
+    "embedded_package_records_compared": 1,
+    "global_package_records_compared": 26,
+    "incomplete_blocks": 78,
+    "incomplete_blocks_by_track": {
+      "T06": 6,
+      "T07": 8,
+      "T08": 5,
+      "T09": 7,
+      "T10": 5,
+      "T12": 7,
+      "T14": 5,
+      "T15": 7,
+      "T16": 5,
+      "T17": 8,
+      "T19": 4,
+      "T20": 11
+    },
+    "original_inherited_files": 49,
+    "phases": 160,
+    "protected_anchor_files": 44,
+    "receiving_evidence_files": 5,
+    "release_blockers": 5,
+    "same_issue_packages": [
+      {
+        "original_id": "T07-P2-W03",
+        "preview_id": "T29-P2-W03",
+        "same_issue_number": 50,
+        "status": "planned"
+      },
+      {
+        "original_id": "T07-P2-W04",
+        "preview_id": "T29-P2-W04",
+        "same_issue_number": 170,
+        "status": "partial"
+      },
+      {
+        "original_id": "T07-P3-W01",
+        "preview_id": "T29-P3-W01",
+        "same_issue_number": 171,
+        "status": "planned"
+      },
+      {
+        "original_id": "T10-P2-W04",
+        "preview_id": "T32-P2-W04",
+        "same_issue_number": 69,
+        "status": "partial"
+      },
+      {
+        "original_id": "T17-P2-W03",
+        "preview_id": "T37-P2-W03",
+        "same_issue_number": 114,
+        "status": "partial"
+      },
+      {
+        "original_id": "T20-P2-W02",
+        "preview_id": "T39-P2-W02",
+        "same_issue_number": 131,
+        "status": "partial"
+      },
+      {
+        "original_id": "T20-P3-W01",
+        "preview_id": "T39-P3-W01",
+        "same_issue_number": 133,
+        "status": "blocked"
+      }
+    ],
+    "source_dependencies": 11,
+    "tracks": 40,
+    "unfinished_packages_unchanged_except_id_owner": 7,
+    "work_items": 238,
+    "work_packages": 33
+  },
+  "preview_tree": "git-sha1:7d4bf277d1d114b1d46755d21c388c0d2025ecf0",
+  "qualification_boundary": "This read-only receipt establishes preservation and bindings. Full preview harness execution is recorded separately. No tests were reexecuted by this review.",
+  "read_only": true,
+  "review_date": "2026-12-15",
+  "reviewer": "review_code_fixes",
+  "schema_version": "pelicanbench.final-archive-preview-independent-preservation.v1",
+  "scope_decision": null,
+  "scope_wording": {
+    "all_inherited_requirements_and_blocks_verbatim": true,
+    "archive_boundary": "Delivered engineering artifacts only; complete phase values explicitly hypothetical and unapproved.",
+    "unfinished_implementation_remains_explicit": {
+      "T09": "Computational/inference qualification remains: all seven diagnostic settings retain a 17/20 coefficient below the predeclared 90-percent floor. Final outcomes/allocation, prospective data and independent statistical reproduction remain separate.",
+      "T14": "Preserve D044 and separate collection/analysis/unblinding/promotion authorities. A participant-specific production route remains contingent unimplemented scope; generic T07 operations do not complete it. Human calibration and independent recovery remain open.",
+      "T20": "Single version authority; F05 authorized-release SBOM/audit/attestation/reproduction; security-update writer ownership; persistent deposit/registry; structured CLI logging/retention; representative performance/noise budgets; independent study and sustained production history."
+    }
+  },
+  "source_commit": "git-sha1:493625694e360ae2dd963ef26dc14962befccbda",
+  "source_tree": "git-sha1:7861836510adc2eb905f74f018408f0b8c955cbd"
+}

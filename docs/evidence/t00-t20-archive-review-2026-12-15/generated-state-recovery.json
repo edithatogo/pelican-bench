@@ -1,0 +1,17 @@
+{
+  "action": "Remove the invalid ignored generated output so the unchanged harness can regenerate it; no source or validator changes.",
+  "artifact": "artifacts/test-taxonomy.json",
+  "birth_during_first_failed_attempt": true,
+  "birth_utc": "2026-12-15T17:27:45+00:00",
+  "bytes": 0,
+  "failed_r2_log_sha256": "sha256:4c7a463abde9c210a1df0b386ff63d961ddd911961b539f1ac20c365c46b5161",
+  "failed_r2_receipt_sha256": "sha256:4d25272eef255bd4545cd3a28e9063a9521966fdf307c75f08cf9dd6ce1c13ef",
+  "git_check_ignore": ".gitignore:25:artifacts/\tartifacts/test-taxonomy.json",
+  "included_in_bound_source_inputs": false,
+  "r2_disposable_temporary_root": "/dev/shm/pelican-archive-final-harness-r2-0312",
+  "retained_exact_copy": "/tmp/pelican-archive-preview-final-review-0312/enospc-generated-test-taxonomy.json",
+  "schema_version": "pelicanbench.archive-preview-generated-state-recovery.v1",
+  "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_tree": "git-sha1:7d4bf277d1d114b1d46755d21c388c0d2025ecf0",
+  "tracked": false
+}

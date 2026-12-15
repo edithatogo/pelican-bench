@@ -1,0 +1,45 @@
+{
+  "schema_version": "pelicanbench.unapproved-archive-preview-receipt.v1",
+  "preview_only": true,
+  "approved": false,
+  "scope_decision": null,
+  "authoritative_source_modified": false,
+  "remote_mutations": false,
+  "source_revision": "493625694e360ae2dd963ef26dc14962befccbda",
+  "source_tree": "7861836510adc2eb905f74f018408f0b8c955cbd",
+  "proposal_sha256": "sha256:b9dc8675ca10045109825215db772e4a33a836a94737b200835d557fe98a3904",
+  "helper_sha256": "sha256:fefc6739b826c198ac58a6001422a9d2e465aaf8de17d0b4432f639a8779c0e7",
+  "preview_repository": "/tmp/pelican-archive-preview-final-0312",
+  "source_repository": "/tmp/pelican-bench-0312",
+  "original_files_preserved": 49,
+  "protected_files_unchanged": 44,
+  "release_blockers_unchanged": 5,
+  "incomplete_blocks_preserved": 78,
+  "completed_packages_retained_original": 14,
+  "unfinished_packages_same_issue": 7,
+  "tracks": 40,
+  "phases": 160,
+  "work_packages": 33,
+  "work_items": 238,
+  "strict_archive_validator_unchanged": true,
+  "t12_compatibility_files_preserved": 3,
+  "preview_index_staged": true,
+  "preview_index_tree": "git-sha1:7d4bf277d1d114b1d46755d21c388c0d2025ecf0",
+  "generation": [
+    {
+      "script": "scripts/generate_issue_manifest.py",
+      "exit_code": 0,
+      "stdout": "/tmp/pelican-archive-preview-final-0312/.github/issues/manifest.json\n"
+    },
+    {
+      "script": "scripts/generate_conductor_docs.py",
+      "exit_code": 0,
+      "stdout": "/tmp/pelican-archive-preview-final-0312/conductor/tracks.md\n/tmp/pelican-archive-preview-final-0312/conductor/status.md\n"
+    }
+  ],
+  "preview_only_code_changes": [
+    "src/pelicanbench/validation.py",
+    "tests/test_workgraph_release.py"
+  ],
+  "scope_note": "Changed count expectations and hypothetical metadata are not covered by earlier hosted source checks. No owner approval is supplied."
+}
