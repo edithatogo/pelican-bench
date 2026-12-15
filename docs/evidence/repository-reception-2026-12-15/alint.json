@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "summary": {
+    "failing_rules": 0,
+    "passing_rules": 18,
+    "total_violations": 0,
+    "total_analysis_failures": 0,
+    "has_errors": false,
+    "has_warnings": false
+  },
+  "results": [
+    {
+      "id": "oss-readme-exists",
+      "level": "error",
+      "passed": true,
+      "policy_url": "https://opensource.guide/starting-a-project/#writing-a-readme",
+      "fixable": false,
+      "violations": [],
+      "analysis_failures": []
+    },
+    {
+      "id": "oss-license-exists",
+      "level": "error",
+      "passed": true,
+      "policy_url": "https://opensource.guide/legal/#which-open-source-license-is-appropriate-for-my-project",
+      "fixable": false,
+      "violations": [],
+      "analysis_failures": []
+    },
+    {
+      "id": "oss-license-non-empty",
+      "level": "info",
+      "passed": true,
+      "fixable": false,
+      "violations": [],
+      "analysis_failures": []
+    },
+    {
+      "id": "oss-readme-non-stub",
+      "level": "info",
+      "passed": true,
+      "fixable": false,
+      "violations": [],
+      "analysis_failures": []
+    },
+    {
+      "id": "oss-security-policy-exists",
+      "level": "info",
+      "passed": true,
+      "policy_url": "https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository",
+      "fixable": false,
+      "violations": [],
+      "analysis_failures": []
+    },
+    {
+      "id": "oss-security-policy-non-empty",
+      "level": "info",
+      "passed": true,
+      "policy_url": "https://github.com/ossf/scorecard/blob/main/docs/checks.md#security-policy",
+      "fixable": false,
+      "violations": [],
+      "analysis_failures": []
+    },
+    {
+      "id": "oss-dependency-update-tool",
+      "level": "info",
+      "passed": true,
+      "policy_url": "https://github.com/ossf/scorecard/blob/main/docs/checks.md#dependency-update-tool",
+      "fixable": false,
+      "violations": [],
+      "analysis_failures": []
+    },
+    {
+      "id": "oss-codeowners-exists",
+      "level": "info",
+      "passed": true,
+      "policy_url": "https://github.com/ossf/scorecard/blob/main/docs/checks.md#code-review",
+      "fixable": false,
+      "violations": [],
+      "analysis_failures": []
+    },
+    {
+      "id": "oss-codeowners-non-empty",
+      "level": "info",
+      "passed": true,
+      "fixable": false,
+      "violations": [],
+      "analysis_failures": []
+    },
+    {
+      "id": "oss-code-of-conduct-exists",
+      "level": "info",
+      "passed": true,
+      "policy_url": "https://www.contributor-covenant.org/",
+      "fixable": false,
+      "violations": [],
+      "analysis_failures": []
+    },
+    {
+      "id": "oss-gitignore-exists",
+      "level": "info",
+      "passed": true,
+      "fixable": false,
+      "violations": [],
+      "analysis_failures": []
+    },
+    {
+      "id": "oss-no-merge-conflict-markers",
+      "level": "error",
+      "passed": true,
+      "fixable": false,
+      "violations": [],
+      "analysis_failures": []
+    },
+    {
+      "id": "oss-no-bidi-controls",
+      "level": "error",
+      "passed": true,
+      "policy_url": "https://trojansource.codes/",
+      "fixable": false,
+      "violations": [],
+      "analysis_failures": []
+    },
+    {
+      "id": "oss-final-newline",
+      "level": "info",
+      "passed": true,
+      "fixable": true,
+      "violations": [],
+      "analysis_failures": []
+    },
+    {
+      "id": "oss-no-trailing-whitespace",
+      "level": "info",
+      "passed": true,
+      "fixable": true,
+      "violations": [],
+      "analysis_failures": []
+    },
+    {
+      "id": "gha-workflow-contents-read",
+      "level": "warning",
+      "passed": true,
+      "policy_url": "https://docs.github.com/en/actions/security-guides/automatic-token-authentication#permissions-for-the-github_token",
+      "fixable": false,
+      "violations": [],
+      "analysis_failures": []
+    },
+    {
+      "id": "gha-pin-actions-to-sha",
+      "level": "error",
+      "passed": true,
+      "policy_url": "https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions#using-third-party-actions",
+      "fixable": false,
+      "violations": [],
+      "analysis_failures": []
+    },
+    {
+      "id": "gha-workflow-has-name",
+      "level": "info",
+      "passed": true,
+      "fixable": false,
+      "violations": [],
+      "analysis_failures": []
+    }
+  ]
+}

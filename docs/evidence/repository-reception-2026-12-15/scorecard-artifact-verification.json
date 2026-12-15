@@ -1,0 +1,12 @@
+{
+  "artifact_id": 16894692363,
+  "archive_bytes": 18912,
+  "archive_sha256": "sha256:7ff3658dd3a6171791dad41f11ad52b4ab7ff1bfe4afc852f3b48b797a1baf96",
+  "digest_matches_github": true,
+  "members": [
+    "results.sarif"
+  ],
+  "sarif_bytes": 103779,
+  "sarif_sha256": "sha256:7a7a16e9f1ef7ce788c93926916766132f7b810f53e550b282c3c469929d35d8",
+  "sarif_runs": 3
+}

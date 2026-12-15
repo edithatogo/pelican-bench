@@ -1,0 +1,203 @@
+{
+  "schema_version": "pelican-scorecard-receiving-observation-v1",
+  "observed_at_utc": "2026-12-15T15:04:39.732707+00:00",
+  "repository": "edithatogo/pelican-bench",
+  "merge_commit": "bee3e1cce466e16a0f79fbb9bc6a0d598b0758c5",
+  "source_tree": "1880a25c539d274db0f8edc4c3caebec77befd23",
+  "run": {
+    "id": 49570381834,
+    "attempt": 1,
+    "job_id": 152633986785,
+    "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49570381834",
+    "event": "push",
+    "branch": "main",
+    "conclusion": "success",
+    "action_ref": "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5",
+    "action_version": "v2.6.0"
+  },
+  "public_service": {
+    "url": "https://api.scorecard.dev/projects/github.com/edithatogo/pelican-bench",
+    "http_status": 200,
+    "observed_at_utc": "2026-12-15T15:04:39.732707+00:00",
+    "analysis_date_utc": "2026-12-15T15:02:03Z",
+    "analysed_commit": "bee3e1cce466e16a0f79fbb9bc6a0d598b0758c5",
+    "same_commit_as_received_merge": true,
+    "semantic_result_matches_job_json": true,
+    "comparison_ignores_only_optional_null_metadata": true,
+    "response_sha256": "sha256:7a68915a0238f8639f6000e5322111b67166302f420d46eb4d558dcdaa4e0608",
+    "publication_timestamp_separately_available": false
+  },
+  "scorecard_engine": {
+    "version": "v5.7.0",
+    "commit": "d7552fb3cdc05e9f6426177d3328887304fce554"
+  },
+  "overall_score": 6.6,
+  "maximum_score": 10,
+  "components": [
+    {
+      "name": "Code-Review",
+      "score": 0,
+      "reason": "Found 0/7 approved changesets -- score normalized to 0",
+      "status": "observed"
+    },
+    {
+      "name": "Maintained",
+      "score": 10,
+      "reason": "30 commit(s) and 23 issue activity found in the last 90 days -- score normalized to 10",
+      "status": "observed"
+    },
+    {
+      "name": "Dependency-Update-Tool",
+      "score": 10,
+      "reason": "update tool detected",
+      "status": "observed"
+    },
+    {
+      "name": "Dangerous-Workflow",
+      "score": 10,
+      "reason": "no dangerous workflow patterns detected",
+      "status": "observed"
+    },
+    {
+      "name": "Packaging",
+      "score": -1,
+      "reason": "packaging workflow not detected",
+      "status": "unavailable"
+    },
+    {
+      "name": "Security-Policy",
+      "score": 10,
+      "reason": "security policy file detected",
+      "status": "observed"
+    },
+    {
+      "name": "Token-Permissions",
+      "score": 10,
+      "reason": "GitHub workflow tokens follow principle of least privilege",
+      "status": "observed"
+    },
+    {
+      "name": "Binary-Artifacts",
+      "score": 10,
+      "reason": "no binaries found in the repo",
+      "status": "observed"
+    },
+    {
+      "name": "Pinned-Dependencies",
+      "score": 5,
+      "reason": "dependency not pinned by hash detected -- score normalized to 5",
+      "status": "observed"
+    },
+    {
+      "name": "CII-Best-Practices",
+      "score": 0,
+      "reason": "no effort to earn an OpenSSF best practices badge detected",
+      "status": "observed"
+    },
+    {
+      "name": "Signed-Releases",
+      "score": -1,
+      "reason": "no releases found",
+      "status": "unavailable"
+    },
+    {
+      "name": "License",
+      "score": 10,
+      "reason": "license file detected",
+      "status": "observed"
+    },
+    {
+      "name": "Branch-Protection",
+      "score": 4,
+      "reason": "branch protection is not maximal on development and all release branches",
+      "status": "observed"
+    },
+    {
+      "name": "Vulnerabilities",
+      "score": 6,
+      "reason": "4 existing vulnerabilities detected",
+      "status": "observed"
+    },
+    {
+      "name": "SAST",
+      "score": 0,
+      "reason": "SAST tool is not run on all commits -- score normalized to 0",
+      "status": "observed"
+    },
+    {
+      "name": "Fuzzing",
+      "score": 0,
+      "reason": "project is not fuzzed",
+      "status": "observed"
+    },
+    {
+      "name": "Contributors",
+      "score": 6,
+      "reason": "project has 2 contributing companies or organizations -- score normalized to 6",
+      "status": "observed"
+    },
+    {
+      "name": "CI-Tests",
+      "score": 10,
+      "reason": "7 out of 7 merged PRs checked by a CI test -- score normalized to 10",
+      "status": "observed"
+    }
+  ],
+  "artifact": {
+    "artifact_id": 16894692363,
+    "archive_bytes": 18912,
+    "archive_sha256": "sha256:7ff3658dd3a6171791dad41f11ad52b4ab7ff1bfe4afc852f3b48b797a1baf96",
+    "digest_matches_github": true,
+    "members": [
+      "results.sarif"
+    ],
+    "sarif_bytes": 103779,
+    "sarif_sha256": "sha256:7a7a16e9f1ef7ce788c93926916766132f7b810f53e550b282c3c469929d35d8",
+    "sarif_runs": 3,
+    "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49570381834/artifacts/16894692363",
+    "name": "openssf-scorecard",
+    "expires_at_utc": "2027-01-14T15:02:20Z"
+  },
+  "code_scanning": {
+    "upload_step": "success",
+    "processing_logged_complete": true,
+    "sarif_diagnostic_results": 33,
+    "invalid_location_uri_warnings": 6,
+    "warnings_remain_recorded": true
+  },
+  "interpretation": {
+    "single_maintainer_policy": "Code-Review=0 and Branch-Protection=4 include absent human-approval requirements. Required PR/status checks, up-to-date branches, administrator enforcement and denied deletion/force-push were observed by Scorecard. Do not add human approval requirements solely to raise a diagnostic score.",
+    "vulnerabilities": "Four valid orjson advisory IDs recur in three retained historical requirements snapshots. Current supported lockfiles, guard and hosted audit/container evidence are qualified separately in orjson-applicability.json. The reported score and findings remain unchanged.",
+    "pinned_dependencies": "Scorecard reports 98/98 GitHub-owned and 8/8 third-party action references pinned; 2/3 container images, 0/26 pip commands and 2/2 npm commands pinned. A shell parse limitation in openenv-transport.yml:207 makes coverage possibly incomplete.",
+    "sast": "The heuristic reports 0/30 recent commits recognized. The same-tree Security job completed Bandit successfully; this zero is not evidence that no static analysis executes.",
+    "fuzzing": "The heuristic reports no recognized fuzzer integration. The same-tree Security job completed its bounded 520-case fuzz campaign; this zero does not erase that separate evidence.",
+    "best_practices": "No Best Practices badge effort detected. No badge or certification claim is made.",
+    "contributors": "The value reflects organization metadata, not independent review or security certification.",
+    "unavailable": [
+      "Packaging: publishing workflow not detected",
+      "Signed-Releases: no releases found"
+    ]
+  },
+  "claims_not_made": [
+    "OpenSSF certification or a Best Practices badge",
+    "A score threshold or all-components pass",
+    "Complete absence of vulnerabilities",
+    "Public package/release publication or verified release signatures",
+    "Full reproduction of the complete Scorecard scanner during triage"
+  ],
+  "related_receipt": "orjson-applicability.json",
+  "raw_evidence": [
+    "run-api.json",
+    "jobs-api.json",
+    "artifacts-api.json",
+    "job-152633986785.log",
+    "results.sarif",
+    "engine-result.json",
+    "public-api.json",
+    "public-api-observation.json",
+    "artifact-verification.json",
+    "sarif-observation.json",
+    "source-inputs.json"
+  ],
+  "repository_mutations_performed": false
+}

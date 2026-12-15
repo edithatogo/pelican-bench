@@ -1,0 +1,17 @@
+[
+  {
+    "name": "repohealth",
+    "id": 16896190279,
+    "sha256": "1427a637e285fb75abaeaca32392afcdee9b8355328d3042d93de9ad4a71c78f"
+  },
+  {
+    "name": "alint",
+    "id": 16895033210,
+    "sha256": "2d2e1166632798376961ad1e86773d90a5edfaf3adde8f8a7b5cabda9f45a12b"
+  },
+  {
+    "name": "community",
+    "id": 16894002523,
+    "sha256": "ad75def40cd3be5933bede7b32b1c04cc824f86858aaa8bc9d5e9642b82be599"
+  }
+]
