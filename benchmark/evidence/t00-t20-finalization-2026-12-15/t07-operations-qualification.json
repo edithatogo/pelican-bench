@@ -1,0 +1,37 @@
+{
+  "checks": [
+    "expired-invitation-reissue",
+    "persisted-independent-anchor-restart",
+    "expired-grant-rotation",
+    "original-withdrawal-deadline-preserved",
+    "old-grants-revoked",
+    "legacy-service-reopen-rejected",
+    "managed-export-and-backup-erased",
+    "other-participant-active-rows-preserved"
+  ],
+  "collection_authorized": false,
+  "evidence_level": "E2",
+  "external_copies_erased": false,
+  "final_checkpoint_sha256": "sha256:fc2cb4d21d9d394ba1ebceb42f39a8a863df0962d7cf1b83e22863aca404d710",
+  "managed_copies_erased": 2,
+  "model_calls": 0,
+  "network_calls": 0,
+  "passed": true,
+  "production_qualified": false,
+  "real_participants": 0,
+  "runtime": {
+    "python": "3.14.11",
+    "sqlite": "3.55.0"
+  },
+  "schema_version": "pelicanbench.human-collection-operations-qualification.v2",
+  "source_hashes": {
+    "scripts/qualify_human_collection_operations_v2.py": "sha256:0e57cb7573eff8ad99a5b6e9ca92136c8b78a2001b1acae1fe37d6e53fd6832b",
+    "src/pelicanbench/human_collection_http_v2.py": "sha256:af93c12ef309d2491cbe903ef54109416460d63ad547833029fbe0d0acaaa4d3",
+    "src/pelicanbench/human_collection_operations_v2.py": "sha256:75b9dadf7de199284a6b1d6a949a0e79e8270fc98e8357f6e181bff375613c01",
+    "src/pelicanbench/human_collection_v2.py": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7",
+    "src/pelicanbench/human_study_exchange.py": "sha256:bbf38bd6eae2e500bdabce990a450c435c15c579188119e37883199faf01991c"
+  },
+  "synthetic_only": true,
+  "synthetic_rows_after_withdrawal": 9,
+  "synthetic_rows_before_withdrawal": 22
+}

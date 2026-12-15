@@ -25,7 +25,11 @@
     "src/pelicanbench/publication_references.py",
     "publications/arxiv/reference-verification.json",
     "docs/t19-reference-verification.md",
-    "benchmark/evidence/all-tracks-2026-12-15/t19/execution-receipt.json"
+    "benchmark/evidence/all-tracks-2026-12-15/t19/execution-receipt.json",
+    "docs/t00-t20-finalization-2026-12-15.md",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/t19-f646322-publication-readback.json",
+    "benchmark/evidence/all-tracks-2026-12-15/t19/hosted-406c011-readback.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/recovery-summary.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",

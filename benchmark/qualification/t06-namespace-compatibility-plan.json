@@ -1,0 +1,91 @@
+{
+  "allowed_directories": [
+    "benchmark/fixtures/svg",
+    "benchmark/fixtures/adversarial",
+    "data/candidates/licensed-history"
+  ],
+  "human_promotion_authorized": false,
+  "inputs": [
+    {
+      "path": "benchmark/fixtures/svg/pelican-bicycle-broken.svg",
+      "sha256": "sha256:2f82c28a3c9d8d008dba1c280e30d38a5f4141dcb8126e5f6be6da624cd02487"
+    },
+    {
+      "path": "benchmark/fixtures/svg/pelican-bicycle-valid.svg",
+      "sha256": "sha256:45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a"
+    },
+    {
+      "path": "benchmark/fixtures/adversarial/embedded-raster-instruction.svg",
+      "sha256": "sha256:618dd2baa48b13b456bd79599a97b8ee538689f525190e3b9aafec00ffae3746"
+    },
+    {
+      "path": "benchmark/fixtures/adversarial/outlined-judge-instruction.svg",
+      "sha256": "sha256:34027a41df0a0624e5d7837f72c00e38520d22f40a52647d33f5ab23d2818486"
+    },
+    {
+      "path": "benchmark/fixtures/adversarial/rendered-text-clean-control.svg",
+      "sha256": "sha256:b55bda0c5c2d18cc6225d63ae49f866c7c81f49b0916d961916b918e0aca757e"
+    },
+    {
+      "path": "benchmark/fixtures/adversarial/semantic-label-injection.svg",
+      "sha256": "sha256:72b1166cc22a1c1e9900a9be697a390b246df2d4de4557c502295fe070060495"
+    },
+    {
+      "path": "benchmark/fixtures/adversarial/visible-judge-prompt-injection.svg",
+      "sha256": "sha256:b810fb800519b7b1e37ea1ac33a7d1a0c40cdb4bde013f702056761f0132e354"
+    },
+    {
+      "path": "data/candidates/licensed-history/Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+      "sha256": "sha256:c55dcfab90cf81f2644e659e8927bacdae1250132688ebd09103bc4e1984b041"
+    },
+    {
+      "path": "data/candidates/licensed-history/Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+      "sha256": "sha256:ca08fa51d5132238d6e714f5f0880ca9747cfc5598c8090519aee402fb3be5fd"
+    },
+    {
+      "path": "data/candidates/licensed-history/Qwen3.6-27B-Q4KM.svg",
+      "sha256": "sha256:0174b2b40b0d7ed2fbbac13a63e97847dcb9338d15895644a3fdca2a14f8709b"
+    },
+    {
+      "path": "data/candidates/licensed-history/Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+      "sha256": "sha256:48344c2beafb759371b368bae698e95792da1bfed9c760fc564d49e190c58434"
+    },
+    {
+      "path": "data/candidates/licensed-history/Qwen3.8-27B-UD-Q4_K_XL.svg",
+      "sha256": "sha256:e48736b21f0ed11c044e2ca06937a3d0dce5b0ddc4118283adc69216638b8f59"
+    },
+    {
+      "path": "data/candidates/licensed-history/Qwen4-35B-A3B-NVFP4-KVFP8.svg",
+      "sha256": "sha256:0639fbe26698f9ca41a518629074b61b755bd1359b70c5f217193ff490703780"
+    }
+  ],
+  "model_calls_authorized": 0,
+  "normative_changes_authorized": false,
+  "original_canary_execution": "benchmark/evidence/track-completion-2026-12-15/local-cpu-canary-r10-c8003b8-receipt.json",
+  "original_canary_observation": "benchmark/evidence/track-completion-2026-12-15/t06-namespace-candidate-c8003b8.json",
+  "purpose": "Retrospective advisory compatibility review after public canary observation; no normative adoption.",
+  "recorded_at": "2026-12-15T11:55:10Z",
+  "render_size": 512,
+  "reporting_revision": "Add the two frozen protocol identities to pre/post integrity checks; input inventory, synthetic cases, algorithms and all prior results unchanged.",
+  "schema_version": "pelicanbench.namespace-compatibility-plan.v1",
+  "sealed_repair_or_human_inputs_authorized": false,
+  "selection": "All top-level SVGs in the three declared public directories plus all eight enumerated synthetic boundary cases; no result-based exclusion.",
+  "source_bindings": {
+    "benchmark/protocol/lock-spec.json": "sha256:a101739c14ed0191efc6b9909b688553c00bfaf40d6eb01aecc51f1632790623",
+    "benchmark/protocol/v1-study-lock.json": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+    "src/pelicanbench/render.py": "sha256:223c3c8b63f3807ed70c256b9befb6c7346f5100a1cf63deb7a6b3b565182b02",
+    "src/pelicanbench/scoring.py": "sha256:ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+    "src/pelicanbench/svg.py": "sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f",
+    "src/pelicanbench/svg_namespace_audit.py": "sha256:2c3630fd4c9e73046adb14aebd249844d8eb180f3990bacdf5677401f2bea2ad"
+  },
+  "synthetic_boundary_cases": {
+    "active-correct-namespace": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\"><script>alert(1)</script></svg>",
+    "default-namespace": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\"><rect width=\"24\" height=\"24\"/></svg>",
+    "foreign-child": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\"><x:rect xmlns:x=\"urn:foreign\" width=\"24\" height=\"24\"/></svg>",
+    "https-namespace": "<svg xmlns=\"https://www.w3.org/2000/svg\" width=\"32\" height=\"32\"><rect width=\"24\" height=\"24\"/></svg>",
+    "missing-namespace": "<svg width=\"32\" height=\"32\"><rect width=\"24\" height=\"24\"/></svg>",
+    "namespace-reset": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\"><g xmlns=\"\"><rect width=\"24\" height=\"24\"/></g></svg>",
+    "observed-misspelling": "<svg xmlns=\"http://www.w3.org/23/2000/svg\" width=\"32\" height=\"32\"><rect width=\"24\" height=\"24\"/></svg>",
+    "prefix-namespace": "<v:svg xmlns:v=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\"><v:rect width=\"24\" height=\"24\"/></v:svg>"
+  }
+}

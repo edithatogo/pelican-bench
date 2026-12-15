@@ -1,0 +1,60 @@
+{
+  "application_qualified": false,
+  "author": "remaining_t04_t05",
+  "declared_contract": {
+    "actual_four_context_replay_status_at_review": "pending",
+    "eight_native_archives_required": true,
+    "method": "official-visible-file-download",
+    "plugin_File_export_qualified": false,
+    "unchanged_crc_expansion_checks": true,
+    "version": "0.2.0"
+  },
+  "evidence_level": "E2",
+  "finding": {
+    "before_fix_reproduction": {
+      "after_150_ms": "helper still pending; cancel called once, delete never attempted, stream destroyed",
+      "read_timeout_ms": 20,
+      "synthetic_cancel_never_resolves": true
+    },
+    "fix": "Cancellation and deletion each have a maximum5-second deadline; deletion is attempted after cancellation failure; AggregateError retains original and cleanup failures so no successful export is recorded.",
+    "id": "T15-EXPORT-R01",
+    "impact": "Unbounded cleanup could prevent the per-download deadline from returning, although the outer20-minute process bound remained.",
+    "new_regressions": "Author captured two red tests for stalled cancellation and stalled deletion before the fix.",
+    "status": "fixed-and-independently-retested"
+  },
+  "independent_application_reproduction": false,
+  "independent_tests": [
+    {
+      "command": "node --test --test-reporter=tap tests/contract/penpot_native_contract.mjs",
+      "result": "13 passed,0 failed,0 skipped;1.247s"
+    },
+    {
+      "command": "/home/agent/pelican-alltracks-venv/bin/python -m pytest -q tests/contract/test_penpot_native.py tests/contract/test_penpot_reference.py tests/contract/test_penpot_loopback_relay.py -o addopts=",
+      "result": "62 passed in2.10s"
+    }
+  ],
+  "kind": "independent-penpot-native-export-review",
+  "limits": [
+    "Source/fixture review permits the next owned-stack replay; it does not establish actual native application qualification.",
+    "The upstream Plugin File.export failure is preserved rather than being represented as repaired.",
+    "No image, runtime, Compose, normative scorer or protocol-lock change was introduced by this export correction."
+  ],
+  "recorded_at": "2026-12-15T12:02:31.039018+00:00",
+  "reviewed_boundaries": [
+    "waitForSave and current-file identity checked before UI export.",
+    "Official Main menu/File/native-download action recorded as a dispatch, with passed/failed outcome and no automatic drawing retry.",
+    "Fixed loopback origin and accepted HTTP/blob schemes, native ZIP signature and16 MiB byte budget before evidence retention.",
+    "Separate download start/read deadlines and independent cancellation/deletion deadlines, bounded within the original total trajectory.",
+    "Completed browser temporary files are deleted; cancellation and deletion failures prevent successful export.",
+    "Eight actual .penpot artifacts remain subject to the unchanged CRC, expansion and total evidence constraints."
+  ],
+  "reviewer": "remaining_t02_t03",
+  "reviewer_authored_runtime_change": false,
+  "schema_version": "1.0.0",
+  "source_sha256": {
+    "adapters/penpot/qualification/README.md": "a5a73e839b68b5b0c2bea2c8ba278ae821d5843f609e386c944ab07f5be483e0",
+    "adapters/penpot/qualification/native.mjs": "662a318aac0048de6fc4bdde8c1cbc55b8253fc004e1615f02f883a757df4ad9",
+    "tests/contract/penpot_native_contract.mjs": "125f34ba0efd6353945fe397f421170403a49f48941153cfd081df1897cd669b"
+  },
+  "unresolved_concrete_findings": []
+}

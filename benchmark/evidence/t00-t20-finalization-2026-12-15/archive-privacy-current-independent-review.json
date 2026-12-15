@@ -1,0 +1,101 @@
+{
+  "actual_negative_controls": {
+    "passed": 4,
+    "path": "archive-privacy-current-negative-controls.json",
+    "sha256": "9c3ce6afa0aec32bc8fb5ab7ba172f68ef3c5f0bc561dd0e13e4e6cd09cd1f09",
+    "source_archives_modified": 0,
+    "synthetic_value_leaks": 0
+  },
+  "actual_six_archive_receipt_readback": {
+    "archive_blob_hashes_independently_rechecked": 6,
+    "archive_selection_matches_git_diff": true,
+    "archives": 6,
+    "base": "d7f128830a7f5c89248ce22fcb6e300b773ed187",
+    "chunks": 850,
+    "coverage_complete": true,
+    "files_scanned": 1693,
+    "files_selected": 1693,
+    "head": "f646322ffa5336028079e8836720f1e0cc5caaf0",
+    "members": 843,
+    "metadata_files": 843,
+    "path": "privacy-archives-recovered-8310d10.json",
+    "privacy_advisory_findings": 15508,
+    "privacy_blocking_findings": 0,
+    "reviewed_nonidentifier_exceptions": 0,
+    "reviewed_nonsecret_exceptions": 0,
+    "secret_findings": 0,
+    "sha256": "ca875ffdf7311e040b306de408bc895df9728ed1a035763e8f4d21957eefea06",
+    "six_archive_scan_rerun_by_this_reviewer": false,
+    "uncompressed_bytes": 67269044,
+    "zero_skips_enforced_by_reviewed_wrapper": true
+  },
+  "gitleaks_sha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+  "historical_receipt": "archive-privacy-independent-review.json",
+  "historical_receipt_is_not_current_qualification": true,
+  "inspected_current_validation_logs": {
+    "archive_contracts": {
+      "execution": "Root-run log independently read; not rerun by this reviewer",
+      "log_sha256": "44378e5b77afca1e67c5e3bc6e4029d3992b4ac1928515d97b5789bb821b144c",
+      "passed": 47,
+      "seconds": 3.38,
+      "skipped": 0
+    },
+    "provider_privacy_scan_tests": {
+      "execution": "Root-run log independently read; not rerun by this reviewer",
+      "log_sha256": "3c37a9dd0be1bbb189d7b4a31e3a0e26bc3473275548cb446a67eb181b3c5728",
+      "passed": 33
+    }
+  },
+  "limitations": [
+    "This qualifies only the selected changed text ZIP blobs and current scanner/provider pair, within the pinned detectors' limitations",
+    "The 15508 advisory observations remain advisory under the unchanged repository policy; they were not blanket-excluded",
+    "No whole-repository privacy claim or T15 image/video privacy coverage is made",
+    "Full integration harness and hosted checks are separate receiving gates"
+  ],
+  "passed": true,
+  "previous_findings": [
+    {
+      "control": "Per-member metadata retains original data-path sensitivity",
+      "current_status": "fixed and independently verified",
+      "id": "AR-01"
+    },
+    {
+      "control": "All paths are redacted in blocked results and no canary values leak",
+      "current_status": "fixed and independently verified",
+      "id": "AR-02"
+    },
+    {
+      "control": "Literal path components detect the filename-only synthetic email",
+      "current_status": "fixed and independently verified against actual Presidio",
+      "id": "AR-03"
+    }
+  ],
+  "provider_revision": "8310d1007d5da7fdf8d5e66555d8c015e46bc3a7",
+  "provider_sha256": {
+    "privacy/gitleaks.toml": "5af3992cf320cebbc933af0680ca9fee2053967c909d11c41b3e77f3c358e330",
+    "privacy/reviewed-findings.json": "2959afcca10c03b3842a7ea6f87707cd4b8409ef56a54bbaff395a3ae7c1e673",
+    "privacy/reviewed-privacy-findings.json": "5322822bce11a72987369ffecfda9c4dfcb8c08293cfdb78d6e209a3fcc0551c",
+    "scripts/privacy_scan.py": "de38d36f1af8cccc31d2c105f2d6fef30c36c16dda24a246115db66ac8f17fd9",
+    "scripts/secrets_scan.py": "sha256:a64465d41bb1337da4f1948b7a7e0d8c5a7a672d75bcfcbe0f6a19fc65c54924"
+  },
+  "remaining_blocking_findings": [],
+  "review_date": "2026-12-15",
+  "review_status": "Current reconstructed source independently reviewed and actual negative controls rerun",
+  "reviewed_controls": [
+    "ZIP local and central header agreement, contiguous claimed compressed regions, directory bounds, CRC and actual expanded sizes",
+    "Regular text members only; path normalization, duplicates, case-fold collisions, nested archives, binary content, comments and extra fields fail closed",
+    "Bounded archive/member/decompression sizes and UTF-8-safe overlapping chunks",
+    "Immutable Git blob selection from explicit base/head revisions",
+    "Pinned provider files and revision checked before and after execution",
+    "Isolated Python, fixed argument arrays, restricted environment, private subprocess output and process-group deadline cleanup",
+    "Complete selected/scanned counts, zero skipped files and consistent scanner exit codes",
+    "Per-member metadata retains original sensitive parent directories and literal UTF-8 path components",
+    "Every retained archive/member/chunk/metadata path is redacted on blocking findings"
+  ],
+  "reviewed_files_sha256": {
+    "scripts/scan_evidence_archives.py": "2bb53d662ec2fde55ff0f33b01cffcd749f58608e2a48d4f019bac6d473bd065",
+    "tests/contract/test_evidence_archive_privacy.py": "7533d8530f2aba3c76bdb8d945e5a6a74a7fd29e6e3fd5cdee97bc44debfb921"
+  },
+  "runtime_python_version": "Python 3.15.2",
+  "schema_version": "pelicanbench.archive-privacy-current-independent-review.v1"
+}

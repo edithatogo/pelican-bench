@@ -1,0 +1,149 @@
+{
+  "author": "remaining_t11_t18",
+  "conclusions": [
+    "No defect identified in grouped precision/determinant algebra, restricted-likelihood derivative, lower-bound KKT sign, or bootstrap-t root inversion.",
+    "Original v2 residual-boundary failures remain historical evidence; v3 uses separate likelihood estimator and fixed starts/seeds.",
+    "Technical review does not constitute empirical coverage qualification, independent human review or scientific promotion."
+  ],
+  "controlled_asymmetric_root_inversion": {
+    "all_coefficients_match": true,
+    "asymmetric_roots": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "bootstrap_fit_calls": 19,
+    "expected_interval": [
+      -17.55,
+      -0.44999999999999996
+    ],
+    "kind": "controlled-review-fixture-not-numerical-estimation-evidence",
+    "observed_interval": [
+      -17.55,
+      -0.4500000000000004
+    ]
+  },
+  "evidence_level": "E2",
+  "findings": [
+    {
+      "finding": "Rejected fixed optimizer starts inside otherwise successful bootstrap draws are hashed but their diagnostic records are dropped; retention prose overclaims preserved failed-start diagnostics.",
+      "id": "T09-R01",
+      "required_fix": "Retain compact indexed rejected-start diagnostics or truthfully narrow the claim; author accepted preserving them.",
+      "scope": "scripts/verify_crossed_reml.py::_compact"
+    },
+    {
+      "finding": "The predeclared 512 MiB simulation peak-RSS limit is neither measured nor gated in simulation result. Scale mode correctly enforces its separate limit.",
+      "id": "T09-R02",
+      "required_fix": "Measure and record peak RSS and gate result against the unchanged declared limit; add a forced-low-budget regression.",
+      "scope": "scripts/verify_crossed_reml.py::verify_simulations"
+    },
+    {
+      "finding": "Pinned statsmodels0.14.6 bse_fe comes from the fixed-effect block of inverse full Hessian, but reference receipt labels it conditional_standard_errors.",
+      "id": "T09-R03",
+      "primary_evidence": "Installed official statsmodels/regression/mixed_linear_model.py: MixedLM.fit constructs pcov=inverse(-hessian), MixedLMResults.bse_fe reads cov_params fixed-effect diagonal.",
+      "required_fix": "Rename the reference field to asymptotic_hessian_standard_errors without changing numerical qualification thresholds.",
+      "scope": "scripts/verify_crossed_reml.py::compare_reference"
+    }
+  ],
+  "focused_tests": {
+    "command": "/home/agent/pelican-alltracks-venv/bin/python -m pytest -q tests/unit/test_crossed_scalable.py tests/unit/test_crossed_reml.py -o addopts=",
+    "result": "26 passed in 9.72s"
+  },
+  "independent_contrast_likelihood_checks": [
+    {
+      "columns": 9,
+      "contrast_likelihood_errors": {
+        "gradient_max": 1.1032841307212493e-15,
+        "objective": 0.0
+      },
+      "observations": 176,
+      "optimizer_attempts": 3,
+      "seed": 20262218,
+      "selected_projected_gradient": 4.172999792330626e-10,
+      "setting": "imbalanced",
+      "variance_components": [
+        0.0002484968348961167,
+        0.0015553937366472466,
+        0.00078181803847761,
+        0.0003070579332775251
+      ]
+    },
+    {
+      "columns": 9,
+      "contrast_likelihood_errors": {
+        "gradient_max": 1.5543122344752192e-15,
+        "objective": 1.7763568394002505e-15
+      },
+      "observations": 320,
+      "optimizer_attempts": 3,
+      "seed": 20263219,
+      "selected_projected_gradient": 2.1052550699282334e-09,
+      "setting": "repeated",
+      "variance_components": [
+        0.00022643195946829605,
+        0.0009387642484340915,
+        0.0006237178413512171,
+        2.2037111359167377e-05,
+        9.620219076473518e-05
+      ]
+    },
+    {
+      "columns": 11,
+      "contrast_likelihood_errors": {
+        "gradient_max": 2.220446049250313e-15,
+        "objective": 0.0
+      },
+      "observations": 256,
+      "optimizer_attempts": 3,
+      "seed": 20264219,
+      "selected_projected_gradient": 1.3801057237038588e-09,
+      "setting": "target",
+      "variance_components": [
+        0.00022727943602305996,
+        0.0013361632166924405,
+        0.0007060087280337607,
+        4.094246831491096e-05
+      ]
+    }
+  ],
+  "independent_human_statistical_review": false,
+  "kind": "independent-agent-review",
+  "recorded_at": "2026-12-15T11:43:26.578319+00:00",
+  "reviewed_receipts": {
+    "benchmark/evidence/advisory/t09/crossed-reml-reference-r2.json": {
+      "sha256": "b65a65beea2b53c166ab2c6aaac34d1e6dd7fff5c7cafe0b738640ad5fe4ea30",
+      "source_bindings_match_at_review": true
+    },
+    "benchmark/evidence/advisory/t09/crossed-reml-scale-r2.json": {
+      "sha256": "67c546db54705325803f80e850f326729d23fcb5eddc3b4668aa20778b8be518",
+      "source_bindings_match_at_review": true
+    }
+  },
+  "reviewer": "remaining_t02_t03",
+  "schema_version": "1.0.0",
+  "source_sha256": {
+    "benchmark/qualification/t09-crossed-reml-plan.json": "ec13bdcad2f7d5f52abebd16415683d2874fd3dc6f6e06e5f9599735a32e5810",
+    "scripts/verify_crossed_reml.py": "75db663ef6c56e392e15bc5503b54ebfae4599cfe75e8899c2d7cf729822a4e6",
+    "scripts/verify_crossed_scalable.py": "84d41647d8ed4ff7f01bd578b50cc0bae9b4cb3569c2cde0908001d1c419ead5",
+    "src/pelicanbench/crossed_candidate.py": "a0c39f32aa98d076ddbc9e19edb9a5faae723bf60dd797ccc8508de07ba31788",
+    "src/pelicanbench/crossed_reml.py": "9a696d8d152f990737f27bf09468d3c500abf5ab733413f4f6bf1410c2ac78b6",
+    "src/pelicanbench/crossed_scalable.py": "02ba5c7512250d78b5f580d03d766c52e4fabb472c98b5afa860c17cde652a06"
+  },
+  "status": "numerical-checks-pass-reporting-fixes-pending"
+}

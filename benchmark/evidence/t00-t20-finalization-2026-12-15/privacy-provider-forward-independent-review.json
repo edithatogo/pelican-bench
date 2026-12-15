@@ -1,0 +1,406 @@
+{
+  "canonical_831_bound_receipts": {
+    "archive-privacy-current-independent-review.json": "sha256:61176392f55ca4a06e0b247809e98d2237291af7bf4b72dcfdd78b78cd225974",
+    "archive-privacy-current-negative-controls.json": "sha256:b16b03391f64154657bca972cbd40b6b2738bc16d9b1748136b09fd8a9508bc5",
+    "privacy-archives-recovered-8310d10.json": "sha256:179e6e69dd37dd4d86b8e14d3ec1d114cdecf5221d289c515691bfc714c93cdf",
+    "workflow-current-review.json": "sha256:c0a2dfa6cd484260970cbc3cb67e8dae92558b1114cf75b1ab65c88a34fe1bce"
+  },
+  "clean_provider_checkouts_verified": true,
+  "current_sources": {
+    ".github/workflows/privacy-secrets.yml": "sha256:681fd222d0343f237b4627137f048f7aeb29949f0e6c437807de034c20dd5550",
+    "renovate.json": "sha256:fd24c53cdf3368682016e22b6992ae93a68b622dc0bbc598534a40a6b2a4a9f0",
+    "scripts/scan_evidence_archives.py": "sha256:2bb53d662ec2fde55ff0f33b01cffcd749f58608e2a48d4f019bac6d473bd065",
+    "tests/contract/test_evidence_archive_privacy.py": "sha256:7533d8530f2aba3c76bdb8d945e5a6a74a7fd29e6e3fd5cdee97bc44debfb921",
+    "tests/contract/test_privacy_workflow_config.py": "sha256:1dc52bfcf3c43e8b2e6759300a92949bb870ea9ab4de45d126a46f92cb3150c5"
+  },
+  "independent_source_proof": {
+    "blob": "65616545edda79d933f68fd660445503cc7e1e99",
+    "bytes": 1170,
+    "content_role": "SHA-256 identity of the complete public privacy workflow; source inspection found no credential role",
+    "context_blob": "c659c3bda69345eaf70a4db6aff34fb47c7f57d3",
+    "context_line_and_source_digest_recomputed": true,
+    "credential_material": false,
+    "remote_source_blob_and_context_blob_verified": true,
+    "sha256": "sha256:4bfa157efa42160cf1f95bd49edcbf996072ca64958efed4e7fef287f495c58b"
+  },
+  "independently_read_hosted_checks": [
+    {
+      "conclusion": "skipped",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152596238221,
+      "name": "publish-aggregate",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221787/job/152596238221"
+    },
+    {
+      "conclusion": "skipped",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152596237169,
+      "name": "reconcile-estate",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221787/job/152596237169"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594678633,
+      "name": "CodeQL",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/runs/152594678633"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594556830,
+      "name": "zizmor",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/runs/152594556830"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594300503,
+      "name": "image-controls",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221827/job/152594300503"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594299823,
+      "name": "dapane-image-controls",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221827/job/152594299823"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594022733,
+      "name": "Shared Typst workflow qualification / build",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594022733"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594022258,
+      "name": "Native starter (python)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594022258"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594022164,
+      "name": "Native starter (typst)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594022164"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594022072,
+      "name": "Native starter (node)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594022072"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594021972,
+      "name": "Native starter (docs)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594021972"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594021952,
+      "name": "Native starter (data)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594021952"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594021862,
+      "name": "Native starter (rust)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594021862"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594021243,
+      "name": "Native starter (latex)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594021243"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594020546,
+      "name": "behavioral-tests",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221978/job/152594020546"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594020066,
+      "name": "conductor",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221833/job/152594020066"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594020030,
+      "name": "policy-gate",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221826/job/152594020030"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594019941,
+      "name": "privacy-and-secrets",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221892/job/152594019941"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594019836,
+      "name": "canary-scan",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221978/job/152594019836"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594019794,
+      "name": "community-standards",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221826/job/152594019794"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594019327,
+      "name": "zizmor",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221842/job/152594019327"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152594019222,
+      "name": "validate-policy",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221787/job/152594019222"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152593979032,
+      "name": "Analyze (actions)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559208386/job/152593979032"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152593978823,
+      "name": "Analyze (python)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559208386/job/152593978823"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152593978805,
+      "name": "Analyze (javascript-typescript)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559208386/job/152593978805"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+      "id": 152593978529,
+      "name": "Analyze (rust)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559208386/job/152593978529"
+    }
+  ],
+  "limitations": [
+    "The complete six-ZIP scan and four actual negative controls remain bound to provider 8310d10; this receipt does not relabel or rerun them at 44d047c.",
+    "Fresh 49-test live execution at 44d047c is read back from the root qualification receipt; this independent review did not repeat that execution.",
+    "The final consumer hosted workflow and its checked-out head still require receiving qualification.",
+    "No whole-repository, binary-media, empirical, scientific or release qualification is inferred."
+  ],
+  "open_findings": [],
+  "passed": true,
+  "previous_provider_revision": "8310d1007d5da7fdf8d5e66555d8c015e46bc3a7",
+  "provider_pull_request": {
+    "head_sha": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+    "merge_commit_sha": "44d047c547f64f36072c2dfef24f0e28db2ce93d",
+    "merged": true,
+    "merged_at": "2026-12-15T14:12:45Z",
+    "state": "closed",
+    "url": "https://github.com/edithatogo/repository-standards/pull/500"
+  },
+  "receipt_serialization_independent_verification": {
+    "all_five_original_git_objects_reconstructed_byte_exactly": true,
+    "both_retained_workflow_sources_match_their_historical_digests": true,
+    "execution_facts_provider_revisions_and_scanner_policy_unchanged": true,
+    "files": [
+      {
+        "canonical_sha256": "sha256:b16b03391f64154657bca972cbd40b6b2738bc16d9b1748136b09fd8a9508bc5",
+        "inverse_matches_original_git_object": true,
+        "only_verified_source_digest_label_inserted": true,
+        "original_blob": "git-sha1:d98406bac8149b292de0caed52137b8f3b2e4110",
+        "original_sha256": "sha256:9c3ce6afa0aec32bc8fb5ab7ba172f68ef3c5f0bc561dd0e13e4e6cd09cd1f09",
+        "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/archive-privacy-current-negative-controls.json"
+      },
+      {
+        "canonical_sha256": "sha256:61176392f55ca4a06e0b247809e98d2237291af7bf4b72dcfdd78b78cd225974",
+        "inverse_matches_original_git_object": true,
+        "only_verified_source_digest_label_inserted": true,
+        "original_blob": "git-sha1:6936d2f118bccee16828307edbb8d09ec804fc2d",
+        "original_sha256": "sha256:c4a7fb7fb6d0e4eda28050012970bdbf3cb7bbd2d63586e7ccb2ee6a739fa33f",
+        "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/archive-privacy-current-independent-review.json"
+      },
+      {
+        "canonical_sha256": "sha256:9d2fe01d8a65c16aed7a5b74a7c58c0ad1e6c5894613f81c8edec24507b21f00",
+        "inverse_matches_original_git_object": true,
+        "only_verified_source_digest_label_inserted": true,
+        "original_blob": "git-sha1:09713e733faacb19483a9665900ebc42704aa60f",
+        "original_sha256": "sha256:e2ffde7fef29111e96d354a79f785d9d399020205d07a61dc7f6ec10923f35ad",
+        "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/workflow-review.json"
+      },
+      {
+        "canonical_sha256": "sha256:c0a2dfa6cd484260970cbc3cb67e8dae92558b1114cf75b1ab65c88a34fe1bce",
+        "inverse_matches_original_git_object": true,
+        "only_verified_source_digest_label_inserted": true,
+        "original_blob": "git-sha1:acbba9bed22391d219985417d0251bb03bfe0471",
+        "original_sha256": "sha256:761ebbf8509330ce73bf0dfce3406f6bc1ac76b8edeb9a5c915a3354ed94eb28",
+        "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/workflow-current-review.json"
+      },
+      {
+        "canonical_sha256": "sha256:179e6e69dd37dd4d86b8e14d3ec1d114cdecf5221d289c515691bfc714c93cdf",
+        "inverse_matches_original_git_object": true,
+        "only_verified_source_digest_label_inserted": true,
+        "original_blob": "git-sha1:e5c82da0b6ac2b8f4e4cdd33f66a6122837c6139",
+        "original_sha256": "sha256:ca875ffdf7311e040b306de408bc895df9728ed1a035763e8f4d21957eefea06",
+        "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/privacy-archives-recovered-8310d10.json"
+      }
+    ],
+    "final_published_ancestry_verified_by_this_review": false,
+    "manifest": "benchmark/evidence/t00-t20-finalization-2026-12-15/receipt-serialization-review.json",
+    "manifest_sha256": "sha256:e045c90e9e5fd6fd34c6f931ecfa733206cc4d1e1578773c4bbf0ba33f60e22f",
+    "required_final_history_constraint": "The unreferenced recovery checkpoint fd94a3be850d5086eb6c92ff17c2b85e026f9f93 must not be an ancestor of the final published head. It preserves pre-serialization recovery objects only; the consolidated implementation continues from the observed f646322 branch head."
+  },
+  "received_provider_revision": "44d047c547f64f36072c2dfef24f0e28db2ce93d",
+  "review_date": "2026-12-15",
+  "reviewed_receipt": {
+    "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/privacy-provider-forward-receipt.json",
+    "sha256": "sha256:4608b463adec38139f67789b6e378f9c4cd4c23c012c76ac70cd53f3b65a85f0"
+  },
+  "root_live_contract_receipt_readback": {
+    "embedded_log_hash_verified": true,
+    "log_sha256": "sha256:e21e7bde45a867e8bdbb4c9cf7d94c13730de7f576a12cf6f5b47a6330b59d06",
+    "passed": 49,
+    "rerun_by_this_review": false,
+    "skipped": 0
+  },
+  "schema_version": "pelicanbench.privacy-provider-forward-independent-review.v1",
+  "scope": "Narrow independent readback of the paired provider advance and its exact additional historical nonsecret admission",
+  "secret_registry": {
+    "all_old_records_and_order_preserved": true,
+    "new_admission_cannot_match_retained_archive_snapshot_commit": true,
+    "new_count": 293,
+    "new_identity": {
+      "commit": "702ad2e9c91a49447d8c006592f1e4e278f43d98",
+      "line": 34,
+      "path": "docs/evidence/community-bootstrap-2026-12-15-context.json",
+      "rule_id": "generic-api-key",
+      "value_sha256": "sha256:5d5269d9880519f90fd3145941a07f0dc372b965d3649f38456c0bdbc7ba9b0d"
+    },
+    "new_sha256": "sha256:ecb3403c3f407778cf0f2726414bd08960ef4e1f1429cabfff02acbdffb628f2",
+    "old_count": 292,
+    "old_sha256": "sha256:2959afcca10c03b3842a7ea6f87707cd4b8409ef56a54bbaff395a3ae7c1e673",
+    "path": "privacy/reviewed-findings.json"
+  },
+  "unchanged_provider_files": [
+    {
+      "byte_identical": true,
+      "path": ".github/actions/privacy-secrets/action.yml",
+      "sha256": "sha256:9eee83545e2aaa059770b1a7d7a8ba19d863ae753d1fdc7320972c5a7b07a173"
+    },
+    {
+      "byte_identical": true,
+      "path": "scripts/privacy_guard.py",
+      "sha256": "sha256:e2ab2ecb706afc6052e79d1304262810840b11b64739cffae82d6ca7f80b8150"
+    },
+    {
+      "byte_identical": true,
+      "path": "scripts/privacy_scan.py",
+      "sha256": "sha256:de38d36f1af8cccc31d2c105f2d6fef30c36c16dda24a246115db66ac8f17fd9"
+    },
+    {
+      "byte_identical": true,
+      "path": "scripts/secrets_scan.py",
+      "sha256": "sha256:a64465d41bb1337da4f1948b7a7e0d8c5a7a672d75bcfcbe0f6a19fc65c54924"
+    },
+    {
+      "byte_identical": true,
+      "path": "privacy/install.sh",
+      "sha256": "sha256:135faf50fa255569828e603cd2e4c0c90e53a857451685c601f7186df0d4eb62"
+    },
+    {
+      "byte_identical": true,
+      "path": "privacy/requirements.lock",
+      "sha256": "sha256:ef97c7145cabfe4fc1c9b170e885fd4aab58adc6648e0ca5b40ca5e6523f8cd1"
+    },
+    {
+      "byte_identical": true,
+      "path": "privacy/build-requirements.lock",
+      "sha256": "sha256:ce050323fbcce580de7c1bf25e4ac88833aaec79789cbeeb8460ee037d523cef"
+    },
+    {
+      "byte_identical": true,
+      "path": "privacy/requirements.in",
+      "sha256": "sha256:ef0f2dc4626b300e03001f0c592e6c87e2f9beb200f995da7329dd8b9987c130"
+    },
+    {
+      "byte_identical": true,
+      "path": "privacy/gitleaks.toml",
+      "sha256": "sha256:5af3992cf320cebbc933af0680ca9fee2053967c909d11c41b3e77f3c358e330"
+    },
+    {
+      "byte_identical": true,
+      "path": "privacy/reviewed-privacy-findings.json",
+      "sha256": "sha256:5322822bce11a72987369ffecfda9c4dfcb8c08293cfdb78d6e209a3fcc0551c"
+    },
+    {
+      "byte_identical": true,
+      "path": "scripts/install_gitleaks.py",
+      "sha256": "sha256:5995885e3d1e39da26680ebe5e18cf32f03a2a28ffdaeb37ccad6c1a9f29c711"
+    },
+    {
+      "byte_identical": true,
+      "path": "scripts/build_privacy_wheels.py",
+      "sha256": "sha256:150e7a72bbcd00215a0b26e5a5fa5020f467e72e98b0819fa836b4401426987c"
+    }
+  ],
+  "workflow": {
+    "current_sha256": "sha256:681fd222d0343f237b4627137f048f7aeb29949f0e6c437807de034c20dd5550",
+    "explicit_event_base_and_HEAD_scope_unchanged": true,
+    "only_changes_from_previously_reviewed_workflow_are_the_two_provider_pins": true,
+    "paired_pin_occurrences": 2,
+    "previous_reviewed_sha256": "sha256:f01b723788fb46f973d3ae412713f69b2f086e67c3df3ef824e8c94b047ed4d7",
+    "sanitized_receipt_upload_scope_unchanged": true,
+    "schedule_and_manual_scope_unchanged": true
+  }
+}

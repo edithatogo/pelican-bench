@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "base_main": "bee3e1cce466e16a0f79fbb9bc6a0d598b0758c5",
+  "scope": "Full locked integrated local harness; optional tools reported unavailable remain separate hosted/operational gates. Following evidence retention adds files but does not alter captured implementation inputs.",
+  "pytest": {
+    "passed": 2473,
+    "skipped": 8,
+    "subtests_passed": 58,
+    "combined_line_branch_coverage_percent": 92.32
+  },
+  "public_api_type_completeness_percent": 92.7,
+  "actual_exit_code": 0,
+  "harness_ok": true,
+  "captured_input_files_unchanged": true,
+  "input_count": 1663,
+  "optional_lanes": [
+    "Vale unavailable; native prose audit passed",
+    "Rust cargo unavailable",
+    "Mojo compiler unavailable",
+    "Nightly Rust unavailable",
+    "Free-threaded interpreter found without pytest",
+    "Entire CLI unavailable"
+  ],
+  "files": {
+    "final-integrated-harness-receipt.json": {
+      "bytes": 554,
+      "sha256": "sha256:8bad48308b4b521776c56301077ad9f60360c1f42d3ff054c9155a5d5f4ec348"
+    },
+    "final-integrated-harness-inputs.json": {
+      "bytes": 226739,
+      "sha256": "sha256:f0e765a6e7c8d839fa10aad18c5292a594b552f389a4bb0b3f0a2572cc13f24b"
+    },
+    "final-integrated-harness.log": {
+      "bytes": 45223,
+      "sha256": "sha256:a634f68b1bbac06c7a1a3e0beb3ec0c6f0139d7634f1b3bb10fc814702798cf6"
+    }
+  }
+}

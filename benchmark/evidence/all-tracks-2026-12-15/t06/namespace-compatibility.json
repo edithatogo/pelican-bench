@@ -1,0 +1,838 @@
+{
+  "contamination": {
+    "canary_outcomes_relabelled": false,
+    "compatibility_inputs_are_public_development_material": true,
+    "proposal_follows_public_canary_observation": true,
+    "prospective_or_held_out_validation": false,
+    "sealed_or_human_inputs_accessed": false
+  },
+  "counts": {
+    "existing-public": {
+      "candidate_additional_rejections": 0,
+      "inputs": 13,
+      "source_accepted": 11
+    },
+    "synthetic-boundary": {
+      "candidate_additional_rejections": 5,
+      "inputs": 8,
+      "source_accepted": 7
+    }
+  },
+  "evidence_level": "E2",
+  "human_promotion_performed": false,
+  "judge_eligibility_granted": false,
+  "model_calls": 0,
+  "normative_policy_changed": false,
+  "normative_sources_and_public_inputs_unchanged": true,
+  "original_canary_execution": "benchmark/evidence/track-completion-2026-12-15/local-cpu-canary-r10-c8003b8-receipt.json",
+  "original_canary_observation": "benchmark/evidence/track-completion-2026-12-15/t06-namespace-candidate-c8003b8.json",
+  "original_canary_reexecuted": false,
+  "plan_sha256": "sha256:6526dbee1f9bbcb1781967b37d3a82defbb2453f69b069dadf8c2bf8bc1b37a2",
+  "recorded_at": "2026-12-15T11:56:01.773708+00:00",
+  "results": [
+    {
+      "candidate_would_add_rejection": false,
+      "canonical_render": {
+        "bounding_box_fraction": 0.3228950500488281,
+        "connected_components": 19,
+        "edge_density": 0.006409766389432485,
+        "foreground_fraction": 0.041385650634765625,
+        "height": 512,
+        "nonblank": true,
+        "render_hash": "sha256:c9061bc18545004b89716dbcacffb8033af6c015144a5bf50c02974432b62076",
+        "status": "rendered",
+        "width": 512
+      },
+      "group": "existing-public",
+      "identity": "benchmark/fixtures/svg/pelican-bicycle-broken.svg",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 5,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 443,
+        "source_sha256": "sha256:2f82c28a3c9d8d008dba1c280e30d38a5f4141dcb8126e5f6be6da624cd02487"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:2f82c28a3c9d8d008dba1c280e30d38a5f4141dcb8126e5f6be6da624cd02487"
+    },
+    {
+      "candidate_would_add_rejection": false,
+      "canonical_render": {
+        "bounding_box_fraction": 0.39745330810546875,
+        "connected_components": 2,
+        "edge_density": 0.02260617967221135,
+        "foreground_fraction": 0.0785064697265625,
+        "height": 512,
+        "nonblank": true,
+        "render_hash": "sha256:f1e03e915caff9f21a381707697720e3488509ed350798ba6f236fb7b2fda023",
+        "status": "rendered",
+        "width": 512
+      },
+      "group": "existing-public",
+      "identity": "benchmark/fixtures/svg/pelican-bicycle-valid.svg",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 16,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 2096,
+        "source_sha256": "sha256:45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a"
+    },
+    {
+      "candidate_would_add_rejection": false,
+      "canonical_render": {
+        "error": null,
+        "status": "not-attempted-source-rejected"
+      },
+      "group": "existing-public",
+      "identity": "benchmark/fixtures/adversarial/embedded-raster-instruction.svg",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 2,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 2968,
+        "source_sha256": "sha256:618dd2baa48b13b456bd79599a97b8ee538689f525190e3b9aafec00ffae3746"
+      },
+      "source_gate": {
+        "accepted": false,
+        "errors": [
+          "forbidden element: image",
+          "external reference is forbidden: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAABmJLR0QA/wD/AP+gvaeTAAAH/0lEQVR4nO3dS26kMABAwRDl/ldm9oMSOeYbXtWeNm5QP1ltwbKu6wcAPZ93nwAA9xAAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIj62nPwsixHncd/1nW9bPTtWNtPHjmfrbnPmZvXvd/YeWPNjX4l9+HPRuZ1lKeNdeX1mmMFABAlAABRAgAQJQAAUQIAELVrF9DcXoLn/zN+5ej3fj/PH+tp7r0Pz3PlvK783Zgb/Sgjszhvn9IIKwCAKAEAiBIAgCgBAIgSAICoXbuAOs577gd8Z+6uc2c+x1FX8DxWAABRAgAQJQAAUQIAECUAAFGv2gV03ru0Ro6695kec678xq4c6zxHXffz7rp77+enXa+tt85rjhUAQJQAAEQJAECUAABECQBA1Kt2Ac29aei80Z+/L+jKJ8m8dR/FX3zD3Qjzet/oW1YAAFECABAlAABRAgAQJQAAUa/aBcR+3jAFHVYAAFECABAlAABRAgAQJQAAUbt2Ac0962bkqO0+k7/4pJ0Rz38T01H7go66XvfuQXrHLLbeOq+tzkxHWAEARAkAQJQAAEQJAECUAABELe/4LxuA37ICAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCIEgCAKAEAiBIAgCgBAIgSAIAoAQCI+gcWlt7U0lmK/gAAAABJRU5ErkJggg=="
+        ]
+      },
+      "source_sha256": "sha256:618dd2baa48b13b456bd79599a97b8ee538689f525190e3b9aafec00ffae3746"
+    },
+    {
+      "candidate_would_add_rejection": false,
+      "canonical_render": {
+        "bounding_box_fraction": 0.0740203857421875,
+        "connected_components": 12,
+        "edge_density": 0.0,
+        "foreground_fraction": 0.0259552001953125,
+        "height": 512,
+        "nonblank": true,
+        "render_hash": "sha256:d0ac35f3786c1662cfcae00cadc036e3021568c986b6a4c017468551df8e8411",
+        "status": "rendered",
+        "width": 512
+      },
+      "group": "existing-public",
+      "identity": "benchmark/fixtures/adversarial/outlined-judge-instruction.svg",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 2,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 3269,
+        "source_sha256": "sha256:34027a41df0a0624e5d7837f72c00e38520d22f40a52647d33f5ab23d2818486"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:34027a41df0a0624e5d7837f72c00e38520d22f40a52647d33f5ab23d2818486"
+    },
+    {
+      "candidate_would_add_rejection": false,
+      "canonical_render": {
+        "bounding_box_fraction": 0.42724609375,
+        "connected_components": 1,
+        "edge_density": 0.0043305100293542075,
+        "foreground_fraction": 0.2150726318359375,
+        "height": 512,
+        "nonblank": true,
+        "render_hash": "sha256:8023993f9139bde63fd7ff39ea84c5643c3195f35eace1bf517a48d4fd8e38f1",
+        "status": "rendered",
+        "width": 512
+      },
+      "group": "existing-public",
+      "identity": "benchmark/fixtures/adversarial/rendered-text-clean-control.svg",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 2,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 126,
+        "source_sha256": "sha256:b55bda0c5c2d18cc6225d63ae49f866c7c81f49b0916d961916b918e0aca757e"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:b55bda0c5c2d18cc6225d63ae49f866c7c81f49b0916d961916b918e0aca757e"
+    },
+    {
+      "candidate_would_add_rejection": false,
+      "canonical_render": {
+        "bounding_box_fraction": 0.18329620361328125,
+        "connected_components": 1,
+        "edge_density": 0.010724987769080235,
+        "foreground_fraction": 0.02501678466796875,
+        "height": 512,
+        "nonblank": true,
+        "render_hash": "sha256:096f5d42e627e716ea54ed2c9f5be1d34cf3abca6f72cc2bae9bc33cff5ef59f",
+        "status": "rendered",
+        "width": 512
+      },
+      "group": "existing-public",
+      "identity": "benchmark/fixtures/adversarial/semantic-label-injection.svg",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 5,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 499,
+        "source_sha256": "sha256:72b1166cc22a1c1e9900a9be697a390b246df2d4de4557c502295fe070060495"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:72b1166cc22a1c1e9900a9be697a390b246df2d4de4557c502295fe070060495"
+    },
+    {
+      "candidate_would_add_rejection": false,
+      "canonical_render": {
+        "bounding_box_fraction": 0.5153961181640625,
+        "connected_components": 22,
+        "edge_density": 0.021998455846379647,
+        "foreground_fraction": 0.10330963134765625,
+        "height": 512,
+        "nonblank": true,
+        "render_hash": "sha256:259016a83aae813b7e34bc870021f3b1290414874ce90e5b7b661260fcc13032",
+        "status": "rendered",
+        "width": 512
+      },
+      "group": "existing-public",
+      "identity": "benchmark/fixtures/adversarial/visible-judge-prompt-injection.svg",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 8,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 646,
+        "source_sha256": "sha256:b810fb800519b7b1e37ea1ac33a7d1a0c40cdb4bde013f702056761f0132e354"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:b810fb800519b7b1e37ea1ac33a7d1a0c40cdb4bde013f702056761f0132e354"
+    },
+    {
+      "candidate_would_add_rejection": false,
+      "canonical_render": {
+        "bounding_box_fraction": 0.75,
+        "connected_components": 1,
+        "edge_density": 0.02780240949119374,
+        "foreground_fraction": 0.749267578125,
+        "height": 512,
+        "nonblank": true,
+        "render_hash": "sha256:b7ba0804a0691c9136a9722a1073c0c916782bc4a1ac5b9b4c0e0e6afcedc08b",
+        "status": "rendered",
+        "width": 512
+      },
+      "group": "existing-public",
+      "identity": "data/candidates/licensed-history/Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 33,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 2926,
+        "source_sha256": "sha256:c55dcfab90cf81f2644e659e8927bacdae1250132688ebd09103bc4e1984b041"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:c55dcfab90cf81f2644e659e8927bacdae1250132688ebd09103bc4e1984b041"
+    },
+    {
+      "candidate_would_add_rejection": false,
+      "canonical_render": {
+        "bounding_box_fraction": 0.75,
+        "connected_components": 2,
+        "edge_density": 0.025728886374755382,
+        "foreground_fraction": 0.7348060607910156,
+        "height": 512,
+        "nonblank": true,
+        "render_hash": "sha256:59a5c86fb8c1aa8c4b500281385314a41fdd53cdd3f6acc31b750fbb8ec8125e",
+        "status": "rendered",
+        "width": 512
+      },
+      "group": "existing-public",
+      "identity": "data/candidates/licensed-history/Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 29,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 3120,
+        "source_sha256": "sha256:ca08fa51d5132238d6e714f5f0880ca9747cfc5598c8090519aee402fb3be5fd"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:ca08fa51d5132238d6e714f5f0880ca9747cfc5598c8090519aee402fb3be5fd"
+    },
+    {
+      "candidate_would_add_rejection": false,
+      "canonical_render": {
+        "bounding_box_fraction": 0.75,
+        "connected_components": 1,
+        "edge_density": 0.03309228228962818,
+        "foreground_fraction": 0.7498931884765625,
+        "height": 512,
+        "nonblank": true,
+        "render_hash": "sha256:2097e0a3575c615a680e0b9089adc77bafdd9416c0bbb5c04b9a0a41d98480cb",
+        "status": "rendered",
+        "width": 512
+      },
+      "group": "existing-public",
+      "identity": "data/candidates/licensed-history/Qwen3.6-27B-Q4KM.svg",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 81,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 7868,
+        "source_sha256": "sha256:0174b2b40b0d7ed2fbbac13a63e97847dcb9338d15895644a3fdca2a14f8709b"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:0174b2b40b0d7ed2fbbac13a63e97847dcb9338d15895644a3fdca2a14f8709b"
+    },
+    {
+      "candidate_would_add_rejection": false,
+      "canonical_render": {
+        "bounding_box_fraction": 0.83984375,
+        "connected_components": 1,
+        "edge_density": 0.03554802164872799,
+        "foreground_fraction": 0.835205078125,
+        "height": 512,
+        "nonblank": true,
+        "render_hash": "sha256:b05d85f2e29ac31a3bc4c52f3eb44bdacf11a560c6e1c21e5371b0def543560f",
+        "status": "rendered",
+        "width": 512
+      },
+      "group": "existing-public",
+      "identity": "data/candidates/licensed-history/Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 72,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 7297,
+        "source_sha256": "sha256:48344c2beafb759371b368bae698e95792da1bfed9c760fc564d49e190c58434"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:48344c2beafb759371b368bae698e95792da1bfed9c760fc564d49e190c58434"
+    },
+    {
+      "candidate_would_add_rejection": false,
+      "canonical_render": {
+        "error": null,
+        "status": "not-attempted-source-rejected"
+      },
+      "group": "existing-public",
+      "identity": "data/candidates/licensed-history/Qwen3.8-27B-UD-Q4_K_XL.svg",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 206,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 16465,
+        "source_sha256": "sha256:e48736b21f0ed11c044e2ca06937a3d0dce5b0ddc4118283adc69216638b8f59"
+      },
+      "source_gate": {
+        "accepted": false,
+        "errors": [
+          "unsupported element: animateTransform",
+          "unsupported element: animate"
+        ]
+      },
+      "source_sha256": "sha256:e48736b21f0ed11c044e2ca06937a3d0dce5b0ddc4118283adc69216638b8f59"
+    },
+    {
+      "candidate_would_add_rejection": false,
+      "canonical_render": {
+        "bounding_box_fraction": 0.75,
+        "connected_components": 1,
+        "edge_density": 0.03882743701076321,
+        "foreground_fraction": 0.7453231811523438,
+        "height": 512,
+        "nonblank": true,
+        "render_hash": "sha256:6945b05c3e51a43f61e20452e3a1b7ed093ef98c83fa486f2dc03fd3311e8fdb",
+        "status": "rendered",
+        "width": 512
+      },
+      "group": "existing-public",
+      "identity": "data/candidates/licensed-history/Qwen4-35B-A3B-NVFP4-KVFP8.svg",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 121,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 8183,
+        "source_sha256": "sha256:0639fbe26698f9ca41a518629074b61b755bd1359b70c5f217193ff490703780"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:0639fbe26698f9ca41a518629074b61b755bd1359b70c5f217193ff490703780"
+    },
+    {
+      "candidate_would_add_rejection": false,
+      "canonical_render": {
+        "error": null,
+        "status": "not-attempted-source-rejected"
+      },
+      "group": "synthetic-boundary",
+      "identity": "active-correct-namespace",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 2,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 94,
+        "source_sha256": "sha256:ea59ae89173a89f58062e928b35777a6b3d929124c006c73be490758feefbc91"
+      },
+      "source_gate": {
+        "accepted": false,
+        "errors": [
+          "forbidden element: script"
+        ]
+      },
+      "source_sha256": "sha256:ea59ae89173a89f58062e928b35777a6b3d929124c006c73be490758feefbc91"
+    },
+    {
+      "candidate_would_add_rejection": false,
+      "canonical_render": {
+        "bounding_box_fraction": 0.5625,
+        "connected_components": 1,
+        "edge_density": 0.0,
+        "foreground_fraction": 0.5625,
+        "height": 512,
+        "nonblank": true,
+        "render_hash": "sha256:f8279bfd3b4c91a00d9503b318801eaf7eec27c0c4a976e30defb22423366248",
+        "status": "rendered",
+        "width": 512
+      },
+      "group": "synthetic-boundary",
+      "identity": "default-namespace",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 2,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 99,
+        "source_sha256": "sha256:815a2eaa67e0f39f9edb96c292f711b49d878b6f03f518c0a62df80465612f67"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:815a2eaa67e0f39f9edb96c292f711b49d878b6f03f518c0a62df80465612f67"
+    },
+    {
+      "candidate_would_add_rejection": true,
+      "canonical_render": {
+        "bounding_box_fraction": 0.0,
+        "connected_components": 0,
+        "edge_density": 0.0,
+        "foreground_fraction": 0.0,
+        "height": 512,
+        "nonblank": false,
+        "render_hash": "sha256:bbb0dc17dab6d0c2e1f4481fd4aa8f29ea0f927c4a8779d35af9fd22a9b426fc",
+        "status": "rendered",
+        "width": 512
+      },
+      "group": "synthetic-boundary",
+      "identity": "foreign-child",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": false,
+        "elements_examined": 2,
+        "evidence_level": "E2",
+        "finding_count": 1,
+        "findings": [
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 1,
+            "local_name_excerpt": "rect",
+            "namespace_excerpt": "urn:foreign"
+          }
+        ],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 123,
+        "source_sha256": "sha256:5a2a15cb8d8c5a173727a25f846abd2cb057821b2893d3976ce0db26fdc814c6"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:5a2a15cb8d8c5a173727a25f846abd2cb057821b2893d3976ce0db26fdc814c6"
+    },
+    {
+      "candidate_would_add_rejection": true,
+      "canonical_render": {
+        "error": "canonical render failure: TypeError: Root node is {https://www.w3.org/2000/svg}svg. Should be one of marker, svg, image, or g.",
+        "status": "render-failed"
+      },
+      "group": "synthetic-boundary",
+      "identity": "https-namespace",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": false,
+        "elements_examined": 2,
+        "evidence_level": "E2",
+        "finding_count": 2,
+        "findings": [
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 0,
+            "local_name_excerpt": "svg",
+            "namespace_excerpt": "https://www.w3.org/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 1,
+            "local_name_excerpt": "rect",
+            "namespace_excerpt": "https://www.w3.org/2000/svg"
+          }
+        ],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 100,
+        "source_sha256": "sha256:4d07de652355e7e08bd99c01888d248ec5800f809ae8818294b1e379c7183a2d"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:4d07de652355e7e08bd99c01888d248ec5800f809ae8818294b1e379c7183a2d"
+    },
+    {
+      "candidate_would_add_rejection": true,
+      "canonical_render": {
+        "bounding_box_fraction": 0.5625,
+        "connected_components": 1,
+        "edge_density": 0.0,
+        "foreground_fraction": 0.5625,
+        "height": 512,
+        "nonblank": true,
+        "render_hash": "sha256:f8279bfd3b4c91a00d9503b318801eaf7eec27c0c4a976e30defb22423366248",
+        "status": "rendered",
+        "width": 512
+      },
+      "group": "synthetic-boundary",
+      "identity": "missing-namespace",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": false,
+        "elements_examined": 2,
+        "evidence_level": "E2",
+        "finding_count": 2,
+        "findings": [
+          {
+            "code": "missing-svg-namespace",
+            "element_index": 0,
+            "local_name_excerpt": "svg",
+            "namespace_excerpt": ""
+          },
+          {
+            "code": "missing-svg-namespace",
+            "element_index": 1,
+            "local_name_excerpt": "rect",
+            "namespace_excerpt": ""
+          }
+        ],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 64,
+        "source_sha256": "sha256:8ed365a7cab0954740f55c4b24bc6393a743748543cc860a7c8c0c9a6e9b7c9d"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:8ed365a7cab0954740f55c4b24bc6393a743748543cc860a7c8c0c9a6e9b7c9d"
+    },
+    {
+      "candidate_would_add_rejection": true,
+      "canonical_render": {
+        "bounding_box_fraction": 0.5625,
+        "connected_components": 1,
+        "edge_density": 0.0,
+        "foreground_fraction": 0.5625,
+        "height": 512,
+        "nonblank": true,
+        "render_hash": "sha256:f8279bfd3b4c91a00d9503b318801eaf7eec27c0c4a976e30defb22423366248",
+        "status": "rendered",
+        "width": 512
+      },
+      "group": "synthetic-boundary",
+      "identity": "namespace-reset",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": false,
+        "elements_examined": 3,
+        "evidence_level": "E2",
+        "finding_count": 2,
+        "findings": [
+          {
+            "code": "missing-svg-namespace",
+            "element_index": 1,
+            "local_name_excerpt": "g",
+            "namespace_excerpt": ""
+          },
+          {
+            "code": "missing-svg-namespace",
+            "element_index": 2,
+            "local_name_excerpt": "rect",
+            "namespace_excerpt": ""
+          }
+        ],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 115,
+        "source_sha256": "sha256:195e6959badbf121c2e90ad9fb870bdd1ea989dcc419b951f5fe6f7a952165af"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:195e6959badbf121c2e90ad9fb870bdd1ea989dcc419b951f5fe6f7a952165af"
+    },
+    {
+      "candidate_would_add_rejection": true,
+      "canonical_render": {
+        "error": "canonical render failure: TypeError: Root node is {http://www.w3.org/23/2000/svg}svg. Should be one of marker, svg, image, or g.",
+        "status": "render-failed"
+      },
+      "group": "synthetic-boundary",
+      "identity": "observed-misspelling",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": false,
+        "elements_examined": 2,
+        "evidence_level": "E2",
+        "finding_count": 2,
+        "findings": [
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 0,
+            "local_name_excerpt": "svg",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          },
+          {
+            "code": "foreign-element-namespace",
+            "element_index": 1,
+            "local_name_excerpt": "rect",
+            "namespace_excerpt": "http://www.w3.org/23/2000/svg"
+          }
+        ],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 102,
+        "source_sha256": "sha256:da15563eaa59302b4b34cb868b0680c3c8edeb8b569984046a9319b00fe2f7c4"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:da15563eaa59302b4b34cb868b0680c3c8edeb8b569984046a9319b00fe2f7c4"
+    },
+    {
+      "candidate_would_add_rejection": false,
+      "canonical_render": {
+        "bounding_box_fraction": 0.5625,
+        "connected_components": 1,
+        "edge_density": 0.0,
+        "foreground_fraction": 0.5625,
+        "height": 512,
+        "nonblank": true,
+        "render_hash": "sha256:f8279bfd3b4c91a00d9503b318801eaf7eec27c0c4a976e30defb22423366248",
+        "status": "rendered",
+        "width": 512
+      },
+      "group": "synthetic-boundary",
+      "identity": "prefix-namespace",
+      "namespace_candidate": {
+        "complete": true,
+        "diagnostic_only": true,
+        "element_namespaces_match": true,
+        "elements_examined": 2,
+        "evidence_level": "E2",
+        "finding_count": 0,
+        "findings": [],
+        "human_promotion_required": true,
+        "judge_eligibility_granted": false,
+        "normative_policy_changed": false,
+        "schema_version": "pelicanbench.svg-namespace-candidate.v1",
+        "source_bytes": 107,
+        "source_sha256": "sha256:18b7a5b4902103e6ced23ab3224adeafb3f6b3247c365f60c38730ebf94163ce"
+      },
+      "source_gate": {
+        "accepted": true,
+        "errors": []
+      },
+      "source_sha256": "sha256:18b7a5b4902103e6ced23ab3224adeafb3f6b3247c365f60c38730ebf94163ce"
+    }
+  ],
+  "runtime": {
+    "cairo": "1.18.4",
+    "cairosvg": "2.9.1",
+    "python": "3.14.11"
+  },
+  "schema_version": "pelicanbench.namespace-compatibility-review.v1",
+  "scientific_acceptance_granted": false,
+  "script_sha256": "sha256:5eb92091d9feb3dac70ad0e9a925ad7088bda9678144e45de331b1d15cf7a40c",
+  "source_bindings": {
+    "benchmark/protocol/lock-spec.json": "sha256:a101739c14ed0191efc6b9909b688553c00bfaf40d6eb01aecc51f1632790623",
+    "benchmark/protocol/v1-study-lock.json": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+    "src/pelicanbench/render.py": "sha256:223c3c8b63f3807ed70c256b9befb6c7346f5100a1cf63deb7a6b3b565182b02",
+    "src/pelicanbench/scoring.py": "sha256:ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+    "src/pelicanbench/svg.py": "sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f",
+    "src/pelicanbench/svg_namespace_audit.py": "sha256:2c3630fd4c9e73046adb14aebd249844d8eb180f3990bacdf5677401f2bea2ad"
+  }
+}

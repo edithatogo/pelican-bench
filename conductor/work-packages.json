@@ -264,20 +264,23 @@
       "acceptance_criteria": [
         "A real trajectory is replayed."
       ],
-      "blocker": "Pinned disposable Penpot 2.20.0 Actions replay is implemented; an actual successful hosted create/inspect/group/transform/edit/undo/export/reload/reconnect receipt is still required.",
-      "description": "Validate a supported real application trajectory.",
+      "description": "The actual four-context pinned Penpot trajectory passed at 406c011; all eight retained native projects and 374 shape snapshots passed the independently reviewed persistent verifier and integrated harness. Final continuation-head receiving is tracked separately.",
       "evidence": [
         "docs/agentic-drawing.md",
         "adapters/penpot/qualification/README.md",
         "adapters/penpot/qualification/runtime.json",
         "adapters/penpot/qualification/native.mjs",
         ".github/workflows/penpot-native.yml",
-        "tests/contract/test_penpot_native.py"
+        "tests/contract/test_penpot_native.py",
+        "benchmark/evidence/track-completion-2026-12-15/t15-406c011-native-qualified/native-qualification.json",
+        "benchmark/evidence/track-completion-2026-12-15/t15-406c011-native-qualified/semantic-readback.json",
+        "benchmark/evidence/all-tracks-2026-12-15/t15/penpot-semantic-guard-independent-review.json",
+        "benchmark/evidence/all-tracks-2026-12-15/validation/attempt2-full-harness-receipt.json"
       ],
-      "evidence_level": "E1",
+      "evidence_level": "E2",
       "id": "T15-P2-W02",
       "phase": "P2",
-      "status": "partial",
+      "status": "complete",
       "title": "Validate a real structured-canvas application adapter",
       "track_id": "T15"
     },

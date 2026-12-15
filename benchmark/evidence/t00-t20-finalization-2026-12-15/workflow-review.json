@@ -1,0 +1,53 @@
+{
+  "schema_version": "pelicanbench.privacy-workflow-independent-review-recovery.v1",
+  "review_date": "2026-12-15",
+  "recovery_status": "Reconstructed historical review summary; original complete receipt bytes were not recovered",
+  "reviewed_file_sha256": {
+    ".github/workflows/privacy-secrets.yml": "sha256:4f3bf2e99219ddf58caea488b83c1bec33d0f5f1b6dc9e1f50844e25b65f2904",
+    "tests/contract/test_privacy_workflow_config.py": "1dc52bfcf3c43e8b2e6759300a92949bb870ea9ab4de45d126a46f92cb3150c5",
+    "renovate.json": "fd24c53cdf3368682016e22b6992ae93a68b622dc0bbc598534a40a6b2a4a9f0"
+  },
+  "historical_result": "No blocking configuration finding in the reviewed supplemental workflow",
+  "reviewed_properties": [
+    "Existing baseline privacy action remains first",
+    "Read-only repository permissions and checkout with persisted credentials disabled",
+    "Supplemental scan is limited to pull_request, push and merge_group",
+    "Explicit pull request, merge group or push base and actual checked-out HEAD",
+    "Strict nonzero 40-hex base guard",
+    "Provider fetched into runner temporary storage at the same fixed revision as the baseline action",
+    "Existing installed provider Python and Gitleaks runtime reused",
+    "Only the fixed sanitized archive receipt is uploaded",
+    "Supplemental failures are not suppressed",
+    "Scheduled and manual baseline scans retain their original scope without archive-completeness claims"
+  ],
+  "historical_tests": {
+    "paired_pin_contracts_passed": 2,
+    "configuration_negative_mutations_rejected": 4,
+    "negative_mutations": [
+      "provider environment pin drift",
+      "baseline action pin drift",
+      "missing pull-request base",
+      "replacement of HEAD with main"
+    ],
+    "bash_guard": {
+      "valid_sha_accepted": true,
+      "zero_sha_rejected": true,
+      "empty_rejected": true,
+      "shell_metacharacters_rejected": true,
+      "short_rejected": true,
+      "nonhex_rejected": true
+    }
+  },
+  "renovate_primary_source": "https://github.com/renovatebot/renovate/blob/44.166.0/lib/modules/manager/github-actions/extract.ts",
+  "renovate_conclusion": "The existing disabled github-actions repository-standards rule matches nested action references by repository package name; the privacy workflow was added to that paired-pin exclusion",
+  "prior_provider_pin_was_temporary": true,
+  "exact_prior_pin_recovered": false,
+  "final_provider_pin_qualified_by_this_receipt": false,
+  "current_candidate_qualified_by_this_receipt": false,
+  "limitations": [
+    "The workflow has since been reconstructed and its final provider pin changed; old source hashes identify the historical review only",
+    "Fresh paired-pin tests and provider qualification are required for the restored candidate",
+    "No whole-repository or binary-media privacy coverage is asserted"
+  ]
+}
+

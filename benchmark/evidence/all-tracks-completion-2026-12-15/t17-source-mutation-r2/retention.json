@@ -1,0 +1,20 @@
+{
+  "artifacts": {
+    "execution.zip": {
+      "bytes": 227337,
+      "sha256": "7b4f7c5f1abf364acfadba9978299b359e5055ab45881d8269952d24fa7300a7"
+    },
+    "receipt.json": {
+      "bytes": 51391,
+      "sha256": "a23ff0ba37cd3ba1a547e5653816be219346e8cff315ba808ff701548d265481"
+    },
+    "trials.json": {
+      "bytes": 119330,
+      "sha256": "7a5332ae3f179c205fd64a5d0c2ee7bc404bb72cd8a74849b84c5d4157d0ba98"
+    }
+  },
+  "command": "/home/agent/pelican-alltracks-venv/bin/python scripts/run_source_mutation_campaign.py --output /home/agent/t17-source-campaign-r2 --workspace-parent /home/agent/t17-source-workspaces",
+  "kind": "supplementary-source-mutation-retention",
+  "revision_anchor": "79e258124f34c3d98b6677dc2c9a9f736e2e3d80",
+  "working_inputs_are_not_claimed_as_committed": true
+}

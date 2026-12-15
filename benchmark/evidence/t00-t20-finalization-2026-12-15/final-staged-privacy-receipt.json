@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "provider_commit": "44d047c547f64f36072c2dfef24f0e28db2ce93d",
+  "command": "python -I <trusted-provider>/scripts/privacy_guard.py --root <candidate> --binary <verified-gitleaks> --staged --profile repository",
+  "exit_code": 0,
+  "scanned_index_tree": "dde75690f8f8c52548454f474a02f15821c9d029",
+  "base_head": "bee3e1cce466e16a0f79fbb9bc6a0d598b0758c5",
+  "log_sha256": "sha256:f68ffdda8e54089ae14d311d2729bc62f78cd891fba6b83b3902d13becf49775",
+  "secrets": {
+    "counts_by_rule": {},
+    "detected_finding_count": 0,
+    "finding_count": 0,
+    "findings": [],
+    "mode": "staged",
+    "reviewed_nonsecret_count": 0,
+    "scanner": "gitleaks",
+    "status": "clean",
+    "summary_truncated": false
+  },
+  "privacy": {
+    "advisory_findings": 1311,
+    "blocking_findings": 0,
+    "coverage_complete": false,
+    "engine": "presidio",
+    "files_scanned": 194,
+    "files_selected": 201,
+    "findings_omitted": 165,
+    "limitations": [
+      "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+      "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+      "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+      "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+    ],
+    "profile": "repository",
+    "reviewed_nonidentifier_count": 0,
+    "schema_version": 1,
+    "scope": "staged",
+    "skipped": [
+      {
+        "path": "benchmark/evidence/advisory/t09/crossed-candidates-pre-review-source.zip",
+        "reason": "binary"
+      },
+      {
+        "path": "benchmark/evidence/advisory/t09/crossed-reml-executed-source.zip",
+        "reason": "binary"
+      },
+      {
+        "path": "benchmark/evidence/advisory/t09/crossed-reml-reviewed-execution.zip",
+        "reason": "binary"
+      },
+      {
+        "path": "benchmark/evidence/advisory/t15/svg-animation/reference-capture-20261215.tar.xz",
+        "reason": "binary"
+      },
+      {
+        "path": "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r1/execution.zip",
+        "reason": "binary"
+      },
+      {
+        "path": "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r2/execution.zip",
+        "reason": "binary"
+      },
+      {
+        "path": "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-v2-r1/execution.zip",
+        "reason": "binary"
+      }
+    ],
+    "skipped_count": 7,
+    "skipped_counts_by_reason": {
+      "binary": 7
+    },
+    "skipped_omitted": 0,
+    "status": "incomplete"
+  },
+  "scope": "Staged index text only. Six selected ZIP archives have separate content qualification and final hosted re-execution; the T15 binary capture remains outside text privacy coverage. Actual final commit history will be checked separately before ref publication. This receipt is written after the staged run."
+}

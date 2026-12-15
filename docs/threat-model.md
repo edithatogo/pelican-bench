@@ -89,3 +89,14 @@ track and retains the original files byte-for-byte. Automated tests enforce the
 approved mapping, unchanged evidence levels and release blocker criteria. An
 engineering archive cannot serve as evidence for scientific or operational
 acceptance. See D052 and `conductor/acceptance-transfers.json`.
+
+## Retained compressed evidence
+
+Tracked-text scanning does not inspect compressed contents. The supplemental lane
+reads immutable changed ZIP blobs and bounds sizes, expansion, paths, framing and
+CRC validation. Unsupported binaries, links, malformed archives, missing runtime
+dependencies and incomplete provider coverage fail closed. Overlapping UTF-8 chunks
+and metadata retain original sensitivity paths and literal filename components.
+Blocking receipts redact paths. Both provider references use one reviewed commit;
+extracted contents stay transient. Scheduled baseline scans retain their original
+scope; this lane does not establish TAR/XZ, PNG/MP4 or whole-history coverage.

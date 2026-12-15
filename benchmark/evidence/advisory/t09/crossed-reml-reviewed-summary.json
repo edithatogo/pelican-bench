@@ -1,0 +1,916 @@
+{
+  "core_validation": {
+    "command": "OPENBLAS_NUM_THREADS=1 /home/agent/pelican-alltracks-venv/bin/python -m pytest -q tests/unit/test_crossed_candidate.py tests/unit/test_crossed_scalable.py tests/unit/test_crossed_reml.py tests/unit/test_crossed_qualification_reporting.py --randomly-seed=20261215",
+    "configured_ty": "passed with --python /home/agent/pelican-alltracks-venv/bin/python",
+    "full_harness": "separate receiving gate; no coverage threshold or core lock change",
+    "passed": 80,
+    "ruff": "passed",
+    "scipy_installed": false,
+    "seconds": 1.79
+  },
+  "current_source_hashes": {
+    "benchmark/qualification/t09-crossed-reml-plan.json": "sha256:ec13bdcad2f7d5f52abebd16415683d2874fd3dc6f6e06e5f9599735a32e5810",
+    "benchmark/qualification/t09-reml-reference-requirements.txt": "sha256:419a9d81bbd48d49b8e91e9cdc1f1e43b611490c2da9e0bb7ac93112e34171c7",
+    "scripts/verify_crossed_candidate.py": "sha256:0352652a73c926e98f2e08d0fe8cc2d1457cc4033473ef7b847e230a5bb45f05",
+    "scripts/verify_crossed_reml.py": "sha256:e8766a025ffc7b9d38c660cec62adeeecf7d36601782bc058d6cadcc3330f8f3",
+    "scripts/verify_crossed_scalable.py": "sha256:84d41647d8ed4ff7f01bd578b50cc0bae9b4cb3569c2cde0908001d1c419ead5",
+    "src/pelicanbench/crossed_candidate.py": "sha256:a0c39f32aa98d076ddbc9e19edb9a5faae723bf60dd797ccc8508de07ba31788",
+    "src/pelicanbench/crossed_reml.py": "sha256:7ed6481af697aa79a1fe03444240b1f26c22c76c9da6009e519f1abc7ee183e4",
+    "src/pelicanbench/crossed_scalable.py": "sha256:1c700f70efcf39011c689f202c504057a805f06f315aa7506b385ca9f7c2b391"
+  },
+  "evidence_level": "E2",
+  "executed_source_archive": {
+    "path": "benchmark/evidence/advisory/t09/crossed-reml-executed-source.zip",
+    "sha256": "62c466ede2180053a91e39ead7a83267cf47e5752cc697814b872b69a2ab9852"
+  },
+  "executed_source_hashes": {
+    "benchmark/qualification/t09-crossed-reml-plan.json": "sha256:ec13bdcad2f7d5f52abebd16415683d2874fd3dc6f6e06e5f9599735a32e5810",
+    "benchmark/qualification/t09-reml-reference-requirements.txt": "sha256:419a9d81bbd48d49b8e91e9cdc1f1e43b611490c2da9e0bb7ac93112e34171c7",
+    "scripts/verify_crossed_candidate.py": "sha256:0352652a73c926e98f2e08d0fe8cc2d1457cc4033473ef7b847e230a5bb45f05",
+    "scripts/verify_crossed_reml.py": "sha256:e8766a025ffc7b9d38c660cec62adeeecf7d36601782bc058d6cadcc3330f8f3",
+    "scripts/verify_crossed_scalable.py": "sha256:84d41647d8ed4ff7f01bd578b50cc0bae9b4cb3569c2cde0908001d1c419ead5",
+    "src/pelicanbench/crossed_candidate.py": "sha256:a0c39f32aa98d076ddbc9e19edb9a5faae723bf60dd797ccc8508de07ba31788",
+    "src/pelicanbench/crossed_reml.py": "sha256:7ed6481af697aa79a1fe03444240b1f26c22c76c9da6009e519f1abc7ee183e4",
+    "src/pelicanbench/crossed_scalable.py": "sha256:6c54850dc1f1a422ec8f7191dd082644ef61142d70120e7cd9058f2bf6fb121f"
+  },
+  "execution_to_current_compatibility": {
+    "change": "Remove only two redundant typing.cast calls around Cholesky and beta returns.",
+    "normalized_ast_identical": true,
+    "numerical_reexecution_required": false
+  },
+  "historical_receipts_preserved": [
+    "crossed-scalable-scale.json",
+    "crossed-scalable-simulation.json",
+    "crossed-reml-reference-r2.json",
+    "crossed-reml-scale-r2.json",
+    "crossed-reml-simulation-r2.json",
+    "crossed-reml-execution-history.json",
+    "crossed-candidates-pre-review-source.zip"
+  ],
+  "limitations": [
+    "The unchanged coverage diagnostic fails: listed coefficients cover 17/20 datasets, below the 90% floor.",
+    "Numerical agreement and feasible row count do not establish finite-sample coverage.",
+    "One evaluator per fixed family remains unidentified; scale uses two synthetic evaluators per family.",
+    "Prospective outcome links and allocation, power and interval precision, real multi-model/human data and independent human statistical reproduction remain open.",
+    "Separate-agent review is engineering review, not independent human or empirical evidence."
+  ],
+  "original_candidate_statistics_and_cli_equal_base_commit": "79e258124f34c3d98b6677dc2c9a9f736e2e3d80",
+  "promotion": {
+    "confirmatory_eligible": false,
+    "empirical_release_claim_permitted": false,
+    "independent_human_statistical_review_complete": false,
+    "uncertainty_coverage_qualified": false
+  },
+  "reference": {
+    "comparisons": 7,
+    "passed": true,
+    "path": "benchmark/evidence/advisory/t09/crossed-reml-reference-reviewed.json",
+    "sha256": "ab7ad90f4af9019da2218465f8c4e59b886842d529dfb1f12a2eb53615c39f63"
+  },
+  "replay_verification": {
+    "all_140_seeds_input_hashes_estimates_intervals_and_draw_hashes_match": true,
+    "all_140_solver_records_rehash_to_r2_digest": true,
+    "plans_and_thresholds_unchanged": true,
+    "v2_matching_available_input_hashes": 139,
+    "v2_scale_input_hash_matches": true,
+    "v2_unavailable_input_hashes": [
+      {
+        "seed": 20263227,
+        "setting": "repeated",
+        "status": "point-fit-rejected"
+      }
+    ]
+  },
+  "retention": {
+    "archive": {
+      "bytes": 5795842,
+      "path": "benchmark/evidence/advisory/t09/crossed-reml-reviewed-execution.zip",
+      "sha256": "badebdc45e78e6301aa3af977fb752581eaa1a923268ed01ac0d764f15125662"
+    },
+    "deterministic_repack_verified": true,
+    "lossless_member_digest_verification": true,
+    "members": {
+      "crossed-reml-simulation-reviewed.draws.jsonl": {
+        "bytes": 21020762,
+        "sha256": "36390c1bdc101c1bc72eaa44fa73d9b100329f403ec9002915537a1cfd34c45c"
+      },
+      "crossed-reml-simulation-reviewed.json": {
+        "bytes": 42232575,
+        "sha256": "0776870a51db59c47b5b77f1d5dc56df300ab591b1aa6595d668c0f9c87752af"
+      }
+    },
+    "schema_version": "pelicanbench.t09-lossless-execution-retention.v1",
+    "scope": "All 140 outer fits, 13,860 bootstrap refits and their complete fixed-start diagnostics; original JSON and journal bytes retained unchanged."
+  },
+  "scale": {
+    "artifacts": 1152,
+    "bootstrap_fitted": 199,
+    "bootstrap_requested": 199,
+    "elapsed_seconds": 109.77088950000325,
+    "evaluators_per_family": 2,
+    "observations": 3456,
+    "passed": true,
+    "path": "benchmark/evidence/advisory/t09/crossed-reml-scale-reviewed.json",
+    "process_peak_rss_mib": 97.52734375,
+    "ratings_per_artifact": 3,
+    "same_numerical_draw_and_solver_hashes_as_r2": true,
+    "sha256": "8d7c5da20e60784242904f09c8b2ae7100d687464f2b9688103e274439d98c27",
+    "synthetic_evaluators": 6
+  },
+  "schema_version": "pelicanbench.t09-reviewed-engineering-summary.v1",
+  "simulation": {
+    "available_intervals": 140,
+    "diagnostic_criteria_passed": false,
+    "elapsed_seconds": 748.2354773449988,
+    "process_peak_rss_mib": 106.5234375,
+    "requested_outer_draws": 140,
+    "resource_criteria_passed": true,
+    "retained_attempt_counts": {
+      "bootstrap_attempts": 41580,
+      "bootstrap_refits": 13860,
+      "bootstrap_rejected_starts": 190,
+      "outer_draws": 140,
+      "point_attempts": 420,
+      "point_rejected_starts": 1
+    },
+    "settings": [
+      {
+        "coefficient_diagnostics": {
+          "animal[heron]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.03,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "evaluator_group[group0]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.01,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "intercept": {
+            "coverage_available_intervals": 0.85,
+            "coverage_requested_draws": 0.85,
+            "covered": 17,
+            "provisional_diagnostic_criteria_passed": false,
+            "truth": 0.5,
+            "wilson_interval_requested_draws": [
+              0.6395811352592431,
+              0.9476312541037835
+            ]
+          },
+          "interface_class[occupy]": {
+            "coverage_available_intervals": 0.9,
+            "coverage_requested_draws": 0.9,
+            "covered": 18,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.04,
+            "wilson_interval_requested_draws": [
+              0.6989663547715128,
+              0.9721335187862319
+            ]
+          },
+          "mobile_object@occupy[canoe]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.01,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "mobile_object@ride[bicycle]": {
+            "coverage_available_intervals": 0.9,
+            "coverage_requested_draws": 0.9,
+            "covered": 18,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.02,
+            "wilson_interval_requested_draws": [
+              0.6989663547715128,
+              0.9721335187862319
+            ]
+          },
+          "model_id[A]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.06,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "model_id[A]*interface_class[occupy]": {
+            "coverage_available_intervals": 1.0,
+            "coverage_requested_draws": 1.0,
+            "covered": 20,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.012,
+            "wilson_interval_requested_draws": [
+              0.8388748419471808,
+              1.0
+            ]
+          },
+          "prompt_formulation[explicit]": {
+            "coverage_available_intervals": 1.0,
+            "coverage_requested_draws": 1.0,
+            "covered": 20,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.015,
+            "wilson_interval_requested_draws": [
+              0.8388748419471808,
+              1.0
+            ]
+          }
+        },
+        "intervals_available": 20,
+        "point_fits": 20,
+        "requested": 20,
+        "setting": "balanced"
+      },
+      {
+        "coefficient_diagnostics": {
+          "animal[heron]": {
+            "coverage_available_intervals": 0.85,
+            "coverage_requested_draws": 0.85,
+            "covered": 17,
+            "provisional_diagnostic_criteria_passed": false,
+            "truth": -0.03,
+            "wilson_interval_requested_draws": [
+              0.6395811352592431,
+              0.9476312541037835
+            ]
+          },
+          "evaluator_group[group0]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.01,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "intercept": {
+            "coverage_available_intervals": 1.0,
+            "coverage_requested_draws": 1.0,
+            "covered": 20,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.5,
+            "wilson_interval_requested_draws": [
+              0.8388748419471808,
+              1.0
+            ]
+          },
+          "interface_class[occupy]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.04,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "mobile_object@occupy[canoe]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.01,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "mobile_object@ride[bicycle]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.02,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "model_id[A]": {
+            "coverage_available_intervals": 0.9,
+            "coverage_requested_draws": 0.9,
+            "covered": 18,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.06,
+            "wilson_interval_requested_draws": [
+              0.6989663547715128,
+              0.9721335187862319
+            ]
+          },
+          "model_id[A]*interface_class[occupy]": {
+            "coverage_available_intervals": 0.9,
+            "coverage_requested_draws": 0.9,
+            "covered": 18,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.012,
+            "wilson_interval_requested_draws": [
+              0.6989663547715128,
+              0.9721335187862319
+            ]
+          },
+          "prompt_formulation[explicit]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.015,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          }
+        },
+        "intervals_available": 20,
+        "point_fits": 20,
+        "requested": 20,
+        "setting": "imbalanced"
+      },
+      {
+        "coefficient_diagnostics": {
+          "animal[heron]": {
+            "coverage_available_intervals": 0.85,
+            "coverage_requested_draws": 0.85,
+            "covered": 17,
+            "provisional_diagnostic_criteria_passed": false,
+            "truth": -0.03,
+            "wilson_interval_requested_draws": [
+              0.6395811352592431,
+              0.9476312541037835
+            ]
+          },
+          "evaluator_group[group0]": {
+            "coverage_available_intervals": 0.85,
+            "coverage_requested_draws": 0.85,
+            "covered": 17,
+            "provisional_diagnostic_criteria_passed": false,
+            "truth": -0.01,
+            "wilson_interval_requested_draws": [
+              0.6395811352592431,
+              0.9476312541037835
+            ]
+          },
+          "intercept": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.5,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "interface_class[occupy]": {
+            "coverage_available_intervals": 0.9,
+            "coverage_requested_draws": 0.9,
+            "covered": 18,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.04,
+            "wilson_interval_requested_draws": [
+              0.6989663547715128,
+              0.9721335187862319
+            ]
+          },
+          "mobile_object@occupy[canoe]": {
+            "coverage_available_intervals": 0.85,
+            "coverage_requested_draws": 0.85,
+            "covered": 17,
+            "provisional_diagnostic_criteria_passed": false,
+            "truth": -0.01,
+            "wilson_interval_requested_draws": [
+              0.6395811352592431,
+              0.9476312541037835
+            ]
+          },
+          "mobile_object@ride[bicycle]": {
+            "coverage_available_intervals": 0.85,
+            "coverage_requested_draws": 0.85,
+            "covered": 17,
+            "provisional_diagnostic_criteria_passed": false,
+            "truth": 0.02,
+            "wilson_interval_requested_draws": [
+              0.6395811352592431,
+              0.9476312541037835
+            ]
+          },
+          "model_id[A]": {
+            "coverage_available_intervals": 1.0,
+            "coverage_requested_draws": 1.0,
+            "covered": 20,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.06,
+            "wilson_interval_requested_draws": [
+              0.8388748419471808,
+              1.0
+            ]
+          },
+          "model_id[A]*interface_class[occupy]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.012,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "prompt_formulation[explicit]": {
+            "coverage_available_intervals": 1.0,
+            "coverage_requested_draws": 1.0,
+            "covered": 20,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.015,
+            "wilson_interval_requested_draws": [
+              0.8388748419471808,
+              1.0
+            ]
+          }
+        },
+        "intervals_available": 20,
+        "point_fits": 20,
+        "requested": 20,
+        "setting": "repeated"
+      },
+      {
+        "coefficient_diagnostics": {
+          "animal[heron]": {
+            "coverage_available_intervals": 0.85,
+            "coverage_requested_draws": 0.85,
+            "covered": 17,
+            "provisional_diagnostic_criteria_passed": false,
+            "truth": -0.03,
+            "wilson_interval_requested_draws": [
+              0.6395811352592431,
+              0.9476312541037835
+            ]
+          },
+          "evaluator_group[group0]": {
+            "coverage_available_intervals": 0.85,
+            "coverage_requested_draws": 0.85,
+            "covered": 17,
+            "provisional_diagnostic_criteria_passed": false,
+            "truth": -0.01,
+            "wilson_interval_requested_draws": [
+              0.6395811352592431,
+              0.9476312541037835
+            ]
+          },
+          "intercept": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.5,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "interface_class[occupy]": {
+            "coverage_available_intervals": 1.0,
+            "coverage_requested_draws": 1.0,
+            "covered": 20,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.04,
+            "wilson_interval_requested_draws": [
+              0.8388748419471808,
+              1.0
+            ]
+          },
+          "mobile_object@occupy[canoe]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.01,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "mobile_object@ride[bicycle]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.02,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "model_id[A]": {
+            "coverage_available_intervals": 1.0,
+            "coverage_requested_draws": 1.0,
+            "covered": 20,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.06,
+            "wilson_interval_requested_draws": [
+              0.8388748419471808,
+              1.0
+            ]
+          },
+          "model_id[A]*interface_class[occupy]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.012,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "model_id[A]*target_interaction": {
+            "coverage_available_intervals": 1.0,
+            "coverage_requested_draws": 1.0,
+            "covered": 20,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.02,
+            "wilson_interval_requested_draws": [
+              0.8388748419471808,
+              1.0
+            ]
+          },
+          "prompt_formulation[explicit]": {
+            "coverage_available_intervals": 0.85,
+            "coverage_requested_draws": 0.85,
+            "covered": 17,
+            "provisional_diagnostic_criteria_passed": false,
+            "truth": -0.015,
+            "wilson_interval_requested_draws": [
+              0.6395811352592431,
+              0.9476312541037835
+            ]
+          },
+          "target_interaction": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.04,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          }
+        },
+        "intervals_available": 20,
+        "point_fits": 20,
+        "requested": 20,
+        "setting": "target"
+      },
+      {
+        "coefficient_diagnostics": {
+          "animal[heron]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.03,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "evaluator_group[group0]": {
+            "coverage_available_intervals": 0.85,
+            "coverage_requested_draws": 0.85,
+            "covered": 17,
+            "provisional_diagnostic_criteria_passed": false,
+            "truth": -0.01,
+            "wilson_interval_requested_draws": [
+              0.6395811352592431,
+              0.9476312541037835
+            ]
+          },
+          "intercept": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.5,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "interface_class[occupy]": {
+            "coverage_available_intervals": 0.85,
+            "coverage_requested_draws": 0.85,
+            "covered": 17,
+            "provisional_diagnostic_criteria_passed": false,
+            "truth": -0.04,
+            "wilson_interval_requested_draws": [
+              0.6395811352592431,
+              0.9476312541037835
+            ]
+          },
+          "mobile_object@occupy[canoe]": {
+            "coverage_available_intervals": 0.85,
+            "coverage_requested_draws": 0.85,
+            "covered": 17,
+            "provisional_diagnostic_criteria_passed": false,
+            "truth": -0.01,
+            "wilson_interval_requested_draws": [
+              0.6395811352592431,
+              0.9476312541037835
+            ]
+          },
+          "mobile_object@ride[bicycle]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.02,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "model_id[A]": {
+            "coverage_available_intervals": 0.9,
+            "coverage_requested_draws": 0.9,
+            "covered": 18,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.06,
+            "wilson_interval_requested_draws": [
+              0.6989663547715128,
+              0.9721335187862319
+            ]
+          },
+          "model_id[A]*interface_class[occupy]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.012,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "prompt_formulation[explicit]": {
+            "coverage_available_intervals": 1.0,
+            "coverage_requested_draws": 1.0,
+            "covered": 20,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.015,
+            "wilson_interval_requested_draws": [
+              0.8388748419471808,
+              1.0
+            ]
+          }
+        },
+        "intervals_available": 20,
+        "point_fits": 20,
+        "requested": 20,
+        "setting": "zero-evaluator-variance"
+      },
+      {
+        "coefficient_diagnostics": {
+          "animal[heron]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.03,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "evaluator_group[group0]": {
+            "coverage_available_intervals": 0.85,
+            "coverage_requested_draws": 0.85,
+            "covered": 17,
+            "provisional_diagnostic_criteria_passed": false,
+            "truth": -0.01,
+            "wilson_interval_requested_draws": [
+              0.6395811352592431,
+              0.9476312541037835
+            ]
+          },
+          "intercept": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.5,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "interface_class[occupy]": {
+            "coverage_available_intervals": 1.0,
+            "coverage_requested_draws": 1.0,
+            "covered": 20,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.04,
+            "wilson_interval_requested_draws": [
+              0.8388748419471808,
+              1.0
+            ]
+          },
+          "mobile_object@occupy[canoe]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.01,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "mobile_object@ride[bicycle]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.02,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "model_id[A]": {
+            "coverage_available_intervals": 1.0,
+            "coverage_requested_draws": 1.0,
+            "covered": 20,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.06,
+            "wilson_interval_requested_draws": [
+              0.8388748419471808,
+              1.0
+            ]
+          },
+          "model_id[A]*interface_class[occupy]": {
+            "coverage_available_intervals": 0.85,
+            "coverage_requested_draws": 0.85,
+            "covered": 17,
+            "provisional_diagnostic_criteria_passed": false,
+            "truth": -0.012,
+            "wilson_interval_requested_draws": [
+              0.6395811352592431,
+              0.9476312541037835
+            ]
+          },
+          "prompt_formulation[explicit]": {
+            "coverage_available_intervals": 0.9,
+            "coverage_requested_draws": 0.9,
+            "covered": 18,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.015,
+            "wilson_interval_requested_draws": [
+              0.6989663547715128,
+              0.9721335187862319
+            ]
+          }
+        },
+        "intervals_available": 20,
+        "point_fits": 20,
+        "requested": 20,
+        "setting": "heavy-tailed-residual"
+      },
+      {
+        "coefficient_diagnostics": {
+          "animal[heron]": {
+            "coverage_available_intervals": 0.85,
+            "coverage_requested_draws": 0.85,
+            "covered": 17,
+            "provisional_diagnostic_criteria_passed": false,
+            "truth": -0.03,
+            "wilson_interval_requested_draws": [
+              0.6395811352592431,
+              0.9476312541037835
+            ]
+          },
+          "evaluator_group[group0]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.01,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "intercept": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.5,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "interface_class[occupy]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.04,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "mobile_object@occupy[canoe]": {
+            "coverage_available_intervals": 0.9,
+            "coverage_requested_draws": 0.9,
+            "covered": 18,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.01,
+            "wilson_interval_requested_draws": [
+              0.6989663547715128,
+              0.9721335187862319
+            ]
+          },
+          "mobile_object@ride[bicycle]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": 0.02,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "model_id[A]": {
+            "coverage_available_intervals": 0.85,
+            "coverage_requested_draws": 0.85,
+            "covered": 17,
+            "provisional_diagnostic_criteria_passed": false,
+            "truth": 0.06,
+            "wilson_interval_requested_draws": [
+              0.6395811352592431,
+              0.9476312541037835
+            ]
+          },
+          "model_id[A]*interface_class[occupy]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.012,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          },
+          "prompt_formulation[explicit]": {
+            "coverage_available_intervals": 0.95,
+            "coverage_requested_draws": 0.95,
+            "covered": 19,
+            "provisional_diagnostic_criteria_passed": true,
+            "truth": -0.015,
+            "wilson_interval_requested_draws": [
+              0.763868806553258,
+              0.9911185511992047
+            ]
+          }
+        },
+        "intervals_available": 20,
+        "point_fits": 20,
+        "requested": 20,
+        "setting": "heteroskedastic-residual"
+      }
+    ],
+    "status": "simulations-completed"
+  },
+  "test_source_hashes": {
+    "tests/unit/test_crossed_qualification_reporting.py": "dae71c0e0a3038cb48065327d7ebf51494f14c45d1e8f2f6fea6b16d4f1aca08",
+    "tests/unit/test_crossed_reml.py": "0824a6304f8e8dd19ee4054c5c6ae17e375b32239002669928043c96fbc87842",
+    "tests/unit/test_crossed_scalable.py": "f5935db9fa747e746e76281a58d4676dc562c5161c930f3a2561d6befef4f503"
+  }
+}

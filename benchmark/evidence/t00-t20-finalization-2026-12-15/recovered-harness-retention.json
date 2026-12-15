@@ -1,0 +1,141 @@
+{
+  "schema_version": "pelicanbench.recovered-harness-retention.v1",
+  "date": "2026-12-15",
+  "kind": "exact_partial_harness_attempt_retention",
+  "full_harness_pass_claimed": false,
+  "shared_input_manifest": {
+    "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/recovered-harness-inputs.json",
+    "bytes": 204141,
+    "sha256": "sha256:1f63dcf12630003e7b23632193aed55dbd3ade9e2de0fa9aa3da0ef10784c7e1"
+  },
+  "original_manifest_copies": [
+    {
+      "original_path": "/tmp/pelican-full-harness-final-0312/inputs-before.json",
+      "retained_path": "benchmark/evidence/t00-t20-finalization-2026-12-15/recovered-harness-inputs.json",
+      "bytes_identical": true,
+      "sha256": "sha256:1f63dcf12630003e7b23632193aed55dbd3ade9e2de0fa9aa3da0ef10784c7e1"
+    },
+    {
+      "original_path": "/tmp/pelican-full-harness-final-0312/inputs-after.json",
+      "retained_path": "benchmark/evidence/t00-t20-finalization-2026-12-15/recovered-harness-inputs.json",
+      "bytes_identical": true,
+      "sha256": "sha256:1f63dcf12630003e7b23632193aed55dbd3ade9e2de0fa9aa3da0ef10784c7e1"
+    },
+    {
+      "original_path": "/tmp/pelican-full-harness-final2-0312/inputs-before.json",
+      "retained_path": "benchmark/evidence/t00-t20-finalization-2026-12-15/recovered-harness-inputs.json",
+      "bytes_identical": true,
+      "sha256": "sha256:1f63dcf12630003e7b23632193aed55dbd3ade9e2de0fa9aa3da0ef10784c7e1"
+    },
+    {
+      "original_path": "/tmp/pelican-full-harness-final2-0312/inputs-after.json",
+      "retained_path": "benchmark/evidence/t00-t20-finalization-2026-12-15/recovered-harness-inputs.json",
+      "bytes_identical": true,
+      "sha256": "sha256:1f63dcf12630003e7b23632193aed55dbd3ade9e2de0fa9aa3da0ef10784c7e1"
+    }
+  ],
+  "deduplication": "The four before/after manifests from both attempts are byte-identical. One exact copy is retained; all original paths and bindings are recorded.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "outcome": "partial_failure",
+      "full_harness_passed": false,
+      "exit_code": 1,
+      "original_receipt": {
+        "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/recovered-harness-attempt1-receipt.json",
+        "bytes": 553,
+        "sha256": "sha256:fd5dd33d4bf417e3217214a4e069f4d5ca7c8a0c030f1a0af29d1f48a761c585"
+      },
+      "exact_text_log": {
+        "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/recovered-harness-attempt1.log",
+        "bytes": 16649,
+        "sha256": "sha256:b40f48511efea6c58e18c58563844aae03ed2569703981e493778f7dabb7fbec"
+      },
+      "shared_input_manifest": "benchmark/evidence/t00-t20-finalization-2026-12-15/recovered-harness-inputs.json",
+      "input_files_unchanged_during_attempt": true,
+      "input_count": 1506,
+      "duration_seconds": 70.632,
+      "pytest": {
+        "passed": 2349,
+        "skipped": 8,
+        "subtests_passed": 58,
+        "combined_coverage_percent": 92.39,
+        "exact_summary": "2349 passed, 8 skipped, 58 subtests passed in 67.34s (0:01:07)"
+      },
+      "entered_stage_headers": [
+        "Syntax",
+        "Unit, malicious, integration, and contract tests",
+        "Repository contracts and release assurance"
+      ],
+      "stop_boundary": "The harness stopped in repository/release checks on the recovered Conductor submodule origin; later stages were not executed in this attempt."
+    },
+    {
+      "attempt": 2,
+      "outcome": "partial_failure",
+      "full_harness_passed": false,
+      "exit_code": 1,
+      "original_receipt": {
+        "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/recovered-harness-attempt2-receipt.json",
+        "bytes": 554,
+        "sha256": "sha256:de45d14a79cd5473bffe93db648b25e8e9fae25bc48addc8cd6a770fe8e35c34"
+      },
+      "exact_text_log": {
+        "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/recovered-harness-attempt2.log",
+        "bytes": 43675,
+        "sha256": "sha256:3c15759b0df3715911ce7fa4954b6b67ecef529e3559b0ed071a69465bec40b3"
+      },
+      "shared_input_manifest": "benchmark/evidence/t00-t20-finalization-2026-12-15/recovered-harness-inputs.json",
+      "input_files_unchanged_during_attempt": true,
+      "input_count": 1506,
+      "duration_seconds": 167.511,
+      "pytest": {
+        "passed": 2349,
+        "skipped": 8,
+        "subtests_passed": 58,
+        "combined_coverage_percent": 92.39,
+        "exact_summary": "2349 passed, 8 skipped, 58 subtests passed in 63.43s (0:01:03)"
+      },
+      "entered_stage_headers": [
+        "Syntax",
+        "Unit, malicious, integration, and contract tests",
+        "Repository contracts and release assurance",
+        "First-party ecosystem and model qualification audit",
+        "GitHub work graph dry run",
+        "Prospective candidate, empirical bridge, and canary commitments",
+        "Deterministic model and judge qualification plans",
+        "Deterministic staged prospective execution plan",
+        "Normative scorer metamorphic challenge",
+        "Bounded deterministic SVG mutation fuzzing",
+        "Coverage-guided SVG mutation fuzzing",
+        "Cross-renderer bridge",
+        "Deterministic fixture replay",
+        "Deterministic SBOM",
+        "Deterministic publication hand-off",
+        "repository-standards verification receipt",
+        "Dependency-free quality, prose, toolchain, mutation, and taxonomy gates",
+        "Ruff"
+      ],
+      "stop_boundary": "The harness completed the logged contracts/build/publication/mutation/taxonomy stages and Ruff lint, then stopped on Ruff formatting for tests/test_cycling_svg_animation.py. Later stages were not executed in this attempt."
+    }
+  ],
+  "verification": {
+    "original_receipt_bytes_preserved": true,
+    "original_log_bytes_preserved": true,
+    "receipt_log_digests_match": true,
+    "all_four_manifest_bytes_and_receipt_digests_match": true,
+    "manifest_entry_count_verified": 1506,
+    "all_new_file_digest_serializations_prefixed": true
+  },
+  "subsequent_actions_reported_by_integrator": [
+    "The recovered submodule origin was corrected locally after attempt 1.",
+    "The single Ruff formatting finding was corrected after attempt 2.",
+    "A verified T07 implementation gap in invitation/session recovery and managed backup/export erasure is being addressed before another final-source run."
+  ],
+  "boundaries": [
+    "These two completed attempts both returned exit code 1 and are not full-harness passes.",
+    "Pytest success and preceding gate results apply to the retained 1506-input manifest, not to subsequent T07 or formatting edits.",
+    "Optional runtime skips remain explicit; they do not establish optional-engine qualification.",
+    "The pre-outage exit-137 attempt is a separate historical event and is not overwritten by these recovered attempts.",
+    "Final source receiving and the archival proposal refresh remain pending. No completion state, acceptance criterion or transfer is changed by retaining this evidence."
+  ]
+}

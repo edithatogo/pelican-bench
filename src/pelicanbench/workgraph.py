@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any, cast
 
@@ -154,6 +155,17 @@ def _work_package_body(
 
 
 def _scope_body(metadata: dict[str, Any]) -> str:
+    transfer_record = metadata.get(
+        "acceptance_transfer_record", "conductor/acceptance-transfers.json"
+    )
+    if (
+        not isinstance(transfer_record, str)
+        or re.fullmatch(r"conductor/acceptance-transfers[-a-z0-9]*\.json", transfer_record) is None
+    ):
+        raise ValueError(
+            "acceptance_transfer_record must match conductor/acceptance-transfers[-a-z0-9]*.json"
+        )
+    transfer_link = f"[`{Path(transfer_record).name}`](../blob/main/{transfer_record})"
     successor = metadata.get("acceptance_successor")
     if isinstance(successor, dict):
         return (
@@ -164,7 +176,7 @@ def _scope_body(metadata: dict[str, Any]) -> str:
             f"[{successor['track_id']}](../blob/main/{successor['path']}/plan.md). "
             "No evidence level or release-blocker criterion is promoted by closure. "
             "The full original sources and issue identities are preserved in "
-            "[`acceptance-transfers.json`](../blob/main/conductor/acceptance-transfers.json). "
+            f"{transfer_link}. "
             "Receipt on main requires the complete harness and protected receiving checks.\n"
         )
     predecessor = metadata.get("engineering_predecessor")
@@ -178,7 +190,7 @@ def _scope_body(metadata: dict[str, Any]) -> str:
             "operational, scientific and production acceptance remains open, including P3. "
             "The exact original sources and conditional requirements are retained in "
             "this track and bound by "
-            "[`acceptance-transfers.json`](../blob/main/conductor/acceptance-transfers.json).\n"
+            f"{transfer_link}.\n"
         )
     return ""
 

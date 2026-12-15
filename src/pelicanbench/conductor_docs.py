@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from .workgraph import track_metadata_paths
+from .workgraph import build_issue_manifest, track_metadata_paths
 
 PHASES = ("P0", "P1", "P2", "P3")
 PHASE_NAMES = {
@@ -116,6 +116,12 @@ def render_status(project: str | Path) -> str:
     root = Path(project)
     tracks = _tracks(root)
     blockers = _blockers(root)
+    issue_manifest = build_issue_manifest(root, preserve_numbers=False)
+    work_package_count = sum(
+        len(phase["work_packages"])
+        for track in issue_manifest["tracks"]
+        for phase in track["phases"]
+    )
     phase_counts: Counter[str] = Counter()
     evidence_counts: Counter[str] = Counter()
     for _, item in tracks:
@@ -160,8 +166,8 @@ def render_status(project: str | Path) -> str:
             + ".",
             "- Planned GitHub work items: "
             f"{len(tracks)} parent tracks + {len(tracks) * len(PHASES)} phase issues + "
-            f"{len(blockers)} release blockers = "
-            f"{len(tracks) * (len(PHASES) + 1) + len(blockers)}.",
+            f"{work_package_count} work-package issues + {len(blockers)} release blockers = "
+            f"{len(tracks) * (len(PHASES) + 1) + work_package_count + len(blockers)}.",
             "",
             "## Release blockers",
             "",

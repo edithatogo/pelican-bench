@@ -83,6 +83,11 @@ def build_release_manifest(
         tag_commit = _git(project, "rev-list", "-n", "1", tag)
         tag_points_at_head = tag_commit == commit if tag_commit is not None else False
     phase_count = sum(len(item.get("phases", [])) for item in issue_manifest.get("tracks", []))
+    work_package_count = sum(
+        len(phase.get("work_packages", []))
+        for track in issue_manifest.get("tracks", [])
+        for phase in track.get("phases", [])
+    )
     return {
         "schema_version": "1.0.0",
         "generated_at": utc_now_iso(),
@@ -113,10 +118,12 @@ def build_release_manifest(
         "work_graph": {
             "track_count": len(issue_manifest.get("tracks", [])),
             "phase_count": phase_count,
+            "work_package_count": work_package_count,
             "release_blocker_count": len(issue_manifest.get("release_blockers", [])),
             "work_item_count": (
                 len(issue_manifest.get("tracks", []))
                 + phase_count
+                + work_package_count
                 + len(issue_manifest.get("release_blockers", []))
             ),
         },

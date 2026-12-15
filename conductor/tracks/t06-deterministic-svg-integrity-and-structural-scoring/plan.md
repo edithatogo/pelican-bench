@@ -48,6 +48,6 @@
 ## Separate namespace proposal — 15 December 2026
 
 - [x] Implement and independently review a bounded namespace-only diagnostic with 17 focused negative and positive tests. Apply it to all six retained complete c800 canary SVGs: two namespace matches and four mismatches, including the two source-accepted renderer failures.
-- [ ] Review a compatibility bridge and contamination record before any normative adoption. Namespace identity cannot grant safety, semantic validity or judge eligibility; no frozen source or result is changed.
+- [~] Review a compatibility bridge and contamination record before any normative adoption. The bounded retrospective comparison and contamination record are implemented in `docs/svg-namespace-candidate.md` and `benchmark/evidence/all-tracks-2026-12-15/t06/namespace-compatibility-final.json`; independent engineering review and all 32 focused tests pass; the integrated full harness passed with 2,268 tests and 92.38% combined coverage (`benchmark/evidence/all-tracks-2026-12-15/validation/attempt2-full-harness-receipt.json`). Prospective compatibility acceptance and human promotion remain separate. Namespace identity cannot grant safety, semantic validity or judge eligibility; no frozen source or result is changed.
 
 Evidence: `docs/svg-namespace-candidate.md` and `benchmark/evidence/track-completion-2026-12-15/t06-namespace-candidate-c8003b8.json`.

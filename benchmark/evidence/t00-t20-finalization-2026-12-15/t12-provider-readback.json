@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "edithatogo/pelican-bench",
+  "evidence_level": "E2",
+  "receiving_main": "d7f128830a7f5c89248ce22fcb6e300b773ed187",
+  "inspected_pr_head": "f646322ffa5336028079e8836720f1e0cc5caaf0",
+  "source_comments": [
+    {
+      "issue": 83,
+      "url": "https://github.com/edithatogo/pelican-bench/issues/83#issuecomment-7735739497"
+    },
+    {
+      "issue": 84,
+      "url": "https://github.com/edithatogo/pelican-bench/issues/84#issuecomment-7735748782"
+    }
+  ],
+  "work_packages": [
+    {
+      "id": "T12-P2-W02",
+      "criterion_supported": true,
+      "quality": {
+        "run_id": 49539789113,
+        "job_id": 152525603786,
+        "conclusion": "success",
+        "checks": [
+          "locked installation",
+          "Ruff lint",
+          "Ruff formatting",
+          "ty",
+          "basedpyright",
+          "nightly Rust",
+          "free-threaded Python"
+        ],
+        "free_threaded_passed": 764,
+        "free_threaded_skipped": 2,
+        "static_audit_errors": 0,
+        "static_audit_advisory_warnings": 71
+      },
+      "prose": {
+        "run_id": 49539789113,
+        "job_id": 152525604315,
+        "conclusion": "success",
+        "files": 229,
+        "errors": 0,
+        "warnings": 0,
+        "suggestions": 0
+      },
+      "harness": {
+        "run_id": 49539789224,
+        "job_id": 152525603746,
+        "result": "HARNESS_OK",
+        "passed": 2097,
+        "optional_lane_skipped": 11,
+        "subtests_passed": 58,
+        "combined_coverage_percent": 92.32
+      },
+      "verification": "Actual primary-provider job status and full job logs read; metrics agree with the source comment."
+    },
+    {
+      "id": "T12-P2-W03",
+      "criterion_supported": true,
+      "codecov": {
+        "status_id": 61635823649,
+        "context": "codecov/patch",
+        "state": "success",
+        "description": "92.66% of diff hit (target 90.00%)",
+        "target_url": "https://app.codecov.io/gh/edithatogo/pelican-bench/commit/d7f128830a7f5c89248ce22fcb6e300b773ed187",
+        "updated_at": "2026-12-15T12:32:11Z"
+      },
+      "renovate": {
+        "run_id": 49535918498,
+        "job_id": 152512040440,
+        "source_commit": "973d9bbc17c041cf3fe2cd92c8814cc52e38a851",
+        "conclusion": "success",
+        "version": "44.166.0",
+        "strict_consumer_validation": "success",
+        "interpretation": "Actual successful run on 973d9bbc; three relevant source files are byte-identical at receiving main and inspected PR head. No claim of a rerun on later commits."
+      },
+      "unchanged_inputs": [
+        {
+          "path": "renovate.json",
+          "sha256": "dcf5d13c30ae4ec7f90cc9cd86c3e0f8765c5ffc1c49753dbd6c6d8274a9d243"
+        },
+        {
+          "path": ".github/workflows/renovate.yml",
+          "sha256": "51314728a63b7085da3eabd4e360f1a9a967dc6430f51d22e439233a99151180"
+        },
+        {
+          "path": "pyproject.toml",
+          "sha256": "65341d5ed17f2bd9f3c165463fe22ba1f9c3a4f594ef2205691b90e794ff97c3"
+        }
+      ],
+      "dashboard": {
+        "issue": 178,
+        "state": "open",
+        "updated_at": "2026-12-15T12:24:06Z",
+        "detected_managers": [
+          "dockerfile",
+          "git-submodules",
+          "github-actions",
+          "npm",
+          "pep621"
+        ],
+        "disposition": "Remain open and bot-managed; pending approval and queued updates remain separate."
+      }
+    }
+  ],
+  "boundaries": [
+    "This readback supports the two stated engineering work-package criteria at E2.",
+    "The final reviewed continuation still requires its own successful applicable checks.",
+    "T12 phase states, Entire supported-agent session provenance, release attestations and independent published-release verification remain unchanged.",
+    "No dependency hold, scientific gate, release or archival acceptance is approved by this receipt."
+  ]
+}

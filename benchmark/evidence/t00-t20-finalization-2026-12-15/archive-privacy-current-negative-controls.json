@@ -1,0 +1,136 @@
+{
+  "gitleaks_sha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+  "observations": [
+    {
+      "case": "data_body_identifier",
+      "coverage_complete": true,
+      "expected_status": "blocking_findings",
+      "files_scanned": 2,
+      "observed_status": "blocking_findings",
+      "original_archive_unchanged": true,
+      "paths_redacted": true,
+      "scanners": {
+        "privacy": {
+          "advisory_findings": 0,
+          "blocking_findings": 1,
+          "exit_code": 1,
+          "files_scanned": 2,
+          "files_selected": 2,
+          "report_sha256": "662da857e9d1bab7b8902de31709e8d9bc3d06872c6c1472da9d90f4558368ee",
+          "reviewed_nonidentifier_count": 0
+        },
+        "secrets": {
+          "detected_finding_count": 0,
+          "exit_code": 0,
+          "finding_count": 0,
+          "report_sha256": "43784e9af772eb04a6f7614447a9acbeea9e29c11c23aeb7e163d12eae8b32b7",
+          "reviewed_nonsecret_count": 0
+        }
+      },
+      "synthetic_contact_in_receipt": false,
+      "synthetic_secret_in_receipt": false
+    },
+    {
+      "case": "data_filename_identifier",
+      "coverage_complete": true,
+      "expected_status": "blocking_findings",
+      "files_scanned": 2,
+      "observed_status": "blocking_findings",
+      "original_archive_unchanged": true,
+      "paths_redacted": true,
+      "scanners": {
+        "privacy": {
+          "advisory_findings": 0,
+          "blocking_findings": 1,
+          "exit_code": 1,
+          "files_scanned": 2,
+          "files_selected": 2,
+          "report_sha256": "ac8e2ed927ce643510a6fa5162154b009c85f006612f38e6b11362741598e488",
+          "reviewed_nonidentifier_count": 0
+        },
+        "secrets": {
+          "detected_finding_count": 0,
+          "exit_code": 0,
+          "finding_count": 0,
+          "report_sha256": "43784e9af772eb04a6f7614447a9acbeea9e29c11c23aeb7e163d12eae8b32b7",
+          "reviewed_nonsecret_count": 0
+        }
+      },
+      "synthetic_contact_in_receipt": false,
+      "synthetic_secret_in_receipt": false
+    },
+    {
+      "case": "nonsensitive_contact_identifier",
+      "coverage_complete": true,
+      "expected_status": "scanned",
+      "files_scanned": 2,
+      "observed_status": "scanned",
+      "original_archive_unchanged": true,
+      "paths_redacted": false,
+      "scanners": {
+        "privacy": {
+          "advisory_findings": 1,
+          "blocking_findings": 0,
+          "exit_code": 0,
+          "files_scanned": 2,
+          "files_selected": 2,
+          "report_sha256": "76b5a55dae373361ba1545eb34cfaa71f8d3bafb97a05eab68e6db4d8401291a",
+          "reviewed_nonidentifier_count": 0
+        },
+        "secrets": {
+          "detected_finding_count": 0,
+          "exit_code": 0,
+          "finding_count": 0,
+          "report_sha256": "43784e9af772eb04a6f7614447a9acbeea9e29c11c23aeb7e163d12eae8b32b7",
+          "reviewed_nonsecret_count": 0
+        }
+      },
+      "synthetic_contact_in_receipt": false,
+      "synthetic_secret_in_receipt": false
+    },
+    {
+      "case": "synthetic_secret_canary",
+      "coverage_complete": true,
+      "expected_status": "blocking_findings",
+      "files_scanned": 2,
+      "observed_status": "blocking_findings",
+      "original_archive_unchanged": true,
+      "paths_redacted": true,
+      "scanners": {
+        "privacy": {
+          "advisory_findings": 0,
+          "blocking_findings": 0,
+          "exit_code": 0,
+          "files_scanned": 2,
+          "files_selected": 2,
+          "report_sha256": "e58c4f5fd37d6cab066473c52a5cd14f6d953051ed8f7ada876aca2686eb0187",
+          "reviewed_nonidentifier_count": 0
+        },
+        "secrets": {
+          "detected_finding_count": 1,
+          "exit_code": 1,
+          "finding_count": 1,
+          "report_sha256": "a98df1c2999e75cb554962cf4f0e10731266c911567b15d204ceae2fb570d65f",
+          "reviewed_nonsecret_count": 0
+        }
+      },
+      "synthetic_contact_in_receipt": false,
+      "synthetic_secret_in_receipt": false
+    }
+  ],
+  "passed": true,
+  "provider_revision": "8310d1007d5da7fdf8d5e66555d8c015e46bc3a7",
+  "provider_sha256": {
+    "privacy/gitleaks.toml": "5af3992cf320cebbc933af0680ca9fee2053967c909d11c41b3e77f3c358e330",
+    "privacy/reviewed-findings.json": "2959afcca10c03b3842a7ea6f87707cd4b8409ef56a54bbaff395a3ae7c1e673",
+    "privacy/reviewed-privacy-findings.json": "5322822bce11a72987369ffecfda9c4dfcb8c08293cfdb78d6e209a3fcc0551c",
+    "scripts/privacy_scan.py": "de38d36f1af8cccc31d2c105f2d6fef30c36c16dda24a246115db66ac8f17fd9",
+    "scripts/secrets_scan.py": "sha256:a64465d41bb1337da4f1948b7a7e0d8c5a7a672d75bcfcbe0f6a19fc65c54924"
+  },
+  "review_date": "2026-12-15",
+  "runner_sha256": "2bb53d662ec2fde55ff0f33b01cffcd749f58608e2a48d4f019bac6d473bd065",
+  "runtime_python": "/tmp/pelican-privacy-runtime-0312/venv/bin/python",
+  "runtime_python_version": "Python 3.15.2",
+  "schema_version": "pelicanbench.archive-privacy-real-negative-controls.v2",
+  "scope": "Four synthetic changed-ZIP controls against the current reconstructed scanner and merged pinned provider"
+}

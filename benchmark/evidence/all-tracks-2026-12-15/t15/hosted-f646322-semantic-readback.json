@@ -1,0 +1,522 @@
+{
+  "application_qualified": true,
+  "artifact": {
+    "bytes": 3028692,
+    "crc_verified": true,
+    "created_at": "2026-12-15T12:47:35Z",
+    "expanded_bytes": 10981366,
+    "expires_at": "2027-03-15T12:43:36Z",
+    "id": 16881890284,
+    "name": "penpot-native-49542739984-1",
+    "provider_digest_matches_download": true,
+    "sha256": "770c6d49b4ad87b3cd2afa1e334dbded03292af02323c68ceadd546e5c9aecf7",
+    "zip_members": 289
+  },
+  "artifact_manifest_verification": {
+    "bytes_verified": 10495885,
+    "duplicate_entries": false,
+    "entries_verified": 267,
+    "mismatches": []
+  },
+  "browser": {
+    "executable_sha256": "eee6647fcd39aee31cbc3e343fc9bf36193baf72d7d984bd6cbf4d131711fcf9",
+    "playwright": "1.66.0",
+    "version": "160.0.8195.19"
+  },
+  "browser_errors": [],
+  "cleanup_succeeded": true,
+  "conclusion": "success",
+  "container_observation_count": 6,
+  "evidence_level": "E2",
+  "expected_tool_failures": 12,
+  "github_job_id": 152535947605,
+  "github_job_name": "qualify",
+  "github_run_attempt": 1,
+  "github_run_id": 49542739984,
+  "human_review_performed": false,
+  "independent_application_reproduction": false,
+  "interpretation": "The new hosted replay actually executed the final semantic guard at the published PR248 source. All four static reference contexts and all eight native before/after exports passed; a subsequent readback of the actual retained artifact reproduced every hosted semantic record exactly. This closes the pending hosted receiving check for this T15 native engineering contract.",
+  "job_log_observations": {
+    "all_job_steps_succeeded": true,
+    "artifact_upload_succeeded": true,
+    "boundary_contracts": {
+      "cancelled": 0,
+      "failed": 0,
+      "passed": 13,
+      "skipped": 0,
+      "tests": 13
+    },
+    "native_step_result": "Penpot native qualification: passed"
+  },
+  "kind": "hosted-native-penpot-semantic-qualification-readback",
+  "loopback_transport": {
+    "container_id": "14a5025644bbf4931de01dc74e38f0b1ccd0bc14ec78f38763cc7c7efba5ca18",
+    "effective_ports": {},
+    "image_id": "sha256:dc7f1820948386266d79115258c017b81d7bb92cab002c9579293a55def68d3c",
+    "listen_host": "127.0.0.1",
+    "listen_port": 9001,
+    "mode": "bounded-host-loopback-relay",
+    "network_id": "8a6b1b96d0ef4c3b4e82a7868f7297c10a2133c7e7a2382b06ed6f13ee72837f",
+    "network_internal": true,
+    "network_name": "pelicanbench-penpot-qualification_qualification",
+    "relay": {
+      "active_connections": 0,
+      "byte_limit_exceeded": false,
+      "connect_send_timeout_seconds": 3,
+      "connection_rejections": 0,
+      "idle_closes": 0,
+      "idle_seconds": 180,
+      "maximum_chunk_bytes": 65536,
+      "maximum_connections": 32,
+      "maximum_forward_bytes": 1073741824,
+      "peak_connections": 9,
+      "reserved_forward_bytes": 69440197,
+      "shutdown_succeeded": true,
+      "transport_errors": 0
+    },
+    "requested_ports": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "9001"
+        }
+      ]
+    },
+    "target_host": "172.18.0.7",
+    "target_port": 8080
+  },
+  "mcp_calls": 89,
+  "model_calls": 0,
+  "native_project_export": {
+    "contract_version": "0.2.0",
+    "download_cleanup_timeout_ms_per_operation": 5000,
+    "download_read_timeout_ms": 150000,
+    "download_start_timeout_ms": 150000,
+    "format": "binfile-v3",
+    "library_policy": "include-libraries",
+    "maximum_bytes": 16777216,
+    "method": "official-visible-file-download",
+    "plugin_File_export_qualified": false,
+    "temporary_download_policy": "delete after consumption; cancel and delete on failure",
+    "upstream_failure_run": "49532940765"
+  },
+  "observation_failures": [],
+  "pinned_services_observed": [
+    "penpot-backend",
+    "penpot-exporter",
+    "penpot-frontend",
+    "penpot-mcp",
+    "penpot-postgres",
+    "penpot-valkey"
+  ],
+  "production_qualified": false,
+  "pull_request": 248,
+  "readiness": {
+    "attempts": 11,
+    "maximum_seconds": 300,
+    "observations": [
+      {
+        "attempt": 1,
+        "elapsed_seconds": 0.0,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 2,
+        "elapsed_seconds": 2.003,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 3,
+        "elapsed_seconds": 4.006,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 4,
+        "elapsed_seconds": 6.012,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 5,
+        "elapsed_seconds": 8.015,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 6,
+        "elapsed_seconds": 10.018,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 7,
+        "elapsed_seconds": 12.022,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 8,
+        "elapsed_seconds": 14.023,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 9,
+        "elapsed_seconds": 16.026,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 10,
+        "elapsed_seconds": 18.027,
+        "error_type": "HTTPError",
+        "http_status": 502,
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 11,
+        "elapsed_seconds": 20.029,
+        "http_status": 200
+      }
+    ],
+    "proxy_environment_present": [],
+    "proxy_policy": "disabled",
+    "ready": true,
+    "redirect_policy": "reject",
+    "url": "http://127.0.0.1:9001/readyz"
+  },
+  "recorded_at": "2026-12-15T12:51:22.108217+00:00",
+  "recorded_by": "/root/remaining_t04_t05",
+  "remaining_scope": [
+    "This is bounded E2 trusted-reference engineering qualification, not empirical model/participant performance or semantic calibration.",
+    "Independent application reproduction, supplementary temporal qualification and sustained production acceptance remain separate.",
+    "The upstream Plugin File.export method remains unqualified; the declared official visible UI export contract produced these native archives.",
+    "No source, runtime pin, frozen protocol, rights decision or Conductor status was changed by this readback."
+  ],
+  "repository": "edithatogo/pelican-bench",
+  "retained_receipt_hashes": {
+    "native_receipt_sha256": "56602e62f9910de8398b3006ba42935d0369548bc3b392dd59b93d770eaafb52",
+    "native_replay_log_sha256": "bbb8f69025863a647cbacf4bb09abbeccc0f31c51ca70196ebaa74b8ea16de4d",
+    "runtime_receipt_sha256": "0fb9a79be37b5106789bb3127d4765600879ff6ab965cbf296e67eabd594fce7"
+  },
+  "run_completed_at": "2026-12-15T12:47:37Z",
+  "run_started_at": "2026-12-15T12:43:36Z",
+  "runtime_failures": [],
+  "scenarios": [
+    {
+      "artifact_prefix": "context-1",
+      "attempt_id": "native-beach-footpath",
+      "checks": [
+        "native-create",
+        "native-inspect",
+        "group",
+        "transform",
+        "undo-transform",
+        "undo-group",
+        "colour-edit-preservation",
+        "native-export-before-after",
+        "png-svg-export",
+        "undo-redo-colour",
+        "stale-reference-failure",
+        "undo-deletion",
+        "duplicate-refusal",
+        "closed-tab-failure",
+        "reconnect-save-reload"
+      ],
+      "file_id": "9c202210-3fab-811f-8009-19b33dd96723",
+      "native_shape_count": 18,
+      "passed": true,
+      "scenario_id": "beach-footpath",
+      "status": "passed"
+    },
+    {
+      "artifact_prefix": "context-2",
+      "attempt_id": "native-velodrome",
+      "checks": [
+        "native-create",
+        "native-inspect",
+        "group",
+        "transform",
+        "undo-transform",
+        "undo-group",
+        "colour-edit-preservation",
+        "native-export-before-after",
+        "png-svg-export",
+        "undo-redo-colour",
+        "stale-reference-failure",
+        "undo-deletion",
+        "duplicate-refusal",
+        "closed-tab-failure",
+        "reconnect-save-reload"
+      ],
+      "file_id": "9c202210-3fab-811f-8009-19b35d3a2801",
+      "native_shape_count": 18,
+      "passed": true,
+      "scenario_id": "velodrome",
+      "status": "passed"
+    },
+    {
+      "artifact_prefix": "context-3",
+      "attempt_id": "native-enduro-world-championships",
+      "checks": [
+        "native-create",
+        "native-inspect",
+        "group",
+        "transform",
+        "undo-transform",
+        "undo-group",
+        "colour-edit-preservation",
+        "native-export-before-after",
+        "png-svg-export",
+        "undo-redo-colour",
+        "stale-reference-failure",
+        "undo-deletion",
+        "duplicate-refusal",
+        "closed-tab-failure",
+        "reconnect-save-reload"
+      ],
+      "file_id": "9c202210-3fab-811f-8009-19b37893ec50",
+      "native_shape_count": 27,
+      "passed": true,
+      "scenario_id": "enduro-world-championships",
+      "status": "passed"
+    },
+    {
+      "artifact_prefix": "context-4",
+      "attempt_id": "native-belgian-cobbled-classic",
+      "checks": [
+        "native-create",
+        "native-inspect",
+        "group",
+        "transform",
+        "undo-transform",
+        "undo-group",
+        "colour-edit-preservation",
+        "native-export-before-after",
+        "png-svg-export",
+        "undo-redo-colour",
+        "stale-reference-failure",
+        "undo-deletion",
+        "duplicate-refusal",
+        "closed-tab-failure",
+        "reconnect-save-reload"
+      ],
+      "file_id": "9c202210-3fab-811f-8009-19b395d37c14",
+      "native_shape_count": 124,
+      "passed": true,
+      "scenario_id": "belgian-cobbled-classic",
+      "status": "passed"
+    }
+  ],
+  "schema_version": "0.1.0",
+  "scientific_acceptance": false,
+  "semantic_readback": {
+    "all_sixteen_inputs_unchanged": true,
+    "application_relaunched_for_readback": false,
+    "archives_verified": 8,
+    "command": "python -B adapters/penpot/qualification/run_native.py --verify-exports <temporary-sixteen-file-directory>",
+    "exit_code": 0,
+    "frame_only_colour_transitions_verified": 4,
+    "hosted_and_local_records_identical": true,
+    "method": "Read the downloaded Actions artifact in memory, verified outer integrity, and copied only eight known .penpot archives and eight corresponding API-state JSON files into a private temporary directory. Ran the exact reviewed --verify-exports implementation on those retained bytes, verified all sixteen inputs were unchanged, and removed the copies. No inner project archive member was extracted.",
+    "native_exports": [
+      {
+        "bytes": 81442,
+        "crc_verified": true,
+        "extracted": false,
+        "members": 26,
+        "path": "context-1-initial.penpot",
+        "semantic_verification": {
+          "board_id": "eb4b6a83-de15-804a-8009-19b33f44f37b",
+          "contract_version": "0.1.0",
+          "file_id": "9c202210-3fab-811f-8009-19b33dd96723",
+          "frame_id": "eb4b6a83-de15-804a-8009-19b33fa68b60",
+          "frame_only_colour_change": true,
+          "identity_geometry_paths_styles_and_hierarchy_verified": true,
+          "page_id": "9c202210-3fab-811f-8009-19b33dd96724",
+          "shape_count": 18,
+          "state_path": "context-1-initial.json",
+          "state_sha256": "9bcb9faff35b1c622997d39a87e887d05cadfbe7d4148fe2abb0fd38e64ab2d4"
+        },
+        "sha256": "e8634cafc14c5361ebd08ee06d79e84ffee7c1f771daf5d89d8c0250e004bfad"
+      },
+      {
+        "bytes": 18114,
+        "crc_verified": true,
+        "extracted": false,
+        "members": 23,
+        "path": "context-1-final.penpot",
+        "semantic_verification": {
+          "board_id": "eb4b6a83-de15-804a-8009-19b33f44f37b",
+          "contract_version": "0.1.0",
+          "file_id": "9c202210-3fab-811f-8009-19b33dd96723",
+          "frame_id": "eb4b6a83-de15-804a-8009-19b33fa68b60",
+          "frame_only_colour_change": true,
+          "identity_geometry_paths_styles_and_hierarchy_verified": true,
+          "page_id": "9c202210-3fab-811f-8009-19b33dd96724",
+          "shape_count": 18,
+          "state_path": "context-1-final.json",
+          "state_sha256": "cfa457713f0066974d02028598cabe68656b97a76ff4712d3bf13ff5df45092e"
+        },
+        "sha256": "501f33dfdc73470235df4dd345fdb428e6c68cf90ef2fa22f13a393795530bb9"
+      },
+      {
+        "bytes": 121880,
+        "crc_verified": true,
+        "extracted": false,
+        "members": 26,
+        "path": "context-2-initial.penpot",
+        "semantic_verification": {
+          "board_id": "988949a1-9aba-80c6-8009-19b35d79aa8d",
+          "contract_version": "0.1.0",
+          "file_id": "9c202210-3fab-811f-8009-19b35d3a2801",
+          "frame_id": "988949a1-9aba-80c6-8009-19b35dbcd270",
+          "frame_only_colour_change": true,
+          "identity_geometry_paths_styles_and_hierarchy_verified": true,
+          "page_id": "9c202210-3fab-811f-8009-19b35d3a2802",
+          "shape_count": 18,
+          "state_path": "context-2-initial.json",
+          "state_sha256": "bb18543692aa4233cb34d60716a484d672ef9599219bb45e3de99e39e3462f00"
+        },
+        "sha256": "2936c88d4342b3c4fa47fba568f66dd237b17146ba1922a2bf2647571f86ef0a"
+      },
+      {
+        "bytes": 17998,
+        "crc_verified": true,
+        "extracted": false,
+        "members": 23,
+        "path": "context-2-final.penpot",
+        "semantic_verification": {
+          "board_id": "988949a1-9aba-80c6-8009-19b35d79aa8d",
+          "contract_version": "0.1.0",
+          "file_id": "9c202210-3fab-811f-8009-19b35d3a2801",
+          "frame_id": "988949a1-9aba-80c6-8009-19b35dbcd270",
+          "frame_only_colour_change": true,
+          "identity_geometry_paths_styles_and_hierarchy_verified": true,
+          "page_id": "9c202210-3fab-811f-8009-19b35d3a2802",
+          "shape_count": 18,
+          "state_path": "context-2-final.json",
+          "state_sha256": "c61e5a1728e012c8e769c3c630a612ee2450dfdfffee1c7d16ac5075e1d48cdb"
+        },
+        "sha256": "7ead65928e82253ade3089566d7aa900430f8b836f9205beb25da834936159c4"
+      },
+      {
+        "bytes": 112510,
+        "crc_verified": true,
+        "extracted": false,
+        "members": 35,
+        "path": "context-3-initial.penpot",
+        "semantic_verification": {
+          "board_id": "9f1ceb6a-0bd3-80ad-8009-19b378d72756",
+          "contract_version": "0.1.0",
+          "file_id": "9c202210-3fab-811f-8009-19b37893ec50",
+          "frame_id": "9f1ceb6a-0bd3-80ad-8009-19b3792a58d7",
+          "frame_only_colour_change": true,
+          "identity_geometry_paths_styles_and_hierarchy_verified": true,
+          "page_id": "9c202210-3fab-811f-8009-19b37893ec51",
+          "shape_count": 27,
+          "state_path": "context-3-initial.json",
+          "state_sha256": "21e76471f1e61d80921af7aa761b285c1915fd5cafca4031389667b51cf04a67"
+        },
+        "sha256": "e1cfb9f8935912b43d967823a969735bfd7716105fd48ce8e8d7ae04fe2c40c7"
+      },
+      {
+        "bytes": 25409,
+        "crc_verified": true,
+        "extracted": false,
+        "members": 32,
+        "path": "context-3-final.penpot",
+        "semantic_verification": {
+          "board_id": "9f1ceb6a-0bd3-80ad-8009-19b378d72756",
+          "contract_version": "0.1.0",
+          "file_id": "9c202210-3fab-811f-8009-19b37893ec50",
+          "frame_id": "9f1ceb6a-0bd3-80ad-8009-19b3792a58d7",
+          "frame_only_colour_change": true,
+          "identity_geometry_paths_styles_and_hierarchy_verified": true,
+          "page_id": "9c202210-3fab-811f-8009-19b37893ec51",
+          "shape_count": 27,
+          "state_path": "context-3-final.json",
+          "state_sha256": "ca1c9499cb1ae8343f1e70cb2418d3f073bde92d5ab49731853083bae21fa5db"
+        },
+        "sha256": "ceee2c4a817bbbd3c2c4d77658340678cfe4fc0da80821ee92fcae441643a63c"
+      },
+      {
+        "bytes": 161090,
+        "crc_verified": true,
+        "extracted": false,
+        "members": 132,
+        "path": "context-4-initial.penpot",
+        "semantic_verification": {
+          "board_id": "2d0f62da-4b1f-8023-8009-19b3960c9270",
+          "contract_version": "0.1.0",
+          "file_id": "9c202210-3fab-811f-8009-19b395d37c14",
+          "frame_id": "2d0f62da-4b1f-8023-8009-19b3975222b7",
+          "frame_only_colour_change": true,
+          "identity_geometry_paths_styles_and_hierarchy_verified": true,
+          "page_id": "9c202210-3fab-811f-8009-19b395d37c15",
+          "shape_count": 124,
+          "state_path": "context-4-initial.json",
+          "state_sha256": "48d79b3a49d8293bf786bdd3a7efdfffdc0669c645e70e2aedae06706361fec7"
+        },
+        "sha256": "0df8b85b5a32bb532d5048bb616be23eb9136426c313ac02b649f040d3077e5e"
+      },
+      {
+        "bytes": 100271,
+        "crc_verified": true,
+        "extracted": false,
+        "members": 129,
+        "path": "context-4-final.penpot",
+        "semantic_verification": {
+          "board_id": "2d0f62da-4b1f-8023-8009-19b3960c9270",
+          "contract_version": "0.1.0",
+          "file_id": "9c202210-3fab-811f-8009-19b395d37c14",
+          "frame_id": "2d0f62da-4b1f-8023-8009-19b3975222b7",
+          "frame_only_colour_change": true,
+          "identity_geometry_paths_styles_and_hierarchy_verified": true,
+          "page_id": "9c202210-3fab-811f-8009-19b395d37c15",
+          "shape_count": 124,
+          "state_path": "context-4-final.json",
+          "state_sha256": "550bc30daf74cac330bf1a327482b50a1e9f92b6c849fe18a3eb0d488d1cf351"
+        },
+        "sha256": "c2c3c7f979e8c9b459555dcfe38e72828e10f1dd3c3e9d5c3aafb10391822972"
+      }
+    ],
+    "python": "3.14.11",
+    "shape_snapshots_verified": 374,
+    "stderr_empty": true,
+    "stdout_sha256": "5d5ea4de08417b2d0ebd11974c002e68f9aed0101025d37b95446bfa546cf293"
+  },
+  "source_commit": "f646322ffa5336028079e8836720f1e0cc5caaf0",
+  "source_tree": "669674c4665a233e74ae8a75b05a5867b78fdd2a",
+  "source_verification": {
+    "hashes": {
+      ".github/workflows/penpot-native.yml": "b02cbd671716006e42330a71216bb96a0b310e4c6ebe710d4ca7211e7a57512e",
+      "adapters/penpot/qualification/compose.json": "c3b60a783bed67f2aa561e06e686b9e0afb59042ac66ec828f00b54db997363a",
+      "adapters/penpot/qualification/native.mjs": "662a318aac0048de6fc4bdde8c1cbc55b8253fc004e1615f02f883a757df4ad9",
+      "adapters/penpot/qualification/reference.mjs": "33679fbedf61a4e93aa25c8cb226eda078a910c3de77cbc117a4c1562a176ea6",
+      "adapters/penpot/qualification/run_native.py": "c0de2bd57aca6c80092caec055ee7b18f752a1d95c858c503a0f5de8080c8855",
+      "adapters/penpot/qualification/runtime.json": "28579822426e6f773267be7dfe4fec77458be3c20cc2c056e04342ec92d93bca",
+      "benchmark/experiments/cycling-context-v1.json": "26e52b118fe04dd06e95817bfbe4f200a55d1ce29c420f7b2d3964ee1d21493d",
+      "web/scene-renderer/package-lock.json": "c48ee29e9aa26ef0c70504c51c9099eaef6f919021361e8f5ec41d6f1318752c"
+    },
+    "method": "Every artifact-declared source SHA-256 matched the immutable f646322 Git object and the frozen local checkout. GitHub file readback independently matched the reviewed runner Git blob. The actual runtime source commit/tree match PR248.",
+    "remote_runner_blob_sha1": "3b8e5f8734164ea317f97533b8b31fbb26af89ae",
+    "reviewed_runner_sha256": "c0de2bd57aca6c80092caec055ee7b18f752a1d95c858c503a0f5de8080c8855"
+  },
+  "status": "completed",
+  "unexpected_failures": [],
+  "workflow_path": ".github/workflows/penpot-native.yml",
+  "workflow_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49542739984"
+}

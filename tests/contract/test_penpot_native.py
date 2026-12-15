@@ -82,7 +82,7 @@ def test_penpot_stack_is_pinned_internal_and_without_host_files_or_unbounded_ser
     assert runtime["model_calls"] == 0
 
 
-def test_native_archive_verification_requires_all_eight_complete_before_after_projects(tmp_path):
+def test_native_archive_verification_rejects_missing_placeholder_or_corrupt_projects(tmp_path):
     runner = load_runner()
     with pytest.raises(ValueError, match="missing native project"):
         runner.verify_native_exports(tmp_path)
@@ -90,10 +90,9 @@ def test_native_archive_verification_requires_all_eight_complete_before_after_pr
         for phase in ("initial", "final"):
             with zipfile.ZipFile(tmp_path / f"context-{number}-{phase}.penpot", "w") as archive:
                 archive.writestr("contract-only.json", '{"fixture":"not application evidence"}')
-    records = runner.verify_native_exports(tmp_path)
-    assert len(records) == 8
-    assert all(item["crc_verified"] and not item["extracted"] for item in records)
-    (tmp_path / "context-4-final.penpot").write_bytes(b"not a project")
+    with pytest.raises(ValueError, match="native project"):
+        runner.verify_native_exports(tmp_path)
+    (tmp_path / "context-1-initial.penpot").write_bytes(b"not a project" * 10)
     with pytest.raises(zipfile.BadZipFile):
         runner.verify_native_exports(tmp_path)
 

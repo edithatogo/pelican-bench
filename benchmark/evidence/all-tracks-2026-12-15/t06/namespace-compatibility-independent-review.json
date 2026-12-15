@@ -1,0 +1,83 @@
+{
+  "all_21_results_equal_to_both_prior_executions": true,
+  "all_declared_input_and_source_hashes_verified": true,
+  "counts": {
+    "existing-public": {
+      "candidate_additional_rejections": 0,
+      "inputs": 13,
+      "source_accepted": 11
+    },
+    "synthetic-boundary": {
+      "candidate_additional_rejections": 5,
+      "inputs": 8,
+      "source_accepted": 7
+    }
+  },
+  "evidence_level": "E2",
+  "findings": [
+    {
+      "fix": "Exact fixed six-source keyset checked before source reads; bounded regular-file reads reject symlinks.",
+      "id": "T06-R01",
+      "issue": "Plan source_bindings could request undeclared absolute/parent paths, omit a normative source binding or read through source/plan symlinks.",
+      "status": "fixed-and-retested"
+    },
+    {
+      "fix": "Preflight before verification restricts output to fresh JSON in repository evidence/artifacts, rejects symlink ancestors, and repeats before exclusive creation.",
+      "id": "T06-R02",
+      "issue": "CLI ran comparison before output rejection and could overwrite existing evidence or unrelated repository files.",
+      "status": "fixed-and-retested"
+    }
+  ],
+  "human_promotion": false,
+  "implementation_author": "root",
+  "imported_algorithm_bindings": {
+    "pelicanbench.render": {
+      "matches_plan": true,
+      "path": "/workspace/scratch/ea1018a6c7ed/pelican-bench-followup/src/pelicanbench/render.py",
+      "sha256": "sha256:223c3c8b63f3807ed70c256b9befb6c7346f5100a1cf63deb7a6b3b565182b02"
+    },
+    "pelicanbench.svg": {
+      "matches_plan": true,
+      "path": "/workspace/scratch/ea1018a6c7ed/pelican-bench-followup/src/pelicanbench/svg.py",
+      "sha256": "sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f"
+    },
+    "pelicanbench.svg_namespace_audit": {
+      "matches_plan": true,
+      "path": "/workspace/scratch/ea1018a6c7ed/pelican-bench-followup/src/pelicanbench/svg_namespace_audit.py",
+      "sha256": "sha256:2c3630fd4c9e73046adb14aebd249844d8eb180f3990bacdf5677401f2bea2ad"
+    }
+  },
+  "independent_green": {
+    "command": "/home/agent/pelican-alltracks-venv/bin/python -m pytest -q tests/unit/test_svg_namespace_audit.py tests/contract/test_namespace_compatibility_runner.py -o addopts=",
+    "result": "32 passed in0.40s"
+  },
+  "kind": "independent-retrospective-namespace-review",
+  "limits": [
+    "Proposal follows an observed public canary result: retrospective development evidence.",
+    "Zero additional rejections on13 public files does not establish general safety or prospective validity.",
+    "Namespace matching does not replace the unchanged source security/rendering gates or scientific calibration."
+  ],
+  "normative_adoption": false,
+  "prospective_or_held_out_validation": false,
+  "recorded_at": "2026-12-15T12:06:01.501885+00:00",
+  "reviewed_receipts": {
+    "benchmark/evidence/all-tracks-2026-12-15/t06/namespace-compatibility-final.json": "sha256:09a7bddba0b66bcee438928630e8c0b25f99a07f238f372a06e5a095222b36a1",
+    "benchmark/evidence/all-tracks-2026-12-15/t06/namespace-compatibility-initial.json": "sha256:d985fa0b88049b75e3f1a0428c6fe21939d811c11e8000bcf2e631bf728fd133",
+    "benchmark/evidence/all-tracks-2026-12-15/t06/namespace-compatibility.json": "sha256:6afa71245d687fb8006c5b6f49435a3b559c81819796fa10c8e743e23d4e9c82"
+  },
+  "reviewer": "remaining_t02_t03",
+  "reviewer_authored_regression_tests": true,
+  "schema_version": "1.0.0",
+  "scientific_acceptance": false,
+  "source_sha256": {
+    "benchmark/qualification/t06-namespace-compatibility-plan.json": "sha256:6526dbee1f9bbcb1781967b37d3a82defbb2453f69b069dadf8c2bf8bc1b37a2",
+    "scripts/verify_svg_namespace_compatibility.py": "sha256:3c08e0a2195e3dda6c26510a2b9f927d2051c27ba2366961224068e0b75e482a",
+    "tests/contract/test_namespace_compatibility_runner.py": "sha256:cec1deb6482d9d02ca6a322b28a3e6af55bb10da973d9096a45505523f9a3520"
+  },
+  "test_first_red": {
+    "command": "python -m pytest -q tests/contract/test_namespace_compatibility_runner.py -o addopts=",
+    "data": "Disposable public source/SVG copies and synthetic markers only.",
+    "result": "13 failed,2 passed in0.43s"
+  },
+  "unresolved_concrete_findings": []
+}

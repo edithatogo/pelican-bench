@@ -1,0 +1,84 @@
+{
+  "base_commit": "79e258124f34c3d98b6677dc2c9a9f736e2e3d80",
+  "empirical_release_claim_permitted": false,
+  "evidence_hashes": {
+    "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r2/execution.zip": "7b4f7c5f1abf364acfadba9978299b359e5055ab45881d8269952d24fa7300a7",
+    "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r2/receipt.json": "a23ff0ba37cd3ba1a547e5653816be219346e8cff315ba808ff701548d265481",
+    "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r2/retention.json": "7abac02bbb36130d45cded92d2dfd6bda28894beded3fcbd5b986d6ed63845a6",
+    "benchmark/evidence/all-tracks-completion-2026-12-15/t17-source-mutation-r2/trials.json": "7a5332ae3f179c205fd64a5d0c2ee7bc404bb72cd8a74849b84c5d4157d0ba98"
+  },
+  "evidence_level": "E2",
+  "findings": [],
+  "limitations": [
+    "This is a separate agent engineering review, not an independent human statistical or empirical review.",
+    "The 34-case source campaign is supplementary; it does not replace or rewrite historical native 5103 generated, 3577 killed, 1526 surviving counts.",
+    "Three equivalence claims apply only to strictly ordered finite scorer cutoffs.",
+    "Twenty declared methods and generated dataclass methods are not qualified by the selected campaign.",
+    "Hosted receiving-head mutation workflow completion remains a separate integration gate.",
+    "Review binds listed source and evidence bytes; unrelated concurrent repository edits and future source changes are outside this receipt."
+  ],
+  "reviewed_at": "2026-12-15T11:43:27.534619+00:00",
+  "reviewer": "separate implementation agent /root/remaining_t11_t18",
+  "schema_version": "pelicanbench.t17-source-mutation-independent-engineering-review.v1",
+  "scientific_acceptance": false,
+  "source_hashes": {
+    ".github/workflows/mutation.yml": "08c341ac345f25b079e39b45adadb44418145ccc90024eb2c3650ed998c48807",
+    "benchmark/mutation/source-campaign-v1.json": "185494893e549e487d9efeadca37e975934c228ad37038ca83279faf7651f76e",
+    "docs/source-mutation-campaign.md": "6de2346bdf8ee18a8500be3b71347e1743a6a3cc1cf9d763e50132af2cba7d5a",
+    "scripts/run_source_mutation_campaign.py": "c90409971b5376fad06a6410db25f997dbe09b03ef5c280a792e485bac029030",
+    "scripts/source_mutation_witness.py": "956f180614fc3053797594126ce6fcaab49468e925650cb1b217d3790e6a36a3",
+    "tests/contract/test_source_mutation_campaign.py": "3ca765f3664797a7751858042777f2035481b2990b7e8d80c0c08bbf51c27d23",
+    "tests/mutation/test_decorated_method_behaviors.py": "01dc085dbbbfeeccff569a92612625610a1e51b463e5b7819af4ff1b018d06cc",
+    "tests/unit/test_scoring_range.py": "7211ad89f23a5d1a6000bb544c1e09c89efbc015ebc6b6c095e20eda37cdb7df"
+  },
+  "unresolved_concrete_findings": 0,
+  "verification": {
+    "all_killed_cases_have_successful_matching_baseline_and_target_calls_in_failed_test_bodies": true,
+    "all_mutant_ast_nodes_outside_selected_body_unchanged_including_decorators_and_signatures": true,
+    "all_selected_test_nodes_witnessed": true,
+    "all_target_bytes_equal_base_commit": true,
+    "artifact_sizes_and_sha256_verified": 3,
+    "decorated_inventory": {
+      "classes": 29,
+      "declared_methods": 36,
+      "explicitly_unselected_methods": 20,
+      "selected_methods": 16
+    },
+    "independent_group_recount": {
+      "decorated-method": {
+        "killed": 26
+      },
+      "native-survivor-recheck": {
+        "killed": 5,
+        "survived": 3
+      }
+    },
+    "independent_recount": {
+      "killed": 31,
+      "survived": 3
+    },
+    "mutant_sources_verified": 34,
+    "native_mutmut_scope_and_configuration_unchanged": true,
+    "negative_cases_executed": [
+      "invalid import",
+      "setup failure",
+      "missing target-body witness",
+      "timeout",
+      "changed hash",
+      "path traversal",
+      "symlink",
+      "duplicate plan key",
+      "incomplete or unrelated execution",
+      "exhausted campaign budget"
+    ],
+    "retained_trial_json_and_logs_verified": 52,
+    "targeted_tests": {
+      "command": "TMPDIR=/home/agent/pelican-t17-review-tmp /home/agent/pelican-alltracks-venv/bin/python -m pytest -q tests/contract/test_source_mutation_campaign.py tests/unit/test_scoring_range.py tests/mutation/test_decorated_method_behaviors.py --randomly-seed=20261215",
+      "failed": 0,
+      "passed": 56,
+      "python": "3.14.11",
+      "seconds": 2.41
+    },
+    "workflow_scope_fixture_covers_entire_pr_and_receiving_push": true
+  }
+}

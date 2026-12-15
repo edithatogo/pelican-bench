@@ -1,0 +1,536 @@
+INDEPENDENT_IMPORT_BEFORE {"path": "<isolated-review>/external-reference-case-normalization/src/pelicanbench/svg.py", "sha256": "sha256:c46a286a9c617f8632af8528a6a32e324bb6698586c54632c2edfd6125b11c52"}
+FFFFFF.FFFFFF.FFFFFF..........                                           [100%]INDEPENDENT_IMPORT_AFTER {"path": "<isolated-review>/external-reference-case-normalization/src/pelicanbench/svg.py", "sha256": "sha256:c46a286a9c617f8632af8528a6a32e324bb6698586c54632c2edfd6125b11c52"}
+
+=================================== FAILURES ===================================
+________ test_allowed_gradient_rejects_external_reference[literal-http] ________
+
+reference = 'http://example.invalid/palette.svg#paint', spelling = 'literal'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+_______ test_allowed_gradient_rejects_external_reference[literal-https] ________
+
+reference = 'https://example.invalid/palette.svg#paint', spelling = 'literal'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+________ test_allowed_gradient_rejects_external_reference[literal-file] ________
+
+reference = 'file:///synthetic/palette.svg#paint', spelling = 'literal'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+________ test_allowed_gradient_rejects_external_reference[literal-ftp] _________
+
+reference = 'ftp://example.invalid/palette.svg#paint', spelling = 'literal'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+________ test_allowed_gradient_rejects_external_reference[literal-data] ________
+
+reference = 'data:image/svg+xml;base64,PHN2Zy8+', spelling = 'literal'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+_____ test_allowed_gradient_rejects_external_reference[literal-javascript] _____
+
+reference = 'javascript:void(0)', spelling = 'literal'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+_______ test_allowed_gradient_rejects_external_reference[uppercase-http] _______
+
+reference = 'HTTP://EXAMPLE.INVALID/PALETTE.SVG#PAINT', spelling = 'uppercase'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+______ test_allowed_gradient_rejects_external_reference[uppercase-https] _______
+
+reference = 'HTTPS://EXAMPLE.INVALID/PALETTE.SVG#PAINT', spelling = 'uppercase'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+_______ test_allowed_gradient_rejects_external_reference[uppercase-file] _______
+
+reference = 'FILE:///SYNTHETIC/PALETTE.SVG#PAINT', spelling = 'uppercase'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+_______ test_allowed_gradient_rejects_external_reference[uppercase-ftp] ________
+
+reference = 'FTP://EXAMPLE.INVALID/PALETTE.SVG#PAINT', spelling = 'uppercase'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+_______ test_allowed_gradient_rejects_external_reference[uppercase-data] _______
+
+reference = 'DATA:IMAGE/SVG+XML;BASE64,PHN2ZY8+', spelling = 'uppercase'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+____ test_allowed_gradient_rejects_external_reference[uppercase-javascript] ____
+
+reference = 'JAVASCRIPT:VOID(0)', spelling = 'uppercase'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+________ test_allowed_gradient_rejects_external_reference[padded-http] _________
+
+reference = ' \thttp://example.invalid/palette.svg#paint\n '
+spelling = 'padded'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+________ test_allowed_gradient_rejects_external_reference[padded-https] ________
+
+reference = ' \thttps://example.invalid/palette.svg#paint\n '
+spelling = 'padded'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+________ test_allowed_gradient_rejects_external_reference[padded-file] _________
+
+reference = ' \tfile:///synthetic/palette.svg#paint\n ', spelling = 'padded'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+_________ test_allowed_gradient_rejects_external_reference[padded-ftp] _________
+
+reference = ' \tftp://example.invalid/palette.svg#paint\n ', spelling = 'padded'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+________ test_allowed_gradient_rejects_external_reference[padded-data] _________
+
+reference = ' \tdata:image/svg+xml;base64,PHN2Zy8+\n ', spelling = 'padded'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+_____ test_allowed_gradient_rejects_external_reference[padded-javascript] ______
+
+reference = ' \tjavascript:void(0)\n ', spelling = 'padded'
+
+    @pytest.mark.parametrize(
+        "reference",
+        [
+            pytest.param("http://example.invalid/palette.svg#paint", id="http"),
+            pytest.param("https://example.invalid/palette.svg#paint", id="https"),
+            pytest.param("file:///synthetic/palette.svg#paint", id="file"),
+            pytest.param("ftp://example.invalid/palette.svg#paint", id="ftp"),
+            pytest.param("data:image/svg+xml;base64,PHN2Zy8+", id="data"),
+            pytest.param("javascript:void(0)", id="javascript"),
+            pytest.param("//example.invalid/palette.svg#paint", id="protocol-relative"),
+        ],
+    )
+    @pytest.mark.parametrize("spelling", ["literal", "uppercase", "padded"])
+    def test_allowed_gradient_rejects_external_reference(reference: str, spelling: str) -> None:
+        if spelling == "uppercase":
+            reference = reference.upper()
+        elif spelling == "padded":
+            reference = f" \t{reference}\n "
+        inspection = inspect_svg(_gradient_document(reference))
+    
+>       assert inspection.features["external_reference_count"] == 1
+E       assert 0 == 1
+
+test_svg_survivor_regressions.py:49: AssertionError
+=============================== warnings summary ===============================
+test_svg_survivor_regressions.py:11
+  <isolated-review>/external-reference-case-normalization/test_svg_survivor_regressions.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[literal-http]
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[literal-https]
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[literal-file]
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[literal-ftp]
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[literal-data]
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[literal-javascript]
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[uppercase-http]
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[uppercase-https]
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[uppercase-file]
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[uppercase-ftp]
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[uppercase-data]
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[uppercase-javascript]
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[padded-http]
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[padded-https]
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[padded-file]
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[padded-ftp]
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[padded-data]
+FAILED test_svg_survivor_regressions.py::test_allowed_gradient_rejects_external_reference[padded-javascript]
+18 failed, 12 passed, 1 warning in 0.07s

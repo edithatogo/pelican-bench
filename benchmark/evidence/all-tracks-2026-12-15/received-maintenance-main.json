@@ -1,0 +1,69 @@
+{
+  "all_changed_blob_and_tree_ids_verified": true,
+  "changed_blob_count": 14,
+  "historical_configuration_receipt": "benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json",
+  "local_merge_conflicts": false,
+  "merged_at": "2026-12-15T12:05:18Z",
+  "new_current_source_receiving_required": true,
+  "received_main": "973d9bbc17c041cf3fe2cd92c8814cc52e38a851",
+  "received_pr": 247,
+  "renovate": {
+    "conclusion": "success",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "id": 152512040440,
+        "name": "renovate / validate",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1"
+          },
+          {
+            "conclusion": "success",
+            "name": "Install exact validator"
+          },
+          {
+            "conclusion": "skipped",
+            "name": "Validate every preset"
+          },
+          {
+            "conclusion": "success",
+            "name": "Validate consumer configuration"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job"
+          }
+        ]
+      }
+    ],
+    "run_id": 49535918498
+  },
+  "schema_version": "pelicanbench.received-maintenance-reconciliation.v1",
+  "scope": "Receive the independently merged maintenance source and preserve its unexecuted handoff and operational limits; final consolidated source remains subject to full checks.",
+  "source_hashes": {
+    ".github/repository-maintenance.json": "sha256:d2ae3c95ab4046e56f054160c2d8cc385b30b584543b7d3ee84f8c49682ff201",
+    ".github/workflows/renovate.yml": "sha256:51314728a63b7085da3eabd4e360f1a9a967dc6430f51d22e439233a99151180",
+    ".github/workflows/repository-maintenance.yml": "sha256:f321d034149b839407bc0d43f771d3747aec29ba3628d10905037ce13a3299ec",
+    "renovate.json": "sha256:dcf5d13c30ae4ec7f90cc9cd86c3e0f8765c5ffc1c49753dbd6c6d8274a9d243"
+  },
+  "tree": "b93bdf84429d0528a67ad1d82956e10760be03af",
+  "unattended_agent_execution_claimed": false
+}

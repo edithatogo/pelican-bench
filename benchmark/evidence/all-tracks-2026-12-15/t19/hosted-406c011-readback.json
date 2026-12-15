@@ -1,0 +1,61 @@
+{
+  "artifact": {
+    "bytes": 180371,
+    "crc_verified": true,
+    "created_at": "2026-12-15T12:03:25Z",
+    "expires_at": "2027-03-15T12:00:41Z",
+    "id": 16876863745,
+    "sha256": "a239cfaad38db9fb8bd90a64502fd03e6d3aaac89213650d340eff3f7d786fb8",
+    "zip_member_count": 64
+  },
+  "build": {
+    "embedded_fonts": 6,
+    "pdf_bytes": 82780,
+    "pdf_pages": 2,
+    "pdf_sha256": "7aa73f11b44a1898d2c01e374ba66ca76059c16ed5ebfac16b47fef0bf0395ca",
+    "qpdf_result": "No syntax or stream encoding errors found"
+  },
+  "bundle_readback": {
+    "all_hashes_and_sizes_verified": true,
+    "all_reviews_queued": true,
+    "bundle_hash": "sha256:b378d8ca73306522ad9e7de77652f1979ed7426c1bf26fe18cd07646820f1cd7",
+    "hidden_workspace_retained": true,
+    "manifest_files": 48,
+    "mismatches": [],
+    "missing_paths": [],
+    "sidecar_sha256": "e58fde799c1ebf1a55d1dd06521af7b6a197691b5bd1014f9c931ce38ea523d1"
+  },
+  "conclusion": "success-with-complete-artifact-readback",
+  "external_publication_performed": false,
+  "human_review_performed": false,
+  "job_id": 152509164583,
+  "observed_at": "2026-12-15T12:05:09.927181+00:00",
+  "observer": "/root/remaining_t04_t05",
+  "prior_failure_retained": "benchmark/evidence/all-tracks-2026-12-15/t19/hosted-e74ccb0-readback.json",
+  "rights_promoted": false,
+  "run_id": 49535088931,
+  "schema_version": "pelicanbench.t19-hosted-preparation-observation.v1",
+  "scientific_acceptance": false,
+  "source_commit": "406c011cc36e61ff8b206227ce626a027fd8c88c",
+  "source_tree": "e98a7aebfbec1fba7aecc073902b819be6ff5968",
+  "sourceright": {
+    "binary_sha256_verified_in_job": "9c4379be86a96cc8dc266b4011a6f8fcee3cd00b1e9720a87981ed31e9e5bc36",
+    "report_sha256": "6d2ffe5ce5e8d8b7b94fe190ad215151b9faae00d2ea32c6f1a8fc3fb3b466b7",
+    "summary": {
+      "ai_risk_issue_count": 5,
+      "conflict_count": 0,
+      "error_count": 0,
+      "info_count": 5,
+      "review_queue_count": 5,
+      "total_references": 5,
+      "unresolved_count": 0,
+      "verified_references": 5,
+      "warning_count": 5
+    },
+    "validation_diagnostics": [],
+    "validation_ok": true,
+    "validation_sha256": "a0a1b76617f52debe9cc6fa0df93972527a196a820c21c4720dd6eac7a0a7c81",
+    "version": "sourceright 0.1.20"
+  },
+  "workflow": "Publication preparation"
+}

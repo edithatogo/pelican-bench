@@ -136,6 +136,7 @@
       ],
       "matchFileNames": [
         ".github/workflows/merge-conflict-reconcile.yml",
+        ".github/workflows/privacy-secrets.yml",
         ".github/workflows/repository-maintenance.yml"
       ],
       "enabled": false

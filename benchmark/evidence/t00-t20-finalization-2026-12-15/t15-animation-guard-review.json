@@ -1,0 +1,112 @@
+{
+  "finding": {
+    "fix": "Replace the two cardinality assertions with explicit ValueError guards",
+    "issue": "Python assert-based source cardinality validation is disabled by optimization",
+    "scope": "One rider and one of each wheel must exist before the authored fixture is transformed",
+    "status": "fixed"
+  },
+  "interpretation": "The current producer regenerates all eight retained source/parent SVGs byte-for-byte. Existing captured media remains bound to the preserved original producer, with the two guard changes independently shown to preserve valid inputs.",
+  "new_browser_capture_performed": false,
+  "optimization_flag": 1,
+  "optimized_negative_controls": [
+    {
+      "case": "missing",
+      "element": "rider",
+      "exception": "ValueError",
+      "passed": true
+    },
+    {
+      "case": "duplicate",
+      "element": "rider",
+      "exception": "ValueError",
+      "passed": true
+    },
+    {
+      "case": "missing",
+      "element": "rear-wheel",
+      "exception": "ValueError",
+      "passed": true
+    },
+    {
+      "case": "duplicate",
+      "element": "rear-wheel",
+      "exception": "ValueError",
+      "passed": true
+    },
+    {
+      "case": "missing",
+      "element": "front-wheel",
+      "exception": "ValueError",
+      "passed": true
+    },
+    {
+      "case": "duplicate",
+      "element": "front-wheel",
+      "exception": "ValueError",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "python": "3.14.11",
+  "recovery_status": "Fresh source comparison, source-output readback and optimized-interpreter negative controls",
+  "retained_media_reproduced_with_current_producer": false,
+  "review_date": "2026-12-15",
+  "schema_version": "pelicanbench.t15-animation-guard-review.v1",
+  "semantic_physical_native_penpot_or_empirical_claims_added": false,
+  "source": {
+    "current_producer_sha256": "sha256:30a87d1bb75d7286f4427ca68b96d927ea1b128de5a375a736e8454e7022d6fd",
+    "current_tests_sha256": "sha256:3ca9c455789d6ba6a35d6984aa05301bb184c851dfeb9fc555a570553b7676c5",
+    "exactly_two_guard_replacements": true,
+    "generated_sources": [
+      {
+        "file": "animation.svg",
+        "matches_retained_bytes": true,
+        "scenario": "beach-footpath",
+        "sha256": "sha256:230b0f9cd0e1280c869f55b06232f6a65d390b4a3c0bd7bed2f69b3da80266be"
+      },
+      {
+        "file": "parent-static.svg",
+        "matches_retained_bytes": true,
+        "scenario": "beach-footpath",
+        "sha256": "sha256:2dd93857ed3282c8f29afb32e31341e4e448313142ba7339c5186b320612c70b"
+      },
+      {
+        "file": "animation.svg",
+        "matches_retained_bytes": true,
+        "scenario": "belgian-cobbled-classic",
+        "sha256": "sha256:2dcfee5a9e29f0944459b1a23554024d564d91d0707461d6d59ec643fa5183cd"
+      },
+      {
+        "file": "parent-static.svg",
+        "matches_retained_bytes": true,
+        "scenario": "belgian-cobbled-classic",
+        "sha256": "sha256:2d961e1993ffaf445dc526940125bb5a839f8b48c2bbb38b1945c6bca477bac8"
+      },
+      {
+        "file": "animation.svg",
+        "matches_retained_bytes": true,
+        "scenario": "enduro-world-championships",
+        "sha256": "sha256:d9f92cb7a587be91cdeb3eee38dbae6c5dc58bd722292d13c5f3ad3e8f46b130"
+      },
+      {
+        "file": "parent-static.svg",
+        "matches_retained_bytes": true,
+        "scenario": "enduro-world-championships",
+        "sha256": "sha256:047ee4177a3d31a9a9b33a05a2db7b17898a7b87a6d7503be3468b9cee0f1a73"
+      },
+      {
+        "file": "animation.svg",
+        "matches_retained_bytes": true,
+        "scenario": "velodrome",
+        "sha256": "sha256:92a1987c0fa8e2dc3fc592d4760036d13f0401e184ec368f4e780ca0126611b2"
+      },
+      {
+        "file": "parent-static.svg",
+        "matches_retained_bytes": true,
+        "scenario": "velodrome",
+        "sha256": "sha256:099d525a3d713d7a01812c68a3aab80e7da076753ec7c81a0dea6508a6d52765"
+      }
+    ],
+    "retained_producer_sha256": "sha256:df074c773f0bdd40cc6bbada59f7f234ac413b3c9dd63b3e4247df2edc7b1a66"
+  }
+}

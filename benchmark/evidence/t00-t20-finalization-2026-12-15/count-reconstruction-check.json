@@ -1,0 +1,88 @@
+{
+  "candidate_files": {
+    "src/pelicanbench/conductor_docs.py": {
+      "bytes": 8257,
+      "git_blob_sha": "f7b0206f90d04ff96c36efae91e794a7f70e6e39",
+      "sha256": "f825f1a2cfbe420a78c902c07923d0a36a9e7d1f665ae6b28e83b3f632ea5061"
+    },
+    "src/pelicanbench/release_manifest.py": {
+      "bytes": 4844,
+      "git_blob_sha": "39a78b58d23b94838a2deaa7a1ebbac15c59a415",
+      "sha256": "7ed6e723dbac9f39cfab1c3a73e7c332b5f736865cb11863e1873f4bac721dbd"
+    },
+    "tests/test_workgraph_release.py": {
+      "bytes": 11845,
+      "git_blob_sha": "da52682dd256b0311b86dcdb02cc29d99d4ddb7d",
+      "sha256": "78c911df3b38da226e939467b42089b97dea8d247efc315c12441da9886c71bc"
+    }
+  },
+  "candidate_origin": "Reconstructed minimal fix; not verified byte-identical to lost prior local edits",
+  "fresh_supported_runtime_checks": {
+    "deselected": 9,
+    "full_harness_claimed": false,
+    "passed": 5,
+    "pytest_executed": true,
+    "python": "3.14.11",
+    "ruff_check": "passed",
+    "ruff_format_check": "3 files already formatted",
+    "seconds": 0.23,
+    "selection": "work_item_totals_include_variable_nested_packages or release_manifest_records_assurance_work_graph_and_artifacts"
+  },
+  "initial_bootstrap_checks": {
+    "current_repository_release_test_passed": true,
+    "method": "Direct execution of the actual focused test function bodies, extracted with AST only to remove unavailable pytest decorators; production imports unchanged",
+    "pytest_executed": false,
+    "python": "3.12.16",
+    "syntax_compile_passed": true,
+    "variable_count_cases": [
+      {
+        "baseline_rejected": true,
+        "candidate_passed": true,
+        "case": [
+          0,
+          0,
+          0,
+          11
+        ]
+      },
+      {
+        "baseline_rejected": true,
+        "candidate_passed": true,
+        "case": [
+          2,
+          0,
+          2,
+          13
+        ]
+      },
+      {
+        "baseline_rejected": true,
+        "candidate_passed": true,
+        "case": [
+          0,
+          3,
+          3,
+          14
+        ]
+      },
+      {
+        "baseline_rejected": true,
+        "candidate_passed": true,
+        "case": [
+          2,
+          3,
+          5,
+          16
+        ]
+      }
+    ]
+  },
+  "passed": true,
+  "repository_work_item_count": 178,
+  "repository_work_package_count": 33,
+  "review_date": "2026-12-15",
+  "schema_version": "pelicanbench.count-reconstruction-check.v1",
+  "source_base_commit": "f646322ffa5336028079e8836720f1e0cc5caaf0",
+  "supported_runtime_full_qualification": false,
+  "unreferenced_blob_readback_matches": true
+}

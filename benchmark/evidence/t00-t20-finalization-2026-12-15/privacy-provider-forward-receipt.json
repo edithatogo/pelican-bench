@@ -1,0 +1,275 @@
+{
+  "additional_review_identity": {
+    "commit": "702ad2e9c91a49447d8c006592f1e4e278f43d98",
+    "line": 34,
+    "path": "docs/evidence/community-bootstrap-2026-12-15-context.json",
+    "rule_id": "generic-api-key",
+    "value_sha256": "sha256:5d5269d9880519f90fd3145941a07f0dc372b965d3649f38456c0bdbc7ba9b0d"
+  },
+  "all_prior_records_preserved": true,
+  "fresh_archive_and_workflow_contracts": {
+    "command": "PELICAN_PRIVACY_TEST_PROVIDER=/tmp/pelican-privacy-provider-44d-0312 PELICAN_PRIVACY_TEST_REVISION=44d047c547f64f36072c2dfef24f0e28db2ce93d PELICAN_PRIVACY_TEST_PYTHON=/tmp/pelican-privacy-runtime-0312/venv/bin/python PELICAN_PRIVACY_TEST_GITLEAKS=/tmp/pelican-privacy-runtime-0312/bin/gitleaks /tmp/pelican-0312-venv/bin/python -m pytest -q tests/contract/test_evidence_archive_privacy.py tests/contract/test_privacy_workflow_config.py",
+    "log_sha256": "sha256:e21e7bde45a867e8bdbb4c9cf7d94c13730de7f576a12cf6f5b47a6330b59d06",
+    "output": ".................................................                        [100%]\n49 passed in 3.63s\n",
+    "passed": 49,
+    "skipped": 0
+  },
+  "hosted_checks": [
+    {
+      "conclusion": "skipped",
+      "id": 152596238221,
+      "name": "publish-aggregate",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221787/job/152596238221"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 152596237169,
+      "name": "reconcile-estate",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221787/job/152596237169"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594678633,
+      "name": "CodeQL",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/runs/152594678633"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594556830,
+      "name": "zizmor",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/runs/152594556830"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594300503,
+      "name": "image-controls",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221827/job/152594300503"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594299823,
+      "name": "dapane-image-controls",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221827/job/152594299823"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594022733,
+      "name": "Shared Typst workflow qualification / build",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594022733"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594022258,
+      "name": "Native starter (python)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594022258"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594022164,
+      "name": "Native starter (typst)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594022164"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594022072,
+      "name": "Native starter (node)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594022072"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594021972,
+      "name": "Native starter (docs)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594021972"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594021952,
+      "name": "Native starter (data)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594021952"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594021862,
+      "name": "Native starter (rust)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594021862"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594021243,
+      "name": "Native starter (latex)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221965/job/152594021243"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594020546,
+      "name": "behavioral-tests",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221978/job/152594020546"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594020066,
+      "name": "conductor",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221833/job/152594020066"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594020030,
+      "name": "policy-gate",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221826/job/152594020030"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594019941,
+      "name": "privacy-and-secrets",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221892/job/152594019941"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594019836,
+      "name": "canary-scan",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221978/job/152594019836"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594019794,
+      "name": "community-standards",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221826/job/152594019794"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594019327,
+      "name": "zizmor",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221842/job/152594019327"
+    },
+    {
+      "conclusion": "success",
+      "id": 152594019222,
+      "name": "validate-policy",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559221787/job/152594019222"
+    },
+    {
+      "conclusion": "success",
+      "id": 152593979032,
+      "name": "Analyze (actions)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559208386/job/152593979032"
+    },
+    {
+      "conclusion": "success",
+      "id": 152593978823,
+      "name": "Analyze (python)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559208386/job/152593978823"
+    },
+    {
+      "conclusion": "success",
+      "id": 152593978805,
+      "name": "Analyze (javascript-typescript)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559208386/job/152593978805"
+    },
+    {
+      "conclusion": "success",
+      "id": 152593978529,
+      "name": "Analyze (rust)",
+      "status": "completed",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/49559208386/job/152593978529"
+    }
+  ],
+  "independent_public_source_proof": {
+    "blob": "65616545edda79d933f68fd660445503cc7e1e99",
+    "bytes": 1170,
+    "credential_material": false,
+    "sha256": "sha256:4bfa157efa42160cf1f95bd49edcbf996072ca64958efed4e7fef287f495c58b"
+  },
+  "limits": [
+    "The earlier complete six-ZIP scan and four negative controls retain their original 8310d10 source bindings.",
+    "No new whole-repository or binary-media privacy qualification is inferred.",
+    "Final hosted receiving will exercise the paired 44d047c action and archive provider on its checked-out commit."
+  ],
+  "passed": true,
+  "previous_provider_revision": "8310d1007d5da7fdf8d5e66555d8c015e46bc3a7",
+  "prior_secret_review_records": 292,
+  "provider_pull_request": "https://github.com/edithatogo/repository-standards/pull/500",
+  "qualified_pr_head": "b1dfef9b041cadb81d9cbf56eb1267e6e7f006ef",
+  "reason": "Receive the subsequent protected central review used by the concurrent community-standards work, preserving both earlier T00-T20 digest reviews and one exact additional historical nonsecret source digest.",
+  "received_provider_revision": "44d047c547f64f36072c2dfef24f0e28db2ce93d",
+  "received_secret_review_records": 293,
+  "review_date": "2026-12-15",
+  "schema_version": "1.0.0",
+  "unchanged_scanner_action_rules_runtime_and_privacy_registry": [
+    {
+      "byte_identical": true,
+      "path": ".github/actions/privacy-secrets/action.yml",
+      "sha256": "sha256:9eee83545e2aaa059770b1a7d7a8ba19d863ae753d1fdc7320972c5a7b07a173"
+    },
+    {
+      "byte_identical": true,
+      "path": "scripts/privacy_guard.py",
+      "sha256": "sha256:e2ab2ecb706afc6052e79d1304262810840b11b64739cffae82d6ca7f80b8150"
+    },
+    {
+      "byte_identical": true,
+      "path": "scripts/privacy_scan.py",
+      "sha256": "sha256:de38d36f1af8cccc31d2c105f2d6fef30c36c16dda24a246115db66ac8f17fd9"
+    },
+    {
+      "byte_identical": true,
+      "path": "scripts/secrets_scan.py",
+      "sha256": "sha256:a64465d41bb1337da4f1948b7a7e0d8c5a7a672d75bcfcbe0f6a19fc65c54924"
+    },
+    {
+      "byte_identical": true,
+      "path": "privacy/install.sh",
+      "sha256": "sha256:135faf50fa255569828e603cd2e4c0c90e53a857451685c601f7186df0d4eb62"
+    },
+    {
+      "byte_identical": true,
+      "path": "privacy/requirements.lock",
+      "sha256": "sha256:ef97c7145cabfe4fc1c9b170e885fd4aab58adc6648e0ca5b40ca5e6523f8cd1"
+    },
+    {
+      "byte_identical": true,
+      "path": "privacy/build-requirements.lock",
+      "sha256": "sha256:ce050323fbcce580de7c1bf25e4ac88833aaec79789cbeeb8460ee037d523cef"
+    },
+    {
+      "byte_identical": true,
+      "path": "privacy/requirements.in",
+      "sha256": "sha256:ef0f2dc4626b300e03001f0c592e6c87e2f9beb200f995da7329dd8b9987c130"
+    },
+    {
+      "byte_identical": true,
+      "path": "privacy/gitleaks.toml",
+      "sha256": "sha256:5af3992cf320cebbc933af0680ca9fee2053967c909d11c41b3e77f3c358e330"
+    },
+    {
+      "byte_identical": true,
+      "path": "privacy/reviewed-privacy-findings.json",
+      "sha256": "sha256:5322822bce11a72987369ffecfda9c4dfcb8c08293cfdb78d6e209a3fcc0551c"
+    }
+  ],
+  "workflow_paired_pin_sha256": "sha256:681fd222d0343f237b4627137f048f7aeb29949f0e6c437807de034c20dd5550"
+}

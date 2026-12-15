@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "kind": "concurrent-checkpoint-receiving-reconciliation",
+  "recorded_at": "2026-12-15T12:37:07.845155+00:00",
+  "repository": "edithatogo/pelican-bench",
+  "pr_number": 246,
+  "merged": true,
+  "merge_commit_sha": "d7f128830a7f5c89248ce22fcb6e300b773ed187",
+  "tree_sha": "652873f8aae65bcd737455f7ded26e8d90f29867",
+  "previous_checkpoint": "406c011cc36e61ff8b206227ce626a027fd8c88c",
+  "received_maintenance_main": "973d9bbc17c041cf3fe2cd92c8814cc52e38a851",
+  "local_index_tree_exact_match": true,
+  "pending_worktree_changes_preserved": true,
+  "continuation_branch": "codex/all-tracks-reviewed-20261215",
+  "scope": "Native runtime and primary-reference checkpoints only; subsequent T06/T09/T15/T17 changes were not in this merged tree.",
+  "receiving_push_workflows": [
+    {
+      "id": 49539789904,
+      "name": "Merge conflict reconciliation",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 801,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49539789904/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49539789904/logs",
+      "workflow_id": 438588175
+    },
+    {
+      "id": 49539789634,
+      "name": "Privacy and secrets",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 118,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49539789634/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49539789634/logs",
+      "workflow_id": 413006725
+    },
+    {
+      "id": 49539789547,
+      "name": "Mutation testing",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 265,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49539789547/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49539789547/logs",
+      "workflow_id": 325917764
+    },
+    {
+      "id": 49539789284,
+      "name": "Repository maintenance",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_number": 13,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49539789284/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49539789284/logs",
+      "workflow_id": 455002903
+    },
+    {
+      "id": 49539789113,
+      "name": "Static quality and prose",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 246,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49539789113/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49539789113/logs",
+      "workflow_id": 325917767
+    },
+    {
+      "id": 49539789355,
+      "name": "Synchronize Conductor issues",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 33,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49539789355/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49539789355/logs",
+      "workflow_id": 325917771
+    },
+    {
+      "id": 49539789224,
+      "name": "CI",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 246,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49539789224/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49539789224/logs",
+      "workflow_id": 325917763
+    }
+  ],
+  "all_tracks_complete": false,
+  "archive_applied": false
+}

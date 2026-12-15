@@ -1,0 +1,321 @@
+{
+  "actual_input_bytes_unchanged": true,
+  "actual_readback": {
+    "application_replay_executed": false,
+    "native_exports": [
+      {
+        "bytes": 18107,
+        "crc_verified": true,
+        "extracted": false,
+        "members": 23,
+        "path": "context-1-initial.penpot",
+        "semantic_verification": {
+          "board_id": "168225ad-0289-80f2-8009-19a9d9e33ef4",
+          "contract_version": "0.1.0",
+          "file_id": "63650a86-4d0b-80e7-8009-19a9d608feba",
+          "frame_id": "168225ad-0289-80f2-8009-19a9da3cb580",
+          "frame_only_colour_change": true,
+          "identity_geometry_paths_styles_and_hierarchy_verified": true,
+          "page_id": "63650a86-4d0b-80e7-8009-19a9d608febb",
+          "shape_count": 18,
+          "state_path": "context-1-initial.json",
+          "state_sha256": "70965b003029a3166170df09967bb1de6b37c7f5edb2cd6b35793bbe2e46d219"
+        },
+        "sha256": "7c07f613fa74cac08365fa9bfb6d92a9445e8eb137bb4441a1f4c220d003d4a4"
+      },
+      {
+        "bytes": 18107,
+        "crc_verified": true,
+        "extracted": false,
+        "members": 23,
+        "path": "context-1-final.penpot",
+        "semantic_verification": {
+          "board_id": "168225ad-0289-80f2-8009-19a9d9e33ef4",
+          "contract_version": "0.1.0",
+          "file_id": "63650a86-4d0b-80e7-8009-19a9d608feba",
+          "frame_id": "168225ad-0289-80f2-8009-19a9da3cb580",
+          "frame_only_colour_change": true,
+          "identity_geometry_paths_styles_and_hierarchy_verified": true,
+          "page_id": "63650a86-4d0b-80e7-8009-19a9d608febb",
+          "shape_count": 18,
+          "state_path": "context-1-final.json",
+          "state_sha256": "d668595d11bf7be40dc3a5d4cb2d625bb48571c921af2f17772436c3e7d26916"
+        },
+        "sha256": "bdbf38c374e11ef5c22899f642c019e72dd8ecd962b8e3e9e31f1752907f0570"
+      },
+      {
+        "bytes": 121927,
+        "crc_verified": true,
+        "extracted": false,
+        "members": 26,
+        "path": "context-2-initial.penpot",
+        "semantic_verification": {
+          "board_id": "cfb539bd-376c-8042-8009-19a9f7368e3c",
+          "contract_version": "0.1.0",
+          "file_id": "63650a86-4d0b-80e7-8009-19a9f6f747f0",
+          "frame_id": "cfb539bd-376c-8042-8009-19a9f774c1f3",
+          "frame_only_colour_change": true,
+          "identity_geometry_paths_styles_and_hierarchy_verified": true,
+          "page_id": "63650a86-4d0b-80e7-8009-19a9f6f747f1",
+          "shape_count": 18,
+          "state_path": "context-2-initial.json",
+          "state_sha256": "bd1e6746d56fd1af90762edd7cea25fa398929dda92a89db495e597f0af0d3a5"
+        },
+        "sha256": "ba556a05db8df096b3fa59c5d4101935f5c4bdc03debee0cc25a5d2d4fcc3f5f"
+      },
+      {
+        "bytes": 18043,
+        "crc_verified": true,
+        "extracted": false,
+        "members": 23,
+        "path": "context-2-final.penpot",
+        "semantic_verification": {
+          "board_id": "cfb539bd-376c-8042-8009-19a9f7368e3c",
+          "contract_version": "0.1.0",
+          "file_id": "63650a86-4d0b-80e7-8009-19a9f6f747f0",
+          "frame_id": "cfb539bd-376c-8042-8009-19a9f774c1f3",
+          "frame_only_colour_change": true,
+          "identity_geometry_paths_styles_and_hierarchy_verified": true,
+          "page_id": "63650a86-4d0b-80e7-8009-19a9f6f747f1",
+          "shape_count": 18,
+          "state_path": "context-2-final.json",
+          "state_sha256": "182b807ffe55dbcbc18bb0583f42d0aaea1126ed136c6ec5455f2e341065fdb2"
+        },
+        "sha256": "e15d4b05f76fdb35b878fc2f57af2acac3ff8485aee3f6eca1100ece87932c21"
+      },
+      {
+        "bytes": 112507,
+        "crc_verified": true,
+        "extracted": false,
+        "members": 35,
+        "path": "context-3-initial.penpot",
+        "semantic_verification": {
+          "board_id": "dff7897e-4b0e-8053-8009-19aa0f1616fd",
+          "contract_version": "0.1.0",
+          "file_id": "63650a86-4d0b-80e7-8009-19aa0ecee434",
+          "frame_id": "dff7897e-4b0e-8053-8009-19aa0f65fa64",
+          "frame_only_colour_change": true,
+          "identity_geometry_paths_styles_and_hierarchy_verified": true,
+          "page_id": "63650a86-4d0b-80e7-8009-19aa0ecee435",
+          "shape_count": 27,
+          "state_path": "context-3-initial.json",
+          "state_sha256": "93210492a718a8be61ec43e31306737080dff742c3b02648e57165ebe9d3aa2a"
+        },
+        "sha256": "a4ca52c32a1d219a4c8d8520b1a3523d23dba8aa83c1599701d066748a699f7f"
+      },
+      {
+        "bytes": 25409,
+        "crc_verified": true,
+        "extracted": false,
+        "members": 32,
+        "path": "context-3-final.penpot",
+        "semantic_verification": {
+          "board_id": "dff7897e-4b0e-8053-8009-19aa0f1616fd",
+          "contract_version": "0.1.0",
+          "file_id": "63650a86-4d0b-80e7-8009-19aa0ecee434",
+          "frame_id": "dff7897e-4b0e-8053-8009-19aa0f65fa64",
+          "frame_only_colour_change": true,
+          "identity_geometry_paths_styles_and_hierarchy_verified": true,
+          "page_id": "63650a86-4d0b-80e7-8009-19aa0ecee435",
+          "shape_count": 27,
+          "state_path": "context-3-final.json",
+          "state_sha256": "222145ffc56b510eaf8d325c6ed71e87eb1afa21a3a743f70c26dc3c57720b99"
+        },
+        "sha256": "09625f8f16c98817e2d26ee85933f9406fda91f66f17cbc8327916e1e0aa7ec9"
+      },
+      {
+        "bytes": 160854,
+        "crc_verified": true,
+        "extracted": false,
+        "members": 132,
+        "path": "context-4-initial.penpot",
+        "semantic_verification": {
+          "board_id": "70e5325b-2da2-80b8-8009-19aa2bf7f24f",
+          "contract_version": "0.1.0",
+          "file_id": "63650a86-4d0b-80e7-8009-19aa2bb57845",
+          "frame_id": "70e5325b-2da2-80b8-8009-19aa2d13f100",
+          "frame_only_colour_change": true,
+          "identity_geometry_paths_styles_and_hierarchy_verified": true,
+          "page_id": "63650a86-4d0b-80e7-8009-19aa2bb57846",
+          "shape_count": 124,
+          "state_path": "context-4-initial.json",
+          "state_sha256": "05b54fba13d1d88e6e484fe918feb0666c30ccc141dbf564a4d3ad75228b914f"
+        },
+        "sha256": "6abd7cb4b833accf321e47ebdaec4a9c75eb9e69c820ee9e795c151b92ff122e"
+      },
+      {
+        "bytes": 100034,
+        "crc_verified": true,
+        "extracted": false,
+        "members": 129,
+        "path": "context-4-final.penpot",
+        "semantic_verification": {
+          "board_id": "70e5325b-2da2-80b8-8009-19aa2bf7f24f",
+          "contract_version": "0.1.0",
+          "file_id": "63650a86-4d0b-80e7-8009-19aa2bb57845",
+          "frame_id": "70e5325b-2da2-80b8-8009-19aa2d13f100",
+          "frame_only_colour_change": true,
+          "identity_geometry_paths_styles_and_hierarchy_verified": true,
+          "page_id": "63650a86-4d0b-80e7-8009-19aa2bb57846",
+          "shape_count": 124,
+          "state_path": "context-4-final.json",
+          "state_sha256": "bc9e01465708319da3622cfee2244124288f1c6726eac774cdbc162c7d8f3ca1"
+        },
+        "sha256": "8566bbaf9dce5c0dabb20a774f2c4d0d46d29193a676f55cf76cfb6293bf511c"
+      }
+    ]
+  },
+  "actual_retained_artifact": {
+    "members": {
+      "context-1-final.json": {
+        "bytes": 37640,
+        "sha256": "d668595d11bf7be40dc3a5d4cb2d625bb48571c921af2f17772436c3e7d26916"
+      },
+      "context-1-final.penpot": {
+        "bytes": 18107,
+        "sha256": "bdbf38c374e11ef5c22899f642c019e72dd8ecd962b8e3e9e31f1752907f0570"
+      },
+      "context-1-initial.json": {
+        "bytes": 37638,
+        "sha256": "70965b003029a3166170df09967bb1de6b37c7f5edb2cd6b35793bbe2e46d219"
+      },
+      "context-1-initial.penpot": {
+        "bytes": 18107,
+        "sha256": "7c07f613fa74cac08365fa9bfb6d92a9445e8eb137bb4441a1f4c220d003d4a4"
+      },
+      "context-2-final.json": {
+        "bytes": 40026,
+        "sha256": "182b807ffe55dbcbc18bb0583f42d0aaea1126ed136c6ec5455f2e341065fdb2"
+      },
+      "context-2-final.penpot": {
+        "bytes": 18043,
+        "sha256": "e15d4b05f76fdb35b878fc2f57af2acac3ff8485aee3f6eca1100ece87932c21"
+      },
+      "context-2-initial.json": {
+        "bytes": 40024,
+        "sha256": "bd1e6746d56fd1af90762edd7cea25fa398929dda92a89db495e597f0af0d3a5"
+      },
+      "context-2-initial.penpot": {
+        "bytes": 121927,
+        "sha256": "ba556a05db8df096b3fa59c5d4101935f5c4bdc03debee0cc25a5d2d4fcc3f5f"
+      },
+      "context-3-final.json": {
+        "bytes": 51690,
+        "sha256": "222145ffc56b510eaf8d325c6ed71e87eb1afa21a3a743f70c26dc3c57720b99"
+      },
+      "context-3-final.penpot": {
+        "bytes": 25409,
+        "sha256": "09625f8f16c98817e2d26ee85933f9406fda91f66f17cbc8327916e1e0aa7ec9"
+      },
+      "context-3-initial.json": {
+        "bytes": 51690,
+        "sha256": "93210492a718a8be61ec43e31306737080dff742c3b02648e57165ebe9d3aa2a"
+      },
+      "context-3-initial.penpot": {
+        "bytes": 112507,
+        "sha256": "a4ca52c32a1d219a4c8d8520b1a3523d23dba8aa83c1599701d066748a699f7f"
+      },
+      "context-4-final.json": {
+        "bytes": 156177,
+        "sha256": "bc9e01465708319da3622cfee2244124288f1c6726eac774cdbc162c7d8f3ca1"
+      },
+      "context-4-final.penpot": {
+        "bytes": 100034,
+        "sha256": "8566bbaf9dce5c0dabb20a774f2c4d0d46d29193a676f55cf76cfb6293bf511c"
+      },
+      "context-4-initial.json": {
+        "bytes": 156175,
+        "sha256": "05b54fba13d1d88e6e484fe918feb0666c30ccc141dbf564a4d3ad75228b914f"
+      },
+      "context-4-initial.penpot": {
+        "bytes": 160854,
+        "sha256": "6abd7cb4b833accf321e47ebdaec4a9c75eb9e69c820ee9e795c151b92ff122e"
+      }
+    },
+    "path": "artifacts/t15-native-406c011-qualified.zip",
+    "selected_member_count": 16,
+    "sha256": "b962c290d494c1ea8b6e8f110c6d2698f818e54a031c34c4740a140422278447"
+  },
+  "author": "remaining_t04_t05",
+  "evidence_level": "E2",
+  "findings": [
+    {
+      "description": "Ordinary Python equality accepted JSON booleans as numeric 0 or 1 in rotation, transforms, styles, manifest version and full-object comparisons.",
+      "id": "T15-SEMANTIC-R01",
+      "independently_reproduced_before_fix": [
+        "rotation-bool",
+        "transform-bool",
+        "style-bool",
+        "manifest-bool"
+      ],
+      "regressions_retested": [
+        "rotation-bool",
+        "transform-bool",
+        "style-bool",
+        "manifest-bool",
+        "manifest-float"
+      ],
+      "repair": "Recursive type-aware equality distinguishes booleans from numbers throughout geometry/style/state/object comparisons; manifest version requires an integer.",
+      "status": "fixed-and-independently-retested"
+    },
+    {
+      "description": "Path token stripping ignored invalid commas, and Unicode digit matching normalized invalid SVG numeric input through Decimal.",
+      "id": "T15-SEMANTIC-R02",
+      "independently_reproduced_before_fix": [
+        "leading-and-repeated-comma",
+        "unicode-digit"
+      ],
+      "positive_control_retested": "Signed adjacent numbers and exact exponent/decimal representations remain equivalent.",
+      "primary_grammar_source": "https://www.w3.org/TR/SVG/paths.html#PathDataBNF",
+      "regressions_retested": [
+        "leading-and-repeated-comma",
+        "repeated-comma-between-coordinates",
+        "comma-before-command",
+        "trailing-comma",
+        "unicode-digit"
+      ],
+      "repair": "Delimiter-aware complete token consumption with ASCII numeric tokens, exact Decimal comparison and original explicit M/L/C/Z command arities.",
+      "status": "fixed-and-independently-retested"
+    }
+  ],
+  "focused_test_command": [
+    "/home/agent/pelican-alltracks-venv/bin/python",
+    "-m",
+    "pytest",
+    "tests/contract/test_penpot_native_exports.py",
+    "tests/contract/test_penpot_native.py",
+    "tests/contract/test_penpot_loopback_relay.py",
+    "tests/contract/test_penpot_reference.py",
+    "-q",
+    "--randomly-seed=20261215"
+  ],
+  "focused_test_returncode": 0,
+  "focused_test_stderr": "",
+  "focused_test_stdout": "........................................................................ [ 72%]\n...........................                                              [100%]\n99 passed in 2.23s",
+  "independent_runtime": {
+    "executable": "/home/agent/pelican-alltracks-venv/bin/python",
+    "version": "3.14.11 (main, Dec 11 2026, 14:43:08) [Clang 23.1.3 ]"
+  },
+  "initial_reviewed_runner_sha256": "97820ea559bcfa4a4c085ae7c2872949b3fa8d290267be0a9cba409798cee858",
+  "kind": "independent-penpot-native-semantic-guard-review",
+  "limits": [
+    "This review independently reads retained actual application exports; it does not launch Penpot or reproduce the application trajectory.",
+    "The validator is scoped to the pinned four-context reference scene and explicit M/L/C/Z serializer subset, not arbitrary Penpot files or all SVG syntax.",
+    "Synthetic negative fixtures qualify rejection behavior; they do not establish human study, statistical, empirical benchmark or production acceptance.",
+    "Existing application replay receipts and failures remain unchanged; this additive review does not promote their evidence level.",
+    "The complete final locked-runtime harness and protected receiving checks remain integration gates owned by the root agent."
+  ],
+  "recorded_at": "2026-12-15T12:37:13.683122+00:00",
+  "reviewer": "remaining_t11_t18",
+  "schema_version": "1.0.0",
+  "source_sha256": {
+    "adapters/penpot/qualification/run_native.py": "c0de2bd57aca6c80092caec055ee7b18f752a1d95c858c503a0f5de8080c8855",
+    "adapters/penpot/qualification/runtime.json": "28579822426e6f773267be7dfe4fec77458be3c20cc2c056e04342ec92d93bca",
+    "tests/contract/test_penpot_loopback_relay.py": "af4b175032c1c6a0dbc80095bca44cd0fb019445662898ce6d4d35faa9afcb3c",
+    "tests/contract/test_penpot_native.py": "f4315d806018000d2be8fe52d1e73fe1d45231cc0c8e8364533988c7e754f949",
+    "tests/contract/test_penpot_native_exports.py": "e6b08450633f76e682eab3d86b161f1c3d715f254413f014ab19865e11b53dd4",
+    "tests/contract/test_penpot_reference.py": "a141ad0bedd7c8ee1470d202101e67908be6586b3fd61994c04eb87c9f32cdbe"
+  },
+  "sources_unchanged_during_review": true,
+  "unresolved_concrete_findings": []
+}

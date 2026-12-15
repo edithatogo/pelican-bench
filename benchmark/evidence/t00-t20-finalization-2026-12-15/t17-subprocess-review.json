@@ -1,0 +1,20 @@
+{
+  "actual_campaign_receipt_sha256": "sha256:2753b67f78295d6030bef68f15d57e2dd98e421155b19925b4c9db5468a9c846",
+  "actual_counts": {
+    "killed": 51,
+    "survived": 3
+  },
+  "date": "2026-12-15",
+  "executable_ast_unchanged": true,
+  "full_bandit_remaining_findings": 0,
+  "native_mutation_counts_combined": false,
+  "prior_source_sha256": "sha256:c90409971b5376fad06a6410db25f997dbe09b03ef5c280a792e485bac029030",
+  "qualifying_hosted_artifacts_still_required": true,
+  "raw_execution_directory": "/tmp/pelican-t17-security-reviewed-v2",
+  "raw_local_execution_uploaded": false,
+  "recovery": "Fresh actual rerun after executor reset; no use of the uncollected pre-reset scan result.",
+  "schema_version": "pelicanbench.t17-restored-source-review.v1",
+  "source_campaign_plan": "benchmark/mutation/source-campaign-v2.json",
+  "source_sha256": "sha256:a6dd74657d60916d8d19fe0d108127b014b50c4bc3ebd6dbcc09dc87e602e197",
+  "trial_logs_and_witnesses_verified": 92
+}

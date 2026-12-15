@@ -1,5 +1,5 @@
 {
-  "blocker": "The source-label exploit and renderer bridge are fixture-verified. A separate bounded namespace candidate diagnoses malformed public-canary namespaces without altering frozen source acceptance, scores or eligibility. Compatibility review/promotion of that proposal, empirical human calibration and an independent scorer challenge remain outstanding.",
+  "blocker": "The source-label exploit, renderer bridge and retrospective namespace compatibility are fixture-verified. The public-input comparison retains thirteen existing SVGs and eight synthetic boundaries; it changes no frozen gate or outcome and is not held-out validation. Explicit normative promotion/prospective compatibility acceptance, empirical human calibration and an independent scorer challenge remain outstanding.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/svg.py",
@@ -18,7 +18,12 @@
     "tests/unit/test_svg_namespace_audit.py",
     "docs/svg-namespace-candidate.md",
     "benchmark/evidence/track-completion-2026-12-15/t06-namespace-candidate-c8003b8.json",
-    "benchmark/evidence/track-completion-2026-12-15/t06-namespace-import-receiving-fix.json"
+    "benchmark/evidence/track-completion-2026-12-15/t06-namespace-import-receiving-fix.json",
+    "scripts/verify_svg_namespace_compatibility.py",
+    "benchmark/qualification/t06-namespace-compatibility-plan.json",
+    "benchmark/evidence/all-tracks-2026-12-15/t06/namespace-compatibility.json",
+    "benchmark/evidence/all-tracks-2026-12-15/t06/namespace-compatibility-final.json",
+    "tests/contract/test_namespace_compatibility_runner.py"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",

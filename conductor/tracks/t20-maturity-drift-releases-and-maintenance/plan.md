@@ -118,6 +118,10 @@ Unattended model execution remains unavailable in the shared shadow-only lane.
 The queue records that no agent has executed it. Sustained maintenance history,
 scientific validation and release acceptance retain their existing P2/P3 states.
 
+## Consolidated finalization — 15 December 2026
+
+- [~] Receive reviewed fixes, source-bound archive/application/mutation/publication receipts, the locked full harness and current hosted checks. Evidence: `benchmark/evidence/t00-t20-finalization-2026-12-15/`. Empirical, human, publication and sustained-operation acceptance remains separate.
+
 ## Homepage and broader standards adoption — 15 December 2026
 
 The owner requested homepage maturation, community standards, OpenSSF, ALint,

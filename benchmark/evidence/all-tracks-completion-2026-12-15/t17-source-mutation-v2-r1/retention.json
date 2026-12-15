@@ -1,0 +1,26 @@
+{
+  "archive_includes_all_executed_package_and_test_inputs": true,
+  "archive_members_verified_against_original_bytes": true,
+  "artifacts": {
+    "execution.zip": {
+      "bytes": 704838,
+      "sha256": "80d23f0cadbf780694b181f4111a562ec1b0ca141399d118c74490183a611eac"
+    },
+    "receipt.json": {
+      "bytes": 69405,
+      "sha256": "46b8c69164880aa23b81a4b2bed10c411bb584e2eacb2e3ac0206aee75d69f7c"
+    },
+    "trials.json": {
+      "bytes": 184478,
+      "sha256": "8f0319f456fff18e63ccddaaa29c0c961a88d4801b22676e16f6176f10425e7b"
+    }
+  },
+  "command": "/home/agent/pelican-alltracks-venv/bin/python scripts/run_source_mutation_campaign.py --plan benchmark/mutation/source-campaign-v2.json --output /home/agent/pelican-t17-source-v2-r1 --workspace-parent /home/agent/pelican-t17-source-workspaces",
+  "kind": "supplementary-source-mutation-retention",
+  "mutated_trials": 54,
+  "plan_version": "v2",
+  "revision_anchor": "79e258124f34c3d98b6677dc2c9a9f736e2e3d80",
+  "trials": 92,
+  "unchanged_baselines": 38,
+  "working_inputs_are_not_claimed_as_committed": true
+}

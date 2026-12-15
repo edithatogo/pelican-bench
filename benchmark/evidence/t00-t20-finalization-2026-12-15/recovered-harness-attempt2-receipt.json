@@ -1,0 +1,12 @@
+{
+  "base_head": "f646322ffa5336028079e8836720f1e0cc5caaf0",
+  "changed_inputs": [],
+  "duration_seconds": 167.511,
+  "exit_code": 1,
+  "input_count": 1506,
+  "input_files_unchanged": true,
+  "inputs_after_sha256": "sha256:1f63dcf12630003e7b23632193aed55dbd3ade9e2de0fa9aa3da0ef10784c7e1",
+  "inputs_before_sha256": "sha256:1f63dcf12630003e7b23632193aed55dbd3ade9e2de0fa9aa3da0ef10784c7e1",
+  "live_privacy_provider": "8310d1007d5da7fdf8d5e66555d8c015e46bc3a7",
+  "log_sha256": "sha256:3c15759b0df3715911ce7fa4954b6b67ecef529e3559b0ed071a69465bec40b3"
+}

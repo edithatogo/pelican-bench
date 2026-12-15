@@ -1,0 +1,178 @@
+{
+  "schema_version": "pelicanbench.finalization-recovery-summary.v1",
+  "date": "2026-12-15",
+  "repository": "edithatogo/pelican-bench",
+  "preparation_base": "f646322ffa5336028079e8836720f1e0cc5caaf0",
+  "status": "recovery_documented_integrated_receiving_pending",
+  "reason": "Execution environment disconnected after the first integrated harness exited 137 at approximately 9 percent; temporary files were lost. Persistent donors and provider artifacts were used read-only for recovery.",
+  "unverified_before_outage": {
+    "third_actual_archive_scan_result_verified": false,
+    "integrated_harness_pass_claimed": false,
+    "harness_attempt": {
+      "attempt": 1,
+      "exit_code": 137,
+      "approximate_progress_percent": 9,
+      "complete_log_recovered": false
+    }
+  },
+  "unavailable_original_receipts": [
+    {
+      "original_path": "benchmark/evidence/t00-t20-finalization-2026-12-15/privacy-archive-preflight.json",
+      "original_complete_bytes_recovered": false,
+      "historical_observation_or_replacement": "Original complete preflight receipt unavailable. The reconstructed candidate and fresh qualified scan are separately retained."
+    },
+    {
+      "original_path": "benchmark/evidence/t00-t20-finalization-2026-12-15/privacy-archives-actual.json",
+      "original_complete_bytes_recovered": false,
+      "historical_observation_or_replacement": "The first actual scan failed closed because the qualified Presidio runtime was unavailable. Original receipt bytes were not recovered."
+    },
+    {
+      "original_path": "benchmark/evidence/t00-t20-finalization-2026-12-15/privacy-archives-actual-r2.json",
+      "original_complete_bytes_recovered": false,
+      "historical_observation_or_replacement": "The historical second scan reported 1693 selected/scanned, zero skips/blocking/Gitleaks findings and 15508 advisory observations. A later filename-path tokenization defect required a new scan. Original receipt bytes were not recovered."
+    },
+    {
+      "original_path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t15-svg-animation-code-review.json",
+      "original_complete_bytes_recovered": false,
+      "historical_observation_or_replacement": "Original complete code-review receipt unavailable. Fresh independent archive readback and the two-guard source bridge are retained under separate receipt names."
+    },
+    {
+      "original_path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-security-boundary-probes.json",
+      "original_complete_bytes_recovered": false,
+      "historical_observation_or_replacement": "Original complete subprocess negative-probe receipt unavailable. Fresh AST/source review and actual source-campaign receipts are retained; no fresh execution of the lost probes is claimed."
+    },
+    {
+      "original_path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-bandit-full-after.json",
+      "original_complete_bytes_recovered": false,
+      "historical_observation_or_replacement": "Original complete Bandit receipt unavailable. The current final-bandit.json is a separate fresh result."
+    }
+  ],
+  "recovered_or_separate_current_receipts": [
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-native-f646322-receipt.json",
+      "bytes": 14742,
+      "sha256": "f3b199d341d2be00dace8c494bd466fe34a2e7f21c46dce2477107398652b7d2",
+      "recovery_kind": "exact_original_bytes_recovered_and_reverified",
+      "github_unreferenced_blob_sha": "9650868f35ca3c9f948d6168205a1b8a3dc30e2b"
+    },
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-native-f646322-survivors.txt",
+      "bytes": 104708,
+      "sha256": "8aebfce86559b5bf9af75c5b2f769842f02a9122f94fc7b92d31025a169c970e",
+      "recovery_kind": "exact_original_bytes_recovered_and_reverified",
+      "github_unreferenced_blob_sha": "2736abff64124f216220903c25e2c42face2745a"
+    },
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t19-f646322-publication-readback.json",
+      "bytes": 22089,
+      "sha256": "bb653bed927b48d5aad932090b80734106f13767802d88f966ae9d4b30af3208",
+      "recovery_kind": "exact_original_bytes_recovered_and_reverified",
+      "github_unreferenced_blob_sha": "94502b4410aaeabf8b9de6e71c93fa5876b0a3e2"
+    },
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t12-provider-readback.json",
+      "bytes": 3916,
+      "sha256": "bbe1a058b4135f0a619e1b391c3d8f6bc82f7e119263eab1e559ec0cd7490e6e",
+      "recovery_kind": "complete_prior_captured_content_restored",
+      "limitation": "Prior whole-file digest unavailable; historical provider readback, not fresh current-source execution."
+    },
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/privacy-archive-recovery-candidate.json",
+      "bytes": 4494,
+      "sha256": "73c4f105ca77ae5b5603df17c5f76002c674640e2a4e533d0c9e32c3fe7d4b22",
+      "recovery_kind": "separate_recovery_or_fresh_receipt",
+      "limitation": "Interpret its own recovery status, source bindings and limitations. Not presented as the lost original bytes."
+    },
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/privacy-archives-recovered-8310d10.json",
+      "bytes": 786546,
+      "sha256": "ca875ffdf7311e040b306de408bc895df9728ed1a035763e8f4d21957eefea06",
+      "recovery_kind": "separate_recovery_or_fresh_receipt",
+      "limitation": "Interpret its own recovery status, source bindings and limitations. Not presented as the lost original bytes."
+    },
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/archive-privacy-independent-review.json",
+      "bytes": 8211,
+      "sha256": "6fcfdee61a873d4e53ff2d47ea0cd8be215f25727af5221f56a7bd0b3def8619",
+      "recovery_kind": "separate_recovery_or_fresh_receipt",
+      "limitation": "Interpret its own recovery status, source bindings and limitations. Not presented as the lost original bytes."
+    },
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/workflow-review.json",
+      "bytes": 2849,
+      "sha256": "e2ffde7fef29111e96d354a79f785d9d399020205d07a61dc7f6ec10923f35ad",
+      "recovery_kind": "separate_recovery_or_fresh_receipt",
+      "limitation": "Interpret its own recovery status, source bindings and limitations. Not presented as the lost original bytes."
+    },
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t15-svg-animation-independent-readback.json",
+      "bytes": 8925,
+      "sha256": "e14d8ae7b4af2518d92cd0e23830d9396fa73e7d61bdfab281707fc1f784d980",
+      "recovery_kind": "separate_recovery_or_fresh_receipt",
+      "limitation": "Interpret its own recovery status, source bindings and limitations. Not presented as the lost original bytes."
+    },
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t15-animation-guard-review.json",
+      "bytes": 4028,
+      "sha256": "e62f62b21a0743a91e68ef6137d64f3287b6f3120587fc8a5f63d9c02274782d",
+      "recovery_kind": "separate_recovery_or_fresh_receipt",
+      "limitation": "Interpret its own recovery status, source bindings and limitations. Not presented as the lost original bytes."
+    },
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-subprocess-review.json",
+      "bytes": 966,
+      "sha256": "080d65c47432f92a847ae008568dafb07dadabf69267be530169924c1a809121",
+      "recovery_kind": "separate_recovery_or_fresh_receipt",
+      "limitation": "Interpret its own recovery status, source bindings and limitations. Not presented as the lost original bytes."
+    },
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-source-mutation-final-receipt.json",
+      "bytes": 69405,
+      "sha256": "2753b67f78295d6030bef68f15d57e2dd98e421155b19925b4c9db5468a9c846",
+      "recovery_kind": "separate_recovery_or_fresh_receipt",
+      "limitation": "Interpret its own recovery status, source bindings and limitations. Not presented as the lost original bytes."
+    },
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/final-bandit.json",
+      "bytes": 56313,
+      "sha256": "fc4d22788986696d6eacae86752c5afffac53d1b1003a635df16706cd19d0349",
+      "recovery_kind": "separate_recovery_or_fresh_receipt",
+      "limitation": "Interpret its own recovery status, source bindings and limitations. Not presented as the lost original bytes."
+    },
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/count-reconstruction-check.json",
+      "bytes": 2608,
+      "sha256": "6b89afe0cf649de39618a0a83409f6a1fb453cfea4041275cb935607c47b95eb",
+      "recovery_kind": "separate_recovery_or_fresh_receipt",
+      "limitation": "Interpret its own recovery status, source bindings and limitations. Not presented as the lost original bytes."
+    }
+  ],
+  "exact_provider_artifacts": [
+    {
+      "artifact_id": 16884210090,
+      "run_id": 49542740365,
+      "job_id": 152536223245,
+      "bytes": 30616133,
+      "sha256": "94435a081e04e8caed0a83bcd07e040a5899059eb3fc14256c1d5d706463a141",
+      "native_counts": {
+        "total": 5112,
+        "killed": 3591,
+        "survived": 1521
+      },
+      "complete_survivor_list_retained": true,
+      "survivors_reclassified": false
+    },
+    {
+      "artifact_id": 16876863745,
+      "run_id": 49535088931,
+      "job_id": 152509164583,
+      "bytes": 180371,
+      "sha256": "a239cfaad38db9fb8bd90a64502fd03e6d3aaac89213650d340eff3f7d786fb8",
+      "execution_source_prefix": "406c011",
+      "selected_inputs_matching_f646322": 49,
+      "execution_at_f646322_claimed": false
+    }
+  ],
+  "history_policy": "The earlier learning-ledger record remains a dated historical observation. Its unavailable receipt identifiers resolve through this summary. Historical r2 execution does not qualify the corrected scanner.",
+  "evidence_boundary": "Exact recovery, source equivalence, historical execution, fresh readback, current execution and final integrated receiving are distinct claims. No completion, archival or scientific acceptance follows from recovery."
+}

@@ -1,5 +1,5 @@
 {
-  "blocker": "Received main 79e2581 passed configured remote analyzers and Codecov; the unchanged Renovate configuration matches its actual successful strict validation and current provider dashboard. PR #246 requires fresh final-source checks. Real supported-agent Entire session provenance, release attestations and independent published-release verification remain open. The 90-percent gate is combined line/branch coverage.",
+  "blocker": "Received checkpoint main d7f1288 passed its configured remote checks; the shared Renovate preset at 973d9bb passed strict validation. The final reviewed continuation passes the local full harness but awaits fresh remote analyzer and provider readback. Real supported-agent Entire session provenance, release attestations and independent published-release verification remain open. The 90-percent gate is combined line/branch coverage.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     ".github/workflows",
@@ -41,7 +41,22 @@
     "benchmark/evidence/track-completion-2026-12-15/initial-hosted-engineering-receipt.json",
     "benchmark/evidence/track-completion-2026-12-15/privacy-provider-receiving-receipt.json",
     "benchmark/evidence/track-completion-2026-12-15/entire-runtime-preflight.json",
-    "benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json"
+    "benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json",
+    "benchmark/evidence/all-tracks-2026-12-15/received-maintenance-main.json",
+    "benchmark/evidence/all-tracks-2026-12-15/received-checkpoint-main.json",
+    "benchmark/evidence/all-tracks-2026-12-15/validation/attempt2-full-harness-receipt.json",
+    "docs/t00-t20-finalization-2026-12-15.md",
+    ".github/workflows/privacy-secrets.yml",
+    "scripts/scan_evidence_archives.py",
+    "tests/contract/test_evidence_archive_privacy.py",
+    "tests/contract/test_privacy_workflow_config.py",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/t12-provider-readback.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/archive-privacy-independent-review.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/recovery-summary.json",
+    "benchmark/evidence/all-tracks-2026-12-15/validation/attempt2-serialization-review.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/privacy-archive-recovery-candidate.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/privacy-archives-recovered-8310d10.json",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/workflow-review.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -66,5 +81,5 @@
   "title": "CI/CD, supply chain and Entire provenance",
   "track_id": "T12",
   "type": "programme",
-  "updated_at": "2026-12-15T11:38:20.262090+00:00"
+  "updated_at": "2026-12-15T12:41:33.761420+00:00"
 }

@@ -1076,7 +1076,103 @@ by this engineering work. The strict archive validator remains in force.
 `docs/source-mutation-campaign.md`, `docs/t19-reference-verification.md`, and
 `benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json`.
 
-## D054 — Adopt community, security and FAIR standards with observed evidence
+## D054 — Retain bounded engineering improvements and their negative evidence
+
+**Date:** 15 December 2026. **Authority:** the owner's T00–T20 implementation,
+review, repair and archival request; the earlier six-track scope and six-artifact
+source decisions remain separately bounded.
+
+Receive the remaining engineering changes in PR #246 and the parallel maintenance
+source already received through PR #247. Preserve every frozen source, score,
+protocol and T14 D044 boundary. The independent engineering reviews and actual
+executions are summarized in `docs/all-tracks-completion-2026-12-15.md`.
+
+The namespace proposal has a retrospective public-input compatibility and
+contamination record; it does not become a normative gate. The separately
+predeclared grouped/REML candidate removes the dense scale limitation and refits
+variance components, but its actual diagnostic undercoverage remains a failure.
+No seed is replaced, threshold relaxed or failed optimizer start discarded.
+
+The fixed Penpot runtime uses the inspected bounded transport and actual native
+UI export because its pinned Plugin API export fails upstream. Keep that failed
+request and the original readiness failures. Native editable bytes require
+correspondence to the observed application state in addition to valid archive
+structure. Native fixture success does not establish semantic calibration,
+independent reproduction, temporal capability or production operation.
+
+The supplementary mutation lane preserves decorators and canonical source.
+Its versioned second plan covers every declared method in the fixed inventory;
+expected equivalent survivors and the old native counts remain separate. The
+full native receiving campaign is an actual execution gate, not an inferred
+zero-survivor claim. Primary-reference verification and complete hosted bundle
+retention remain distinct from scientific, rights and scholarly approval.
+
+The original T00, T01, T02, T03, T04, T05, T11, T13 and T18 engineering archives
+remain intact. T22–T27 retain their approved acceptance scope. Any proposed
+additional engineering archives must preserve unchanged outstanding requirements
+in linked active acceptance tracks and obtain the required scope decision.
+Do not extend the earlier six-track decision silently or relax the archive
+validator. The complete harness and protected receiving checks remain required.
+
+## D055 — Receive the reviewed T00–T20 engineering integration
+
+**Date:** 15 December 2026. **Authority:** the owner's implementation, review,
+repair and archival request; the earlier six-track scope approval remains bounded.
+
+Continue PR #248 from `f646322`. Preserve native mutation survivors and source-bound
+publication/application artifacts. Receive supplementary SVG animation at E2 only,
+with identical fixture bytes after two explicit runtime guard repairs. Include
+nested work packages in issue accounting. The trusted provider reviews two exact
+historical source-digest findings. Scan changed text ZIPs with bounded extraction,
+complete coverage, original directory sensitivity, literal path components and
+redacted blocking receipts. Other binary contents remain outside that scan scope.
+
+The local executor reset interrupted the first integrated harness (exit 137)
+and left the final archive scan unverified. Recover source explicitly and requalify
+restored bytes. Current evidence is in
+`benchmark/evidence/t00-t20-finalization-2026-12-15/` and
+`docs/t00-t20-finalization-2026-12-15.md`.
+
+No score, frozen protocol, scientific threshold, rights/participant permission,
+release blocker or evidence level changes. Additional engineering archives require
+the separately prepared scope decision and unchanged active acceptance successors.
+
+## D056 — Recover managed local collection operations without migrating stores
+
+**Date:** 15 December 2026. **Authority:** the owner's T00–T20 implementation,
+review and repair request; participant collection and publication remain gated.
+
+Add `HumanCollectionOperationsV2` as an explicit opt-in authenticated store profile.
+Its configuration marker and expanded state authenticator cover the managed-copy
+inventory. The unchanged `HumanCollectionV2` constructor rejects this profile;
+existing stores and the core, HTTP and browser paths are not migrated.
+
+Recovery requires an independently retained checkpoint and a bounded authenticated
+sibling journal. Admission and cleanup validate both under SQLite's writer lock.
+Each live instance retains its newest verified checkpoint floor. Committed progress
+can recover after process loss from the preceding external checkpoint, while an
+ambiguous journal-before-commit state is refused. If the external checkpoint stays
+old, coordinated rollback of both SQLite and the journal to that anchored state
+can remain undetectable without a newer external or live verified checkpoint.
+Nonblocking, no-follow journal reads reject unsafe file types.
+
+Withdrawal commits capability revocation and managed-copy erasure intent before
+unlinking files. Pending erasure resumes before ordinary operations. This guarantee
+covers owned, registered local files and authenticated publication orphans only;
+unmanaged exports, external backups and physical remnants remain unverified.
+Hosting, identity, secret custody, human accessibility and actual participant
+collection still require their existing acceptance. No collection gate is promoted.
+
+**Evidence:** `docs/human-collection-operations-v2.md` and the source-bound
+implementation, qualification and independent-review receipts under
+`benchmark/evidence/t00-t20-finalization-2026-12-15/`.
+
+<a id="d054--adopt-community-security-and-fair-standards-with-observed-evidence"></a>
+
+## D057 — Adopt community, security and FAIR standards with observed evidence
+
+Recorded as D054 in parallel PR #249; indexed as D057 when receiving that merged
+work so decision identifiers remain unique. The original heading anchor is retained.
 
 **Date:** 15 December 2026. **Status:** implementation and receiving validation
 under the owner's homepage and broader repository-standards request.
