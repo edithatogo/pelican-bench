@@ -282,6 +282,19 @@ def test_zip_bounds_check_actual_streams_and_metadata(archive_scan, monkeypatch,
         list(archive_scan["zip_members"](bytes(raw)))
 
 
+def test_forged_directory_count_is_rejected_before_zipfile_construction(archive_scan, monkeypatch):
+    raw = bytearray(zipped([("first.txt", b"first"), ("second.txt", b"second")]))
+    footer = raw.rfind(b"PK\x05\x06")
+    struct.pack_into("<HH", raw, footer + 8, 1, 1)
+
+    def unexpected_parser(*_args: object, **_kwargs: object) -> None:
+        raise AssertionError("Mismatched directory count reached the allocating ZIP parser")
+
+    monkeypatch.setattr(zipfile, "ZipFile", unexpected_parser)
+    with pytest.raises(archive_scan["ArchiveError"], match="zip_directory_mismatch"):
+        list(archive_scan["zip_members"](bytes(raw)))
+
+
 def test_utf8_chunks_cover_all_bytes_and_boundary_identifiers(archive_scan, monkeypatch):
     globals_ = archive_scan["text_chunks"].__globals__
     monkeypatch.setitem(globals_, "MAX_CHUNK_BYTES", 256)

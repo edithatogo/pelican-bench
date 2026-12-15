@@ -138,3 +138,18 @@ Consequential survivor triage, OCR specificity/human adjudication and empirical
 or independent challenge requirements remain open; this does not close P2/P3
 or promote scientific acceptance. Later receiving-follow-up code is not claimed
 to have executed in this native campaign.
+
+## ZIP directory allocation guard — 16 December 2026
+
+- [x] Reproduce a forged directory count reaching the allocating ZIP parser,
+  then validate the complete bounded central-directory walk before constructing
+  `ZipFile`. The regression fails on the previous implementation and passes with
+  the guard; all 47 archive contract tests pass, with one explicit live-provider
+  skip because this environment lacks the qualified scanner runtime.
+- [x] Compare all seven tracked evidence archive outcomes against `8b26bf77`.
+  The six supported text archives retain identical names and all 67,269,044
+  decoded bytes across 843 members. The historical binary archive retains its
+  `member_not_utf8` rejection. This is parser compatibility evidence; it does
+  not relabel the earlier privacy-provider execution as a new scanner run.
+
+T17-P2/P3, isolated-runner qualification and empirical acceptance remain open.

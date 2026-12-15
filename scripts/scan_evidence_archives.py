@@ -237,6 +237,17 @@ def zip_members(data: bytes) -> Iterator[tuple[str, bytes]]:
         or footer + 22 != len(data)
     ):
         raise ArchiveError("unsupported_zip_directory")
+    # Verify the bounded directory walk before ZipFile allocates its member records.
+    cursor = offset
+    for _ in range(count):
+        if cursor + 46 > footer or data[cursor : cursor + 4] != b"PK\x01\x02":
+            raise ArchiveError("invalid_zip_directory")
+        name_len, extra_len, comment_len = struct.unpack_from("<3H", data, cursor + 28)
+        cursor += 46 + name_len + extra_len + comment_len
+        if cursor > footer:
+            raise ArchiveError("invalid_zip_directory")
+    if cursor != footer:
+        raise ArchiveError("zip_directory_mismatch")
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         infos = archive.infolist()
         if len(infos) != count:
