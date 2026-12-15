@@ -209,8 +209,24 @@ are owned by repository standards; they are not represented as installed here.
 - [x] Obtain independent review of the exact source delta, retained adaptations
   and implementation; record its actual disposition in
   `.conductor/vendor/REVIEW.json` and bind the receipt in the lock.
-- [ ] Pass the complete harness and protected hosted checks on the final reviewed
-  commit; verify receiving-main results before claiming the update is received.
+- [x] Qualify the reviewed implementation through the complete hosted harness
+  and all eight protected checks at `0d07545312cfb299b96bf2f5bc507058e03447b3`.
+- [x] Publish the reviewed change as
+  [PR #255](https://github.com/edithatogo/pelican-bench/pull/255), whose current
+  required checks and receiving-main jobs are the authoritative reception record.
+
+The [hosted harness](https://github.com/edithatogo/pelican-bench/actions/runs/49676833121)
+reported 2,519 passing tests, 12 explicit skips, 58 passing subtests and 92.24%
+branch-aware coverage. The
+[Ubuntu clean-clone run](https://github.com/edithatogo/pelican-bench/actions/runs/49676832929)
+also passed, including the synchronized Conductor provenance check. These
+results qualify the unchanged implementation after the final local harness
+attempt was terminated by the environment with exit 137; the terminated attempt
+is not counted as a pass. The
+[live PR checks](https://github.com/edithatogo/pelican-bench/pull/255/checks)
+must qualify the final documentation head, and receiving-main results must be
+verified after a protected merge before claiming reception. This entry does not
+preclaim that merge or a future commit SHA.
 
 Evidence and the update procedure are in
 [Conductor provenance](../../../.conductor/vendor/UPSTREAM.md) and
