@@ -1,0 +1,66 @@
+ M .github/ISSUE_TEMPLATE/bug.yml
+ M .github/ISSUE_TEMPLATE/config.yml
+ M .github/ISSUE_TEMPLATE/scorer-challenge.yml
+ M .github/pull_request_template.md
+ M .github/workflows/ci.yml
+ M .github/workflows/nightly.yml
+ M .github/workflows/openenv-transport.yml
+ M .github/workflows/publication-preparation.yml
+ M .github/workflows/publish-hf.yml
+ M .github/workflows/quality.yml
+ M .github/workflows/release.yml
+ M .github/workflows/rendered-text-audit.yml
+ M .github/workflows/renovate.yml
+ M .github/workflows/security.yml
+ M .github/workflows/sync-issues.yml
+ M .github/workflows/tagged-contract-recovery.yml
+ M AGENTS.md
+ M CITATION.cff
+ M CONTRIBUTING.md
+ M LICENSE
+ M README.md
+ M SECURITY.md
+ M conductor/learning-ledger.jsonl
+ M conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md
+ M docs/data-card.md
+ M docs/decision-log.md
+ M docs/operational-procedures.md
+ M docs/repository-maintenance.md
+ M scripts/publish_github_release.py
+ M src/pelicanbench/provenance.py
+ M src/pelicanbench/validation.py
+ M tests/test_renovate_authority.py
+ M tests/test_runner_manifest.py
+?? .alint.yml
+?? .github/DISCUSSION_TEMPLATE/announcements.yml
+?? .github/DISCUSSION_TEMPLATE/general.yml
+?? .github/DISCUSSION_TEMPLATE/ideas.yml
+?? .github/DISCUSSION_TEMPLATE/q-a.yml
+?? .github/DISCUSSION_TEMPLATE/show-and-tell.yml
+?? .github/ISSUE_TEMPLATE/documentation.yml
+?? .github/ISSUE_TEMPLATE/feature.yml
+?? .github/community-bootstrap.json
+?? .github/workflows/dependency-review.yml
+?? .github/workflows/fair-software.yml
+?? .github/workflows/repository-health.yml
+?? .github/workflows/scorecard.yml
+?? CODE_OF_CONDUCT.md
+?? NOTICE
+?? SUPPORT.md
+?? codemeta.json
+?? docs/evidence/citation-validation-2026-12-15.json
+?? docs/evidence/codeql-alert-1-2026-12-15.json
+?? docs/evidence/community-bootstrap-2026-12-15-context.json
+?? docs/evidence/community-bootstrap-2026-12-15.json
+?? docs/evidence/fair-software-2026-12-15.json
+?? docs/evidence/harness-attempt-1-2026-12-15.json
+?? docs/evidence/homepage-independent-review-2026-12-15.json
+?? docs/evidence/security-insights-2026-12-15.json
+?? docs/evidence/workflow-lifecycle-2026-12-15.json
+?? docs/fair-software.md
+?? docs/getting-started.md
+?? docs/programme-overview.md
+?? docs/repository-standards.md
+?? scripts/check_release_inputs.py
+?? security-insights.yml
+?? tests/contract/test_release_input_handoff.py

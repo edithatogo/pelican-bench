@@ -1,0 +1,83 @@
+{
+  "claim": "Missing local tools are not represented as having passed; repository-native fallbacks run separately.",
+  "local_tools_available": 4,
+  "missing_ci_tools": [
+    "vale",
+    "cargo"
+  ],
+  "schema_version": "1.0.0",
+  "tools": [
+    {
+      "available_locally": true,
+      "kind": "executable",
+      "location": "/workspace/scratch/c29548d6362f/pelican-bench/.venv/bin/ruff",
+      "required_in_ci": true,
+      "tool": "ruff",
+      "verification_state": "locally-runnable"
+    },
+    {
+      "available_locally": true,
+      "kind": "executable",
+      "location": "/workspace/scratch/c29548d6362f/pelican-bench/.venv/bin/ty",
+      "required_in_ci": true,
+      "tool": "ty",
+      "verification_state": "locally-runnable"
+    },
+    {
+      "available_locally": true,
+      "kind": "executable",
+      "location": "/workspace/scratch/c29548d6362f/pelican-bench/.venv/bin/basedpyright",
+      "required_in_ci": true,
+      "tool": "basedpyright",
+      "verification_state": "locally-runnable"
+    },
+    {
+      "available_locally": false,
+      "kind": "executable",
+      "location": null,
+      "required_in_ci": true,
+      "tool": "vale",
+      "verification_state": "deferred-to-ci"
+    },
+    {
+      "available_locally": true,
+      "kind": "module",
+      "location": null,
+      "required_in_ci": true,
+      "tool": "hypothesis",
+      "verification_state": "locally-runnable"
+    },
+    {
+      "available_locally": false,
+      "kind": "executable",
+      "location": null,
+      "required_in_ci": false,
+      "tool": "mutmut",
+      "verification_state": "deferred-to-ci"
+    },
+    {
+      "available_locally": false,
+      "kind": "executable",
+      "location": null,
+      "required_in_ci": true,
+      "tool": "cargo",
+      "verification_state": "deferred-to-ci"
+    },
+    {
+      "available_locally": false,
+      "kind": "executable",
+      "location": null,
+      "required_in_ci": false,
+      "tool": "mojo",
+      "verification_state": "deferred-to-ci"
+    },
+    {
+      "available_locally": false,
+      "kind": "executable",
+      "location": null,
+      "required_in_ci": false,
+      "tool": "entire",
+      "verification_state": "deferred-to-ci"
+    }
+  ]
+}

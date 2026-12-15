@@ -9,7 +9,17 @@
 
 ## Rights policy
 
-Public availability does not establish redistribution rights. `data/sources/source-registry.json` records identity and intended use; `data/sources/rights-ledger.json` records the operative decision by artifact class. The repository currently redistributes only project-original fixtures and permitted metadata.
+Public availability does not establish redistribution rights.
+[`source-registry.json`](../data/sources/source-registry.json) records identity and
+intended use; [`rights-ledger.json`](../data/sources/rights-ledger.json) records the
+operative decision by artifact class. The repository redistributes project-original
+fixtures, permitted metadata, and the six exact MIT-licensed SVGs in the
+[approved inventory](../data/candidates/licensed-history/manifest.json), together
+with their [MIT notice](../data/candidates/licensed-history/LICENSE).
+The 15 December 2026 steward decision applies to that inventory only. It does not
+establish authentic model-generation provenance, scientific admission, or a right
+to mirror other historical works. Prospective outputs retain their provider and
+per-artifact rights conditions.
 
 ## Sensitive data
 

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "scope": "reporter code extracted from candidate workflow; actual pinned native outputs plus controlled mutations",
+  "workflow_sha256": "95a939a122ddcdd9f0183cf50d5564ed7fcf2584ad411cab80b6d244a5e936c7",
+  "checks": [
+    {
+      "tool": "alint",
+      "case": "actual-complete-report",
+      "returncode": 0,
+      "expected": "accepted",
+      "passed": true
+    },
+    {
+      "tool": "alint",
+      "case": "empty-report",
+      "returncode": 1,
+      "expected": "rejected",
+      "passed": true
+    },
+    {
+      "tool": "alint",
+      "case": "incomplete-report",
+      "returncode": 1,
+      "expected": "rejected",
+      "passed": true
+    },
+    {
+      "tool": "alint",
+      "case": "same-count-replaced-rule",
+      "returncode": 1,
+      "expected": "rejected",
+      "passed": true
+    },
+    {
+      "tool": "repohealth",
+      "case": "actual-complete-report",
+      "returncode": 0,
+      "expected": "accepted",
+      "passed": true
+    },
+    {
+      "tool": "repohealth",
+      "case": "empty-report",
+      "returncode": 1,
+      "expected": "rejected",
+      "passed": true
+    },
+    {
+      "tool": "repohealth",
+      "case": "incomplete-report",
+      "returncode": 1,
+      "expected": "rejected",
+      "passed": true
+    },
+    {
+      "tool": "repohealth",
+      "case": "same-count-replaced-rule",
+      "returncode": 1,
+      "expected": "rejected",
+      "passed": true
+    },
+    {
+      "tool": "alint",
+      "case": "mandatory-error-downgraded",
+      "returncode": 1,
+      "expected": "rejected",
+      "passed": true
+    },
+    {
+      "tool": "alint",
+      "case": "additional-rule-preserves-bundle",
+      "returncode": 0,
+      "expected": "accepted",
+      "passed": true
+    },
+    {
+      "tool": "repohealth",
+      "case": "unknown-check-status",
+      "returncode": 1,
+      "expected": "rejected",
+      "passed": true
+    }
+  ]
+}

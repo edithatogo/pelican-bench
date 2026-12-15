@@ -1134,7 +1134,10 @@ def _validate_renovate_authority(project: Path) -> list[ValidationFinding]:
         r"    paths: \[renovate\.json, \.github/workflows/renovate\.yml\]\n"
         r"  push:\n    branches: \[main\]\n"
         r"    paths: \[renovate\.json, \.github/workflows/renovate\.yml\]\n"
-        r"  workflow_dispatch:\npermissions:\n  contents: read\njobs:\n  renovate:\n"
+        r"  workflow_dispatch:\npermissions:\n  contents: read\n"
+        r"(?:concurrency:\n  group: renovate-validation-\$\{\{ github\.ref \}\}\n"
+        r"  cancel-in-progress: true\n)?"
+        r"jobs:\n  renovate:\n"
         r"    uses: edithatogo/renovate-config/\.github/workflows/validate\.yml@[0-9a-f]{40}\n"
         r"    with:\n      config-path: renovate\.json\n"
     )

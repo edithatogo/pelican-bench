@@ -1,0 +1,14 @@
+version: 1
+# The separately pinned upstream plugin is not repository-authored source.
+ignore:
+  - .agents/plugins/conductor/**
+extends:
+  - alint://bundled/oss-baseline@v1
+  - alint://bundled/ci/github-actions@v1
+rules:
+  - id: oss-readme-exists
+    level: error
+  - id: oss-license-exists
+    level: error
+  - id: gha-pin-actions-to-sha
+    level: error

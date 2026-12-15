@@ -1,0 +1,95 @@
+.............                                                            [100%]
+============================ Hypothesis Statistics =============================
+tests/property/test_core_properties.py::test_hypothesis_content_hash_property:
+
+  - during generate phase (0.96 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 1000 passing, 0 failing, and 248 invalid test cases
+    - Events:
+      * 54.89%, Retried draw from text(characters(codec='utf-8'), min_size=1, max_size=8).filter(not_yet_in_unique_list) to satisfy filter
+
+  - Stopped because settings.max_examples=1000
+
+
+tests/property/test_generated_safety_properties.py::test_external_references_fail_closed_with_generated_padding:
+
+  - during generate phase (0.66 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 1000 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+tests/property/test_generated_safety_properties.py::test_svg_canonical_identity_is_attribute_order_invariant:
+
+  - during generate phase (0.78 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 1000 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+tests/property/test_generated_safety_properties.py::test_generated_canvas_actions_round_trip_through_undo:
+
+  - during generate phase (1.50 seconds):
+    - Typical runtimes: ~ 0-2 ms, of which < 1ms in data generation
+    - 1000 passing, 0 failing, and 142 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+tests/property/test_generated_safety_properties.py::test_canvas_serialization_escapes_generated_labels:
+
+  - during generate phase (0.58 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 1000 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+tests/property/test_generated_safety_properties.py::test_event_attributes_are_rejected_for_generated_case_variants:
+
+  - during generate phase (0.84 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 1000 passing, 0 failing, and 65 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+tests/property/test_generated_safety_properties.py::test_rejected_canvas_updates_leave_state_history_and_events_unchanged:
+
+  - during generate phase (0.51 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 1000 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+tests/property/test_generated_safety_properties.py::test_utf8_resource_limit_is_measured_in_bytes:
+
+  - during generate phase (0.60 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 1000 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+tests/property/test_generated_safety_properties.py::test_element_resource_limit_includes_the_root:
+
+  - during generate phase (0.07 seconds):
+    - Typical runtimes: ~ 0-1 ms, of which < 1ms in data generation
+    - 64 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because nothing left to do
+
+
+tests/property/test_source_rights_properties.py::test_arbitrary_unregistered_sources_fail_closed:
+
+  - during generate phase (0.80 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 1000 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=1000
+
+
+13 passed in 8.61s

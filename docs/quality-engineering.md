@@ -42,7 +42,7 @@ The dependency-free checks include:
 - JSON, JSONL, TOML and workflow validation;
 - immutable GitHub Action pin validation;
 - terminology, unsupported maturity-claim and placeholder checks;
-- five mandatory source-level mutation sentinels;
+- nine mandatory source-level mutation sentinels;
 - contract, candidate, empirical-NLP and assurance validation; and
 - deterministic task, pilot, publication, SBOM and run-manifest replay.
 
@@ -96,6 +96,64 @@ a second scheduled dependency updater. Hosted provider activity and current
 manager coverage must be evidenced separately; no competing Dependabot config.
 The shared validator is pinned, and any change to its caller shape requires
 review with the local repository-contract tests. See T12/#84.
+
+## Generated testing, fuzzing and profiling
+
+The [assurance-depth workflow](../.github/workflows/assurance-depth.yml) runs on
+relevant changes, weekly and on demand. It selects the existing Hypothesis `ci`
+profile with up to 1,000 examples per property and records seed `20261215`,
+actual example statistics, JUnit results and source hashes. Finite input spaces
+can exhaust before that configured limit. The ordinary harness retains the
+smaller development profile.
+
+The property suite includes generated SVG event-handler and external-reference
+rejection, UTF-8 byte and element limits, canonical identity under attribute
+permutation, canvas undo, atomic rejection and escaped labels. The earlier
+content-hash and source-rights properties now inherit the selected profile and
+report their statistics directly; each source-rights example owns fresh
+temporary state. Generated tests complement deterministic simulation, contract
+and metamorphic tests; none establishes scientific calibration.
+
+The native harness already runs 130 seeded SVG mutation cases and 60 cases
+guided by Python line coverage. The security job adds 520 seeded cases. The
+extended workflow runs 260 seeded and 120 guided cases for each of three recorded
+seeds: 17, 20260801 and 20261215. GNU `timeout` gives every campaign 180 seconds
+plus a five-second termination grace period; a timeout fails the job and partial
+artifacts remain available. The native per-case budget is measured after a case
+returns, so it does not itself terminate a hung case.
+
+Guidance currently chooses among 13 fixed mutators applied to one public SVG.
+It records executed parser/renderer lines; it does not provide native edge
+instrumentation, an evolving corpus, automatic minimization or an OSS-Fuzz
+integration. Failing cases need reproduction, reduction and a permanent
+regression test. Those are explicit next steps, not capabilities inferred from
+the OpenSSF workflow or a green fuzz run.
+
+The [fixture profiler](profiling.md) separately records uninstrumented CPU/wall
+timings, cProfile output, Python allocation peaks and whole-worker Linux RSS.
+It verifies all fixture outputs across repeated passes and enforces real process
+resource guards. Its timing results are diagnostic. A versioned performance
+regression budget requires a representative workload, matched machine/runtime
+conditions and an explicit noise tolerance before it can become a stable gate.
+
+## Mutation evidence and remaining sensitivity
+
+The nine mutation smoke sentinels test selected consequential behavior changes.
+Their pass is separate from the full native mutmut campaign. The retained
+[hosted campaign receipt](../benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-9d68ddf-receipt.json)
+records 5,103 tested mutants: 3,577 killed and 1,526 survived, with no unattempted
+or timed-out mutants. The killed fraction is approximately 70.10%; successful
+campaign execution does not imply an accepted sensitivity threshold.
+
+That receipt belongs to source `9d68ddf4` and its recorded hosted merge checkout.
+The 14 configured target files were unchanged at the initial homepage candidate,
+but later test additions still require their own campaign observation before
+claiming a changed mutation score. The engine generated mutants in 13 targets;
+the decorated `CanvasEnvironment` class has no native results in that receipt.
+The new generated canvas invariants improve behavioral coverage without claiming
+to repair that engine limitation. Keep the full survivor inventory, triage
+consequential survivors and record any justified equivalent mutant separately.
+Do not remove targets or classify untested code as killed to improve the score.
 
 ## Mutation workspace
 

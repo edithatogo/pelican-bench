@@ -1,0 +1,172 @@
+name: Repository health
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+  schedule:
+    - cron: '47 18 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repository-health-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  community-standards:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Validate candidate community files and observed account defaults
+        uses: edithatogo/repository-standards/.github/actions/community-standards@157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e
+
+  alint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Run checksum-verified ALint without repository command execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/alint-evidence"
+          mkdir -p "$evidence"
+          git rev-parse HEAD > "$evidence/source-revision.txt"
+          git -c core.fsmonitor=false status --porcelain=v1 --untracked-files=all > "$evidence/source-status.txt"
+          date -u +'%Y-%m-%dT%H:%M:%SZ' > "$evidence/observed-at.txt"
+          sha256sum .alint.yml > "$evidence/config.sha256"
+          sha256sum .github/workflows/repository-health.yml > "$evidence/workflow.sha256"
+          tool_dir=$(mktemp -d "$RUNNER_TEMP/alint.XXXXXX")
+          trap 'rm -rf -- "$tool_dir"' EXIT
+          curl --fail --silent --show-error --location --retry 2 --connect-timeout 15 \
+            --max-time 90 --proto '=https' --proto-redir '=https' \
+            --output "$tool_dir/tool.tgz" \
+            https://github.com/zeropier/alint/releases/download/v0.24.0/alint-v0.24.0-x86_64-unknown-linux-musl.tar.gz
+          printf '%s  %s\n' \
+            8ce7767b2d3da8dcdb932813b2017968403028c67ef4e31bf31b288171a0d5dd \
+            "$tool_dir/tool.tgz" | sha256sum --check --strict
+          tar -xzOf "$tool_dir/tool.tgz" alint-v0.24.0-x86_64-unknown-linux-musl/alint > "$tool_dir/alint"
+          chmod 0755 "$tool_dir/alint"
+          "$tool_dir/alint" --version > "$evidence/version.txt"
+          sha256sum "$tool_dir/alint" > "$evidence/binary.sha256"
+          status=0
+          "$tool_dir/alint" check . --untrusted --no-spawn --format json \
+            > "$evidence/report.json" || status=$?
+          ALINT_EVIDENCE="$evidence" python3 -I - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          evidence = Path(os.environ['ALINT_EVIDENCE'])
+          report = json.loads((evidence / 'report.json').read_text())
+          results = report['results']
+          assert report['schema_version'] == 1
+          by_id = {row['id']: row for row in results}
+          expected_ids = {
+              'oss-readme-exists', 'oss-license-exists', 'oss-license-non-empty',
+              'oss-readme-non-stub', 'oss-security-policy-exists',
+              'oss-security-policy-non-empty', 'oss-dependency-update-tool',
+              'oss-codeowners-exists', 'oss-codeowners-non-empty',
+              'oss-code-of-conduct-exists', 'oss-gitignore-exists',
+              'oss-no-merge-conflict-markers', 'oss-no-bidi-controls',
+              'oss-final-newline', 'oss-no-trailing-whitespace',
+              'gha-workflow-contents-read', 'gha-pin-actions-to-sha',
+              'gha-workflow-has-name',
+          }
+          mandatory_errors = {'oss-readme-exists', 'oss-license-exists', 'gha-pin-actions-to-sha'}
+          assert len(by_id) == len(results) and expected_ids <= by_id.keys()
+          assert all(by_id[rule]['level'] == 'error' for rule in mandatory_errors)
+          assert report['summary']['total_analysis_failures'] == 0
+          assert all(not row['analysis_failures'] for row in results)
+          with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a') as stream:
+              stream.write('## ALint 0.24.0\n\n')
+              stream.write('Repository checks completed with no analysis failures. Error-level findings fail this job.\n\n')
+              stream.write('The pinned upstream Conductor submodule is outside this first-party scan.\n\n')
+              stream.write('```json\n' + json.dumps(report['summary'], indent=2) + '\n```\n')
+          PY
+          exit "$status"
+      - name: Retain ALint results including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: alint-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/alint-evidence
+          if-no-files-found: error
+          retention-days: 14
+
+  repohealth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - name: Record an advisory RepoHealth assessment
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/repohealth-evidence"
+          mkdir -p "$evidence"
+          git rev-parse HEAD > "$evidence/source-revision.txt"
+          git -c core.fsmonitor=false status --porcelain=v1 --untracked-files=all > "$evidence/source-status.txt"
+          date -u +'%Y-%m-%dT%H:%M:%SZ' > "$evidence/observed-at.txt"
+          sha256sum .github/workflows/repository-health.yml > "$evidence/workflow.sha256"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          tool_dir=$(mktemp -d "$RUNNER_TEMP/repohealth.XXXXXX")
+          trap 'rm -rf -- "$tool_dir"' EXIT
+          curl --fail --silent --show-error --location --retry 2 --connect-timeout 15 \
+            --max-time 90 --proto '=https' --proto-redir '=https' \
+            --output "$tool_dir/tool.tgz" \
+            https://github.com/spbuilds/repohealth/releases/download/v0.5.3/repohealth_0.5.3_linux_amd64.tar.gz
+          printf '%s  %s\n' \
+            68a2fee769ae8f3652d503d07508a91ec1cf73c8463b6846d030762f6d2459d2 \
+            "$tool_dir/tool.tgz" | sha256sum --check --strict
+          tar -xzOf "$tool_dir/tool.tgz" repohealth > "$tool_dir/repohealth"
+          chmod 0755 "$tool_dir/repohealth"
+          "$tool_dir/repohealth" --version > "$evidence/version.txt"
+          sha256sum "$tool_dir/repohealth" > "$evidence/binary.sha256"
+          "$tool_dir/repohealth" . --format json > "$evidence/report.json"
+          REPOHEALTH_EVIDENCE="$evidence" python3 -I - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          report = json.loads((Path(os.environ['REPOHEALTH_EVIDENCE']) / 'report.json').read_text())
+          assert report['schema_version'] == '1.0' and report['version'] == '0.5.3'
+          expected_ids = {
+              'DOC-01', 'DOC-02', 'DOC-03', 'DOC-04', 'DOC-05', 'DOC-06', 'DOC-07',
+              'TST-01', 'TST-02', 'TST-03', 'TST-04', 'TST-05',
+              'CI-01', 'CI-02', 'CI-03', 'CI-04',
+              'DEP-01', 'DEP-02', 'DEP-03', 'DEP-05',
+              'SEC-02', 'SEC-03', 'SEC-04', 'SEC-05',
+              'STAT-01', 'STAT-02', 'STAT-03', 'STAT-04',
+              'ACT-01', 'ACT-02', 'ACT-03', 'ACT-04', 'ACT-05',
+              'TODO-01', 'TODO-02', 'TODO-03',
+          }
+          assert {row['id'] for row in report['checks']} == expected_ids
+          assert len(report['checks']) == len(expected_ids)
+          assert all(row['status'] in {'full', 'partial', 'none', 'skipped'} for row in report['checks'])
+          assert len(report['categories']) == 8 and report['files_analyzed'] > 0
+          assert isinstance(report['score'], int) and 0 <= report['score'] <= 100
+          skipped = [row['id'] for row in report['checks'] if row['status'] == 'skipped']
+          with Path(os.environ['GITHUB_STEP_SUMMARY']).open('a') as stream:
+              stream.write('## RepoHealth 0.5.3 — advisory\n\n')
+              stream.write(f"Observed score: {report['score']}/100. No score threshold is enforced.\n\n")
+              stream.write(f"Skipped checks: {', '.join(skipped) if skipped else 'none'}. These are not passing checks.\n\n")
+              stream.write('The score uses file heuristics and the evaluation date. It does not establish actual test coverage, branch protection, security or scientific validity.\n')
+          PY
+      - name: Retain the complete RepoHealth assessment
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: repohealth-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/repohealth-evidence
+          if-no-files-found: error
+          retention-days: 14

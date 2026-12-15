@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import re
 import shutil
@@ -18,7 +19,17 @@ from pathlib import Path
 from typing import Any, Protocol
 from urllib.parse import quote
 
-from pelicanbench.io import file_hash, write_json
+# The privileged publication job has no project dependencies installed. Load the
+# reviewed standard-library helper directly, without package __init__/pydantic.
+_IO_SPEC = importlib.util.spec_from_file_location(
+    "release_io", Path(__file__).resolve().parents[1] / "src/pelicanbench/io.py"
+)
+if _IO_SPEC is None or _IO_SPEC.loader is None:
+    raise RuntimeError("release I/O helper is unavailable")
+_IO = importlib.util.module_from_spec(_IO_SPEC)
+_IO_SPEC.loader.exec_module(_IO)
+file_hash = _IO.file_hash
+write_json = _IO.write_json
 
 MAX_ASSETS = 256
 MAX_ASSET_BYTES = 2 * 1024 * 1024 * 1024

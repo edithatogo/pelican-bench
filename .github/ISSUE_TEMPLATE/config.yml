@@ -1,8 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Security vulnerability
-    url: https://github.com/edithatogo/pelican-bench/security/advisories/new
-    about: Report vulnerabilities privately instead of opening a public issue.
-  - name: Research governance or rights question
-    url: https://github.com/edithatogo/pelican-bench/discussions
-    about: Raise non-implementation governance, participation or rights questions for accountable review.
+  - name: Usage and research questions
+    url: https://github.com/edithatogo/pelican-bench/discussions/categories/q-a
+    about: Ask non-sensitive setup, interpretation or research-governance questions.
+  - name: Security, privacy or sensitive rights concern
+    url: https://github.com/edithatogo/pelican-bench/blob/main/SECURITY.md
+    about: Follow the private reporting instructions; do not publish sensitive evidence in an issue.
+  - name: Community conduct concern
+    url: https://github.com/edithatogo/pelican-bench/blob/main/CODE_OF_CONDUCT.md
+    about: Read the conduct policy and its private reporting and escalation routes.

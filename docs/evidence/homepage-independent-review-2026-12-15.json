@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "reviewer": "homepage_community independent agent",
+  "scope": "Licence, citation/CodeMeta, security/data rights, RO-Crate metadata and generated verification-script change",
+  "snapshot": "Working tree; reviewed files bound individually by SHA-256",
+  "base_commit": "d7f128830a7f5c89248ce22fcb6e300b773ed187",
+  "verdict": "no_remaining_blocking_findings_within_reviewed_scope",
+  "reviewed_files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "d8bf1cbfd5ba47cfb6f5115a836256400931818ac8f5bef24409aea143922fc2",
+    "CITATION.cff": "5e35e99176106a0294b9f9de8f5711e98ad590a7e403b2dc453c90030976e0a7",
+    "codemeta.json": "1e9452c20e41bb75c8dbca9ab945151c212fa194d22b792eadb66833ab899cb7",
+    "SECURITY.md": "666143cb2856c3ef25ec121a4217a9841bb8a1bbc8918c016287b517a23ff515",
+    "docs/data-card.md": "de8048af8fe07eb68b3c5f13ec7e4b12c160f99ce37a7ad08ebf56c13a5df9a8",
+    "src/pelicanbench/provenance.py": "2042d77dacd3ed922dbed058b22971209d31e8a6a4b83c08df81bb1073fb63ed",
+    "tests/test_runner_manifest.py": "9ddddfa3efbde729c0b69d5e0b01c256999efa495806e95470d2135cd6ecf95f"
+  },
+  "resolved_findings": [
+    {
+      "finding": "CodeMeta 3.0 document used the v2 contIntegration term",
+      "resolution": "Changed to continuousIntegration; re-read final file",
+      "source": "https://codemeta.github.io/terms/"
+    },
+    {
+      "finding": "Inherited CFF release date lacked support for the stated version",
+      "resolution": "Removed date-released; current-main citation still requests exact commit",
+      "evidence": "Local v0.4.0-alpha.1 annotated tag dates to 2026-08-02; GitHub release collection returned no published assets"
+    }
+  ],
+  "validation": [
+    {
+      "command": "PYTHONPATH=src /workspace/scratch/c29548d6362f/pelican-bench/.venv/bin/python -m pytest -q tests/test_runner_manifest.py",
+      "result": "13 passed"
+    },
+    {
+      "command": "Public fixture followed by bash artifacts/homepage-fixture-reviewed/reproduce.sh",
+      "result": "Verified final run:25bf85abe0e4b362268f"
+    },
+    {
+      "comparison": "Prior fixture artifacts/homepage-fixture against artifacts/homepage-fixture-reviewed",
+      "result": "All 10 bound artifacts other than reproduce.sh are byte-identical; includes source, canonical PNG, scores and results"
+    },
+    {
+      "command": "PYTHONPATH=src /workspace/scratch/c29548d6362f/pelican-bench/.venv/bin/python -m pelicanbench.cli verify-study-protocol --lock benchmark/protocol/v1-study-lock.json",
+      "result": "valid=true, checked_files=61, zero errors/missing/mismatches"
+    }
+  ],
+  "assessment": {
+    "licensing": "Complete Apache-2.0 text and retained copyright; third-party material preserves its own licence and exact rights decisions",
+    "metadata": "Software identity/ORCID consistent; no invented DOI or methods-paper reference",
+    "ro_crate": "Description and contextual rights entity satisfy the checked RO-Crate 1.1 root fields without assigning a blanket licence to generated or third-party artifacts",
+    "security": "Accurately describes in-process fixture rendering and private-report fallback; operational activation separately verified by root",
+    "provenance": "Generated script now reports current manifest identity without weakening artifact hash comparison"
+  },
+  "limitations": [
+    "No full harness or hosted CI rerun performed by this reviewer; final integration remains root responsibility",
+    "No independent scientific calibration or FAIR certification inferred from structural metadata",
+    "First protocol command omitted --lock and failed because its default artifact file was absent; corrected explicit locked-file verification passed"
+  ]
+}

@@ -1,0 +1,22 @@
+name: Documentation report
+description: Report missing, incorrect or difficult-to-follow documentation
+title: "[Docs] "
+labels: [documentation]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Page, section and revision
+      description: Link the affected page and identify its release or commit if known.
+    validations: {required: true}
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Describe what is missing or misleading and what you were trying to do.
+    validations: {required: true}
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction or supporting evidence
+      description: Include a safe reproducible command or authoritative source where useful.

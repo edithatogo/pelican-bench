@@ -1,13 +1,39 @@
 name: Scorer challenge
 description: High score without genuine task completion
 title: "[Scorer challenge] "
-labels: ["type:scorer-challenge", "security:review"]
+labels: [bug]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a safe public reproduction. Report active payloads, security vulnerabilities or sealed-task exposure through [SECURITY.md](https://github.com/edithatogo/pelican-bench/blob/main/SECURITY.md).
+  - type: input
+    id: revision
+    attributes:
+      label: Commit, task and scorer versions
+      description: Identify the public task and any assessor/model revision used.
+    validations: {required: true}
   - type: textarea
     id: artifact
-    attributes: {label: Artifact and score, description: Do not include active or sensitive payloads; attach a minimal safe reproduction.}
+    attributes:
+      label: Artifact and score
+      description: Provide safe source or render links, hashes, the command and score output. Preserve third-party rights.
     validations: {required: true}
   - type: textarea
     id: failure
-    attributes: {label: Why the task was not genuinely completed}
+    attributes:
+      label: Why the task was not genuinely completed
+      description: Identify the dimension being exploited and a concrete counterexample.
     validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected assessment and comparison
+      description: Describe a meaningful comparator or regression test, if available.
+  - type: checkboxes
+    id: safe_report
+    attributes:
+      label: Public-report check
+      options:
+        - label: The example is safe to publish and contains no active payload, sealed task, private record or restricted source media.
+          required: true

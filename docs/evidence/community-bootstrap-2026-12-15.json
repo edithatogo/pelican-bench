@@ -1,0 +1,200 @@
+{
+  "checks": {
+    "agents": {
+      "details": [],
+      "paths": [
+        "AGENTS.md"
+      ],
+      "source": "local",
+      "status": "pass"
+    },
+    "code_of_conduct": {
+      "details": [],
+      "paths": [
+        "CODE_OF_CONDUCT.md"
+      ],
+      "source": "local",
+      "status": "pass"
+    },
+    "contributing": {
+      "details": [],
+      "paths": [
+        "CONTRIBUTING.md"
+      ],
+      "source": "local",
+      "status": "pass"
+    },
+    "dependency_updates": {
+      "details": [
+        "Configuration observed; provider activation and complete ecosystem coverage are unverified"
+      ],
+      "paths": [
+        "renovate.json"
+      ],
+      "source": "local",
+      "status": "pass"
+    },
+    "devcontainer": {
+      "details": [
+        "No custom development container requested"
+      ],
+      "paths": [],
+      "source": "missing",
+      "status": "not_applicable"
+    },
+    "discussion_templates": {
+      "details": [],
+      "paths": [
+        ".github/DISCUSSION_TEMPLATE/announcements.yml",
+        ".github/DISCUSSION_TEMPLATE/general.yml",
+        ".github/DISCUSSION_TEMPLATE/ideas.yml",
+        ".github/DISCUSSION_TEMPLATE/q-a.yml",
+        ".github/DISCUSSION_TEMPLATE/show-and-tell.yml"
+      ],
+      "source": "local",
+      "status": "pass"
+    },
+    "editorconfig": {
+      "details": [],
+      "paths": [
+        ".editorconfig"
+      ],
+      "source": "local",
+      "status": "pass"
+    },
+    "env_example": {
+      "details": [],
+      "paths": [
+        ".env.example"
+      ],
+      "source": "local",
+      "status": "pass"
+    },
+    "gitignore": {
+      "details": [],
+      "paths": [
+        ".gitignore"
+      ],
+      "source": "local",
+      "status": "pass"
+    },
+    "issue_chooser": {
+      "details": [],
+      "paths": [
+        ".github/ISSUE_TEMPLATE/config.yml"
+      ],
+      "source": "local",
+      "status": "pass"
+    },
+    "issue_templates": {
+      "details": [],
+      "paths": [
+        ".github/ISSUE_TEMPLATE/bug.yml",
+        ".github/ISSUE_TEMPLATE/documentation.yml",
+        ".github/ISSUE_TEMPLATE/feature.yml",
+        ".github/ISSUE_TEMPLATE/scorer-challenge.yml"
+      ],
+      "source": "local",
+      "status": "pass"
+    },
+    "pull_request_template": {
+      "details": [],
+      "paths": [
+        ".github/pull_request_template.md"
+      ],
+      "source": "local",
+      "status": "pass"
+    },
+    "readme": {
+      "details": [],
+      "paths": [
+        "README.md"
+      ],
+      "source": "local",
+      "status": "pass"
+    },
+    "security": {
+      "details": [],
+      "paths": [
+        "SECURITY.md"
+      ],
+      "source": "local",
+      "status": "pass"
+    },
+    "support": {
+      "details": [],
+      "paths": [
+        "SUPPORT.md"
+      ],
+      "source": "local",
+      "status": "pass"
+    },
+    "template_repository": {
+      "details": [
+        "Template flag is caller-supplied observed metadata, not inferred from filenames"
+      ],
+      "paths": [],
+      "source": "metadata",
+      "status": "not_applicable"
+    },
+    "workflows": {
+      "details": [
+        "Workflow structure observed; execution and required checks are not certified"
+      ],
+      "paths": [
+        ".github/workflows/assurance-depth.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/clean-clone.yml",
+        ".github/workflows/dependency-review.yml",
+        ".github/workflows/fair-software.yml",
+        ".github/workflows/local-cpu-canary.yml",
+        ".github/workflows/merge-conflict-reconcile.yml",
+        ".github/workflows/model-qualification.yml",
+        ".github/workflows/mutation.yml",
+        ".github/workflows/nightly.yml",
+        ".github/workflows/openenv-transport.yml",
+        ".github/workflows/penpot-native.yml",
+        ".github/workflows/privacy-secrets.yml",
+        ".github/workflows/profiling.yml",
+        ".github/workflows/publication-preparation.yml",
+        ".github/workflows/publish-hf.yml",
+        ".github/workflows/quality.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/rendered-text-audit.yml",
+        ".github/workflows/renovate.yml",
+        ".github/workflows/repository-health.yml",
+        ".github/workflows/repository-maintenance.yml",
+        ".github/workflows/scene-fixtures.yml",
+        ".github/workflows/scorecard.yml",
+        ".github/workflows/security.yml",
+        ".github/workflows/sync-issues.yml",
+        ".github/workflows/tagged-contract-recovery.yml",
+        ".github/workflows/test-taxonomy.yml"
+      ],
+      "source": "local",
+      "status": "pass"
+    }
+  },
+  "conformant": true,
+  "failures": [],
+  "limitations": [
+    "Read-only source and caller-supplied settings audit; hosted execution, credential availability and reporting-channel activation are not verified",
+    "Baseline YAML form subset; unsupported forms, JSON5 and JSONC are not silently certified"
+  ],
+  "metadata": {
+    "defaults_repository": "edithatogo/.github",
+    "defaults_revision": "b7902e7bbbad92dbc93c2b75164ca010308088ac",
+    "defaults_visibility": "public",
+    "discussion_categories": [
+      "announcements",
+      "general",
+      "ideas",
+      "q-a",
+      "show-and-tell"
+    ],
+    "has_discussions": true,
+    "is_template": false,
+    "repository": "edithatogo/pelican-bench"
+  },
+  "schema_version": 1
+}

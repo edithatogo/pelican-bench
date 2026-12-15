@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "scope": "YAML structure and exact changed-field inspection; no hosted execution claimed",
+  "source_base": "d7f128830a7f5c89248ce22fcb6e300b773ed187",
+  "checks": [
+    {
+      "workflow": "nightly.yml",
+      "sha256": "450695d7748c8d014c154278b194f4fe5abe0892fd2b23e39a7176baeb335258",
+      "concurrency": {
+        "group": "nightly-${{ github.ref }}",
+        "cancel-in-progress": "true"
+      },
+      "unchanged_triggers_and_job_semantics": true,
+      "unchanged_immutable_action_references": true
+    },
+    {
+      "workflow": "openenv-transport.yml",
+      "sha256": "737ea6ae4314843de12b56a91509ce38defeb07610b67dd0e380d5cab15358b6",
+      "concurrency": {
+        "group": "openenv-transport-${{ github.ref }}",
+        "cancel-in-progress": "true"
+      },
+      "unchanged_triggers_and_job_semantics": true,
+      "unchanged_immutable_action_references": true
+    },
+    {
+      "workflow": "publication-preparation.yml",
+      "sha256": "9ba209d1cd8669ff6cfb820e618b455afa81e8c69e7ad33bf8b79f8bbcc2da18",
+      "concurrency": {
+        "group": "publication-preparation-${{ github.ref }}",
+        "cancel-in-progress": "true"
+      },
+      "unchanged_triggers_and_job_semantics": true,
+      "unchanged_immutable_action_references": true
+    },
+    {
+      "workflow": "publish-hf.yml",
+      "sha256": "279b43ba3bc32d02e1aa1861c528556320ac8402abf06d834f34f4b36d8df5d2",
+      "concurrency": {
+        "group": "publish-hf-${{ inputs.target }}",
+        "cancel-in-progress": "false"
+      },
+      "unchanged_triggers_and_job_semantics": true,
+      "unchanged_immutable_action_references": true
+    },
+    {
+      "workflow": "rendered-text-audit.yml",
+      "sha256": "59a17211ef6cc056cbc5afe55012791da2b45f74b3276e7b1cb9eff57614e75e",
+      "concurrency": {
+        "group": "rendered-text-audit-${{ github.ref }}",
+        "cancel-in-progress": "true"
+      },
+      "unchanged_triggers_and_job_semantics": true,
+      "unchanged_immutable_action_references": true
+    },
+    {
+      "workflow": "renovate.yml",
+      "sha256": "11eb1e26b9487363b14aa7aa2ceda9d7358eabdf622ba51d2742f241fb815667",
+      "concurrency": {
+        "group": "renovate-validation-${{ github.ref }}",
+        "cancel-in-progress": "true"
+      },
+      "unchanged_triggers_and_job_semantics": true,
+      "unchanged_immutable_action_references": true
+    },
+    {
+      "workflow": "security.yml",
+      "sha256": "b5d205bbe7527305cb00c240dd8d7b3f0a17c48055b3fac26e50261f9291088b",
+      "concurrency": {
+        "group": "security-${{ github.ref }}",
+        "cancel-in-progress": "true"
+      },
+      "unchanged_triggers_and_job_semantics": true,
+      "unchanged_immutable_action_references": true
+    },
+    {
+      "workflow": "sync-issues.yml",
+      "sha256": "ea225d60986581f6fd71f506706fc8d802cbb888af0d0d00f45c4f9fb9666dd5",
+      "concurrency": {
+        "group": "sync-conductor-issues",
+        "cancel-in-progress": "false"
+      },
+      "unchanged_triggers_and_job_semantics": true,
+      "unchanged_immutable_action_references": true
+    },
+    {
+      "workflow": "tagged-contract-recovery.yml",
+      "sha256": "d84c7dd12c68195c3588c5b174e0583bea72267f967c021d3369264f706c21ba",
+      "concurrency": {
+        "group": "tagged-contract-recovery-${{ github.ref }}",
+        "cancel-in-progress": "true"
+      },
+      "unchanged_triggers_and_job_semantics": true,
+      "unchanged_immutable_action_references": true
+    }
+  ],
+  "shared_literal_concurrency_groups": []
+}

@@ -1,0 +1,23 @@
+{
+  "base_commit": "d7f128830a7f5c89248ce22fcb6e300b773ed187",
+  "started_at": "2026-12-15T13:01:09.108087+00:00",
+  "source_files": {
+    "src/pelicanbench/provenance.py": "2042d77dacd3ed922dbed058b22971209d31e8a6a4b83c08df81bb1073fb63ed",
+    "scripts/check_release_inputs.py": "c9ef0e74a10e3931175a029bcce02623465806cc4647bee06c0f2eb6b3f8d432",
+    "scripts/publish_github_release.py": "cec16868ccc8cc7017fcdbf2a2622c6a745e8a39e17bd952f83df220f04e67b6",
+    "tests/contract/test_release_input_handoff.py": "c25c1a1afba1299e9e3b14f24bf730e7af6759ba5352e1802393ebff721ede24",
+    "tests/test_runner_manifest.py": "9ddddfa3efbde729c0b69d5e0b01c256999efa495806e95470d2135cd6ecf95f"
+  },
+  "python": "Python 3.14.11",
+  "uv": "uv 0.13.15 (x86_64-unknown-linux-gnu)",
+  "environment_scope": "Reused reviewed Python3.14 dependency environment; candidate source selected by harness PYTHONPATH=src. Temporary writes isolated under /home/agent/tmp.",
+  "exit_code": 1,
+  "duration_seconds": 60.697,
+  "finished_at": "2026-12-15T13:02:09.812467+00:00",
+  "source_unchanged": true,
+  "log_sha256": "dbd2f327ee6062771cd6d129838d49b92545ea06ed5c3bddf317f4ff6bad036d",
+  "failure_reason": "The exact read-only Renovate caller contract rejected the newly added safe concurrency block; three tests share this single cause.",
+  "followup": "Accept only the exact reviewed optional concurrency block; preserve rejection of writes, inherited secrets, arbitrary jobs and other groups. Focused 41-test regression passed.",
+  "uv_note": "Attempt1 used host uv0.13.15; the corrected full run uses isolated CI-pinned uv0.11.8.",
+  "log": "harness-attempt-1-2026-12-15.log"
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "source_state": "local edited candidate",
+  "candidate_files_sha256": "e89cc25df2e6d6cb688596e9b360f29d942d347194cbc12331eaba35721caca9",
+  "file_count": 1414,
+  "changed_during_execution": [],
+  "jobs": [
+    {
+      "schema_version": 1,
+      "tool": "alint",
+      "source_state": "local frozen candidate; hosted execution remains separate",
+      "candidate_files_sha256": "e89cc25df2e6d6cb688596e9b360f29d942d347194cbc12331eaba35721caca9",
+      "workflow_sha256": "95a939a122ddcdd9f0183cf50d5564ed7fcf2584ad411cab80b6d244a5e936c7",
+      "observed_at": "2026-12-15T13:04:47.146560+00:00",
+      "returncode": 0
+    },
+    {
+      "schema_version": 1,
+      "tool": "repohealth",
+      "source_state": "local frozen candidate; hosted execution remains separate",
+      "candidate_files_sha256": "e89cc25df2e6d6cb688596e9b360f29d942d347194cbc12331eaba35721caca9",
+      "workflow_sha256": "95a939a122ddcdd9f0183cf50d5564ed7fcf2584ad411cab80b6d244a5e936c7",
+      "observed_at": "2026-12-15T13:04:47.026638+00:00",
+      "returncode": 0
+    }
+  ]
+}

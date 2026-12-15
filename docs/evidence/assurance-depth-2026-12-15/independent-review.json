@@ -1,0 +1,272 @@
+{
+  "completed_at_utc": "2026-12-15T14:06:38.696614+00:00",
+  "configuration_checks": {
+    "artifact_upload_if_always": "configured; not executed by these local controls",
+    "bash_syntax_all_run_blocks": "passed",
+    "full_sha_action_pins": "passed",
+    "profile_and_baseline_fixture_in_both_event_filters": "passed",
+    "read_only_permissions": "passed",
+    "yaml_parse": "passed"
+  },
+  "fresh_execution_after_workspace_restoration": true,
+  "historical_missing_receipts_recreated_without_execution": false,
+  "limitations": [
+    "Eight representative behavioral mutants establish sensitivity to those faults; they do not establish an exhaustive mutation score or vulnerability coverage.",
+    "Internal per-case time budgets are measured after execution; external process deadlines provide the interrupt boundary.",
+    "Completed earlier campaign reports remain after process failure. A killed in-flight campaign cannot serialize its final report.",
+    "The always() upload condition is configured, but these local controls do not establish hosted upload success or availability after runner loss or job cancellation.",
+    "The fresh positive property campaign, six native fuzz campaigns, profiling, full harness and hosted qualification are recorded separately by the main task owner."
+  ],
+  "native_cli_failure_controls": [
+    {
+      "exit_code": 1,
+      "failure_type": "RuntimeError",
+      "guided": false,
+      "report_passed": false,
+      "report_written_before_failure": true
+    },
+    {
+      "exit_code": 1,
+      "failure_type": "RuntimeError",
+      "guided": true,
+      "report_passed": false,
+      "report_written_before_failure": true
+    }
+  ],
+  "native_controls_executed_at_utc": "2026-12-15T14:05:49.919384+00:00",
+  "property_sensitivity": {
+    "controls": [
+      {
+        "behavioral_mutant_rejected": true,
+        "control": "event_acceptance",
+        "real_implementation_positive_passed": true,
+        "representative_arguments": {
+          "event": "onload",
+          "uppercase": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "test": "test_event_attributes_are_rejected_for_generated_case_variants"
+      },
+      {
+        "behavioral_mutant_rejected": true,
+        "control": "external_acceptance",
+        "real_implementation_positive_passed": true,
+        "representative_arguments": {
+          "padding": " \t",
+          "scheme": "https:",
+          "upper": true
+        },
+        "test": "test_external_references_fail_closed_with_generated_padding"
+      },
+      {
+        "behavioral_mutant_rejected": true,
+        "control": "character_instead_of_byte_limit",
+        "real_implementation_positive_passed": true,
+        "representative_arguments": {
+          "text": "\u9ce5"
+        },
+        "test": "test_utf8_resource_limit_is_measured_in_bytes"
+      },
+      {
+        "behavioral_mutant_rejected": true,
+        "control": "root_excluded_from_element_limit",
+        "real_implementation_positive_passed": true,
+        "representative_arguments": {
+          "count": 2
+        },
+        "test": "test_element_resource_limit_includes_the_root"
+      },
+      {
+        "behavioral_mutant_rejected": true,
+        "control": "attribute_order_changes_identity",
+        "real_implementation_positive_passed": true,
+        "representative_arguments": {
+          "order": [
+            "fill",
+            "height",
+            "width",
+            "y",
+            "x"
+          ],
+          "x": 1,
+          "y": 2
+        },
+        "test": "test_svg_canonical_identity_is_attribute_order_invariant"
+      },
+      {
+        "behavioral_mutant_rejected": true,
+        "control": "undo_does_not_restore",
+        "real_implementation_positive_passed": true,
+        "representative_arguments": {
+          "points": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        "test": "test_generated_canvas_actions_round_trip_through_undo"
+      },
+      {
+        "behavioral_mutant_rejected": true,
+        "control": "same_length_history_and_event_corruption",
+        "real_implementation_positive_passed": true,
+        "representative_arguments": {
+          "attribute": "onload",
+          "x": 1,
+          "y": 2
+        },
+        "test": "test_rejected_canvas_updates_leave_state_history_and_events_unchanged"
+      },
+      {
+        "behavioral_mutant_rejected": true,
+        "control": "unescaped_attribute_quote",
+        "real_implementation_positive_passed": true,
+        "representative_arguments": {
+          "label": "a\"b"
+        },
+        "test": "test_canvas_serialization_escapes_generated_labels"
+      }
+    ],
+    "exhaustive_mutation_score_claimed": false,
+    "generated_unique_input_count_claimed": false,
+    "method": "One explicit representative argument set per existing property inner test, first against real implementation, then an in-memory behavioral mutant; no production source changed.",
+    "positive_examples_passed": 8,
+    "representative_mutants_rejected": 8
+  },
+  "reviewed_on": "2026-12-15",
+  "runtime": {
+    "hypothesis": "6.165.10",
+    "python": "3.14.11",
+    "shell_control_python": "3.12.16",
+    "shell_yaml_parser": "6.0.3",
+    "timeout": "timeout (GNU coreutils) 9.7"
+  },
+  "schema": "pelican-assurance-independent-review-v2",
+  "scope": {
+    "exhaustive_mutation_score_claimed": false,
+    "full_harness_rerun_here": false,
+    "hosted_execution_claimed": false,
+    "positive_generated_campaigns_rerun_here": false,
+    "six_positive_fuzz_campaigns_rerun_here": false,
+    "tracked_implementation_modified": false,
+    "unique_generated_input_count_claimed": false
+  },
+  "source_binding_note": "Working tree source is bound by each file digest; the base commit alone does not contain these changes.",
+  "source_files_sha256": {
+    ".github/workflows/assurance-depth.yml": "sha256:d25b0e0b7161ea4f09cf3694d612d3a8a96f729f16793aeab7a405f33d42c533",
+    "benchmark/fixtures/svg/pelican-bicycle-valid.svg": "sha256:45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a",
+    "src/pelicanbench/canvas.py": "sha256:5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+    "src/pelicanbench/cli.py": "sha256:d0444e7c8525e370573bad0f67b15160801925a4c8eaa5b0cab3af784ca77030",
+    "src/pelicanbench/fuzzing.py": "sha256:84cc19460b9eaf6a1da2ef42d94207cbe18814779b03790fc775478837e76293",
+    "src/pelicanbench/io.py": "sha256:39b1f7c0dad9765ba2b51c0f0253ff98008c3283e1e141c5e2f28a76c4ae6014",
+    "src/pelicanbench/render.py": "sha256:223c3c8b63f3807ed70c256b9befb6c7346f5100a1cf63deb7a6b3b565182b02",
+    "src/pelicanbench/source_rights.py": "sha256:e38217cb72063a87e6a72e5289065476a7aac2ba766ee0bf7d5e83b318839d3c",
+    "src/pelicanbench/svg.py": "sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f",
+    "tests/conftest.py": "sha256:2ba7f56a832c6d0307bb5cfe912d44f02c877f3ae166fd101ed90fedc2162728",
+    "tests/property/test_core_properties.py": "sha256:2637f482e4b6ad4167514eb882097bf3090efafb86e9ffe81c80a90ab4f1a68e",
+    "tests/property/test_generated_safety_properties.py": "sha256:c778db6eda9ac36dd7b847b4609aa430a21a7d8b62dfd28d99db3309f1185d8b",
+    "tests/property/test_source_rights_properties.py": "sha256:350ebe8e26d95b1faf219cb7d25c421de9078378bf8a6401678521a302adf889",
+    "uv.lock": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064"
+  },
+  "source_files_unchanged_during_all_bounded_controls": true,
+  "source_revision": "702ad2e9c91a49447d8c006592f1e4e278f43d98",
+  "status": "all_bounded_independent_controls_passed; broader and hosted qualification remain separate",
+  "workflow_controls": {
+    "controls": [
+      {
+        "campaigns_started": 6,
+        "control": "success",
+        "expected_exit_code": 0,
+        "observed_exit_code": 0,
+        "retained_files": [
+          "guided-17.json",
+          "guided-20260801.json",
+          "guided-20261215.json",
+          "seeded-17.json",
+          "seeded-20260801.json",
+          "seeded-20261215.json"
+        ]
+      },
+      {
+        "campaigns_started": 3,
+        "control": "campaign-failure",
+        "expected_exit_code": 7,
+        "observed_exit_code": 7,
+        "retained_files": [
+          "guided-17.json",
+          "seeded-17.json"
+        ]
+      },
+      {
+        "campaigns_started": 6,
+        "control": "zero-coverage",
+        "expected_exit_code": 1,
+        "observed_exit_code": 1,
+        "retained_files": [
+          "guided-17.json",
+          "guided-20260801.json",
+          "guided-20261215.json",
+          "seeded-17.json",
+          "seeded-20260801.json",
+          "seeded-20261215.json"
+        ]
+      },
+      {
+        "campaigns_started": 3,
+        "control": "timeout",
+        "expected_exit_code": 124,
+        "observed_exit_code": 124,
+        "retained_files": [
+          "guided-17.json",
+          "seeded-17.json"
+        ]
+      },
+      {
+        "campaigns_started": 3,
+        "control": "kill-grace",
+        "expected_exit_code": 137,
+        "observed_exit_code": 137,
+        "retained_files": [
+          "guided-17.json",
+          "seeded-17.json"
+        ]
+      },
+      {
+        "campaigns_started": 0,
+        "control": "pytest-failure",
+        "expected_exit_code": 7,
+        "observed_exit_code": 7,
+        "retained_files": [
+          "property-statistics.txt"
+        ]
+      }
+    ],
+    "hosted_artifact_upload_execution_claimed": false,
+    "method": "Execute the exact current property and campaign Bash blocks with harmless Python-command shims. Use real GNU timeout; only timeout-control durations are reduced in the temporary wrapper from 180s/5s to 0.5s/0.1s. All six control cases were rerun after restoration.",
+    "run_blocks_sha256": {
+      "fuzz": "sha256:c30d7b6c697e3b71c4dda61deb3e961426adc994ab796553c0ed133658e70ffb",
+      "properties": "sha256:d609ef88641810934253ae94a86c72de8512ac314c812b36847d981b80c1a1d5"
+    },
+    "temporary_shim_sha256": {
+      "python": "sha256:8638bb32885dab51d64436b918c70b7f2fdfc295bcdd360fb38172ca733ed204",
+      "timeout": "sha256:b4bfa86d20e0fd89443c0b383ea488e3c3370a47ad8d36a5d5c8d960616e5b0e"
+    },
+    "workflow_sha256": "sha256:d25b0e0b7161ea4f09cf3694d612d3a8a96f729f16793aeab7a405f33d42c533"
+  }
+}

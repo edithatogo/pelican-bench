@@ -2,11 +2,11 @@
   "authors": [
     {
       "family-names": "Mordaunt",
-      "given-names": "Dylan"
+      "given-names": "Dylan",
+      "orcid": "https://orcid.org/0000-0002-9775-0603"
     }
   ],
   "cff-version": "1.2.0",
-  "date-released": "2026-08-01",
   "keywords": [
     "multimodal evaluation",
     "SVG",
@@ -14,9 +14,11 @@
     "benchmark"
   ],
   "license": "Apache-2.0",
-  "message": "If you use PelicanBench, cite the software release and accompanying methods paper.",
+  "message": "If you use PelicanBench, cite this software and record the exact version and commit used. Add a methods-paper citation only when a published reference is available.",
   "repository-code": "https://github.com/edithatogo/pelican-bench",
   "title": "PelicanBench",
   "type": "software",
-  "version": "0.4.0-alpha.1"
+  "version": "0.4.0-alpha.1",
+  "abstract": "PelicanBench is research software for reproducible evaluation of compositional visual generation, SVG integrity, and tool-using drawing systems. The research alpha separates verified engineering fixtures from prospective model comparisons and human calibration.",
+  "url": "https://github.com/edithatogo/pelican-bench"
 }

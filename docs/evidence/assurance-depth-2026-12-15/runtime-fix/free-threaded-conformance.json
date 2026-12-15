@@ -1,0 +1,31 @@
+{
+  "source_revision": "732ad0021d62f95b06b741e37b0a133330bfa2ec",
+  "working_repair_sha256": "sha256:96e024ee70ee65dc56af876764548632b6a8244ace9ce00dd0e4affbd1c32055",
+  "command": [
+    "/home/agent/tmp/pelican-ft-guard-env/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/unit",
+    "tests/integration",
+    "-o",
+    "addopts=",
+    "-p",
+    "no:randomly",
+    "-o",
+    "cache_dir=/home/agent/tmp/pelican-root-ft-conformance-cache",
+    "--junitxml=/home/agent/tmp/pelican-ft-guard/full-free-threaded-conformance.xml"
+  ],
+  "started_at": "2026-12-15T14:40:17.683324+00:00",
+  "finished_at": "2026-12-15T14:40:42.557893+00:00",
+  "exit_code": 0,
+  "log_sha256": "sha256:819a94055528184a22d393ef0adb3eb654de9e52ade71233b17005424c542a95",
+  "runtime": "CPython 3.14.4 free-threaded; exact hosted managed build",
+  "scope": "Actual unit/integration command from quality.yml against current source; no hosted receiving success inferred.",
+  "large_junit_retained_outside_repository": {
+    "path": "/home/agent/tmp/pelican-ft-guard/full-free-threaded-conformance.xml",
+    "bytes": 14166535,
+    "sha256": "sha256:5ed6aeca1efcfd9c9678529dcffbd7553b4c8efc3e40d7ae5dc42406481fff9b"
+  },
+  "earlier_reporting_failure": "free-threaded-conformance-attempt1.json"
+}

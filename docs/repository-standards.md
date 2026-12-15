@@ -1,0 +1,162 @@
+# Repository standards and assurance
+
+PelicanBench applies the estate's standards to a public research alpha with a
+Python CLI, native rendering and research data. This review uses
+[`repository-standards` at `157e0692`](https://github.com/edithatogo/repository-standards/tree/157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e),
+inspected on 15 December 2026. The existing maintenance adapter retains its
+separately reviewed source lock. Adopting this profile does not advance the
+benchmark's scientific evidence level or authorize a release.
+
+The central [archetype profile](https://github.com/edithatogo/repository-standards/blob/157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e/profiles/archetype-profiles.json),
+[product metadata standard](https://github.com/edithatogo/repository-standards/blob/157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e/docs/repository-product-metadata-standard.md),
+[community contract](https://github.com/edithatogo/repository-standards/blob/157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e/docs/community-bootstrap-standard.md)
+and [FAIR profile](https://github.com/edithatogo/repository-standards/blob/157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e/docs/fair-research-software-standard.md)
+are the policy sources. This page records applicability, implementation and
+remaining evidence separately.
+
+## Adopted controls
+
+| Area | Implementation and evidence | Scope of the claim |
+| --- | --- | --- |
+| Homepage and discovery | [README](../README.md), [getting started](getting-started.md), accurate GitHub description and topics. | The native fixture is runnable without model credentials. The README identifies research-alpha limitations and retains detailed programme material in linked documentation. |
+| Community standards | [Conduct](../CODE_OF_CONDUCT.md), [contributing](../CONTRIBUTING.md), [support](../SUPPORT.md), private [security reporting](../SECURITY.md), issue forms, PR guidance and Discussion forms. | Issue and PR creation currently require collaborator access. The public Q&A route is documented; no invitation or response SLA is promised. |
+| Complete bootstrap profile | [Applicability declaration](../.github/community-bootstrap.json) and the [17-control inspection](evidence/community-bootstrap-2026-12-15.json), with [source and settings context](evidence/community-bootstrap-2026-12-15-context.json). | Fifteen controls pass; the optional, unqualified devcontainer and non-template repository controls are not applicable. File inspection does not prove hosted behavior. |
+| Licence and attribution | Complete [Apache-2.0 text](../LICENSE), [NOTICE](../NOTICE), updated [data card](data-card.md) and the existing [rights ledger](../data/sources/rights-ledger.json). | Restores the already selected project licence. Third-party sources and generated outputs retain their own rights; this grants no new corpus permissions. |
+| Citation and software metadata | [CITATION.cff](../CITATION.cff), [CodeMeta 3](../codemeta.json), verified author ORCID and exact-commit citation instructions. | No DOI, methods publication, registry listing or release date is invented. The existing package/tag mismatch is an open release requirement. |
+| Native community gate | [Repository health workflow](../.github/workflows/repository-health.yml) uses the central composite action at the reviewed full commit. | Its seven GitHub-native controls are narrower than the complete 17-control bootstrap inspection. |
+| ALint | [Configuration](../.alint.yml), checksum-verified ALint 0.24.0, bundled OSS and Actions profiles, `--untrusted --no-spawn`. | Scans first-party files without executing repository-defined commands. The pinned upstream Conductor submodule is excluded explicitly. Reports must contain all expected checks and no analysis failures. |
+| RepoHealth | Checksum-verified RepoHealth 0.5.3 in the same workflow, complete Git history and a retained JSON report. | The score is advisory. All 36 checks must be present; a skipped dependency check remains unknown. Heuristics do not prove branch protection, test coverage or scientific validity. |
+| OpenSSF Scorecard | [Isolated workflow](../.github/workflows/scorecard.yml), immutable action references, read-only source access, narrowly scoped signing/SARIF permissions and disabled cache access. | Public publication and each result require actual hosted evidence. No numeric badge or OpenSSF Best Practices certification is claimed from configuration. |
+| Dependency review | [PR workflow](../.github/workflows/dependency-review.yml) rejects introduced vulnerabilities, preserves failure status and does not need a PR-comment token. | Existing lockfile audits and dependency alerts continue. Licence reporting is not an assertion that all transitive licence combinations have been approved. |
+| Security Insights | [Security Insights 2.2 declaration](../security-insights.yml) and [official-schema validation receipt](evidence/security-insights-2026-12-15.json), including a rejected wrong-type negative control. | A structured self-report of observed settings, support and remaining work; schema validity is not a security certification. |
+| Workflow authority | Read-only defaults, nonpersistent checkout credentials and permissions limited to the jobs that need them. | Build validation and privileged publication are reviewed as different responsibilities. Existing branch protections remain the merge authority. |
+| FAIR research software | [FAIR4RS mapping, ARDC assessment and evidence](fair-software.md), advisory public checker, and contextual rights in emitted RO-Crate metadata. | The assessment is provisional. Scanner execution, checklist results, independent review and owner acceptance remain distinct. |
+| Reproduction accuracy | Generated `reproduce.sh` reads the final ID from the manifest it verifies. | Regression checks verify the reported ID and artifact fixity. The repair changes no normative scorer or frozen protocol input. |
+| Property-based testing | [Generated safety/state properties](../tests/property/test_generated_safety_properties.py) and [extended assurance](../.github/workflows/assurance-depth.yml) select the 1,000-example CI profile, with recorded seed, actual statistics and source hashes. | Ten Hypothesis properties complement three deterministic property/invariant tests. Finite spaces can exhaust early; passing generated cases are not a count of unique serialized inputs. |
+| Fuzzing | Existing seeded and Python line-guided harness campaigns, plus three-seed extended campaigns with external process deadlines and retained reports. | Guidance covers thirteen mutation families and one public baseline. Native edge instrumentation, evolving corpora and minimization remain separate work. |
+| Mutation analysis | Nine mandatory smoke sentinels and the existing complete scheduled/manual mutmut campaign, with [native results and survivor inventory](quality-engineering.md#mutation-evidence-and-remaining-sensitivity). | The retained full campaign killed 3,577 of 5,103 tested mutants; 1,526 survivors and the decorated-class generation gap remain explicit. No improved score is inferred from new tests. |
+| CPU and memory profiling | [Bounded fixture profiler](profiling.md), uninstrumented timing samples, cProfile, separate tracemalloc and Linux peak RSS, source/output binding and a scheduled workflow. | Measured resource diagnostics and execution guards are implemented. A stable versioned performance-regression budget needs further workload and noise qualification. |
+
+## Existing capabilities retained
+
+The repository already has a substantial native assurance system. Keep its
+one-command [harness](../scripts/harness.sh), installed-wheel tests, coverage
+threshold, type checks, rights checks, seeded adversarial tests, mutation
+campaigns and cross-platform clean-clone evidence. The locked Python, Rust and
+scene dependencies, pinned Conductor submodule and content-addressed research
+receipts serve distinct purposes; a generic template must not replace them.
+
+The [maintenance runbook](repository-maintenance.md) records deterministic PR
+and CI assessment, bounded agent handoffs, independent agent review and protected
+integration. A queued task is not evidence that an unattended model executed it.
+No extra human approving review is introduced.
+
+The [active default-branch ruleset](https://github.com/edithatogo/pelican-bench/rules/29489015)
+requires an up-to-date PR, resolution of review conversations and eight named
+checks: `python (3.14)`, `python-quality`, `installed-wheel`,
+`privacy-and-secrets`, `renderer-bridge`, `rust`, `audit` and `ontology-shacl`.
+It blocks branch deletion and force pushes, has no bypass actors and requires
+zero human approving reviews. A new advisory score is not substituted for those
+checks.
+
+The GitHub community API already reported 100% before these changes, while
+identifying the licence as `NOASSERTION` and inheriting the account's generic
+conduct policy. That percentage does not measure onboarding quality, complete
+licence text, the broader bootstrap profile or FAIR compliance. The local
+guidance and independent inspections address those substantive requirements.
+
+Browser inspection on 15 December 2026 confirmed private vulnerability reporting,
+dependency graph/submission, vulnerability alerts, CodeQL default setup, secret
+scanning and push protection enabled. These are observations of settings at that
+time. The security dashboard still needs finding-level triage; enabled scanners
+do not establish the absence of vulnerabilities.
+
+The observed [CodeQL alert #1](https://github.com/edithatogo/pelican-bench/security/code-scanning/1)
+was independently traced to hashes of environment-variable names and other
+configuration content, rather than credentials. The focused credential-retention
+suite and an isolated token-rotation check passed. The specific alert was
+dismissed as a false positive with its rationale; the query and content-addressing
+implementation remain active. See the [triage receipt](evidence/codeql-alert-1-2026-12-15.json).
+
+## Further standards that apply
+
+| Priority and owner | Required follow-through | Acceptance evidence |
+| --- | --- | --- |
+| T20: release authority | Separate build/validation from the privileged publication job; bind their handoff to source and artifact digests. Validate package, runtime, CFF, CodeMeta and tag identity. | Negative tests reject version disagreement, substituted artifacts and invalid handoffs. A future authorized tag must pass actual hosted publication and read-back checks. |
+| T20: one version authority | Migrate Python to a reviewed tag-derived version source as required by the product metadata standard. Preserve historical tags and frozen evidence. | Wheel metadata, runtime version, citation and generated release metadata agree for the same future tag. The observed `v0.6.0-alpha.1` tag and 0.4 package metadata cannot be treated as a consistent release. |
+| T12/T20: release supply chain | Adopt the central [F05 evidence contract](https://github.com/edithatogo/repository-standards/blob/157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e/docs/release-supply-chain-standard.md): resolved release SBOM, fresh vulnerability database/report, verified provenance, reproducibility comparison and rollback instructions. | Exact published artifact digests, independently verified hosted attestations, database age no more than 120 hours, and two build results or specific documented nondeterminism. Offline assembly remains held and cannot assert a SLSA level. |
+| T20: dependency ownership | Reconcile Renovate's intended sole-updater policy with the observed enabled Dependabot security-update writer. Keep alerts and protection active while verifying replacement behavior. | One commissioned PR writer for each dependency scope, observed vulnerability intake and no duplicate security-update PRs. A missing `dependabot.yml` does not prove hosted security updates are disabled. |
+| T19/T20: FAIR adoption | The explicit central opt-in was received in [PR #500](https://github.com/edithatogo/repository-standards/pull/500), with status `requested`. Inspect actual checker results and reconcile the ARDC answers with the received consumer revision. | Source-bound local evidence, hosted observation, independent review and a separate owner acceptance decision. Registry enrollment alone does not advance assessment status. |
+| T19/T20: preservation | Verify a persistent archive and software-registry entry for an actual version and its permitted deposit contents. | A resolvable identifier, actual deposited bytes, retrieval verification and preserved metadata. Do not add a placeholder DOI or publish restricted evidence. |
+| T20: operational evidence | Measure schedule freshness, queue and dependency latency, repair time and retention over operation. | Recorded observations; the central freshness target is at most eight days. A newly green workflow does not establish sustained reliability. |
+| T10/T20: CLI observability | Assess runtime event logging against the structured-logging contract, while preserving machine-readable result streams and existing redaction. | Safe timestamped event/component/run identifiers, a real log consumer, declared retention and tests that credentials and source payloads remain excluded. Existing JSON manifests alone do not establish a complete logging implementation. |
+| T17/T20: deeper assurance | Retain and triage consequential mutation survivors, qualify decorated-class mutation coverage, and develop reproducible fuzz corpora/minimization where justified. | New fault-detection evidence and current-source full campaigns, preserving all targets and unresolved mutants. |
+| T20: performance regression budgets | Extend the fixed-fixture profile to representative workloads and qualify a versioned runtime/machine comparison with a noise tolerance. | Repeated paired measurements and meaningful regression limits; a single shared-runner timing observation is not a stable budget. |
+
+Security Insights is applicable to this public executable research software
+because it processes untrusted artifacts. Its declaration must describe the
+observed support and security process, including open evidence, rather than
+advertise certification. OpenSSF Best Practices enrollment is a later maturity
+decision under the central pilot policy; no passing badge is implied here.
+
+The devcontainer remains optional until qualified against the native rendering
+contract. Additional Allstar, Minder, dependency bots or merge writers are not
+installed: the estate's existing control owners must remain explicit. Criticality
+scores are prioritization aids and cannot replace the benchmark's evidence gates.
+
+## Reassessment
+
+The initial reviewed homepage candidate completed `bash scripts/harness.sh` with Python
+3.14.11 and the CI-pinned uv 0.11.8: 2,133 tests and 58 subtests passed, eight
+optional/delegated tests were skipped, and combined coverage was 92.41%.
+[The receipt](evidence/harness-reviewed-2026-12-15.json) identifies the source
+files and [complete log](evidence/harness-reviewed-2026-12-15.log), including
+unavailable native tool lanes. The first failed integration attempt is retained
+alongside the correction; it is not counted as a pass. The frozen protocol
+verification checked all 61 files without a missing or mismatched input.
+
+The advanced-assurance follow-up retains its separate
+[positive execution record](evidence/assurance-depth-2026-12-15/positive-execution.json)
+and [independent failure controls](evidence/assurance-depth-2026-12-15/independent-review.json).
+Thirteen property tests passed, including ten generated properties with 9,064
+reported passing cases. All six fuzz campaigns passed, covering 1,140 mutation
+cases; the three guided runs recorded positive Python line coverage. The
+[subsequent profiling qualification](evidence/assurance-depth-2026-12-15/profiling-runtime-review.json)
+passes five guard cases on both standard and free-threaded Python, with all 14
+fixture files matching across eight passes and both runtimes. Eight
+representative behavioral mutants were detected; six
+workflow shell controls and both real CLI failure callbacks passed. These
+targeted results do not replace the integrated harness, receiving checks or
+the retained full mutation campaign.
+
+The first hosted free-threaded run exposed an allocator reservation that exceeded
+the test's requested memory ceiling before the guard was applied. The profiler
+now refuses such a ceiling, checks actual virtual mappings and tests native
+mapping failures separately from allocations within an existing arena. The
+[new integrated harness](evidence/assurance-depth-2026-12-15/runtime-fix/full-harness.json)
+passed 2,146 tests and 58 subtests with eight explicit skips and 92.42% combined
+coverage. The original failed hosted observation and prior local results remain
+available; the repaired candidate still requires its own receiving checks.
+
+The privacy caller now pins the protected central reception at
+`44d047c547f64f36072c2dfef24f0e28db2ce93d`. The
+[reception record](evidence/privacy-policy-reception-2026-12-15.json) verifies
+that scanner implementation and rules remain unchanged while the exact original
+nonsecret digest occurrence is admitted. The current receipt uses explicit
+`sha256:` content identifiers; staged findings and unreviewed history remain
+blocking. The consumer's own receiving privacy check is still required.
+
+The [native health reports](evidence/repository-health-2026-12-15/execution-summary.json)
+retain 18 passing ALint rules and the advisory RepoHealth result of 89/100 with
+`DEP-05` skipped. [Release-boundary review](evidence/release-boundary-review-2026-12-15.json),
+[Renovate authority review](evidence/renovate-validator-review-2026-12-15.json)
+and the [workflow lifecycle inspection](evidence/workflow-lifecycle-2026-12-15.json)
+record the associated trust and concurrency checks. These are local observations;
+the receiving revision needs its own hosted evidence.
+
+Run the native harness after implementation changes and inspect the actual
+`Repository health`, dependency-review, Scorecard and FAIR runs on the received
+revision. Keep their source revisions, tool versions, reports, failures and
+skips. Recheck local source hashes after edits; retain a new observation when a
+hosted setting or result changes. No health score, README badge or policy file
+can promote a research release or close a rights decision.

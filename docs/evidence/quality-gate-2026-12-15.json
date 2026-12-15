@@ -1,0 +1,108 @@
+{
+  "claim": "This receipt covers repository-native evidence. CI remains authoritative for Ruff, mypy, Pyright, Vale, Hypothesis, and full mutmut execution.",
+  "coverage": {
+    "branch_percent": 86.19,
+    "branches_covered": 3925,
+    "branches_valid": 4554,
+    "combined_percent": 92.41,
+    "line_percent": 94.49,
+    "lines_covered": 12854,
+    "lines_valid": 13604
+  },
+  "external_tool_state": {
+    "claim": "Missing local tools are not represented as having passed; repository-native fallbacks run separately.",
+    "local_tools_available": 4,
+    "missing_ci_tools": [
+      "vale",
+      "cargo"
+    ],
+    "schema_version": "1.0.0",
+    "tools": [
+      {
+        "available_locally": true,
+        "kind": "executable",
+        "location": "/workspace/scratch/c29548d6362f/pelican-bench/.venv/bin/ruff",
+        "required_in_ci": true,
+        "tool": "ruff",
+        "verification_state": "locally-runnable"
+      },
+      {
+        "available_locally": true,
+        "kind": "executable",
+        "location": "/workspace/scratch/c29548d6362f/pelican-bench/.venv/bin/ty",
+        "required_in_ci": true,
+        "tool": "ty",
+        "verification_state": "locally-runnable"
+      },
+      {
+        "available_locally": true,
+        "kind": "executable",
+        "location": "/workspace/scratch/c29548d6362f/pelican-bench/.venv/bin/basedpyright",
+        "required_in_ci": true,
+        "tool": "basedpyright",
+        "verification_state": "locally-runnable"
+      },
+      {
+        "available_locally": false,
+        "kind": "executable",
+        "location": null,
+        "required_in_ci": true,
+        "tool": "vale",
+        "verification_state": "deferred-to-ci"
+      },
+      {
+        "available_locally": true,
+        "kind": "module",
+        "location": null,
+        "required_in_ci": true,
+        "tool": "hypothesis",
+        "verification_state": "locally-runnable"
+      },
+      {
+        "available_locally": false,
+        "kind": "executable",
+        "location": null,
+        "required_in_ci": false,
+        "tool": "mutmut",
+        "verification_state": "deferred-to-ci"
+      },
+      {
+        "available_locally": false,
+        "kind": "executable",
+        "location": null,
+        "required_in_ci": true,
+        "tool": "cargo",
+        "verification_state": "deferred-to-ci"
+      },
+      {
+        "available_locally": false,
+        "kind": "executable",
+        "location": null,
+        "required_in_ci": false,
+        "tool": "mojo",
+        "verification_state": "deferred-to-ci"
+      },
+      {
+        "available_locally": false,
+        "kind": "executable",
+        "location": null,
+        "required_in_ci": false,
+        "tool": "entire",
+        "verification_state": "deferred-to-ci"
+      }
+    ]
+  },
+  "gates": {
+    "coverage_combined": true,
+    "coverage_line": true,
+    "evidence_complete": true,
+    "mutation_smoke": true,
+    "prose_audit": true,
+    "static_audit": true,
+    "test_taxonomy": true
+  },
+  "missing_evidence": [],
+  "passed": true,
+  "schema_version": "1.0.0",
+  "threshold_percent": 90.0
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "pelican-profiling-runtime-independent-review-v1",
+  "observed_at": "2026-12-15T14:34:37.880442+00:00",
+  "base_commit": "732ad0021d62f95b06b741e37b0a133330bfa2ec",
+  "source_files_sha256": {
+    "scripts/profile_fixture.py": "sha256:96e024ee70ee65dc56af876764548632b6a8244ace9ce00dd0e4affbd1c32055",
+    "tests/unit/test_fixture_profile.py": "sha256:4475464bd9245be0ff5db7a1b5b4f7905d7ad6fe4fff1a929145bfeccc4898f6",
+    "docs/profiling.md": "sha256:2c021aa46a626254c810cdd8dc4e589007221256fc4a763881486e4f701d7c83"
+  },
+  "review_findings": [
+    "Existing virtual mappings are checked against the effective minimum of requested and inherited soft/hard limits before RLIMIT_AS is applied.",
+    "The mapping count is checked again after setup; a failed read or exceeded ceiling prevents successful profiling.",
+    "CPU, wall-time, file-size and 2 GiB default address-space limits remain unchanged.",
+    "The native mmap test proves a small mapping succeeds and an oversized mapping fails with ENOMEM; both direct and inherited pre-existing-map refusals are exercised.",
+    "Separate before/after/workload virtual mapping observations do not replace RSS, tracked Python allocation or a performance budget."
+  ],
+  "independent_execution": {
+    "interpreter": "/home/agent/tmp/pelican-ft-guard-env/bin/python",
+    "runtime": "CPython 3.14.4 free-threaded",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "-q",
+      "tests/unit/test_fixture_profile.py",
+      "-o",
+      "cache_dir=/home/agent/tmp/pelican-root-ft-review-cache",
+      "--junitxml=/home/agent/tmp/pelican-root-ft-profile-review.xml"
+    ],
+    "exit_code": 0,
+    "passed": 5,
+    "skipped": 0,
+    "duration_seconds": 1.34,
+    "junit": "independent-free-threaded-tests.xml",
+    "junit_sha256": "sha256:7f30cdc554ac0e69fe0944fd1bd1dd3fea38f33719da9e9f330e764fc8c914d8"
+  },
+  "status": "reviewed; exact hosted reception remains required",
+  "references": [
+    "https://man7.org/linux/man-pages/man2/getrlimit.2.html",
+    "https://docs.python.org/3.14/c-api/memory.html#the-mimalloc-allocator"
+  ],
+  "scope": "Resource guard correctness for the trusted fixture, without a security-sandbox, performance-baseline or research-validity claim."
+}

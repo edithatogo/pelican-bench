@@ -1,0 +1,29 @@
+title: "[Showcase] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share results and integrations with enough context for others to assess them.
+        Only post material you have permission to redistribute. Keep credentials,
+        participant information and sealed benchmark tasks private.
+  - type: textarea
+    id: work
+    attributes:
+      label: What you built or observed
+      description: Describe the result and link the public source or example, if available.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and provenance
+      description: Identify the PelicanBench commit or release, model and runtime revisions, settings and commands. Explain the source and redistribution rights of any examples.
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Evidence limits
+      description: Identify fixtures, exploratory observations or controlled comparisons; report failed attempts and selection limits. A demonstration alone does not establish a model ranking or benchmark validity.
+    validations:
+      required: true

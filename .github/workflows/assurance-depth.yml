@@ -1,0 +1,69 @@
+name: Assurance depth
+on:
+  pull_request:
+    paths: ['.github/workflows/assurance-depth.yml', 'src/pelicanbench/**', 'tests/property/**', 'tests/conftest.py', 'tests/test_fuzzing.py', 'scripts/harness.sh', 'benchmark/fixtures/svg/pelican-bicycle-valid.svg', 'pyproject.toml', 'uv.lock']
+  push:
+    branches: [main]
+    paths: ['.github/workflows/assurance-depth.yml', 'src/pelicanbench/**', 'tests/property/**', 'tests/conftest.py', 'tests/test_fuzzing.py', 'scripts/harness.sh', 'benchmark/fixtures/svg/pelican-bicycle-valid.svg', 'pyproject.toml', 'uv.lock']
+  schedule:
+    - cron: '43 18 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: assurance-depth-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  extended-assurance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      HYPOTHESIS_PROFILE: ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+      - run: python -m pip install uv==0.11.8
+      - name: Install locked verification dependencies
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-env
+        run: |
+          uv sync --locked --extra dev --python "$(command -v python)"
+          echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
+      - name: Record source and runtime
+        run: |
+          mkdir -p artifacts/assurance-depth
+          git rev-parse HEAD > artifacts/assurance-depth/source-revision.txt
+          sha256sum tests/conftest.py tests/property/*.py src/pelicanbench/{fuzzing,svg,render,canvas,io,source_rights}.py benchmark/fixtures/svg/pelican-bicycle-valid.svg uv.lock .github/workflows/assurance-depth.yml > artifacts/assurance-depth/inputs.sha256
+          python --version > artifacts/assurance-depth/python-version.txt
+      - name: Run generated safety and state properties
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pytest -q tests/property --hypothesis-seed=20261215 --hypothesis-show-statistics --junitxml=artifacts/assurance-depth/properties.xml | tee artifacts/assurance-depth/property-statistics.txt
+      - name: Multi-seed fuzzing with process deadlines
+        shell: bash
+        run: |
+          set -euo pipefail
+          for seed in 17 20260801 20261215; do
+            timeout --kill-after=5s 180s python -m pelicanbench.cli fuzz-svg --source benchmark/fixtures/svg/pelican-bicycle-valid.svg --cases 260 --seed "$seed" --budget-ms 1000 --output "artifacts/assurance-depth/seeded-$seed.json"
+            timeout --kill-after=5s 180s python -m pelicanbench.cli fuzz-svg --source benchmark/fixtures/svg/pelican-bicycle-valid.svg --guided --cases 120 --seed "$seed" --budget-ms 2000 --output "artifacts/assurance-depth/guided-$seed.json"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for seed in (17, 20260801, 20261215):
+              report = json.loads(Path(f"artifacts/assurance-depth/guided-{seed}.json").read_text())
+              assert report["passed"] is True and report["coverage_guided"] is True, report
+              assert report["coverage_lines"] > 0 and report["cases"] == 120, report
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: assurance-depth
+          path: artifacts/assurance-depth/
+          if-no-files-found: error
+          retention-days: 30

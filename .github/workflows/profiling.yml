@@ -1,0 +1,50 @@
+name: Fixture profiling
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/profiling.yml'
+      - 'scripts/profile_fixture.py'
+      - 'tests/unit/test_fixture_profile.py'
+      - 'docs/profiling.md'
+      - 'src/pelicanbench/**'
+      - 'benchmark/fixtures/svg/pelican-bicycle-valid.svg'
+      - 'pyproject.toml'
+      - 'uv.lock'
+  schedule:
+    - cron: '43 18 * * 4'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fixture-profiling-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  profile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14'
+      - run: python -m pip install uv==0.11.8
+      - name: Install the reviewed dependency lock
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-profile-env
+        run: |
+          uv sync --locked --extra dev --python "$(command -v python)"
+          echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
+      - name: Exercise measurement and resource guards
+        run: python -m pytest -q tests/unit/test_fixture_profile.py
+      - name: Record the fixed public fixture profile
+        run: python scripts/profile_fixture.py --output "$RUNNER_TEMP/fixture-profile"
+      - name: Retain profile and worker failure evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fixture-profile-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fixture-profile/
+          if-no-files-found: warn
+          retention-days: 30

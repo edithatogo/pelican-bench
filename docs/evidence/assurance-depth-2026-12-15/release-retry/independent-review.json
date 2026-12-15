@@ -1,0 +1,37 @@
+{
+  "all_run_block_bash_syntax": "passed",
+  "base": "142c2182b84d090d42f6d46d359e3910c4813cef",
+  "exact_patch_postimage_equals_current_worktree": true,
+  "hosted_release_or_retry_claimed": false,
+  "observed_at_utc": "2026-12-15T14:54:43.275195+00:00",
+  "official_platform_basis": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs",
+  "patch_sha256": "sha256:0ca7e72102fdf742a81d9c83a09b8dc8630d89b76805022c1f2cf5f8a7231430",
+  "patch_url": "https://github.com/edithatogo/pelican-bench/pull/249#issuecomment-7737040539",
+  "received_files_sha256": {
+    ".github/workflows/release.yml": "sha256:00c592574531a8872eebac3d5770ccfba8a92c6dde473aee5fc62b51a38109fd",
+    "tests/contract/test_release_input_handoff.py": "sha256:a9594bfc06ae9d8faefef589e95aa700d803f8a03dcb771688be1a169394b3c6"
+  },
+  "repository_files_modified_by_reviewer": false,
+  "retry_regression_review": {
+    "build_attempt": 1,
+    "cross_repository_revision_run_identity_and_inventory_controls": "existing negative tests preserved",
+    "executes_real_seal_and_verify_steps": true,
+    "negative_producer_values": [
+      "",
+      "0",
+      "01",
+      "-1",
+      "1.0",
+      "2",
+      "1\n2"
+    ],
+    "positive_producer_attempt": 1,
+    "publication_attempt": 2
+  },
+  "runtime_qualification": "Root reports fresh integrated 70/70 focused tests and Ruff lint/format passed; full harness r5 running. Reviewer did not duplicate those executions.",
+  "trigger_permissions_concurrency_timeouts_download_identity_and_digest_controls": "unchanged",
+  "verdict": "no blocking finding in the exact received patch; full harness and hosted qualification remain separate",
+  "verifier_source_sha256": "sha256:c9ef0e74a10e3931175a029bcce02623465806cc4647bee06c0f2eb6b3f8d432",
+  "verifier_source_unchanged": true,
+  "yaml_output_env_step_placement": "passed"
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "environment_configuration": true,
+  "devcontainer": "optional",
+  "template_repository": false,
+  "rationale": {
+    "environment_configuration": "Optional authenticated integrations use environment variables. The committed .env.example contains empty placeholders, not credentials; the deterministic fixture path needs no account.",
+    "devcontainer": "docs/getting-started.md, the locked Python environment and native hosted workflows document the supported setup. An additional development container has not been qualified and is optional."
+  }
+}

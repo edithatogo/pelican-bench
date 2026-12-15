@@ -1,0 +1,41 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://github.com/edithatogo/pelican-bench",
+  "name": "PelicanBench",
+  "description": "PelicanBench is research software for reproducible evaluation of compositional visual generation, SVG integrity, and tool-using drawing systems. The research alpha separates verified engineering fixtures from prospective model comparisons and human calibration.",
+  "codeRepository": "https://github.com/edithatogo/pelican-bench",
+  "url": "https://github.com/edithatogo/pelican-bench",
+  "issueTracker": "https://github.com/edithatogo/pelican-bench/issues",
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "version": "0.4.0-alpha.1",
+  "developmentStatus": "https://www.repostatus.org/#wip",
+  "programmingLanguage": [
+    "Python",
+    "Rust",
+    "JavaScript"
+  ],
+  "runtimePlatform": "Python >=3.14",
+  "applicationCategory": "Research software; visual-generation benchmarking",
+  "keywords": [
+    "benchmark",
+    "multimodal evaluation",
+    "SVG",
+    "agentic drawing",
+    "reproducible research"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-9775-0603",
+      "givenName": "Dylan",
+      "familyName": "Mordaunt"
+    }
+  ],
+  "softwareHelp": {
+    "@type": "CreativeWork",
+    "url": "https://github.com/edithatogo/pelican-bench/blob/main/docs/getting-started.md"
+  },
+  "readme": "https://github.com/edithatogo/pelican-bench/blob/main/README.md",
+  "continuousIntegration": "https://github.com/edithatogo/pelican-bench/actions/workflows/ci.yml"
+}

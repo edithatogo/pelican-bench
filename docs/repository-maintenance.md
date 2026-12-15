@@ -67,8 +67,16 @@ No event-policy exception is needed.
 
 ## Dependency PR policy
 
-Renovate remains the only dependency updater. The existing read-only reusable
-configuration validator remains in place. The shared preset adds behind-base
+Renovate is the intended owner of dependency-update PRs. Browser inspection on
+15 December 2026 also found GitHub's Dependabot security updates and grouped
+security updates enabled. There is no Dependabot version-update configuration,
+but that does not disable the hosted security-update writer. This overlap must
+be reconciled after Renovate's actual vulnerability intake is verified; alerts
+and protection remain enabled meanwhile. Track the acceptance requirement in
+[repository standards](repository-standards.md#further-standards-that-apply).
+
+The existing read-only reusable configuration validator remains in place.
+The shared preset adds behind-base
 rebasing, vulnerability discovery and platform auto-merge support. Local policy
 retains immutable action pins, a seven-day release age and the weekly schedule.
 The scheduling timezone is Australia/Brisbane.

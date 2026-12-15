@@ -1,0 +1,28 @@
+title: "[Help] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask a reproducible usage question using public or synthetic examples.
+        Remove credentials, participant information and machine-specific private paths.
+        Do not include sealed tasks, rights-restricted source media or a security exploit;
+        report vulnerabilities through the private route in SECURITY.md.
+  - type: textarea
+    id: question
+    attributes:
+      label: Question and expected behaviour
+      description: What are you trying to do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include the release or commit, operating system, Python and renderer versions, exact commands and a small public or synthetic example. Summarise errors after removing sensitive content.
+    validations:
+      required: true
+  - type: textarea
+    id: attempted
+    attributes:
+      label: Documentation and fixes tried
+      description: Link the instructions you followed and describe what you have already checked.

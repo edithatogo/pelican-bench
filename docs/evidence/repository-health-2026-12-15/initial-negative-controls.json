@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "scope": "local candidate qualification; worktree edits are not a published commit",
+  "workflow_sha256": "0d8d73e29ff9827078d298eb90fd1df2e8c87c7df24e8cdb21fac7bf73786442",
+  "checks": [
+    {
+      "case": "synthetic valid repository",
+      "returncode": 0,
+      "expected": "zero"
+    },
+    {
+      "case": "missing licence",
+      "returncode": 1,
+      "expected": "rule violation"
+    },
+    {
+      "case": "command-spawning configuration",
+      "returncode": 2,
+      "marker_created": false,
+      "expected": "refused before execution"
+    },
+    {
+      "case": "malformed configuration",
+      "returncode": 2,
+      "expected": "operational error"
+    },
+    {
+      "case": "RepoHealth nonexistent input",
+      "returncode": 1,
+      "expected": "operational error"
+    },
+    {
+      "case": "alint empty report rejected",
+      "returncode": 1,
+      "expected": "operational error"
+    },
+    {
+      "case": "alint incomplete report rejected",
+      "returncode": 1,
+      "expected": "operational error"
+    },
+    {
+      "case": "repohealth empty report rejected",
+      "returncode": 1,
+      "expected": "operational error"
+    },
+    {
+      "case": "repohealth incomplete report rejected",
+      "returncode": 1,
+      "expected": "operational error"
+    }
+  ]
+}
