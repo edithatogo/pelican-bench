@@ -1,0 +1,216 @@
+{
+  "codecov": [
+    {
+      "context": "codecov/patch",
+      "created_at": "2026-12-15T10:57:20Z",
+      "id": 61628002801,
+      "state": "success",
+      "url": "https://app.codecov.io/gh/edithatogo/pelican-bench/commit/79e258124f34c3d98b6677dc2c9a9f736e2e3d80"
+    }
+  ],
+  "evidence_level": "E2",
+  "human_collection_browser": {
+    "receipt": "benchmark/evidence/requested-track-followup-2026-12-15/t11-t18-http-browser-receiving.json",
+    "scope": "Synthetic HTTP/browser/container engineering only; no real participants, production or native assistive technology qualification.",
+    "source_bindings": [
+      {
+        "bytes": 20763,
+        "git_blob_sha": "4a6993439423115154b4f7b2d75cee70101c4f45",
+        "path": "src/pelicanbench/human_collection_http_v2.py",
+        "sha256": "sha256:af93c12ef309d2491cbe903ef54109416460d63ad547833029fbe0d0acaaa4d3"
+      },
+      {
+        "bytes": 40858,
+        "git_blob_sha": "727da782589a994fd07a9005fc581b8993efa70e",
+        "path": "src/pelicanbench/human_collection_v2.py",
+        "sha256": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7"
+      },
+      {
+        "bytes": 4835,
+        "git_blob_sha": "5ddc92dff3b35f2f238cb48f379e0dbe93e0ba56",
+        "path": "hf/human-calibration/collection-v2/index.html",
+        "sha256": "sha256:c4d97a8980f2b02ee6bed1fe46d8dc8ae89e817c3b3beed83d5c9d95a30314dd"
+      },
+      {
+        "bytes": 11233,
+        "git_blob_sha": "9edd428932fe5edeefae2847a0390fd79c8eef0d",
+        "path": "hf/human-calibration/collection-v2/app.js",
+        "sha256": "sha256:7ac23bdca0285f340b1759f945126c4833d9daa92fa21508e80ee48052e56b3c"
+      },
+      {
+        "bytes": 1482,
+        "git_blob_sha": "5a4acecdc2c751541bdfff8b07231fff35990778",
+        "path": "hf/human-calibration/collection-v2/style.css",
+        "sha256": "sha256:2a1fd3bcb7e1e23d9c15fc89f0b237d660528186eac1b1443c52d64317653b17"
+      },
+      {
+        "bytes": 15922,
+        "git_blob_sha": "3a1c4d052d22a49530eaaaaccc2b4d86d57b6068",
+        "path": "scripts/qualify_human_collection_http_v2.py",
+        "sha256": "sha256:b93dd81986dfd58f7791ece066ef81c9f614bfbeb9782d6e18e05899ace554dd"
+      },
+      {
+        "bytes": 13403,
+        "git_blob_sha": "42ff257229efb5d1d626145c2d989c5b3b64c954",
+        "path": "scripts/check_human_collection_http_browser.py",
+        "sha256": "sha256:9854ebe10fb45e650243f02f7cda28d086fda69718c018ccd3f1dd7cfaa1bd61"
+      },
+      {
+        "bytes": 337,
+        "git_blob_sha": "860f5f34af67c40b2f4d3e5108af8dd175d0b3ba",
+        "path": "scripts/qualification_checks.py",
+        "sha256": "sha256:462010c7d124a61db1d6eea106ece7c43d60334fdbc5a2af39c2e2e07e82852f"
+      },
+      {
+        "bytes": 12576,
+        "git_blob_sha": "6c0d232a8654e2aafa8068393c02385006b564d4",
+        "path": ".github/workflows/openenv-transport.yml",
+        "sha256": "sha256:b36fd72f50e17671d5b3ffe0969e8e96a59f7f9bdcba4e0b2250f1ae5cfd2b01"
+      }
+    ],
+    "source_bindings_reverified": 9
+  },
+  "publication_or_entire_provenance_claimed": false,
+  "quality_jobs": [
+    {
+      "completed_at": "2026-12-15T10:52:42Z",
+      "conclusion": "success",
+      "id": 152467757383,
+      "name": "prose",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        },
+        {
+          "conclusion": "success",
+          "name": "Install Vale and report annotations when the PR diff API permits"
+        },
+        {
+          "conclusion": "success",
+          "name": "Enforce Vale without the pull-request diff API"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job"
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-12-15T10:53:34Z",
+      "conclusion": "success",
+      "id": 152467758429,
+      "name": "python-quality",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run python -m pip install uv==0.11.8"
+        },
+        {
+          "conclusion": "success",
+          "name": "Install reviewed project lock"
+        },
+        {
+          "conclusion": "success",
+          "name": "Dependency-free static audit"
+        },
+        {
+          "conclusion": "success",
+          "name": "Dependency-free prose audit"
+        },
+        {
+          "conclusion": "success",
+          "name": "Toolchain evidence"
+        },
+        {
+          "conclusion": "success",
+          "name": "Ruff lint"
+        },
+        {
+          "conclusion": "success",
+          "name": "Ruff formatting"
+        },
+        {
+          "conclusion": "success",
+          "name": "ty fast typing"
+        },
+        {
+          "conclusion": "success",
+          "name": "basedpyright canonical typing"
+        },
+        {
+          "conclusion": "success",
+          "name": "Nightly Rust conformance"
+        },
+        {
+          "conclusion": "success",
+          "name": "Free-threaded Python conformance"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job"
+        }
+      ]
+    }
+  ],
+  "quality_run": 49523172344,
+  "recorded_at": "2026-12-15T11:37:36.667499+00:00",
+  "renovate": {
+    "conclusion": "success",
+    "current_configuration_bindings": [
+      {
+        "bytes_equal_validated_source": true,
+        "git_blob_sha": "a80f11154269df9e3588969e58d9336f330aa43c",
+        "path": "renovate.json",
+        "sha256": "sha256:4d65f801e6ee34a3a303f2849e10c2420f67c29a29252a09bd97edba20a4d3f4"
+      },
+      {
+        "bytes_equal_validated_source": true,
+        "git_blob_sha": "993391b6d342f85721b9ebae83f34d461c13a921",
+        "path": ".github/workflows/renovate.yml",
+        "sha256": "sha256:51314728a63b7085da3eabd4e360f1a9a967dc6430f51d22e439233a99151180"
+      }
+    ],
+    "dashboard_issue": 178,
+    "dashboard_url": "https://github.com/edithatogo/pelican-bench/issues/178",
+    "updated_at": "2026-12-15T10:54:12Z",
+    "validated_revision": "e2775420e18ce93283dab7de928ae0c8d070007b",
+    "validation_job": 152067939121,
+    "validation_run": 49405915531
+  },
+  "schema_version": "pelicanbench.receiving-reconciliation.v1",
+  "scope": "Existing received main evidence; fresh PR246 source will require its own receiving checks.",
+  "source_revision": "79e258124f34c3d98b6677dc2c9a9f736e2e3d80"
+}

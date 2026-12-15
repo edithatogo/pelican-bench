@@ -102,3 +102,15 @@ unchanged. T07-P2-W04 remains partial; no empirical or production gate is cleare
 The combined source passed 1,816 tests with two explicit optional skips and
 92.27% combined coverage. The exact tested tree and full log are bound in
 `benchmark/evidence/track-completion-2026-12-15/additional-components-review.json`.
+
+## Received interface evidence — 15 December 2026
+
+The later PR #245 actually exercised synthetic consent, withdrawal, isolation,
+expiry, keyboard/small-screen interaction and failed-media recovery over HTTP and
+Chromium. Nine source bindings still match received main `79e2581`; see
+`benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json` and the linked
+HTTP/browser receipt. The earlier missing-interface and pending-reception wording
+is superseded for that E2 engineering scope. Production identity, invitation delivery,
+private operations, native assistive-technology qualification, real participants
+and empirical analysis remain incomplete. T07-P2-W04 stays partial and T07-P3-W01
+stays planned.

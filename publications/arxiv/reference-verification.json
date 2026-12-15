@@ -1,0 +1,36 @@
+{
+  "bindings": [
+    {
+      "csl_sha256": "sha256:6581548e084b38942e8302ae07fcdfb934de20d36cc632a65c22d0b469ecd0f7",
+      "evidence_path": "publications/arxiv/reference-evidence/bbinwang-pelican-bicycle.json",
+      "evidence_sha256": "sha256:d1288bfaa47b31940687ad4d4fb2065fbcd0c8a40969c94f8091390645d6e5af",
+      "source_id": "bbinwang-pelican-bicycle"
+    },
+    {
+      "csl_sha256": "sha256:a718afa3617dc91e923297d1db7fd1273ce448c9ece41cbef6b2d8c7550de17e",
+      "evidence_path": "publications/arxiv/reference-evidence/krita-cli.json",
+      "evidence_sha256": "sha256:b72361b83deefde917d73761c556c0803e0871e26d446efc8f539b58b03cf21b",
+      "source_id": "krita-cli"
+    },
+    {
+      "csl_sha256": "sha256:dcf99404abc6caef666b6ee01b63bda3e6667ae25455e4df3ddbc1fc0694085d",
+      "evidence_path": "publications/arxiv/reference-evidence/rareinsights-agentic.json",
+      "evidence_sha256": "sha256:9e3ae3fd08d0f4954b379f14ac8319ed329d4b034b045c267bb29417a531a2ad",
+      "source_id": "rareinsights-agentic"
+    },
+    {
+      "csl_sha256": "sha256:e28d6788dc6652bf5ef07c2b4dcbb64819fb5ac5d10eacb9070d0e8708e7dbe0",
+      "evidence_path": "publications/arxiv/reference-evidence/sergio-hf-post.json",
+      "evidence_sha256": "sha256:d810b187b6e6f81127416f80e77371a501019fb461f087a6fc313d5d207234bd",
+      "source_id": "sergio-hf-post"
+    },
+    {
+      "csl_sha256": "sha256:530ca0aa19949515cf94569c32874f1b5e50484e62a8df1c2d6d0758f7447c91",
+      "evidence_path": "publications/arxiv/reference-evidence/simon-tag-archive.json",
+      "evidence_sha256": "sha256:60080f3270ce304072fc74503d1dda748ad22b89bd6e59291132b5db2f138716",
+      "source_id": "simon-tag-archive"
+    }
+  ],
+  "schema_version": "pelicanbench.reference-evidence.v1",
+  "scope": "bibliographic-identity-and-metadata-only"
+}

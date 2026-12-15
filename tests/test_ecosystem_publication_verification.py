@@ -105,9 +105,10 @@ def test_publication_bundle_is_deterministic_and_never_writes_externally(
     assert not first.external_writes_executed
     assert (tmp_path / "first/references/references.csl.json").exists()
     assert (tmp_path / "first/.sourceright/references.csl.json").exists()
-    assert json.loads(
-        (tmp_path / "first/.sourceright/references.verification.json").read_text()
-    ) == {"schema_version": "sourceright.verification.v1", "references": {}}
+    sidecar = json.loads((tmp_path / "first/.sourceright/references.verification.json").read_text())
+    assert sidecar["schema_version"] == "sourceright.verification.v1"
+    assert len(sidecar["references"]) == 5
+    assert all(item["review_status"] == "queued" for item in sidecar["references"].values())
     assert (tmp_path / "first/references/references.csl.json").read_bytes() == (
         tmp_path / "first/.sourceright/references.csl.json"
     ).read_bytes()

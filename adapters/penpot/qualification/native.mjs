@@ -80,10 +80,71 @@ export function decodeNative(value) {
   assert.equal(value.data.length % 4, 0, "canonical base64 length required");
   assert.match(value.data, /^[A-Za-z0-9+/]*={0,2}$/);
   const bytes = Buffer.from(value.data, "base64");
-  assert.ok(bytes.length >= 64 && bytes.length <= LIMITS.perFile, "native export size bound");
   assert.equal(bytes.toString("base64"), value.data, "canonical base64 required");
+  return nativeArchiveBytes(bytes);
+}
+
+function nativeArchiveBytes(bytes) {
+  assert.ok(bytes.length >= 64 && bytes.length <= LIMITS.perFile, "native export size bound");
   assert.deepEqual([...bytes.subarray(0, 4)], [80, 75, 3, 4], "the pinned v3 native export must be a ZIP archive");
   return bytes;
+}
+
+export async function readNativeDownload(download, { timeoutMs = 150000, cleanupTimeoutMs = 5000 } = {}) {
+  assert.ok(Number.isSafeInteger(timeoutMs) && timeoutMs > 0 && timeoutMs <= 150000, "native download time bound");
+  assert.ok(Number.isSafeInteger(cleanupTimeoutMs) && cleanupTimeoutMs > 0 && cleanupTimeoutMs <= 5000, "native download cleanup time bound");
+  let stream;
+  let timer;
+  let finished = false;
+  let cancel = true;
+  let failure;
+  const read = async () => {
+    const url = new URL(download.url());
+    assert.ok(url.origin === ORIGIN && ["http:", "blob:"].includes(url.protocol), "native download requires the fixed loopback origin");
+    stream = await download.createReadStream();
+    assert.ok(stream, "native download stream required");
+    if (finished) { stream.destroy(); throw new Error("native download deadline passed"); }
+    const chunks = [];
+    let length = 0;
+    for await (const chunk of stream) {
+      length += chunk.length;
+      assert.ok(length <= LIMITS.perFile, "native export size bound");
+      chunks.push(Buffer.from(chunk));
+    }
+    assert.equal(await download.failure(), null, "native download failed");
+    return nativeArchiveBytes(Buffer.concat(chunks));
+  };
+  const cleanup = async (operation) => {
+    let deadline;
+    try {
+      await Promise.race([download[operation](), new Promise((_, reject) => {
+        deadline = setTimeout(() => reject(new Error(`native ${operation} cleanup deadline exceeded`)), cleanupTimeoutMs);
+      })]);
+    } finally { clearTimeout(deadline); }
+  };
+  try {
+    const bytes = await Promise.race([read(), new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error("native download deadline exceeded")), timeoutMs);
+    })]);
+    cancel = false;
+    return bytes;
+  } catch (error) {
+    failure = error;
+    throw error;
+  } finally {
+    finished = true;
+    clearTimeout(timer);
+    stream?.destroy();
+    const errors = [];
+    if (cancel) {
+      try { await cleanup("cancel"); } catch (error) { errors.push(error); }
+    }
+    try { await cleanup("delete"); } catch (error) { errors.push(error); }
+    if (errors.length) {
+      if (failure) errors.unshift(failure);
+      throw new AggregateError(errors, errors.map((error) => error.message).join("; "));
+    }
+  }
 }
 
 export function checkpointFrom(state) {
@@ -178,7 +239,13 @@ async function main() {
       attempt_id: `native-${scenario}`, artifact_prefix: `context-${index + 1}`, status: "not_started", passed: false })),
     checks: [], mcp_calls: 0, expected_tool_failures: 0, unexpected_failures: [],
     observation_method: "official Plugin API state, official exports and actual browser screenshots",
-    control_method: "official integrated MCP/Plugin API; native browser undo and reload" };
+    control_method: "official integrated MCP/Plugin API; native browser export, undo and reload",
+    native_project_export: { contract_version: "0.2.0", method: "official-visible-file-download",
+      format: "binfile-v3", library_policy: "include-libraries", maximum_bytes: LIMITS.perFile,
+      download_start_timeout_ms: 150000, download_read_timeout_ms: 150000,
+      download_cleanup_timeout_ms_per_operation: 5000,
+      temporary_download_policy: "delete after consumption; cancel and delete on failure",
+      plugin_File_export_qualified: false, upstream_failure_run: "49532940765" } };
   let browser;
   let page;
   let activeScenario;
@@ -261,7 +328,32 @@ async function main() {
     await page.evaluate(safeSvg, state.svg);
     await writer.put(`${label}.json`, state);
     await writer.put(`${label}.svg`, state.svg);
-    await writer.put(`${label}.penpot`, decodeNative(await execute("await penpot.waitForSave(60000); return await penpot.currentFile.export('penpot', 'include-libraries');")), true);
+    const saved = await execute("await penpot.waitForSave(60000); return { saved: true, file_id: penpot.currentFile.id };");
+    assert.equal(saved.saved, true);
+    assert.equal(saved.file_id, state.file_id, "native download must use the saved current file");
+    const action = { label, file_id: state.file_id, started_at: new Date().toISOString(),
+      method: "official-visible-file-download", origin: ORIGIN, menu: "#file-menu-binary-file",
+      format: "binfile-v3", library_policy: "include-libraries", status: "dispatched" };
+    await writer.put(`${label}-native-export-request.json`, action);
+    try {
+      await page.getByRole("button", { name: "Main menu", exact: true }).click();
+      await page.getByTestId("file").hover();
+      const [download] = await Promise.all([
+        page.waitForEvent("download", { timeout: 150000 }),
+        page.locator("#file-menu-binary-file").click(),
+      ]);
+      const bytes = await readNativeDownload(download);
+      await page.getByRole("button", { name: "Done", exact: true }).click();
+      await writer.put(`${label}.penpot`, bytes, true);
+      action.status = "passed";
+      action.bytes = bytes.length;
+      action.sha256 = sha256(bytes);
+      receipt.checks.push({ label: `${label}-native-project`, passed: true, control: action.method });
+    } catch (error) { action.status = "failed"; action.error = String(error); throw error; }
+    finally {
+      action.finished_at = new Date().toISOString();
+      await writer.put(`${label}-native-export.json`, action);
+    }
     const result = await tool("export_shape", { shapeId: state.board_id, format: "png", mode: "shape" });
     assert.ok(!result.isError && result.content?.length === 1 && result.content[0].type === "image"
       && result.content[0].mimeType === "image/png", "native PNG export required");
@@ -277,7 +369,7 @@ async function main() {
     receipt.browser = { version: browser.version(), playwright: packageInfo.version,
       executable_sha256: await hashFile(chromium.executablePath()) };
     const context = await browser.newContext({ viewport: { width: 1440, height: 1080 },
-      locale: "en-US", timezoneId: "UTC", serviceWorkers: "block", acceptDownloads: false });
+      locale: "en-US", timezoneId: "UTC", serviceWorkers: "block", acceptDownloads: true });
     await context.route("**/*", (route) => {
       const url = new URL(route.request().url());
       return url.origin === ORIGIN && !/^\/(?:github|internal\/gfonts)\//.test(url.pathname)

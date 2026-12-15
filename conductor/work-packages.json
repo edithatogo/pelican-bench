@@ -386,7 +386,7 @@
         "No prohibited identifier field reaches the response store.",
         "Withdrawal erases the reporting participant's rows within the window."
       ],
-      "blocker": "The separately versioned local service now exercises consent, scoped expiry, private immutable response writes and owner withdrawal with synthetic data; independent agent review and the complete combined local harness pass, with protected receiving checks separate. Participant-facing production identity/delivery, consent and withdrawal UI, hosted private operations, backup/export erasure and participant qualification remain incomplete.",
+      "blocker": "The actual synthetic HTTP/Chromium/container qualification covers consent/withdrawal UI, isolation, expiry, keyboard and small-screen flows and failed-media recovery; all nine source bindings match received main 79e2581. Production identity/invitation delivery, private hosting, native assistive technology, secret custody, recovery/backup erasure and real participant qualification remain incomplete.",
       "description": "Harden the reference Gradio interface into a governed production study: versioned consent gate before Stage 1, salted one-way rater hashing, server-side response schema validation, silent duplicate assignments, withdrawal/erasure handling and append-only writes to a private dataset store.",
       "evidence": [
         "hf/human-calibration/app.py",
@@ -403,7 +403,9 @@
         "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-replay.json",
         "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-integrity-fix.json",
         "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-state-fix.json",
-        "benchmark/evidence/track-completion-2026-12-15/additional-components-review.json"
+        "benchmark/evidence/track-completion-2026-12-15/additional-components-review.json",
+        "benchmark/evidence/requested-track-followup-2026-12-15/t11-t18-http-browser-receiving.json",
+        "benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json"
       ],
       "evidence_level": "E2",
       "id": "T07-P2-W04",

@@ -1,0 +1,149 @@
+{
+  "schema_version": "pelicanbench.penpot-readiness-observation.v1",
+  "recorded_date": "2026-12-15",
+  "operator": "/root/remaining_t04_t05",
+  "head_sha": "60aae98f65fa5488b57f289240a7a73da7b71213",
+  "run_id": 49528707579,
+  "job_id": 152486977753,
+  "url": "https://github.com/edithatogo/pelican-bench/actions/runs/49528707579",
+  "status": "failed-retained-before-correction",
+  "printed_runtime_observation": {
+    "application_qualified": false,
+    "cleanup_succeeded": true,
+    "failures": [
+      "Penpot did not become ready within 300 seconds"
+    ],
+    "readiness": {
+      "attempts": 151,
+      "maximum_seconds": 300,
+      "observations": [
+        {
+          "attempt": 140,
+          "elapsed_seconds": 278.069,
+          "errno": 111,
+          "error_type": "URLError",
+          "reason_type": "ConnectionRefusedError"
+        },
+        {
+          "attempt": 141,
+          "elapsed_seconds": 280.069,
+          "errno": 111,
+          "error_type": "URLError",
+          "reason_type": "ConnectionRefusedError"
+        },
+        {
+          "attempt": 142,
+          "elapsed_seconds": 282.07,
+          "errno": 111,
+          "error_type": "URLError",
+          "reason_type": "ConnectionRefusedError"
+        },
+        {
+          "attempt": 143,
+          "elapsed_seconds": 284.07,
+          "errno": 111,
+          "error_type": "URLError",
+          "reason_type": "ConnectionRefusedError"
+        },
+        {
+          "attempt": 144,
+          "elapsed_seconds": 286.071,
+          "errno": 111,
+          "error_type": "URLError",
+          "reason_type": "ConnectionRefusedError"
+        },
+        {
+          "attempt": 145,
+          "elapsed_seconds": 288.071,
+          "errno": 111,
+          "error_type": "URLError",
+          "reason_type": "ConnectionRefusedError"
+        },
+        {
+          "attempt": 146,
+          "elapsed_seconds": 290.072,
+          "errno": 111,
+          "error_type": "URLError",
+          "reason_type": "ConnectionRefusedError"
+        },
+        {
+          "attempt": 147,
+          "elapsed_seconds": 292.072,
+          "errno": 111,
+          "error_type": "URLError",
+          "reason_type": "ConnectionRefusedError"
+        },
+        {
+          "attempt": 148,
+          "elapsed_seconds": 294.073,
+          "errno": 111,
+          "error_type": "URLError",
+          "reason_type": "ConnectionRefusedError"
+        },
+        {
+          "attempt": 149,
+          "elapsed_seconds": 296.073,
+          "errno": 111,
+          "error_type": "URLError",
+          "reason_type": "ConnectionRefusedError"
+        },
+        {
+          "attempt": 150,
+          "elapsed_seconds": 298.073,
+          "errno": 111,
+          "error_type": "URLError",
+          "reason_type": "ConnectionRefusedError"
+        },
+        {
+          "attempt": 151,
+          "elapsed_seconds": 300.074,
+          "errno": 111,
+          "error_type": "URLError",
+          "reason_type": "ConnectionRefusedError"
+        }
+      ],
+      "proxy_environment_present": [],
+      "proxy_policy": "disabled",
+      "ready": false,
+      "redirect_policy": "reject",
+      "url": "http://127.0.0.1:9001/readyz"
+    },
+    "readiness_diagnostics": [
+      {
+        "name": "published-port",
+        "returncode": 1
+      },
+      {
+        "name": "frontend-loopback-health",
+        "returncode": 127
+      },
+      {
+        "name": "backend-internal-health",
+        "returncode": 127
+      }
+    ]
+  },
+  "artifact": {
+    "id": 16872304755,
+    "name": "penpot-native-49528707579-1",
+    "size_in_bytes": 41740,
+    "url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/artifacts/16872304755",
+    "archive_download_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/artifacts/16872304755/zip",
+    "expired": false,
+    "created_at": "2026-12-15T11:30:14Z",
+    "expires_at": "2027-03-15T11:23:28Z",
+    "updated_at": "2026-12-15T11:30:14Z",
+    "digest": "sha256:7f7d45be1684c669e48c278e54c7eb832a8000ea0b9b498a74c4e81b410f4605",
+    "workflow_run": {
+      "id": 49528707579,
+      "repository_id": 1318907000,
+      "head_repository_id": 1318907000,
+      "head_branch": "codex/complete-all-tracks-20261215",
+      "head_sha": "60aae98f65fa5488b57f289240a7a73da7b71213"
+    }
+  },
+  "interpretation": "The fixed host port refused all readiness connections. The Compose published-port query also failed. Curl is absent, so the two in-container curl probes did not test application health. The exact port diagnostic and Docker isolation semantics require investigation; no acceptance or network setting has been relaxed.",
+  "application_qualified": false,
+  "model_calls": 0,
+  "production_deployment": false
+}

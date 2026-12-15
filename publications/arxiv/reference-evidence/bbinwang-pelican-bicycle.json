@@ -1,0 +1,23 @@
+{
+  "http_status": 200,
+  "human_review_performed": false,
+  "notes": [
+    "This primary-source identity/metadata observation does not validate scientific claims or grant redistribution permission.",
+    "Canonical titles may be project catalog labels; differences remain queued for bibliographic review.",
+    "README is link-only. Only its bibliographic heading and byte hash are retained. The prior exact six-SVG decision and MIT notice remain authoritative for permitted use; this record extends no rights or scientific claims."
+  ],
+  "observed_creator": null,
+  "observed_published_on": null,
+  "observed_title": "🚲 Pelican on a Bicycle — a local-LLM SVG benchmark",
+  "provider": "primary-github-source",
+  "redistribution_decision": false,
+  "reference_url": "https://github.com/bbinwang/pelican-bicycle/tree/f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+  "response_sha256": "e9d95da113b6f29dc83f8caf09318428df33b726c04ccc03d7a665c85320df6b",
+  "retrieved_at": "2026-12-15T11:27:16.728022+00:00",
+  "revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+  "schema_version": "pelicanbench.primary-reference-observation.v1",
+  "scientific_claims_verified": false,
+  "source_id": "bbinwang-pelican-bicycle",
+  "status": "retrieved",
+  "verification_url": "https://raw.githubusercontent.com/bbinwang/pelican-bicycle/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/README.md"
+}

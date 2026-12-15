@@ -1,0 +1,22 @@
+{
+  "http_status": 200,
+  "human_review_performed": false,
+  "notes": [
+    "This primary-source identity/metadata observation does not validate scientific claims or grant redistribution permission.",
+    "Canonical titles may be project catalog labels; differences remain queued for bibliographic review."
+  ],
+  "observed_creator": "Simon Willison",
+  "observed_published_on": null,
+  "observed_title": "Simon Willison on pelican-riding-a-bicycle",
+  "provider": "primary-web-page",
+  "redistribution_decision": false,
+  "reference_url": "https://simonwillison.net/tags/pelican-riding-a-bicycle/",
+  "response_sha256": "cc38130e968fb290e3c75d5ca1d462672bca0677cceca0887954503d3e267605",
+  "retrieved_at": "2026-12-15T11:27:16.725967+00:00",
+  "revision": null,
+  "schema_version": "pelicanbench.primary-reference-observation.v1",
+  "scientific_claims_verified": false,
+  "source_id": "simon-tag-archive",
+  "status": "retrieved",
+  "verification_url": "https://simonwillison.net/tags/pelican-riding-a-bicycle/"
+}

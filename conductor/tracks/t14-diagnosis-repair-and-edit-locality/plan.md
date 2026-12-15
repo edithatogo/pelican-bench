@@ -111,11 +111,12 @@ remain separately gated. Do not transfer historical sole-steward authority to pa
 
 **Phase state:** `partial`
 
-- [~] Deliver test-only synthetic storage and allocation contract experiments without
+- [x] Deliver test-only synthetic storage and allocation contract experiments without
   exposing the separately retained interface or diagnostic results. Evidence:
   `docs/t14-synthetic-contract-tests.md`, `tests/contract/t14_storage_fixture.py`,
   `tests/contract/test_t14_storage_fixture.py`, `tests/contract/t14_allocation_fixture.py`,
-  `tests/contract/test_t14_allocation_fixture.py`. Exact-head hosted validation is pending.
+  `tests/contract/test_t14_allocation_fixture.py`. The received main 79e2581 full harness passed;
+  the later receiving reconciliation records this engineering gate without changing D044.
 
 - [x] Task: Meet stable performance, fuzzing, security and supply-chain budgets. Evidence: `docs/t14-hardening.md`, `src/pelicanbench/render.py`, `src/pelicanbench/repair.py`, `src/pelicanbench/fuzzing.py`, `scripts/harness.sh`; full harness (`HARNESS_OK`). Commit: `00dd5ce`.
 - [x] Task: Complete bridge, migration and deprecation policy. Evidence: `docs/t14-lifecycle.md`; `render-repair-v1` compatibility and bridge requirements. Commit: `dfc4b9c`.

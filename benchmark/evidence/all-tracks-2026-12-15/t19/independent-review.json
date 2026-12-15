@@ -1,0 +1,101 @@
+{
+  "checks": [
+    "Version 1 export still rejects missing creator/date; version 2 title-only corrections preserve existing unknown fields.",
+    "Missing, duplicate, stale and unbound canonical/evidence inputs fail export.",
+    "Evidence paths and byte sizes are bounded; exact SHA-256 ties observations to exported CSL.",
+    "Unavailable observations produce no provider candidate; retrieved observations stay queued with no human decision.",
+    "Generated SourceRight reports are stored outside the immutable bundle.",
+    "No new DOI, publication date, authorship, rights or scientific acceptance was inferred."
+  ],
+  "execution_receipt_sha256": "sha256:3e11f68be8522ecd2e9763032d1dc31d8eeafad8d3cbd8a63eefb7d48331ece1",
+  "external_writes_executed": false,
+  "human_review_performed": false,
+  "limitations": [
+    "The recorded SourceRight executable run is the author execution; this reviewer separately reran the Python tests and verified its report hashes.",
+    "Actual hosted preparation at this commit remains pending and must be checked from the completed Actions run.",
+    "Review does not promote scientific evidence, source permissions, release status or submission authority."
+  ],
+  "method": "Independent source and contract review, local test rerun, primary-source readback and receipt byte-hash verification.",
+  "primary_reads": [
+    {
+      "full_response_sha256": "b75d155665ba1d497eda273901345ba5773799dae4252166bef48af9e0625691",
+      "heading_matches": true,
+      "matches_recorded_response_hash": true,
+      "method": "GitHub connector, exact revision",
+      "source_id": "krita-cli",
+      "url": "https://github.com/edithatogo/krita-cli/blob/e0980ce92994ec89bd8af95e8f8307da5f9c0a2b/README.md"
+    },
+    {
+      "body_retained": false,
+      "full_response_sha256": "e9d95da113b6f29dc83f8caf09318428df33b726c04ccc03d7a665c85320df6b",
+      "heading_matches": true,
+      "matches_recorded_response_hash": true,
+      "method": "GitHub connector, exact revision",
+      "source_id": "bbinwang-pelican-bicycle",
+      "url": "https://github.com/bbinwang/pelican-bicycle/blob/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/README.md"
+    },
+    {
+      "method": "Primary page opened by web reader",
+      "raw_response_hash_claimed": false,
+      "source_id": "rareinsights-agentic",
+      "title_byline_and_2026_04_19_date_match": true,
+      "url": "https://rareinsights.substack.com/p/what-a-pelican-on-a-bike-can-tell"
+    },
+    {
+      "dynamic_response_hash_reverification_claimed": false,
+      "method": "Primary page opened by web reader",
+      "page_title_matches": true,
+      "source_id": "simon-tag-archive",
+      "url": "https://simonwillison.net/tags/pelican-riding-a-bicycle/"
+    },
+    {
+      "body_retained": false,
+      "bytes_read": 120106,
+      "http_status": 200,
+      "method": "Bounded direct HTTPS after web-reader failure",
+      "source_id": "sergio-hf-post",
+      "title_and_og_url_match": true,
+      "url": "https://huggingface.co/posts/sergiopaniego/217511894238749"
+    }
+  ],
+  "provider_identity": {
+    "binary_asset": "sourceright-linux-x86_64",
+    "github_release_asset_bytes": 4763744,
+    "github_release_asset_sha256": "9c4379be86a96cc8dc266b4011a6f8fcee3cd00b1e9720a87981ed31e9e5bc36",
+    "independent_binary_reexecution_claimed": false,
+    "release": "v0.1.20",
+    "tag_resolves_to": "6df14bdda5d95c5ecfe619cd2e456cb47474e015",
+    "workflow_pin_matches": true
+  },
+  "receipt_hash_mismatches": [],
+  "receipt_hashes_verified": 15,
+  "result": "passed-no-unresolved-concrete-findings",
+  "reviewed_at": "2026-12-15T11:48:49.265667+00:00",
+  "reviewed_commit": "e74ccb020bb610ddb0ef9d892e243caa38d2113f",
+  "reviewed_tree": "7ee51d121191e2d8eeb83ec2985edf24bcb771e3",
+  "reviewer": "/root/remaining_t04_t05",
+  "schema_version": "pelicanbench.t19-independent-implementation-review.v1",
+  "scientific_acceptance": false,
+  "scope": "T19 primary bibliographic metadata, deterministic evidence binding and publication preparation only; no scientific, human, rights or publication acceptance.",
+  "source_hashes": {
+    ".github/workflows/publication-preparation.yml": "sha256:87dc0ffd5bb8b7fda44d10c9151858d509d972bfd1a60432ba56dfaa80055f8a",
+    "publications/arxiv/reference-evidence/bbinwang-pelican-bicycle.json": "sha256:d1288bfaa47b31940687ad4d4fb2065fbcd0c8a40969c94f8091390645d6e5af",
+    "publications/arxiv/reference-evidence/krita-cli.json": "sha256:b72361b83deefde917d73761c556c0803e0871e26d446efc8f539b58b03cf21b",
+    "publications/arxiv/reference-evidence/rareinsights-agentic.json": "sha256:9e3ae3fd08d0f4954b379f14ac8319ed329d4b034b045c267bb29417a531a2ad",
+    "publications/arxiv/reference-evidence/sergio-hf-post.json": "sha256:d810b187b6e6f81127416f80e77371a501019fb461f087a6fc313d5d207234bd",
+    "publications/arxiv/reference-evidence/simon-tag-archive.json": "sha256:60080f3270ce304072fc74503d1dda748ad22b89bd6e59291132b5db2f138716",
+    "publications/arxiv/reference-metadata-corrections.json": "sha256:60a80b86433d2c7235cfddfc78732dc418569d9ed6d0ddf9b713ddb5ffe2ef3c",
+    "publications/arxiv/reference-verification.json": "sha256:2d46e64ea35bf1be64b6af6d0ff8cd21a10ae5b114072bf2bec773338367d17b",
+    "publications/arxiv/references.bib": "sha256:ce5fdaec24923c5a6cf0a6a1a4d193bf50ed18aa3d9423d0f09b41fe0b2c5142",
+    "src/pelicanbench/publication.py": "sha256:b71373cdabe3d5ea39910b36f22ee23d85dff500d2b8eb97a61af05cd3244efb",
+    "src/pelicanbench/publication_references.py": "sha256:98e8345d043d27ae5dfcd10918f4c9dcb1c585b360ddd07894b524bbf667c7b8",
+    "tests/unit/test_publication_metadata.py": "sha256:61cf26b66072dbf68b7ac177340a31f9fa0e60fb851fe105a00613bd56635a8b",
+    "tests/unit/test_publication_references.py": "sha256:a81c845bb493a4d196b73c7bc21f0e2642ec82d5a42466024fe2c1819975b3c9"
+  },
+  "tests": {
+    "command": "/home/agent/pelican-alltracks-venv/bin/python -m pytest -q tests/unit/test_publication_metadata.py tests/unit/test_publication_references.py tests/test_ecosystem_publication_verification.py --randomly-seed=20261215 --tb=short",
+    "failed": 0,
+    "passed": 42,
+    "python": "3.14.11"
+  }
+}

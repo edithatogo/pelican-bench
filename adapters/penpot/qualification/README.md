@@ -23,7 +23,13 @@ No floating application tag is executed.
 
 `compose.json` is Docker Compose in JSON syntax, requiring no added parser dependency.
 It uses an internal network, CPU/memory/process limits and no host directory mounts.
-Only frontend port `127.0.0.1:9001` is published. Database and asset volumes are bounded
+Only frontend port `127.0.0.1:9001` is requested for publication. If Docker inspection
+shows that this exact requested mapping is absent, a bounded host process relays that
+same loopback port to the owned frontend's inspected private IPv4 on port 8080. The
+selector verifies the exact container and pinned image identities, Compose ownership,
+sole internal bridge membership and agreement between container/network inspection;
+unexpected mappings or targets fail closed. An effective Docker mapping is used directly.
+This does not attach an external network or change the browser origin. Database and asset volumes are bounded
 temporary memory filesystems. Upstream PostgreSQL/Valkey entrypoints retain only the
 capabilities needed to initialize disposable storage and drop user; other services
 drop all capabilities. Every service disallows privilege escalation. The containers
@@ -46,6 +52,16 @@ limit including pulls/startup/cleanup. There are no automatic drawing retries. F
 ends replay and retains the dispatched requests and four predeclared context states,
 including failed and not-started contexts.
 
+The optional relay accepts at most 32 concurrent connections, reserves at most 1 GiB of
+forwarded bytes across both directions, reads chunks no larger than 64 KiB, and uses
+three-second connect/send timeouts and a 180-second idle timeout. These transport limits
+accommodate the bounded browser and WebSocket trajectory without changing its existing
+request, artifact or wall-clock limits. It copies opaque bytes and preserves half-close;
+it performs no DNS lookup, HTTP redirect or external connection. Its receipt records
+mode, identity, budget counters and shutdown. Exceeding concurrency/byte limits or failing
+shutdown prevents qualification. Listener and active sockets close before Docker teardown,
+including failed teardown. No detached relay process or payload log is created.
+
 ## Required trajectory in each context
 
 The unchanged cycling experiment and `reference.mjs` define the four contexts. Each
@@ -56,7 +72,7 @@ do not occupy model-comparison cells.
    methods to create/open a file and `execute_code` to construct native paths, ellipses
    and a board.
 2. Retain initial object state, safe SVG, upstream PNG, browser screenshot and a native
-   `.penpot` project.
+   `.penpot` project through the declared native-file download contract below.
 3. Group the two wheels, translate the group and check expected coordinates and unchanged
    unrelated objects. Use native undo twice; check restored geometry and removal of the
    group object.
@@ -73,6 +89,34 @@ records. Unexpected errors remain failures. Partial contexts, missing native pro
 missing plugin identity or failed archive CRCs cannot produce a successful runtime receipt.
 The v3 `.penpot` ZIP members are checked without extracting them onto the filesystem.
 
+### Native-file download contract 0.2.0
+
+Native construction, inspection and edits continue through the official MCP/Plugin API.
+The pinned application's `File.export` Plugin API is **not qualified**: run
+`49532940765` reached the first native file but its eighth MCP call failed with
+`PluginTaskError: Error handling task: No matching clause`. The exact request matched
+the live API declaration. In the same pinned source, the plugin still dispatches the
+removed `:export-files` worker command; the native UI uses the current backend export
+job instead. Its failure receipt and request/response remain retained.
+
+For each initial/final snapshot, the qualification now first awaits the official
+`waitForSave` and verifies the current native file ID. It then clicks **Main menu →
+File → Download Penpot file (.penpot)** in the actual application. The fresh reference
+files have no linked libraries; the upstream dialog automatically exports them using
+`include-libraries`. No application internals or backend state are changed by the driver.
+This specific GUI download is declared as part of the trusted execution contract; it
+does not establish general GUI competence or qualify the broken plugin export method.
+
+The download-start and download-read waits are each bounded at 150 seconds, within the
+unchanged 20-minute total trajectory. Only the fixed loopback origin is accepted.
+Downloaded native bytes must meet the existing 16 MiB bound and ZIP signature before
+retention; every browser temporary download is deleted, with cancellation on failure.
+Cancellation and deletion each have a five-second cleanup deadline. Deletion is still
+attempted when cancellation fails or stalls; either cleanup failure rejects the export.
+The driver records each UI dispatch and outcome, closes the completed export dialog,
+and retains all eight native project archives for the unchanged CRC/expansion checks.
+There is no automatic drawing retry or synthetic replacement archive.
+
 ## Evidence and credentials
 
 Actions retains `penpot-native-<run-id>-<attempt>` for 90 days. It includes:
@@ -82,6 +126,7 @@ Actions retains `penpot-native-<run-id>-<attempt>` for 90 days. It includes:
 - `native-qualification.json`: four context outcomes, source/plugin/tool/browser hashes,
   expected/unexpected failures and an artifact inventory with sizes and SHA-256 hashes.
 - `mcp-*.json`: every dispatched request and actual response/error, including failures.
+- `context-*-native-export*.json`: native UI export dispatches and actual outcomes.
 - `context-*-initial.*` / `context-*-final.*`: native projects, SVGs, PNGs and state;
   separate group/transform/undo/reopen observations and browser screenshots.
 - Bounded, redacted setup/container/cleanup logs. Any omitted log prefix is labelled.
@@ -117,9 +162,52 @@ changing image pins, allowing egress or relaxing the trajectory. A fresh hosted 
 must establish whether the corrected revision passes; no native context passed in the
 first attempt.
 
+The later hosted attempts at `cba32800` (run `49489741435`) and `b7ee1d33`
+(run `49504475554`) also failed. The latest retained archive
+`16862190763` has SHA-256
+`148c5992213989cce0307d824f491f572b338b2ee6fa0ff7787abffa1aca2986`.
+Its runtime receipt records successful image checks, startup and internal-network
+verification; all six containers were running and PostgreSQL/Valkey were healthy.
+The backend started its HTTP server, but the host readiness request timed out
+after 300 seconds before any native trajectory ran. Cleanup succeeded.
+The pinned upstream Nginx route and backend agree on `/readyz` and HTTP 200;
+the retained evidence does not identify the host/proxy/network failure precisely.
+
+Readiness now retains the last twelve bounded HTTP-status or transport-class
+observations, together with attempt counts and the names of any configured proxy
+environment variables. It never records proxy values or arbitrary exception text.
+On timeout, three fixed diagnostics observe the published port, frontend loopback
+health and backend health from the frontend container. The pinned image supplies Bash;
+two literal `/dev/tcp` requests retain only a status line, capped at 1,024 bytes with a
+three-second read and ten-second process timeout. They consult no proxy configuration
+and cannot follow redirects. A diagnostic failure is retained and cannot bypass teardown. These probes do
+not change the network, timeout, fixed host origin or HTTP-200 acceptance rule.
+The next actual replay must establish whether native application qualification passes.
+
+The diagnostic checkpoint at `60aae98f65fa5488b57f289240a7a73da7b71213`,
+[run `49528707579`](https://github.com/edithatogo/pelican-bench/actions/runs/49528707579),
+retained 151 unsuccessful host probes, with connection-refused errno 111 through the
+300-second limit. Compose reported no effective frontend port 8080 despite the requested
+loopback binding; all six containers were running. Both internal probes exited 127
+because the pinned frontend does not contain curl. The failed receipt and artifact
+`16872304755` (SHA-256
+`7f7d45be1684c669e48c278e54c7eb832a8000ea0b9b498a74c4e81b410f4605`)
+remain unchanged. The relay and fixed Bash probes address these observed boundaries.
+An actual fresh replay is still required; the correction itself does not qualify a context.
+
+The relay checkpoint at `e74ccb020bb610ddb0ef9d892e243caa38d2113f`, run
+`49532940765`, reached HTTP 200 after 24.025 seconds and then executed eight actual MCP
+requests. The first native file and SVG were created before the plugin export failure.
+The relay peaked at nine connections, forwarded 12,493,957 reserved bytes, recorded no
+transport errors or exceeded limits, and shut down successfully before successful
+container teardown. Artifact `16876880987` has SHA-256
+`53b9b061af7c80feaf3fe6ddb4698f60d7c83ee21036ce6b65223f633fdfe147`.
+This establishes the corrected transport boundary; the native application remains
+unqualified until the full four-context replay passes.
+
 ```sh
 node --test tests/contract/penpot_native_contract.mjs
-python -m pytest tests/contract/test_penpot_native.py tests/contract/test_penpot_reference.py
+python -m pytest tests/contract/test_penpot_native.py tests/contract/test_penpot_reference.py tests/contract/test_penpot_loopback_relay.py
 ```
 
 These are explicitly non-live checks of correlation, errors, state preservation, bounded
@@ -142,6 +230,7 @@ python3 -B adapters/penpot/qualification/run_native.py --output artifacts/penpot
 - [Demo bootstrap used by upstream E2E tests](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/backend/test/e2e/helpers/auth.mjs)
 - [Native file export, grouping, save and file management API](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/plugins/libs/plugin-types/index.d.ts)
 - [Upstream stateless MCP wire test/protocol pin](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/mcp/packages/server/src/PenpotMcpServer.http.test.ts)
+- [Docker internal-network host communication](https://docs.docker.com/reference/cli/docker/network/create/#internal)
 
 A successful replay supplies E2 trusted-fixture evidence. Semantic calibration,
 participants, model results, scientific acceptance, animation, independent reproduction

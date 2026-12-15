@@ -1,5 +1,18 @@
 # Implementation plan
 
+## Current primary-reference verification — 15 December 2026
+
+Five primary-source metadata observations are now bound to the exact CSL exports.
+The actual SourceRight executable accepts the records and retains five queued
+bibliographic reviews, zero metadata conflicts and zero errors. Four source-title
+differences were corrected through a versioned publication-only overlay; unknown
+dates/authors and historical registry bytes remain unchanged. The first report,
+including the provider's mistaken interpretation of HTTP 200 as a publication year,
+is preserved. Transport status now stays outside bibliographic candidate data.
+See `docs/t19-reference-verification.md` and its exact execution receipt. Full
+Conductor review and final-source hosted reception follow in PR #246; scientific,
+authorship and publication requirements remain open.
+
 ## P0 Contract
 
 **Phase state:** `complete`

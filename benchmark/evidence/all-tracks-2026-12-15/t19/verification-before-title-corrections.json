@@ -1,0 +1,231 @@
+{
+  "references": {
+    "bbinwang-pelican-bicycle": {
+      "conflicts": [
+        {
+          "candidate": "🚲 Pelican on a Bicycle — a local-LLM SVG benchmark",
+          "canonical": "Six reviewed pelican bicycle SVGs with accompanying MIT notice",
+          "field": "title",
+          "provider": "primary-github-source",
+          "severity": "review"
+        }
+      ],
+      "extraction": {
+        "original_text": "Primary retrieval retrieved; bibliographic metadata only.",
+        "source": "publications/arxiv/reference-evidence/bbinwang-pelican-bicycle.json",
+        "span": "sha256:d1288bfaa47b31940687ad4d4fb2065fbcd0c8a40969c94f8091390645d6e5af"
+      },
+      "provider_candidates": [
+        {
+          "confidence": 1.0,
+          "data": {
+            "URL": "https://github.com/bbinwang/pelican-bicycle/tree/f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+            "confidence_basis": "exact URL, canonical record and evidence-file binding only",
+            "csl_sha256": "sha256:997420e745fd9d0782628a39382a9d193258ee9272ed6775b297b63c5d530e27",
+            "evidence_sha256": "sha256:d1288bfaa47b31940687ad4d4fb2065fbcd0c8a40969c94f8091390645d6e5af",
+            "human_review_performed": false,
+            "notes": [
+              "This primary-source identity/metadata observation does not validate scientific claims or grant redistribution permission.",
+              "Canonical titles may be project catalog labels; differences remain queued for bibliographic review.",
+              "README is link-only. Only its bibliographic heading and byte hash are retained. The prior exact six-SVG decision and MIT notice remain authoritative for permitted use; this record extends no rights or scientific claims."
+            ],
+            "redistribution_decision": false,
+            "response_sha256": "e9d95da113b6f29dc83f8caf09318428df33b726c04ccc03d7a665c85320df6b",
+            "revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+            "scientific_claims_verified": false,
+            "scope": "bibliographic-identity-and-metadata-only",
+            "title": "🚲 Pelican on a Bicycle — a local-LLM SVG benchmark",
+            "verification_url": "https://raw.githubusercontent.com/bbinwang/pelican-bicycle/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/README.md"
+          },
+          "provider": "primary-github-source",
+          "retrieved_at": "2026-12-15T11:27:16.728022+00:00"
+        }
+      ],
+      "review_decisions": [],
+      "review_status": "queued"
+    },
+    "krita-cli": {
+      "conflicts": [
+        {
+          "candidate": "Krita MCP Server & CLI",
+          "canonical": "Krita CLI",
+          "field": "title",
+          "provider": "primary-github-source",
+          "severity": "review"
+        }
+      ],
+      "extraction": {
+        "original_text": "Primary retrieval retrieved; bibliographic metadata only.",
+        "source": "publications/arxiv/reference-evidence/krita-cli.json",
+        "span": "sha256:b72361b83deefde917d73761c556c0803e0871e26d446efc8f539b58b03cf21b"
+      },
+      "provider_candidates": [
+        {
+          "confidence": 1.0,
+          "data": {
+            "URL": "https://github.com/edithatogo/krita-cli",
+            "confidence_basis": "exact URL, canonical record and evidence-file binding only",
+            "csl_sha256": "sha256:0398d0b8ef1600609b7666f83ce0ca6508d21e2f88c54fef28fa268647cef9a6",
+            "evidence_sha256": "sha256:b72361b83deefde917d73761c556c0803e0871e26d446efc8f539b58b03cf21b",
+            "human_review_performed": false,
+            "notes": [
+              "This primary-source identity/metadata observation does not validate scientific claims or grant redistribution permission.",
+              "Canonical titles may be project catalog labels; differences remain queued for bibliographic review."
+            ],
+            "redistribution_decision": false,
+            "response_sha256": "b75d155665ba1d497eda273901345ba5773799dae4252166bef48af9e0625691",
+            "revision": "e0980ce92994ec89bd8af95e8f8307da5f9c0a2b",
+            "scientific_claims_verified": false,
+            "scope": "bibliographic-identity-and-metadata-only",
+            "title": "Krita MCP Server & CLI",
+            "verification_url": "https://raw.githubusercontent.com/edithatogo/krita-cli/e0980ce92994ec89bd8af95e8f8307da5f9c0a2b/README.md"
+          },
+          "provider": "primary-github-source",
+          "retrieved_at": "2026-12-15T11:27:16.727561+00:00"
+        }
+      ],
+      "review_decisions": [],
+      "review_status": "queued"
+    },
+    "rareinsights-agentic": {
+      "conflicts": [],
+      "extraction": {
+        "original_text": "Primary retrieval retrieved; bibliographic metadata only.",
+        "source": "publications/arxiv/reference-evidence/rareinsights-agentic.json",
+        "span": "sha256:9e3ae3fd08d0f4954b379f14ac8319ed329d4b034b045c267bb29417a531a2ad"
+      },
+      "provider_candidates": [
+        {
+          "confidence": 1.0,
+          "data": {
+            "URL": "https://rareinsights.substack.com/p/what-a-pelican-on-a-bike-can-tell",
+            "author": [
+              {
+                "literal": "Dylan A Mordaunt"
+              }
+            ],
+            "confidence_basis": "exact URL, canonical record and evidence-file binding only",
+            "csl_sha256": "sha256:dcf99404abc6caef666b6ee01b63bda3e6667ae25455e4df3ddbc1fc0694085d",
+            "evidence_sha256": "sha256:9e3ae3fd08d0f4954b379f14ac8319ed329d4b034b045c267bb29417a531a2ad",
+            "human_review_performed": false,
+            "issued": {
+              "date-parts": [
+                [
+                  2026,
+                  4,
+                  19
+                ]
+              ]
+            },
+            "notes": [
+              "This primary-source identity/metadata observation does not validate scientific claims or grant redistribution permission.",
+              "Canonical titles may be project catalog labels; differences remain queued for bibliographic review.",
+              "The primary page was read with the web reader at its public URL, including title, byline and publication date. A separate direct HTTP attempt returned403; no raw-response hash is claimed for the web-reader result."
+            ],
+            "redistribution_decision": false,
+            "response_sha256": null,
+            "scientific_claims_verified": false,
+            "scope": "bibliographic-identity-and-metadata-only",
+            "title": "What a Pelican on a Bike Can Tell Us About Agentic AI",
+            "verification_url": "https://rareinsights.substack.com/p/what-a-pelican-on-a-bike-can-tell"
+          },
+          "provider": "primary-web-page",
+          "retrieved_at": "2026-12-15T11:27:38+00:00"
+        }
+      ],
+      "review_decisions": [],
+      "review_status": "queued"
+    },
+    "sergio-hf-post": {
+      "conflicts": [
+        {
+          "candidate": "@sergiopaniego on Hugging Face: \"Simon Willison (@simonw) has asked every new model to draw a pelican riding a…\"",
+          "canonical": "Pelican benchmark discussion",
+          "field": "title",
+          "provider": "primary-web-page",
+          "severity": "review"
+        }
+      ],
+      "extraction": {
+        "original_text": "Primary retrieval retrieved; bibliographic metadata only.",
+        "source": "publications/arxiv/reference-evidence/sergio-hf-post.json",
+        "span": "sha256:d810b187b6e6f81127416f80e77371a501019fb461f087a6fc313d5d207234bd"
+      },
+      "provider_candidates": [
+        {
+          "confidence": 1.0,
+          "data": {
+            "URL": "https://huggingface.co/posts/sergiopaniego/217511894238749",
+            "confidence_basis": "exact URL, canonical record and evidence-file binding only",
+            "csl_sha256": "sha256:c54a3b8eabb74320a1185d63da28c5e5f29f0badbb1c6997ccfbbc12b6c475b5",
+            "evidence_sha256": "sha256:d810b187b6e6f81127416f80e77371a501019fb461f087a6fc313d5d207234bd",
+            "human_review_performed": false,
+            "notes": [
+              "This primary-source identity/metadata observation does not validate scientific claims or grant redistribution permission.",
+              "Canonical titles may be project catalog labels; differences remain queued for bibliographic review.",
+              "The web reader could not open this post; a bounded direct HTTPS request returned200 and the matching og:url. Only the HTML title and response hash are retained. No post-body reproduction or author-name inference is made."
+            ],
+            "redistribution_decision": false,
+            "response_sha256": "2735b0de2256a20ddc6eed546f92c0f1912b604372f3ed7679a777fffc8f32cc",
+            "scientific_claims_verified": false,
+            "scope": "bibliographic-identity-and-metadata-only",
+            "title": "@sergiopaniego on Hugging Face: \"Simon Willison (@simonw) has asked every new model to draw a pelican riding a…\"",
+            "verification_url": "https://huggingface.co/posts/sergiopaniego/217511894238749"
+          },
+          "provider": "primary-web-page",
+          "retrieved_at": "2026-12-15T11:27:16.726957+00:00"
+        }
+      ],
+      "review_decisions": [],
+      "review_status": "queued"
+    },
+    "simon-tag-archive": {
+      "conflicts": [
+        {
+          "candidate": "Simon Willison on pelican-riding-a-bicycle",
+          "canonical": "Pelican riding a bicycle archive",
+          "field": "title",
+          "provider": "primary-web-page",
+          "severity": "review"
+        }
+      ],
+      "extraction": {
+        "original_text": "Primary retrieval retrieved; bibliographic metadata only.",
+        "source": "publications/arxiv/reference-evidence/simon-tag-archive.json",
+        "span": "sha256:60080f3270ce304072fc74503d1dda748ad22b89bd6e59291132b5db2f138716"
+      },
+      "provider_candidates": [
+        {
+          "confidence": 1.0,
+          "data": {
+            "URL": "https://simonwillison.net/tags/pelican-riding-a-bicycle/",
+            "author": [
+              {
+                "literal": "Simon Willison"
+              }
+            ],
+            "confidence_basis": "exact URL, canonical record and evidence-file binding only",
+            "csl_sha256": "sha256:6154daa82872feb826840f5ebdecc209e97be14286131c06a330adf269b41399",
+            "evidence_sha256": "sha256:60080f3270ce304072fc74503d1dda748ad22b89bd6e59291132b5db2f138716",
+            "human_review_performed": false,
+            "notes": [
+              "This primary-source identity/metadata observation does not validate scientific claims or grant redistribution permission.",
+              "Canonical titles may be project catalog labels; differences remain queued for bibliographic review."
+            ],
+            "redistribution_decision": false,
+            "response_sha256": "cc38130e968fb290e3c75d5ca1d462672bca0677cceca0887954503d3e267605",
+            "scientific_claims_verified": false,
+            "scope": "bibliographic-identity-and-metadata-only",
+            "title": "Simon Willison on pelican-riding-a-bicycle",
+            "verification_url": "https://simonwillison.net/tags/pelican-riding-a-bicycle/"
+          },
+          "provider": "primary-web-page",
+          "retrieved_at": "2026-12-15T11:27:16.725967+00:00"
+        }
+      ],
+      "review_decisions": [],
+      "review_status": "queued"
+    }
+  },
+  "schema_version": "sourceright.verification.v1"
+}

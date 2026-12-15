@@ -1,0 +1,675 @@
+{
+  "schema_version": "0.1.0",
+  "qualification_kind": "disposable-actual-application-reference-fixture",
+  "application_qualified": false,
+  "model_calls": 0,
+  "production_deployment": false,
+  "independent_reproduction": false,
+  "runtime": {
+    "schema_version": "0.1.0",
+    "condition_id": "penpot-app",
+    "application_version": "2.20.0",
+    "upstream_commit": "4651a5962ffe83925d775d1b80af4e702e9fab81",
+    "upstream_url": "https://github.com/penpot/penpot/tree/4651a5962ffe83925d775d1b80af4e702e9fab81",
+    "image_platform": "linux/amd64",
+    "image_digests_observed_date": "2026-12-15",
+    "image_digest_source": "Docker Hub registry v2 manifests (authenticated public pull, no image layers downloaded)",
+    "images": {
+      "penpot-frontend": "penpotapp/frontend@sha256:5b4669098f62e3d4dffc1fb692322bb3a2e9ba2c9c8f314ae093e45841e2306e",
+      "penpot-backend": "penpotapp/backend@sha256:0a851b670861bc58386c352bfa3b951af3b55842510951cb44a2c8019f7e5291",
+      "penpot-mcp": "penpotapp/mcp@sha256:b47fb79fb8db9c2a15a4be6325a758f9d0c0ea6683967c73229266ba37b75f55",
+      "penpot-exporter": "penpotapp/exporter@sha256:0f9594701fbdf085a1c143baf3660ff0c17db864201b4c2a7657651a29a5fe75",
+      "penpot-postgres": "postgres@sha256:868b5ee219026c0f34c99d696d4494ccb3705cf1a18bed1e0b9de64d9c011ccd",
+      "penpot-valkey": "valkey/valkey@sha256:d7fbb828d41b0d6859be1f33d53f65b5f7c3f07a4052e6b83b3b3664d2f147cd"
+    },
+    "platform_manifest_digests": {
+      "penpot-frontend": "sha256:a8dbddd09a181eaa0c65e3f644d414c266c06174afd43567759a2076b9c6e5d2",
+      "penpot-backend": "sha256:a2d70713267e46a8d196b2993ef94d194335ef3eb9c81266640a0142a3defaa9",
+      "penpot-mcp": "sha256:1617ea99f7686fb0a4806e03085a132aba01cbba60fceb4dae4eb3772fcf1677",
+      "penpot-exporter": "sha256:7a7374a251c9401371aa720c28ab5e150a94ad0a00201eeda53b012864459af2",
+      "penpot-postgres": "sha256:b14fdb40f71c4ccdaf0f01afb3207f1f7e50fe281ad7480fe24e9974632bd892",
+      "penpot-valkey": "sha256:714a930c76d0122f7233ef9a8a86341156e08db5cbeecb3ba8ca745d4e41d7cf"
+    },
+    "mcp_protocol_version": "2026-07-28",
+    "playwright_version": "1.66.0",
+    "playwright_lock": "web/scene-renderer/package-lock.json",
+    "scenario_ids": [
+      "beach-footpath",
+      "velodrome",
+      "enduro-world-championships",
+      "belgian-cobbled-classic"
+    ],
+    "model_calls": 0,
+    "maximum_mcp_calls": 160,
+    "maximum_response_bytes": 16777216,
+    "maximum_artifact_bytes": 16777216,
+    "maximum_total_artifact_bytes": 134217728,
+    "maximum_trajectory_seconds": 1200,
+    "qualification_scope": "Trusted static native reference fixtures only; no model, human, semantic validity, animation, independent replay, or production qualification."
+  },
+  "source_commit": "e74ccb020bb610ddb0ef9d892e243caa38d2113f",
+  "source_tree": "7ee51d121191e2d8eeb83ec2985edf24bcb771e3",
+  "github_run_id": "49532940765",
+  "github_run_attempt": "1",
+  "steps": [
+    {
+      "name": "pull",
+      "returncode": 0
+    },
+    {
+      "name": "image-penpot-frontend",
+      "returncode": 0
+    },
+    {
+      "name": "image-penpot-backend",
+      "returncode": 0
+    },
+    {
+      "name": "image-penpot-mcp",
+      "returncode": 0
+    },
+    {
+      "name": "image-penpot-exporter",
+      "returncode": 0
+    },
+    {
+      "name": "image-penpot-postgres",
+      "returncode": 0
+    },
+    {
+      "name": "image-penpot-valkey",
+      "returncode": 0
+    },
+    {
+      "name": "start",
+      "returncode": 0
+    },
+    {
+      "name": "network-isolation",
+      "returncode": 0
+    },
+    {
+      "name": "frontend-container-id",
+      "returncode": 0
+    },
+    {
+      "name": "frontend-transport",
+      "returncode": 0
+    },
+    {
+      "name": "native-replay",
+      "returncode": 1
+    }
+  ],
+  "images": {
+    "penpot-frontend": {
+      "reference": "penpotapp/frontend@sha256:5b4669098f62e3d4dffc1fb692322bb3a2e9ba2c9c8f314ae093e45841e2306e",
+      "id": "sha256:dc7f1820948386266d79115258c017b81d7bb92cab002c9579293a55def68d3c",
+      "platform": "linux/amd64",
+      "user": "penpot:penpot",
+      "labels": {
+        "bundle_version": "2.20.0",
+        "com.docker.dhi.chain-id": "sha256:3343c894f04fda4a3810254b4c7a9d2f9218b6fcc8a30eba8133156b17b7b9a2",
+        "com.docker.dhi.compliance": "cis",
+        "com.docker.dhi.created": "2026-11-18T21:49:26Z",
+        "com.docker.dhi.date.release": "2025-06-24",
+        "com.docker.dhi.definition": "image/nginx/debian-13/mainline-dev",
+        "com.docker.dhi.distro": "debian-13",
+        "com.docker.dhi.entitlement": "public",
+        "com.docker.dhi.flavor": "",
+        "com.docker.dhi.name": "dhi/nginx",
+        "com.docker.dhi.package-manager": "apt",
+        "com.docker.dhi.shell": "bash",
+        "com.docker.dhi.title": "Nginx mainline (dev)",
+        "com.docker.dhi.url": "https://dhi.io/catalog/nginx",
+        "com.docker.dhi.variant": "dev",
+        "com.docker.dhi.version": "1.31.9-debian13-dev",
+        "maintainer": "Penpot <docker@penpot.app>",
+        "org.opencontainers.image.created": "2026-12-09T14:05:50.719Z",
+        "org.opencontainers.image.description": "Penpot: The open-source design platform for Product teams that need scalable collaboration.",
+        "org.opencontainers.image.licenses": "MPL-2.0",
+        "org.opencontainers.image.revision": "4651a5962ffe83925d775d1b80af4e702e9fab81",
+        "org.opencontainers.image.source": "https://github.com/penpot/penpot",
+        "org.opencontainers.image.title": "penpot",
+        "org.opencontainers.image.url": "https://github.com/penpot/penpot",
+        "org.opencontainers.image.version": "2.20.0"
+      }
+    },
+    "penpot-backend": {
+      "reference": "penpotapp/backend@sha256:0a851b670861bc58386c352bfa3b951af3b55842510951cb44a2c8019f7e5291",
+      "id": "sha256:f646faa2ba09f0ff89601db018bb37f3a7bad2bd0325d53a61d8897f4d28597d",
+      "platform": "linux/amd64",
+      "user": "penpot:penpot",
+      "labels": {
+        "bundle_version": "2.20.0",
+        "com.docker.dhi.chain-id": "sha256:989e3b27b85128679f742b98ba462720a3fb37e2d0a3bd2ed4f96d7c68a3204d",
+        "com.docker.dhi.compliance": "cis",
+        "com.docker.dhi.created": "2026-09-01T21:37:30Z",
+        "com.docker.dhi.date.end-of-life": "2028-08-09",
+        "com.docker.dhi.date.release": "2025-08-09",
+        "com.docker.dhi.definition": "image/debian-base/debian-13/13-dev",
+        "com.docker.dhi.distro": "debian-13",
+        "com.docker.dhi.entitlement": "public",
+        "com.docker.dhi.flavor": "",
+        "com.docker.dhi.name": "dhi/debian-base",
+        "com.docker.dhi.package-manager": "apt",
+        "com.docker.dhi.shell": "bash",
+        "com.docker.dhi.title": "Debian 13 Base (dev)",
+        "com.docker.dhi.url": "https://dhi.io/catalog/debian-base",
+        "com.docker.dhi.variant": "dev",
+        "com.docker.dhi.version": "trixie-debian13-dev",
+        "maintainer": "Penpot <docker@penpot.app>",
+        "org.opencontainers.image.created": "2026-12-09T14:04:04.359Z",
+        "org.opencontainers.image.description": "Penpot: The open-source design platform for Product teams that need scalable collaboration.",
+        "org.opencontainers.image.licenses": "MPL-2.0",
+        "org.opencontainers.image.revision": "4651a5962ffe83925d775d1b80af4e702e9fab81",
+        "org.opencontainers.image.source": "https://github.com/penpot/penpot",
+        "org.opencontainers.image.title": "penpot",
+        "org.opencontainers.image.url": "https://github.com/penpot/penpot",
+        "org.opencontainers.image.version": "2.20.0"
+      }
+    },
+    "penpot-mcp": {
+      "reference": "penpotapp/mcp@sha256:b47fb79fb8db9c2a15a4be6325a758f9d0c0ea6683967c73229266ba37b75f55",
+      "id": "sha256:c88f99320391e92c4369f9f41ac062b396c54fdecb8455b9a86b3abf4b0833e8",
+      "platform": "linux/amd64",
+      "user": "node",
+      "labels": {
+        "bundle_version": "2.20.0",
+        "com.docker.dhi.chain-id": "sha256:ba53a361713c54a636b490134ac4c9d646b367fb729da1fabf73e0436d8aa865",
+        "com.docker.dhi.compliance": "cis",
+        "com.docker.dhi.created": "2026-11-12T17:06:38Z",
+        "com.docker.dhi.date.end-of-life": "2028-04-30",
+        "com.docker.dhi.date.release": "2025-05-06",
+        "com.docker.dhi.definition": "image/node/debian-13/24",
+        "com.docker.dhi.distro": "debian-13",
+        "com.docker.dhi.entitlement": "public",
+        "com.docker.dhi.flavor": "",
+        "com.docker.dhi.name": "dhi/node",
+        "com.docker.dhi.package-manager": "",
+        "com.docker.dhi.shell": "",
+        "com.docker.dhi.title": "Node.js 24.x",
+        "com.docker.dhi.url": "https://dhi.io/catalog/node",
+        "com.docker.dhi.variant": "runtime",
+        "com.docker.dhi.version": "24.22.3-0-debian13",
+        "maintainer": "Penpot <docker@penpot.app>",
+        "org.opencontainers.image.created": "2026-12-09T14:07:27.587Z",
+        "org.opencontainers.image.description": "Penpot: The open-source design platform for Product teams that need scalable collaboration.",
+        "org.opencontainers.image.licenses": "MPL-2.0",
+        "org.opencontainers.image.revision": "4651a5962ffe83925d775d1b80af4e702e9fab81",
+        "org.opencontainers.image.source": "https://github.com/penpot/penpot",
+        "org.opencontainers.image.title": "penpot",
+        "org.opencontainers.image.url": "https://github.com/penpot/penpot",
+        "org.opencontainers.image.version": "2.20.0"
+      }
+    },
+    "penpot-exporter": {
+      "reference": "penpotapp/exporter@sha256:0f9594701fbdf085a1c143baf3660ff0c17db864201b4c2a7657651a29a5fe75",
+      "id": "sha256:79f337068c25ddb63bfd1a343468eb2ef13e2adfec133c2a3410b594f878ab67",
+      "platform": "linux/amd64",
+      "user": "penpot:penpot",
+      "labels": {
+        "bundle_version": "2.20.0",
+        "com.docker.dhi.chain-id": "sha256:6d46b1001ad368c8ca388ed717538b433b1aac8f28db4355c97288ebe1d41c3f",
+        "com.docker.dhi.compliance": "cis",
+        "com.docker.dhi.created": "2026-11-21T01:38:41Z",
+        "com.docker.dhi.date.end-of-life": "2028-04-30",
+        "com.docker.dhi.date.release": "2025-05-06",
+        "com.docker.dhi.definition": "image/node/debian-13/24-dev",
+        "com.docker.dhi.distro": "debian-13",
+        "com.docker.dhi.entitlement": "public",
+        "com.docker.dhi.flavor": "",
+        "com.docker.dhi.name": "dhi/node",
+        "com.docker.dhi.package-manager": "apt",
+        "com.docker.dhi.shell": "bash",
+        "com.docker.dhi.title": "Node.js 24.x (dev)",
+        "com.docker.dhi.url": "https://dhi.io/catalog/node",
+        "com.docker.dhi.variant": "dev",
+        "com.docker.dhi.version": "24.22.3-0-debian13-dev",
+        "maintainer": "Penpot <docker@penpot.app>",
+        "org.opencontainers.image.created": "2026-12-09T14:04:02.792Z",
+        "org.opencontainers.image.description": "Penpot: The open-source design platform for Product teams that need scalable collaboration.",
+        "org.opencontainers.image.licenses": "MPL-2.0",
+        "org.opencontainers.image.revision": "4651a5962ffe83925d775d1b80af4e702e9fab81",
+        "org.opencontainers.image.source": "https://github.com/penpot/penpot",
+        "org.opencontainers.image.title": "penpot",
+        "org.opencontainers.image.url": "https://github.com/penpot/penpot",
+        "org.opencontainers.image.version": "2.20.0"
+      }
+    },
+    "penpot-postgres": {
+      "reference": "postgres@sha256:868b5ee219026c0f34c99d696d4494ccb3705cf1a18bed1e0b9de64d9c011ccd",
+      "id": "sha256:fa54b64892b3a17304dc9036b6fe2a47b4ecec5ac5170a6ce9b3405fc1d447d6",
+      "platform": "linux/amd64",
+      "user": "",
+      "labels": {}
+    },
+    "penpot-valkey": {
+      "reference": "valkey/valkey@sha256:d7fbb828d41b0d6859be1f33d53f65b5f7c3f07a4052e6b83b3b3664d2f147cd",
+      "id": "sha256:630d4894f5e5b7ee9b6b05038942902055cd0edda7f9a2aee2e61c4bde789387",
+      "platform": "linux/amd64",
+      "user": "",
+      "labels": {
+        "org.opencontainers.image.source": "https://github.com/valkey-io/valkey"
+      }
+    }
+  },
+  "containers": [
+    {
+      "service": "penpot-frontend",
+      "image": "sha256:dc7f1820948386266d79115258c017b81d7bb92cab002c9579293a55def68d3c",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 4092,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-15T11:49:43.305628354Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "host_limits": {
+        "Memory": 536870912,
+        "NanoCpus": 1000000000,
+        "PidsLimit": 256,
+        "CapDrop": [
+          "ALL"
+        ],
+        "CapAdd": null,
+        "SecurityOpt": [
+          "no-new-privileges:true"
+        ],
+        "PortBindings": {
+          "8080/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "9001"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "service": "penpot-backend",
+      "image": "sha256:f646faa2ba09f0ff89601db018bb37f3a7bad2bd0325d53a61d8897f4d28597d",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 3980,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-15T11:49:43.178628893Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "host_limits": {
+        "Memory": 2147483648,
+        "NanoCpus": 2000000000,
+        "PidsLimit": 256,
+        "CapDrop": [
+          "ALL"
+        ],
+        "CapAdd": null,
+        "SecurityOpt": [
+          "no-new-privileges:true"
+        ],
+        "PortBindings": {}
+      }
+    },
+    {
+      "service": "penpot-mcp",
+      "image": "sha256:c88f99320391e92c4369f9f41ac062b396c54fdecb8455b9a86b3abf4b0833e8",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 3696,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-15T11:49:40.46069751Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "host_limits": {
+        "Memory": 536870912,
+        "NanoCpus": 1000000000,
+        "PidsLimit": 256,
+        "CapDrop": [
+          "ALL"
+        ],
+        "CapAdd": null,
+        "SecurityOpt": [
+          "no-new-privileges:true"
+        ],
+        "PortBindings": {}
+      }
+    },
+    {
+      "service": "penpot-exporter",
+      "image": "sha256:79f337068c25ddb63bfd1a343468eb2ef13e2adfec133c2a3410b594f878ab67",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 3985,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-15T11:49:43.178856725Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "host_limits": {
+        "Memory": 1073741824,
+        "NanoCpus": 1000000000,
+        "PidsLimit": 256,
+        "CapDrop": [
+          "ALL"
+        ],
+        "CapAdd": null,
+        "SecurityOpt": [
+          "no-new-privileges:true"
+        ],
+        "PortBindings": {}
+      }
+    },
+    {
+      "service": "penpot-postgres",
+      "image": "sha256:fa54b64892b3a17304dc9036b6fe2a47b4ecec5ac5170a6ce9b3405fc1d447d6",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 3698,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-15T11:49:40.46043337Z",
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "Health": {
+          "Status": "healthy",
+          "FailingStreak": 0,
+          "Log": [
+            {
+              "Start": "2026-12-15T11:50:11.917835236Z",
+              "End": "2026-12-15T11:50:12.017702218Z",
+              "ExitCode": 0,
+              "Output": "/var/run/postgresql:5432 - accepting connections\n"
+            },
+            {
+              "Start": "2026-12-15T11:50:14.019061793Z",
+              "End": "2026-12-15T11:50:14.107711635Z",
+              "ExitCode": 0,
+              "Output": "/var/run/postgresql:5432 - accepting connections\n"
+            },
+            {
+              "Start": "2026-12-15T11:50:16.108225282Z",
+              "End": "2026-12-15T11:50:16.18958073Z",
+              "ExitCode": 0,
+              "Output": "/var/run/postgresql:5432 - accepting connections\n"
+            },
+            {
+              "Start": "2026-12-15T11:50:18.190792168Z",
+              "End": "2026-12-15T11:50:18.271844183Z",
+              "ExitCode": 0,
+              "Output": "/var/run/postgresql:5432 - accepting connections\n"
+            },
+            {
+              "Start": "2026-12-15T11:50:20.272960516Z",
+              "End": "2026-12-15T11:50:20.333143915Z",
+              "ExitCode": 0,
+              "Output": "/var/run/postgresql:5432 - accepting connections\n"
+            }
+          ]
+        }
+      },
+      "host_limits": {
+        "Memory": 536870912,
+        "NanoCpus": 1000000000,
+        "PidsLimit": 256,
+        "CapDrop": [
+          "ALL"
+        ],
+        "CapAdd": [
+          "CAP_CHOWN",
+          "CAP_DAC_OVERRIDE",
+          "CAP_FOWNER",
+          "CAP_SETGID",
+          "CAP_SETUID"
+        ],
+        "SecurityOpt": [
+          "no-new-privileges:true"
+        ],
+        "PortBindings": {}
+      }
+    },
+    {
+      "service": "penpot-valkey",
+      "image": "sha256:630d4894f5e5b7ee9b6b05038942902055cd0edda7f9a2aee2e61c4bde789387",
+      "state": {
+        "Status": "running",
+        "Running": true,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 3699,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "2026-12-15T11:49:40.460189269Z",
+        "FinishedAt": "0001-01-01T00:00:00Z",
+        "Health": {
+          "Status": "healthy",
+          "FailingStreak": 0,
+          "Log": [
+            {
+              "Start": "2026-12-15T11:50:11.38800305Z",
+              "End": "2026-12-15T11:50:11.429387284Z",
+              "ExitCode": 0,
+              "Output": "PONG\n"
+            },
+            {
+              "Start": "2026-12-15T11:50:13.429976293Z",
+              "End": "2026-12-15T11:50:13.492672641Z",
+              "ExitCode": 0,
+              "Output": "PONG\n"
+            },
+            {
+              "Start": "2026-12-15T11:50:15.493124742Z",
+              "End": "2026-12-15T11:50:15.540680541Z",
+              "ExitCode": 0,
+              "Output": "PONG\n"
+            },
+            {
+              "Start": "2026-12-15T11:50:17.541972554Z",
+              "End": "2026-12-15T11:50:17.584175777Z",
+              "ExitCode": 0,
+              "Output": "PONG\n"
+            },
+            {
+              "Start": "2026-12-15T11:50:19.584712058Z",
+              "End": "2026-12-15T11:50:19.621983442Z",
+              "ExitCode": 0,
+              "Output": "PONG\n"
+            }
+          ]
+        }
+      },
+      "host_limits": {
+        "Memory": 201326592,
+        "NanoCpus": 500000000,
+        "PidsLimit": 256,
+        "CapDrop": [
+          "ALL"
+        ],
+        "CapAdd": [
+          "CAP_CHOWN",
+          "CAP_DAC_OVERRIDE",
+          "CAP_FOWNER",
+          "CAP_SETGID",
+          "CAP_SETUID"
+        ],
+        "SecurityOpt": [
+          "no-new-privileges:true"
+        ],
+        "PortBindings": {}
+      }
+    }
+  ],
+  "failures": [
+    "native-replay failed with exit code 1; see retained log"
+  ],
+  "loopback_transport": {
+    "mode": "bounded-host-loopback-relay",
+    "container_id": "52b3aebb3027f04175b5c0a720adb1dcba704b9615015b9ca106b5dbb9cab8c7",
+    "image_id": "sha256:dc7f1820948386266d79115258c017b81d7bb92cab002c9579293a55def68d3c",
+    "network_id": "e6b80507b322733df93637981568032a8b49a07ba757afd7e13bb6477230de01",
+    "network_name": "pelicanbench-penpot-qualification_qualification",
+    "network_internal": true,
+    "requested_ports": {
+      "8080/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "9001"
+        }
+      ]
+    },
+    "effective_ports": {},
+    "target_host": "172.18.0.7",
+    "target_port": 8080,
+    "listen_host": "127.0.0.1",
+    "listen_port": 9001,
+    "relay": {
+      "maximum_connections": 32,
+      "maximum_forward_bytes": 1073741824,
+      "idle_seconds": 180,
+      "connect_send_timeout_seconds": 3,
+      "maximum_chunk_bytes": 65536,
+      "active_connections": 0,
+      "peak_connections": 9,
+      "connection_rejections": 0,
+      "reserved_forward_bytes": 12493957,
+      "byte_limit_exceeded": false,
+      "idle_closes": 0,
+      "transport_errors": 0,
+      "shutdown_succeeded": true
+    }
+  },
+  "readiness": {
+    "url": "http://127.0.0.1:9001/readyz",
+    "maximum_seconds": 300,
+    "proxy_policy": "disabled",
+    "redirect_policy": "reject",
+    "proxy_environment_present": [],
+    "attempts": 13,
+    "observations": [
+      {
+        "attempt": 2,
+        "elapsed_seconds": 2.004,
+        "http_status": 502,
+        "error_type": "HTTPError",
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 3,
+        "elapsed_seconds": 4.006,
+        "http_status": 502,
+        "error_type": "HTTPError",
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 4,
+        "elapsed_seconds": 6.008,
+        "http_status": 502,
+        "error_type": "HTTPError",
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 5,
+        "elapsed_seconds": 8.01,
+        "http_status": 502,
+        "error_type": "HTTPError",
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 6,
+        "elapsed_seconds": 10.012,
+        "http_status": 502,
+        "error_type": "HTTPError",
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 7,
+        "elapsed_seconds": 12.014,
+        "http_status": 502,
+        "error_type": "HTTPError",
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 8,
+        "elapsed_seconds": 14.016,
+        "http_status": 502,
+        "error_type": "HTTPError",
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 9,
+        "elapsed_seconds": 16.017,
+        "http_status": 502,
+        "error_type": "HTTPError",
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 10,
+        "elapsed_seconds": 18.019,
+        "http_status": 502,
+        "error_type": "HTTPError",
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 11,
+        "elapsed_seconds": 20.021,
+        "http_status": 502,
+        "error_type": "HTTPError",
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 12,
+        "elapsed_seconds": 22.023,
+        "http_status": 502,
+        "error_type": "HTTPError",
+        "redirect_location_present": false
+      },
+      {
+        "attempt": 13,
+        "elapsed_seconds": 24.025,
+        "http_status": 200
+      }
+    ],
+    "ready": true
+  },
+  "cleanup_required": true,
+  "cleanup_succeeded": true,
+  "observation_failures": [],
+  "observation_failure_count": 0,
+  "cleanup_returncode": 0,
+  "source_hashes": {
+    "adapters/penpot/qualification/runtime.json": "28579822426e6f773267be7dfe4fec77458be3c20cc2c056e04342ec92d93bca",
+    "adapters/penpot/qualification/compose.json": "c3b60a783bed67f2aa561e06e686b9e0afb59042ac66ec828f00b54db997363a",
+    "adapters/penpot/qualification/run_native.py": "fb2a3053d390661c244f58f22bda4c5c94b83b9e757247208277e1e9d127aced",
+    "adapters/penpot/qualification/native.mjs": "099d60a0dd6462735e780f1107c012a2128be6476a428407f90750d4fdbff6d4",
+    "adapters/penpot/qualification/reference.mjs": "33679fbedf61a4e93aa25c8cb226eda078a910c3de77cbc117a4c1562a176ea6",
+    ".github/workflows/penpot-native.yml": "b02cbd671716006e42330a71216bb96a0b310e4c6ebe710d4ca7211e7a57512e"
+  }
+}

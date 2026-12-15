@@ -1,5 +1,5 @@
 {
-  "blocker": "Source-independent assessment, staged human preparation and a separately versioned local consent/session/response/withdrawal service have E2 synthetic evidence. Independent agent review and the full combined local harness passed; protected hosted reception remains separate. Participant-facing production identity, accessible consent/withdrawal UI, private hosted operations, real consent execution, recruitment and empirical judge calibration remain outstanding. Material protocol changes require re-determination.",
+  "blocker": "The collection service and participant interface have E2 synthetic HTTP, Chromium and container evidence, with exact source hashes reverified against received main 79e2581. Production identity/invitation delivery, private hosted operations, native assistive-technology qualification, real consent/recruitment and empirical judge/rater/task estimation remain open. Material protocol changes require re-determination.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/semantic.py",
@@ -29,7 +29,9 @@
     "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-replay.json",
     "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-integrity-fix.json",
     "benchmark/evidence/track-completion-2026-12-15/t07-consent-store-v2-state-fix.json",
-    "benchmark/evidence/track-completion-2026-12-15/additional-components-review.json"
+    "benchmark/evidence/track-completion-2026-12-15/additional-components-review.json",
+    "benchmark/evidence/requested-track-followup-2026-12-15/t11-t18-http-browser-receiving.json",
+    "benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -54,5 +56,5 @@
   "title": "Semantic judges and human calibration",
   "track_id": "T07",
   "type": "programme",
-  "updated_at": "2026-12-15T07:20:04.656970+00:00"
+  "updated_at": "2026-12-15T11:38:20.260943+00:00"
 }

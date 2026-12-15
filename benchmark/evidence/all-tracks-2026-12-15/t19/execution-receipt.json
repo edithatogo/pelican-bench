@@ -1,0 +1,62 @@
+{
+  "bundle_manifest": "sha256:b378d8ca73306522ad9e7de77652f1979ed7426c1bf26fe18cd07646820f1cd7",
+  "corrections": [
+    "Keep HTTP transport status outside provider bibliographic data: the pinned SourceRight recency scanner otherwise interpreted200 as a publication year.",
+    "Apply four exact primary-title corrections through metadata-corrections v2, retaining unknown dates/authors and unchanged historical source registry."
+  ],
+  "evidence_level": "E2",
+  "external_writes_executed": false,
+  "hosted_receiving_status": "pending-current-source",
+  "human_review_performed": false,
+  "python": "3.14.11",
+  "recorded_at": "2026-12-15T11:37:05.336986+00:00",
+  "report_sha256": "sha256:6d2ffe5ce5e8d8b7b94fe190ad215151b9faae00d2ea32c6f1a8fc3fb3b466b7",
+  "report_summary": {
+    "ai_risk_issue_count": 5,
+    "conflict_count": 0,
+    "error_count": 0,
+    "info_count": 5,
+    "review_queue_count": 5,
+    "total_references": 5,
+    "unresolved_count": 0,
+    "verified_references": 5,
+    "warning_count": 5
+  },
+  "retained_initial_reports": [
+    "initial-report-with-transport-field.json",
+    "report-before-title-corrections.json"
+  ],
+  "schema_version": "pelicanbench.t19-reference-execution.v1",
+  "scientific_claims_verified": false,
+  "scope": "Primary source URL/title metadata and deterministic SourceRight export only. Byline/date verification is limited to the fields explicitly observed.",
+  "source_hashes": {
+    ".github/workflows/publication-preparation.yml": "sha256:87dc0ffd5bb8b7fda44d10c9151858d509d972bfd1a60432ba56dfaa80055f8a",
+    "publications/arxiv/reference-evidence/bbinwang-pelican-bicycle.json": "sha256:d1288bfaa47b31940687ad4d4fb2065fbcd0c8a40969c94f8091390645d6e5af",
+    "publications/arxiv/reference-evidence/krita-cli.json": "sha256:b72361b83deefde917d73761c556c0803e0871e26d446efc8f539b58b03cf21b",
+    "publications/arxiv/reference-evidence/rareinsights-agentic.json": "sha256:9e3ae3fd08d0f4954b379f14ac8319ed329d4b034b045c267bb29417a531a2ad",
+    "publications/arxiv/reference-evidence/sergio-hf-post.json": "sha256:d810b187b6e6f81127416f80e77371a501019fb461f087a6fc313d5d207234bd",
+    "publications/arxiv/reference-evidence/simon-tag-archive.json": "sha256:60080f3270ce304072fc74503d1dda748ad22b89bd6e59291132b5db2f138716",
+    "publications/arxiv/reference-metadata-corrections.json": "sha256:60a80b86433d2c7235cfddfc78732dc418569d9ed6d0ddf9b713ddb5ffe2ef3c",
+    "publications/arxiv/reference-verification.json": "sha256:2d46e64ea35bf1be64b6af6d0ff8cd21a10ae5b114072bf2bec773338367d17b",
+    "publications/arxiv/references.bib": "sha256:ce5fdaec24923c5a6cf0a6a1a4d193bf50ed18aa3d9423d0f09b41fe0b2c5142",
+    "src/pelicanbench/publication.py": "sha256:b71373cdabe3d5ea39910b36f22ee23d85dff500d2b8eb97a61af05cd3244efb",
+    "src/pelicanbench/publication_references.py": "sha256:98e8345d043d27ae5dfcd10918f4c9dcb1c585b360ddd07894b524bbf667c7b8",
+    "tests/unit/test_publication_metadata.py": "sha256:61cf26b66072dbf68b7ac177340a31f9fa0e60fb851fe105a00613bd56635a8b",
+    "tests/unit/test_publication_references.py": "sha256:a81c845bb493a4d196b73c7bc21f0e2642ec82d5a42466024fe2c1819975b3c9"
+  },
+  "source_permission_extended": false,
+  "sourceright": {
+    "binary_sha256": "9c4379be86a96cc8dc266b4011a6f8fcee3cd00b1e9720a87981ed31e9e5bc36",
+    "provider_submodule_commit": "f0c2c7c5dc9c2a25724e11985eb2b906d34c7c17",
+    "release_binary_equals_provider_submodule": false,
+    "release_commit": "6df14bdda5d95c5ecfe619cd2e456cb47474e015",
+    "version": "sourceright 0.1.20"
+  },
+  "status": "executed-with-explicit-bibliographic-review-queue",
+  "test_evidence": {
+    "command": "python -m pytest -q tests/unit/test_publication_metadata.py tests/unit/test_publication_references.py tests/test_ecosystem_publication_verification.py",
+    "failed": 0,
+    "passed": 42
+  },
+  "validation_sha256": "sha256:b37f827ce0cfcd723749634df02724b4591507c7f105de87c598c41a6e6b7624"
+}

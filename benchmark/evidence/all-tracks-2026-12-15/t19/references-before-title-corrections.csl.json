@@ -1,0 +1,71 @@
+[
+  {
+    "URL": "https://github.com/bbinwang/pelican-bicycle/tree/f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+    "author": [
+      {
+        "literal": "bbinwang"
+      }
+    ],
+    "id": "bbinwang-pelican-bicycle",
+    "note": "Exact artifact scope is bound by data/candidates/licensed-history/manifest.json and its SHA-256 in the rights ledger; steward decision: benchmark/evidence/requested-track-followup-2026-12-15/t05-source-steward-decision.json. No source-wide permission, README body copying, model provenance, empirical admission or static-evaluator acceptance of the animated SVG is established.",
+    "title": "Six reviewed pelican bicycle SVGs with accompanying MIT notice",
+    "type": "webpage"
+  },
+  {
+    "URL": "https://github.com/edithatogo/krita-cli",
+    "author": [
+      {
+        "literal": "Dylan Mordaunt"
+      }
+    ],
+    "id": "krita-cli",
+    "note": "Legacy compatibility adapter.",
+    "title": "Krita CLI",
+    "type": "software"
+  },
+  {
+    "URL": "https://rareinsights.substack.com/p/what-a-pelican-on-a-bike-can-tell",
+    "author": [
+      {
+        "literal": "Dylan A Mordaunt"
+      }
+    ],
+    "id": "rareinsights-agentic",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          19
+        ]
+      ]
+    },
+    "note": "Author-controlled source.",
+    "title": "What a Pelican on a Bike Can Tell Us About Agentic AI",
+    "type": "webpage"
+  },
+  {
+    "URL": "https://huggingface.co/posts/sergiopaniego/217511894238749",
+    "author": [
+      {
+        "literal": "Sergio Paniego"
+      }
+    ],
+    "id": "sergio-hf-post",
+    "note": "No copied post body in repository.",
+    "title": "Pelican benchmark discussion",
+    "type": "webpage"
+  },
+  {
+    "URL": "https://simonwillison.net/tags/pelican-riding-a-bicycle/",
+    "author": [
+      {
+        "literal": "Simon Willison"
+      }
+    ],
+    "id": "simon-tag-archive",
+    "note": "Commentary and artifact redistribution require separate review.",
+    "title": "Pelican riding a bicycle archive",
+    "type": "webpage"
+  }
+]

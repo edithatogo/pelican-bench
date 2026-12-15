@@ -7,8 +7,10 @@ import subprocess
 import threading
 import urllib.error
 import zipfile
+from contextlib import nullcontext
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -268,3 +270,120 @@ def test_readiness_rejects_redirect_without_contacting_the_second_origin():
                     server.shutdown()
                 for thread in threads:
                     thread.join(timeout=2)
+
+
+def test_readiness_records_transport_and_http_failures_before_fixed_origin_success(monkeypatch):
+    runner = load_runner()
+    now = [0.0]
+    calls = []
+    outcomes = [
+        urllib.error.URLError(ConnectionRefusedError(111, "unretained-private-detail")),
+        503,
+        200,
+    ]
+
+    class Probe:
+        def open(self, url, *, timeout):
+            calls.append((url, timeout))
+            outcome = outcomes.pop(0)
+            if isinstance(outcome, BaseException):
+                raise outcome
+            if outcome == 503:
+                raise urllib.error.HTTPError(url, outcome, "Unavailable", {}, None)
+            return nullcontext(SimpleNamespace(status=outcome))
+
+    monkeypatch.setattr(runner, "readiness_opener", Probe)
+    monkeypatch.setenv("HTTP_PROXY", "http://private-proxy.invalid/unretained-private-detail")
+    report = {}
+    runner.wait_for_readiness(
+        report, clock=lambda: now[0], pause=lambda seconds: now.__setitem__(0, now[0] + seconds)
+    )
+    observed = report["readiness"]
+    assert calls == [("http://127.0.0.1:9001/readyz", 3)] * 3
+    assert observed["ready"] is True
+    assert observed["attempts"] == 3
+    assert observed["proxy_policy"] == "disabled"
+    assert observed["redirect_policy"] == "reject"
+    assert "HTTP_PROXY" in observed["proxy_environment_present"]
+    assert observed["observations"][0]["reason_type"] == "ConnectionRefusedError"
+    assert observed["observations"][0]["errno"] == 111
+    assert [item.get("http_status") for item in observed["observations"]] == [None, 503, 200]
+    assert "unretained-private-detail" not in json.dumps(report)
+
+
+@pytest.mark.parametrize("status", [202, 302, 503])
+def test_readiness_diagnostics_are_bounded_and_never_accept_other_statuses(monkeypatch, status):
+    runner = load_runner()
+    now = [0.0]
+
+    class Probe:
+        def open(self, url, *, timeout):
+            if status >= 300:
+                raise urllib.error.HTTPError(url, status, "Unavailable", {}, None)
+            return nullcontext(SimpleNamespace(status=status))
+
+    monkeypatch.setattr(runner, "readiness_opener", Probe)
+    report = {}
+    with pytest.raises(TimeoutError, match="did not become ready"):
+        runner.wait_for_readiness(
+            report,
+            maximum_seconds=30,
+            clock=lambda: now[0],
+            pause=lambda seconds: now.__setitem__(0, now[0] + seconds),
+        )
+    observed = report["readiness"]
+    assert observed["ready"] is False
+    assert observed["attempts"] > 12
+    assert len(observed["observations"]) == 12
+    assert {item["http_status"] for item in observed["observations"]} == {status}
+
+
+@pytest.mark.parametrize("failed_probe", [False, True])
+def test_timeout_probes_use_only_fixed_internal_destinations_and_retain_failures(
+    monkeypatch, failed_probe
+):
+    runner = load_runner()
+    commands = []
+    saved = {}
+
+    def execute(command, *, timeout):
+        commands.append((command, timeout))
+        if "port" in command:
+            return subprocess.CompletedProcess(command, 0, "127.0.0.1:9001\n", "")
+        if failed_probe and len(commands) == 2:
+            raise subprocess.TimeoutExpired(command, timeout, output="unretained-private-detail")
+        return subprocess.CompletedProcess(command, 0, "HTTP/1.1 200 OK\r\n", "")
+
+    monkeypatch.setattr(runner, "execute", execute)
+    report = {}
+    runner.collect_readiness_diagnostics(
+        report, ["docker", "compose"], save_text=lambda name, text: saved.__setitem__(name, text)
+    )
+    assert len(commands) == 3
+    assert commands[0] == (["docker", "compose", "port", "penpot-frontend", "8080"], 10)
+    for (command, timeout), destination in zip(
+        commands[1:], ("127.0.0.1/8080", "penpot-backend/6060"), strict=True
+    ):
+        assert command[:-1] == [
+            "docker",
+            "compose",
+            "exec",
+            "-T",
+            "penpot-frontend",
+            "/bin/bash",
+            "--noprofile",
+            "--norc",
+            "-c",
+        ]
+        assert command[-1].startswith(f"exec 3<>/dev/tcp/{destination} || exit 1; ")
+        assert command[-1].count("/dev/tcp/") == 1
+        assert "'GET /readyz HTTP/1.1'" in command[-1]
+        assert "'Connection: close'" in command[-1]
+        assert "read -r -t 3 -n 1024 status" in command[-1]
+        assert timeout == 10
+    assert len(report["readiness_diagnostics"]) == 3
+    assert report["readiness_diagnostics"][-1]["http_status"] == 200
+    if failed_probe:
+        assert report["readiness_diagnostics"][1]["error_type"] == "TimeoutExpired"
+    assert "unretained-private-detail" not in json.dumps(report)
+    assert "unretained-private-detail" not in json.dumps(saved)
