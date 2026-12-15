@@ -1,0 +1,23 @@
+{
+  "http_status": 200,
+  "human_review_performed": false,
+  "notes": [
+    "This primary-source identity/metadata observation does not validate scientific claims or grant redistribution permission.",
+    "Canonical titles may be project catalog labels; differences remain queued for bibliographic review.",
+    "The web reader could not open this post; a bounded direct HTTPS request returned200 and the matching og:url. Only the HTML title and response hash are retained. No post-body reproduction or author-name inference is made."
+  ],
+  "observed_creator": null,
+  "observed_published_on": null,
+  "observed_title": "@sergiopaniego on Hugging Face: \"Simon Willison (@simonw) has asked every new model to draw a pelican riding a…\"",
+  "provider": "primary-web-page",
+  "redistribution_decision": false,
+  "reference_url": "https://huggingface.co/posts/sergiopaniego/217511894238749",
+  "response_sha256": "2735b0de2256a20ddc6eed546f92c0f1912b604372f3ed7679a777fffc8f32cc",
+  "retrieved_at": "2026-12-15T11:27:16.726957+00:00",
+  "revision": null,
+  "schema_version": "pelicanbench.primary-reference-observation.v1",
+  "scientific_claims_verified": false,
+  "source_id": "sergio-hf-post",
+  "status": "retrieved",
+  "verification_url": "https://huggingface.co/posts/sergiopaniego/217511894238749"
+}

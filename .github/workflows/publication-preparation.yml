@@ -5,6 +5,8 @@ on:
       - '.github/workflows/publication-preparation.yml'
       - 'publications/**'
       - 'src/pelicanbench/publication.py'
+      - 'src/pelicanbench/publication_references.py'
+      - 'tests/unit/test_publication_references.py'
       - 'scripts/prepare_publication_provider.py'
   workflow_dispatch:
 permissions:
@@ -42,6 +44,22 @@ jobs:
           python scripts/build_publication_bundle.py --output artifacts/publication-bundle
           python scripts/prepare_publication_provider.py --bundle artifacts/publication-bundle --provider artifacts/publication-provider
           make -C artifacts/publication-provider/publishing/arxiv quality
+      - name: Verify references with the pinned SourceRight release
+        run: |
+          mkdir -p artifacts/publication-reference-review
+          curl --fail --location --proto '=https' --tlsv1.2 --max-time 60 --max-filesize 5000000 \
+            https://github.com/edithatogo/sourceright/releases/download/v0.1.20/sourceright-linux-x86_64 \
+            --output "$RUNNER_TEMP/pelicanbench-sourceright"
+          printf '%s  %s\n' '9c4379be86a96cc8dc266b4011a6f8fcee3cd00b1e9720a87981ed31e9e5bc36' \
+            "$RUNNER_TEMP/pelicanbench-sourceright" | sha256sum --check
+          chmod 700 "$RUNNER_TEMP/pelicanbench-sourceright"
+          "$RUNNER_TEMP/pelicanbench-sourceright" --version > artifacts/publication-reference-review/version.txt
+          "$RUNNER_TEMP/pelicanbench-sourceright" validate-csl --json \
+            artifacts/publication-bundle/.sourceright/references.csl.json \
+            > artifacts/publication-reference-review/validation.json
+          "$RUNNER_TEMP/pelicanbench-sourceright" report --json \
+            artifacts/publication-bundle/.sourceright \
+            > artifacts/publication-reference-review/report.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -49,5 +67,6 @@ jobs:
           path: |
             artifacts/publication-bundle/
             artifacts/publication-provider/publishing/arxiv/build/
+            artifacts/publication-reference-review/
           if-no-files-found: warn
           retention-days: 90

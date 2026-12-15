@@ -352,7 +352,7 @@ def test_timeout_probes_use_only_fixed_internal_destinations_and_retain_failures
             return subprocess.CompletedProcess(command, 0, "127.0.0.1:9001\n", "")
         if failed_probe and len(commands) == 2:
             raise subprocess.TimeoutExpired(command, timeout, output="unretained-private-detail")
-        return subprocess.CompletedProcess(command, 0, "OK\nHTTP_STATUS:200\n", "")
+        return subprocess.CompletedProcess(command, 0, "HTTP/1.1 200 OK\r\n", "")
 
     monkeypatch.setattr(runner, "execute", execute)
     report = {}
@@ -361,18 +361,25 @@ def test_timeout_probes_use_only_fixed_internal_destinations_and_retain_failures
     )
     assert len(commands) == 3
     assert commands[0] == (["docker", "compose", "port", "penpot-frontend", "8080"], 10)
-    assert [command[-1] for command, _ in commands[1:]] == [
-        "http://127.0.0.1:8080/readyz",
-        "http://penpot-backend:6060/readyz",
-    ]
-    for command, timeout in commands[1:]:
-        assert command[:6] == ["docker", "compose", "exec", "-T", "penpot-frontend", "curl"]
-        assert command[6] == "--disable"
-        assert command[command.index("--noproxy") + 1] == "*"
-        assert command[command.index("--proxy") + 1] == ""
-        assert command[command.index("--max-time") + 1] == "3"
-        assert command[command.index("--max-filesize") + 1] == "1024"
-        assert "--location" not in command
+    for (command, timeout), destination in zip(
+        commands[1:], ("127.0.0.1/8080", "penpot-backend/6060"), strict=True
+    ):
+        assert command[:-1] == [
+            "docker",
+            "compose",
+            "exec",
+            "-T",
+            "penpot-frontend",
+            "/bin/bash",
+            "--noprofile",
+            "--norc",
+            "-c",
+        ]
+        assert command[-1].startswith(f"exec 3<>/dev/tcp/{destination} || exit 1; ")
+        assert command[-1].count("/dev/tcp/") == 1
+        assert "'GET /readyz HTTP/1.1'" in command[-1]
+        assert "'Connection: close'" in command[-1]
+        assert "read -r -t 3 -n 1024 status" in command[-1]
         assert timeout == 10
     assert len(report["readiness_diagnostics"]) == 3
     assert report["readiness_diagnostics"][-1]["http_status"] == 200

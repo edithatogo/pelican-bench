@@ -1,5 +1,5 @@
 {
-  "blocker": "Initial PR #211 hosted CI, quality, browser and installed-wheel checks passed; final-source protected checks remain receiving gates. Entire v0.14.0 and current Codex hooks are verified, but actual status requires hook trust review and no supported-agent session checkpoint exists. Release attestations and independent published-release verification remain outstanding. The 90-percent coverage gate applies to combined line/branch coverage.",
+  "blocker": "Received main 79e2581 passed configured remote analyzers and Codecov; the unchanged Renovate configuration matches its actual successful strict validation and current provider dashboard. PR #246 requires fresh final-source checks. Real supported-agent Entire session provenance, release attestations and independent published-release verification remain open. The 90-percent gate is combined line/branch coverage.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     ".github/workflows",
@@ -40,7 +40,8 @@
     "tests/test_release_packaging.py",
     "benchmark/evidence/track-completion-2026-12-15/initial-hosted-engineering-receipt.json",
     "benchmark/evidence/track-completion-2026-12-15/privacy-provider-receiving-receipt.json",
-    "benchmark/evidence/track-completion-2026-12-15/entire-runtime-preflight.json"
+    "benchmark/evidence/track-completion-2026-12-15/entire-runtime-preflight.json",
+    "benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -65,5 +66,5 @@
   "title": "CI/CD, supply chain and Entire provenance",
   "track_id": "T12",
   "type": "programme",
-  "updated_at": "2026-12-15T05:02:53.386073+00:00"
+  "updated_at": "2026-12-15T11:38:20.262090+00:00"
 }

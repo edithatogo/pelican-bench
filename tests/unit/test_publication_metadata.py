@@ -36,6 +36,42 @@ def test_primary_metadata_correction_does_not_rewrite_historical_registry(root: 
     assert unchanged["title"] == "What a pelican on a bike can't tell you about AI"
 
 
+def test_versioned_title_only_correction_preserves_unknown_dates_and_original_author(root: Path):
+    registry, corrections = _inputs(root)
+    source = next(item for item in registry["sources"] if item["source_id"] == "krita-cli")
+    prior = next(item for item in source_registry_to_csl(registry) if item["id"] == "krita-cli")
+    corrections = {
+        "schema_version": "pelicanbench.publication-metadata-corrections.v2",
+        "corrections": [
+            {
+                "source_id": "krita-cli",
+                "prior_url": source["url"],
+                "prior_title": source["title"],
+                "title": "Krita MCP Server & CLI",
+                "creator": None,
+                "published_at": None,
+                "verification_url": source["url"],
+                "verified_on": "2026-12-15",
+                "verification_method": "primary-page-metadata",
+                "scope": "publication-bibliographic-metadata-only",
+                "human_review_performed": False,
+            }
+        ],
+    }
+    result = next(
+        item
+        for item in source_registry_to_csl(registry, metadata_corrections=corrections)
+        if item["id"] == "krita-cli"
+    )
+    assert result["title"] == "Krita MCP Server & CLI"
+    assert result.get("issued") == prior.get("issued")
+    assert result.get("author") == prior.get("author")
+    assert "DOI" not in result
+    corrections["schema_version"] = "pelicanbench.publication-metadata-corrections.v1"
+    with pytest.raises(ValueError, match="v1 corrections require"):
+        source_registry_to_csl(registry, metadata_corrections=corrections)
+
+
 @pytest.mark.parametrize(
     "change",
     [
@@ -89,7 +125,8 @@ def test_bundle_bibtex_and_both_csl_exports_use_the_verified_metadata(
     assert (destination / "arxiv/paper/reference-metadata-corrections.json").read_bytes() == (
         root / "publications/arxiv/reference-metadata-corrections.json"
     ).read_bytes()
-    assert json.loads((destination / ".sourceright/references.verification.json").read_text()) == {
-        "schema_version": "sourceright.verification.v1",
-        "references": {},
-    }
+    sidecar = json.loads((destination / ".sourceright/references.verification.json").read_text())
+    observed = sidecar["references"]["rareinsights-agentic"]
+    assert observed["review_status"] == "queued"
+    assert observed["conflicts"] == []
+    assert observed["provider_candidates"][0]["data"]["title"] == reference["title"]

@@ -986,3 +986,54 @@ skips, 11 passing subtests and 92.30% combined coverage. Actual synthetic HTTP,
 Chromium media-failure recovery and isolated container qualification also passed.
 These observations retain E2 engineering evidence and all acceptance boundaries;
 the final evidence-only head remains subject to the same protected merge checks.
+
+## D053 — Complete remaining engineering work with explicit acceptance boundaries
+
+**Date:** 15 December 2026. **Status:** implementation and independent review in
+progress under the user's T00–T20 request; additional scope transfers are proposed
+only after the completed work and receiving evidence are reviewable.
+
+The fresh preflight found no open PRs and received main `79e2581`. Nine requested
+tracks already have reviewed archives. Preserve those archives, the earlier exact
+six-artifact source decision and the approved T22–T27 acceptance transfers.
+
+For T09, keep the original dense estimator, frozen analysis and failed simulation
+receipts unchanged. A separate grouped covariance operator handles the planned
+3,456-row scale without observation-sized dense matrices. The first full-size
+moment/bootstrap result exposes residual-boundary failures, which remain recorded.
+A distinct, predeclared constrained REML candidate profiles residual variance,
+checks optimization boundaries and refits variance components in every bootstrap
+draw. Independent dense algebra and pinned statsmodels comparisons qualify only
+their stated numerical scope. Retain every failed fit/start and all fixed seeds;
+finite-sample interval, human and prospective scientific acceptance remain open.
+
+For T15, use actual native application failures to identify the missing effective
+host port mapping. Keep the pinned images, internal network, fixed loopback origin,
+HTTP-200 readiness and four-context replay criteria. Any transport correction must
+bind to the owned frontend container and remain bounded, observable and disposable.
+Unit tests cannot substitute for the actual successful native replay.
+
+For T17, preserve the original native mutmut campaign and its generator limitation
+on decorated methods. The supplementary source-mutation campaign leaves decorators
+and canonical source intact, verifies a passing baseline and actual test-body/import
+witnesses, and reports killed cases, equivalent survivors, exclusions and failures
+separately. Recheck the concrete native survivors with the new analytical tests;
+do not combine supplementary and native counts into a single mutation score.
+
+For T19, bind primary bibliographic observations to exact CSL and evidence bytes.
+Use a versioned publication-only title correction when the source catalog contains
+a descriptive label, preserving unknown dates, authors and historical registry
+bytes. Keep transport status outside bibliographic provider data after the pinned
+SourceRight scanner interpreted HTTP 200 as a publication year. Retain initial and
+corrected reports. A provider-candidate count is metadata coverage, not scientific
+support, human review or new redistribution permission. No source body is copied.
+
+Reconcile T07, T12, T14 and T20 with actual receiving evidence already obtained.
+Keep new-source checks distinct from historical passes, and preserve participant,
+Entire-session, exact-release, recovery-witness and sustained-operation requirements.
+No protocol input, normative score, evidence level or release criterion is promoted
+by this engineering work. The strict archive validator remains in force.
+
+**Evidence:** the separately versioned T09 plans and advisory receipts,
+`docs/source-mutation-campaign.md`, `docs/t19-reference-verification.md`, and
+`benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json`.

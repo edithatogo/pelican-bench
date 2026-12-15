@@ -1,0 +1,23 @@
+{
+  "http_status": null,
+  "human_review_performed": false,
+  "notes": [
+    "This primary-source identity/metadata observation does not validate scientific claims or grant redistribution permission.",
+    "Canonical titles may be project catalog labels; differences remain queued for bibliographic review.",
+    "The primary page was read with the web reader at its public URL, including title, byline and publication date. A separate direct HTTP attempt returned403; no raw-response hash is claimed for the web-reader result."
+  ],
+  "observed_creator": "Dylan A Mordaunt",
+  "observed_published_on": "2026-04-19",
+  "observed_title": "What a Pelican on a Bike Can Tell Us About Agentic AI",
+  "provider": "primary-web-page",
+  "redistribution_decision": false,
+  "reference_url": "https://rareinsights.substack.com/p/what-a-pelican-on-a-bike-can-tell",
+  "response_sha256": null,
+  "retrieved_at": "2026-12-15T11:27:38Z",
+  "revision": null,
+  "schema_version": "pelicanbench.primary-reference-observation.v1",
+  "scientific_claims_verified": false,
+  "source_id": "rareinsights-agentic",
+  "status": "retrieved",
+  "verification_url": "https://rareinsights.substack.com/p/what-a-pelican-on-a-bike-can-tell"
+}

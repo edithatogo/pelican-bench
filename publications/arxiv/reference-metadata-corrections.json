@@ -1,18 +1,70 @@
 {
-  "schema_version": "pelicanbench.publication-metadata-corrections.v1",
   "corrections": [
     {
-      "source_id": "rareinsights-agentic",
-      "prior_url": "https://rareinsights.substack.com/p/what-a-pelican-on-a-bike-can-tell",
-      "prior_title": "What a pelican on a bike can't tell you about AI",
-      "title": "What a Pelican on a Bike Can Tell Us About Agentic AI",
       "creator": "Dylan A Mordaunt",
+      "human_review_performed": false,
+      "prior_title": "What a pelican on a bike can't tell you about AI",
+      "prior_url": "https://rareinsights.substack.com/p/what-a-pelican-on-a-bike-can-tell",
       "published_at": "2026-04-19",
-      "verification_url": "https://rareinsights.substack.com/p/what-a-pelican-on-a-bike-can-tell",
-      "verified_on": "2026-12-15",
-      "verification_method": "primary-page-metadata",
       "scope": "publication-bibliographic-metadata-only",
-      "human_review_performed": false
+      "source_id": "rareinsights-agentic",
+      "title": "What a Pelican on a Bike Can Tell Us About Agentic AI",
+      "verification_method": "primary-page-metadata",
+      "verification_url": "https://rareinsights.substack.com/p/what-a-pelican-on-a-bike-can-tell",
+      "verified_on": "2026-12-15"
+    },
+    {
+      "creator": null,
+      "human_review_performed": false,
+      "prior_title": "Pelican riding a bicycle archive",
+      "prior_url": "https://simonwillison.net/tags/pelican-riding-a-bicycle/",
+      "published_at": null,
+      "scope": "publication-bibliographic-metadata-only",
+      "source_id": "simon-tag-archive",
+      "title": "Simon Willison on pelican-riding-a-bicycle",
+      "verification_method": "primary-page-metadata",
+      "verification_url": "https://simonwillison.net/tags/pelican-riding-a-bicycle/",
+      "verified_on": "2026-12-15"
+    },
+    {
+      "creator": null,
+      "human_review_performed": false,
+      "prior_title": "Pelican benchmark discussion",
+      "prior_url": "https://huggingface.co/posts/sergiopaniego/217511894238749",
+      "published_at": null,
+      "scope": "publication-bibliographic-metadata-only",
+      "source_id": "sergio-hf-post",
+      "title": "@sergiopaniego on Hugging Face: \"Simon Willison (@simonw) has asked every new model to draw a pelican riding a…\"",
+      "verification_method": "primary-page-metadata",
+      "verification_url": "https://huggingface.co/posts/sergiopaniego/217511894238749",
+      "verified_on": "2026-12-15"
+    },
+    {
+      "creator": null,
+      "human_review_performed": false,
+      "prior_title": "Krita CLI",
+      "prior_url": "https://github.com/edithatogo/krita-cli",
+      "published_at": null,
+      "scope": "publication-bibliographic-metadata-only",
+      "source_id": "krita-cli",
+      "title": "Krita MCP Server & CLI",
+      "verification_method": "primary-page-metadata",
+      "verification_url": "https://github.com/edithatogo/krita-cli",
+      "verified_on": "2026-12-15"
+    },
+    {
+      "creator": null,
+      "human_review_performed": false,
+      "prior_title": "Six reviewed pelican bicycle SVGs with accompanying MIT notice",
+      "prior_url": "https://github.com/bbinwang/pelican-bicycle/tree/f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+      "published_at": null,
+      "scope": "publication-bibliographic-metadata-only",
+      "source_id": "bbinwang-pelican-bicycle",
+      "title": "🚲 Pelican on a Bicycle — a local-LLM SVG benchmark",
+      "verification_method": "primary-page-metadata",
+      "verification_url": "https://github.com/bbinwang/pelican-bicycle/tree/f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+      "verified_on": "2026-12-15"
     }
-  ]
+  ],
+  "schema_version": "pelicanbench.publication-metadata-corrections.v2"
 }

@@ -1,0 +1,22 @@
+{
+  "http_status": 200,
+  "human_review_performed": false,
+  "notes": [
+    "This primary-source identity/metadata observation does not validate scientific claims or grant redistribution permission.",
+    "Canonical titles may be project catalog labels; differences remain queued for bibliographic review."
+  ],
+  "observed_creator": null,
+  "observed_published_on": null,
+  "observed_title": "Krita MCP Server & CLI",
+  "provider": "primary-github-source",
+  "redistribution_decision": false,
+  "reference_url": "https://github.com/edithatogo/krita-cli",
+  "response_sha256": "b75d155665ba1d497eda273901345ba5773799dae4252166bef48af9e0625691",
+  "retrieved_at": "2026-12-15T11:27:16.727561+00:00",
+  "revision": "e0980ce92994ec89bd8af95e8f8307da5f9c0a2b",
+  "schema_version": "pelicanbench.primary-reference-observation.v1",
+  "scientific_claims_verified": false,
+  "source_id": "krita-cli",
+  "status": "retrieved",
+  "verification_url": "https://raw.githubusercontent.com/edithatogo/krita-cli/e0980ce92994ec89bd8af95e8f8307da5f9c0a2b/README.md"
+}

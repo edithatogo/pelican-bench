@@ -11,11 +11,12 @@ import hashlib
 import shutil
 from datetime import date
 from pathlib import Path
-from typing import Literal
+from typing import Literal, cast
 
 from pydantic import BaseModel, ConfigDict
 
 from .io import content_hash, read_json, write_json
+from .publication_references import build_reference_sidecar
 from .timeutil import utc_now_iso
 
 
@@ -63,8 +64,8 @@ class PublicationMetadataCorrection(StrictModel):
     prior_url: str
     prior_title: str
     title: str
-    creator: str
-    published_at: date
+    creator: str | None
+    published_at: date | None
     verification_url: str
     verified_on: date
     verification_method: Literal["primary-page-metadata"]
@@ -73,7 +74,10 @@ class PublicationMetadataCorrection(StrictModel):
 
 
 class PublicationMetadataCorrections(StrictModel):
-    schema_version: Literal["pelicanbench.publication-metadata-corrections.v1"]
+    schema_version: Literal[
+        "pelicanbench.publication-metadata-corrections.v1",
+        "pelicanbench.publication-metadata-corrections.v2",
+    ]
     corrections: tuple[PublicationMetadataCorrection, ...]
 
 
@@ -101,21 +105,26 @@ def source_registry_to_csl(
     if metadata_corrections is not None:
         supplied = PublicationMetadataCorrections.model_validate(metadata_corrections)
         for correction in supplied.corrections:
+            if supplied.schema_version.endswith(".v1") and (
+                correction.creator is None or correction.published_at is None
+            ):
+                raise ValueError("v1 corrections require a verified creator and publication date")
             if correction.source_id in corrections:
                 raise ValueError("duplicate publication metadata correction")
-            if (
-                correction.verification_url != correction.prior_url
-                or correction.verified_on < correction.published_at
+            if correction.verification_url != correction.prior_url or (
+                correction.published_at is not None
+                and correction.verified_on < correction.published_at
             ):
                 raise ValueError("publication metadata verification does not bind the source")
             corrections[correction.source_id] = correction
     applied: set[str] = set()
-    records = source_registry.get("sources", [])
-    if not isinstance(records, list):
+    raw_records = source_registry.get("sources", [])
+    if not isinstance(raw_records, list):
         raise TypeError("source registry sources must be a list")
-    for record in records:
-        if not isinstance(record, dict):
+    for raw_record in cast(list[object], raw_records):
+        if not isinstance(raw_record, dict):
             raise TypeError("source records must be objects")
+        record = cast(dict[str, object], raw_record)
         source_type = str(record.get("source_type", "web-post"))
         csl_type = "software" if source_type == "software" else "webpage"
         item: dict[str, object] = {
@@ -140,16 +149,18 @@ def source_registry_to_csl(
             ):
                 raise ValueError("publication metadata correction has a stale or ambiguous binding")
             item["title"] = correction.title
-            item["author"] = [{"literal": correction.creator}]
-            item["issued"] = {
-                "date-parts": [
-                    [
-                        correction.published_at.year,
-                        correction.published_at.month,
-                        correction.published_at.day,
+            if correction.creator is not None:
+                item["author"] = [{"literal": correction.creator}]
+            if correction.published_at is not None:
+                item["issued"] = {
+                    "date-parts": [
+                        [
+                            correction.published_at.year,
+                            correction.published_at.month,
+                            correction.published_at.day,
+                        ]
                     ]
-                ]
-            }
+                }
             applied.add(correction.source_id)
         output.append(item)
     if applied != set(corrections):
@@ -187,8 +198,9 @@ def default_publication_plan() -> PublicationPlan:
                 mode="local-check",
                 description=(
                     "Inspect citation verification coverage from the SourceRight workspace. "
-                    "The empty verification sidecar explicitly records that provider "
-                    "verification has not been supplied; missing coverage remains visible."
+                    "Primary metadata observations are hash-bound to each canonical reference. "
+                    "Unresolved sources and title/author/date differences remain visible; "
+                    "provider-candidate coverage does not establish scientific acceptance."
                 ),
                 command=("sourceright", "report", "--json", ".sourceright"),
                 input_paths=(".sourceright",),
@@ -429,7 +441,11 @@ def build_publication_bundle(
     write_json(output / ".sourceright/references.csl.json", csl_records)
     write_json(
         output / ".sourceright/references.verification.json",
-        {"schema_version": "sourceright.verification.v1", "references": {}},
+        build_reference_sidecar(
+            project,
+            csl_records,
+            read_json(project / "publications/arxiv/reference-verification.json"),
+        ),
     )
     plan = default_publication_plan()
     write_json(output / "publication-plan.json", plan.model_dump(mode="json"))
@@ -535,9 +551,12 @@ Bundle generation did not perform any authenticated external write.
 Use `publication-plan.json` as the machine-readable action contract. Actions marked
 `manual-write` require explicit approval and credentials. External source bodies and
 third-party images are not copied into this bundle; only permitted metadata and
-repository-authored material are included. `.sourceright/` is a CSL-only workspace,
-so SourceRight may correctly report degraded verification coverage until provider
-evidence is added.
+repository-authored material are included. `.sourceright/` carries exact-reference-bound
+primary bibliographic observations. SourceRight's provider-candidate count measures
+metadata coverage only. Unresolved sources and differing titles, authors or dates
+remain explicit; human review, scientific support and source-rights decisions are
+not established by this sidecar. The original observations and binding packet are
+included under `arxiv/paper/reference-evidence/` and `arxiv/paper/` respectively.
 """
     (output / "README.md").write_text(readme, encoding="utf-8")
 

@@ -1,5 +1,5 @@
 {
-  "blocker": "Actual SourceRight validation and Authentext protected-literal checks ran; the pinned publication provider passed its hosted tests, pdfLaTeX build and qpdf/font audit. The observed runtime is TeX Live 2023/Debian. Reference verification coverage, empirical results, authorship/category/licence decisions and actual scholarly publication remain outstanding.",
+  "blocker": "Actual publication provider and SourceRight preparation executed. Five current primary metadata records are bound to canonical references; four title discrepancies were corrected without changing historical source records or inventing dates/DOIs. Human/scientific review, authorship/category/licence decisions, empirical results and publication remain open.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "publications/substack",
@@ -21,7 +21,11 @@
     "benchmark/evidence/track-completion-2026-12-15/publication-provider-hosted-receipt.json",
     "publications/arxiv/reference-metadata-corrections.json",
     "tests/unit/test_publication_metadata.py",
-    "benchmark/evidence/track-completion-2026-12-15/followup-implementation-review.json"
+    "benchmark/evidence/track-completion-2026-12-15/followup-implementation-review.json",
+    "src/pelicanbench/publication_references.py",
+    "publications/arxiv/reference-verification.json",
+    "docs/t19-reference-verification.md",
+    "benchmark/evidence/all-tracks-2026-12-15/t19/execution-receipt.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -46,5 +50,5 @@
   "title": "Substack, arXiv and scholarly publication",
   "track_id": "T19",
   "type": "programme",
-  "updated_at": "2026-12-15T05:58:09.943291+00:00"
+  "updated_at": "2026-12-15T11:38:20.262907+00:00"
 }

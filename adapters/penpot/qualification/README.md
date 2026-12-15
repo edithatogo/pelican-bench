@@ -23,7 +23,13 @@ No floating application tag is executed.
 
 `compose.json` is Docker Compose in JSON syntax, requiring no added parser dependency.
 It uses an internal network, CPU/memory/process limits and no host directory mounts.
-Only frontend port `127.0.0.1:9001` is published. Database and asset volumes are bounded
+Only frontend port `127.0.0.1:9001` is requested for publication. If Docker inspection
+shows that this exact requested mapping is absent, a bounded host process relays that
+same loopback port to the owned frontend's inspected private IPv4 on port 8080. The
+selector verifies the exact container and pinned image identities, Compose ownership,
+sole internal bridge membership and agreement between container/network inspection;
+unexpected mappings or targets fail closed. An effective Docker mapping is used directly.
+This does not attach an external network or change the browser origin. Database and asset volumes are bounded
 temporary memory filesystems. Upstream PostgreSQL/Valkey entrypoints retain only the
 capabilities needed to initialize disposable storage and drop user; other services
 drop all capabilities. Every service disallows privilege escalation. The containers
@@ -45,6 +51,16 @@ Limits are 160 MCP requests, 150 seconds per request, 20 minutes for the native 
 limit including pulls/startup/cleanup. There are no automatic drawing retries. Failure
 ends replay and retains the dispatched requests and four predeclared context states,
 including failed and not-started contexts.
+
+The optional relay accepts at most 32 concurrent connections, reserves at most 1 GiB of
+forwarded bytes across both directions, reads chunks no larger than 64 KiB, and uses
+three-second connect/send timeouts and a 180-second idle timeout. These transport limits
+accommodate the bounded browser and WebSocket trajectory without changing its existing
+request, artifact or wall-clock limits. It copies opaque bytes and preserves half-close;
+it performs no DNS lookup, HTTP redirect or external connection. Its receipt records
+mode, identity, budget counters and shutdown. Exceeding concurrency/byte limits or failing
+shutdown prevents qualification. Listener and active sockets close before Docker teardown,
+including failed teardown. No detached relay process or payload log is created.
 
 ## Required trajectory in each context
 
@@ -132,15 +148,27 @@ Readiness now retains the last twelve bounded HTTP-status or transport-class
 observations, together with attempt counts and the names of any configured proxy
 environment variables. It never records proxy values or arbitrary exception text.
 On timeout, three fixed diagnostics observe the published port, frontend loopback
-health and backend health from the frontend container. The internal requests disable
-curl configuration and proxies, do not follow redirects, and have finite time/body
-bounds. A diagnostic failure is retained and cannot bypass teardown. These probes do
+health and backend health from the frontend container. The pinned image supplies Bash;
+two literal `/dev/tcp` requests retain only a status line, capped at 1,024 bytes with a
+three-second read and ten-second process timeout. They consult no proxy configuration
+and cannot follow redirects. A diagnostic failure is retained and cannot bypass teardown. These probes do
 not change the network, timeout, fixed host origin or HTTP-200 acceptance rule.
 The next actual replay must establish whether native application qualification passes.
 
+The diagnostic checkpoint at `60aae98f65fa5488b57f289240a7a73da7b71213`,
+[run `49528707579`](https://github.com/edithatogo/pelican-bench/actions/runs/49528707579),
+retained 151 unsuccessful host probes, with connection-refused errno 111 through the
+300-second limit. Compose reported no effective frontend port 8080 despite the requested
+loopback binding; all six containers were running. Both internal probes exited 127
+because the pinned frontend does not contain curl. The failed receipt and artifact
+`16872304755` (SHA-256
+`7f7d45be1684c669e48c278e54c7eb832a8000ea0b9b498a74c4e81b410f4605`)
+remain unchanged. The relay and fixed Bash probes address these observed boundaries.
+An actual fresh replay is still required; the correction itself does not qualify a context.
+
 ```sh
 node --test tests/contract/penpot_native_contract.mjs
-python -m pytest tests/contract/test_penpot_native.py tests/contract/test_penpot_reference.py
+python -m pytest tests/contract/test_penpot_native.py tests/contract/test_penpot_reference.py tests/contract/test_penpot_loopback_relay.py
 ```
 
 These are explicitly non-live checks of correlation, errors, state preservation, bounded
@@ -163,6 +191,7 @@ python3 -B adapters/penpot/qualification/run_native.py --output artifacts/penpot
 - [Demo bootstrap used by upstream E2E tests](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/backend/test/e2e/helpers/auth.mjs)
 - [Native file export, grouping, save and file management API](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/plugins/libs/plugin-types/index.d.ts)
 - [Upstream stateless MCP wire test/protocol pin](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/mcp/packages/server/src/PenpotMcpServer.http.test.ts)
+- [Docker internal-network host communication](https://docs.docker.com/reference/cli/docker/network/create/#internal)
 
 A successful replay supplies E2 trusted-fixture evidence. Semantic calibration,
 participants, model results, scientific acceptance, animation, independent reproduction

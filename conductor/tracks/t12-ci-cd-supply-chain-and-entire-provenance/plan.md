@@ -1,5 +1,21 @@
 # Implementation plan
 
+## Receiving reconciliation — 15 December 2026
+
+Received main `79e258124f34c3d98b6677dc2c9a9f736e2e3d80` passed the configured
+Ruff, formatting, ty, canonical basedpyright, nightly Clippy, free-threaded Python
+and enforcing Vale jobs. Codecov reported success on that exact commit. The
+current Renovate config and workflow are byte-identical to their actual successful
+strict validation at `e2775420`; dashboard #178 reports current dependency discovery.
+The compact primary-provider receipt is
+`benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json`.
+New PR #246 source requires fresh receiving checks before completion.
+
+The earlier Entire preflight records a historical binary/configuration inspection.
+It does not establish a current supported-agent session or authorized checkpoint
+transport. Those provenance requirements, release attestations and independent
+published-release verification remain open.
+
 ## P0 Contract
 
 **Phase state:** `complete`

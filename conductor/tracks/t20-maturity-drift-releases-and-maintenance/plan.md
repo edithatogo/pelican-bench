@@ -1,5 +1,17 @@
 # Implementation plan
 
+## Receiving reconciliation — 15 December 2026
+
+PR #245 was received as main `79e2581` after the protected checks passed.
+Its final source passed actual Linux/macOS clean-clone harnesses and deterministic
+artifact comparison, and received main passed the full Python 3.14 harness.
+The preceding pending-source wording is superseded for that development source.
+See `benchmark/evidence/all-tracks-2026-12-15/existing-receiving-main.json` and the
+linked cross-platform receipt. PR #246 requires its own final-source checks.
+No GitHub release existed at the fresh all-tracks preflight. Exact-tag publication,
+attestations, independent study reproduction and sustained release history remain
+separate acceptance requirements.
+
 ## P0 Contract
 
 **Phase state:** `complete`
