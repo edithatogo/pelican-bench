@@ -20,7 +20,7 @@
 
 ## P2 Validated
 
-**Phase state:** `partial`
+**Phase state:** `complete`
 **Evidence level:** `E2` fixture-verified publication hand-off
 
 - [x] Task: Build a deterministic rights-aware hand-off bundle with manifest and checksums.
@@ -29,7 +29,7 @@
 - [x] Task: Add a placeholder-bearing Postiz distribution template with an approval-gated manual-write contract.
 - [x] Task: Reproduce the publication bundle byte-for-byte through the harness.
 - [x] Task: Execute the hand-offs against installed external tools and retain their reports. SourceRight, Authentext and hosted central-provider receipts are retained; scholarly publication remains open.
-- [ ] Task: Phase verification and validated checkpoint.
+- [x] Task: Phase verification and validated checkpoint at E2 publication-preparation scope. The actual external-tool receipts, hosted PDF audit and consolidated full harness are retained. Scientific review and publication remain open.
 
 **Current limitation:** External preparation tools and the actual hosted PDF audit have executed. Authorship, scientific/reference review and publication are still open; results sections cannot be completed before prospective benchmark runs.
 
@@ -88,3 +88,13 @@ test and repository checks do not establish that publication decisions are compl
 Actual SourceRight validation and Authentext protected-literal checks ran; the pinned publication provider passed its hosted tests, pdfLaTeX build and qpdf/font audit. The observed runtime is TeX Live 2023/Debian. Reference verification coverage, empirical results, authorship/category/licence decisions and actual scholarly publication remain outstanding.
 
 - [x] Execute the received central provider on the actual manuscript: run `49459846361` passed eight provider tests, built the two-page PDF and passed qpdf/font audit. The archive was downloaded and its digest reverified. Submission was not performed.
+
+## E2 preparation checkpoint — 15 December 2026
+
+P2 closes for deterministic publication preparation and actual external-tool
+execution, with the current full harness retained in `followup-implementation-review.json`.
+The receiving workflow rechecks the final consumer source before merge. The older
+candidate-provider checklist above remains a dated history; the received provider
+and its actual hosted manuscript build supersede its missing-execution state.
+P3 and whole-track archival remain open for scientific/reference verification,
+authorship/category/licence decisions, empirical results and publication.

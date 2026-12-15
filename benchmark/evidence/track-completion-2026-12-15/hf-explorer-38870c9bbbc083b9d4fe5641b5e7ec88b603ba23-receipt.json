@@ -1,0 +1,48 @@
+{
+  "application_files": [
+    {
+      "path": "README.md",
+      "sha256": "5a41eba9a41e4226beb8bbf69c92320523a673e387516863d3cde2c0d661a069",
+      "size_bytes": 1697,
+      "source_path": "hf/space/README.md"
+    },
+    {
+      "path": "explorer.mjs",
+      "sha256": "6fb775525ce6cb9a0c6dea41f013ccd4ffd5e5a14f73116331d010cb1f361aaa",
+      "size_bytes": 6643,
+      "source_path": "hf/space/explorer.mjs"
+    },
+    {
+      "path": "index.html",
+      "sha256": "d713f0f8623a44bb88d80985f36cbfc2d0628042769b715542a3f1486360a4b1",
+      "size_bytes": 3237,
+      "source_path": "hf/space/index.html"
+    },
+    {
+      "path": "styles.css",
+      "sha256": "862112de97ef0ab330a15481e6e1ed18e0530ce0e8c0691fb9cefb7ff7f1b92e",
+      "size_bytes": 2098,
+      "source_path": "hf/space/styles.css"
+    }
+  ],
+  "content_digest": "sha256:a96675554f2e4e971ae45970ccda689a639eb54040aaad98679f83ce454078c1",
+  "empirical_claim": false,
+  "evidence_level": "E2",
+  "files_verified": 5,
+  "paid_hardware": false,
+  "participant_collection": false,
+  "platform_gitattributes_unchanged": true,
+  "previous_revision": "29ee79665330ca4c96755f9592d8213d7cd1d6ab",
+  "provisioning_transport": "authenticated Hugging Face connector",
+  "remote_revision": "38870c9bbbc083b9d4fe5641b5e7ec88b603ba23",
+  "repository": "edithatogo/pelican-bench-explorer",
+  "repository_url": "https://huggingface.co/spaces/edithatogo/pelican-bench-explorer",
+  "runtime_stage": "RUNNING",
+  "schema_version": "1.0.0",
+  "sdk": "static",
+  "source_commit": "f86eec474d9a7972c40dbd4143b70095a252b590",
+  "surface": "explorer",
+  "verification": "immutable-commit-byte-readback",
+  "verified_at": "2026-12-15T05:56:52.287950+00:00",
+  "visibility": "public"
+}

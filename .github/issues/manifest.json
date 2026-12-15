@@ -740,7 +740,7 @@
       "track_id": "T10"
     },
     {
-      "blocker": "Development dataset and static explorer are published with immutable read-back. The separate official OpenEnv SDK transport, two-session isolation and expiry/recovery passed local qualification; exact 107-package third-party audit is clean. Actual container Actions qualification and live compute deployment remain open; current personal account lacks the required PRO entitlement. The governed participant service/private store remains a separate requirement.",
+      "blocker": "Development dataset and static explorer are published with immutable read-back. The separate official OpenEnv SDK transport, two-session isolation and expiry/recovery passed local qualification; exact 107-package third-party audit is clean. Actual container Actions qualification and live compute deployment remain open; current personal account lacks the required PRO entitlement. The governed participant service/private store remains a separate requirement. The JSON replacement requires review before its maintenance window ends on 31 May 2027.",
       "evidence_level": "E2",
       "parent_body": "## Conductor track\n\n**Track:** T11 — Hugging Face execution and publication\n**Specification:** [`conductor/tracks/t11-hugging-face-execution-and-publication/spec.md`](../blob/main/conductor/tracks/t11-hugging-face-execution-and-publication/spec.md)\n**Plan:** [`conductor/tracks/t11-hugging-face-execution-and-publication/plan.md`](../blob/main/conductor/tracks/t11-hugging-face-execution-and-publication/plan.md)\n**Evidence level:** `E2`\n**Nested work packages:** 3\n\nThe parent remains open until P3 is complete. Phase issues are the maturity graph; their nested work packages are executable, evidence-specific deliverables.\n",
       "parent_issue": 79,
@@ -770,7 +770,7 @@
           "work_packages": []
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T11 — Hugging Face execution and publication\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t11-hugging-face-execution-and-publication/plan.md`](../blob/main/conductor/tracks/t11-hugging-face-execution-and-publication/plan.md)\n**Nested work packages:** 2\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nDevelopment dataset and static explorer are published with immutable read-back. The separate official OpenEnv SDK transport, two-session isolation and expiry/recovery passed local qualification; exact 107-package third-party audit is clean. Actual container Actions qualification and live compute deployment remain open; current personal account lacks the required PRO entitlement. The governed participant service/private store remains a separate requirement.\n",
+          "body": "## Conductor phase\n\n**Track:** T11 — Hugging Face execution and publication\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t11-hugging-face-execution-and-publication/plan.md`](../blob/main/conductor/tracks/t11-hugging-face-execution-and-publication/plan.md)\n**Nested work packages:** 2\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nDevelopment dataset and static explorer are published with immutable read-back. The separate official OpenEnv SDK transport, two-session isolation and expiry/recovery passed local qualification; exact 107-package third-party audit is clean. Actual container Actions qualification and live compute deployment remain open; current personal account lacks the required PRO entitlement. The governed participant service/private store remains a separate requirement. The JSON replacement requires review before its maintenance window ends on 31 May 2027.\n",
           "issue_number": 77,
           "phase": "P2",
           "status": "partial",
@@ -797,7 +797,7 @@
           ]
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T11 — Hugging Face execution and publication\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t11-hugging-face-execution-and-publication/plan.md`](../blob/main/conductor/tracks/t11-hugging-face-execution-and-publication/plan.md)\n**Nested work packages:** 1\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nDevelopment dataset and static explorer are published with immutable read-back. The separate official OpenEnv SDK transport, two-session isolation and expiry/recovery passed local qualification; exact 107-package third-party audit is clean. Actual container Actions qualification and live compute deployment remain open; current personal account lacks the required PRO entitlement. The governed participant service/private store remains a separate requirement.\n",
+          "body": "## Conductor phase\n\n**Track:** T11 — Hugging Face execution and publication\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t11-hugging-face-execution-and-publication/plan.md`](../blob/main/conductor/tracks/t11-hugging-face-execution-and-publication/plan.md)\n**Nested work packages:** 1\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nDevelopment dataset and static explorer are published with immutable read-back. The separate official OpenEnv SDK transport, two-session isolation and expiry/recovery passed local qualification; exact 107-package third-party audit is clean. Actual container Actions qualification and live compute deployment remain open; current personal account lacks the required PRO entitlement. The governed participant service/private store remains a separate requirement. The JSON replacement requires review before its maintenance window ends on 31 May 2027.\n",
           "issue_number": 78,
           "phase": "P3",
           "status": "planned",
@@ -899,21 +899,21 @@
       "track_id": "T12"
     },
     {
-      "blocker": "The bounded static inspector now passes depth/node rejection, maximum-input timings, seeded mutations and an actual browser replay after exact offline payload recovery. Final consolidated harness reception and immutable publication/read-back of the reviewed repair must precede scoped E2 archival. The earlier source53efee37 publication is retained separately. Human usability, prospective richer interfaces and sustained E5 operation are not established by this engineering closeout.",
+      "blocker": "Archived bounded E2 static-inspector engineering scope after full harness verification and immutable publication/read-back of the reviewed depth/node repair. Human usability, prospective richer comparison/voting services and sustained E5 operation are not established by this closeout. Protected PR checks remain receiving gates.",
       "evidence_level": "E2",
-      "parent_body": "## Conductor track\n\n**Track:** T13 — Public explorer and result explanation\n**Specification:** [`conductor/tracks/t13-public-explorer-and-result-explanation/spec.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/spec.md)\n**Plan:** [`conductor/tracks/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/plan.md)\n**Evidence level:** `E2`\n**Nested work packages:** 0\n\nThe parent remains open until P3 is complete. Phase issues are the maturity graph; their nested work packages are executable, evidence-specific deliverables.\n",
+      "parent_body": "## Conductor track\n\n**Track:** T13 — Public explorer and result explanation\n**Specification:** [`conductor/archive/t13-public-explorer-and-result-explanation/spec.md`](../blob/main/conductor/archive/t13-public-explorer-and-result-explanation/spec.md)\n**Plan:** [`conductor/archive/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/archive/t13-public-explorer-and-result-explanation/plan.md)\n**Evidence level:** `E2`\n**Nested work packages:** 0\n\nThe parent remains open until P3 is complete. Phase issues are the maturity graph; their nested work packages are executable, evidence-specific deliverables.\n",
       "parent_issue": 92,
       "parent_title": "[T13] Public explorer and result explanation",
-      "path": "conductor/tracks/t13-public-explorer-and-result-explanation",
+      "path": "conductor/archive/t13-public-explorer-and-result-explanation",
       "phase_status": {
         "P0": "complete",
         "P1": "complete",
         "P2": "complete",
-        "P3": "partial"
+        "P3": "complete"
       },
       "phases": [
         {
-          "body": "## Conductor phase\n\n**Track:** T13 — Public explorer and result explanation\n**Phase:** P0\n**State:** `complete`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n",
+          "body": "## Conductor phase\n\n**Track:** T13 — Public explorer and result explanation\n**Phase:** P0\n**State:** `complete`\n**Evidence level:** `E2`\n**Plan:** [`conductor/archive/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/archive/t13-public-explorer-and-result-explanation/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n",
           "issue_number": 88,
           "phase": "P0",
           "status": "complete",
@@ -921,7 +921,7 @@
           "work_packages": []
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T13 — Public explorer and result explanation\n**Phase:** P1\n**State:** `complete`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n",
+          "body": "## Conductor phase\n\n**Track:** T13 — Public explorer and result explanation\n**Phase:** P1\n**State:** `complete`\n**Evidence level:** `E2`\n**Plan:** [`conductor/archive/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/archive/t13-public-explorer-and-result-explanation/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n",
           "issue_number": 89,
           "phase": "P1",
           "status": "complete",
@@ -929,7 +929,7 @@
           "work_packages": []
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T13 — Public explorer and result explanation\n**Phase:** P2\n**State:** `complete`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n",
+          "body": "## Conductor phase\n\n**Track:** T13 — Public explorer and result explanation\n**Phase:** P2\n**State:** `complete`\n**Evidence level:** `E2`\n**Plan:** [`conductor/archive/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/archive/t13-public-explorer-and-result-explanation/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n",
           "issue_number": 90,
           "phase": "P2",
           "status": "complete",
@@ -937,10 +937,10 @@
           "work_packages": []
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T13 — Public explorer and result explanation\n**Phase:** P3\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/tracks/t13-public-explorer-and-result-explanation/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nThe bounded static inspector now passes depth/node rejection, maximum-input timings, seeded mutations and an actual browser replay after exact offline payload recovery. Final consolidated harness reception and immutable publication/read-back of the reviewed repair must precede scoped E2 archival. The earlier source53efee37 publication is retained separately. Human usability, prospective richer interfaces and sustained E5 operation are not established by this engineering closeout.\n",
+          "body": "## Conductor phase\n\n**Track:** T13 — Public explorer and result explanation\n**Phase:** P3\n**State:** `complete`\n**Evidence level:** `E2`\n**Plan:** [`conductor/archive/t13-public-explorer-and-result-explanation/plan.md`](../blob/main/conductor/archive/t13-public-explorer-and-result-explanation/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n",
           "issue_number": 91,
           "phase": "P3",
-          "status": "partial",
+          "status": "complete",
           "title": "[T13/P3] Hardened: Public explorer and result explanation",
           "work_packages": []
         }
@@ -1132,7 +1132,7 @@
       "track_id": "T16"
     },
     {
-      "blocker": "Known exploit protection, bounded fuzzing and mutation sentinels remain E2 verified. Native mutation infrastructure defects are repaired; final staged-source and hosted full-campaign qualification remain open. The optional rendered-text advisory ran on original controls, retaining imperfect transcription and a clean-graphic false positive; it never grants judge eligibility. OCR specificity, rendered injection adjudication, sustained independent fuzzing and external challenges remain outstanding.",
+      "blocker": "Known exploit protection, bounded fuzzing and mutation sentinels remain E2 verified. Native mutation infrastructure defects are repaired; the final local generation was interrupted without completed statistics, and hosted full-campaign qualification remains open. The optional rendered-text advisory ran on original controls, retaining imperfect transcription and a clean-graphic false positive; it never grants judge eligibility. OCR specificity, rendered injection adjudication, sustained independent fuzzing and external challenges remain outstanding.",
       "evidence_level": "E2",
       "parent_body": "## Conductor track\n\n**Track:** T17 — Security, adversarial testing and scorer challenge\n**Specification:** [`conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/spec.md`](../blob/main/conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/spec.md)\n**Plan:** [`conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md`](../blob/main/conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md)\n**Evidence level:** `E2`\n**Nested work packages:** 3\n\nThe parent remains open until P3 is complete. Phase issues are the maturity graph; their nested work packages are executable, evidence-specific deliverables.\n",
       "parent_issue": 117,
@@ -1162,7 +1162,7 @@
           "work_packages": []
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T17 — Security, adversarial testing and scorer challenge\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md`](../blob/main/conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md)\n**Nested work packages:** 3\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nKnown exploit protection, bounded fuzzing and mutation sentinels remain E2 verified. Native mutation infrastructure defects are repaired; final staged-source and hosted full-campaign qualification remain open. The optional rendered-text advisory ran on original controls, retaining imperfect transcription and a clean-graphic false positive; it never grants judge eligibility. OCR specificity, rendered injection adjudication, sustained independent fuzzing and external challenges remain outstanding.\n",
+          "body": "## Conductor phase\n\n**Track:** T17 — Security, adversarial testing and scorer challenge\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md`](../blob/main/conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md)\n**Nested work packages:** 3\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nKnown exploit protection, bounded fuzzing and mutation sentinels remain E2 verified. Native mutation infrastructure defects are repaired; the final local generation was interrupted without completed statistics, and hosted full-campaign qualification remains open. The optional rendered-text advisory ran on original controls, retaining imperfect transcription and a clean-graphic false positive; it never grants judge eligibility. OCR specificity, rendered injection adjudication, sustained independent fuzzing and external challenges remain outstanding.\n",
           "issue_number": 115,
           "phase": "P2",
           "status": "partial",
@@ -1198,7 +1198,7 @@
           ]
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T17 — Security, adversarial testing and scorer challenge\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md`](../blob/main/conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nKnown exploit protection, bounded fuzzing and mutation sentinels remain E2 verified. Native mutation infrastructure defects are repaired; final staged-source and hosted full-campaign qualification remain open. The optional rendered-text advisory ran on original controls, retaining imperfect transcription and a clean-graphic false positive; it never grants judge eligibility. OCR specificity, rendered injection adjudication, sustained independent fuzzing and external challenges remain outstanding.\n",
+          "body": "## Conductor phase\n\n**Track:** T17 — Security, adversarial testing and scorer challenge\n**Phase:** P3\n**State:** `planned`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md`](../blob/main/conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nKnown exploit protection, bounded fuzzing and mutation sentinels remain E2 verified. Native mutation infrastructure defects are repaired; the final local generation was interrupted without completed statistics, and hosted full-campaign qualification remains open. The optional rendered-text advisory ran on original controls, retaining imperfect transcription and a clean-graphic false positive; it never grants judge eligibility. OCR specificity, rendered injection adjudication, sustained independent fuzzing and external challenges remain outstanding.\n",
           "issue_number": 116,
           "phase": "P3",
           "status": "planned",
@@ -1211,7 +1211,7 @@
       "track_id": "T17"
     },
     {
-      "blocker": "The separate local practice UI has automated keyboard, reflow, session-isolation and safe-runtime evidence: the exact 67-package third-party closure audited clean and the guard precedes Gradio imports. Participant co-design, native assistive-technology evaluation, recruitment/consent execution, qualification of the participant runtime and private rating store, real human-in-the-loop studies and independent human review remain outstanding. Original scoped governance bytes are preserved; material study changes require re-determination.",
+      "blocker": "The separate local practice UI has automated keyboard, reflow, session-isolation and safe-runtime evidence: the exact 67-package third-party closure audited clean and the guard precedes Gradio imports. Participant co-design, native assistive-technology evaluation, recruitment/consent execution, qualification of the participant runtime and private rating store, real human-in-the-loop studies and independent human review remain outstanding. Original scoped governance bytes are preserved; material study changes require re-determination. The JSON replacement requires review before its maintenance window ends on 31 May 2027.",
       "evidence_level": "E2",
       "parent_body": "## Conductor track\n\n**Track:** T18 — Accessibility and human-in-the-loop creation\n**Specification:** [`conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/spec.md`](../blob/main/conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/spec.md)\n**Plan:** [`conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/plan.md`](../blob/main/conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/plan.md)\n**Evidence level:** `E2`\n**Nested work packages:** 1\n\nThe parent remains open until P3 is complete. Phase issues are the maturity graph; their nested work packages are executable, evidence-specific deliverables.\n",
       "parent_issue": 122,
@@ -1249,7 +1249,7 @@
           "work_packages": []
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T18 — Accessibility and human-in-the-loop creation\n**Phase:** P3\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/plan.md`](../blob/main/conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/plan.md)\n**Nested work packages:** 1\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nThe separate local practice UI has automated keyboard, reflow, session-isolation and safe-runtime evidence: the exact 67-package third-party closure audited clean and the guard precedes Gradio imports. Participant co-design, native assistive-technology evaluation, recruitment/consent execution, qualification of the participant runtime and private rating store, real human-in-the-loop studies and independent human review remain outstanding. Original scoped governance bytes are preserved; material study changes require re-determination.\n",
+          "body": "## Conductor phase\n\n**Track:** T18 — Accessibility and human-in-the-loop creation\n**Phase:** P3\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/plan.md`](../blob/main/conductor/tracks/t18-accessibility-and-human-in-the-loop-creation/plan.md)\n**Nested work packages:** 1\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nThe separate local practice UI has automated keyboard, reflow, session-isolation and safe-runtime evidence: the exact 67-package third-party closure audited clean and the guard precedes Gradio imports. Participant co-design, native assistive-technology evaluation, recruitment/consent execution, qualification of the participant runtime and private rating store, real human-in-the-loop studies and independent human review remain outstanding. Original scoped governance bytes are preserved; material study changes require re-determination. The JSON replacement requires review before its maintenance window ends on 31 May 2027.\n",
           "issue_number": 121,
           "phase": "P3",
           "status": "partial",
@@ -1281,7 +1281,7 @@
       "phase_status": {
         "P0": "complete",
         "P1": "complete",
-        "P2": "partial",
+        "P2": "complete",
         "P3": "planned"
       },
       "phases": [
@@ -1302,10 +1302,10 @@
           "work_packages": []
         },
         {
-          "body": "## Conductor phase\n\n**Track:** T19 — Substack, arXiv and scholarly publication\n**Phase:** P2\n**State:** `partial`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t19-substack-arxiv-and-scholarly-publication/plan.md`](../blob/main/conductor/tracks/t19-substack-arxiv-and-scholarly-publication/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n\n### Constraint\n\nActual SourceRight validation and Authentext protected-literal checks ran; the pinned publication provider passed its hosted tests, pdfLaTeX build and qpdf/font audit. The observed runtime is TeX Live 2023/Debian. Reference verification coverage, empirical results, authorship/category/licence decisions and actual scholarly publication remain outstanding.\n",
+          "body": "## Conductor phase\n\n**Track:** T19 — Substack, arXiv and scholarly publication\n**Phase:** P2\n**State:** `complete`\n**Evidence level:** `E2`\n**Plan:** [`conductor/tracks/t19-substack-arxiv-and-scholarly-publication/plan.md`](../blob/main/conductor/tracks/t19-substack-arxiv-and-scholarly-publication/plan.md)\n**Nested work packages:** 0\n\n### Exit criterion\n\nComplete the phase tasks and nested work packages with repository evidence, run `scripts/harness.sh`, update Conductor status, and record score-compatibility impact.\n",
           "issue_number": 125,
           "phase": "P2",
-          "status": "partial",
+          "status": "complete",
           "title": "[T19/P2] Validated: Substack, arXiv and scholarly publication",
           "work_packages": []
         },

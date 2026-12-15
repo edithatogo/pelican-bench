@@ -32,7 +32,7 @@ criteria. An agent code review does not establish independent human evidence.
 | T10 | Execute the fixed nine-task CPU canary on public GitHub Actions with zero provider charge; independently reverify all nine outcome records. Seven complete SVG responses, four valid secure renders, three source-security rejects and two incomplete-SVG failures. Candidate qualification failed. | Qualification of the frozen model/judge panels and the prospective campaign. Retain r8 as the original negative result; disclose later instrumentation separately. |
 | T11 | Publish the development dataset and static explorer; verify all 13 files at immutable Hub commits against source `53efee37`. Implement and locally qualify the separate official OpenEnv SDK transport, exact audited dependency closure, isolation/expiry and explicit container export. | Actual container and live compute-Space qualification; connected personal account lacks required PRO eligibility. A production participant service/private store is separate. |
 | T12 | Preserve protected checks, dependency locks, provenance contracts and full quality harness; reconcile actual issue IDs. Verify Entire v0.14.0 and refresh Codex hooks with actual status retained. | Current receiving CI, release attestations, Codex hook trust review and actual session provenance, and independent release verification. |
-| T13 | Complete E2 technical P2 validation: hosted browser interactions, immutable Space read-back, RUNNING state and HTTP delivery with exact JavaScript/CSS bytes. Repair deep JSON handling; pass bounded browser performance, seeded mutations and an exact offline restore drill. | Final consolidated harness and immutable publication of the repaired static inspector. Human usability and prospective richer interfaces remain separate limitations of this bounded component. |
+| T13 | Reviewed and archived at its bounded E2 static-inspector scope. Repair deep JSON handling; pass full harness, browser performance, seeded mutations and offline restore. Publish repaired source `f86eec47` at immutable Hub revision `38870c9b`; verify all five managed files and live assets. | Human usability, prospective richer interfaces and sustained E5 operation are outside this technical closeout. Protected integration remains required. |
 | T14 | Preserve governed protocol and D044 frozen inputs; re-run existing integrity and synthetic storage/allocation contracts. | Actual human calibration, external challenge, witnessed recovery and the separately held promotion/release/publication/unblinding decisions. |
 | T15 | Reject forged Penpot checkpoint/context/shape/board relationships and bound ancestor traversal; 27 Node mock contracts exercise four cycling contexts. | A supported live native application trajectory and empirical agent evaluation. Mock contracts are not live Penpot qualification. |
 | T16 | Reject duplicate/out-of-order/unbounded trajectory steps and invalid utility inputs, preserving the existing mean-score proxy. | Empirical cross-task transfer studies and governed validation of acquired skills. |
@@ -86,8 +86,8 @@ reject both. The accepted five T01 inputs remain unchanged.
 The static viewer rejected the repaired 15,000-level nested JSON case before
 replacing an accepted view. The iterative depth/node guard preserves ordinary
 record parsing. Actual browser, bounded performance, seeded mutation and offline
-restore checks are retained in `t13-static-operations.json`; final source reception
-and immutable publication remain its scoped technical closeout gates.
+restore checks are retained in `t13-static-operations.json`; the later full-harness and repaired immutable-publication receipts close its
+scoped technical gates in `t13-scoped-closeout.json`.
 
 The official OpenEnv leaf passed eighteen SDK/export tests, seventeen core tests
 and seventeen real client/server checks, including actual session expiry and
@@ -118,7 +118,7 @@ source recovery and external publication-tool reports are retained under
 `benchmark/evidence/track-completion-2026-12-15` and
 `benchmark/evidence/source-history-2026-12-15`.
 
-The complete integrated local harness passed: **1,554 tests, one optional local
+The initial integrated local harness passed: **1,554 tests, one optional local
 SHACL skip, 92.18% combined line/branch coverage**, all eleven taxonomy lanes,
 Ruff, Ty, Pyright, source-rights, deterministic replay, fuzzing and mutation
 sentinels. The source tree and complete log are bound in
@@ -148,11 +148,24 @@ other owner's source/pin transition. The privacy action does not consume that im
 no image qualification or bypass is inferred. Pelican pins the received action
 and must pass its own actual receiving scan.
 
+The follow-up source commit `f86eec474d9a7972c40dbd4143b70095a252b590`
+passed the complete harness: **1,692 tests, two explicit optional skips, 92.16%
+combined coverage**, all eleven taxonomy lanes, nine killed mutation sentinels,
+Ruff/Ty/Pyright and 93.8% public-API type completeness. The retained follow-up
+receipt distinguishes the corrected initial formatting/toolchain-binding failures
+from interrupted or storage-exhausted attempts. A fresh public-fixture renderer
+qualification reproduced both reference hashes and a zero-error Inkscape bridge;
+the historical T14 freeze is unchanged. The local full-mutation generation was
+interrupted and does not establish native campaign qualification.
+
 ## Archival rule
 
 T00 remains archived at its declared E2 scope. T01's accepted scoped checkpoint is
-now reviewed, verified and archived at E2. T02–T20 remain active wherever
-the criteria above are unmet. Their plans and nested work packages preserve the
+now reviewed, verified and archived at E2. T13 is also archived for its existing
+bounded static-inspector scope after the repaired publication was verified.
+The other eighteen requested tracks remain active wherever their criteria are
+unmet. T19 P2 closes at E2 preparation scope, while its P3 and whole-track
+archival remain open. Their plans and nested work packages preserve the
 next executable steps. No track is archived merely because its files exist or
 because an engineering test substitutes for missing participant or independent
 evidence.

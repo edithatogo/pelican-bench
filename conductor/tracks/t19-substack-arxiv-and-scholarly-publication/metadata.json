@@ -20,7 +20,8 @@
     "benchmark/evidence/completion-2026-12-15/t19-sourceright-coverage.json",
     "benchmark/evidence/track-completion-2026-12-15/publication-provider-hosted-receipt.json",
     "publications/arxiv/reference-metadata-corrections.json",
-    "tests/unit/test_publication_metadata.py"
+    "tests/unit/test_publication_metadata.py",
+    "benchmark/evidence/track-completion-2026-12-15/followup-implementation-review.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -36,14 +37,14 @@
   "phase_status": {
     "P0": "complete",
     "P1": "complete",
-    "P2": "partial",
+    "P2": "complete",
     "P3": "planned"
   },
   "score_compatibility": "none-until-normative-release",
   "slug": "t19-substack-arxiv-and-scholarly-publication",
-  "status": "prototype",
+  "status": "in_progress",
   "title": "Substack, arXiv and scholarly publication",
   "track_id": "T19",
   "type": "programme",
-  "updated_at": "2026-12-15T05:36:16.125188+00:00"
+  "updated_at": "2026-12-15T05:58:09.943291+00:00"
 }

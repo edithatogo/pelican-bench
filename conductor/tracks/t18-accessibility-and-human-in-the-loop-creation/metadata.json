@@ -1,5 +1,5 @@
 {
-  "blocker": "The separate local practice UI has automated keyboard, reflow, session-isolation and safe-runtime evidence: the exact 67-package third-party closure audited clean and the guard precedes Gradio imports. Participant co-design, native assistive-technology evaluation, recruitment/consent execution, qualification of the participant runtime and private rating store, real human-in-the-loop studies and independent human review remain outstanding. Original scoped governance bytes are preserved; material study changes require re-determination.",
+  "blocker": "The separate local practice UI has automated keyboard, reflow, session-isolation and safe-runtime evidence: the exact 67-package third-party closure audited clean and the guard precedes Gradio imports. Participant co-design, native assistive-technology evaluation, recruitment/consent execution, qualification of the participant runtime and private rating store, real human-in-the-loop studies and independent human review remain outstanding. Original scoped governance bytes are preserved; material study changes require re-determination. The JSON replacement requires review before its maintenance window ends on 31 May 2027.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "docs/accessibility-protocol.md",
@@ -43,5 +43,5 @@
   "title": "Accessibility and human-in-the-loop creation",
   "track_id": "T18",
   "type": "programme",
-  "updated_at": "2026-12-15T05:36:33.775920+00:00"
+  "updated_at": "2026-12-15T05:58:09.943291+00:00"
 }

@@ -1,5 +1,5 @@
 {
-  "blocker": "Known exploit protection, bounded fuzzing and mutation sentinels remain E2 verified. Native mutation infrastructure defects are repaired; final staged-source and hosted full-campaign qualification remain open. The optional rendered-text advisory ran on original controls, retaining imperfect transcription and a clean-graphic false positive; it never grants judge eligibility. OCR specificity, rendered injection adjudication, sustained independent fuzzing and external challenges remain outstanding.",
+  "blocker": "Known exploit protection, bounded fuzzing and mutation sentinels remain E2 verified. Native mutation infrastructure defects are repaired; the final local generation was interrupted without completed statistics, and hosted full-campaign qualification remains open. The optional rendered-text advisory ran on original controls, retaining imperfect transcription and a clean-graphic false positive; it never grants judge eligibility. OCR specificity, rendered injection adjudication, sustained independent fuzzing and external challenges remain outstanding.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/svg.py",
@@ -24,7 +24,8 @@
     "tests/unit/test_rendered_text_audit.py",
     ".github/workflows/rendered-text-audit.yml",
     "docs/rendered-text-advisory.md",
-    "benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-controls.json"
+    "benchmark/evidence/track-completion-2026-12-15/t17-rendered-text-controls.json",
+    "benchmark/evidence/track-completion-2026-12-15/mutation-local-interrupted.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -51,5 +52,5 @@
   "title": "Security, adversarial testing and scorer challenge",
   "track_id": "T17",
   "type": "programme",
-  "updated_at": "2026-12-15T05:40:56.871421+00:00"
+  "updated_at": "2026-12-15T05:58:09.943291+00:00"
 }

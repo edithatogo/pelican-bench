@@ -1,0 +1,107 @@
+{
+  "combined_line_branch_coverage_percent": 92.16,
+  "current_renderer_qualification": "benchmark/toolchains/renderer-current.json",
+  "earlier_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 1,
+      "log_bytes": 24645,
+      "log_retention": "session scratch",
+      "log_sha256": "e46c3b9ccc4c2a0c3de697309498de2b1debb4d7a882e315964a07e0d93d63c3",
+      "result": "Two integration defects: final newline and current renderer toolchain binding; both corrected."
+    },
+    {
+      "attempt": 2,
+      "exit_code": 137,
+      "log_bytes": 1863,
+      "log_retention": "session scratch",
+      "log_sha256": "240636618224196f70eee897f456a9b951d3c170ecd0d35d752a63f63b076b12",
+      "result": "Pytest terminated by SIGKILL while the local native mutation job was concurrent; no completed test result."
+    },
+    {
+      "attempt": 3,
+      "exit_code": 1,
+      "log_bytes": 9129844,
+      "log_retention": "session scratch",
+      "log_sha256": "62bd26c37f840daecddf66fe761bf4a351801aa8157a4b07773ffceb303b3c58",
+      "result": "The shared /tmp filesystem filled; file-creation failures invalidate this execution."
+    },
+    {
+      "attempt": 4,
+      "exit_code": 3,
+      "log_bytes": 10465,
+      "log_retention": "session scratch",
+      "log_sha256": "8e3138b77bf8e8a4c48814d719027c8b4d680a4135b51847ae687f51309b4de9",
+      "result": "The workspace filesystem filled during the isolated temporary-directory attempt; no valid completed test result."
+    }
+  ],
+  "empirical_or_publication_authority_changed": false,
+  "final_native_full_campaign_claimed": false,
+  "full_harness": "passed",
+  "harness": "bash scripts/harness.sh",
+  "harness_exit_code": 0,
+  "harness_log": "benchmark/evidence/track-completion-2026-12-15/followup-harness.log",
+  "harness_log_sha256": "3ed9811b395d1fc5cb7ea97b877def4fdea3d17df01162d20ed07192e79f6f82",
+  "historical_t14_freeze_unchanged": true,
+  "interrupted_native_mutation_log": "benchmark/evidence/track-completion-2026-12-15/mutation-local-interrupted.log",
+  "interrupted_native_mutation_receipt": "benchmark/evidence/track-completion-2026-12-15/mutation-local-interrupted.json",
+  "mutation_sentinels": {
+    "killed": 9,
+    "survived": 0
+  },
+  "pending_hosted_qualification": [
+    "Protected CI on final PR head",
+    "Actual optional OpenEnv container",
+    "Actual rendered-text advisory controls",
+    "Full configured mutmut campaign",
+    "AMD010/r10 retained-response CPU canary"
+  ],
+  "public_api_type_completeness_percent": 93.8,
+  "recorded_at": "2026-12-15T05:55:28.708329+00:00",
+  "reports": {
+    "mutation-smoke": {
+      "passed": true,
+      "sha256": "7630585b87c021d7fc0a817c7c1f4858b9eb1cac97a5cbf15a3db3221e4bc97f",
+      "status": null
+    },
+    "prose-audit": {
+      "passed": true,
+      "sha256": "7f1fd4a569b21ac832c51614f5fd149248a42b585cff278ee438d5171f179224",
+      "status": null
+    },
+    "quality-gate": {
+      "passed": true,
+      "sha256": "2bad7995d302ec5286cfb0f7c2526d0151997a2c2719d2f8b38c157e6a4d1d55",
+      "status": null
+    },
+    "static-audit": {
+      "passed": true,
+      "sha256": "7c7982410aa6b9a7a3cdacbbfac53f02cbc5f3300c0a058a9be58f6c8adeb7c5",
+      "status": null
+    },
+    "test-taxonomy": {
+      "passed": true,
+      "sha256": "09c65b750dfe201e12cc3d0524471c0cf9ebacc0e30914638c113a9246abbb40",
+      "status": null
+    }
+  },
+  "review": {
+    "independent_human_review_claimed": false,
+    "remaining_code_blockers": [],
+    "role_separated_agent_review": true
+  },
+  "schema_version": "1.0.0",
+  "source_commit": "f86eec474d9a7972c40dbd4143b70095a252b590",
+  "source_quality_scope": "ruff check and format src tests scripts hf passed before full harness; Ty and Basedpyright passed within harness",
+  "taxonomy_lanes": 11,
+  "tested_tree": "adf76f25e47544d9a5561d1d075848c778190c56",
+  "tests": {
+    "failed": 0,
+    "passed": 1692,
+    "skip_reasons": [
+      "Optional genuine SHACL engine unavailable locally; hosted ontology-shacl remains required.",
+      "Optional lock-pinned mutation extra absent from the core environment; hosted full campaign remains separate."
+    ],
+    "skipped": 2
+  }
+}

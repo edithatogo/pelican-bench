@@ -1,5 +1,5 @@
 {
-  "blocker": "Development dataset and static explorer are published with immutable read-back. The separate official OpenEnv SDK transport, two-session isolation and expiry/recovery passed local qualification; exact 107-package third-party audit is clean. Actual container Actions qualification and live compute deployment remain open; current personal account lacks the required PRO entitlement. The governed participant service/private store remains a separate requirement.",
+  "blocker": "Development dataset and static explorer are published with immutable read-back. The separate official OpenEnv SDK transport, two-session isolation and expiry/recovery passed local qualification; exact 107-package third-party audit is clean. Actual container Actions qualification and live compute deployment remain open; current personal account lacks the required PRO entitlement. The governed participant service/private store remains a separate requirement. The JSON replacement requires review before its maintenance window ends on 31 May 2027.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "hf",
@@ -21,7 +21,9 @@
     "hf/openenv/build_deployment.py",
     "benchmark/evidence/track-completion-2026-12-15/hf-openenv-deployment-preflight.json",
     "src/pelicanbench/optional_runtime.py",
-    "hf/openenv/evidence/2026-12-15/shared-guard-extraction.json"
+    "hf/openenv/evidence/2026-12-15/shared-guard-extraction.json",
+    "benchmark/evidence/track-completion-2026-12-15/hf-explorer-38870c9bbbc083b9d4fe5641b5e7ec88b603ba23-receipt.json",
+    "benchmark/evidence/track-completion-2026-12-15/hf-explorer-repaired-live-delivery.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -46,5 +48,5 @@
   "title": "Hugging Face execution and publication",
   "track_id": "T11",
   "type": "programme",
-  "updated_at": "2026-12-15T05:36:16.125188+00:00"
+  "updated_at": "2026-12-15T05:58:09.943291+00:00"
 }

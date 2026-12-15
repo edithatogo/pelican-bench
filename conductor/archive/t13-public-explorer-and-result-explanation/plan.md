@@ -38,17 +38,17 @@ pass in CI; no hosted publication or human usability observation is inferred.
 
 ## P3 Hardened
 
-**Phase state:** `partial`
+**Phase state:** `complete`
 
 - [x] Task: Meet the bounded static component's performance, malformed-input and supply-chain budgets. The iterative JSON guard rejects excessive depth/node counts before replacing a view. Canonical contracts pass; the actual Chromium replay passes 13 check groups, 256 seeded mutations and predeclared maximum-input timing budgets. The deployed static surface has no Python/npm runtime dependency. Evidence: `tests/contract/static_explorer_contract.mjs`, `web/scene-renderer/explorer-smoke.mjs`, `benchmark/evidence/track-completion-2026-12-15/t13-static-operations.json`.
 - [x] Task: Complete bridge, migration and deprecation policy. The existing local scorer remains unchanged; 32 valid bounded inputs have identical parsed representations against the prior parser. `docs/static-explorer-operations.md` applies the existing release policy and records the intentional rejection of pathological trees, the Gradio migration and the separate contracts required for future capabilities.
 - [x] Task: Validate operational ownership, incident response and archival for the static component. The existing steward/incident process is applied without inventing a backup. A local drill detected a changed script and missing stylesheet, restored all four application hashes, and passed the actual browser replay on the recovered payload. Evidence: `docs/static-explorer-operations.md`, `benchmark/evidence/track-completion-2026-12-15/t13-static-operations.json`. No remote rollback or sustained E5 operation is claimed.
-- [~] Task: Phase verification and stable-release checkpoint. The bounded E2 implementation and independent agent review are ready; final consolidated `scripts/harness.sh` reception and immutable Hub read-back of the reviewed repair must precede whole-track archival. The initial source `53efee37` publication remains historical evidence and does not qualify the new depth/node guard.
+- [x] Task: Phase verification and scoped E2 checkpoint. Source `f86eec474d9a7972c40dbd4143b70095a252b590` passed the complete harness. Repaired Hub revision `38870c9bbbc083b9d4fe5641b5e7ec88b603ba23` passed exact immutable read-back and live HTTP verification. Evidence: `benchmark/evidence/track-completion-2026-12-15/t13-scoped-closeout.json`. Protected PR checks remain reception gates. The initial source `53efee37` publication is historical and is not the repaired recovery baseline.
 
 ## T00–T20 completion and review — 15 December 2026
 
 - [x] Implement the bounded engineering changes described in `docs/tracks-t00-t20-review-2026-12-15.md`. Evidence: `src/pelicanbench/hub_publication.py`.
-- [~] Complete receiving validation and retain actual remote receipts in the consolidated review.
+- [x] Complete the scoped component validation and retain the repaired immutable publication, live delivery and full-harness receipts. Protected integration is recorded by PR #211.
 
 Static explorer contracts and locked-browser interaction checks passed in hosted CI. The development Space is RUNNING, all five repository files match immutable publication bytes, and delivered JavaScript/CSS match source. Human usability studies, richer comparison/voting capabilities and sustained operational ownership remain outstanding.
 
@@ -74,3 +74,17 @@ After the final harness and new immutable publication receipt pass, P3 and the
 whole bounded engineering track may close at E2. Archival must retain that scope
 and the unfulfilled human-usability, richer-interface and sustained-operation
 limitations; it must not promote any empirical release blocker or evidence level.
+
+## Archived technical checkpoint
+
+The final local harness passed 1,692 tests with two explicit optional skips and
+92.16% combined coverage. All five managed Hub files at revision
+`38870c9bbbc083b9d4fe5641b5e7ec88b603ba23` match the committed source. The live
+Space is RUNNING; HTTP delivery preserves the exact application JavaScript/CSS.
+Use this repaired revision as the recovery baseline. The original operations
+receipt and its hash-bound document retain their then-pending fields as historical
+observations; `t13-scoped-closeout.json` records the later fulfilled gates.
+
+The track closes at E2 for its existing static-inspector scope. This does not
+close human-study, empirical-release or independent-operation requirements in
+other tracks. Final protected reception is required by PR #211.

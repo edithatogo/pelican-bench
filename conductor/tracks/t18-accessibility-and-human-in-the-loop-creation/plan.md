@@ -40,14 +40,14 @@
 
 ## Technical reference hardening — 15 December 2026
 
-- [~] Implement a separately versioned local practice interface with server-enforced
+- [x] Implement a separately versioned local practice interface with server-enforced
   immutable stages, keyboard/text support, responsive layout, explicit errors and
   clear/reset. Targeted controller tests and actual Chromium checks pass; final
-  consolidated harness and Conductor review remain required before phase sign-off.
+  consolidated harness and role-separated Conductor review now pass for this technical scope.
   Evidence: `src/pelicanbench/human_reference.py`,
   `hf/human-calibration/reference_v2.py`, `tests/unit/test_human_reference.py`,
   `benchmark/evidence/track-completion-2026-12-15/t18-reference-browser-check.json`.
-- [~] Document reference lifecycle, rollback, practice-state limits and the boundary
+- [x] Document reference lifecycle, rollback, practice-state limits and the boundary
   from governed participant operation. Evidence:
   `docs/human-interface-review-2026-12-15.md`.
 - [!] Complete participant co-design, native assistive-technology evaluation,
@@ -64,7 +64,7 @@
 - [x] Re-run the existing eight browser check groups with the actual installed
   closure and unchanged UI function definitions. Four governed source files and
   both historical T18 receipts retain their exact hashes.
-- [~] Receive the final consolidated harness; keep participant and native
+- [x] Receive the final consolidated harness; keep participant and native
   assistive-technology acceptance open. This closes a practice-runtime defect,
   not a participant study requirement.
 
