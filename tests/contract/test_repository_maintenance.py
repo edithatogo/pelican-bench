@@ -7,12 +7,15 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
+from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location(
@@ -87,6 +90,449 @@ def intake_result(subjects: list[dict] | None = None) -> dict:
     }
 
 
+def archive_packet(receipt: dict, queue: dict | None = None) -> bytes:
+    output = io.BytesIO()
+    queue = maintenance.queue_document(config(), receipt, []) if queue is None else queue
+    with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("maintenance-receipt.json", maintenance.encode(receipt))
+        archive.writestr("agent-work-queue.json", maintenance.encode(queue))
+    return output.getvalue()
+
+
+def saved_position(number: int | None, source: str = SOURCE) -> bytes:
+    receipt = maintenance.base_receipt(config(), source)
+    receipt["pr_position_cursor"].update(last_attempted_pr=number, cycle_ceiling_pr=number)
+    return archive_packet(receipt)
+
+
+def observer_run(number: int = 80, **changes) -> dict:
+    return {
+        "id": number,
+        "run_attempt": 1,
+        "head_sha": SOURCE,
+        "path": maintenance.WORKFLOW_PATH,
+        "head_branch": "main",
+        "event": "schedule",
+        "status": "completed",
+        "conclusion": "success",
+        "repository": {"id": maintenance.REPOSITORY_ID},
+        "head_repository": {"id": maintenance.REPOSITORY_ID},
+        **changes,
+    }
+
+
+class CursorTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.payload = saved_position(7)
+        self.runs = [observer_run()]
+        self.calls: list[str] = []
+        self.downloads: list[int] = []
+
+    def get(self, path: str, **_query) -> dict:
+        self.calls.append(path)
+        if path.endswith("/repository-maintenance.yml/runs"):
+            return {"workflow_runs": self.runs}
+        if "/compare/" in path:
+            source = path.rsplit("/", 1)[1].split("...")[0]
+            return {
+                "status": "ahead",
+                "behind_by": 0,
+                "base_commit": {"sha": source},
+                "merge_base_commit": {"sha": source},
+            }
+        number = int(path.split("/runs/")[1].split("/")[0])
+        return {
+            "total_count": 1,
+            "artifacts": [
+                {
+                    "id": number + 1000,
+                    "expired": False,
+                    "name": f"repository-maintenance-{number}-1",
+                    "size_in_bytes": len(self.payload),
+                }
+            ],
+        }
+
+    def archive(self, artifact_id: int) -> bytes:
+        self.downloads.append(artifact_id)
+        return self.payload
+
+    def restore(self, source: str = SOURCE) -> tuple[int | None, int | None, str]:
+        return maintenance.restore_position(self.get, self.archive, config(), source)
+
+    def test_restores_only_numeric_position_and_survives_new_main_commits(self) -> None:
+        self.assertEqual(self.restore(), (7, 7, "restored"))
+        self.assertEqual(self.restore("c" * 40), (7, 7, "restored"))
+        self.assertTrue(any("/compare/" in path for path in self.calls))
+        self.runs = [observer_run(head_sha="d" * 40)]
+        self.assertEqual(self.restore(), (7, 7, "restored"))
+
+    def test_pr_wrong_workflow_foreign_repo_or_failed_runs_are_never_downloaded(self) -> None:
+        for changes in (
+            {"event": "pull_request"},
+            {"path": ".github/workflows/ci.yml"},
+            {"head_branch": "feature"},
+            {"conclusion": "failure"},
+            {"repository": {"id": 9}},
+            {"head_repository": {"id": 9}},
+            {"id": True},
+        ):
+            with self.subTest(changes=changes):
+                self.runs = [observer_run(**changes)]
+                self.assertEqual(self.restore(), (None, None, "missing"))
+        self.assertEqual(self.downloads, [])
+
+    def test_wrong_pin_or_packet_binding_is_rejected(self) -> None:
+        for mutate in (
+            lambda item: item.update(repository="other/project"),
+            lambda item: item.update(standards_revision="d" * 40),
+            lambda item: item.update(write_authorized=True),
+            lambda item: item["pr_position_cursor"].update(last_attempted_pr=True),
+            lambda item: item["pr_position_cursor"].update(cycle_ceiling_pr=True),
+            lambda item: item["pr_position_cursor"].update(cycle_ceiling_pr=6),
+            lambda item: item["pr_position_cursor"].update(cycle_ceiling_pr=None),
+            lambda item: item["pr_position_cursor"].update(last_attempted_pr=None),
+            lambda item: item["pr_position_cursor"].pop("cycle_ceiling_pr"),
+        ):
+            receipt = maintenance.base_receipt(config(), SOURCE)
+            receipt["pr_position_cursor"].update(last_attempted_pr=7, cycle_ceiling_pr=7)
+            mutate(receipt)
+            self.payload = archive_packet(receipt)
+            self.assertEqual(self.restore(), (None, None, "invalid"))
+        receipt = maintenance.base_receipt(config(), SOURCE)
+        queue = maintenance.queue_document(config(), receipt, [])
+        queue["receipt_sha256"] = "0" * 64
+        self.payload = archive_packet(receipt, queue)
+        self.assertEqual(self.restore(), (None, None, "invalid"))
+
+    def test_missing_invalid_and_provider_unavailable_are_distinct(self) -> None:
+        self.runs = []
+        self.assertEqual(self.restore(), (None, None, "missing"))
+        self.runs = [observer_run()]
+        self.payload = b"not a ZIP archive"
+        self.assertEqual(self.restore(), (None, None, "invalid"))
+        forbidden = HTTPError("https://api.github.com", 403, "private error", None, None)
+        self.addCleanup(forbidden.close)
+        failing = Mock(side_effect=forbidden)
+        self.assertEqual(
+            maintenance.restore_position(failing, self.archive, config(), SOURCE),
+            (None, None, "unavailable"),
+        )
+        not_found = HTTPError("https://api.github.com", 404, "missing", None, None)
+        self.addCleanup(not_found.close)
+        missing = Mock(side_effect=not_found)
+        self.assertEqual(
+            maintenance.restore_position(missing, self.archive, config(), SOURCE),
+            (None, None, "missing"),
+        )
+        failing_download = Mock(side_effect=maintenance.ObservationError("command_unavailable"))
+        self.assertEqual(
+            maintenance.restore_position(self.get, failing_download, config(), SOURCE),
+            (None, None, "unavailable"),
+        )
+
+    def test_probe_cap_is_fixed_and_bad_archives_are_never_extracted(self) -> None:
+        self.runs = [observer_run(number) for number in range(80, 90)]
+        self.payload = b"bad archive"
+        self.assertEqual(self.restore(), (None, None, "invalid"))
+        self.assertEqual(len(self.downloads), maintenance.MAX_CURSOR_PROBES)
+        output = io.BytesIO()
+        with zipfile.ZipFile(output, "w") as archive:
+            archive.writestr("../outside.json", "PRIVATE_PROSE")
+            archive.writestr("agent-work-queue.json", "{}")
+        with self.assertRaisesRegex(maintenance.ObservationError, "cursor_archive_members"):
+            maintenance.cursor_packet(output.getvalue(), config())
+        with self.assertRaisesRegex(maintenance.ObservationError, "cursor_archive_size"):
+            maintenance.cursor_packet(b"x" * (maintenance.MAX_CURSOR_ARCHIVE_BYTES + 1), config())
+
+    def test_corrupt_deflate_stream_is_rejected_without_crashing_the_observer(self) -> None:
+        raw = bytearray(self.payload)
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            member = archive.infolist()[0]
+            offset = member.header_offset + 30 + len(member.filename.encode()) + len(member.extra)
+        raw[offset : offset + 3] = b"\xff\xff\xff"
+        self.payload = bytes(raw)
+        self.assertEqual(self.restore(), (None, None, "invalid"))
+
+    def test_every_request_and_download_shares_one_budget_and_deadline(self) -> None:
+        provider, download = Mock(return_value={}), Mock(return_value=b"zip")
+        with patch.object(maintenance, "MAX_OBSERVATION_READS", 4):
+            budget = maintenance.ReadBudget(provider, download)
+            budget.reserve = 2
+            budget.get("/fixture")
+            budget.archive(7)
+            with self.assertRaisesRegex(maintenance.ObservationError, "observation_request_budget"):
+                budget.get("/not-issued")
+            budget.reserve = 0
+            budget.get("/final-ref-one")
+            budget.get("/final-ref-two")
+            self.assertEqual(budget.requests, 4)
+            self.assertEqual(provider.call_count, 3)
+        budget = maintenance.ReadBudget(provider, download)
+        budget.deadline = 0
+        with self.assertRaisesRegex(maintenance.ObservationError, "observation_time_budget"):
+            budget.archive(8)
+        self.assertEqual(download.call_count, 1)
+
+
+class CentralFixture:
+    """Native provider shapes for the central collector, including its cheap-branch trap."""
+
+    def __init__(self, count: int = 8) -> None:
+        self.source = SOURCE
+        self.heads = {number: f"{number + 100:040x}" for number in range(1, count + 1)}
+        self.previous: bytes | None = None
+        self.calls = 0
+        self.history_run = observer_run()
+
+    def pr_rows(self) -> list[dict]:
+        return [
+            {
+                "number": number,
+                "isDraft": False,
+                "isCrossRepository": False,
+                "headRefName": f"feature-{number:02}",
+                "headRefOid": sha,
+                "baseRefName": "main",
+                "baseRefOid": self.source,
+                "labels": [],
+                "reviewDecision": "",
+                "mergeable": "MERGEABLE",
+                "mergeStateStatus": "CLEAN",
+                "statusCheckRollup": [{"status": "COMPLETED", "conclusion": "SUCCESS"}],
+            }
+            for number, sha in sorted(self.heads.items())
+        ]
+
+    def native_pr(self, number: int) -> dict:
+        return {
+            "number": number,
+            "draft": False,
+            "head": {
+                "repo": {"id": maintenance.REPOSITORY_ID},
+                "ref": f"feature-{number:02}",
+                "sha": self.heads[number],
+            },
+            "base": {"repo": {"id": maintenance.REPOSITORY_ID}, "ref": "main", "sha": self.source},
+        }
+
+    def native_run(self, number: int | None = None, run_id: int = 3, workflow: int = 2) -> dict:
+        return {
+            "id": run_id,
+            "workflow_id": workflow,
+            "run_attempt": 1,
+            "repository": {"id": maintenance.REPOSITORY_ID},
+            "head_repository": {"id": maintenance.REPOSITORY_ID},
+            "head_sha": self.source if number is None else self.heads[number],
+            "head_branch": "main" if number is None else f"feature-{number:02}",
+            "event": "push" if number is None else "pull_request",
+            "status": "completed",
+            "conclusion": "failure" if number is None else "success",
+            "created_at": "2026-12-15T00:00:00Z",
+            "pull_requests": [] if number is None else [self.native_pr(number)],
+            "path": ".github/workflows/ci.yml",
+        }
+
+    def get(self, path: str, **query) -> dict | list:
+        self.calls += 1
+        root = "/repos/" + maintenance.REPOSITORY
+        if path == root:
+            return {
+                "id": maintenance.REPOSITORY_ID,
+                "full_name": maintenance.REPOSITORY,
+                "owner": {"login": "edithatogo"},
+                "default_branch": "main",
+                "private": False,
+                "visibility": "public",
+                "archived": False,
+                "disabled": False,
+                "fork": False,
+            }
+        if path.endswith("/repository-maintenance.yml/runs"):
+            return {"workflow_runs": [self.history_run] if self.previous is not None else []}
+        if path.endswith("/artifacts"):
+            return {
+                "total_count": 1,
+                "artifacts": [
+                    {
+                        "id": 1080,
+                        "name": "repository-maintenance-80-1",
+                        "expired": False,
+                        "size_in_bytes": len(self.previous or b""),
+                    }
+                ],
+            }
+        if "/compare/" in path:
+            source = path.rsplit("/", 1)[1].split("...")[0]
+            return {
+                "status": "ahead",
+                "behind_by": 0,
+                "base_commit": {"sha": source},
+                "merge_base_commit": {"sha": source},
+            }
+        if path.endswith(("/branches", "/pulls")):
+            rows = (
+                [{"name": "main", "commit": {"sha": self.source}}]
+                + [
+                    {"name": f"feature-{number:02}", "commit": {"sha": sha}}
+                    for number, sha in self.heads.items()
+                ]
+                if path.endswith("/branches")
+                else [self.native_pr(number) for number in sorted(self.heads)]
+            )
+            start = (query.get("page", 1) - 1) * query.get("per_page", 100)
+            return rows[start : start + query.get("per_page", 100)]
+        if "/git/ref/heads/" in path:
+            ref = path.rsplit("/", 1)[1]
+            sha = self.source if ref == "main" else self.heads[int(ref.removeprefix("feature-"))]
+            return {"ref": "refs/heads/" + ref, "object": {"type": "commit", "sha": sha}}
+        if path.endswith("/actions/runs"):
+            sha = query["head_sha"]
+            if sha == self.source:
+                runs = [self.native_run(), self.native_run(run_id=5, workflow=8)]
+            else:
+                number = next(number for number, value in self.heads.items() if value == sha)
+                runs = [self.native_run(number, run_id=number + 100)]
+            return {"total_count": len(runs), "workflow_runs": runs}
+        if path.endswith("/jobs"):
+            return {"total_count": 0, "jobs": []}
+        raise AssertionError("Unexpected fixture API path: " + path)
+
+    def archive(self, artifact_id: int) -> bytes:
+        if artifact_id != 1080 or self.previous is None:
+            raise AssertionError("Unexpected fixture artifact")
+        return self.previous
+
+
+@unittest.skipUnless(
+    os.environ.get("PB_MAINTENANCE_STANDARDS_ROOT"),
+    "Pinned source is exercised in the dedicated maintenance validation job",
+)
+class PinnedCentralFairnessTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.planner, cls.intake = maintenance.load_standards(
+            Path(os.environ["PB_MAINTENANCE_STANDARDS_ROOT"]), STANDARDS
+        )
+
+    def collect_fixture(self, fixture: CentralFixture) -> tuple[dict, dict]:
+        before = fixture.calls
+        receipt, queue = maintenance.collect(
+            config(),
+            fixture.source,
+            self.planner,
+            self.intake,
+            fixture.get,
+            lambda: json.dumps(fixture.pr_rows()).encode(),
+            fixture.archive,
+        )
+        self.assertLessEqual(receipt["scheduling"]["intake_passes"], 2)
+        self.assertLessEqual(receipt["scheduling"]["api_reads"], maintenance.MAX_OBSERVATION_READS)
+        self.assertLessEqual(fixture.calls - before, maintenance.MAX_OBSERVATION_READS)
+        self.assertFalse(receipt["snapshot_complete"])
+        self.assertFalse(receipt["all_checks_green_verified"])
+        fixture.previous = archive_packet(receipt, queue)
+        return receipt, queue
+
+    def test_real_central_branch_jump_starvation_is_repaired_for_every_pr(self) -> None:
+        fixture = CentralFixture()
+        continuation = None
+        attempted = set()
+        for _ in range(20):
+            result = self.intake.inspect(
+                fixture.get,
+                "pelican-bench",
+                continuation=continuation,
+                checkpoint_at="2026-12-15T00:00:00Z",
+            )
+            self.assertLessEqual(result["api_requests"], 32)
+            attempted.update(
+                row["number"]
+                for row in result["subjects"]
+                if row.get("kind") == "pr" and maintenance.subject_attempted(row)
+            )
+            continuation = result["continuation_proposal"]
+        self.assertTrue(
+            {7, 8}.isdisjoint(attempted), "The original branch-jump regression must reproduce"
+        )
+        focused = []
+        for expected in range(1, 9):
+            receipt, queue = self.collect_fixture(fixture)
+            self.assertEqual(receipt["pr_position_cursor"]["last_attempted_pr"], expected)
+            self.assertEqual(queue["tasks"][0]["number"], expected)
+            if receipt["scheduling"]["intake_passes"] == 2:
+                focused.append(expected)
+        self.assertTrue({7, 8}.issubset(focused))
+
+    def test_numeric_position_survives_changed_heads_main_and_closed_cursor_pr(self) -> None:
+        fixture = CentralFixture()
+        for _ in range(6):
+            self.collect_fixture(fixture)
+        fixture.heads[6] = "e" * 40
+        fixture.heads[7] = "f" * 40
+        fixture.source = "c" * 40
+        receipt, queue = self.collect_fixture(fixture)
+        self.assertEqual(receipt["scheduling"]["cursor_state"], "restored")
+        self.assertEqual(queue["tasks"][0]["number"], 7)
+        self.assertEqual(queue["tasks"][0]["head_sha"], "f" * 40)
+        self.assertEqual(queue["tasks"][0]["base_sha"], fixture.source)
+        del fixture.heads[7]
+        receipt, queue = self.collect_fixture(fixture)
+        self.assertEqual(receipt["pr_position_cursor"]["last_attempted_pr"], 8)
+        self.assertEqual(queue["tasks"][0]["number"], 8)
+
+    def test_finite_cycle_revisits_stable_prs_despite_continuous_new_arrivals(self) -> None:
+        fixture = CentralFixture()
+        fixture.previous = saved_position(8)
+        revisited = []
+        ceilings = []
+        for newcomer in range(9, 29):
+            if newcomer > 9:
+                del fixture.heads[newcomer - 1]
+            fixture.heads[newcomer] = f"{newcomer + 100:040x}"
+            receipt, queue = self.collect_fixture(fixture)
+            revisited.append(queue["tasks"][0]["number"])
+            ceilings.append(receipt["pr_position_cursor"]["cycle_ceiling_pr"])
+        self.assertEqual(revisited[:8], list(range(1, 9)))
+        self.assertEqual(revisited[8:16], list(range(1, 9)))
+        self.assertEqual(ceilings[:8], [9] * 8)
+        self.assertEqual(ceilings[8:16], [17] * 8)
+
+    def test_new_stable_pr_joins_the_next_finite_cycle(self) -> None:
+        fixture = CentralFixture()
+        self.collect_fixture(fixture)
+        fixture.heads[9] = f"{109:040x}"
+        selected = []
+        for _ in range(16):
+            receipt, queue = self.collect_fixture(fixture)
+            selected.append(queue["tasks"][0]["number"])
+        self.assertEqual(selected[:7], list(range(2, 9)))
+        self.assertEqual(selected[7:], list(range(1, 10)))
+        self.assertEqual(receipt["pr_position_cursor"]["cycle_ceiling_pr"], 9)
+
+    def test_outer_request_exhaustion_retains_partial_state_without_false_progress(self) -> None:
+        fixture = CentralFixture()
+        receipt = maintenance.base_receipt(config(), SOURCE)
+        receipt["pr_position_cursor"].update(last_attempted_pr=6, cycle_ceiling_pr=8)
+        fixture.previous = archive_packet(receipt)
+        with patch.object(maintenance, "MAX_OBSERVATION_READS", 14):
+            receipt, queue = self.collect_fixture(fixture)
+        self.assertEqual(receipt["pr_position_cursor"]["last_attempted_pr"], 6)
+        self.assertEqual(receipt["pr_position_cursor"]["cycle_ceiling_pr"], 8)
+        self.assertEqual(queue["tasks"], [])
+        self.assertIn("observation_request_budget", receipt["holds"])
+        self.assertFalse(receipt["ci_inventory_complete"])
+        self.assertFalse(receipt["applicable_checks_complete"])
+
+    def test_outer_time_exhaustion_stops_without_an_artifact_claiming_observation(self) -> None:
+        fixture = CentralFixture()
+        with (
+            patch.object(maintenance, "MAX_OBSERVATION_SECONDS", 0),
+            self.assertRaisesRegex(maintenance.ObservationError, "observation_time_budget"),
+        ):
+            self.collect_fixture(fixture)
+
+
 class AdapterTests(unittest.TestCase):
     def setUp(self) -> None:
         self.planner = SimpleNamespace(
@@ -119,6 +565,8 @@ class AdapterTests(unittest.TestCase):
 
     def get(self, path: str, **_query) -> dict:
         self.paths.append(path)
+        if path.endswith("/actions/workflows/repository-maintenance.yml/runs"):
+            return {"workflow_runs": []}
         if path == "/repos/" + maintenance.REPOSITORY:
             return copy.deepcopy(self.metadata)
         self.assertEqual(path, "/repos/" + maintenance.REPOSITORY + "/git/ref/heads/main")
@@ -134,7 +582,12 @@ class AdapterTests(unittest.TestCase):
         receipt, queue = self.collect(raw)
         self.planner.load_observations.assert_called_once_with(raw)
         self.planner.plan.assert_called_once_with(json.loads(raw), "main")
-        self.intake.inspect.assert_called_once_with(self.get, "pelican-bench")
+        self.intake.inspect.assert_called_once()
+        self.assertEqual(self.intake.inspect.call_args.args[1], "pelican-bench")
+        self.assertRegex(
+            self.intake.inspect.call_args.kwargs["checkpoint_at"],
+            r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$",
+        )
         self.assertEqual(
             queue["receipt_sha256"], hashlib.sha256(maintenance.encode(receipt)).hexdigest()
         )
@@ -157,7 +610,7 @@ class AdapterTests(unittest.TestCase):
         self.assertIs(receipt["applicable_checks_complete"], False)
         self.assertNotIn("ignored provider prose", maintenance.encode([receipt, queue]).decode())
         self.assertEqual(
-            self.paths,
+            [path for path in self.paths if "/actions/" not in path],
             [
                 "/repos/" + maintenance.REPOSITORY,
                 "/repos/" + maintenance.REPOSITORY + "/git/ref/heads/main",
@@ -310,7 +763,7 @@ class AdapterTests(unittest.TestCase):
         self.intake.inspect.return_value = intake_result([subject(row["number"]) for row in rows])
         _, queue = self.collect(json.dumps([{}] * 3).encode())
         _, repeated = self.collect(json.dumps([{}] * 3).encode())
-        self.assertEqual([task["number"] for task in queue["tasks"]], [9, 4])
+        self.assertEqual([task["number"] for task in queue["tasks"]], [4, 9])
         self.assertEqual(queue["tasks"], repeated["tasks"])
         self.assertEqual(queue["max_repair_iterations"], 2)
 

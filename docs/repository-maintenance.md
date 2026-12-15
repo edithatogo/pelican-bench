@@ -41,6 +41,18 @@ provider observations cannot become a clean bill of health. Unknown mergeability
 waits for a later observation. Failed tests are diagnosed; a successful retry is
 not fabricated from the earlier run.
 
+The intake has a fixed request budget, so a separate advisory cursor rotates
+attention through eligible PR numbers across observations. Each cycle fixes its
+highest PR number so a stream of new PRs cannot indefinitely postpone the next
+turn for older PRs. The observer restores only that scheduling position and cycle
+limit from its own previous successful main-run artifact, with bounded provider
+lookups and archive validation. It obtains fresh inventory
+and uses at most two central intake calls, each limited to 32 requests. The chosen
+PR receives priority in the bounded handoff queue. No earlier CI result is restored
+as current evidence, and the scheduling hint is not a collector publication or a
+proof of diagnostic completeness. Missing or invalid cursor data starts a fresh
+rotation and is recorded explicitly.
+
 The conflict observer runs daily at 03:23 UTC and after the same named CI
 workflows and main pushes. Both observers exclude each other from their event
 lists, preventing a workflow-completion loop. They have no inherited secrets,

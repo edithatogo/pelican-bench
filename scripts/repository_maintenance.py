@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import importlib
+import io
 import json
 import os
 import re
@@ -17,9 +18,12 @@ import subprocess  # nosec B404
 import sys
 import tempfile
 import time
+import zipfile
+import zlib
 from collections.abc import Callable
 from contextlib import suppress
 from datetime import UTC, datetime
+from operator import itemgetter
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -32,6 +36,13 @@ MAX_INPUT_BYTES = 4 * 1024 * 1024
 MAX_ARTIFACT_BYTES = 512 * 1024
 MAX_PRS = 100
 MAX_RUNS_PER_SUBJECT = 8
+MAX_CURSOR_ARCHIVE_BYTES = 1024 * 1024
+MAX_CURSOR_RUNS = 20
+MAX_CURSOR_PROBES = 3
+MAX_OBSERVATION_READS = 80
+MAX_OBSERVATION_SECONDS = 420
+WORKFLOW_PATH = ".github/workflows/repository-maintenance.yml"
+OBSERVER_EVENTS = frozenset({"push", "schedule", "workflow_dispatch", "workflow_run"})
 SHA = re.compile(r"[0-9a-f]{40}")
 PR_FIELDS = (
     "number,isDraft,isCrossRepository,baseRefName,baseRefOid,headRefName,headRefOid,"
@@ -57,6 +68,35 @@ PRESERVATION_DIRECTIVES = [
 
 class ObservationError(ValueError):
     """A fixed diagnostic code, never provider text or subprocess output."""
+
+
+class ReadBudget:
+    """One outer budget includes cursor lookup, both intake passes and ref checks."""
+
+    def __init__(self, get: Callable[..., Any], archive: Callable[[int], bytes]) -> None:
+        self.provider = get
+        self.archive_reader = archive
+        self.requests = 0
+        self.reserve = 0
+        self.deadline = time.monotonic() + MAX_OBSERVATION_SECONDS
+        self.exhausted: str | None = None
+
+    def charge(self) -> None:
+        if self.requests >= MAX_OBSERVATION_READS - self.reserve:
+            self.exhausted = "observation_request_budget"
+            raise ObservationError(self.exhausted)
+        if time.monotonic() >= self.deadline:
+            self.exhausted = "observation_time_budget"
+            raise ObservationError(self.exhausted)
+        self.requests += 1
+
+    def get(self, path: str, **query: Any) -> Any:
+        self.charge()
+        return self.provider(path, **query)
+
+    def archive(self, artifact_id: int) -> bytes:
+        self.charge()
+        return self.archive_reader(artifact_id)
 
 
 def decode_json(raw: bytes, maximum: int = MAX_INPUT_BYTES) -> Any:
@@ -232,6 +272,202 @@ def read_inventory() -> bytes:
     )
 
 
+def read_cursor_archive(artifact_id: int) -> bytes:
+    if type(artifact_id) is not int or not 0 < artifact_id < 2**63:
+        raise ObservationError("cursor_artifact_identity")
+    return run_bounded(
+        [
+            "gh",
+            "api",
+            "--method",
+            "GET",
+            f"/repos/{REPOSITORY}/actions/artifacts/{artifact_id}/zip",
+        ],
+        maximum=MAX_CURSOR_ARCHIVE_BYTES,
+        timeout=20,
+    )
+
+
+def cursor_packet(raw: bytes, config: dict[str, Any]) -> dict[str, Any]:
+    """Read two bounded JSON files in memory; never extract or execute an artifact."""
+    if not isinstance(raw, bytes) or not 0 < len(raw) <= MAX_CURSOR_ARCHIVE_BYTES:
+        raise ObservationError("cursor_archive_size")
+    names = {"maintenance-receipt.json", "agent-work-queue.json"}
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            members = archive.infolist()
+            if (
+                len(members) != 2
+                or {item.filename for item in members} != names
+                or any(
+                    item.is_dir()
+                    or item.flag_bits & 1
+                    or item.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
+                    or not 0 < item.file_size <= MAX_ARTIFACT_BYTES
+                    for item in members
+                )
+            ):
+                raise ObservationError("cursor_archive_members")
+            payloads = {}
+            for name in names:
+                with archive.open(name) as stream:
+                    payloads[name] = stream.read(MAX_ARTIFACT_BYTES + 1)
+            receipt = decode_json(payloads["maintenance-receipt.json"], MAX_ARTIFACT_BYTES)
+            queue = decode_json(payloads["agent-work-queue.json"], MAX_ARTIFACT_BYTES)
+    except (zipfile.BadZipFile, RuntimeError, NotImplementedError, zlib.error, EOFError):
+        raise ObservationError("cursor_archive_invalid") from None
+    if (
+        not isinstance(receipt, dict)
+        or not isinstance(queue, dict)
+        or type(receipt.get("schema_version")) is not int
+        or receipt["schema_version"] != 1
+        or receipt.get("repository") != REPOSITORY
+        or type(receipt.get("repository_id")) is not int
+        or receipt["repository_id"] != REPOSITORY_ID
+        or receipt.get("mode") != "observe_only"
+        or receipt.get("standards_revision") != config["standards"]["revision"]
+        or not isinstance(receipt.get("source_revision"), str)
+        or SHA.fullmatch(receipt["source_revision"]) is None
+        or any(receipt.get(key) != value for key, value in authority().items())
+        or queue.get("receipt_sha256")
+        != hashlib.sha256(payloads["maintenance-receipt.json"]).hexdigest()
+    ):
+        raise ObservationError("cursor_packet_identity")
+    cursor = receipt.get("pr_position_cursor")
+    if (
+        not isinstance(cursor, dict)
+        or set(cursor) != {"schema_version", "mode", "last_attempted_pr", "cycle_ceiling_pr"}
+        or type(cursor["schema_version"]) is not int
+        or cursor["schema_version"] != 2
+        or cursor["mode"] != "scheduling_only"
+    ):
+        raise ObservationError("cursor_packet_position")
+    position, ceiling = cursor["last_attempted_pr"], cursor["cycle_ceiling_pr"]
+    if (position is None and ceiling is not None) or (
+        position is not None
+        and (
+            any(type(value) is not int or not 0 < value < 2**63 for value in (position, ceiling))
+            or position > ceiling
+        )
+    ):
+        raise ObservationError("cursor_packet_position")
+    return {"position": position, "ceiling": ceiling, "source_revision": receipt["source_revision"]}
+
+
+def restore_position(
+    get: Callable[..., Any],
+    archive_reader: Callable[[int], bytes],
+    config: dict[str, Any],
+    source_revision: str,
+) -> tuple[int | None, int | None, str]:
+    """Restore scheduling position from this workflow's own trusted main runs only."""
+    root = "/repos/" + REPOSITORY
+    state, probes = "missing", 0
+    try:
+        response = get(
+            root + "/actions/workflows/repository-maintenance.yml/runs",
+            branch="main",
+            status="completed",
+            per_page=MAX_CURSOR_RUNS,
+            page=1,
+        )
+        runs = response.get("workflow_runs") if isinstance(response, dict) else None
+        if not isinstance(runs, list) or len(runs) > MAX_CURSOR_RUNS:
+            raise ObservationError("cursor_run_inventory")
+        for run in runs:
+            if not isinstance(run, dict) or any(
+                type(run.get(field)) is not int or not 0 < run[field] < 2**63
+                for field in ("id", "run_attempt")
+            ):
+                continue
+            if (
+                run.get("path") != WORKFLOW_PATH
+                or run.get("head_branch") != "main"
+                or run.get("event") not in OBSERVER_EVENTS
+                or run.get("status") != "completed"
+                or run.get("conclusion") != "success"
+                or not isinstance(run.get("head_sha"), str)
+                or SHA.fullmatch(run["head_sha"]) is None
+                or any(
+                    not isinstance(run.get(field), dict) or run[field].get("id") != REPOSITORY_ID
+                    for field in ("repository", "head_repository")
+                )
+            ):
+                continue
+            if probes >= MAX_CURSOR_PROBES:
+                break
+            probes += 1
+            artifacts = get(root + f"/actions/runs/{run['id']}/artifacts", per_page=100, page=1)
+            entries = artifacts.get("artifacts") if isinstance(artifacts, dict) else None
+            if (
+                not isinstance(entries, list)
+                or len(entries) > 100
+                or type(artifacts.get("total_count")) is not int
+                or artifacts["total_count"] != len(entries)
+            ):
+                state = "invalid"
+                continue
+            expected_name = f"repository-maintenance-{run['id']}-{run['run_attempt']}"
+            matches = [
+                item
+                for item in entries
+                if isinstance(item, dict) and item.get("name") == expected_name
+            ]
+            if not matches:
+                continue
+            if len(matches) != 1:
+                state = "invalid"
+                continue
+            artifact = matches[0]
+            if (
+                type(artifact.get("id")) is not int
+                or not 0 < artifact["id"] < 2**63
+                or artifact.get("expired") is not False
+                or type(artifact.get("size_in_bytes")) is not int
+                or not 0 < artifact["size_in_bytes"] <= MAX_CURSOR_ARCHIVE_BYTES
+            ):
+                state = "invalid"
+                continue
+            try:
+                raw = archive_reader(artifact["id"])
+            except (OSError, ValueError, KeyError, TypeError):
+                return None, None, "unavailable"
+            try:
+                packet = cursor_packet(raw, config)
+            except (OSError, ValueError, KeyError, TypeError):
+                state = "invalid"
+                continue
+            # The observer checks out fresh main, which can advance after the event.
+            # Bind the saved source to main ancestry, not to a possibly older event SHA.
+            if packet["source_revision"] != source_revision:
+                comparison = get(
+                    root + f"/compare/{packet['source_revision']}...{source_revision}", per_page=1
+                )
+                if (
+                    not isinstance(comparison, dict)
+                    or comparison.get("status") != "ahead"
+                    or comparison.get("behind_by") != 0
+                    or not isinstance(comparison.get("base_commit"), dict)
+                    or comparison["base_commit"].get("sha") != packet["source_revision"]
+                    or not isinstance(comparison.get("merge_base_commit"), dict)
+                    or comparison["merge_base_commit"].get("sha") != packet["source_revision"]
+                ):
+                    state = "invalid"
+                    continue
+            if packet["position"] is not None:
+                return packet["position"], packet["ceiling"], "restored"
+    except OSError as error:
+        # A workflow can have no earlier registered run on its first deployment.
+        return (
+            (None, None, "missing")
+            if getattr(error, "code", None) == 404 and probes == 0
+            else (None, None, "unavailable")
+        )
+    except (ValueError, KeyError, TypeError):
+        return None, None, "unavailable"
+    return None, None, state
+
+
 def authority() -> dict[str, Any]:
     return {
         "write_authorized": False,
@@ -267,6 +503,20 @@ def base_receipt(config: dict[str, Any] | None, source_revision: str | None) -> 
         "ci_inventory_complete": False,
         "pull_requests": [],
         "default_branch_diagnostics": [],
+        "pr_position_cursor": {
+            "schema_version": 2,
+            "mode": "scheduling_only",
+            "last_attempted_pr": None,
+            "cycle_ceiling_pr": None,
+        },
+        "scheduling": {
+            "cursor_state": "unavailable",
+            "selected_pr": None,
+            "intake_passes": 0,
+            "hint_origin": "none",
+            "ci_evidence_reused": False,
+            "api_reads": 0,
+        },
     }
 
 
@@ -376,6 +626,92 @@ def ci_binding(row: dict[str, Any], subjects: list[Any]) -> tuple[str, dict[str,
     return "exact_runs_observed", subject
 
 
+def valid_intake(ci: Any) -> bool:
+    return (
+        isinstance(ci, dict)
+        and ci.get("state") == "observed"
+        and ci.get("repository") == REPOSITORY
+        and type(ci.get("repository_id")) is int
+        and ci["repository_id"] == REPOSITORY_ID
+        and all(
+            ci.get(key) is False
+            for key in (
+                "write_authorized",
+                "rerun_authorized",
+                "merge_authorized",
+                "repair_verified",
+                "all_checks_green_verified",
+                "continuation_write_authorized",
+            )
+        )
+        and isinstance(ci.get("subjects"), list)
+    )
+
+
+def selected_subject(ci: dict[str, Any], number: int | None) -> dict[str, Any] | None:
+    rows = [
+        row
+        for row in ci.get("subjects", [])
+        if isinstance(row, dict) and row.get("kind") == "pr" and row.get("number") == number
+    ]
+    return rows[0] if len(rows) == 1 else None
+
+
+def subject_attempted(subject: dict[str, Any] | None) -> bool:
+    return subject is not None and subject.get("state") in {
+        "held_refs",
+        "exact_runs_observed",
+        "no_exact_run_seen",
+        "held_run_coverage",
+    }
+
+
+def focus_hint(ci: dict[str, Any], number: int, intake: ModuleType) -> dict[str, Any] | None:
+    """Construct a fresh scheduling hint, never a claimed collector publication."""
+    if ci.get("enumeration_complete") is not True or selected_subject(ci, number) is None:
+        return None
+    try:
+        proposal = intake.validate_continuation(ci.get("continuation_proposal"))
+        identity = intake.checkpoint_identity()
+        if any(proposal[key] != value for key, value in identity.items()):
+            return None
+        if (
+            len(proposal["repositories"]) != 1
+            or proposal["repositories"][0]["repository_id"] != REPOSITORY_ID
+            or proposal["repositories"][0]["repository"] != REPOSITORY
+        ):
+            return None
+        eligible = [
+            row
+            for row in ci["subjects"]
+            if isinstance(row, dict)
+            and row.get("kind") == "pr"
+            and row.get("state") != "held_pr"
+            and type(row.get("number")) is int
+            and row["number"] < number
+        ]
+        if eligible:
+            predecessor = max(eligible, key=itemgetter("number"))
+        else:
+            predecessors = [
+                row
+                for row in ci["subjects"]
+                if isinstance(row, dict)
+                and row.get("kind") == "branch"
+                and row.get("ref") == "main"
+            ]
+            if len(predecessors) != 1:
+                return None
+            predecessor = predecessors[0]
+        hint = json.loads(json.dumps(proposal))
+        hint["repositories"][0]["last_subject"] = intake.checkpoint_subject(predecessor)
+        # The central reader explicitly accepts position hints without provenance.
+        # It rechecks the live cursor and every inspected head/base; old CI is never supplied.
+        return intake.validate_continuation(hint)
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return None
+
+
 def collect(
     config: dict[str, Any],
     source_revision: str,
@@ -383,11 +719,14 @@ def collect(
     intake: ModuleType,
     get: Callable[..., Any],
     inventory_reader: Callable[[], bytes] = read_inventory,
+    archive_reader: Callable[[int], bytes] = read_cursor_archive,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Use central policies; this adapter only binds and sanitizes their observations."""
     validate_config(config)
     if SHA.fullmatch(source_revision) is None:
         raise ObservationError("checkout_revision")
+    budget = ReadBudget(get, archive_reader)
+    get = budget.get
     receipt = base_receipt(config, source_revision)
     live_identity(get, source_revision)
     raw = inventory_reader()
@@ -406,32 +745,60 @@ def collect(
     if plan.get("mode") != "plan_only" or plan.get("write_authorized") is not False:
         raise ObservationError("planner_authority_changed")
     receipt["pr_inventory"].update(state="complete", complete=True, count=len(inventory))
+    # Reserve final source-ref checks even when lookup or central diagnostics reach a cap.
+    budget.reserve = 2
+    position, ceiling, cursor_state = restore_position(get, budget.archive, config, source_revision)
+    receipt["pr_position_cursor"].update(last_attempted_pr=position, cycle_ceiling_pr=ceiling)
+    receipt["scheduling"]["cursor_state"] = cursor_state
+    if cursor_state == "unavailable":
+        receipt["holds"].append("pr_position_cursor_unavailable")
+    candidates = sorted(
+        row["number"] for row in plan["pull_requests"] if row["disposition"] in TASK_CLASSES
+    )
+    remaining = [
+        number
+        for number in candidates
+        if position is not None and ceiling is not None and position < number <= ceiling
+    ]
+    # Freeze this cycle's upper boundary so a stream of newer PRs cannot postpone
+    # returning to older ones. Refresh the ceiling only when the finite cycle wraps.
+    selected = remaining[0] if remaining else candidates[0] if candidates else None
+    next_ceiling = ceiling if remaining or not candidates else candidates[-1]
+    receipt["scheduling"]["selected_pr"] = selected
+    checkpoint_at = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
-        ci = intake.inspect(get, "pelican-bench")
+        receipt["scheduling"]["intake_passes"] = 1
+        ci = intake.inspect(get, "pelican-bench", checkpoint_at=checkpoint_at)
+        if (
+            selected is not None
+            and budget.exhausted is None
+            and valid_intake(ci)
+            and not subject_attempted(selected_subject(ci, selected))
+        ):
+            hint = focus_hint(ci, selected, intake)
+            if hint is not None:
+                receipt["scheduling"].update(
+                    intake_passes=2, hint_origin="fresh_inventory_scheduling_only"
+                )
+                # Replace all earlier CI observations, rather than carrying acceptance across passes.
+                ci = intake.inspect(
+                    get, "pelican-bench", continuation=hint, checkpoint_at=checkpoint_at
+                )
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         ci = {}
-    if not isinstance(ci, dict):
+    if budget.exhausted is not None:
+        # Central catches provider errors as held refs, even when this outer budget
+        # prevented the call. Such a held state cannot prove a subject was attempted.
+        receipt["holds"].append(budget.exhausted)
         ci = {}
-    if (
-        ci.get("state") != "observed"
-        or ci.get("repository") != REPOSITORY
-        or type(ci.get("repository_id")) is not int
-        or ci["repository_id"] != REPOSITORY_ID
-        or any(
-            ci.get(key) is not False
-            for key in (
-                "write_authorized",
-                "rerun_authorized",
-                "merge_authorized",
-                "repair_verified",
-                "all_checks_green_verified",
-                "continuation_write_authorized",
-            )
-        )
-        or not isinstance(ci.get("subjects"), list)
-    ):
+    if not valid_intake(ci):
         receipt["holds"].append("ci_observation_unavailable")
         ci = {"subjects": [], "enumeration_complete": False}
+    elif selected is not None and subject_attempted(selected_subject(ci, selected)):
+        # Numeric scheduling progress survives ref changes; no previous CI evidence is accepted.
+        receipt["pr_position_cursor"].update(
+            last_attempted_pr=selected, cycle_ceiling_pr=next_ceiling
+        )
     receipt["ci_inventory_complete"] = ci.get("enumeration_complete") is True
     if not receipt["ci_inventory_complete"]:
         receipt["holds"].append("ci_inventory_incomplete")
@@ -486,12 +853,22 @@ def collect(
             receipt["default_branch_diagnostics"] = run_diagnostics(subject, intake)
             break
     # A changed default branch invalidates this collector's trusted source binding.
+    budget.reserve = 0
     live_identity(get, source_revision)
+    receipt["scheduling"]["api_reads"] = budget.requests
     receipt["state"] = "held" if receipt["holds"] else "observed"
     priorities = {
         name: index for index, name in enumerate(("ci_coverage_inspection", *TASK_CLASSES.values()))
     }
-    tasks.sort(key=lambda task: (priorities[task["task_class"]], task["number"]))
+    tasks.sort(
+        key=lambda task: (
+            task["number"] != selected,
+            priorities[task["task_class"]],
+            task["number"],
+        )
+    )
+    if cursor_state == "unavailable":
+        tasks = []
     return receipt, queue_document(config, receipt, tasks[: config["agent"]["max_prs_per_run"]])
 
 

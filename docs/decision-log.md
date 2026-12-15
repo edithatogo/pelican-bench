@@ -9,6 +9,14 @@ public CI intake and reusable conflict observer at
 one lock and reject drift. The local adapter only bounds observations, verifies
 their identities and prepares sanitized work items.
 
+The automated review identified starvation when the intake repeatedly exhausted
+its request budget on the same older PRs. Preserve an advisory numeric PR position
+in the observer's own artifact and rebind it to fresh inventory for the next run.
+Fix the highest PR number for each cycle so newly arriving PRs cannot postpone
+the next cycle indefinitely.
+This scheduling hint carries no earlier CI evidence or publication authority.
+Keep collection bounded and prioritize the selected PR in the handoff queue.
+
 Adopt the shared Renovate provider preset while limiting native automatic merges
 to patch/pin updates for an explicit quality-tool allowlist in root optional
 dependencies. Runtime, renderer, action, submodule, major and lockfile-only updates

@@ -14,7 +14,7 @@ on:
     branches: [main]
   schedule:
     - cron: '11,41 * * * *'
-  workflow_run: # zizmor: ignore[dangerous-triggers] Wakeup only; trusted main and central source, no run artifacts or PR execution.
+  workflow_run: # zizmor: ignore[dangerous-triggers] Wakeup only; trusted main and central source, no triggering-run artifacts or PR execution.
     workflows: ['CI', 'Static quality and prose', 'Security', 'Privacy and secrets', 'Clean-clone reproduction']
     types: [completed]
   workflow_dispatch:
@@ -50,6 +50,8 @@ jobs:
         with:
           python-version: '3.15.3'
       - name: Verify the adapter and immutable source compatibility
+        env:
+          PB_MAINTENANCE_STANDARDS_ROOT: ${{ github.workspace }}/standards
         run: |
           python consumer/scripts/repository_maintenance.py --standards-root standards --validate-only
           python -m unittest discover -s consumer/tests/contract -p 'test_repository_maintenance*.py' -v

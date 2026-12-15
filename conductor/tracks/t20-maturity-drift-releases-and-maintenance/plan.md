@@ -92,13 +92,15 @@ in [the maintenance runbook](../../../docs/repository-maintenance.md).
 - [x] Adopt the shared Renovate preset with a quality-tool patch/pin auto-merge allowlist and preserve existing required checks.
 - [x] Update the pinned conflict observer and replace the rejected public `pull_request_target` event.
 - [x] Install deterministic PR/CI intake and bounded agent handoffs from the reviewed central source.
-- [x] Verify the adapter, source bindings and negative cases: 31 local contract tests, 11 central planner tests and 36 central intake tests passed on the pinned source. Independent agent review found and closed the native hold and dependency-scope gaps.
+- [x] Verify the adapter, source bindings and negative cases: 44 local contract tests, 11 central planner tests and 36 central intake tests passed on the pinned source. Independent agent review closed the native hold, dependency-scope, intake fairness and cursor error-path gaps. The fairness regression runs against the actual pinned collector.
 
-The full local harness was invoked; the execution environment terminated the
-initial pytest process with exit 137. The receiving PR must pass the unchanged
-full hosted harness and other required checks before merge. Its PR and merge
-commit workflow records retain the hosted qualification and first receiving
-observer outcome; a green planner job alone is not operational acceptance.
+Initial setup qualification completed with `HARNESS_OK` after the execution
+runtime was restored following an initial exit 137. The receiving PR must pass
+the full harness and other required checks on its final reviewed commit before
+merge.
+Its PR and merge commit workflow records retain the final qualification and
+first receiving observer outcome; a green planner job alone is not operational
+acceptance.
 
 Unattended model execution remains unavailable in the shared shadow-only lane.
 The queue records that no agent has executed it. Sustained maintenance history,
