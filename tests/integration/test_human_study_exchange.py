@@ -533,3 +533,116 @@ def test_changed_source_bytes_cannot_replay_old_batch_responses(inputs, tmp_path
             bundle_directory=inputs["output_directory"],
             expected_manifest_hash=changed["manifest_hash"],
         )
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "message"),
+    [
+        (
+            "stages",
+            ["prompt-aware-criteria", "blind-recognition"],
+            "stages must follow the declared stage order",
+        ),
+        (
+            "stages",
+            ["pairwise-preference"],
+            "pairwise panels must include the preceding blind and criterion stages",
+        ),
+        ("eligible_animal_ids", "pelican", "eligible_animal_ids must be a bounded string array"),
+        ("ratings_per_artifact", True, "ratings_per_artifact must be an integer"),
+    ],
+)
+def test_panel_contract_cannot_bypass_staging_or_infer_eligibility(inputs, field, value, message):
+    inputs["study_spec"]["panels"][0][field] = value
+    with pytest.raises(ValueError, match=message):
+        prepare_human_calibration_study(**inputs)
+    assert not inputs["output_directory"].exists()
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        ("not-object", "artifact manifest must be an object"),
+        ("contact-field", "artifact manifest has missing or unexpected fields"),
+        ("entry-contact-field", "artifact manifest entry has missing or unexpected fields"),
+        ("missing-candidate", "manifest must cover exactly the candidate set"),
+        ("duplicate-artifact", "manifest has an unknown or duplicate artifact"),
+        ("different-prompt", "one task must retain the same prompt and animal identity"),
+    ],
+)
+def test_manifest_rejects_hidden_contact_data_and_ambiguous_task_coverage(inputs, change, message):
+    manifest = inputs["artifact_manifest"]
+    if change == "not-object":
+        inputs["artifact_manifest"] = []
+    elif change == "contact-field":
+        manifest["contact"] = {"email": "fixture@example.invalid"}
+    elif change == "entry-contact-field":
+        manifest["artifacts"][0]["notes"] = {"email": "fixture@example.invalid"}
+    elif change == "missing-candidate":
+        manifest["artifacts"].pop()
+    elif change == "duplicate-artifact":
+        manifest["artifacts"][1] = deepcopy(manifest["artifacts"][0])
+    else:
+        manifest["artifacts"][1]["prompt"] = "A different task under the same task ID."
+    with pytest.raises(ValueError, match=message):
+        prepare_human_calibration_study(**inputs)
+    assert not inputs["output_directory"].exists()
+
+
+@pytest.mark.parametrize("authority", ["protocol", "governance"])
+def test_empty_authority_file_cannot_be_bound_as_review_evidence(inputs, authority):
+    inputs[f"{authority}_path"].write_bytes(b"")
+    with pytest.raises(ValueError, match=f"{authority} must be an existing nonempty"):
+        prepare_human_calibration_study(**inputs)
+    assert not inputs["output_directory"].exists()
+
+
+def test_weak_blinding_key_cannot_produce_a_distributable_batch(inputs):
+    inputs["blinding_key"] = "short-fixture-key"
+    with pytest.raises(ValueError, match="blinding_key must contain at least 32 bytes"):
+        prepare_human_calibration_study(**inputs)
+    assert not inputs["output_directory"].exists()
+
+
+@pytest.mark.parametrize("out_of_order", ["repeat-before-original", "pair-before-criteria"])
+def test_linked_assignment_prerequisites_survive_valid_individual_receipts(inputs, out_of_order):
+    prepared = prepare_human_calibration_study(**inputs)
+    rows = _returns(inputs["output_directory"])
+    if out_of_order == "repeat-before-original":
+        plan = read_json(inputs["output_directory"] / "restricted/study-plan.json")
+        repeat = next(
+            item
+            for item in plan["assignments"]
+            if item["repeat_of"] and "blind-recognition" in item["stages"]
+        )
+        moved = next(
+            row
+            for row in rows
+            if row["assignment_id"] == repeat["assignment_id"]
+            and row["stage"] == "blind-recognition"
+        )
+        position = 0
+    else:
+        moved = next(row for row in rows if row["stage"] == "pairwise-preference")
+        position = next(
+            index for index, row in enumerate(rows) if row["stage"] != "blind-recognition"
+        )
+    rows.remove(moved)
+    rows.insert(position, moved)
+    # Each receipt remains valid for its own assignment. Cross-assignment order is essential.
+    with pytest.raises(ValueError, match="assignment prerequisites have not been completed"):
+        validate_human_calibration_returns(
+            rows,
+            bundle_directory=inputs["output_directory"],
+            expected_manifest_hash=prepared["manifest_hash"],
+        )
+
+
+def test_empty_specialist_panel_reports_a_gap_without_substituting_other_animals(inputs):
+    inputs["study_spec"]["panels"][1]["eligible_animal_ids"] = ["penguin"]
+    result = prepare_human_calibration_study(**inputs)
+    assert result["counts"]["by_panel"]["ornithology"]["eligible_artifacts"] == 0
+    assert "declared-panel-has-no-eligible-artifacts" in result["blockers"]
+    assert not result["collection_authorized"]
+    plan = read_json(inputs["output_directory"] / "restricted/study-plan.json")
+    assert all(item["panel"] != "ornithology" for item in plan["assignments"])

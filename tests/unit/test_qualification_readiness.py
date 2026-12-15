@@ -199,8 +199,16 @@ def test_supplied_scoped_evidence_and_current_environment_enable_only_technical_
     )
 
 
-def test_explicit_local_zero_cost_authority_does_not_require_provider_price(project: Path) -> None:
+@pytest.mark.parametrize(
+    "endpoint",
+    ["http://127.0.0.1:8080/v1", "http://localhost:8080/v1", "http://[::1]:8080/v1"],
+)
+def test_explicit_local_zero_cost_authority_does_not_require_provider_price(
+    project: Path, endpoint: str
+) -> None:
     config = _configuration(project, local=True)
+    config["models"][MODEL]["base_url"] = endpoint
+    _replace_evidence(project, config, "terms", base_url=endpoint)
     _authorize(project, config)
     report = build_qualification_readiness(
         project, configuration=config, model_id=MODEL, checked_on=DAY
@@ -391,6 +399,101 @@ def test_embedded_endpoint_secret_and_unknown_config_values_are_not_reported(pro
 def test_configuration_must_be_a_json_object(project: Path, bad_config: Any) -> None:
     with pytest.raises(ValueError, match="configuration"):
         build_qualification_readiness(project, configuration=bad_config, checked_on=DAY)
+
+
+@pytest.mark.parametrize(
+    "configuration",
+    [
+        {"api_key": "secret-value-never-report"},
+        {"models": ["secret-value-never-report"]},
+        {"models": {MODEL: "secret-value-never-report"}},
+        {"models": {f"unregistered-model-{index}": {} for index in range(101)}},
+    ],
+)
+def test_configuration_rejects_malformed_or_unbounded_model_mappings_without_echoing_values(
+    project: Path, configuration: dict[str, Any]
+) -> None:
+    with pytest.raises(ValueError, match="configuration") as raised:
+        build_qualification_readiness(project, configuration=configuration, checked_on=DAY)
+    assert "secret-value-never-report" not in str(raised.value)
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "blocker"),
+    [
+        ("environment_digest", False, "environment-digest-invalid"),
+        ("environment_digest", "sha256:incomplete", "environment-digest-invalid"),
+        ("benchmark_commit", 42, "benchmark-commit-invalid"),
+        ("benchmark_commit", "main", "benchmark-commit-invalid"),
+    ],
+)
+def test_environment_and_commit_bindings_require_immutable_digest_syntax(
+    project: Path, field: str, value: object, blocker: str
+) -> None:
+    config = _configuration(project)
+    _authorize(project, config)
+    config[field] = value
+    report = _selected_report(project, config)
+    assert report["ready"] is False
+    assert blocker in report["blockers"]
+
+
+@pytest.mark.parametrize("mutation", ["scalar", "extra-field", "array", "backslash", "escape"])
+def test_terms_require_a_closed_reference_to_an_in_root_json_object(
+    project: Path, mutation: str, tmp_path: Path
+) -> None:
+    config = _configuration(project)
+    _authorize(project, config)
+    model = config["models"][MODEL]
+    reference = model["terms_evidence"]
+    path = project / reference["path"]
+    secret = "secret-value-never-report"
+    if mutation == "scalar":
+        model["terms_evidence"] = secret
+    elif mutation == "extra-field":
+        reference["api_key"] = secret
+    elif mutation == "array":
+        path.write_text(json.dumps([secret]))
+        reference.update(sha256=file_hash(path), bytes=path.stat().st_size)
+    elif mutation == "backslash":
+        reference["path"] = reference["path"].replace("/", "\\")
+    else:
+        external = tmp_path.parent / (tmp_path.name + "-external-terms.json")
+        path.rename(external)
+        path.symlink_to(external)
+    report = _selected_report(project, config)
+    assert report["ready"] is False
+    assert "terms-evidence-invalid" in report["blockers"]
+    assert report["evidence"]["terms"] is None
+    assert secret not in json.dumps(report)
+
+
+@pytest.mark.parametrize("mutation", ["missing", "invalid-json"])
+def test_unreadable_runtime_profiles_block_handoff_without_substitution(
+    project: Path, mutation: str
+) -> None:
+    config = _configuration(project)
+    _authorize(project, config)
+    profile = project / "hf/runtime-profiles.json"
+    if mutation == "missing":
+        profile.unlink()
+    else:
+        profile.write_text("not JSON")
+    report = _selected_report(project, config)
+    assert report["ready"] is False
+    assert "runtime-profiles-invalid" in report["blockers"]
+    assert report["profile"] is None
+    assert report["maximum_generated_tokens"] is None
+
+
+def test_missing_bound_protocol_input_is_retained_as_a_source_blocker(project: Path) -> None:
+    config = _configuration(project)
+    _authorize(project, config)
+    (project / "benchmark/protocol/lock-spec.json").unlink()
+    report = _selected_report(project, config)
+    assert report["ready"] is False
+    assert "source-input-unavailable:benchmark/protocol/lock-spec.json" in report["blockers"]
+    assert "protocol-input-invalid" in report["blockers"]
 
 
 def test_unknown_models_and_ambiguous_runtime_profiles_do_not_get_a_fallback(project: Path) -> None:
