@@ -10,12 +10,22 @@ varies animals, mobile objects and their interactions to study compositional
 generalisation. It records source, renders, scores, failures and provenance so
 an experiment can be inspected beyond a selected final picture.
 
-**Research alpha: `v0.4.0-alpha.1`.** The implemented fixture paths have E2
-engineering evidence. A validated V1 leaderboard still requires the applicable
-prospective, human-calibration, publication and independent-reproduction evidence.
+**Research alpha.** Python package versions [derive from Git](docs/python-versioning.md);
+`pelicanbench --version` reports the installed build's identity. The implemented
+fixture paths have E2 engineering evidence. A validated V1 leaderboard still
+requires the applicable prospective, human-calibration, publication and
+independent-reproduction evidence.
 The [evidence status](conductor/status.md) and
 [release blockers](conductor/release-blockers.json) record those requirements.
 CI badges describe workflow results, not scientific validation.
+
+[![fair-software.eu](https://img.shields.io/badge/fair--software.eu-%E2%97%8F%20%20%E2%97%8F%20%20%E2%97%8B%20%20%E2%97%8F%20%20%E2%97%8B-orange)](https://fair-software.eu)
+
+Partial FAIR scanner observation, **16 December 2026**: source, licence and
+citation detected; registry and checklist not detected. The
+[retained observation and limits](docs/fair-software.md#observed-badge-status)
+keep assessment provisional; preservation and owner acceptance remain open.
+This badge does not claim FAIR certification.
 
 [Quick start](#quick-start) · [Documentation](#documentation) ·
 [Research programme](docs/programme-overview.md) · [Contributing](CONTRIBUTING.md) ·
@@ -177,8 +187,12 @@ agents permission to change the scientific benchmark.
 
 ## Citation
 
-Use [CITATION.cff](CITATION.cff) and record the exact release or commit used.
-Include the benchmark, scorer and run identifiers when reporting results.
+Use the version-free [CITATION.cff](CITATION.cff) and [CodeMeta](codemeta.json)
+for project metadata, and record the exact release or commit used. Release
+tooling generates versioned citation metadata from the same
+[tag-derived version](docs/python-versioning.md#generated-release-metadata-and-handoff)
+as the distribution. Include the benchmark, scorer and run identifiers when
+reporting results.
 Research-object metadata and outstanding identifier/archive requirements are
 recorded in [FAIR software](docs/fair-software.md).
 
