@@ -50,13 +50,15 @@ jobs:
           # latest queued PR head, including a docs-only synchronize. On main,
           # qualify the actual receiving before-to-head source transition.
           if git diff --quiet "$PB_BASE" "$PB_HEAD" -- \
-            .github/workflows/mutation.yml pyproject.toml uv.lock \
+            .github/workflows/mutation.yml pyproject.toml uv.lock tooling/uv-bootstrap-requirements.txt \
             scripts/run_mutation_campaign.py tests/unit/test_mutation_workspace.py \
             scripts/run_source_mutation_campaign.py scripts/source_mutation_witness.py \
             benchmark/mutation/source-campaign-v1.json benchmark/mutation/source-campaign-v2.json \
+            benchmark/mutation/provider-redaction-survivors-v1.json \
             tests/contract/test_source_mutation_campaign.py \
             tests/mutation/test_decorated_method_behaviors.py \
             tests/mutation/test_decorated_receipt_behaviors.py \
+            tests/mutation/test_provider_redaction_survivors.py \
             tests/unit/test_scoring_range.py; then
             echo 'required=false' >> "$GITHUB_OUTPUT"
           else
@@ -67,7 +69,8 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.14'
-      - run: python -m pip install uv==0.11.8
+      - run: >-
+          python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt
       - name: Install reviewed project lock
         env:
           UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-env
@@ -89,7 +92,8 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.14'
-      - run: python -m pip install uv==0.11.8
+      - run: >-
+          python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt
       - name: Install reviewed project lock
         env:
           UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-env
@@ -102,11 +106,23 @@ jobs:
           --plan benchmark/mutation/source-campaign-v2.json
           --output artifacts/source-mutation
           --workspace-parent "${{ runner.temp }}/pelicanbench-source-mutation"
+      - name: Recheck retained provider-redaction survivors with witnessed assertions
+        run: >-
+          python scripts/run_source_mutation_campaign.py
+          --plan benchmark/mutation/provider-redaction-survivors-v1.json
+          --output artifacts/provider-redaction-mutation
+          --workspace-parent "${{ runner.temp }}/pelicanbench-provider-redaction-mutation"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: source-mutation-results
           path: artifacts/source-mutation/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: provider-redaction-mutation-results
+          path: artifacts/provider-redaction-mutation/
+          if-no-files-found: error
   full-mutmut:
     needs: smoke
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.smoke.outputs.qualify_campaign == 'true'
@@ -119,7 +135,8 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.14'
-      - run: python -m pip install uv==0.11.8
+      - run: >-
+          python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt
       - name: Install reviewed project lock
         env:
           UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-env

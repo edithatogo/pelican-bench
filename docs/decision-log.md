@@ -1293,3 +1293,45 @@ that a reviewer acted or evidence that a global skill cache was refreshed.
 **Evidence:** `tests/test_conductor_install.py`,
 `.conductor/vendor/UPSTREAM.lock.json`, `.conductor/vendor/REVIEW.json` and the
 T20 dependency reconciliation work package.
+
+## D060 — Verify bootstrap bytes and retain replayable assurance failures
+
+**Date:** 16 December 2026. **Authority:** the owner's continuing repository
+hardening request, including fuzzing and mutation analysis.
+
+Extend the existing standards installation in two bounded work packages. T12/T20
+owns installer and adapter integrity; T17 owns synthetic fuzz reproduction and
+consequential mutation-survivor assertions. The current ZIP-directory repair is
+separate work. Preserve the dependency versions, full native mutation target
+selection, frozen benchmark contracts and all scientific acceptance gates.
+
+Use a reviewed wheel-hash allowlist for the existing uv bootstrap version and
+reject source distributions or unlisted bytes. Local setup must consume the
+reviewed project lock rather than fall back to an unbounded dependency resolver.
+Pin the remaining adapter container inputs and qualify the actual container in
+CI. A pinned image does not itself prove that its application starts or preserves
+the intended fixture behavior.
+
+Two installer commands are themselves locked study inputs: the local CPU canary
+and model-qualification workflows. Their upgrade is held for a governed protocol
+renewal. Preserve their exact bytes, bind the two named exceptions to the current
+study lock, and apply hash enforcement to the other 22 workflow installers. A
+generic exception must not silently admit new unhashed installation paths.
+
+Retain exact synthetic fuzz failures with their target-source identities and
+provide bounded deterministic reduction and replay. A failed original input
+remains a failure even when reduction exhausts its budget or cannot reproduce
+it. Record Python-level coverage separately from native edge instrumentation;
+this work does not claim an evolving corpus or OSS-Fuzz integration.
+
+Select mutation follow-ups from actual archived native survivors. Require a
+passing baseline, verified mutated imports and witnessed behavioral assertions.
+Keep equivalent outcomes and the original full-campaign denominator visible;
+a targeted recheck is not a replacement full mutation score. Review provider
+credential redaction using synthetic credentials and exact payload-preservation
+assertions.
+
+The implementation and receiving evidence will be linked from
+[repository standards](repository-standards.md). Engineering qualification does
+not authorize a release, accept a FAIR assessment, advance a Conductor phase or
+close sustained-operation requirements.

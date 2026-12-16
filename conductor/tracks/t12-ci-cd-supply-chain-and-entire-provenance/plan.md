@@ -152,3 +152,18 @@ at `b62653069ac255ce2844ff41b142bf8f45564190` has the identical reviewed tree.
 This resolves the development-source receiving gap above. Entire session and
 transport, authorized release attestations and independent published-release
 verification remain outstanding; evidence remains E2.
+
+## Bootstrap integrity follow-through — 16 December 2026
+
+- [~] Replace version-only uv downloads with a reviewed wheel-only SHA-256
+  allowlist and prove that changed bytes are rejected before installation.
+- [~] Make the local bootstrap consume the existing project lock and pin the
+  remaining adapter image inputs; qualify the actual hosted container build and
+  smoke execution before claiming that runtime is usable.
+- [ ] Retain final-source harness, independent review and protected receiving
+  evidence. Keep the existing full mutation qualification trigger when its
+  workflow changes.
+
+This engineering work implements D060 without changing dependency versions or
+the frozen protocol. It does not satisfy release attestation, independent
+published-release verification, Entire session or sustained-operation gates.

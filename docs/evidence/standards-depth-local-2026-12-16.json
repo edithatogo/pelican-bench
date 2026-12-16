@@ -1,0 +1,82 @@
+{
+  "base_reconciliation": {
+    "append_only_paths": [
+      "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+      "docs/decision-log.md"
+    ],
+    "conductor_install_tests_passed": 22,
+    "conductor_source_and_review_guard": "passed",
+    "from_commit": "7c0d81a1577d2fb9f3a91711fb344dbe1ac9cc10",
+    "independent_review": {
+      "disposition": "verified; no findings",
+      "path": "docs/evidence/standards-depth-base-review-2026-12-16.json",
+      "sha256": "sha256:df69e32c95953a9c50bc2f8a0ef90e8d51d27b5c915ecdc92beb16a2f0df97bc"
+    },
+    "original_phases": 112,
+    "original_tracks": 28,
+    "preserved_reviewed_files": 55,
+    "release_blockers": 5,
+    "submodule_commit": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+    "to_commit": "e91ad36bdd826c39e24335df245077fc0a9dbded"
+  },
+  "component_evidence": {
+    "docs/evidence/bootstrap-independent-review-2026-12-16.json": "sha256:92f6326f2549c447cf0f3fd4066df862c41c5136ce756c17384c433e2370993e",
+    "docs/evidence/bootstrap-integrity-2026-12-16.json": "sha256:837e221e022d5339a9e87aea9626fdeffd67a87f7dfdb287439525dfc330b724",
+    "docs/evidence/fuzz-corpus-2026-12-16.json": "sha256:5d649e988d4b6642851df05a2905756b2cb0ded8410ec0f417ea2a96bad89213",
+    "docs/evidence/fuzz-corpus-independent-review-2026-12-16.json": "sha256:39f9cc11583693b199f678fd76de9d0ad2614b2dc7281e963d4a8a30127f51b2",
+    "docs/evidence/provider-redaction-independent-review-2026-12-16.json": "sha256:4ad13bbc127007f50c996138ea3757da07f7a9ee85459df67ea37853d153608f",
+    "docs/evidence/provider-redaction-mutation-2026-12-16.json": "sha256:f539e8e4c30063edde50d7d63bf5337a7ab40d8c38cf4f2723f1f339877922c0",
+    "docs/evidence/standards-depth-integration-review-2026-12-16.json": "sha256:6d7a9b9838f3b2f29a1d5d15281edb46fe21bd77a0e4b8b1829b674e2c3485bc"
+  },
+  "decision": "D060",
+  "failed_initial_harness": {
+    "base_commit": "7c0d81a1577d2fb9f3a91711fb344dbe1ac9cc10",
+    "failure": "unit category reached the existing 600-second watchdog during observed executor stalls",
+    "log_sha256": "sha256:dd4683cc3544983d9ef56ce6b820dd764e8848a9e51cec860af8ecd37fff7aa5",
+    "primary_tests_passed": 2557,
+    "returncode": 1,
+    "skipped": 8,
+    "source_unchanged": true,
+    "subtests_passed": 58,
+    "taxonomy_categories_passed": 10,
+    "taxonomy_categories_total": 11
+  },
+  "frozen_protocol": {
+    "checked_files": 61,
+    "errors": [],
+    "mismatched_files": [],
+    "missing_files": [],
+    "valid": true
+  },
+  "qualification_boundary": "R2 qualifies the repaired working source on 7c0d81a before receiving the independently merged PR255. All 55 nonoverlapping candidate files remain exact; the two overlapping documentation files preserve both appendices. The final combined source still requires its full hosted harness, protected checks, actual container execution and configured native mutation campaign.",
+  "raw_evidence": "Full original logs, source manifests, category receipts, independent controls and preserved source snapshots are retained in the dated standards-depth evidence archive delivered with this work.",
+  "recorded_at": "2026-12-16T00:20:42.295609+00:00",
+  "release_or_deposit_performed": false,
+  "repaired_source_harness": {
+    "base_commit": "7c0d81a1577d2fb9f3a91711fb344dbe1ac9cc10",
+    "branch_aware_coverage_percent": 92.43,
+    "elapsed_seconds": 597.663,
+    "harness_ok": true,
+    "input_count": 1246,
+    "input_manifest_sha256": "sha256:d0d9b6666f012fa0b5d5f923a88b0c702a3a5cce96840babe6616e766e468dba",
+    "log_sha256": "sha256:edc25742923f78f428de39d4c328b16350762bfd10558b606bc6708f94ce22af",
+    "primary_tests_passed": 2558,
+    "reported_optional_lane_skips": [
+      "Vale lane skipped: executable unavailable; repository-native prose audit passed.",
+      "Rust lane skipped: cargo unavailable.",
+      "Mojo lane skipped: compiler unavailable.",
+      "Nightly Rust lane skipped: nightly toolchain unavailable.",
+      "Free-threaded lane skipped: install with `uv python install 3.14+freethreaded`.",
+      "Entire runtime check skipped: CLI unavailable; project settings are validated."
+    ],
+    "returncode": 0,
+    "skipped": 8,
+    "source_unchanged": true,
+    "subtests_passed": 58,
+    "taxonomy_categories_passed": 11,
+    "taxonomy_categories_total": 11,
+    "verbosity_only_diagnostic": "PYTEST_ADDOPTS=-vv; selection, assertions and timeouts unchanged"
+  },
+  "schema_version": "pelicanbench.standards-depth-local-qualification.v1",
+  "scientific_acceptance_changed": false
+}

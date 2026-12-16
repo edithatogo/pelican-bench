@@ -1,0 +1,12 @@
+**
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!src/**
+!envs
+!envs/pelican-canvas-openenv
+!envs/pelican-canvas-openenv/app.py
+!envs/pelican-canvas-openenv/smoke.py
+**/__pycache__
+**/*.py[cod]

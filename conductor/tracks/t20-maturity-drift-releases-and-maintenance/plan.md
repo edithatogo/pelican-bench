@@ -234,3 +234,23 @@ Evidence and the update procedure are in
 The existing P2/P3, scientific promotion, release and sustained-operation gates
 retain their current states. No unattended model worker or second dependency
 writer is introduced.
+
+## Continued standards hardening — 16 December 2026
+
+The owner requested continued implementation through GitHub. D060 scopes the
+work to bootstrap integrity and deeper assurance on the current received source.
+The original twelve standards obligations above remain present.
+
+- [~] Enforce reviewed uv wheel hashes in CI and local setup, qualify the
+  remaining digest-pinned adapter container, and preserve the project lock.
+- [~] Add bounded replayable synthetic fuzz failures and reduction with explicit
+  exhausted-budget outcomes, then run the corpus in the existing assurance lane.
+- [~] Recheck consequential provider-redaction survivors using the existing
+  witnessed source-mutation runner and retain all equivalent outcomes.
+- [ ] Receive independent review, the complete native harness, protected checks
+  and actual receiving execution for the final implementation source.
+
+This work leaves tag-derived version authority, the full F05 published-release
+contract, dependency-writer commissioning, persistent deposits, structured CLI
+logging and representative performance budgets open. T12/T17/T20 remain E2;
+their P2/P3 and scientific acceptance states do not change.

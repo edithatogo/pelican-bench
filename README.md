@@ -48,7 +48,9 @@ already installed. These POSIX shell commands use the CI-pinned uv.
 ```bash
 git clone --recurse-submodules https://github.com/edithatogo/pelican-bench.git
 cd pelican-bench
-python -m pip install uv==0.11.8
+python -m pip install --index-url https://pypi.org/simple \
+  --require-hashes --only-binary=:all: --no-deps --force-reinstall \
+  --requirement tooling/uv-bootstrap-requirements.txt
 uv sync --locked --extra dev --python 3.14
 ```
 

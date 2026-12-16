@@ -1,0 +1,304 @@
+{
+  "cases": [
+    {
+      "added_tests": "killed",
+      "added_tests_returncode": 1,
+      "call_results": {
+        "failed": 9,
+        "passed": 3
+      },
+      "current_existing_integration_tests": "survived",
+      "every_selected_test_executed_target_body": true,
+      "historical_native_outcome": "survived",
+      "id": "provider-redaction-native-13",
+      "import_and_source_hash_verified": true,
+      "mutated_source_sha256": "sha256:2d034ac25e612159314f5f596d4d865448d93c85b677c7bad703323041f5484b",
+      "native_function_ast_sha256": "sha256:8ba0d76bd2bf88691e5d0b4e9d3bc73d874e808e863588b6e669b9d8217640f4",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_13",
+      "plan_replacement_ast_matches_native": true,
+      "rationale": "The complete escaped credential must be masked: deleting its leading match character leaves a credential character and corrupts partial lookalikes.",
+      "trial_sha256": "sha256:c660e1bfe6db6bcba65874b60f86b67fd1ced3213e4a75f3333cfdd8a6a0b1f0",
+      "witness_sha256": "sha256:c044c95e559668191e4a5e3d4c8d48501bd81eda9ccd44ce964a7395d925d815"
+    },
+    {
+      "added_tests": "killed",
+      "added_tests_returncode": 1,
+      "call_results": {
+        "failed": 9,
+        "passed": 3
+      },
+      "current_existing_integration_tests": "survived",
+      "every_selected_test_executed_target_body": true,
+      "historical_native_outcome": "survived",
+      "id": "provider-redaction-native-15",
+      "import_and_source_hash_verified": true,
+      "mutated_source_sha256": "sha256:33a3b6bed0b59b424527a8ebca1a78323245d4cd4f2252d31c0d1d4df84c2e9e",
+      "native_function_ast_sha256": "sha256:348baf8d36f92f535cf76d6d1942713167ff352a62b5276f9c49f589dd87dd94",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_15",
+      "plan_replacement_ast_matches_native": true,
+      "rationale": "The complete escaped credential must be masked: deleting its trailing match character leaves a credential character and corrupts partial lookalikes.",
+      "trial_sha256": "sha256:925b36fd868d983d02cc3d1bd55002b460b17e6a9399c37e94efbfc81ed6d106",
+      "witness_sha256": "sha256:a41b2bc8a223c1240ac5ee47454b3f086129a495601c01fd2571c3443fb0d0c0"
+    },
+    {
+      "added_tests": "killed",
+      "added_tests_returncode": 1,
+      "call_results": {
+        "failed": 6,
+        "passed": 6
+      },
+      "current_existing_integration_tests": "survived",
+      "every_selected_test_executed_target_body": true,
+      "historical_native_outcome": "survived",
+      "id": "provider-redaction-native-16",
+      "import_and_source_hash_verified": true,
+      "mutated_source_sha256": "sha256:79bc30fd3e6a43694c3ce996d9257ec7fa640a491c7ffac76c4c0ed25a50ac86",
+      "native_function_ast_sha256": "sha256:e8a9531ef2afdc3fd63edcbbcc2f013605a20afc013e3e42fe09b348246d1b0c",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_16",
+      "plan_replacement_ast_matches_native": true,
+      "rationale": "The declared replacement marker must remain exact. This is a diagnostic-format fault, not a credential disclosure.",
+      "trial_sha256": "sha256:f24e0538ba84f20c557b33bd6aae4e13ad0751f368d9de63d037eabc0899d1ce",
+      "witness_sha256": "sha256:2787328aac7ffdc53ee62050329818991b5788ffaa02e51d89365ee05d37b26c"
+    },
+    {
+      "added_tests": "survived",
+      "added_tests_returncode": 0,
+      "call_results": {
+        "passed": 12
+      },
+      "current_existing_integration_tests": "survived",
+      "every_selected_test_executed_target_body": true,
+      "historical_native_outcome": "survived",
+      "id": "provider-redaction-native-22",
+      "import_and_source_hash_verified": true,
+      "mutated_source_sha256": "sha256:6f72b9f84d523a8445983ca64460bb35ed58f7067af3e595fe64bd2cd4b61dfe",
+      "native_function_ast_sha256": "sha256:25e7b0a4e09a2b5bc502d56ed95ea5b6289584b8d0694fc920875aadd866e5d9",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_22",
+      "plan_replacement_ast_matches_native": true,
+      "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
+      "trial_sha256": "sha256:beaf8f06d4ad19f2ea79d1c4d6e76f2a97ec28ed46e862d9c9cad34483c428cd",
+      "witness_sha256": "sha256:2dd3d846b3d33c9c5f2da23e99daa3e496c212148b4764297f10ff0bfedcdce1"
+    },
+    {
+      "added_tests": "survived",
+      "added_tests_returncode": 0,
+      "call_results": {
+        "passed": 12
+      },
+      "current_existing_integration_tests": "survived",
+      "every_selected_test_executed_target_body": true,
+      "historical_native_outcome": "survived",
+      "id": "provider-redaction-native-26",
+      "import_and_source_hash_verified": true,
+      "mutated_source_sha256": "sha256:92551bd1f0f82d2a364abb22ac7d3bf0060cd0b0d4bca62beab4d7fe927f4cdc",
+      "native_function_ast_sha256": "sha256:e2c2c549d01e722624cd245e7c298bcfbb4145b23489372b06e659a69ab4f406",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_26",
+      "plan_replacement_ast_matches_native": true,
+      "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
+      "trial_sha256": "sha256:b228b249c3f7b4494463bee4b2f28fb05704d877b45a203238da8bab3d372988",
+      "witness_sha256": "sha256:378b2c68cbe22eeedf4c8d1688eaef66cf91b3405e555522090ac0a0b22d2bdc"
+    },
+    {
+      "added_tests": "survived",
+      "added_tests_returncode": 0,
+      "call_results": {
+        "passed": 12
+      },
+      "current_existing_integration_tests": "survived",
+      "every_selected_test_executed_target_body": true,
+      "historical_native_outcome": "survived",
+      "id": "provider-redaction-native-27",
+      "import_and_source_hash_verified": true,
+      "mutated_source_sha256": "sha256:6207ba833fbc3b0ac0ff272e19dbb8b941309ab5dfba9a1ee63a35eba11a5f1f",
+      "native_function_ast_sha256": "sha256:3f299bd63e30076068ccf1c2664f419f1aa8ab66119b0b63405e1fb5c8a51c63",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_27",
+      "plan_replacement_ast_matches_native": true,
+      "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
+      "trial_sha256": "sha256:0716c82f767309dac47edec98994dabde5f8089d8fde3c34c779dfe23a4370fe",
+      "witness_sha256": "sha256:e43925627a267567e46b8ced4f530acb6fc079d82e83c4852089aab3e974e518"
+    },
+    {
+      "added_tests": "survived",
+      "added_tests_returncode": 0,
+      "call_results": {
+        "passed": 12
+      },
+      "current_existing_integration_tests": "survived",
+      "every_selected_test_executed_target_body": true,
+      "historical_native_outcome": "survived",
+      "id": "provider-redaction-native-28",
+      "import_and_source_hash_verified": true,
+      "mutated_source_sha256": "sha256:a5451bebc86aed00e69f388e42db50aa37bd4004efac57e3d923f33eae7da469",
+      "native_function_ast_sha256": "sha256:42f213997067e9b8d791bf6a8c497c087d7a79fb2ee9879be1b9633ae6848cd8",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_28",
+      "plan_replacement_ast_matches_native": true,
+      "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
+      "trial_sha256": "sha256:75d9c859c99b0f1c88ca0866231d0bf5d5e6f41bedda0bf6b05b70f4b3c06fb1",
+      "witness_sha256": "sha256:173e9956dde0345493e7580fc949f58a20d6a149e35537c142b16f7b27bf7d4c"
+    },
+    {
+      "added_tests": "survived",
+      "added_tests_returncode": 0,
+      "call_results": {
+        "passed": 12
+      },
+      "current_existing_integration_tests": "survived",
+      "every_selected_test_executed_target_body": true,
+      "historical_native_outcome": "survived",
+      "id": "provider-redaction-native-37",
+      "import_and_source_hash_verified": true,
+      "mutated_source_sha256": "sha256:49b5a5636a53b4d37e605d214506793535220645e8fc0d3360baf9323c0f865e",
+      "native_function_ast_sha256": "sha256:804adf64b7de41338eea2b40ca67891705efd2dca110aab127fbf4d0035c530f",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_37",
+      "plan_replacement_ast_matches_native": true,
+      "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
+      "trial_sha256": "sha256:f95fd78679bbca47f1a851410203c215c89a7256c986be050c3e602c6c8f8c83",
+      "witness_sha256": "sha256:a556f139a117eab4a8d05fe0f5c76bca8f0c9779b49eadbf5eb5ba4e1d45a8b9"
+    },
+    {
+      "added_tests": "survived",
+      "added_tests_returncode": 0,
+      "call_results": {
+        "passed": 12
+      },
+      "current_existing_integration_tests": "survived",
+      "every_selected_test_executed_target_body": true,
+      "historical_native_outcome": "survived",
+      "id": "provider-redaction-native-41",
+      "import_and_source_hash_verified": true,
+      "mutated_source_sha256": "sha256:9ee7e40eedc5c75f40fc5e985196885b8c4fc9998fda835e2d26761a5ad62a75",
+      "native_function_ast_sha256": "sha256:18cf122249c589052e007a18e74ccfb8cc7619b1cf12dab5bdf938edcff6b7b1",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_41",
+      "plan_replacement_ast_matches_native": true,
+      "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
+      "trial_sha256": "sha256:914d107695fd07e620afe44729bc6aaa80496e640d064f681b6cccb7dc7a4e63",
+      "witness_sha256": "sha256:41802b341bc4a600657b6b3b286bf6a08fa9d9d411db17599b384087d0db8b32"
+    },
+    {
+      "added_tests": "survived",
+      "added_tests_returncode": 0,
+      "call_results": {
+        "passed": 12
+      },
+      "current_existing_integration_tests": "survived",
+      "every_selected_test_executed_target_body": true,
+      "historical_native_outcome": "survived",
+      "id": "provider-redaction-native-42",
+      "import_and_source_hash_verified": true,
+      "mutated_source_sha256": "sha256:b00d29700ac1fd26042129c249f6390d732ebd2765d780d346a0afdbe44029ed",
+      "native_function_ast_sha256": "sha256:5055b8c8039e6a96c71c20a7d92055d911113b6048ab486072bb96612efd81f9",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_42",
+      "plan_replacement_ast_matches_native": true,
+      "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
+      "trial_sha256": "sha256:37a5cc6d0edd8ddcd71505f10142a5ddab2dcbb3a568bbc1604449fe93f4243f",
+      "witness_sha256": "sha256:e7ba0e409cdc631f2210040ee8fbae1ff044c47783e6ece9a30f393d1ca485e1"
+    },
+    {
+      "added_tests": "survived",
+      "added_tests_returncode": 0,
+      "call_results": {
+        "passed": 12
+      },
+      "current_existing_integration_tests": "survived",
+      "every_selected_test_executed_target_body": true,
+      "historical_native_outcome": "survived",
+      "id": "provider-redaction-native-43",
+      "import_and_source_hash_verified": true,
+      "mutated_source_sha256": "sha256:d495149e7e76e5bdb2d8746b545c81440977ab3fd05a36f1ae59ff88f4e95174",
+      "native_function_ast_sha256": "sha256:72b7f39fefd5fd762f7578be288f52cc7219c1038f05b7f3d7d4b11fa8076d62",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_43",
+      "plan_replacement_ast_matches_native": true,
+      "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
+      "trial_sha256": "sha256:18ffe6c64af10324932e25a287c446e568dba5e159321e1ac2a67a65fb3e6409",
+      "witness_sha256": "sha256:1e75516326b9a73220c435fd63257b75926a57fe57425b5c0fa7037e04865c4a"
+    }
+  ],
+  "execution": {
+    "all_recorded_input_bytes_retained_and_hash_verified": true,
+    "canonical_target_unchanged": true,
+    "credential_edge_faults_detected": 2,
+    "diagnostic_marker_faults_detected": 1,
+    "elapsed_seconds": 9.1352,
+    "existing_integration_baseline_test_cases": 3,
+    "existing_integration_tests_replay_counts": {
+      "survived": 11
+    },
+    "finished_at": "2026-12-15T23:31:12.429740+00:00",
+    "new_test_baseline_passed": true,
+    "new_test_cases_per_trial": 12,
+    "new_tests_replay_counts": {
+      "killed": 3,
+      "survived": 8
+    },
+    "no_collection_setup_import_timeout_or_infrastructure_kills": true,
+    "python": "3.14.11 (main, Dec 11 2026, 14:43:08) [Clang 23.1.3 ]",
+    "receipt_sha256": "sha256:b2903ac686f4b71d635cbf85c3eee25ddc2a364171f8d76f9f756de5d8be5f03",
+    "replay_input_count": 97,
+    "runtime_equivalent_annotation_survivors_retained": 8,
+    "started_at": "2026-12-15T23:31:03.293238+00:00"
+  },
+  "focused_tests": {
+    "exit_code": 0,
+    "log_sha256": "sha256:8dc4aed9db3f049f019805c4c50893d266a530982057f31932e1b53e7ef5a017",
+    "passed": 42,
+    "ruff_check_exit_code": 0,
+    "ruff_format_check_exit_code": 0,
+    "test_files": {
+      "tests/integration/test_provider_secret_retention.py": "sha256:b6b8716ad7f04b3c7a40306b3ab0c30f12d40e30d6d6f061524d3361dd766608",
+      "tests/integration/test_response_retention.py": "sha256:fc7931b06fac67770f95457bdbdf4b961f3d2374f072505d2251ddbf719ad9be",
+      "tests/mutation/test_provider_redaction_survivors.py": "sha256:b0c607a27589cb06fa027d3458f1f3878991ceab8ba1afa02271996a51035432"
+    }
+  },
+  "limits": [
+    "This is an explicit source replay of exact generated native functions, not a new full native mutmut execution or score.",
+    "The original 5122 outcomes and 1445 native survivors remain unchanged. Other functions and survivors were not reclassified.",
+    "typing.cast equivalence is restricted to runtime behavior, not static type checking.",
+    "The earlier new-tests-r1 receipt precedes a quote-formatting-only change. Final test identity and results refer to new-tests-r2.",
+    "Full repository harness, independent review and actual hosted receiving remain separate integration requirements.",
+    "No production redactor, scientific scorer, frozen benchmark input, rights decision or real credential was changed or used."
+  ],
+  "native_observation": {
+    "all_redaction_function_survivors_selected": true,
+    "artifact_bytes": 41602233,
+    "artifact_digest_verified": true,
+    "artifact_id": 16904111334,
+    "artifact_sha256": "sha256:f0a10b83f07018a61f439545d8d3e1f649162c36d4f5043e576f4f989817e84d",
+    "ast_projection": "ast.dump(include_attributes=False), with only the function name normalized to _redact_provider_secret; comparison and hashes use the recorded Python AST schema",
+    "ast_python": "3.14.11 (main, Dec 11 2026, 14:43:08) [Clang 23.1.3 ]",
+    "counts_unchanged": {
+      "killed": 3677,
+      "survived": 1445,
+      "tested": 5122
+    },
+    "generated_source_sha256": "sha256:95acd8f351a09674cc0988bebe558c481c2325715e9b52c19859f9100197f106",
+    "head_commit": "git-sha1:ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+    "original_function_ast_matches_current_source": true,
+    "run_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49578264115/job/152662626596"
+  },
+  "observed_on": "2026-12-16",
+  "raw_evidence_archive": {
+    "all_members_verified": true,
+    "bytes": 1443731,
+    "file_name": "pelican-bench-provider-redaction-mutation-20261216.zip",
+    "manifest_entries": 468,
+    "scope": "Retains the original baseline replays, both positive new-test snapshots, actual mutated sources, every call witness, logs, exact inputs, native-function excerpts and verification helpers. The original 41 MB native artifact is bound separately by its provider identity and verified digest.",
+    "sha256": "sha256:e65cf6323ff746ecdabff7e911a6c886ddf9ec679b692d411c46deec3dcfdd94"
+  },
+  "schema_version": "pelicanbench.provider-redaction-survivor-recheck.v1",
+  "source_anchor": "git-sha1:8b26bf77dafff0a82c8a5542e305f331d7f83811",
+  "source_bindings": {
+    "benchmark/mutation/provider-redaction-survivors-v1.json": "sha256:34f19911b0fc94a038d0ac662991a0d482b7ee768ad11019763f2a900a23e4db",
+    "pyproject.toml": "sha256:65341d5ed17f2bd9f3c165463fe22ba1f9c3a4f594ef2205691b90e794ff97c3",
+    "scripts/run_source_mutation_campaign.py": "sha256:a6dd74657d60916d8d19fe0d108127b014b50c4bc3ebd6dbcc09dc87e602e197",
+    "scripts/source_mutation_witness.py": "sha256:956f180614fc3053797594126ce6fcaab49468e925650cb1b217d3790e6a36a3",
+    "src/pelicanbench/adapters.py": "sha256:5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+    "tests/integration/test_provider_secret_retention.py": "sha256:b6b8716ad7f04b3c7a40306b3ab0c30f12d40e30d6d6f061524d3361dd766608",
+    "tests/mutation/test_provider_redaction_survivors.py": "sha256:b0c607a27589cb06fa027d3458f1f3878991ceab8ba1afa02271996a51035432",
+    "uv.lock": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064"
+  },
+  "status": "passed-bounded-source-recheck",
+  "working_tree_changes_included": [
+    "tests/mutation/test_provider_redaction_survivors.py",
+    "benchmark/mutation/provider-redaction-survivors-v1.json"
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-16T00:04:25.197443+00:00",
+  "scope": "Local engineering qualification of a working tree; hosted receiving and complete harness remain separate gates.",
+  "validation_base_revision": "7c0d81a1577d2fb9f3a91711fb344dbe1ac9cc10",
+  "source_unchanged_during_execution": true,
+  "source_sha256": {
+    "src/pelicanbench/__init__.py": "sha256:b89c1ba82fa1e7ee5958c0f1960dfee0f2bfc42f31e78e37b74e2782808529c3",
+    "src/pelicanbench/models.py": "sha256:8f59118fe8c926a18125e8f64e2c435c3c939236c81b3c9345eba136c7996e3a",
+    "src/pelicanbench/fuzz_corpus.py": "sha256:1470a3bdbd1a94dee2e9eea7a64d1b64f22c015f27a72fd27e262bab1d34375b",
+    "src/pelicanbench/fuzzing.py": "sha256:84cc19460b9eaf6a1da2ef42d94207cbe18814779b03790fc775478837e76293",
+    "src/pelicanbench/svg.py": "sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f",
+    "src/pelicanbench/render.py": "sha256:223c3c8b63f3807ed70c256b9befb6c7346f5100a1cf63deb7a6b3b565182b02",
+    "src/pelicanbench/io.py": "sha256:39b1f7c0dad9765ba2b51c0f0253ff98008c3283e1e141c5e2f28a76c4ae6014",
+    "scripts/run_fuzz_corpus.py": "sha256:7e6bf722484a858ad2030d2049c0ba0dca468970e09b31bd2b50153f5d4182a6",
+    "pyproject.toml": "sha256:65341d5ed17f2bd9f3c165463fe22ba1f9c3a4f594ef2205691b90e794ff97c3",
+    "uv.lock": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064",
+    "tests/test_fuzz_corpus.py": "sha256:3af25f00160527f44903955337c7efd8a68faf344ed0092e29b0498ee7c4082c",
+    "docs/fuzz-corpus.md": "sha256:fec3b6271024038842f6963c1f99c28a4554947500710b6edcd7d43a33afb448",
+    "benchmark/fixtures/fuzz-corpus/entity-declaration.svg": "sha256:33198c689f4c529f8fd298ad361d548a71d80c477af98b33c5c836d185297162",
+    "benchmark/fixtures/fuzz-corpus/event-handler.svg": "sha256:b935d432f5498ea744c5e188084cae428c5938045920e3763e246267388a2af2",
+    "benchmark/fixtures/fuzz-corpus/external-image.svg": "sha256:8a8c6ba8a82dde1524864e74b46b7dcd50dc4c96362e43f261efad04d3e72b73",
+    "benchmark/fixtures/fuzz-corpus/gradient-clip.svg": "sha256:aa18c73cbb27c7732fd3e71f8e237d2262281cf5a8eb97ccb4d3af3c721fb10b",
+    "benchmark/fixtures/fuzz-corpus/malformed.svg": "sha256:a2ca66c4c3a54b42a15e84ac872ba7f0098a6fd0ab389285e59efb0979ef4398",
+    "benchmark/fixtures/fuzz-corpus/manifest.json": "sha256:6b7ea4badd235b5d807cce10b90eb6f5efc564a902bf1a271f57ff896ead6a54",
+    "benchmark/fixtures/fuzz-corpus/simple-shapes.svg": "sha256:7a4a3ecebb6ff9660a8de3fcd45338282ad992c9048be2b888ef9ec5c5b4eb5a",
+    "benchmark/fixtures/fuzz-corpus/transforms.svg": "sha256:a0884d2a9c3658c38d9fa4c52aa6650708ab21c5cc9a40c9715cb28afdca6a7d",
+    "benchmark/fixtures/fuzz-corpus/unicode-metadata.svg": "sha256:15a9e9b14500699fbf6798df881745a229c47366963ae5b1057837623d1949c3"
+  },
+  "focused_tests": {
+    "tests": 36,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "new_module_coverage": {
+    "covered_lines": 235,
+    "num_statements": 239,
+    "percent_covered": 97.46031746031746,
+    "percent_covered_display": "97.46",
+    "missing_lines": 4,
+    "excluded_lines": 0,
+    "percent_statements_covered": 98.32635983263599,
+    "percent_statements_covered_display": "98.33",
+    "num_branches": 76,
+    "num_partial_branches": 4,
+    "covered_branches": 72,
+    "missing_branches": 4,
+    "percent_branches_covered": 94.73684210526316,
+    "percent_branches_covered_display": "94.74"
+  },
+  "campaigns": [
+    {
+      "seed": 17,
+      "report_sha256": "sha256:26bfe09ec84a2c1ccd5cdb1338c2a6164c5ae440e060c34017b60a02671f96f5",
+      "evaluated_cases": 138,
+      "outcomes": {
+        "rendered": 43,
+        "rejected": 95
+      }
+    },
+    {
+      "seed": 20260801,
+      "report_sha256": "sha256:d8ebd77757a238b437a582438db3742bc513af18215802a3c02d1d6f16ecd884",
+      "evaluated_cases": 138,
+      "outcomes": {
+        "rendered": 43,
+        "rejected": 95
+      }
+    },
+    {
+      "seed": 20261216,
+      "report_sha256": "sha256:9a723e276300e8447a987a55378e5ac9a6303baa72c743b6fd7081f44ad84656",
+      "evaluated_cases": 138,
+      "outcomes": {
+        "rendered": 43,
+        "rejected": 95
+      }
+    }
+  ],
+  "total_positive_evaluations": 414,
+  "wrong_oracle_control": {
+    "expected_exit": 1,
+    "receipt_sha256": "sha256:5190c86f79485a07ab4e41f3f45bd61117ce7f11779dd792a576a60a047f320b",
+    "retained_unchanged": true,
+    "replay_verified": true
+  },
+  "controlled_exception": {
+    "description": "Deliberately injected source fault in an isolated copy; not a discovered vulnerability",
+    "original_source_sha256": "sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f",
+    "mutated_source_sha256": "sha256:58772ac1a63e0f986015aabba3bd125d5752371d67f8592ab40d38979a854fea",
+    "receipt_sha256": "sha256:107ce3cbde7a1dae399a57aa9d24b4b92aaa4b1e09114605e8e45884aeb00105",
+    "original_bytes": 220,
+    "candidate_bytes": 20,
+    "reduction": {
+      "evaluations": 65,
+      "final_reproduced": true,
+      "reduced": true,
+      "status": "complete"
+    },
+    "replay_verified": true
+  },
+  "executions": [
+    {
+      "label": "focused-tests",
+      "started_utc": "2026-12-16T00:04:05.826178+00:00",
+      "finished_utc": "2026-12-16T00:04:13.551509+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "focused-tests.log",
+      "log_sha256": "sha256:0117ade5efd4b66d011be222a57b09b4337df0562cfd204d905ba2e1cef3b3a1"
+    },
+    {
+      "label": "campaign-17",
+      "started_utc": "2026-12-16T00:04:13.551978+00:00",
+      "finished_utc": "2026-12-16T00:04:16.585069+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "campaign-17.log",
+      "log_sha256": "sha256:a1cfb0690be4713d481d37969bd7f59ce4a1a39de4afb152d0686f08decc27db"
+    },
+    {
+      "label": "campaign-20260801",
+      "started_utc": "2026-12-16T00:04:16.588715+00:00",
+      "finished_utc": "2026-12-16T00:04:19.765502+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "campaign-20260801.log",
+      "log_sha256": "sha256:8fe3105fec0a7c7861251c1564a1448f559ed95ec34c347302fc43cee3c186d5"
+    },
+    {
+      "label": "campaign-20261216",
+      "started_utc": "2026-12-16T00:04:19.766641+00:00",
+      "finished_utc": "2026-12-16T00:04:22.175881+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "campaign-20261216.log",
+      "log_sha256": "sha256:ef2bfe48144e76331d233ae454ee1412433fcf0a5293344253a6548feb4c6aa2"
+    },
+    {
+      "label": "native-wrong-oracle",
+      "started_utc": "2026-12-16T00:04:22.177754+00:00",
+      "finished_utc": "2026-12-16T00:04:22.868689+00:00",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "log": "native-wrong-oracle.log",
+      "log_sha256": "sha256:301d7b6baf1308aa9afe9b196d3883dee74e1c7579bcb218f6c4fc2090693af1"
+    },
+    {
+      "label": "native-wrong-oracle-replay",
+      "started_utc": "2026-12-16T00:04:22.869077+00:00",
+      "finished_utc": "2026-12-16T00:04:23.602215+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "native-wrong-oracle-replay.log",
+      "log_sha256": "sha256:64308a76958a3d6abe051c646e1c24c7104394a7f154466c5dedfa8af43f6309"
+    },
+    {
+      "label": "native-exception-reduction",
+      "started_utc": "2026-12-16T00:04:23.676808+00:00",
+      "finished_utc": "2026-12-16T00:04:24.601415+00:00",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "log": "native-exception-reduction.log",
+      "log_sha256": "sha256:2056f65e9b5a847485081c53eb88be9f78c07d69f713efe9bc7cf3e76f2d010b"
+    },
+    {
+      "label": "native-exception-replay",
+      "started_utc": "2026-12-16T00:04:24.602053+00:00",
+      "finished_utc": "2026-12-16T00:04:25.189763+00:00",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log": "native-exception-replay.log",
+      "log_sha256": "sha256:c5398419f834adea1ef94fc7a738a4602638ae4c1573425a5710bf074975a278"
+    }
+  ],
+  "raw_evidence": {
+    "directory_name": "fuzz-corpus-models-final-20261216",
+    "summary_sha256": "sha256:492956f14022199365ed5204c34ac967c2c8bd96789d0007160d8293b40b4d6b",
+    "contents": [
+      "command and native execution logs",
+      "JUnit XML and coverage JSON",
+      "three exact corpus campaign reports",
+      "wrong-oracle corpus and retained failure/replay",
+      "isolated deliberately faulted source and complete retained reduction/replay"
+    ]
+  },
+  "review_repairs": [
+    "Keep exact corpus mismatch bytes unchanged; exception-only delta reduction",
+    "Bind package initialization and verify loaded module locations",
+    "Reject forged reduced bytes for a corpus oracle",
+    "Hash the bounded validated receipt snapshot without an unbounded second read",
+    "Bind models.py imported by package initialization and verify its loaded module path; detect actual file drift in an isolated checkout"
+  ],
+  "models_binding_regression": {
+    "canonical_models_source_unchanged": true,
+    "before_fix_log_sha256": "sha256:d8f5558b937d342498be18dd6e2df13816a54475f42b9afcca4f14bb2b79ccc3",
+    "before_fix_result": "actual changed models.py bytes were incorrectly reported unchanged; regression assertion failed",
+    "after_fix_log_sha256": "sha256:12d3022be10a15a7ac780e575c98ea15c2d08f709b7f91c6af0b1fdf98489e14",
+    "after_fix_result": "same actual-file regression passes; baseline succeeds and drift causes source_unchanged=false/passed=false",
+    "initial_infrastructure_timeout": {
+      "log_sha256": "sha256:7f18693b6869e057af22f9cc76c37ff29a6f0296f2efc043af3e8fbe62ee6131",
+      "classification": "timeout before baseline output; not counted as a defect reproduction"
+    }
+  },
+  "prior_source_evidence": {
+    "receipt_sha256": "sha256:ddab9b0fddb7e4a9aa7e9868a6b6c8c097fdd9794c8b42b968659dd36da34322",
+    "preserved_receipt": "fuzz-corpus-models-final-20261216/prior-source-receipt.json",
+    "raw_directory": "fuzz-corpus-final-20261216",
+    "scope": "Earlier source with 35 focused tests and omitted models.py provenance; preserved as that earlier observation, not relabeled as this repaired source."
+  },
+  "limits": [
+    "Not native edge-instrumented or an evolving corpus",
+    "External whole-process deadline, not per-call isolation",
+    "Runtime version binding is not a hermetic native-library digest",
+    "Original source is retained for exact corpus oracle mismatches"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "origin": "synthetic",
+  "license": "Apache-2.0",
+  "cases": [
+    {
+      "id": "simple-shapes",
+      "sha256": "sha256:7a4a3ecebb6ff9660a8de3fcd45338282ad992c9048be2b888ef9ec5c5b4eb5a",
+      "expected": "rendered"
+    },
+    {
+      "id": "transforms",
+      "sha256": "sha256:a0884d2a9c3658c38d9fa4c52aa6650708ab21c5cc9a40c9715cb28afdca6a7d",
+      "expected": "rendered"
+    },
+    {
+      "id": "gradient-clip",
+      "sha256": "sha256:aa18c73cbb27c7732fd3e71f8e237d2262281cf5a8eb97ccb4d3af3c721fb10b",
+      "expected": "rendered"
+    },
+    {
+      "id": "unicode-metadata",
+      "sha256": "sha256:15a9e9b14500699fbf6798df881745a229c47366963ae5b1057837623d1949c3",
+      "expected": "rendered"
+    },
+    {
+      "id": "event-handler",
+      "sha256": "sha256:b935d432f5498ea744c5e188084cae428c5938045920e3763e246267388a2af2",
+      "expected": "rejected"
+    },
+    {
+      "id": "external-image",
+      "sha256": "sha256:8a8c6ba8a82dde1524864e74b46b7dcd50dc4c96362e43f261efad04d3e72b73",
+      "expected": "rejected"
+    },
+    {
+      "id": "entity-declaration",
+      "sha256": "sha256:33198c689f4c529f8fd298ad361d548a71d80c477af98b33c5c836d185297162",
+      "expected": "rejected"
+    },
+    {
+      "id": "malformed",
+      "sha256": "sha256:a2ca66c4c3a54b42a15e84ac872ba7f0098a6fd0ab389285e59efb0979ef4398",
+      "expected": "rejected"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "cases": [
+    {
+      "after": "json.dumps(secret)[2:-1]",
+      "before": "json.dumps(secret)[1:-1]",
+      "expectation": "killed",
+      "group": "native-survivor-recheck",
+      "id": "provider-redaction-native-13",
+      "native_function_ast_sha256": "sha256:8ba0d76bd2bf88691e5d0b4e9d3bc73d874e808e863588b6e669b9d8217640f4",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_13",
+      "rationale": "The complete escaped credential must be masked: deleting its leading match character leaves a credential character and corrupts partial lookalikes.",
+      "source": "src/pelicanbench/adapters.py",
+      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "target": "_redact_provider_secret",
+      "tests": [
+        "tests/mutation/test_provider_redaction_survivors.py"
+      ]
+    },
+    {
+      "after": "json.dumps(secret)[1:-2]",
+      "before": "json.dumps(secret)[1:-1]",
+      "expectation": "killed",
+      "group": "native-survivor-recheck",
+      "id": "provider-redaction-native-15",
+      "native_function_ast_sha256": "sha256:348baf8d36f92f535cf76d6d1942713167ff352a62b5276f9c49f589dd87dd94",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_15",
+      "rationale": "The complete escaped credential must be masked: deleting its trailing match character leaves a credential character and corrupts partial lookalikes.",
+      "source": "src/pelicanbench/adapters.py",
+      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "target": "_redact_provider_secret",
+      "tests": [
+        "tests/mutation/test_provider_redaction_survivors.py"
+      ]
+    },
+    {
+      "after": ".replace(json.dumps(secret)[1:-1], \"XX[REDACTED]XX\")",
+      "before": ".replace(json.dumps(secret)[1:-1], \"[REDACTED]\")",
+      "expectation": "killed",
+      "group": "native-survivor-recheck",
+      "id": "provider-redaction-native-16",
+      "native_function_ast_sha256": "sha256:e8a9531ef2afdc3fd63edcbbcc2f013605a20afc013e3e42fe09b348246d1b0c",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_16",
+      "rationale": "The declared replacement marker must remain exact. This is a diagnostic-format fault, not a credential disclosure.",
+      "source": "src/pelicanbench/adapters.py",
+      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "target": "_redact_provider_secret",
+      "tests": [
+        "tests/mutation/test_provider_redaction_survivors.py"
+      ]
+    },
+    {
+      "after": "cast(None, value)",
+      "before": "cast(\"list[Any]\", value)",
+      "expectation": "survived",
+      "group": "native-survivor-recheck",
+      "id": "provider-redaction-native-22",
+      "native_function_ast_sha256": "sha256:25e7b0a4e09a2b5bc502d56ed95ea5b6289584b8d0694fc920875aadd866e5d9",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_22",
+      "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
+      "source": "src/pelicanbench/adapters.py",
+      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "target": "_redact_provider_secret",
+      "tests": [
+        "tests/mutation/test_provider_redaction_survivors.py"
+      ]
+    },
+    {
+      "after": "cast(\"XXlist[Any]XX\", value)",
+      "before": "cast(\"list[Any]\", value)",
+      "expectation": "survived",
+      "group": "native-survivor-recheck",
+      "id": "provider-redaction-native-26",
+      "native_function_ast_sha256": "sha256:e2c2c549d01e722624cd245e7c298bcfbb4145b23489372b06e659a69ab4f406",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_26",
+      "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
+      "source": "src/pelicanbench/adapters.py",
+      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "target": "_redact_provider_secret",
+      "tests": [
+        "tests/mutation/test_provider_redaction_survivors.py"
+      ]
+    },
+    {
+      "after": "cast(\"list[any]\", value)",
+      "before": "cast(\"list[Any]\", value)",
+      "expectation": "survived",
+      "group": "native-survivor-recheck",
+      "id": "provider-redaction-native-27",
+      "native_function_ast_sha256": "sha256:3f299bd63e30076068ccf1c2664f419f1aa8ab66119b0b63405e1fb5c8a51c63",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_27",
+      "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
+      "source": "src/pelicanbench/adapters.py",
+      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "target": "_redact_provider_secret",
+      "tests": [
+        "tests/mutation/test_provider_redaction_survivors.py"
+      ]
+    },
+    {
+      "after": "cast(\"LIST[ANY]\", value)",
+      "before": "cast(\"list[Any]\", value)",
+      "expectation": "survived",
+      "group": "native-survivor-recheck",
+      "id": "provider-redaction-native-28",
+      "native_function_ast_sha256": "sha256:42f213997067e9b8d791bf6a8c497c087d7a79fb2ee9879be1b9633ae6848cd8",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_28",
+      "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
+      "source": "src/pelicanbench/adapters.py",
+      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "target": "_redact_provider_secret",
+      "tests": [
+        "tests/mutation/test_provider_redaction_survivors.py"
+      ]
+    },
+    {
+      "after": "cast(None, value)",
+      "before": "cast(\"dict[str, Any]\", value)",
+      "expectation": "survived",
+      "group": "native-survivor-recheck",
+      "id": "provider-redaction-native-37",
+      "native_function_ast_sha256": "sha256:804adf64b7de41338eea2b40ca67891705efd2dca110aab127fbf4d0035c530f",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_37",
+      "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
+      "source": "src/pelicanbench/adapters.py",
+      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "target": "_redact_provider_secret",
+      "tests": [
+        "tests/mutation/test_provider_redaction_survivors.py"
+      ]
+    },
+    {
+      "after": "cast(\"XXdict[str, Any]XX\", value)",
+      "before": "cast(\"dict[str, Any]\", value)",
+      "expectation": "survived",
+      "group": "native-survivor-recheck",
+      "id": "provider-redaction-native-41",
+      "native_function_ast_sha256": "sha256:18cf122249c589052e007a18e74ccfb8cc7619b1cf12dab5bdf938edcff6b7b1",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_41",
+      "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
+      "source": "src/pelicanbench/adapters.py",
+      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "target": "_redact_provider_secret",
+      "tests": [
+        "tests/mutation/test_provider_redaction_survivors.py"
+      ]
+    },
+    {
+      "after": "cast(\"dict[str, any]\", value)",
+      "before": "cast(\"dict[str, Any]\", value)",
+      "expectation": "survived",
+      "group": "native-survivor-recheck",
+      "id": "provider-redaction-native-42",
+      "native_function_ast_sha256": "sha256:5055b8c8039e6a96c71c20a7d92055d911113b6048ab486072bb96612efd81f9",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_42",
+      "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
+      "source": "src/pelicanbench/adapters.py",
+      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "target": "_redact_provider_secret",
+      "tests": [
+        "tests/mutation/test_provider_redaction_survivors.py"
+      ]
+    },
+    {
+      "after": "cast(\"DICT[STR, ANY]\", value)",
+      "before": "cast(\"dict[str, Any]\", value)",
+      "expectation": "survived",
+      "group": "native-survivor-recheck",
+      "id": "provider-redaction-native-43",
+      "native_function_ast_sha256": "sha256:72b7f39fefd5fd762f7578be288f52cc7219c1038f05b7f3d7d4b11fa8076d62",
+      "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_43",
+      "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
+      "source": "src/pelicanbench/adapters.py",
+      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "target": "_redact_provider_secret",
+      "tests": [
+        "tests/mutation/test_provider_redaction_survivors.py"
+      ]
+    }
+  ],
+  "description": "All eleven redaction-function survivors in the retained ef77 native campaign; two partial-redaction faults, one diagnostic marker fault, and eight explicitly retained runtime-equivalent annotation mutations.",
+  "exclusions": [
+    {
+      "reason": "The historical 5122 outcomes and 1445 survivor identities remain unchanged. This bounded source replay does not compute a new full native score.",
+      "scope": "native campaign totals"
+    },
+    {
+      "reason": "Only the eleven observed survivors of this redaction function are selected. No other survivor is reclassified or omitted from the retained native inventory.",
+      "scope": "other survivors or mutation families"
+    },
+    {
+      "reason": "They remain survived. Runtime equivalence follows from typing.cast returning its second argument unchanged; this does not assert equivalent static type checking.",
+      "scope": "annotation mutants 22, 26, 27, 28, 37, 41, 42, 43"
+    },
+    {
+      "reason": "An exact-marker contract failure is counted separately from the two credential-edge leakage mutations; it is not presented as an additional privacy vulnerability.",
+      "scope": "diagnostic marker mutant 16"
+    },
+    {
+      "reason": "Tests use synthetic credential strings and local Python objects. No private key, provider request or sealed benchmark input is used.",
+      "scope": "credentials and network"
+    }
+  ],
+  "inventory_sources": [
+    "src/pelicanbench/adapters.py"
+  ],
+  "name": "T17 provider credential redaction survivor rechecks v1",
+  "native_artifact": {
+    "generated_source": "mutmut-workspace/mutants/src/pelicanbench/adapters.py",
+    "generated_source_sha256": "sha256:95acd8f351a09674cc0988bebe558c481c2325715e9b52c19859f9100197f106",
+    "id": 16904111334,
+    "sha256": "sha256:f0a10b83f07018a61f439545d8d3e1f649162c36d4f5043e576f4f989817e84d"
+  },
+  "native_counts": {
+    "killed": 3677,
+    "survived": 1445,
+    "tested": 5122
+  },
+  "native_evidence": "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-receipt.json",
+  "schema_version": "1.0.0"
+}

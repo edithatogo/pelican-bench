@@ -3,6 +3,7 @@ name: Tagged contract recovery
 on:
   pull_request:
     paths:
+      - 'tooling/uv-bootstrap-requirements.txt'
       - '.github/workflows/tagged-contract-recovery.yml'
       - 'scripts/rehearse_contract_recovery.py'
       - 'scripts/compare_contract_recovery.py'
@@ -14,6 +15,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'tooling/uv-bootstrap-requirements.txt'
       - '.github/workflows/tagged-contract-recovery.yml'
       - 'scripts/rehearse_contract_recovery.py'
       - 'scripts/compare_contract_recovery.py'
@@ -55,7 +57,7 @@ jobs:
           UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-recovery-env
         run: |
           set -euo pipefail
-          python -m pip install uv==0.11.8
+          python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt
           uv sync --locked --no-dev --python "$(command -v python)"
           echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
       - name: Recover the exact historical source contracts

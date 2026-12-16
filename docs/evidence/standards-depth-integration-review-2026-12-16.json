@@ -1,0 +1,292 @@
+{
+  "schema_version": "pelicanbench.root-integration-review-refresh.v1",
+  "review_date": "2026-12-16",
+  "reviewer": "/root/fuzz_depth",
+  "scope": "Mechanical refresh of root-authored integration review: D059 renamed to D060 in five files, one unpromoted learning-ledger observation, and reconciliation of independently verified fuzz source-binding repair.",
+  "verdict": "approved-within-reviewed-integration-scope",
+  "prior_review": {
+    "path": "standards-integration-review-20261216.json",
+    "sha256": "sha256:ca048e3b32b95b7b51faec4f3ab9a886b71b5f6bf151dccc2e89c463550246dc",
+    "preserved_unmodified": true
+  },
+  "method": "Read-only byte/hash reconciliation and review of preserved harness and independent-review receipts. No new source edits, test runs, native campaigns, or self-approval of reviewer-authored fuzz code.",
+  "reviewed_sha256": {
+    "docs/decision-log.md": "sha256:362826611876806f6535a262b4a34dce288dc13822fafae02960cfb4e72468ed",
+    "docs/repository-standards.md": "sha256:3281797a63933e247edda7d280b8c97cf7ab0031cd146bc82287cadf7f729a4a",
+    "docs/quality-engineering.md": "sha256:78480aeed1365af4af7f8d5e80dcd7dae562fa6504ade3e017660e292f7c67eb",
+    "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md": "sha256:b62038d05a98a6903dc798d3811726bcb4967c0f2288ba6886cefbac493cfaf3",
+    "conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md": "sha256:8301065776989e7c0d5a7711b08a02c7044fe5cf49deda811f6e4b7586f3bd34",
+    "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md": "sha256:d8e3eaf76c32b4de1ebbf7b7b63a4e0400237b904217fb0c1135ef8d15b08d10",
+    ".github/workflows/assurance-depth.yml": "sha256:ddf62dcf9c6359c667fb869eb24c9b817b594446ee8f626450c7b4854c2b531c",
+    ".github/workflows/mutation.yml": "sha256:c3a75851ba57bcb1420e6c710751486b1a1f2c789975547f9802d4f323b51ff4"
+  },
+  "mechanical_changes": [
+    {
+      "path": "docs/decision-log.md",
+      "prior_sha256": "sha256:07b6f4883260ea57358822c7222337b87090a0f9792ba16ffd14975868dc3a54",
+      "current_sha256": "sha256:362826611876806f6535a262b4a34dce288dc13822fafae02960cfb4e72468ed",
+      "change": "exact single D059-to-D060 substitution",
+      "reverse_substitution_matches_prior_sha256": true,
+      "decision_occurrences": 1
+    },
+    {
+      "path": "docs/repository-standards.md",
+      "prior_sha256": "sha256:327545fd77ac444b7a7048a2779a561c38c8b32b545c128ed11e85e10771fb3d",
+      "current_sha256": "sha256:3281797a63933e247edda7d280b8c97cf7ab0031cd146bc82287cadf7f729a4a",
+      "change": "exact single D059-to-D060 substitution",
+      "reverse_substitution_matches_prior_sha256": true,
+      "decision_occurrences": 1
+    },
+    {
+      "path": "docs/quality-engineering.md",
+      "prior_sha256": "sha256:78480aeed1365af4af7f8d5e80dcd7dae562fa6504ade3e017660e292f7c67eb",
+      "current_sha256": "sha256:78480aeed1365af4af7f8d5e80dcd7dae562fa6504ade3e017660e292f7c67eb",
+      "change": "unchanged",
+      "reverse_substitution_matches_prior_sha256": true,
+      "decision_occurrences": 0
+    },
+    {
+      "path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md",
+      "prior_sha256": "sha256:d1315c7bd4740e360e29ceba4dd2bdc037973ee629fc1832d63e62fdeeb2d193",
+      "current_sha256": "sha256:b62038d05a98a6903dc798d3811726bcb4967c0f2288ba6886cefbac493cfaf3",
+      "change": "exact single D059-to-D060 substitution",
+      "reverse_substitution_matches_prior_sha256": true,
+      "decision_occurrences": 1
+    },
+    {
+      "path": "conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md",
+      "prior_sha256": "sha256:bec4ffd382947abf2a0756413b20fe319fdeea5a7aabccd0e5fdd7c58b0c7d3c",
+      "current_sha256": "sha256:8301065776989e7c0d5a7711b08a02c7044fe5cf49deda811f6e4b7586f3bd34",
+      "change": "exact single D059-to-D060 substitution",
+      "reverse_substitution_matches_prior_sha256": true,
+      "decision_occurrences": 1
+    },
+    {
+      "path": "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+      "prior_sha256": "sha256:528a7248862a67c01575e834d6bbeb9c06dcf56baa77c4c6f3148f948e4d5245",
+      "current_sha256": "sha256:d8e3eaf76c32b4de1ebbf7b7b63a4e0400237b904217fb0c1135ef8d15b08d10",
+      "change": "exact single D059-to-D060 substitution",
+      "reverse_substitution_matches_prior_sha256": true,
+      "decision_occurrences": 1
+    },
+    {
+      "path": ".github/workflows/assurance-depth.yml",
+      "prior_sha256": "sha256:ddf62dcf9c6359c667fb869eb24c9b817b594446ee8f626450c7b4854c2b531c",
+      "current_sha256": "sha256:ddf62dcf9c6359c667fb869eb24c9b817b594446ee8f626450c7b4854c2b531c",
+      "change": "unchanged",
+      "reverse_substitution_matches_prior_sha256": true,
+      "decision_occurrences": 0
+    },
+    {
+      "path": ".github/workflows/mutation.yml",
+      "prior_sha256": "sha256:c3a75851ba57bcb1420e6c710751486b1a1f2c789975547f9802d4f323b51ff4",
+      "current_sha256": "sha256:c3a75851ba57bcb1420e6c710751486b1a1f2c789975547f9802d4f323b51ff4",
+      "change": "unchanged",
+      "reverse_substitution_matches_prior_sha256": true,
+      "decision_occurrences": 0
+    }
+  ],
+  "supporting_sha256": {
+    "benchmark/protocol/v1-study-lock.json": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+    "tests/contract/test_bootstrap_integrity.py": "sha256:d691a2029930f8c80fa9757096c0fcde80baad923e7a885c8e785406baaf754a",
+    "docs/provider-redaction-mutation.md": "sha256:45859c119e6a3dadcf09d6d0a5efb06c8f103b2ce05e4b045853fba8215222a4",
+    "docs/evidence/provider-redaction-independent-review-2026-12-16.json": "sha256:4ad13bbc127007f50c996138ea3757da07f7a9ee85459df67ea37853d153608f",
+    "docs/evidence/provider-redaction-mutation-2026-12-16.json": "sha256:f539e8e4c30063edde50d7d63bf5337a7ab40d8c38cf4f2723f1f339877922c0",
+    "benchmark/mutation/provider-redaction-survivors-v1.json": "sha256:34f19911b0fc94a038d0ac662991a0d482b7ee768ad11019763f2a900a23e4db",
+    "scripts/run_source_mutation_campaign.py": "sha256:a6dd74657d60916d8d19fe0d108127b014b50c4bc3ebd6dbcc09dc87e602e197",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/retention.json": "sha256:2b18cbfc8e3d78b868ba972564e164691e55fd25b7bb411a7d137912f78d9e68",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-receipt.json": "sha256:06565e579ba75dc163aff5566765f7ce34f4288e8918652802fbd0d86b1a3212",
+    "pyproject.toml": "sha256:65341d5ed17f2bd9f3c165463fe22ba1f9c3a4f594ef2205691b90e794ff97c3",
+    "uv.lock": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064",
+    "tooling/README.md": "sha256:dcc30d3c031f5a2c6e3ec8b36944625380019e26a5a2e0cb6df49a2c3fce8431",
+    "tooling/uv-bootstrap-requirements.txt": "sha256:937bf41635bd1d8d5620f1b38c9b4c8603ba61c400200f4fd2d71c87c9b30880"
+  },
+  "prior_supporting_bindings_unchanged": true,
+  "staged_matches_reviewed_worktree": {
+    "docs/decision-log.md": true,
+    "docs/repository-standards.md": true,
+    "docs/quality-engineering.md": true,
+    "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md": true,
+    "conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md": true,
+    "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md": true,
+    ".github/workflows/assurance-depth.yml": true,
+    ".github/workflows/mutation.yml": true
+  },
+  "learning_ledger": {
+    "path": "conductor/learning-ledger.jsonl",
+    "sha256": "sha256:21b5ca74a044ef2e5a4928c7e5611e1db8aed36a6fc9204fd7c856a47cf9eb55",
+    "head_sha256": "sha256:1102ecc3141d1d82b051c0233153ab4a2a0b857aa4ec5664b881328fedf3626e",
+    "appended_line_sha256": "sha256:dcd85df221966b53ca7faadfc2f6b35fd97f6490928d599a9666b464a83090fe",
+    "only_one_appended_line": true,
+    "promoted": false,
+    "result": "The observation preserves before-fix control failures, scoped repairs, synthetic-data boundary, separate receiving, and the unsuccessful first integrated harness. It does not promote the proposed heuristic or claim completed full qualification.",
+    "entry": {
+      "kind": "process-observation",
+      "timestamp": "2026-12-16T00:04:59.141777+00:00",
+      "observation": "Independent controls showed that an adapter smoke could pass after an add operation stored nothing, and that a fuzz campaign could report unchanged source while an imported models.py file changed. An earlier reducer also needed to keep fixture-specific oracles attached to exact inputs.",
+      "evidence": "docs/evidence/bootstrap-independent-review-2026-12-16.json; docs/evidence/fuzz-corpus-2026-12-16.json; docs/evidence/provider-redaction-independent-review-2026-12-16.json; docs/decision-log.md#d060--verify-bootstrap-bytes-and-retain-replayable-assurance-failures",
+      "attempted_strategy": "Use isolated source mutations and actual file drift, assert exact changed canvas state and hash, bind the complete first-party import closure, and keep fixture-oracle failures byte-identical while reducing unexpected exceptions separately.",
+      "result": "The repaired adapter smoke rejects the no-op add. The isolated two-line source-binding repair detects actual models.py drift. Twelve exact redaction assertions kill three of eleven archived native survivors; eight runtime-irrelevant cast mutations remain explicit survivors. Final canonical review and hosted qualification are recorded separately; the first integrated local harness failed its unchanged 600-second unit watchdog during an executor slowdown.",
+      "proposed_heuristic": "Require a concrete failing control for each integrity claim, preserve its before-fix evidence, and verify the semantic state or complete executed source boundary that the claim concerns.",
+      "confidence": "high for reproduced controls; integrated receiving remains separate",
+      "scope": "Engineering provenance and assertion sensitivity. No scientific scoring, frozen study input, phase promotion or release change.",
+      "contamination_risk": "Original synthetic SVGs and credential fixtures only; no sealed tasks, participant data or normative tuning.",
+      "promoted": false
+    }
+  },
+  "critical_findings": [],
+  "required_findings_in_reviewed_scope": [],
+  "retained_integration_findings": [
+    {
+      "id": "bootstrap-scope",
+      "result": "pass",
+      "hash_enforced_uv_calls": 22,
+      "workflows": 16,
+      "frozen_exceptions": {
+        "local-cpu-canary.yml": {
+          "expected": "sha256:1c184fdfd91ff08429b9d011c605f8bc9e7a7e8e5fa0e8d0ff2234d92850e266",
+          "actual": "sha256:1c184fdfd91ff08429b9d011c605f8bc9e7a7e8e5fa0e8d0ff2234d92850e266"
+        },
+        "model-qualification.yml": {
+          "expected": "sha256:949b689fe9cc3136850964f074990f82a60a6d11e994141c437b24f305888b89",
+          "actual": "sha256:949b689fe9cc3136850964f074990f82a60a6d11e994141c437b24f305888b89"
+        }
+      },
+      "scope_note": "These are uv bootstrap calls; no assertion that every dependency installer is hash-enforced."
+    },
+    {
+      "id": "frozen-protocol",
+      "result": "pass",
+      "bindings_checked": 61,
+      "mismatches": []
+    },
+    {
+      "id": "truthful-mutation-counts",
+      "result": "pass",
+      "historical_native": {
+        "head": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+        "total": 5122,
+        "killed": 3677,
+        "survived": 1445,
+        "percentage": 71.78836392034361
+      },
+      "separate_method_lane": {
+        "hypotheses": 54,
+        "killed": 51,
+        "equivalent_survivors": 3
+      },
+      "redaction_recheck": {
+        "cases": 11,
+        "killed": 3,
+        "runtime_annotation_survivors": 8
+      },
+      "current_full_score_claimed": false,
+      "provider_review_bindings_checked": 7,
+      "provider_review_mismatches": []
+    },
+    {
+      "id": "fuzz-workflow-failure-semantics",
+      "result": "pass",
+      "command": "timeout --kill-after=5s 180s python scripts/run_fuzz_corpus.py --corpus benchmark/fixtures/fuzz-corpus/manifest.json --output artifacts/assurance-depth/corpus --cases 130 --seed 20261216 --max-minimization-evaluations 64",
+      "propagates_failures": true,
+      "shell": "bash with set -euo pipefail",
+      "artifact_upload": "always(), assurance-depth/, 30-day retention",
+      "whole_job_timeout_minutes": 20,
+      "per_case_isolation_claimed": false
+    },
+    {
+      "id": "mutation-artifact-compatibility",
+      "result": "pass",
+      "existing_source_artifact": {
+        "name": "source-mutation-results",
+        "path": "artifacts/source-mutation/"
+      },
+      "additional_artifact": {
+        "name": "provider-redaction-mutation-results",
+        "path": "artifacts/provider-redaction-mutation/"
+      },
+      "existing_native_artifact": {
+        "name": "mutmut-results",
+        "paths": [
+          "artifacts/mutmut-results.txt",
+          "artifacts/mutmut-workspace/mutants/"
+        ]
+      },
+      "existing_artifact_contracts_preserved": true
+    },
+    {
+      "id": "full-native-qualification",
+      "result": "pass",
+      "scheduled_and_manual_retained": true,
+      "full_pr_base_to_head_diff_retained": true,
+      "workflow_self_change_still_triggers": true,
+      "new_plan_and_test_trigger_included": true,
+      "all_native_targets_retained": true,
+      "no_error_to_pass_conversion_added": true
+    },
+    {
+      "id": "phase-and-release-claims",
+      "result": "pass",
+      "final_source_harness_and_hosted_receiving_left_pending": true,
+      "scientific_and_phase_promotion_claimed": false,
+      "release_and_fair_acceptance_claimed": false
+    }
+  ],
+  "nonblocking_followups": [
+    {
+      "id": "preexisting-shacl-downloads",
+      "path": ".github/workflows/ci.yml",
+      "observation": "The separate existing uv pip install pyshacl==0.40.1 rdflib==7.6.0 remains version-only. The reviewed docs correctly scope this implementation to uv bootstrapping; this is a future supply-chain control rather than a new exception to its allowlist."
+    }
+  ],
+  "separate_dependency_hold": {
+    "status": "resolved-by-independent-review",
+    "original_finding": "models.py omitted from fuzz source and loaded-module path bindings",
+    "reviewer": "/root/bootstrap_integrity",
+    "receipt_path": "docs/evidence/fuzz-corpus-independent-review-2026-12-16.json",
+    "receipt_sha256": "sha256:39f9cc11583693b199f678fd76de9d0ad2614b2dc7281e963d4a8a30127f51b2",
+    "reviewed_bindings": 23,
+    "mismatches": [],
+    "finding_id": "FZ-01",
+    "result": "Independent original actual-file drift witness now fails the campaign and marks source changed; mismatched models.__file__ fails; all seven observed first-party loaded modules are bound.",
+    "canonical_focused_tests": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 36,
+      "pytest_duration_seconds": 5.07,
+      "receipt": "focused-repaired.json",
+      "skipped": 0,
+      "source_state": "final repaired canonical source",
+      "tests": 36
+    },
+    "not_self_approved": true
+  },
+  "preserved_local_harness_result": {
+    "receipt_path": "/workspace/scratch/d339addda7e3/standards-depth-20261216/full-harness-r1/receipt.json",
+    "receipt_sha256": "sha256:70f7df85dba254afa3415c564c5c2f875fd4774295b621d107b98c76136fb72f",
+    "taxonomy_path": "/workspace/scratch/d339addda7e3/standards-depth-20261216/full-harness-r1/test-taxonomy.json",
+    "taxonomy_sha256": "sha256:efb103dc38986c5e9033d4d87f8bd10bae052f0288ab36ee7c85cb78380794da",
+    "harness_ok": false,
+    "returncode": 1,
+    "source_unchanged": true,
+    "initial_pytest": "2557 passed, 8 skipped, 58 subtests passed in 196.61s (0:03:16)",
+    "taxonomy_passed": 10,
+    "taxonomy_total": 11,
+    "unit_category": {
+      "passed": false,
+      "returncode": 124,
+      "watchdog_seconds": 600,
+      "observed_duration_seconds": 600.066
+    },
+    "final_repaired_source_qualified_by_r1": false,
+    "superseded_receipt_sha256": "sha256:1610340436c0cd20326d72d61c6b77173f6825ff8fd3230c8865b4fc64438b20",
+    "interpretation": "The first integrated local harness failed. Its observed unit-category timeout remains failure evidence, despite the initial test pass and ten passing taxonomy categories. The superseding source-binding repair requires separate final qualification. Executor slowdown is recorded context, not a timeout converted into pass."
+  },
+  "limitations": [
+    "This integration refresh does not independently approve reviewer-authored fuzz source; that approval is explicitly attributed to bootstrap_integrity and its matching receipt.",
+    "The complete harness on final repaired source, protected hosted CI, native full mutation qualification, container execution, and actual receiving remain separate observations.",
+    "Historical native mutation totals are retained as historical; this review establishes no new full mutation score.",
+    "No scientific, phase, release, FAIR acceptance, native edge fuzzing, OSS-Fuzz, per-case isolation, or hermetic native-library claim is added.",
+    "Further source or integration changes require a scope-aware review refresh."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "pelicanbench.base-reconciliation-independent-review.v1",
+  "review_date": "2026-12-16",
+  "reviewer": "/root/fuzz_depth",
+  "decision": "approved-within-mechanical-reception-scope",
+  "scope": "Mechanical reception of merged PR255 into the previously reviewed candidate; no upstream implementation review, repository edits, test execution, or new full qualification claim.",
+  "old_base": "7c0d81a1577d2fb9f3a91711fb344dbe1ac9cc10",
+  "new_base": "e91ad36bdd826c39e24335df245077fc0a9dbded",
+  "root_reconciliation_receipt": {
+    "path": "/workspace/scratch/d339addda7e3/standards-depth-20261216/base-reconciliation/receipt.json",
+    "sha256": "sha256:59a0e8bde2bf6b053c4423cc931b094f878aa10f413c629115857f77a94731bc"
+  },
+  "prior_integration_review": {
+    "path": "/workspace/scratch/d339addda7e3/standards-integration-review-refreshed-20261216.json",
+    "sha256": "sha256:6d7a9b9838f3b2f29a1d5d15281edb46fe21bd77a0e4b8b1829b674e2c3485bc"
+  },
+  "verification": {
+    "preserved_before_copies_checked": 57,
+    "preserved_before_hash_mismatches": [],
+    "current_after_files_checked": 57,
+    "root_after_hash_mismatches": [],
+    "unchanged_owned_files": 55,
+    "only_changed_owned_paths": [
+      "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+      "docs/decision-log.md"
+    ],
+    "owned_snapshot_map_sha256": "sha256:a4624e845102e83d6a0d4a9e17671561517567bf79b3a90705fb7352f514a85c",
+    "append_only_merges": [
+      {
+        "path": "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+        "before_candidate_sha256": "sha256:d8e3eaf76c32b4de1ebbf7b7b63a4e0400237b904217fb0c1135ef8d15b08d10",
+        "new_head_sha256": "sha256:50d8ec70407bc48a2f54d59f8278f1c2fdbe0a763b4de9dbd82487e02deaaa28",
+        "current_candidate_sha256": "sha256:8f1ff26b47c2b6cb3668fb5aefac8d836ab3eb0a9f26fb6fd98e28435da3b3d4",
+        "original_appendix_sha256": "sha256:aa373d0f45a34525d615b60bab8ad46b725dd1d9684730aac4fb5744c28ff1b7",
+        "original_appendix_bytes": 1183,
+        "previous_candidate_equals_old_head_plus_appendix": true,
+        "new_head_preserves_old_head_prefix": true,
+        "current_candidate_equals_new_head_plus_original_appendix": true
+      },
+      {
+        "path": "docs/decision-log.md",
+        "before_candidate_sha256": "sha256:362826611876806f6535a262b4a34dce288dc13822fafae02960cfb4e72468ed",
+        "new_head_sha256": "sha256:35677882e2b4f8fef8dbee2a46abb37dd800dd87ac064dfe452ed172cbd1d8c2",
+        "current_candidate_sha256": "sha256:4344b7d3e55f3b90d7df1398bebb51309c164110271b75a817c66013902f4125",
+        "original_appendix_sha256": "sha256:0ef3dc8d4ead59d4add043f19baa71deb693c5be0250ee04ada65b5b9801cb16",
+        "original_appendix_bytes": 2478,
+        "previous_candidate_equals_old_head_plus_appendix": true,
+        "new_head_preserves_old_head_prefix": true,
+        "current_candidate_equals_new_head_plus_original_appendix": true
+      }
+    ],
+    "decision_headings": {
+      "upstream_D059_preserved": true,
+      "candidate_D060_preserved": true,
+      "ordered_once_each": true
+    },
+    "gates": {
+      "two_merged_files_preserve_entire_old_and_new_head_bytes": true,
+      "candidate_appendices_preserved_exactly": true,
+      "all_16_owned_workflows_byte_identical_to_before_reception": true,
+      "prior_reviewed_full_mutation_trigger_outer_fuzz_deadline_and_artifact_layout_unchanged": true,
+      "phase_scientific_and_release_gates_not_promoted": true
+    },
+    "submodule": {
+      "path": ".agents/plugins/conductor",
+      "expected_commit": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+      "head_gitlink": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+      "index_gitlink": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+      "checked_out_head": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+      "worktree_clean": true
+    }
+  },
+  "critical_findings": [],
+  "required_findings": [],
+  "qualification_boundary": {
+    "local_r2": "Parent reports 2,558 tests and all 11 taxonomy categories passed with stable input hashes before PR255 reception. This supplemental mechanical review does not rerun or independently qualify that harness.",
+    "combined_candidate_hosted_harness_and_protected_receiving": "pending and separate",
+    "prior_r1_failure": "Retained in the prior integration review; not replaced or converted into success by this reception review.",
+    "upstream_PR255_internals": "Received exactly from the merged HEAD; not independently re-reviewed by this supplement."
+  },
+  "mutations_performed": []
+}

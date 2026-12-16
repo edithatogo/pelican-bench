@@ -140,12 +140,14 @@ plus a five-second termination grace period; a timeout fails the job and partial
 artifacts remain available. The native per-case budget is measured after a case
 returns, so it does not itself terminate a hung case.
 
-Guidance currently chooses among 13 fixed mutators applied to one public SVG.
-It records executed parser/renderer lines; it does not provide native edge
-instrumentation, an evolving corpus, automatic minimization or an OSS-Fuzz
-integration. Failing cases need reproduction, reduction and a permanent
-regression test. Those are explicit next steps, not capabilities inferred from
-the OpenSSF workflow or a green fuzz run.
+Guidance chooses among 13 fixed mutators applied to one public SVG and records
+executed parser/renderer lines. The separate [synthetic corpus](fuzz-corpus.md)
+adds checksummed input replay, exact failure retention and bounded deterministic
+reduction. Its failure replay rejects changed target-source bytes; exhausted
+reduction budgets and nonreproducible failures remain explicit outcomes. Both
+lanes keep external process deadlines. Neither provides native edge
+instrumentation, an evolving corpus or OSS-Fuzz integration. Retained failures
+still require a reviewed permanent regression test after triage.
 
 The [fixture profiler](profiling.md) separately records uninstrumented CPU/wall
 timings, cProfile output, Python allocation peaks and whole-worker Linux RSS.
@@ -157,21 +159,34 @@ conditions and an explicit noise tolerance before it can become a stable gate.
 ## Mutation evidence and remaining sensitivity
 
 The nine mutation smoke sentinels test selected consequential behavior changes.
-Their pass is separate from the full native mutmut campaign. The retained
-[hosted campaign receipt](../benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-9d68ddf-receipt.json)
-records 5,103 tested mutants: 3,577 killed and 1,526 survived, with no unattempted
-or timed-out mutants. The killed fraction is approximately 70.10%; successful
-campaign execution does not imply an accepted sensitivity threshold.
+Their pass is separate from the full native mutmut campaign. The received
+[ef77 campaign](../benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/retention.json)
+records **5,122 native outcomes: 3,677 killed and 1,445 retained survivors**.
+Its fourteen module metadata records and 191 staged test files remain bound to
+that execution. The killed fraction is approximately 71.79%; completion does
+not imply an accepted sensitivity threshold or re-execution on a later source.
 
-That receipt belongs to source `9d68ddf4` and its recorded hosted merge checkout.
-The 14 configured target files were unchanged at the initial homepage candidate,
-but later test additions still require their own campaign observation before
-claiming a changed mutation score. The engine generated mutants in 13 targets;
-the decorated `CanvasEnvironment` class has no native results in that receipt.
-The new generated canvas invariants improve behavioral coverage without claiming
-to repair that engine limitation. Keep the full survivor inventory, triage
-consequential survivors and record any justified equivalent mutant separately.
-Do not remove targets or classify untested code as killed to improve the score.
+The earlier [9d68 campaign](../benchmark/evidence/track-completion-2026-12-15/t17-native-mutation-9d68ddf-receipt.json)
+retains its own 5,103 outcomes, 3,577 kills and 1,526 survivors. It is historical
+evidence, not the current campaign denominator. The supplementary
+[intact-decorator campaign](source-mutation-campaign.md) separately covers 36
+declared method bodies with 54 hypotheses: 51 kills and three bounded
+domain-equivalent outcomes. It does not imply native mutmut generated mutants
+for the decorated class.
+
+Keep the complete native survivor inventory, triage consequential survivors and
+record justified equivalent outcomes separately. Targeted source rechecks with
+new assertions need their own witnessed execution and must not be subtracted
+from the historical native survivor count. Do not remove difficult targets or
+classify untested code as killed to improve the score.
+
+The [provider-redaction follow-through](provider-redaction-mutation.md) uses
+all eleven actual survivors of that function. Twelve stronger assertions detect
+two partial-token faults and one incorrect diagnostic marker; eight runtime-only
+annotation equivalents remain survivors. An independent replay verified all
+eleven native function ASTs, passed the 42 focused tests and reproduced the
+three-kill/eight-survivor result. This tests injected faults in unchanged code;
+it does not report a current-production credential leak or a new full score.
 
 ## Mutation workspace
 

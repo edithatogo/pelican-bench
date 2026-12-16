@@ -12,26 +12,24 @@ cd "$ROOT"
 
 echo "PelicanBench bootstrap: $ROOT"
 
-git remote remove origin 2>/dev/null || true
-git remote add origin "$REMOTE_URL"
-git branch -M "$BRANCH"
-
-if command -v uv >/dev/null 2>&1; then
-  uv sync --all-extras --dev
-  # uv does not activate the environment it creates.  The harness deliberately uses
-  # ``python`` so activate the repository-local interpreter before running any gate.
-  # shellcheck disable=SC1091
-  source .venv/bin/activate
-elif command -v python3 >/dev/null 2>&1; then
-  python3 -m venv .venv
-  # shellcheck disable=SC1091
-  source .venv/bin/activate
-  python -m pip install --upgrade pip
-  python -m pip install -e '.[dev]'
-else
-  echo "Python 3 is required." >&2
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "Python 3 with venv and pip support is required." >&2
   exit 1
 fi
+
+# Keep the resolver outside the project environment: uv may replace that
+# environment when selecting Python 3.14. Never fall back to unlocked pip.
+PB_BOOTSTRAP_DIR="$(mktemp -d -t pelicanbench-bootstrap-XXXXXX)"
+trap 'rm -rf "$PB_BOOTSTRAP_DIR"' EXIT
+python3 -m venv "$PB_BOOTSTRAP_DIR"
+"$PB_BOOTSTRAP_DIR/bin/python" -m pip install \
+  --index-url https://pypi.org/simple --require-hashes --only-binary=:all: \
+  --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt
+export PATH="$PB_BOOTSTRAP_DIR/bin:$PATH"
+UV_PROJECT_ENVIRONMENT="$ROOT/.venv" uv sync --locked --all-extras --dev --python 3.14
+# uv does not activate the environment it creates. The harness uses ``python``.
+# shellcheck disable=SC1091
+source .venv/bin/activate
 
 if [[ -x scripts/harness.sh ]]; then
   scripts/harness.sh
@@ -40,6 +38,22 @@ else
 fi
 
 if [[ "$APPLY_REMOTE" == "1" ]]; then
+  PB_CURRENT_BRANCH="$(git symbolic-ref --quiet --short HEAD)" || {
+    echo "Refusing remote application from a detached HEAD." >&2
+    exit 1
+  }
+  if [[ "$PB_CURRENT_BRANCH" != "$BRANCH" ]]; then
+    echo "Refusing to rename the current branch; select the intended branch explicitly." >&2
+    exit 1
+  fi
+  if PB_CURRENT_REMOTE="$(git remote get-url origin 2>/dev/null)"; then
+    if [[ "$PB_CURRENT_REMOTE" != "$REMOTE_URL" ]]; then
+      echo "Refusing to replace the existing origin; review the remote explicitly." >&2
+      exit 1
+    fi
+  else
+    git remote add origin "$REMOTE_URL"
+  fi
   git push --set-upstream origin "$BRANCH"
   git push origin --tags
 fi

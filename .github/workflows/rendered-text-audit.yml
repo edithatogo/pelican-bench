@@ -2,6 +2,7 @@ name: Optional rendered-text advisory qualification
 on:
   pull_request:
     paths:
+      - 'tooling/uv-bootstrap-requirements.txt'
       - '.github/workflows/rendered-text-audit.yml'
       - 'src/pelicanbench/rendered_text_audit.py'
       - 'src/pelicanbench/render.py'
@@ -35,7 +36,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends --yes tesseract-ocr tesseract-ocr-eng
-          python -m pip install uv==0.11.8
+          python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt
           uv sync --locked --extra dev --python "$(command -v python)"
           echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
       - name: Check process, pixel, output and failure boundaries
