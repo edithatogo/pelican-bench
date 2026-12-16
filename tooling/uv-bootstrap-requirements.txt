@@ -1,6 +1,6 @@
 # uv bootstrap only: no source distributions or dependencies.
-# Source: https://pypi.org/pypi/uv/0.13.15/json (reviewed 2026-12-16).
-# All 18 upstream wheels are listed; inclusion is not platform qualification.
+# Metadata: https://pypi.org/pypi/uv/0.13.15/json (captured 2026-12-16).
+# Wheel inventory: tooling/uv-bootstrap-lock.json; changes require independent review.
 # Install with --require-hashes --only-binary=:all: --no-deps.
 uv==0.13.15 \
     --hash=sha256:d37000ac3b994aa02c162ebe64f12813da2295e37caee93662c634c18c1c7a3d \

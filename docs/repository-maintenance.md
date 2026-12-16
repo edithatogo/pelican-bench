@@ -170,6 +170,17 @@ must agree before merging. A pending review remains a failing guard. Repository
 verification does not establish the version of any separate global or
 marketplace-installed skill.
 
+### Resolver bootstrap updates
+
+The `pip_requirements` manager is limited to the current uv bootstrap requirement;
+historical requirements evidence remains outside its update scope. Related PyPI
+and resolver-container candidates are grouped with automatic merge disabled.
+Use [the bootstrap proposal procedure](bootstrap-updates.md) to prepare coherent
+wheel hashes, image identities, the deployment guard and provenance. The helper
+does not write to the checkout or authenticate the origin of supplied metadata.
+Actual source retrieval, independent review, hosted qualification and current
+dependency-writer commissioning remain separate requirements.
+
 ### Shared maintenance source
 
 Update the standards commit in the lock, the conflict workflow's `uses` and
