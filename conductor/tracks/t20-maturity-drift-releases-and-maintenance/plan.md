@@ -150,8 +150,13 @@ The existing scientific evidence levels and release blockers remain unchanged.
 - [ ] Complete the F05 release contract with a resolved SBOM, fresh vulnerability
   audit, independent attestation verification and a reproducibility comparison
   for an actual authorized release.
-- [ ] Reconcile the observed Dependabot security-update writer with Renovate's
-  intended ownership after confirming actual vulnerability intake.
+- [ ] Complete dependency-writer reconciliation: retain the demonstrated
+  historical root-Python Renovate vulnerability intake, qualify current
+  leaf/npm coverage and coherent uv wheel-hash/installer/image refresh,
+  then verify one commissioned security-update writer per scope while
+  preserving alerts and protection. Record actual settings, proposal and
+  receiving behavior, and duplicate-PR disposition; configuration validation
+  alone is insufficient. See the [current intake evidence](../../../docs/repository-reception-2026-12-16.md#dependency-writer-evidence).
 - [ ] Verify a persistent archival deposit and software-registry listing before
   publishing identifiers or claiming preservation.
 - [ ] Qualify structured CLI event logging and sustained maintenance/retention
@@ -262,13 +267,13 @@ The owner requested continued implementation through GitHub. D063 scopes the
 work to bootstrap integrity and deeper assurance on the current received source.
 The original twelve standards obligations above remain present.
 
-- [~] Enforce reviewed uv wheel hashes in CI and local setup, qualify the
-  remaining digest-pinned adapter container, and preserve the project lock.
-- [~] Add bounded replayable synthetic fuzz failures and reduction with explicit
+- [x] Enforce reviewed uv wheel hashes in unfrozen CI and local setup, qualify the
+  remaining digest-pinned adapter container, and preserve the received project locks.
+- [x] Add bounded replayable synthetic fuzz failures and reduction with explicit
   exhausted-budget outcomes, then run the corpus in the existing assurance lane.
-- [~] Recheck consequential provider-redaction survivors using the existing
+- [x] Recheck consequential provider-redaction survivors using the existing
   witnessed source-mutation runner and retain all equivalent outcomes.
-- [ ] Receive independent review, the complete native harness, protected checks
+- [x] Receive independent review, the complete native harness, protected checks
   and actual receiving execution for the final implementation source.
 
 Received PR #257 completes the version-authority migration and implements
@@ -279,10 +284,10 @@ P2/P3 and scientific acceptance states do not change.
 
 ### Advisory-driven bootstrap follow-up — 16 December 2026
 
-- [~] Apply D062's uv 0.13.15 correction to the unfrozen installer and image
+- [x] Apply D062's uv 0.13.15 correction to the unfrozen installer and image
   paths, retain the actual dependency-review failure, and qualify the new tool
   against unchanged dependency closures and all 61 frozen protocol files.
-- [ ] Verify final patched-source and receiving execution before closing this
+- [x] Verify final patched-source and receiving execution before closing this
   bounded engineering correction.
 - [!] Retain the two active frozen uv 0.11.8 installers as an unresolved security
   issue. Their proposed workflow-state hold was not approved or applied;
@@ -297,6 +302,8 @@ claim of sustained operation.
 
 PR #257 at `b30a18dc31a05bee28e71a00d177d3c384683f66` received new version
 metadata, CLI logging and T09 computation work while this change was under
-review. Preserve its project locks, metadata and acceptance boundaries, and
-qualify the combined source before reception. Earlier candidate receipts remain
-historical; all 61 frozen study inputs and scientific gates remain unchanged.
+review. The combined PR #256 source has its own
+[protected reception record](../../../docs/repository-reception-2026-12-16.md),
+binding the reviewed head, executed merge tree and actual receiving evidence.
+The received project locks, all 61 frozen study inputs, phase states and
+scientific gates remain unchanged. Earlier receipts retain their original scope.

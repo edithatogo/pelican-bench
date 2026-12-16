@@ -1,0 +1,560 @@
+{
+  "schema_version": "pelicanbench.hosted-assurance-review.v1",
+  "observed_at": "2026-12-16T01:45:10.128022+00:00",
+  "scope": "Independent read-only inspection of retained current-PR health, profiling and assurance artifacts; no new tests or workload execution.",
+  "head_sha": "5f6a55da18079e5de4c63611d520b7f09460ddb8",
+  "test_merge_sha": "f5955b1c9b07098c372919bf456a0f51a04232b7",
+  "tree_sha": "79acf083d9e3e7014de5fc4460ca218e0e9893d9",
+  "base_sha": "b30a18dc31a05bee28e71a00d177d3c384683f66",
+  "provider_observation_sha256": "sha256:af9a166bbe3895174e7782628637ddcc6578a0313981f140dad208e67b6a3678",
+  "download_verification_sha256": "sha256:ecbe5ae21c3eb17d9af857d2019848c3aa38d251dfd354fb3955425d1b66816c",
+  "runs": [
+    {
+      "id": 49691543214,
+      "name": "Repository health",
+      "event": "pull_request",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "5f6a55da18079e5de4c63611d520b7f09460ddb8",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49691543214"
+    },
+    {
+      "id": 49691543116,
+      "name": "Fixture profiling",
+      "event": "pull_request",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "5f6a55da18079e5de4c63611d520b7f09460ddb8",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49691543116"
+    },
+    {
+      "id": 49691543281,
+      "name": "Assurance depth",
+      "event": "pull_request",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "5f6a55da18079e5de4c63611d520b7f09460ddb8",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49691543281"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": 16951540191,
+      "name": "alint-f5955b1c9b07098c372919bf456a0f51a04232b7-1",
+      "archive": "archives/16951540191.zip",
+      "size": 2330,
+      "actual_sha256": "sha256:cdcfbe6426f6ab2ec31e142386252594e0adb538ca3b496d9ab202127133e928",
+      "provider_size_and_digest_verified": true,
+      "zip_crc_passed": true
+    },
+    {
+      "artifact_id": 16950299232,
+      "name": "repohealth-f5955b1c9b07098c372919bf456a0f51a04232b7-1",
+      "archive": "archives/16950299232.zip",
+      "size": 3031,
+      "actual_sha256": "sha256:ffce0c5adea1f0a15c521eabb2ae413036a25fd831ea640b0756ef0d3484167a",
+      "provider_size_and_digest_verified": true,
+      "zip_crc_passed": true
+    },
+    {
+      "artifact_id": 16950108514,
+      "name": "community-standards",
+      "archive": "archives/16950108514.zip",
+      "size": 1228,
+      "actual_sha256": "sha256:731f9e932ed13d18dd8ee11df6b76846ab6ea2580b0bb07d8a1a8b320127131e",
+      "provider_size_and_digest_verified": true,
+      "zip_crc_passed": true
+    },
+    {
+      "artifact_id": 16950241992,
+      "name": "fixture-profile-f5955b1c9b07098c372919bf456a0f51a04232b7-1",
+      "archive": "archives/16950241992.zip",
+      "size": 311884,
+      "actual_sha256": "sha256:68bf00c7b90bf85522ac9b799463e3f7eee9b306beb4161a21b6d5e5cc02c288",
+      "provider_size_and_digest_verified": true,
+      "zip_crc_passed": true
+    },
+    {
+      "artifact_id": 16950836364,
+      "name": "assurance-depth",
+      "archive": "archives/16950836364.zip",
+      "size": 14253,
+      "actual_sha256": "sha256:617f5afd219368ac095c5fdcc9cc0b357d8744590e9a9b0878e7ad50a9148507",
+      "provider_size_and_digest_verified": true,
+      "zip_crc_passed": true
+    }
+  ],
+  "source_scope": {
+    "pull_request_test_merge_tree_equals_current_head_tree": true,
+    "assurance_input_bindings_verified": 26,
+    "corpus_target_bindings_verified": 10,
+    "profile_source_bindings_verified": 103,
+    "head_blob_checks_used": "5f6a55da18079e5de4c63611d520b7f09460ddb8",
+    "receiving_main_qualification_claimed": false
+  },
+  "health": {
+    "alint": {
+      "version": "alint 0.24.0 (3bb0e43d751c, built 2026-12-02)",
+      "summary": {
+        "failing_rules": 1,
+        "passing_rules": 17,
+        "total_violations": 5,
+        "total_analysis_failures": 0,
+        "has_errors": false,
+        "has_warnings": false
+      },
+      "interpretation": "17 passing rules plus one informational trailing-whitespace rule with five notices; not 18 passing rules.",
+      "historical_notices_sha256": "sha256:731a4af223fd4e6712f2998fec0dbfa38b7e2f34546ce5e936e7ebb75443fb68",
+      "all_noticed_logs_and_provenance_unchanged_from_base": true,
+      "scanner_config_unchanged": true
+    },
+    "repohealth": {
+      "version": "0.5.3",
+      "score": 89,
+      "max_score": 100,
+      "raw_max": 96,
+      "grade": "A-",
+      "files_analyzed": 1887,
+      "categories": [
+        {
+          "name": "docs",
+          "label": "Documentation",
+          "score": 15,
+          "max_score": 15
+        },
+        {
+          "name": "tests",
+          "label": "Testing",
+          "score": 16,
+          "max_score": 20
+        },
+        {
+          "name": "cicd",
+          "label": "CI/CD",
+          "score": 15,
+          "max_score": 15
+        },
+        {
+          "name": "deps",
+          "label": "Dependencies",
+          "score": 8,
+          "max_score": 9
+        },
+        {
+          "name": "security",
+          "label": "Security",
+          "score": 9,
+          "max_score": 10
+        },
+        {
+          "name": "stats",
+          "label": "Code Statistics",
+          "score": 3,
+          "max_score": 5
+        },
+        {
+          "name": "activity",
+          "label": "Activity",
+          "score": 12,
+          "max_score": 15
+        },
+        {
+          "name": "todo",
+          "label": "TODO / Technical Debt",
+          "score": 7,
+          "max_score": 7
+        }
+      ],
+      "suggestions": [
+        {
+          "check_id": "TST-03",
+          "impact": 4,
+          "message": "Configure a test framework for your project"
+        },
+        {
+          "check_id": "ACT-03",
+          "impact": 2,
+          "message": "Increase contributor count to improve bus factor"
+        },
+        {
+          "check_id": "STAT-03",
+          "impact": 2,
+          "message": "Add comments to explain non-obvious code (currently <5%)"
+        },
+        {
+          "check_id": "ACT-05",
+          "impact": 1,
+          "message": "Spread knowledge across more contributors"
+        },
+        {
+          "check_id": "DEP-03",
+          "impact": 1,
+          "message": "Update your dependencies to keep the lockfile current"
+        },
+        {
+          "check_id": "SEC-03",
+          "impact": 1,
+          "message": "Add .env, *.pem, *.key, and credentials entries to .gitignore"
+        }
+      ],
+      "check_status_counts": {
+        "full": 29,
+        "none": 2,
+        "partial": 4,
+        "skipped": 1
+      },
+      "non_full_checks": [
+        {
+          "id": "TST-03",
+          "category": "tests",
+          "name": "Test framework configured",
+          "status": "none",
+          "points": 0,
+          "max_points": 4,
+          "details": "No test framework configuration found",
+          "suggestion": "Configure a test framework for your project"
+        },
+        {
+          "id": "DEP-03",
+          "category": "deps",
+          "name": "Lockfile freshness",
+          "status": "partial",
+          "points": 1,
+          "max_points": 2,
+          "details": "Cargo.lock not updated in over 90 days",
+          "suggestion": "Update your dependencies to keep the lockfile current"
+        },
+        {
+          "id": "DEP-05",
+          "category": "deps",
+          "name": "Dependency count",
+          "status": "skipped",
+          "points": 0,
+          "max_points": 1,
+          "details": "Could not parse dependency manifest",
+          "suggestion": ""
+        },
+        {
+          "id": "SEC-03",
+          "category": "security",
+          "name": ".gitignore covers secrets",
+          "status": "partial",
+          "points": 1,
+          "max_points": 2,
+          "details": ".gitignore covers some but not all secret patterns",
+          "suggestion": "Add .env, *.pem, *.key, and credentials entries to .gitignore"
+        },
+        {
+          "id": "STAT-03",
+          "category": "stats",
+          "name": "Comment ratio",
+          "status": "none",
+          "points": 0,
+          "max_points": 2,
+          "details": "1% comment ratio",
+          "suggestion": "Add comments to explain non-obvious code (currently <5%)"
+        },
+        {
+          "id": "ACT-03",
+          "category": "activity",
+          "name": "Contributors",
+          "status": "partial",
+          "points": 1,
+          "max_points": 3,
+          "details": "5 contributors",
+          "suggestion": "Increase contributor count to improve bus factor"
+        },
+        {
+          "id": "ACT-05",
+          "category": "activity",
+          "name": "Bus factor",
+          "status": "partial",
+          "points": 1,
+          "max_points": 2,
+          "details": "bus factor 2",
+          "suggestion": "Spread knowledge across more contributors"
+        }
+      ],
+      "test_framework_detection_limit": "Inference from the source and hosted property artifact: TST-03 does not recognize the existing [tool.pytest.ini_options] configuration; it does not establish that a test framework is absent."
+    },
+    "community": {
+      "conformant": true,
+      "checks": 7,
+      "failures": 0,
+      "profile": "native-community",
+      "metadata": {
+        "defaults_repository": "edithatogo/.github",
+        "defaults_revision": "b7902e7bbbad92dbc93c2b75164ca010308088ac",
+        "defaults_visibility": "public",
+        "discussion_categories": null,
+        "has_discussions": true,
+        "is_template": false,
+        "repository": "edithatogo/pelican-bench",
+        "revision": "f5955b1c9b07098c372919bf456a0f51a04232b7"
+      },
+      "limitations": [
+        "Read-only source and caller-supplied settings audit; hosted execution, credential availability and reporting-channel activation are not verified",
+        "Baseline YAML form subset; unsupported forms, JSON5 and JSONC are not silently certified",
+        "Licence presence only; no licence is selected, copied, interpreted or granted",
+        "Candidate file gate; GitHub default-branch community score and merge requirements are separate"
+      ]
+    }
+  },
+  "assurance": {
+    "property_tests": 13,
+    "property_failures_errors_skips": 0,
+    "hypothesis_reported_properties": 10,
+    "hypothesis_passing_examples": 9064,
+    "hypothesis_failing_examples": 0,
+    "hypothesis_invalid_draws": 455,
+    "property_seed": 20261215,
+    "finite_domain_property_examples": 64,
+    "seeded_campaigns": [
+      {
+        "accepted": 160,
+        "budget_ms": 1000.0,
+        "cases": 260,
+        "coverage_guided": false,
+        "coverage_lines": 0,
+        "failures": [],
+        "maximum_elapsed_ms": 116.40837300001294,
+        "passed": true,
+        "rejected": 100,
+        "render_rejected": 0,
+        "rendered": 160,
+        "schema_version": "1.0.0",
+        "seed": 17
+      },
+      {
+        "accepted": 160,
+        "budget_ms": 1000.0,
+        "cases": 260,
+        "coverage_guided": false,
+        "coverage_lines": 0,
+        "failures": [],
+        "maximum_elapsed_ms": 20.434744999988652,
+        "passed": true,
+        "rejected": 100,
+        "render_rejected": 0,
+        "rendered": 160,
+        "schema_version": "1.0.0",
+        "seed": 20260801
+      },
+      {
+        "accepted": 160,
+        "budget_ms": 1000.0,
+        "cases": 260,
+        "coverage_guided": false,
+        "coverage_lines": 0,
+        "failures": [],
+        "maximum_elapsed_ms": 17.750840999951834,
+        "passed": true,
+        "rejected": 100,
+        "render_rejected": 0,
+        "rendered": 160,
+        "schema_version": "1.0.0",
+        "seed": 20261215
+      }
+    ],
+    "guided_campaigns": [
+      {
+        "accepted": 15,
+        "budget_ms": 2000.0,
+        "cases": 120,
+        "coverage_guided": true,
+        "coverage_lines": 359,
+        "failures": [],
+        "maximum_elapsed_ms": 98.99031800000557,
+        "passed": true,
+        "rejected": 105,
+        "render_rejected": 0,
+        "rendered": 15,
+        "schema_version": "1.0.0",
+        "seed": 17
+      },
+      {
+        "accepted": 14,
+        "budget_ms": 2000.0,
+        "cases": 120,
+        "coverage_guided": true,
+        "coverage_lines": 356,
+        "failures": [],
+        "maximum_elapsed_ms": 115.60652999997956,
+        "passed": true,
+        "rejected": 106,
+        "render_rejected": 0,
+        "rendered": 14,
+        "schema_version": "1.0.0",
+        "seed": 20260801
+      },
+      {
+        "accepted": 15,
+        "budget_ms": 2000.0,
+        "cases": 120,
+        "coverage_guided": true,
+        "coverage_lines": 357,
+        "failures": [],
+        "maximum_elapsed_ms": 121.15305699995815,
+        "passed": true,
+        "rejected": 105,
+        "render_rejected": 0,
+        "rendered": 15,
+        "schema_version": "1.0.0",
+        "seed": 20261215
+      }
+    ],
+    "corpus": {
+      "corpus_cases": 8,
+      "corpus_sha256": "sha256:6b7ea4badd235b5d807cce10b90eb6f5efc564a902bf1a271f57ff896ead6a54",
+      "evaluated_cases": 138,
+      "generated_cases_requested": 130,
+      "max_input_bytes": 65536,
+      "max_minimization_evaluations": 64,
+      "passed": true,
+      "schema_version": "1.0.0",
+      "seed": 20261216,
+      "source_unchanged": true,
+      "state": "completed",
+      "outcomes": {
+        "rendered": 43,
+        "rejected": 95
+      },
+      "target_source_sha256": {
+        "pyproject.toml": "sha256:bbde1165de1ae5dfa188cb858e3325edaa3a4b5378f871af84087907cd464607",
+        "scripts/run_fuzz_corpus.py": "sha256:7e6bf722484a858ad2030d2049c0ba0dca468970e09b31bd2b50153f5d4182a6",
+        "src/pelicanbench/__init__.py": "sha256:5db25a69d2e6b19ed7053ef23a5dc2c301f1d75f700a91ad7214cd3dfd82248b",
+        "src/pelicanbench/fuzz_corpus.py": "sha256:1470a3bdbd1a94dee2e9eea7a64d1b64f22c015f27a72fd27e262bab1d34375b",
+        "src/pelicanbench/fuzzing.py": "sha256:84cc19460b9eaf6a1da2ef42d94207cbe18814779b03790fc775478837e76293",
+        "src/pelicanbench/io.py": "sha256:39b1f7c0dad9765ba2b51c0f0253ff98008c3283e1e141c5e2f28a76c4ae6014",
+        "src/pelicanbench/models.py": "sha256:8f59118fe8c926a18125e8f64e2c435c3c939236c81b3c9345eba136c7996e3a",
+        "src/pelicanbench/render.py": "sha256:223c3c8b63f3807ed70c256b9befb6c7346f5100a1cf63deb7a6b3b565182b02",
+        "src/pelicanbench/svg.py": "sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f",
+        "uv.lock": "sha256:fe6e3c99156f8453fa0c91a8fccd8c5832305eda30dd2fe48d38cb70849f483d"
+      },
+      "runtime": {
+        "cairo": "1.18.0",
+        "cairocffi": "1.7.1",
+        "cairosvg": "2.9.1",
+        "defusedxml": "0.7.1",
+        "implementation": "CPython",
+        "machine": "x86_64",
+        "numpy": "2.5.2",
+        "pillow": "13.0.0",
+        "pydantic": "2.13.4",
+        "python": "3.14.10",
+        "system": "Linux"
+      }
+    },
+    "combined_fuzz_evaluations": 1278,
+    "failures": 0,
+    "limits": [
+      "Guidance is Python line tracing with weighted fixed-mutation selection, not native edge instrumentation or an evolving retained corpus.",
+      "Each campaign has a 180-second whole-process timeout plus a five-second kill grace. Millisecond per-case budgets are checked after calls return.",
+      "The current hosted corpus run had no retained failure, so it did not itself execute failure reduction/replay.",
+      "Generated invalid Hypothesis draws are reported separately from successful examples and are not test failures."
+    ]
+  },
+  "profiling": {
+    "status": "passed",
+    "workload": {
+      "fixture": "benchmark/fixtures/svg/pelican-bicycle-valid.svg",
+      "seed": 20260801,
+      "source_date_epoch": "1785628800"
+    },
+    "runtime": {
+      "available_cpu_count": 4,
+      "cairo": "1.18.0",
+      "machine": "x86_64",
+      "packages": {
+        "CairoSVG": "2.9.1",
+        "Pillow": "13.0.0",
+        "cairocffi": "1.7.1",
+        "defusedxml": "0.7.1",
+        "numpy": "2.5.2",
+        "pydantic": "2.13.4"
+      },
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "python": "3.14.10 (main, Oct 26 2026, 14:19:15) [GCC 13.3.0]"
+    },
+    "source_content_id": "sha256:efbe8c3b4f68e0ea1ecd863865a9450e03d602aa1a0a0b6c86c197699893ff1f",
+    "source_unchanged": true,
+    "timing": {
+      "instrumented": false,
+      "median_cpu_seconds": 0.032329108,
+      "median_wall_seconds": 0.036393218,
+      "samples": [
+        {
+          "cpu_seconds": 0.033564225,
+          "wall_seconds": 0.037426099
+        },
+        {
+          "cpu_seconds": 0.031881292,
+          "wall_seconds": 0.036082069
+        },
+        {
+          "cpu_seconds": 0.032329108,
+          "wall_seconds": 0.056334351
+        },
+        {
+          "cpu_seconds": 0.03138404,
+          "wall_seconds": 0.03562087
+        },
+        {
+          "cpu_seconds": 0.032513477,
+          "wall_seconds": 0.036393218
+        }
+      ],
+      "scope": "Warm process; task/adapter construction, render, score and filesystem writes. Imports, explicit pre-trial garbage collection and output verification excluded.",
+      "warmups": 1
+    },
+    "python_memory": {
+      "current_bytes": 98859,
+      "method": "separate tracemalloc pass after warmup",
+      "peak_bytes": 7019588,
+      "scope": "Python-tracked allocations during this pass; excludes prior imports and native allocations not reported to tracemalloc."
+    },
+    "process_peak_rss_bytes": 80678912,
+    "process_peak_rss_scope": "Linux whole-worker high-water RSS, including imports, warmups and profiler overhead; not per-trial or native-allocation attribution.",
+    "requested_limits": {
+      "address_space_mib": 2048,
+      "cpu_seconds": 60,
+      "file_bytes": 16777216,
+      "wall_seconds": 120
+    },
+    "resource_limits_applied": {
+      "RLIMIT_AS": 2147483648,
+      "RLIMIT_CPU": 60,
+      "RLIMIT_FSIZE": 16777216
+    },
+    "worker": {
+      "exit_code": 0,
+      "timed_out": false,
+      "worker_wall_seconds": 0.8652906380000047
+    },
+    "outputs_identical_runs_verified": 8,
+    "output_files_per_run_verified": 14,
+    "performance_threshold_enforced": false,
+    "limits": [
+      "Timing is diagnostic; no stable CI performance baseline or regression threshold is claimed.",
+      "cProfile and tracemalloc run separately from the uninstrumented timing samples.",
+      "Resource limits are execution guards, not benchmark performance budgets or a security sandbox.",
+      "RLIMIT_AS limits new virtual mappings, not allocations within existing mappings; startup mappings must fit the effective limit. It is not an RSS ceiling.",
+      "The fixed trusted fixture does not profile model calls, large corpora or untrusted-input behavior."
+    ]
+  },
+  "reviewer_actions": {
+    "repository_writes": false,
+    "remote_mutations": false,
+    "additional_test_or_workload_runs": false,
+    "raw_artifacts_retained": true,
+    "historical_logs_or_scanner_configuration_rewritten": false
+  },
+  "limits": [
+    "These are pull-request test-merge observations for the stated current head, not post-merge receiving-main evidence.",
+    "Repository-health scores and informational observations do not establish FAIR acceptance, OpenSSF certification, release acceptance or study promotion.",
+    "No container, macOS/Linux comparison, full mutation or full native harness review is duplicated here."
+  ]
+}

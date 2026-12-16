@@ -172,7 +172,7 @@ normative scoring or the frozen study inputs.
   runtime-equivalent annotation survivors. Historical native totals remain
   unchanged; the [independent review](../../../docs/evidence/provider-redaction-independent-review-2026-12-16.json)
   verifies every replacement AST and re-executes all eleven cases.
-- [ ] Receive the final source's complete harness, current native mutation
+- [x] Receive the final source's complete harness, current native mutation
   campaign, independent corpus review and protected hosted checks.
 
 These additions do not establish native edge instrumentation, an evolving
@@ -184,6 +184,18 @@ not reclassify the original failed campaign as a pass.
 
 PR #257 at `b30a18dc31a05bee28e71a00d177d3c384683f66` received new version
 metadata, CLI logging and T09 computation work while this change was under
-review. Preserve its project locks, metadata and acceptance boundaries, and
-qualify the combined source before reception. Earlier candidate receipts remain
-historical; all 61 frozen study inputs and scientific gates remain unchanged.
+review. The combined PR #256 source has its own
+[protected reception record](../../../docs/repository-reception-2026-12-16.md),
+binding the reviewed head, executed merge tree and actual receiving evidence.
+The received project locks, all 61 frozen study inputs, phase states and
+scientific gates remain unchanged. Earlier receipts retain their original scope.
+
+The received current-source native campaign records 5,122 outcomes:
+3,679 killed and 1,443 surviving, with every other outcome category zero.
+The [complete ledger](../../../docs/evidence/repository-reception-2026-12-16/native-outcomes.json)
+retains all survivors. The three redaction kills persist; nine other
+first-head kills were not sustained and the earlier prospective-schema
+reversal remains unexplained. Identical generated modules and selected
+tests do not establish equivalence or a cause. Existing survivor triage
+remains open; the receiving-main campaign has its own observed status in
+the reception record. No scientific phase is promoted by these results.

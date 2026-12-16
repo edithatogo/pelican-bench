@@ -1,0 +1,127 @@
+{
+  "rule": "oss-no-trailing-whitespace",
+  "level": "info",
+  "passing_rules": 17,
+  "informational_rules_with_notices": 1,
+  "notices": [
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-svg-survivor-independent-review/external-reference-case-normalization.txt",
+      "message": "trailing whitespace on line 28",
+      "line": 28,
+      "column": 1,
+      "fixable": true,
+      "sha256": "sha256:94fcddd89a45a463f6e1f74644d9c7ec0652f73d95f95947303c4063da9e4698",
+      "bytes": 26976,
+      "unchanged_from_received_base": true,
+      "provenance_references_verified": [
+        {
+          "document": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-svg-survivor-independent-review.json",
+          "document_sha256": "sha256:005c208d068bf88d15e0dde38852a75ff90f9b9545878b039b7220d59f164950",
+          "pointer": "/independent_executions/1",
+          "recorded_sha256": "sha256:94fcddd89a45a463f6e1f74644d9c7ec0652f73d95f95947303c4063da9e4698",
+          "transformation": "Only reviewer-owned temporary workspace prefixes replaced with <isolated-review>/; execution diagnostics unchanged."
+        }
+      ]
+    },
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-svg-survivor-independent-review/offset-non-square-viewbox.txt",
+      "message": "trailing whitespace on line 30",
+      "line": 30,
+      "column": 1,
+      "fixable": true,
+      "sha256": "sha256:db4c008759c6213a8ecf1f58cb8da80212d5de410990b00b90bde69ec2ffd84a",
+      "bytes": 6669,
+      "unchanged_from_received_base": true,
+      "provenance_references_verified": [
+        {
+          "document": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-svg-survivor-independent-review.json",
+          "document_sha256": "sha256:005c208d068bf88d15e0dde38852a75ff90f9b9545878b039b7220d59f164950",
+          "pointer": "/independent_executions/2",
+          "recorded_sha256": "sha256:db4c008759c6213a8ecf1f58cb8da80212d5de410990b00b90bde69ec2ffd84a",
+          "transformation": "Only reviewer-owned temporary workspace prefixes replaced with <isolated-review>/; execution diagnostics unchanged."
+        }
+      ]
+    },
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-svg-survivor-rechecks/external-reference-case-normalization.txt",
+      "message": "trailing whitespace on line 27",
+      "line": 27,
+      "column": 1,
+      "fixable": true,
+      "sha256": "sha256:d3c8350c764ee3f721e79f9f5ffda2142a0fd9b2fe8e0b5a7eee65425f42c2df",
+      "bytes": 26277,
+      "unchanged_from_received_base": true,
+      "provenance_references_verified": [
+        {
+          "document": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-svg-survivor-independent-review.json",
+          "document_sha256": "sha256:005c208d068bf88d15e0dde38852a75ff90f9b9545878b039b7220d59f164950",
+          "pointer": "/retained_writer_logs_verified/1",
+          "recorded_sha256": "sha256:d3c8350c764ee3f721e79f9f5ffda2142a0fd9b2fe8e0b5a7eee65425f42c2df",
+          "transformation": null
+        },
+        {
+          "document": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-svg-survivor-rechecks.json",
+          "document_sha256": "sha256:4564654da2b7dad5c11c4f3a76749cac65bb43c117b866b3c70d04eae91c29bd",
+          "pointer": "/executions/1",
+          "recorded_sha256": "sha256:d3c8350c764ee3f721e79f9f5ffda2142a0fd9b2fe8e0b5a7eee65425f42c2df",
+          "transformation": null
+        }
+      ]
+    },
+    {
+      "path": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-svg-survivor-rechecks/offset-non-square-viewbox.txt",
+      "message": "trailing whitespace on line 29",
+      "line": 29,
+      "column": 1,
+      "fixable": true,
+      "sha256": "sha256:6107a9a0ea763d289d2d42d66cda8b9dd777cdd244c0dd41570df16d56ee8d89",
+      "bytes": 5994,
+      "unchanged_from_received_base": true,
+      "provenance_references_verified": [
+        {
+          "document": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-svg-survivor-independent-review.json",
+          "document_sha256": "sha256:005c208d068bf88d15e0dde38852a75ff90f9b9545878b039b7220d59f164950",
+          "pointer": "/retained_writer_logs_verified/2",
+          "recorded_sha256": "sha256:6107a9a0ea763d289d2d42d66cda8b9dd777cdd244c0dd41570df16d56ee8d89",
+          "transformation": null
+        },
+        {
+          "document": "benchmark/evidence/t00-t20-finalization-2026-12-15/t17-svg-survivor-rechecks.json",
+          "document_sha256": "sha256:4564654da2b7dad5c11c4f3a76749cac65bb43c117b866b3c70d04eae91c29bd",
+          "pointer": "/executions/2",
+          "recorded_sha256": "sha256:6107a9a0ea763d289d2d42d66cda8b9dd777cdd244c0dd41570df16d56ee8d89",
+          "transformation": null
+        }
+      ]
+    },
+    {
+      "path": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/cairo-build/meson-log.txt",
+      "message": "trailing whitespace on line 33",
+      "line": 33,
+      "column": 1,
+      "fixable": true,
+      "sha256": "sha256:b55c118daa0a810246ad83363d39ab3cfa98a00fa200f633bbe624fa72f90455",
+      "bytes": 236857,
+      "unchanged_from_received_base": true,
+      "provenance_references_verified": [
+        {
+          "document": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/retention-inventory.json",
+          "document_sha256": "sha256:6737241abcf51dbdbba84ab6c41150acbbd97db0c5ed1e36c514f6eea23c1bf6",
+          "pointer": "/archives/3/members/4",
+          "recorded_sha256": "sha256:b55c118daa0a810246ad83363d39ab3cfa98a00fa200f633bbe624fa72f90455",
+          "transformation": "none"
+        },
+        {
+          "document": "docs/evidence/t00-t20-closeout-2026-12-15/receiving-pr251/retention-inventory.json",
+          "document_sha256": "sha256:6737241abcf51dbdbba84ab6c41150acbbd97db0c5ed1e36c514f6eea23c1bf6",
+          "pointer": "/files/6",
+          "recorded_sha256": "sha256:b55c118daa0a810246ad83363d39ab3cfa98a00fa200f633bbe624fa72f90455",
+          "transformation": null
+        }
+      ]
+    }
+  ],
+  "config_sha256": "sha256:e2674b9610c9127694a6a4c74caa0f2ad3a05c325374121f6155a5a482b5fad1",
+  "config_unchanged_from_received_base": true,
+  "historical_logs_or_scanner_configuration_rewritten": false
+}

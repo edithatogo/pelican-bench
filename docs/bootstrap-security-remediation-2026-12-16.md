@@ -118,3 +118,14 @@ Author and independent 16-test suites, a real no-op edit mutant and an isolated
 deleted-guard control are retained in the separate UID-repair evidence. UID0
 policy controls were simulated on a UID1000 host; actual container execution
 remains a hosted requirement.
+
+## Protected reception of the bounded correction
+
+[PR #256](https://github.com/edithatogo/pelican-bench/pull/256) was received
+at 504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c. Its tree exactly matches the
+reviewed PR tree. The [receiving record](repository-reception-2026-12-16.md)
+binds the patched installer, actual container/version/clone checks, full
+native PR campaign and subsequent default-branch observations separately.
+Earlier candidate receipts and the original advisory failure are unchanged.
+This reception does not resolve the two frozen workflow holds or authorize
+a protocol renewal, release, deposit or scientific promotion.

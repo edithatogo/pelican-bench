@@ -155,12 +155,12 @@ verification remain outstanding; evidence remains E2.
 
 ## Bootstrap integrity follow-through — 16 December 2026
 
-- [~] Replace version-only uv downloads with a reviewed wheel-only SHA-256
+- [x] Replace unfrozen version-only uv downloads with a reviewed wheel-only SHA-256
   allowlist and prove that changed bytes are rejected before installation.
-- [~] Make the local bootstrap consume the existing project lock and pin the
+- [x] Make the local bootstrap consume the existing project lock and pin the
   remaining adapter image inputs; qualify the actual hosted container build and
   smoke execution before claiming that runtime is usable.
-- [ ] Retain final-source harness, independent review and protected receiving
+- [x] Retain final-source harness, independent review and protected receiving
   evidence. Keep the existing full mutation qualification trigger when its
   workflow changes.
 
@@ -174,10 +174,10 @@ D062 supersedes the version-preservation sentence above for the unfrozen uv
 bootstrap. The explicit dependency introduced by D063 exposed existing CA-trust
 and entry-point installation advisories in uv 0.11.8.
 
-- [~] Upgrade all unfrozen bootstrap and resolver-image pins to independently
-  verified uv 0.13.15; preserve all project locks and prove identical exported
+- [x] Upgrade all unfrozen bootstrap and resolver-image pins to independently
+  verified uv 0.13.15; preserve all received project locks and prove identical exported
   requirement, marker and hash sets. Retain focused and full-source validation.
-- [ ] Receive the patched candidate's own dependency review, container builds,
+- [x] Receive the patched candidate's own dependency review, container builds,
   Linux/macOS checks and protected integration. Do not reuse old uv execution as
   evidence of the replacement or suppress the original advisory failure.
 - [!] The two r10 workflow installers remain active with uv 0.11.8. Automatic
@@ -193,6 +193,8 @@ This unresolved operational control is not a passing exception.
 
 PR #257 at `b30a18dc31a05bee28e71a00d177d3c384683f66` received new version
 metadata, CLI logging and T09 computation work while this change was under
-review. Preserve its project locks, metadata and acceptance boundaries, and
-qualify the combined source before reception. Earlier candidate receipts remain
-historical; all 61 frozen study inputs and scientific gates remain unchanged.
+review. The combined PR #256 source has its own
+[protected reception record](../../../docs/repository-reception-2026-12-16.md),
+binding the reviewed head, executed merge tree and actual receiving evidence.
+The received project locks, all 61 frozen study inputs, phase states and
+scientific gates remain unchanged. Earlier receipts retain their original scope.

@@ -1,0 +1,581 @@
+{
+  "schema_version": "1.0.0",
+  "observed_at_utc": "2026-12-16 02:21:45 UTC",
+  "commit": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c",
+  "tree": "79acf083d9e3e7014de5fc4460ca218e0e9893d9",
+  "workflow_runs": [
+    {
+      "id": 49699643411,
+      "name": "Tagged contract recovery",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 15,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643411/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643411/logs",
+      "workflow_id": 454915031
+    },
+    {
+      "id": 49699643276,
+      "name": "Repository health",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 26,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643276/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643276/logs",
+      "workflow_id": 455110823
+    },
+    {
+      "id": 49699643406,
+      "name": "Privacy and secrets",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 145,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643406/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643406/logs",
+      "workflow_id": 413006725
+    },
+    {
+      "id": 49699643346,
+      "name": "Repository maintenance",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 142,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643346/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643346/logs",
+      "workflow_id": 455002903
+    },
+    {
+      "id": 49699643244,
+      "name": "Mutation testing",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_number": 292,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643244/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643244/logs",
+      "workflow_id": 325917764
+    },
+    {
+      "id": 49699643303,
+      "name": "Static quality and prose",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 273,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643303/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643303/logs",
+      "workflow_id": 325917767
+    },
+    {
+      "id": 49699643692,
+      "name": "Merge conflict reconciliation",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 926,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643692/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643692/logs",
+      "workflow_id": 438588175
+    },
+    {
+      "id": 49699643377,
+      "name": "FAIR software advisory",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 4,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643377/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643377/logs",
+      "workflow_id": 455245826
+    },
+    {
+      "id": 49699643304,
+      "name": "OpenSSF Scorecard",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 10,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643304/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643304/logs",
+      "workflow_id": 455245836
+    },
+    {
+      "id": 49699643340,
+      "name": "Assurance depth",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 12,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643340/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643340/logs",
+      "workflow_id": 455191251
+    },
+    {
+      "id": 49699643315,
+      "name": "Synchronize Conductor issues",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 41,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643315/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643315/logs",
+      "workflow_id": 325917771
+    },
+    {
+      "id": 49699643317,
+      "name": "CI",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 273,
+      "jobs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643317/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/49699643317/logs",
+      "workflow_id": 325917763
+    }
+  ],
+  "ci_jobs": [
+    {
+      "id": 153093536235,
+      "name": "renderer-bridge",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49699643317,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install --yes --no-install-recommends inkscape",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install reviewed project lock",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run python -m pytest -q tests/test_assurance_render_bridge.py tests/test_metamorphic.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 153093536607,
+      "name": "rust",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49699643317,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run rustup toolchain install stable --profile minimal --component clippy,rustfmt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run cargo fmt --all --check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run cargo clippy --workspace --all-targets -- -D warnings",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run cargo test --workspace",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 153093536647,
+      "name": "canvas-adapter-image",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49699643317,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Build the locked transport-neutral adapter",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Exercise the exact image without networking or writable root storage",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    },
+    {
+      "id": 153093536667,
+      "name": "ontology-shacl",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49699643317,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install reviewed project lock",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Install explicit optional SHACL engine",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Check non-vacuous positive and negative fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Record existing-shape evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 153093536802,
+      "name": "installed-wheel",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49699643317,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Prepare the locked runtime and editable build backend",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run uv build --wheel --out-dir dist",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Exercise installed wheel outside the checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Qualify tag-derived versions and locked development installs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Retain Python version qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 153093536832,
+      "name": "python (3.14)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49699643317,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install reviewed project lock",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run bash scripts/harness.sh",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Upload coverage to Codecov",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    }
+  ],
+  "main_ci_harness": {
+    "run_id": 49699643317,
+    "job_id": 153093536832,
+    "passed": 2706,
+    "skipped": 12,
+    "subtests_passed": 58,
+    "combined_coverage_percent": 92.46,
+    "harness_ok": true,
+    "execution_scope": "actual receiving-main job; same reviewed source tree",
+    "log_retention": "ci-job.log and ci-log-retention.json"
+  },
+  "remaining_native": {
+    "run_id": 49699643244,
+    "job_id": 153093844341,
+    "status": "in_progress",
+    "conclusion": null,
+    "scope": "Separate actual receiving-main campaign; no result inferred from completed PR campaign"
+  },
+  "fair": {
+    "run_id": 49699643377,
+    "conclusion": "failure",
+    "scope": "Advisory measurement absent-badge failure; separate receipt job passed. Independent console reconciliation retained separately."
+  },
+  "pr_only_evidence": {
+    "security_audit": 49691543295,
+    "dependency_review": 49691543386,
+    "clean_clone": 49691543340,
+    "openenv": 49691543226,
+    "profile": 49691543116,
+    "scope": "These source-bound PR checks are not relabelled as receiving-main runs."
+  }
+}

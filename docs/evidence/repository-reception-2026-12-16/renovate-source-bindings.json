@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/pelican-bench",
+  "reviewed_checkout": "/workspace/scratch/d339addda7e3/pelican-bench-reconciled",
+  "candidate": "5f6a55da18079e5de4c63611d520b7f09460ddb8",
+  "received_base": "b30a18dc31a05bee28e71a00d177d3c384683f66",
+  "renovate_config_blob_at_received_base_and_local": "ed24729368d4a57c141f60faf40d767e8b6d99ba",
+  "bindings": [
+    {
+      "path": "renovate.json",
+      "sha256": "fd24c53cdf3368682016e22b6992ae93a68b622dc0bbc598534a40a6b2a4a9f0"
+    },
+    {
+      "path": ".github/workflows/renovate.yml",
+      "sha256": "11eb1e26b9487363b14aa7aa2ceda9d7358eabdf622ba51d2742f241fb815667"
+    },
+    {
+      "path": ".github/repository-maintenance.json",
+      "sha256": "d2ae3c95ab4046e56f054160c2d8cc385b30b584543b7d3ee84f8c49682ff201"
+    },
+    {
+      "path": "tooling/uv-bootstrap-requirements.txt",
+      "sha256": "89d38170d7aabd57cbe56fb66fe7b826ec80be6b7455801d159c7f038ecaf9b6"
+    },
+    {
+      "path": "hf/openenv/build_deployment.py",
+      "sha256": "5e64fa424d4777505d6b240d46e3a73cb6ebcb0f5fbf8b62fc1c5ac90b9db83a"
+    },
+    {
+      "path": "hf/openenv/deployment/Dockerfile",
+      "sha256": "589c2d71b417b90ac63bcf94dec29977ac33c9676c7522e46bb434b201e9e6be"
+    },
+    {
+      "path": "hf/openenv/deployment/container-pins.json",
+      "sha256": "a6836759314484e65eeeb2d18064ce9d737b7ef9dbb8f1aefe7b69a396812f2a"
+    },
+    {
+      "path": "envs/pelican-canvas-openenv/Dockerfile",
+      "sha256": "e39f657de9dfb7913afb9afb36ae157fa803f6b5553475e977edeb6c27774f8d"
+    },
+    {
+      "path": "docs/repository-maintenance.md",
+      "sha256": "f412ccb56599c67dfaaef42401f70a5a1c0d10b80cf3d4beaabfef8a397a9a23"
+    },
+    {
+      "path": "docs/repository-standards.md",
+      "sha256": "91d06aa82102314d8d2595dc44f60e5c038b427e9fe4ec5f26c2e2d0cdcc8e36"
+    },
+    {
+      "path": "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+      "sha256": "3d380259609f110256628cf9745cdab81a693303263e013781189828e4f49a55"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "74930e8df78c9c038c60fc4d7737de2689062dfaf282528e8fbd74593dabacbd"
+    },
+    {
+      "path": "crates/pelican-core/Cargo.toml",
+      "sha256": "e0459f8b670baadb81c8c5dab564d97c73ec92fc77f480b650eb9f00cd854041"
+    },
+    {
+      "path": "crates/pelican-svg/Cargo.toml",
+      "sha256": "81c759ad63e54532cc63899f032e80de59da5e250ac8377f44544d424fd532fd"
+    }
+  ]
+}

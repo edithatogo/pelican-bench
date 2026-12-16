@@ -1,0 +1,570 @@
+{
+  "schema_version": "pelicanbench.native-source-bindings-publication.v1",
+  "derivation": {
+    "source_receipt_sha256": "sha256:2587b61b7e91073ae7787a2174bc7fa84d76941cd49c3c98893f34be4cb5a6af",
+    "operation": "Represent unprefixed 64-hex SHA-256 values as explicit sha256: content identifiers; all other JSON values are unchanged.",
+    "converted_digest_count": 394,
+    "source_receipt_preserved": "Original bytes remain unchanged in the local native independent-review evidence. Durable archive saving is recorded separately.",
+    "privacy_finding_classification": "The reported generic-api-key value is exactly the SHA-256 of the public tracked test file named by its dictionary key; it is not an authentication credential.",
+    "classified_source_path": "tests/integration/test_provider_secret_retention.py",
+    "classified_source_sha256": "sha256:b6b8716ad7f04b3c7a40306b3ab0c30f12d40e30d6d6f061524d3361dd766608",
+    "schema_or_scanner_exceptions_added": false
+  },
+  "bindings": {
+    "archive_module_bindings": {
+      "baseline": {
+        "pelicanbench/adapters.py": {
+          "generated_source_sha256": "sha256:95acd8f351a09674cc0988bebe558c481c2325715e9b52c19859f9100197f106",
+          "meta_sha256": "sha256:050b36b0b1a6975134e9f219d1f610ba437d40d4e3ae4aa7a9686a1ec2a4d936"
+        },
+        "pelicanbench/autonomous.py": {
+          "generated_source_sha256": "sha256:ba7e53ae972c1bf13a4fcdcef871b724203e57ed9b2e44d4ee42cb40e99de49a",
+          "meta_sha256": "sha256:14cbe52756a7c596cfe6b3eab31060d1d05d315d8b581abcc1ed6b5afe16b5ed"
+        },
+        "pelicanbench/candidate.py": {
+          "generated_source_sha256": "sha256:25243361e0cca45ff2d05fe158887709c8a40bf5be0e53d8940657468cff11cc",
+          "meta_sha256": "sha256:b6182896dc3e02384444e782e8478078085a672e2fa21f84c929f917e9056873"
+        },
+        "pelicanbench/canvas.py": {
+          "generated_source_sha256": "sha256:67866fecb14cfebe5aee0b2b441857654467a98509ec79c8a638b4205d08a376",
+          "meta_sha256": "sha256:8337af0c4106390d1c3bc4da61916adc36a117e653e1d7baa815d1ca882d6238"
+        },
+        "pelicanbench/contracts.py": {
+          "generated_source_sha256": "sha256:0d65c6816e06b1dde5417b05b99cfde043ad8b89fa72a3993c668c357d7d6a2d",
+          "meta_sha256": "sha256:5745612a4c179df7f2a853ff79689891da60cbe9a90792fc757b560d969996fc"
+        },
+        "pelicanbench/empirical_nlp.py": {
+          "generated_source_sha256": "sha256:06be7463e9388710f2689efe35a02e1674af9863a6e7b44a703a7a2b1256f734",
+          "meta_sha256": "sha256:72aff756785425c33d3ec5252701631f16717bf2fefaca834c07a30429e3293b"
+        },
+        "pelicanbench/human_study.py": {
+          "generated_source_sha256": "sha256:ad264b084475467e78044c719dfb5635d0ba3f0ab69767881cea6a0e0dc2626a",
+          "meta_sha256": "sha256:5d99a67fd48e0190b352bbee5bc8525533f1158c3723f9370f938d9d1719a2a2"
+        },
+        "pelicanbench/pilot.py": {
+          "generated_source_sha256": "sha256:a9063d7d6396f9fc167901443eddad251fba7cfb751989cdd0c487bfc2a558d2",
+          "meta_sha256": "sha256:0b501bdc1a9d22388de5f284f76dadf9431e2355d82792ac68120132193f5855"
+        },
+        "pelicanbench/prospective.py": {
+          "generated_source_sha256": "sha256:e626833b7473f0fc8bd51149832a87d9a3d9a5bf8dde400bcdc8fd6a79271a79",
+          "meta_sha256": "sha256:2b0936a283e4fa67ede0c0aaf55b465e777e464d45feb53d38723c6a5a18f747"
+        },
+        "pelicanbench/qualification.py": {
+          "generated_source_sha256": "sha256:9d155862155d15f78b2b93ce46e5a054c7d0ac23f293332418caeeb5a9ca9c77",
+          "meta_sha256": "sha256:6bbb01f928f800beaaa272240f2f1836e6b5d6e12f0a3b8300c6e50398b4d77f"
+        },
+        "pelicanbench/scoring.py": {
+          "generated_source_sha256": "sha256:ecd8e35d34f8175067a23c2ffe50af18683dada273be51a1d8679e881899b7e3",
+          "meta_sha256": "sha256:33769506f9b08b336af1c607b1e22dd75eb9e9f3bb9ba11e30d6956dc3d79f5f"
+        },
+        "pelicanbench/simon_corpus.py": {
+          "generated_source_sha256": "sha256:87505916e9319a5a1f25158286506c1c35c140912d5744009e035c390fc3b460",
+          "meta_sha256": "sha256:62e6d201faa65c25a50476feebeb98f2665cd428353f463fc3053d04179515ba"
+        },
+        "pelicanbench/simulation.py": {
+          "generated_source_sha256": "sha256:8bb2458317b0157252336859ee1421848ca966bf84f8441308f8a37d2ccf6de1",
+          "meta_sha256": "sha256:b578201f30a8f936dd69c76493e951d9194861dd71d0b3c8c27812c7d2ad9853"
+        },
+        "pelicanbench/svg.py": {
+          "generated_source_sha256": "sha256:96979372a861e3fe5ae4e9105ea2074ea6aef8bfca3048409513d0c27bcb946d",
+          "meta_sha256": "sha256:451263803169612ad720ec7e814f4aa06dd334ca633696592e8fdef037440dae"
+        }
+      },
+      "current": {
+        "pelicanbench/adapters.py": {
+          "generated_source_sha256": "sha256:95acd8f351a09674cc0988bebe558c481c2325715e9b52c19859f9100197f106",
+          "meta_sha256": "sha256:a2582fa43c723f92ada5c49b7a8273b9de6ea2795acdd5546766c98d4cf86471"
+        },
+        "pelicanbench/autonomous.py": {
+          "generated_source_sha256": "sha256:ba7e53ae972c1bf13a4fcdcef871b724203e57ed9b2e44d4ee42cb40e99de49a",
+          "meta_sha256": "sha256:e9188ce8b5d957f48bb60bb91eb61d30e398bc26cb85e907b59ef99f295c323d"
+        },
+        "pelicanbench/candidate.py": {
+          "generated_source_sha256": "sha256:25243361e0cca45ff2d05fe158887709c8a40bf5be0e53d8940657468cff11cc",
+          "meta_sha256": "sha256:bab071652141c360970d9e991d0671e08e7872c441d7d05747d4bcd43b4fa665"
+        },
+        "pelicanbench/canvas.py": {
+          "generated_source_sha256": "sha256:67866fecb14cfebe5aee0b2b441857654467a98509ec79c8a638b4205d08a376",
+          "meta_sha256": "sha256:8337af0c4106390d1c3bc4da61916adc36a117e653e1d7baa815d1ca882d6238"
+        },
+        "pelicanbench/contracts.py": {
+          "generated_source_sha256": "sha256:0d65c6816e06b1dde5417b05b99cfde043ad8b89fa72a3993c668c357d7d6a2d",
+          "meta_sha256": "sha256:80595a4bc5968dd28890294148c65ea8cbfb9b643f46866f45d14aeac623f6be"
+        },
+        "pelicanbench/empirical_nlp.py": {
+          "generated_source_sha256": "sha256:06be7463e9388710f2689efe35a02e1674af9863a6e7b44a703a7a2b1256f734",
+          "meta_sha256": "sha256:0f67f898cb6cec94f65c3ba617a1e92a6b0757be0fa92a80088be45582f6524c"
+        },
+        "pelicanbench/human_study.py": {
+          "generated_source_sha256": "sha256:ad264b084475467e78044c719dfb5635d0ba3f0ab69767881cea6a0e0dc2626a",
+          "meta_sha256": "sha256:4bd070c1af02405926ef23cc1f0c575836e9907644075fb72bf080ca8aae6ee2"
+        },
+        "pelicanbench/pilot.py": {
+          "generated_source_sha256": "sha256:a9063d7d6396f9fc167901443eddad251fba7cfb751989cdd0c487bfc2a558d2",
+          "meta_sha256": "sha256:af7272e5da0b58f0ae219f971526611453507b39d8a6034cce63fd99eed60ea1"
+        },
+        "pelicanbench/prospective.py": {
+          "generated_source_sha256": "sha256:e626833b7473f0fc8bd51149832a87d9a3d9a5bf8dde400bcdc8fd6a79271a79",
+          "meta_sha256": "sha256:f3c55bd290a00113b463619ef5dfa2deb94d72f87d8f0ad8f2d004b4bc61b6dc"
+        },
+        "pelicanbench/qualification.py": {
+          "generated_source_sha256": "sha256:9d155862155d15f78b2b93ce46e5a054c7d0ac23f293332418caeeb5a9ca9c77",
+          "meta_sha256": "sha256:6e715c01895b9fb951657cbed52309f1b3738087e4199cad7dfd72eced9da841"
+        },
+        "pelicanbench/scoring.py": {
+          "generated_source_sha256": "sha256:ecd8e35d34f8175067a23c2ffe50af18683dada273be51a1d8679e881899b7e3",
+          "meta_sha256": "sha256:520ea9d7fc445a4ae9e8c1a0eba36473a2bebbb2ca45c1dd9862c5dfd40370f3"
+        },
+        "pelicanbench/simon_corpus.py": {
+          "generated_source_sha256": "sha256:87505916e9319a5a1f25158286506c1c35c140912d5744009e035c390fc3b460",
+          "meta_sha256": "sha256:2562a08586c2679e71bfbddd4299acd9c8d9245a1a968a04f4903c33304db90c"
+        },
+        "pelicanbench/simulation.py": {
+          "generated_source_sha256": "sha256:8bb2458317b0157252336859ee1421848ca966bf84f8441308f8a37d2ccf6de1",
+          "meta_sha256": "sha256:c22061ebf5c6164a111a5b11b667eebd7ddaa62c520392a7e8560bc9ef1efb51"
+        },
+        "pelicanbench/svg.py": {
+          "generated_source_sha256": "sha256:96979372a861e3fe5ae4e9105ea2074ea6aef8bfca3048409513d0c27bcb946d",
+          "meta_sha256": "sha256:729292ca550b374bebc6c010c4b4457ca4ae2f8871df23d9ab647dbaeb687cc6"
+        }
+      },
+      "first_head": {
+        "pelicanbench/adapters.py": {
+          "generated_source_sha256": "sha256:95acd8f351a09674cc0988bebe558c481c2325715e9b52c19859f9100197f106",
+          "meta_sha256": "sha256:40eebacf9b7d24932cc0c12f9ddfc1bf53a0b6854bfc0b9b53a7cb5e3d602f54"
+        },
+        "pelicanbench/autonomous.py": {
+          "generated_source_sha256": "sha256:ba7e53ae972c1bf13a4fcdcef871b724203e57ed9b2e44d4ee42cb40e99de49a",
+          "meta_sha256": "sha256:7a86dc723837edecf530b74d300370ad9e94b6b1a4345719476e42a1ad3e2788"
+        },
+        "pelicanbench/candidate.py": {
+          "generated_source_sha256": "sha256:25243361e0cca45ff2d05fe158887709c8a40bf5be0e53d8940657468cff11cc",
+          "meta_sha256": "sha256:e7ac213d8a5d5144ddfa674d59537aa9b780da0076403af88e3cd65b5f9dc404"
+        },
+        "pelicanbench/canvas.py": {
+          "generated_source_sha256": "sha256:67866fecb14cfebe5aee0b2b441857654467a98509ec79c8a638b4205d08a376",
+          "meta_sha256": "sha256:8337af0c4106390d1c3bc4da61916adc36a117e653e1d7baa815d1ca882d6238"
+        },
+        "pelicanbench/contracts.py": {
+          "generated_source_sha256": "sha256:0d65c6816e06b1dde5417b05b99cfde043ad8b89fa72a3993c668c357d7d6a2d",
+          "meta_sha256": "sha256:298862382d77afa60e62dd6514a167b02f14fb5d7dcac7931b6497a4cfd6f188"
+        },
+        "pelicanbench/empirical_nlp.py": {
+          "generated_source_sha256": "sha256:06be7463e9388710f2689efe35a02e1674af9863a6e7b44a703a7a2b1256f734",
+          "meta_sha256": "sha256:e42fd936e6bfe15ae074e699eb8b7dbc368f007390cb6157e04f04320449d2b4"
+        },
+        "pelicanbench/human_study.py": {
+          "generated_source_sha256": "sha256:ad264b084475467e78044c719dfb5635d0ba3f0ab69767881cea6a0e0dc2626a",
+          "meta_sha256": "sha256:0e67d31b67511c8f253bf9adf95ac692789b2c6d248dbd3e36956bb48346825e"
+        },
+        "pelicanbench/pilot.py": {
+          "generated_source_sha256": "sha256:a9063d7d6396f9fc167901443eddad251fba7cfb751989cdd0c487bfc2a558d2",
+          "meta_sha256": "sha256:7f1ca17a1e49befbbdf94ae54e03d41ce09d9ccaa3193279efe3327c0d5031e4"
+        },
+        "pelicanbench/prospective.py": {
+          "generated_source_sha256": "sha256:e626833b7473f0fc8bd51149832a87d9a3d9a5bf8dde400bcdc8fd6a79271a79",
+          "meta_sha256": "sha256:1bfbd64128f798676c2aaa0e3881e56ae5d8f1d4b996d7c2e3d60a2182233c42"
+        },
+        "pelicanbench/qualification.py": {
+          "generated_source_sha256": "sha256:9d155862155d15f78b2b93ce46e5a054c7d0ac23f293332418caeeb5a9ca9c77",
+          "meta_sha256": "sha256:8caa028584b29c9be49331d143f76dfa3292b5aea338505e02504e17083b9806"
+        },
+        "pelicanbench/scoring.py": {
+          "generated_source_sha256": "sha256:ecd8e35d34f8175067a23c2ffe50af18683dada273be51a1d8679e881899b7e3",
+          "meta_sha256": "sha256:aeb2c88baa4e1ceb62d71e192d055eb3b83cc2bf126c5383878b8d9423343005"
+        },
+        "pelicanbench/simon_corpus.py": {
+          "generated_source_sha256": "sha256:87505916e9319a5a1f25158286506c1c35c140912d5744009e035c390fc3b460",
+          "meta_sha256": "sha256:0931ef54fb5aaa8b495541d5eb89a9da27b4de79823aef348dc50b3ce48311c5"
+        },
+        "pelicanbench/simulation.py": {
+          "generated_source_sha256": "sha256:8bb2458317b0157252336859ee1421848ca966bf84f8441308f8a37d2ccf6de1",
+          "meta_sha256": "sha256:cbcb961ce1f10fcbc986a18362e7047041b5a91e4849c519d253f52c33aec5eb"
+        },
+        "pelicanbench/svg.py": {
+          "generated_source_sha256": "sha256:96979372a861e3fe5ae4e9105ea2074ea6aef8bfca3048409513d0c27bcb946d",
+          "meta_sha256": "sha256:cd4ba988392d79adbd1ac09e48c7eb65d81f40b939ea9d30000b06f1d16b8787"
+        }
+      }
+    },
+    "archives": {
+      "baseline": {
+        "bytes": 41602233,
+        "config_fingerprint": {
+          "test_execution": "c7b3409dbea5",
+          "test_selection": "ff6f513c0e17",
+          "timeout": "d3052321fdc3",
+          "type_check": "2e38e77b22c3"
+        },
+        "entries": 1725,
+        "killed": 3677,
+        "path": "/workspace/scratch/d339addda7e3/mutation-survivor-work/native-ef77d632.zip",
+        "recorded_commit": "6c94651937916015199a8e5e911d613bb6cac5ca",
+        "result_inventory_exact": true,
+        "results_sha256": "sha256:a5553ede748f7983f8ad8984da524eccfba42a13339980537cddc8606f3300c3",
+        "sha256": "sha256:f0a10b83f07018a61f439545d8d3e1f649162c36d4f5043e576f4f989817e84d",
+        "stats_sha256": "sha256:717c7e03f0932e643efc128bf88c34e287bd278f971c0cd4a10cf1da786e462d",
+        "survived": 1445,
+        "total": 5122
+      },
+      "current": {
+        "bytes": 43053228,
+        "config_fingerprint": {
+          "test_execution": "c7b3409dbea5",
+          "test_selection": "ff6f513c0e17",
+          "timeout": "d3052321fdc3",
+          "type_check": "2e38e77b22c3"
+        },
+        "entries": 1931,
+        "killed": 3679,
+        "path": "/home/agent/pelican-depth-native-artifacts/mutmut-results-pr256-reconciled-head.zip",
+        "recorded_commit": "f5955b1c9b07098c372919bf456a0f51a04232b7",
+        "result_inventory_exact": true,
+        "results_sha256": "sha256:d410ddd3716eb222732111758ffd693af44f4afae823432578126981f34c5028",
+        "sha256": "sha256:97cf66f9884aefd82716aeebb641f02f223c27c13279ebb706b5c53c5c122744",
+        "stats_sha256": "sha256:41c1f627beb09ae6cf59f535296218d2dbf140b5d6db069d8a24d2c70dc686e5",
+        "survived": 1443,
+        "total": 5122
+      },
+      "first_head": {
+        "bytes": 42896999,
+        "config_fingerprint": {
+          "test_execution": "c7b3409dbea5",
+          "test_selection": "ff6f513c0e17",
+          "timeout": "d3052321fdc3",
+          "type_check": "2e38e77b22c3"
+        },
+        "entries": 1883,
+        "killed": 3688,
+        "path": "/home/agent/pelican-depth-native-artifacts/mutmut-results-pr256-first-head.zip",
+        "recorded_commit": "de1706b2026e654a42b830747f852ccf2f0fe5b8",
+        "result_inventory_exact": true,
+        "results_sha256": "sha256:b25654460afa1f50d15cb0dba5512f63c7fee704790317b1520b9baabb0a0ad9",
+        "sha256": "sha256:c8511e83f6b345980e3086862a579e5e6b4acf534d5c170b52ec5a77ddf9d02c",
+        "stats_sha256": "sha256:5c0a6c0e518623e8dd4545f49162f25f9d99f0995f8187c8f113d0683eb8b4fc",
+        "survived": 1434,
+        "total": 5122
+      }
+    },
+    "current_source_bindings": {
+      "complete_archived_python_source_set": true,
+      "complete_archived_test_set_matches_head": true,
+      "context_sha256": {
+        "benchmark/mutation/provider-redaction-survivors-v1.json": "sha256:34f19911b0fc94a038d0ac662991a0d482b7ee768ad11019763f2a900a23e4db",
+        "pyproject.toml": "sha256:bbde1165de1ae5dfa188cb858e3325edaa3a4b5378f871af84087907cd464607",
+        "tests/mutation/test_provider_redaction_survivors.py": "sha256:b0c607a27589cb06fa027d3458f1f3878991ceab8ba1afa02271996a51035432",
+        "uv.lock": "sha256:fe6e3c99156f8453fa0c91a8fccd8c5832305eda30dd2fe48d38cb70849f483d"
+      },
+      "python_source_file_count": 99,
+      "target_original_sha256": {
+        "src/pelicanbench/adapters.py": "sha256:5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+        "src/pelicanbench/autonomous.py": "sha256:4f226f1ef1b92e27011b53763c1541d08fab437c0459639dde85836fa1f5f9a1",
+        "src/pelicanbench/candidate.py": "sha256:84ff31c85d8672e466643e5766af97c1720bc273382dca1b8e29aa19c551d2cd",
+        "src/pelicanbench/canvas.py": "sha256:5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+        "src/pelicanbench/contracts.py": "sha256:3887e73a62a3f9fe20dd74392baa2ce778cff11205bf9fd4bb017db5eb11625e",
+        "src/pelicanbench/empirical_nlp.py": "sha256:7d968f9f4dc7b42403b451cab2cb6d3754f46fb4e1a3edfe2fe7411d3da9ad0d",
+        "src/pelicanbench/human_study.py": "sha256:5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+        "src/pelicanbench/pilot.py": "sha256:6a833f851727cb97c56ff2a76cab97bd13e5042cf8b813a0d374c68eaf9043dc",
+        "src/pelicanbench/prospective.py": "sha256:13a0c261c116fcb0a690132ca765c2f0923e945e29d6650f0fd6f21c27b6e7f1",
+        "src/pelicanbench/qualification.py": "sha256:67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+        "src/pelicanbench/scoring.py": "sha256:ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+        "src/pelicanbench/simon_corpus.py": "sha256:a2c7a7596b99ad80e5797ae1df24ccd9e57ab7eb199f9136f5e9ca9cbe95d2e6",
+        "src/pelicanbench/simulation.py": "sha256:7d6a60a7e092ebc50da22ac45828de317ec25d2e7c462c28879a2a24433bb5e0",
+        "src/pelicanbench/svg.py": "sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f"
+      },
+      "target_originals_identical_to_first_head": true,
+      "test_file_count": 196,
+      "test_sha256": {
+        "tests/agent/test_agent_harness.py": "sha256:ec6ab7038860087ac7a76647bc70fa36ddbb8aaf1b1ef107b81671cd7e193a3a",
+        "tests/autonomous/test_autonomous_recovery.py": "sha256:afa1b057874ff13bb6f64b444c3e5359cd78f7902202be835e243c3a135624e6",
+        "tests/conftest.py": "sha256:2ba7f56a832c6d0307bb5cfe912d44f02c877f3ae166fd101ed90fedc2162728",
+        "tests/contract/t14_allocation_fixture.py": "sha256:40a9ba35ec726d398da5dff4697b363371ac32362a3b8a00ba0d7d1fa55ddca1",
+        "tests/contract/t14_import_fixture.py": "sha256:78a37b152eb2ecb9cf4428ea14e878e3e6bc44170b30cb7f9e656544b691a7f3",
+        "tests/contract/t14_import_transport_fixture.py": "sha256:b0c67635753f59137b7dcc78ad823aacf20a8b9b0df931974e70a99473bfb596",
+        "tests/contract/t14_storage_fixture.py": "sha256:e53e4c4287a7786b81c48acd40ab8cb9a24fd2d490a5afcf25a6add802df1e1e",
+        "tests/contract/test_acceptance_transfer_record.py": "sha256:2e1cb8c92a7047994e5894acfd467a465a6ee95f747888447f6b0bd102231b0d",
+        "tests/contract/test_acceptance_transfers.py": "sha256:a988b36f30afb7ad55fd5864968ca4b6cecc24d85775def52cde64a6e22dd664",
+        "tests/contract/test_bootstrap_integrity.py": "sha256:1562ae6acb3060f99a716906a42ee4d40a1d0887361b5ffd605944817c7d3d7e",
+        "tests/contract/test_candidate_permission_scope.py": "sha256:30ccef81eca16c16f110ce149a8a8548b36cbe546b45f29feef81d90b8990729",
+        "tests/contract/test_canvas_browser_contract.py": "sha256:7ec0beda6130252d8fb021f96e307e30a39ed777f1bc29cdb6151baa0fc53a10",
+        "tests/contract/test_contract_operations.py": "sha256:47ff6f4fc87ce3c69f2c9bb2adf6db4e50e47701e77c79b99bb509916fd609a8",
+        "tests/contract/test_contract_recovery_comparison.py": "sha256:e1d437c5aa18714e15cb722e8760e367d22b9809b9cfd5d365ea494273c2edd8",
+        "tests/contract/test_evidence_archive_privacy.py": "sha256:1fba7abf91c277616ccebd6ce4d37825815f89399a85e9d24ae14b79ee05e6a0",
+        "tests/contract/test_immutable_release_publication.py": "sha256:e4c2af3731d60ba08ed4a8e138d6168afaa84e524daf9df8f3318ef536c7cddc",
+        "tests/contract/test_learning_existing_boundaries.py": "sha256:852414e85943f1a954ab9f48c81a8dfca215641ee54aa025d7b3d3643b84ce5a",
+        "tests/contract/test_longitudinal_scaling.py": "sha256:ec86b9a9104348639013e50fd4fdda03f1f56bcbfdc7a9fe1655666b269bdd93",
+        "tests/contract/test_merge_pilot_replicates.py": "sha256:dab748426e177975fd835b02acb4aa30de1360f5ed9fd99997a8b0ed73f9a400",
+        "tests/contract/test_namespace_compatibility_runner.py": "sha256:cec1deb6482d9d02ca6a322b28a3e6af55bb10da973d9096a45505523f9a3520",
+        "tests/contract/test_ontology_registration_preparation.py": "sha256:e06d5bb356de9e3740169d3aa64a966f3907c29c7b77176fe1285ea4897b9cc7",
+        "tests/contract/test_ontology_shacl_runner.py": "sha256:9b6e3e905e9750f8356b40d223125a8aec75e0dc6fd5b7953df80f185f1b4f41",
+        "tests/contract/test_penpot_loopback_relay.py": "sha256:af4b175032c1c6a0dbc80095bca44cd0fb019445662898ce6d4d35faa9afcb3c",
+        "tests/contract/test_penpot_native.py": "sha256:f4315d806018000d2be8fe52d1e73fe1d45231cc0c8e8364533988c7e754f949",
+        "tests/contract/test_penpot_native_exports.py": "sha256:e6b08450633f76e682eab3d86b161f1c3d715f254413f014ab19865e11b53dd4",
+        "tests/contract/test_penpot_reference.py": "sha256:a141ad0bedd7c8ee1470d202101e67908be6586b3fd61994c04eb87c9f32cdbe",
+        "tests/contract/test_privacy_workflow_config.py": "sha256:1dc52bfcf3c43e8b2e6759300a92949bb870ea9ab4de45d126a46f92cb3150c5",
+        "tests/contract/test_python_version_qualification_isolation.py": "sha256:a4f041dd0366434f54d3fae48aabdf508e9ac80899630f80e586794fda8bfc3a",
+        "tests/contract/test_qualification_checks.py": "sha256:9eb5520591e188d7a18bffdd562f23087070834613388abc96940af84f22987b",
+        "tests/contract/test_release_input_handoff.py": "sha256:d2fed0db68a48ba7ca303e804ee7c9bf1cab1840751f16d66ff3f1c964623038",
+        "tests/contract/test_repository_maintenance.py": "sha256:33419692a925b645e3964a3af3db954b4f1e42d571240bd5c00a3a63c941de59",
+        "tests/contract/test_repository_maintenance_config.py": "sha256:5b248c723fc31a40ff017f563acc321f755c22418091b3ab37d8d6c4420e1a79",
+        "tests/contract/test_simon_corpus_operations.py": "sha256:6e5f2ba28437a1c77b476619758f1c4cf18ed8caeddd7d72a3465843bc93d5c2",
+        "tests/contract/test_source_mutation_campaign.py": "sha256:6bd21e3a98ea007c4014ad08799df44765b4a4811c97692fae8f10ab5eda219c",
+        "tests/contract/test_source_rights_operations.py": "sha256:49b0755dd4b5f381e707761d02599d62cdaca82a0041965d15c411504c14d764",
+        "tests/contract/test_static_explorer.py": "sha256:50a6802b3932eb38dd66defe8f2c02dcae2e28d20792177b8f40848b51430b84",
+        "tests/contract/test_t14_allocation_fixture.py": "sha256:eb4967152e3296ba8584715954037dc2f259eae69d37d01fbd3ebad87403250b",
+        "tests/contract/test_t14_candidate_package.py": "sha256:9d78f42945f0b8cdbf42dfe151c19af1734f572e659aadd5bc319d53a62305f3",
+        "tests/contract/test_t14_diagnostic_package.py": "sha256:2abaaaecad0574f13b21adb9a4a11b10c96236f86f15f24d2012ec211ab86c1d",
+        "tests/contract/test_t14_import_fixture.py": "sha256:b6c74eaa04c544fc8bc90b83657910f48490fd32c104d64d1de6c49f9c88b3d0",
+        "tests/contract/test_t14_import_transport_fixture.py": "sha256:d74661122c762587e7c04cfaa60b0dbccbc5ee9bc999d938f897a5803fa9d51d",
+        "tests/contract/test_t14_pending_freeze_packet.py": "sha256:e484354af5b0cbfcead9053401d12501ee4043a830f4cd145b75f6aa9b0f0ad8",
+        "tests/contract/test_t14_prefreeze_preparation.py": "sha256:ab8ee2cac390332f8c0552c3dd962a2d8d2cc829d934733a272fc58d462a53e5",
+        "tests/contract/test_t14_prospective_statistics.py": "sha256:3775c78e3461d8ab1c62f17c9326718ac7e13ab40d5a945a9ec495421febdb16",
+        "tests/contract/test_t14_storage_fixture.py": "sha256:51ef46c419a419ae0d92c9626ede28bc87e352eff5e4ddf6e1ade694669dd7db",
+        "tests/contract/test_t14_workflow_preview_bundle.py": "sha256:12dddbafb96a6dfb03f47045a3ac9cdfc7dc772e7c937a31a4618c56008e9d4b",
+        "tests/contract/test_t14_workflow_preview_manifest.py": "sha256:ff7163232fa7203b60ad1f896932a362ff823866eb4cc0de037564ddef0f246a",
+        "tests/contract/test_t14_workflow_preview_v2.py": "sha256:2751d88dc83ccafe36ec002e739f8d3e833da1773fc3d2a90373c9dc6cf2940f",
+        "tests/contract/test_tagged_contract_recovery.py": "sha256:bce24dd744c60833181aeaf21f1f94c3474fa080f8f679ae93b4e6d84c13d79e",
+        "tests/dst/test_deterministic_simulation.py": "sha256:bbf71220e32d0b2c0fcd8a89fdf739257ea2954c32e0c3e51c6fe6dc1e4f22e1",
+        "tests/e2e/test_blinding_cli.py": "sha256:31a3e74eb16909db66e42db6cfc902cd72347fd875d4b993741de79226c67946",
+        "tests/e2e/test_execution_hardening_cli.py": "sha256:fc97a3ec354e2ed33ebd4cbce11efe2ebbb560f318df539b1996c65cea70a22c",
+        "tests/e2e/test_judge_sensitivity_cli.py": "sha256:289a8fb84360849438359fd9b6fc9bce4a9c8fd9ede1e96d4c6e71da0c54ec05",
+        "tests/e2e/test_mocked_campaign_worker.py": "sha256:3e88f8f3938edd684b6f15369a5082d7f97c7f82eedb194b74184440f9a28f5e",
+        "tests/e2e/test_operational_readiness_cli.py": "sha256:3d5b66deebe142a7eca7d2b68411b5a68f670c9ede8639b69f44602eff0a2285",
+        "tests/e2e/test_pilot_quality_cli.py": "sha256:922e63b7fd1bf3866f12a2c94262be784911a3dabb3792a5ee5c2cec941cfe0b",
+        "tests/e2e/test_preparation_cli.py": "sha256:696293e6fd3b620ca7b9409ef32cc716df8c38b33dd210c5df79e8eee83865a8",
+        "tests/e2e/test_quality_pipeline.py": "sha256:9e769121a6685805e3d8619d97d8441c30a9c3becce473b3736dc97b83bc3847",
+        "tests/e2e/test_review_workflows_cli.py": "sha256:5a7834d6458c922daf2eb6ca5ce10ceb91396990aae27bde120fa852845f3325",
+        "tests/e2e/test_study_freeze_cli.py": "sha256:e254b8a6e5826857ae9aef9727603f817a31f184c072679929bb74f64becdd0d",
+        "tests/e2e/test_t14_custody_cli.py": "sha256:938ca8346b9c0ced22163a4aa10803850edaaa3f9c784a72ce53b5ba7dba71d1",
+        "tests/edge/test_bibliographic_rights_metadata.py": "sha256:8f286cce2fd8c0d3f480aeb28f949526e1b488a70ceca382b5383b8ca8609b0f",
+        "tests/edge/test_boundaries.py": "sha256:5d6365db839f261e10ce9f7f977fb6a524b4e88a0fe63beb0418d3c2e59a73c6",
+        "tests/edge/test_candidate_qualification_boundaries.py": "sha256:428bbd327358fdd9d96e3736d66ee2408ef5bdb3221156cf787ce87f76d46576",
+        "tests/edge/test_corpus_identity.py": "sha256:d5073652a9a72ceea5fccb79896589310fce2f5ccf4d2f733814de070756ffce",
+        "tests/edge/test_human_contract_simulation_boundaries.py": "sha256:08760f7fa3a53a0b9ca6a84279c72f31af77713290d7b4a2188c2ccdffe25e84",
+        "tests/edge/test_longitudinal_integrity.py": "sha256:afe9fb6018e03427bd5ff7fafabf774bb10d396a26d325ec8deb900eb23f0c53",
+        "tests/edge/test_ontology_boundaries.py": "sha256:dce2e1db3f3a053b1f69e5cebfd61079973d62519d544d1b614dcb311b394ed8",
+        "tests/edge/test_reliability_estimability.py": "sha256:e01b832fc04f20b07e91c7a28ba22c486d09e1453985c39d62e45cacbbf808a4",
+        "tests/edge/test_simon_corpus_limits.py": "sha256:40ff02aa757a67b409045acac296275bc09add646d480ce2ff78e5e7c6d8e342",
+        "tests/edge/test_source_rights_limits.py": "sha256:6ca6d788e0cecf72f16162bac99b6b052b363eaae5a5e78765ea5fb0a1cff0da",
+        "tests/edge/test_static_audit_duplicate_definitions.py": "sha256:953c956fe06e0b4acc7413f6b043ea3b89f8f34d59b1d7b0aaae687e5e7044c9",
+        "tests/edge/test_study_freeze_fail_closed.py": "sha256:dbe303608af325ecb3721edd784501b90cf7aa7956860f8adb0ebdbb5e26f392",
+        "tests/edge/test_task_public_boundary.py": "sha256:3e3f8114a58ead1e5ecf061aa7bb03131199dade678da371da39ad5bcc09cab5",
+        "tests/edge/test_trajectory_integrity.py": "sha256:78337fd361fa9ec528f7c003f45bd9cfb24ad1b3964f024dbbd4fd12efaa3533",
+        "tests/integration/test_blinded_reassessment.py": "sha256:265439e022f8d5c9fc58b2e01503660ad791baa46e894911b15f4d75caae8aee",
+        "tests/integration/test_calibration_operations.py": "sha256:692adf1623be03ea4a164a208dca33462e4fedb9e38afff1c3134dba62860bd6",
+        "tests/integration/test_campaign_ledger_reconstruction.py": "sha256:1dc836dda020512c481f3d21ef4f9b21dbd8d2e6bc613b100ca77f81ad0b839d",
+        "tests/integration/test_campaign_orchestration.py": "sha256:bf3cdbc1f540527e1346c1ce02d90eac6432d7b6967b63f8f3845c911e1aa175",
+        "tests/integration/test_campaign_store.py": "sha256:2dbdb4f2af1d7b576d3a579d18b7db58c9c3a940ee74b00c4da9851b02740681",
+        "tests/integration/test_campaign_worker.py": "sha256:a03973d2b7348fbf2ce671e8f0d206feffd41153a0c39899d3c5312b17dcf3d3",
+        "tests/integration/test_candidate_validation.py": "sha256:919201381e343bdc2eb1a05034e75ccd9990f89bfb9697bc9b30bb65f68c7384",
+        "tests/integration/test_consumer_contracts.py": "sha256:1dc14637a2dfacd8b6652d774b100dfd73aef3e3af435056014e3225c699ba80",
+        "tests/integration/test_corpus_identity_cli.py": "sha256:dd43f2df17117d902f8aa5af5714eb3674b7feedf6fb508d5dd5ce4922d615b4",
+        "tests/integration/test_empirical_nlp_bridge.py": "sha256:5eab54cffe8add62f5e89fcd34247a67f42e6f2487a301fa79b07ba4a71f4b05",
+        "tests/integration/test_hub_publication_preflight.py": "sha256:7846315070a377333e88ad9cf3a34796276c48103aa9d7ce43601b32f92ecd48",
+        "tests/integration/test_human_collection_http_v2.py": "sha256:8859fcda824852b95ea34f6dd49746423e9505efd8c29ebcdeb9b8a6aac99cca",
+        "tests/integration/test_human_collection_operations_v2.py": "sha256:473e84f89d54e730e33093f4e95b850226f863164c6413cb14e13933cb0b782e",
+        "tests/integration/test_human_collection_v2.py": "sha256:17719f521b2ebf93b765a653037ea37ddf46db27489584d9ecc5cb63db42f9c8",
+        "tests/integration/test_human_study.py": "sha256:1546137542967b7255d03cc3c7c15d12af8db5ca80f98771c91a0fc900f16f1e",
+        "tests/integration/test_human_study_exchange.py": "sha256:1e6d232cbba472dc51ff01b8452363cf0da27d370e92dee663ba2685a34cdae1",
+        "tests/integration/test_issue_workgraph_sync.py": "sha256:ca656d613a1b5aaaea2541174484b2b2497498c29a3d8d9c3df11a3465e64b05",
+        "tests/integration/test_judge_panel_calibration.py": "sha256:6aab1e2ff5c082f964b3b595932af3f9ab5343ac2e1fd270be075bee819ead8b",
+        "tests/integration/test_judge_sensitivity.py": "sha256:4ae171e3a9d778a5f49ca0677ec9a53d321d241043686add6c14d59e53a341bd",
+        "tests/integration/test_licensed_history.py": "sha256:d08cd6b6a9d5db2cc0d6fd8c9830d0a19c06fd9ea503cec524d488907eea5e01",
+        "tests/integration/test_mock_provider_pipeline.py": "sha256:96bedcdb2c5a0c58397d7d1e60080d5c5fe031fa5df15034e8ff632dc03e2030",
+        "tests/integration/test_model_qualification_runner.py": "sha256:2d28fa4b81d40ada2b3ea376ed2c87df764076e473d85217d2d937ec34fe9810",
+        "tests/integration/test_operational_model_qualification.py": "sha256:9dab3cde3258d99fac04112fb761a317011a8d23245c5c1f1e63ade9b385ba70",
+        "tests/integration/test_prospective_plan.py": "sha256:c40fd6a2c9c97f94155e14db5e452df712a4ded64208e7e5a8c208d135f9da65",
+        "tests/integration/test_protocol_lock.py": "sha256:b74d4756ad0264715f628bfe4717cfd0a4c121e3f71f1521e16734d23daaff13",
+        "tests/integration/test_provider_secret_retention.py": "sha256:b6b8716ad7f04b3c7a40306b3ab0c30f12d40e30d6d6f061524d3361dd766608",
+        "tests/integration/test_qualification.py": "sha256:8032b799408a7ca2dc575493c4aa3bdf2a0ef6067e4981cec131277e0381e0a4",
+        "tests/integration/test_response_retention.py": "sha256:fc7931b06fac67770f95457bdbdf4b961f3d2374f072505d2251ddbf719ad9be",
+        "tests/integration/test_retained_model_qualification.py": "sha256:a85119174471949aefa27250c62f892f68e98c0baec6e56d9da175108bd9bec8",
+        "tests/integration/test_review_provenance.py": "sha256:1f87aca0b1b8d7f5c59d5c45e29d7a001b331a78695a8d2811286b7350df2348",
+        "tests/integration/test_scoring_evidence_boundaries.py": "sha256:9f26214971507eaedebd5ab748e8a0442af54c3e334ef940320363cbf1761119",
+        "tests/integration/test_simon_archive.py": "sha256:0c3d64ff3977defb1e27910789cc1a9049917136c5cad3c8b370910d7e8e74b7",
+        "tests/integration/test_simon_corpus.py": "sha256:4f692a0ac2a061a014e16617638d0f67e4e8e56a656383d9871647880c525c7c",
+        "tests/integration/test_verified_calibration_receipt.py": "sha256:951771d624f3b5ccb6d07dc610ad8f2c21e972fbfbf3dfb44d70f00ce9952904",
+        "tests/mutation/test_decorated_method_behaviors.py": "sha256:01dc085dbbbfeeccff569a92612625610a1e51b463e5b7819af4ff1b018d06cc",
+        "tests/mutation/test_decorated_receipt_behaviors.py": "sha256:d0880310e758d66280147de6679c9c04ee3284a4787eb4bf5274040f679eb0f2",
+        "tests/mutation/test_mutation_sentinels.py": "sha256:5747ecb48e852d2f8cdf2e97477957de54ab84b8df3b4874224f82b73b029318",
+        "tests/mutation/test_provider_redaction_survivors.py": "sha256:b0c607a27589cb06fa027d3458f1f3878991ceab8ba1afa02271996a51035432",
+        "tests/property/test_core_properties.py": "sha256:2637f482e4b6ad4167514eb882097bf3090efafb86e9ffe81c80a90ab4f1a68e",
+        "tests/property/test_generated_safety_properties.py": "sha256:c778db6eda9ac36dd7b847b4609aa430a21a7d8b62dfd28d99db3309f1185d8b",
+        "tests/property/test_source_rights_properties.py": "sha256:350ebe8e26d95b1faf219cb7d25c421de9078378bf8a6401678521a302adf889",
+        "tests/test_assurance_render_bridge.py": "sha256:5a4f6c2976539466ea48ab143a30f200819ddd2d021a6855653127161e9ee637",
+        "tests/test_calibration.py": "sha256:908e9e79966e68f1e294183a98e056ab4893ba12865fd83424327c3bb97febbd",
+        "tests/test_canvas_environment.py": "sha256:fc3c37f5a336bc0454d59765c35d1aa762a84078c9b17ca64e3c25cba1b75a63",
+        "tests/test_clean_clone_replay.py": "sha256:65eb4abfc0067d558c083a077c023af0e3bf3aac7dbb6535187b5c94c57d675a",
+        "tests/test_cli_event_logging.py": "sha256:2e7dcd0a353ba069c6c178392b9e21e070956c73d4c43fcbdfe4910fc0bfb4d6",
+        "tests/test_cli_extended.py": "sha256:8ffbca82b16c5dfad61631e8464cbb580ce89a39983d437b504e542b73d60466",
+        "tests/test_conductor_install.py": "sha256:3d30e674790873357f3d421c1ec15f9a611c9f8108c21630d98ba9cd8a72f253",
+        "tests/test_corpus_learning.py": "sha256:91e9da160a24e1d7e8b7abe75b469fdad63e9945df0bc24661814295016f36e5",
+        "tests/test_cycling.py": "sha256:2154f41a20a9977ba18b4880cad88ddd1a681ca7cfe80f3556f4f67ce3ab1f80",
+        "tests/test_cycling_cli.py": "sha256:c3d6f953c0837c7001c5bcd347b12582a42946918b875dd5dc499b0c7d403b64",
+        "tests/test_cycling_programme.py": "sha256:77652e7e64ea196f5c94395b89ad0b7fc871d9ff4b6bb0aa976d85312b1065f9",
+        "tests/test_cycling_svg_animation.py": "sha256:77a1b20a6667b32efc8835c946ffb588ec35e30bc064cc66682ec629e78332ac",
+        "tests/test_cycling_svg_fixtures.py": "sha256:7813da9f12c4e774537863e8748b14d65018303852df55dcbae8abc7abec8b1f",
+        "tests/test_design_assurance.py": "sha256:e0dd803ea04c9d9ddbff64421980d640affeaea01f660d0ec8d8962730bda888",
+        "tests/test_drift_registry_media_ecosystem.py": "sha256:492a081d05c8dc99d0cee4f651349f478f624e6a35c61bc638b69b710b9315ba",
+        "tests/test_ecosystem_publication_verification.py": "sha256:72b447c3e2008739d975e49c500f1f253f2c0937293565e940201fb0b6d41899",
+        "tests/test_fuzz_corpus.py": "sha256:3af25f00160527f44903955337c7efd8a68faf344ed0092e29b0498ee7c4082c",
+        "tests/test_fuzzing.py": "sha256:dc60fc05b109d5ff2259c0b442646477fbd3f31608fa90e5e50916e491e7d5f2",
+        "tests/test_generate_sbom.py": "sha256:20e1996ff3de237225f94917816117512be51f9e790a347500d1d664b89e5759",
+        "tests/test_hub_publication.py": "sha256:3fab6e0884d9fcb632a788f7182e1a3effe8e94c31059d5845bde6f9e99acc53",
+        "tests/test_human_eval_exchange.py": "sha256:28916ebde8b4c3604fb256a679dbd60d9ad95e94ab09379b97f623f0954d0b17",
+        "tests/test_interoperability.py": "sha256:f3975bc5e676d2a8db8570e9a22bacd80cfd6a064a427783bc34b2fb7c98a325",
+        "tests/test_io_models.py": "sha256:e54f940ab336181c16b479b5053f667e4fee61c0f278ac9b1e57c83790472c16",
+        "tests/test_judge_firewall.py": "sha256:4e07c62c69d4b78a04ebc55ed12d489d7feb87c7b80905f76ed40d068e442d87",
+        "tests/test_longitudinal_repair_trajectory.py": "sha256:26a32bdf5db1cee27b890a9de45c571d1baec3f4e5757ed7b66e4551ce42e19e",
+        "tests/test_measurement_edge_cases.py": "sha256:5c9523a47b1612fb7b9ee3b3f9b394f3c8ff5f0ad2948fc757b404e8a9a43e76",
+        "tests/test_metamorphic.py": "sha256:e52caf940e044c217dbc4276f95c7275921b44d7730ca14c9251ad1e0ee9a6a0",
+        "tests/test_ontology_taskgen.py": "sha256:a924e1182c4c6d9a2001285fb384da88e17652894e258ac51267ac2edea33a73",
+        "tests/test_power_simulation.py": "sha256:3edd05618df806fb925ea9d59f7e10679de5fa150698b5b8b2e331b51b3279aa",
+        "tests/test_release_packaging.py": "sha256:4be877b16f4384560de7ec0e6c4de8f688aa593a8195ce7efc92ad692bb15c3b",
+        "tests/test_render_bridge_unit.py": "sha256:c51e47db93a80fdb5940d96d19efe21f788c8de353dbb355d7ce3d0bf0c46fbe",
+        "tests/test_renovate_authority.py": "sha256:5b788a4952f69a93cd55fc77cabe1e33a02b826fa0612d4106a909691008fc2e",
+        "tests/test_runner_manifest.py": "sha256:9ddddfa3efbde729c0b69d5e0b01c256999efa495806e95470d2135cd6ecf95f",
+        "tests/test_scene_cli.py": "sha256:93cf867500101df6bb96b4cd3ded86476f0a8d69e440e4fb98d7286e675b8e24",
+        "tests/test_scenes.py": "sha256:778c69259c0c82328e35b2a30b4d926581571df789cfa2bb9db2becb9202ebf9",
+        "tests/test_schema_generation.py": "sha256:d8d646934ff9fe3fa5868771881812d88076ff1f6cdf8744275d1bd522bc7536",
+        "tests/test_source_rights.py": "sha256:efe0e4cb1d7fa6d1e8940838c2e8417d52653c819ee9215cbaa7ee0dc3f7bfbc",
+        "tests/test_statistics_semantic_human.py": "sha256:1096f81dd3039df7ff18dfb1cec1a7c9b0c0962e36ab51424099db8d1513e9b6",
+        "tests/test_svg_scoring.py": "sha256:86c24e041f96f4f51c54c8c22c952a14c5ce85fbe6f27aff9e697a5bbfec371c",
+        "tests/test_t14_custody.py": "sha256:c4b655f074b8735454c13de18c0ec4349ad88d3818aee11cc51c77bf4938d06f",
+        "tests/test_t14_rating.py": "sha256:25b7b3fb76a5741117ce271e99f957ad58ce04009433cefbaef4785981cacd2e",
+        "tests/test_t14_statistics.py": "sha256:714ddea515ea762cf39a1dcf54f893b337b9954def0eba95e1b0a0422c46a428",
+        "tests/test_timeutil.py": "sha256:5aef8a6fd74313ffabe6099ee15580cad4ee304ee2ee33a5f6ae9324041e7407",
+        "tests/test_validation_cli.py": "sha256:ae8a128395251d837af452b22d66335d107ffc0851adadc0ec62471e48d156e7",
+        "tests/test_workgraph_release.py": "sha256:78c911df3b38da226e939467b42089b97dea8d247efc315c12441da9886c71bc",
+        "tests/unit/test_adapter_mocking.py": "sha256:66759da3f019435a3f12c5c00670dbe2cd22989665a5bca43d6bbfbcbfbeecde",
+        "tests/unit/test_blinding.py": "sha256:921c52dc9d136b492d4c87a863f3c259a694b8b5af92ffbc1346938e5d1c5985",
+        "tests/unit/test_canvas_atomicity.py": "sha256:f053d8feacd701ac4198a848134f13d9ea55016c4b5d87823890e934ad45fa88",
+        "tests/unit/test_challenge_commitments.py": "sha256:1961118f04ed0a4c9142707bddd79ed71e7a9b36dc639b8dd4bd458f9a5d832f",
+        "tests/unit/test_challenge_validation.py": "sha256:bae7975b41ca7578d1086f70d1d37d74014acb71b6799aa02a65cef1b299eea4",
+        "tests/unit/test_crossed_candidate.py": "sha256:d4105bb2a74fc0e11d96902ce81a0f849e7c089c06298b14fee543278c9a2ccd",
+        "tests/unit/test_crossed_precision_reuse.py": "sha256:711e9f91609f6d1b1ba8c39659c9146961fb4620084b421292df85ff9a09a3d9",
+        "tests/unit/test_crossed_qualification_reporting.py": "sha256:dae71c0e0a3038cb48065327d7ebf51494f14c45d1e8f2f6fea6b16d4f1aca08",
+        "tests/unit/test_crossed_reml.py": "sha256:0824a6304f8e8dd19ee4054c5c6ae17e375b32239002669928043c96fbc87842",
+        "tests/unit/test_crossed_scalable.py": "sha256:f5935db9fa747e746e76281a58d4676dc562c5161c930f3a2561d6befef4f503",
+        "tests/unit/test_explorer_callback.py": "sha256:09c2d5b5f71260ecc9afb807eae189643812704005dc561dd8ec51116d3f8a0b",
+        "tests/unit/test_fixture_profile.py": "sha256:4475464bd9245be0ff5db7a1b5b4f7905d7ad6fe4fff1a929145bfeccc4898f6",
+        "tests/unit/test_human_agreement.py": "sha256:1d2e0ee67f9b2fee512116b57b86dfef99344c918ee45fa60fc27c4cd2570b25",
+        "tests/unit/test_human_reference.py": "sha256:027ad4f48ec797429af4958dbcdfdb143082097ff2914fdf11bf278dfd292c75",
+        "tests/unit/test_human_reference_runtime.py": "sha256:a810ea09d48f705f1da3a396078203cb54ea8d948cb3f7876597fd3f8dc01e76",
+        "tests/unit/test_judge_calibration.py": "sha256:da549d0a5cb46309f641f613ae2bd9063cc7242b3f9c4d63fe9e49c679b6344d",
+        "tests/unit/test_local_cpu_canary.py": "sha256:4230813aa60bd0f2c2de0806d15631bdcd88503ff5bbc3faad153dbd419b60ef",
+        "tests/unit/test_mock_services_edges.py": "sha256:cbac0cc745176c07467760825b46e116a652d3fee8124dc1758ddd462a1868d9",
+        "tests/unit/test_mutation_workspace.py": "sha256:2510fd606cd9cdd6ebd00e1e6fc8da025470ed74f06e5c0df99552e651f1a65b",
+        "tests/unit/test_optional_runtime.py": "sha256:9951111d697502adc8ee7ffdc00d17a75cbfc392db8ed705d529fcf1eea24ec2",
+        "tests/unit/test_publication_metadata.py": "sha256:61cf26b66072dbf68b7ac177340a31f9fa0e60fb851fe105a00613bd56635a8b",
+        "tests/unit/test_publication_provider_preparation.py": "sha256:655a582becc93b55624e4f8ba6052e9e92b888934cf1494e028f6c66630d6e31",
+        "tests/unit/test_publication_references.py": "sha256:a81c845bb493a4d196b73c7bc21f0e2642ec82d5a42466024fe2c1819975b3c9",
+        "tests/unit/test_publication_release_version.py": "sha256:fc8d837d0393518904023a8edc60bc70a971c10fc24fefff4ad389d49654d864",
+        "tests/unit/test_python_versioning.py": "sha256:e5c21a664d4fc5f91d404882e9b463ba2af345773e18b059374f9543e899de75",
+        "tests/unit/test_qualification_actions.py": "sha256:c2ac5e0a7cee0431c81d6d70a3e142c3156616fdaec42f1d7ee5f4600b2af4c4",
+        "tests/unit/test_qualification_readiness.py": "sha256:c716772c8ec5ce6a46ccaac7b618aec0e0b7c8cc1593473fcd6f199c64d20b0d",
+        "tests/unit/test_quality_configuration.py": "sha256:183e4c5421710af20b2775016686b0800f06c557257a242c5f046d503e0ae492",
+        "tests/unit/test_quality_gate_script.py": "sha256:44ce886213c965f644fd4f895b495f5a1e08d7b106246d60bca30e9aaaf85a3b",
+        "tests/unit/test_rendered_text_audit.py": "sha256:bd4c3cbe7a96214881feb68219adcf2259518602dfbeaa98ae992c9ed7a0cdc5",
+        "tests/unit/test_scoring_range.py": "sha256:7211ad89f23a5d1a6000bb544c1e09c89efbc015ebc6b6c095e20eda37cdb7df",
+        "tests/unit/test_static_audit.py": "sha256:2128d75479a3f0a0c6480a098c294d897c72d3e2ffa2d16f516de54ad3d9010e",
+        "tests/unit/test_svg_namespace_audit.py": "sha256:56985c49528c17bce9be374e9017072fa6b6ccc97670fade0e7f29d3df3d427d",
+        "tests/unit/test_svg_survivor_regressions.py": "sha256:833945398f0f5b3e0e9826be6522904b9645047f0066f153ff6a50c6c9b9280b",
+        "tests/unit/test_test_matrix_diagnostics.py": "sha256:f3d283f6dd60cd5d077c8781596768371b5cb8845d7537919a8552655a4d52d2"
+      },
+      "unmutated_source_sha256": {
+        "src/pelicanbench/__init__.py": "sha256:5db25a69d2e6b19ed7053ef23a5dc2c301f1d75f700a91ad7214cd3dfd82248b",
+        "src/pelicanbench/application.py": "sha256:fb8ce0d4ef7dc2966eb1b3a6858c51b871646a8a4cf24b65c6114cd730e6e513",
+        "src/pelicanbench/assurance.py": "sha256:405a6c3b8efa71e366b2de030533ac6646ae7dab94fbaadd4fa0d929a9aafed5",
+        "src/pelicanbench/blinding.py": "sha256:073d82d455a34783bd3fbe5331b0fbfd7d0cabe4b49cb6455b9c1ad2c4730298",
+        "src/pelicanbench/calibration.py": "sha256:146bc231c9e738f217e235808cf3d28b27aca038687102768f129e175e7fd8b1",
+        "src/pelicanbench/calibration_ops.py": "sha256:6eddc2fc6413df958d47dd04164397afa6c70f8d20eca6a35fc3644ac7c0f824",
+        "src/pelicanbench/campaign.py": "sha256:89697246994d6041401727fa5f4e769fee05336c3bb75251f4142512b0dfe1da",
+        "src/pelicanbench/campaign_store.py": "sha256:c72cb9a07094a08b1f8f18e76f40d741452162251eed0f734dea05fc1e0d233d",
+        "src/pelicanbench/campaign_worker.py": "sha256:2e7526b9cae696edef5c8417e700d78197e02930e78157e7ebae5e24b7717430",
+        "src/pelicanbench/challenge.py": "sha256:20f8a217df8b214c79c4c4a1d9f1351f466def11a2e2143b37d129083742dc7f",
+        "src/pelicanbench/cli.py": "sha256:d0444e7c8525e370573bad0f67b15160801925a4c8eaa5b0cab3af784ca77030",
+        "src/pelicanbench/coercion.py": "sha256:3dcb28e36b859984d03daf332f05ee29d300754a3ed10ad17b7d08658a126c55",
+        "src/pelicanbench/conductor_docs.py": "sha256:f825f1a2cfbe420a78c902c07923d0a36a9e7d1f665ae6b28e83b3f632ea5061",
+        "src/pelicanbench/corpus.py": "sha256:b6409037c2805e861666f4c3ce91bc0d8cb8fffd70311b0fd3f834cf2f68d5e9",
+        "src/pelicanbench/corpus_cli.py": "sha256:e2d0d6318dbb14a417ae41bd3f62d36498a4ea17a893fa7a5673d48d0f99a54c",
+        "src/pelicanbench/crossed_candidate.py": "sha256:a0c39f32aa98d076ddbc9e19edb9a5faae723bf60dd797ccc8508de07ba31788",
+        "src/pelicanbench/crossed_reml.py": "sha256:23d069573f7d490dee13fb6bbcd1cca8a0d5822c1f05546962150ecbc7504359",
+        "src/pelicanbench/crossed_scalable.py": "sha256:bfe52f17c7c3598f0f2659ab24d5cd982e78a25b0dc9ce8ca7c1ee6f3def8f4e",
+        "src/pelicanbench/cycling.py": "sha256:4ca896b5701f743504c64d657e32196b5fc509a34aed3ec3cb663c2dd3cee90f",
+        "src/pelicanbench/cycling_cli.py": "sha256:da711eabf33cf49cd418aa16d74fc1d101b8dd3f8058150473592c9fcdd6ae6b",
+        "src/pelicanbench/design_assurance.py": "sha256:8809b4ff0336d498e25aceb2d527d995369813e0d2eebb82b916e91425a59d8d",
+        "src/pelicanbench/drift.py": "sha256:91773b8b3712fac52bee5621c1eec7b93cc692b4f477de2de2da7adba56be4fe",
+        "src/pelicanbench/ecosystem.py": "sha256:565cecd20291e00706ac4779d3f65e4b5010172b5ce6a0accdde75b6789d3413",
+        "src/pelicanbench/environments.py": "sha256:456fac066cefb34caa461548b25f9f6510abfd80b3fd69851e4cb7fe6df8fc07",
+        "src/pelicanbench/event_logging.py": "sha256:05aa326e1d67ca35f5304db4d94dcc79e5e1544021c38ca2a0990e6b68068b22",
+        "src/pelicanbench/explorer.py": "sha256:56535a51031a52c0cfdb629f51b8c29410337e988b5aceedaf4fe3cc3f9649d6",
+        "src/pelicanbench/fuzz_corpus.py": "sha256:1470a3bdbd1a94dee2e9eea7a64d1b64f22c015f27a72fd27e262bab1d34375b",
+        "src/pelicanbench/fuzzing.py": "sha256:84cc19460b9eaf6a1da2ef42d94207cbe18814779b03790fc775478837e76293",
+        "src/pelicanbench/hub_publication.py": "sha256:e517b62cc62921a3a4d40860b0c70f1fc9d486d1dd3e5b94d702cc38191c1604",
+        "src/pelicanbench/human_collection_http_v2.py": "sha256:af93c12ef309d2491cbe903ef54109416460d63ad547833029fbe0d0acaaa4d3",
+        "src/pelicanbench/human_collection_operations_v2.py": "sha256:75b9dadf7de199284a6b1d6a949a0e79e8270fc98e8357f6e181bff375613c01",
+        "src/pelicanbench/human_collection_v2.py": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7",
+        "src/pelicanbench/human_eval.py": "sha256:a841f8b620449ea2fad74116757457a415a523212e80e53ee1ea04f65282e8d8",
+        "src/pelicanbench/human_reference.py": "sha256:56a019b2243d3865ca4bd2f3beefdb358197c81f4bd80db93268f909e22f5dc2",
+        "src/pelicanbench/human_study_exchange.py": "sha256:bbf38bd6eae2e500bdabce990a450c435c15c579188119e37883199faf01991c",
+        "src/pelicanbench/image_analysis.py": "sha256:3cfa03774dbcbb9eecc24111591c8440180a7bd432526640a9f084a97badb30c",
+        "src/pelicanbench/interoperability.py": "sha256:7fcab77be36ff919706912e7ecac9f860137520d699418084054a6a545487b56",
+        "src/pelicanbench/io.py": "sha256:39b1f7c0dad9765ba2b51c0f0253ff98008c3283e1e141c5e2f28a76c4ae6014",
+        "src/pelicanbench/judge_calibration.py": "sha256:d36f6815c993a345c437a0d33e55426feaf629a80761a554148f82b03285d855",
+        "src/pelicanbench/judge_firewall.py": "sha256:fe8cd3a9d2d3c39190a7694578af6cd1fa62c8d3b6c07ba5bee552bb5c5315b6",
+        "src/pelicanbench/longitudinal.py": "sha256:21a18f7c74ace89204128480da6f90842ffe13ddecfd2435b1e21991e53cab32",
+        "src/pelicanbench/manifest.py": "sha256:e062c0e8e43f2408da091ddcabda2011f29857119185607a53bf258417dfd6e1",
+        "src/pelicanbench/media_contracts.py": "sha256:49f2c66e3b88aa18a3e32c84d24f8b2ac230748864c51ef2a857f9efea9dbe9c",
+        "src/pelicanbench/metamorphic.py": "sha256:42b036728b546cbbbc0cb2198da7171fbd8a4554cf1c3c6730f2f352cebf97ef",
+        "src/pelicanbench/mock_services.py": "sha256:7eb002338ba0b66af147f629b830a69554c91da676279c1eddd6ad688a5eef72",
+        "src/pelicanbench/models.py": "sha256:8f59118fe8c926a18125e8f64e2c435c3c939236c81b3c9345eba136c7996e3a",
+        "src/pelicanbench/ontology.py": "sha256:c1eb03c9ea3d4fbf6f67afae33787dfed0fb7ef41f47a6bd3215f8fa600aa8d7",
+        "src/pelicanbench/optional_runtime.py": "sha256:9682c542f779e1cedf07c6ede60a01bd5df176a5c8afe6c981c76c2377513ee3",
+        "src/pelicanbench/power_simulation.py": "sha256:652ff2065c79a441ccc7683cc7d75f2ced685e6c2f965cf5b3cce518e19df72d",
+        "src/pelicanbench/protocol.py": "sha256:2b78a23c7dff8f0a90eb43dbd012e2db1b2ee70c5d89a35eea7df12b10c840d7",
+        "src/pelicanbench/provenance.py": "sha256:2042d77dacd3ed922dbed058b22971209d31e8a6a4b83c08df81bb1073fb63ed",
+        "src/pelicanbench/publication.py": "sha256:15e280f3b4941b8943d11d249e89f2bd4036da5a7aec93d3fa07c82de4e25654",
+        "src/pelicanbench/publication_references.py": "sha256:98e8345d043d27ae5dfcd10918f4c9dcb1c585b360ddd07894b524bbf667c7b8",
+        "src/pelicanbench/qualification_readiness.py": "sha256:22e14866e57f62756252a0832d73a689ab8d519dea0e343a12186acd7ffc938f",
+        "src/pelicanbench/qualification_runner.py": "sha256:26772ab65a18385d385b339b0cb896d3632f8af41f917071a49b5aa92c51c62d",
+        "src/pelicanbench/reassessment.py": "sha256:21543dcf8866d0b2fcdf3997d445f1308d6929dbfd6fa9c6c5feb4ab512e7ca8",
+        "src/pelicanbench/registry.py": "sha256:f009c3839bac34b61d292f023ab70ee7c82529aac9184f62831229bafb9c3b0b",
+        "src/pelicanbench/release_manifest.py": "sha256:52fd973ffea41b5cd91d66910121ea9097d0e40690020f2fd1c85ea4cdb93a5e",
+        "src/pelicanbench/release_packaging.py": "sha256:f6f5b2fddf5c304bc81f9c39d2ec7e64ed1c5b6ccb5db456b610b4a0f0c1f495",
+        "src/pelicanbench/release_records.py": "sha256:a8ae79b3722c8192d1ac9a8f29471a030e0b7cc44f3a3fb160ac6f924ea86664",
+        "src/pelicanbench/render.py": "sha256:223c3c8b63f3807ed70c256b9befb6c7346f5100a1cf63deb7a6b3b565182b02",
+        "src/pelicanbench/render_bridge.py": "sha256:36e5e8a430997ed1ea79a1b981d241b0bea255667343fcbf016f65a76b6d8c1a",
+        "src/pelicanbench/rendered_text_audit.py": "sha256:8a57f4da2b4d57c7ccf0d7e699e8a934ece6bcd98f981f6927c96c2c9dc44bd0",
+        "src/pelicanbench/repair.py": "sha256:7a09463525fb55dd1a13aeaa204a69b48457384dcb5f7574fa6039e572d63bce",
+        "src/pelicanbench/response_retention.py": "sha256:a66a2c4661998e85c3d04c030ef2d1cc914423a5035e6cb415cd42bd3b57d4b9",
+        "src/pelicanbench/runner.py": "sha256:3dee4af1143486d5cf49e6158ff719743c38fea6672d1d3d231713ed508d1c27",
+        "src/pelicanbench/scene_cli.py": "sha256:53cd00b9a468608aa2e1cd97738f0929509dc363385ba8e9834af0b4d37e0f3e",
+        "src/pelicanbench/scenes.py": "sha256:b612fa32bce81859c39985524236e953559d1a9faf700a868ff264aec91d8560",
+        "src/pelicanbench/self_learning.py": "sha256:0a52d4fa6077eb676a3eee35e8f171702446137c3d310ba16eba986482e1017c",
+        "src/pelicanbench/semantic.py": "sha256:20669b902b91fe09579af02d2a18eb04b549fc37c1c2a182208e5f2637d96339",
+        "src/pelicanbench/simon_archive.py": "sha256:5b8da606f8e98ec3d73e62e59062f523fcb3cb223e7494c4ff95eaa54015a032",
+        "src/pelicanbench/source_rights.py": "sha256:e38217cb72063a87e6a72e5289065476a7aac2ba766ee0bf7d5e83b318839d3c",
+        "src/pelicanbench/statistics.py": "sha256:30bd67de61bb6caa384f6fdfb2222747b66e5a2fb029debdd2578eab36148f6d",
+        "src/pelicanbench/study_freeze.py": "sha256:a7ea32d11271eb9d88aa48ca0c28270896fa2e75b7a722e2611a02c35d256ac9",
+        "src/pelicanbench/svg_namespace_audit.py": "sha256:2c3630fd4c9e73046adb14aebd249844d8eb180f3990bacdf5677401f2bea2ad",
+        "src/pelicanbench/t14_custody.py": "sha256:30e60da08988d8a3efe6954fecdd7555264b99f2f3bd1e4a46b9e93df07d047f",
+        "src/pelicanbench/t14_rating.py": "sha256:59a4e856b158dca424fa10bb9dfe6585f3c56b11c7241dd50db904367cd65e30",
+        "src/pelicanbench/t14_statistics.py": "sha256:62cae96da011730cefb95a49c4561bb74434789a25011118cb912dce03a10075",
+        "src/pelicanbench/taskgen.py": "sha256:a13d6ddaa70ef5de6f9d366366d2d484cfb75c36750ce7a30c70b8365e573845",
+        "src/pelicanbench/timeutil.py": "sha256:de999cd3bb2b476724c11747ffb9491acc6a761eb56f3fc12825197f99213fd4",
+        "src/pelicanbench/trajectory.py": "sha256:e31b584c4b4ffb3bea6692af4e0768a1f8b20ab9f52585dbc0c9b8fbf1dca1be",
+        "src/pelicanbench/validation.py": "sha256:1b5337af18f9cbe0e7c038edf5cc690239ee562cbc621b707239016eac80da45",
+        "src/pelicanbench/verification.py": "sha256:51e2008bb713be62e344d3ae7d24621d3e91cec152b68cddfbaec012a2259d57",
+        "src/pelicanbench/versioning.py": "sha256:7c82ae05adc105db53d57a9334a2b32f20d793297a0599e2c4e3aeb652d00783",
+        "src/pelicanbench/workgraph.py": "sha256:d0bfb387458d5ec526e769d6f128b9ad10e8e677f8a9aa8c522f97a4835355b3"
+      },
+      "uv_bootstrap_requirements_sha256": "sha256:89d38170d7aabd57cbe56fb66fe7b826ec80be6b7455801d159c7f038ecaf9b6",
+      "workflow_sha256": "sha256:765ccb4e9f7963ca5191ccc892f454766496be160850f4e596ba2a5c99ff632b"
+    },
+    "executed_test_merge": "f5955b1c9b07098c372919bf456a0f51a04232b7",
+    "provider_head": "5f6a55da18079e5de4c63611d520b7f09460ddb8",
+    "schema_version": "pelicanbench.current-native-source-bindings.v1",
+    "source_tree": "79acf083d9e3e7014de5fc4460ca218e0e9893d9"
+  }
+}

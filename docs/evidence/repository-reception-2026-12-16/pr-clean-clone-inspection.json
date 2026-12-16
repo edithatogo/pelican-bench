@@ -1,0 +1,41 @@
+{
+  "schema_version": "pelicanbench.hosted-clean-clone-review.v1",
+  "observed_at": "2026-12-16T01:41:33.649518+00:00",
+  "run_id": 49691543340,
+  "published_head": "5f6a55da18079e5de4c63611d520b7f09460ddb8",
+  "executed_test_merge": "f5955b1c9b07098c372919bf456a0f51a04232b7",
+  "tree": "79acf083d9e3e7014de5fc4460ca218e0e9893d9",
+  "passed": true,
+  "platforms": [
+    {
+      "receipt": "clean-clone-macos-15.json",
+      "python": "3.14.10",
+      "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+      "harness_result": "HARNESS_OK",
+      "cairo": {
+        "cairo": "1.18.4",
+        "configured_cairo_binary_sha256": "sha256:cc18a6634dafed3ef3a070a7b25699a43a4113b89d47af8f7c56c15652074b3e"
+      },
+      "replay_artifacts_verified": 11,
+      "manifest_sha256": "sha256:d1b5b5fe44d34e438029b24d65c70c31bfa9ecd416f2dcd6da56d907e49d9b2a"
+    },
+    {
+      "receipt": "clean-clone-ubuntu-24.04.json",
+      "python": "3.14.10",
+      "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+      "harness_result": "HARNESS_OK",
+      "cairo": {
+        "cairo": "1.18.0"
+      },
+      "replay_artifacts_verified": 11,
+      "manifest_sha256": "sha256:d1b5b5fe44d34e438029b24d65c70c31bfa9ecd416f2dcd6da56d907e49d9b2a"
+    }
+  ],
+  "comparison_result_hash": "sha256:c8f92d7ea27e78d5e99b48308e1b5aeb5fe1ee920910ac23de1c55ed34db7e85",
+  "native_macos_source_sha256": "445ed8208a6e4823de1226a74ca319d3600e83f6369f99b14265006599c32ccb",
+  "native_macos_source_url": "https://cairographics.org/releases/cairo-1.18.4.tar.xz",
+  "limits": [
+    "Technical fixture reproduction on observed platforms; not independent study evidence.",
+    "Native operating systems are observed runner images, not immutable release images."
+  ]
+}

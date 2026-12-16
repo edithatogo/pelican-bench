@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0.0",
+  "received_commit": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c",
+  "reviewed_head": "5f6a55da18079e5de4c63611d520b7f09460ddb8",
+  "executed_test_merge": "f5955b1c9b07098c372919bf456a0f51a04232b7",
+  "source_tree": "79acf083d9e3e7014de5fc4460ca218e0e9893d9",
+  "files": [
+    {
+      "path": "protected-integration.json",
+      "bytes": 983,
+      "sha256": "c43d66f80f525493e99d689e2208ed49ee80bcd836c42a6fd93ae5476a606061"
+    },
+    {
+      "path": "protected-gate.json",
+      "bytes": 22344,
+      "sha256": "eadfaa6a581216201be15e33bd977cc506a722c4e62c0ed7f5e84f0f02ac6ec4"
+    },
+    {
+      "path": "receiving-execution.json",
+      "bytes": 18675,
+      "sha256": "ea4d681c104b46c7d10a0d27028ca50d83a7e440790d9e8f3c7440a6d164691c"
+    },
+    {
+      "path": "pr-container-version-ontology.json",
+      "bytes": 2460,
+      "sha256": "74037d58fb5f1676b2a2b59484a4f42fc5f1a319c9f260fff9c386e9a6475ec7"
+    },
+    {
+      "path": "pr-runtime-inspection.json",
+      "bytes": 3644,
+      "sha256": "15fd4c36995479131c7b0e54d33de51a5dd3e3e9d98481d3ccf76ecccc253d35"
+    },
+    {
+      "path": "pr-clean-clone-inspection.json",
+      "bytes": 1733,
+      "sha256": "be55fe5dee47be559f00a15c4caa6996cb005740784d75acd9b5ad3cb2ade167"
+    },
+    {
+      "path": "pr-assurance-health-profile.json",
+      "bytes": 19568,
+      "sha256": "702d89cab25421ebaccfd32abb3bd4adf624d283cf54335b7e762f2085352ddc"
+    },
+    {
+      "path": "historical-alint-notices.json",
+      "bytes": 6230,
+      "sha256": "731a4af223fd4e6712f2998fec0dbfa38b7e2f34546ce5e936e7ebb75443fb68"
+    },
+    {
+      "path": "pr-source-mutation-review.json",
+      "bytes": 100961,
+      "sha256": "ab6140c20301110367e548fc60c36efb98fd39e5a1d2aaa6d9168c253a9a1f73"
+    },
+    {
+      "path": "pr-native-review.json",
+      "bytes": 23645,
+      "sha256": "d27d2d7dc9f347d68e0171f5a33c1fe59d6c9ec1a68be16f903d718085c137d7"
+    },
+    {
+      "path": "native-outcomes.json",
+      "bytes": 348004,
+      "sha256": "1b699b9557940c535d1156fd4a87f64a3abbb795f170da806d6f1d3c9d1c8854"
+    },
+    {
+      "path": "native-survivors.txt",
+      "bytes": 100169,
+      "sha256": "d410ddd3716eb222732111758ffd693af44f4afae823432578126981f34c5028"
+    },
+    {
+      "path": "native-source-bindings.json",
+      "bytes": 52696,
+      "sha256": "981f1584ddac025db9e0832e2e266606a82ee8c126172f9bad9d043708cf7c9b",
+      "derivation": "Explicit SHA-256 content identifiers; original source receipt and its digest remain preserved."
+    },
+    {
+      "path": "upstream-freshness.json",
+      "bytes": 19673,
+      "sha256": "e7be459d0478575ddf764522557538b0a0ea3466778b6cc5e3a4e2f4709377e5"
+    },
+    {
+      "path": "upstream-freshness.md",
+      "bytes": 11021,
+      "sha256": "fbe24a29668c649d71f39e99c633385c2e113f7ed3e3e15995974debdbc456a3"
+    },
+    {
+      "path": "renovate-intake.json",
+      "bytes": 75270,
+      "sha256": "891abdaf761332752e8bedbbdae3270e6b21c4cfcd8b2b9270c96ed0588e249c"
+    },
+    {
+      "path": "renovate-source-bindings.json",
+      "bytes": 2439,
+      "sha256": "d98a4a83fd6edebc0f5b63b32bc115be5c57af944c9bc1e4501f1391d2d52e16"
+    },
+    {
+      "path": "security-settings.json",
+      "bytes": 1039,
+      "sha256": "12db8fbf7454cce029c994c5b4ebee011da1f8b789d898add085b8dc9ba1de4f"
+    },
+    {
+      "path": "workflow-holds.json",
+      "bytes": 2761,
+      "sha256": "8f2996a0eb383ab62b266abd5b1f6581b9a859ff354ac24a9d0bd4893aa25428"
+    },
+    {
+      "path": "receiving-core-review.json",
+      "bytes": 10367,
+      "sha256": "01a3de1dd4d41743b4d506afa3aa206237c87c46c08007d5a402e60f655a345a"
+    },
+    {
+      "path": "receiving-ci-log-review.json",
+      "bytes": 1461,
+      "sha256": "ab2e55ee8a10889cb65dc8aa925fef0abc84f0ba2eabe1e202d6d191a6a2d7f7"
+    },
+    {
+      "path": "receiving-ci-log-retention.json",
+      "bytes": 365,
+      "sha256": "dc8f32531ace9f6f433428d7d3aced7516d6e4c23c595bf588badbc2b5cfe3ae"
+    },
+    {
+      "path": "receiving-advisory-review.json",
+      "bytes": 33780,
+      "sha256": "0a769dd60cc7696885f60ceed6bf89ad7ee3e71975c2803405f6405434972f30"
+    },
+    {
+      "path": "scorecard-public.json",
+      "bytes": 12344,
+      "sha256": "9b0c646f05514226a7188db0f3aa0b0b1407c86a03b1e9c1a75443db58fa488c"
+    },
+    {
+      "path": "fair-raw-observation.json",
+      "bytes": 1245,
+      "sha256": "c962889ccddb0c38c53d4ad4936dc61a11402d624aa99d23d3217448bd08bdb6"
+    }
+  ],
+  "raw_archives": "Provider ZIP identities and digests remain in the component receipts. Exact raw archives are retained in the bounded local evidence collection; durable Library saving is recorded separately after verification. No public deposit is claimed.",
+  "limits": "This index does not replace each original observation's time, source, execution or acceptance boundary."
+}

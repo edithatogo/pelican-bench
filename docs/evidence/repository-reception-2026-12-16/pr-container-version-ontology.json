@@ -1,0 +1,81 @@
+{
+  "schema_version": "pelicanbench.hosted-core-review.v1",
+  "observed_at": "2026-12-16T01:23:37.555908+00:00",
+  "head": "5f6a55da18079e5de4c63611d520b7f09460ddb8",
+  "executed_test_merge": "f5955b1c9b07098c372919bf456a0f51a04232b7",
+  "tree": "79acf083d9e3e7014de5fc4460ca218e0e9893d9",
+  "run_id": 49691543343,
+  "canvas": {
+    "passed": true,
+    "runtime_python": "3.14.11",
+    "uid": 65532,
+    "image_id": "sha256:ca3902f5abcbbaf9941dc2165192607b05c7ce3479e729ea34ee017fd7286f35",
+    "source_bindings_checked": 9,
+    "build_inputs_checked": [
+      "envs/pelican-canvas-openenv/Dockerfile",
+      "envs/pelican-canvas-openenv/Dockerfile.dockerignore",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "container_restrictions_verified": {
+      "NetworkMode": "none",
+      "ReadonlyRootfs": true,
+      "CapDrop": [
+        "ALL"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges"
+      ],
+      "Memory": 268435456,
+      "NanoCpus": 1000000000,
+      "PidsLimit": 64
+    },
+    "checks": [
+      "reset",
+      "add",
+      "reject-event-handler",
+      "atomic-rejection",
+      "undo"
+    ],
+    "scope": "transport-neutral reset, step, rejection and undo; no renderer or server"
+  },
+  "versioning": {
+    "status": "passed",
+    "steps": 53,
+    "python": "3.14.10 (main, Oct 26 2026, 14:17:03) [GCC 15.2.0]",
+    "uv": "uv 0.13.15 (x86_64-unknown-linux-gnu)",
+    "source_bindings_checked": 111,
+    "sdist_rebuild_wheel_identical": true,
+    "shallow_recovery_qualified": true,
+    "missing_and_inaccessible_provenance_rejected": true,
+    "actual_tags_modified": false,
+    "published_release": false
+  },
+  "ontology": {
+    "conforming_sources": 7,
+    "negative_fixtures_rejected": [
+      "bad-tier",
+      "missing-concept-id",
+      "missing-feature",
+      "missing-relation-id",
+      "multiple-concept-ids",
+      "non-string-id"
+    ],
+    "engine_versions": {
+      "html5rdf": "1.2.1",
+      "owlrl": "7.6.2",
+      "packaging": "26.3",
+      "prettytable": "3.19.0",
+      "pyparsing": "3.3.3",
+      "pyshacl": "0.40.1",
+      "rdflib": "7.6.0",
+      "wcwidth": "0.9.6"
+    },
+    "scope": [
+      "Existing shapes only; no expert or empirical validation.",
+      "No namespace registration, semantic import or normative change.",
+      "Not full-harness evidence or independent reproduction."
+    ]
+  },
+  "overall": "passed within stated scopes; other protected and full mutation jobs have separate receipts"
+}
