@@ -28,11 +28,13 @@ must be held until the vulnerable frozen inputs can be renewed. The integrity
 contract verifies their exact frozen bytes; the freeze is not a security waiver.
 The other 22 uv installer calls across 16 workflows use the patched hash allowlist.
 
-Update this file, the uv container digest and the corresponding provenance in
-one reviewed change. Check the release's dependency metadata and every admitted
-wheel hash, run the offline tampering tests and inspect actual hosted installation
-on both CI platforms. The current Renovate allowlist does not commission a
-second updater for this file; updates require review.
+Use [the reviewed bootstrap update procedure](../docs/bootstrap-updates.md) to
+prepare the wheel hashes, source inventory, both resolver image references,
+deployment version guard and container provenance together. Renovate discovers
+this requirements file within an explicitly restricted manager scope and groups
+its PyPI/container candidates for review. It cannot accept a proposal or fill in
+independent qualification evidence. Automatic merging remains disabled for this
+bootstrap group; hosted writer commissioning remains an open requirement.
 
 `BOOTSTRAP_LOCAL.sh` installs the resolver into its own temporary environment,
 then synchronizes the project with `--locked` and the Python 3.14 selection. It
