@@ -1458,9 +1458,11 @@ omits the hash-locked Python bootstrap because `pip_requirements` is not enabled
 Enable that manager only for `tooling/uv-bootstrap-requirements.txt`; its default
 file matching would otherwise include historical evidence snapshots. Group the
 PyPI and container candidates for review and keep their automatic merge disabled.
-The existing narrow quality-tool automerge policy remains unchanged. Migrate the
-already enabled dependency dashboard to the current object-shaped configuration;
-the repository validator already accepts this representation.
+The existing narrow quality-tool automerge policy remains unchanged. Preserve the
+boolean dependency-dashboard setting accepted by the hosted validator pinned to
+Renovate 44.166.0. Its first PR #260 run rejected the newer object representation
+even though a local 45.34.3 validator accepted it; validation evidence must name
+the deployed tool version.
 
 Use an offline proposal helper to validate version-specific PyPI wheel metadata,
 the named Linux/amd64 container manifest and its configuration digest. Prepare

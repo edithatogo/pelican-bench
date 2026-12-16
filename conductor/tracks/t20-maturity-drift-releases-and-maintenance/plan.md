@@ -314,12 +314,19 @@ D065 scopes a bounded continuation of the existing dependency-writer obligation.
 The [bootstrap procedure](../../../docs/bootstrap-updates.md) prepares coupled
 installer/image updates without installing them or accepting its own proposal.
 
-- [~] Discover the current bootstrap requirements with a restricted Renovate
+- [x] Discover the current bootstrap requirements with a restricted Renovate
   manager; group related PyPI/container candidates and preserve review gates.
-- [~] Prepare a source-bound offline update proposal and reject partial updates,
+- [x] Prepare a source-bound offline update proposal and reject partial updates,
   malformed metadata, digest/platform disagreement and unsafe input/output paths.
-- [ ] Complete independent review, focused tests, the full harness and protected
-  receiving checks for the final source.
+- [x] Complete independent source review and focused tests, including actual
+  Renovate manager extraction and a no-change replay of current official metadata.
+
+[PR #260](https://github.com/edithatogo/pelican-bench/pull/260) carries this bounded
+implementation. Its full harness, final-head protection and receiving-main checks
+are separate acceptance requirements; this source checkpoint does not preclaim
+those run results. The local diagnostic harness retained one 120-second numerical
+simulation timeout alongside 2,759 passes and 58 passing subtests. Neither the
+numerical implementation nor its assertions were changed to resolve that result.
 
 Current leaf/npm intake, actual hosted writer commissioning and duplicate-writer
 reconciliation remain open in the original acceptance row. The project locks,
