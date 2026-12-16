@@ -1,0 +1,302 @@
+{
+  "auxiliary_lock_audit": [
+    {
+      "baseline": "8b26bf77dafff0a82c8a5542e305f331d7f83811",
+      "package_count": 112,
+      "path": "hf/openenv/uv.lock",
+      "scope": "Existing native Python 3.14 runtime; no WebAssembly qualification",
+      "sha256": "sha256:ddd6932155c1cf2028b130d121abc3e2971a4220f44b51d9950b2241f53c8d3f",
+      "third_party_dependency_changes": [
+        {
+          "after": [
+            {
+              "marker": "sys_platform != 'emscripten'",
+              "name": "h11"
+            },
+            {
+              "marker": "sys_platform != 'emscripten'",
+              "name": "truststore"
+            }
+          ],
+          "before": [
+            {
+              "name": "h11"
+            },
+            {
+              "name": "truststore"
+            }
+          ],
+          "package": "httpcore2"
+        }
+      ],
+      "third_party_versions_and_artifact_hashes_unchanged": true
+    },
+    {
+      "baseline": "8b26bf77dafff0a82c8a5542e305f331d7f83811",
+      "package_count": 71,
+      "path": "hf/human-calibration/reference-v2-runtime/uv.lock",
+      "scope": "Existing native Python 3.14 runtime; no WebAssembly qualification",
+      "sha256": "sha256:65c414c0b6d1a4e5ff4fe6b3598a193c0e7b839a2edd6d98eea9129bc128431b",
+      "third_party_dependency_changes": [],
+      "third_party_versions_and_artifact_hashes_unchanged": true
+    }
+  ],
+  "binding_policy": "Qualified source hashes are the primary binding; incoming main only reconciles Conductor provenance, helper code and documentation outside the qualification fixture.",
+  "ci_retention": {
+    "if_always": true,
+    "path": ".github/workflows/ci.yml",
+    "qualification_json_and_companion_assets_uploaded": true,
+    "retention_days": 90,
+    "sha256": "sha256:dfcdf03aea4f189e9207e7caff571e9f769c867cae7b8a47c7702a9400678fa0"
+  },
+  "evidence_level": "E2",
+  "final_qualification": {
+    "actual_repository_tags_modified": false,
+    "all_retained_sizes_and_hashes_verified": true,
+    "generated_citation_metadata_matches_tagged_distribution": true,
+    "locked_editable_tag_and_commit_changes_exercised": true,
+    "negative_checks": [
+      {
+        "check": "reject shallow release preflight",
+        "expected_reason_observed": true,
+        "returncode": 1,
+        "stderr_sha256": "sha256:c84e8924570883a158a3eecd5fee7a5c34bf7c33e90c4b68d6c221767b0823b5"
+      },
+      {
+        "check": "inaccessible-origin-rejected",
+        "expected_reason_observed": true,
+        "returncode": 2,
+        "stderr_sha256": "sha256:7bcf707badb4e914caa132d1b6292403523b20f21d999dd8788a8ff296db11b9"
+      },
+      {
+        "check": "reject dirty release preflight",
+        "expected_reason_observed": true,
+        "returncode": 1,
+        "stderr_sha256": "sha256:31f67e25b1d76bd9d9125038b9895b02617cf458b1bc2ff84e3e87a915748091"
+      },
+      {
+        "check": "missing-git-rejected",
+        "expected_reason_observed": true,
+        "returncode": 2,
+        "stderr_sha256": "sha256:cdeb5cc36094db5050d398e88cb0109ff6e04f1580348c930dabe0a4e89bdddb"
+      }
+    ],
+    "published_release": false,
+    "qualified_source_count": 110,
+    "receipt": "/workspace/scratch/0312b688c643/pelican-bench-continue-20261216/artifacts/python-versioning-qualification-final-review.json",
+    "receipt_sha256": "sha256:33a00821c0cd6b2662a161cea6aa5b30cc247d67c6775c133799dd4dee835acd",
+    "retained_artifact_count": 6,
+    "retained_artifacts": [
+      {
+        "bytes": 358197,
+        "path": "python-versioning-qualification-final-review/pelicanbench-9.8.7a2-py3-none-any.whl",
+        "sha256": "sha256:9764b2ef0a6ca2e1919a53c953b13cf78cf55932d7cc50b7fb8586d9e4c48eef"
+      },
+      {
+        "bytes": 360782,
+        "path": "python-versioning-qualification-final-review/pelicanbench-9.8.7a2.tar.gz",
+        "sha256": "sha256:2ec9ce10b9881eac2a84e62ed857c0bbc96308aaed93cf63e4d9afdc42260e73"
+      },
+      {
+        "bytes": 358383,
+        "path": "python-versioning-qualification-final-review/pelicanbench-9.8.7a3.dev1+g50f4876-py3-none-any.whl",
+        "sha256": "sha256:225a49c88470de4c3b8aeb318c665911fb2e0e2627f49a7341f722055b81ec6b"
+      },
+      {
+        "bytes": 358508,
+        "path": "python-versioning-qualification-final-review/pelicanbench-9.8.7a4.dev0+g50f4876.d20260802-py3-none-any.whl",
+        "sha256": "sha256:d173ac822168035d288dbdc705d66eac9ec56683991e52d1a0346eae6a6588c5"
+      },
+      {
+        "bytes": 964,
+        "path": "python-versioning-qualification-final-review/CITATION.cff",
+        "sha256": "sha256:caaec357ad51be8624e8dbab1614f107628d8128e72a88fcfc1d8167efca405a"
+      },
+      {
+        "bytes": 1589,
+        "path": "python-versioning-qualification-final-review/codemeta.json",
+        "sha256": "sha256:25f4ae1ce3436a0fa2fabef7c0775bdd479d79cd06fc962572cd7bcdbef3e77d"
+      }
+    ],
+    "sdist_rebuild_wheel_identical": true,
+    "sdist_source_files_verified": 107,
+    "source_hashes_match_current_checkout": true,
+    "status": "passed",
+    "steps": 53,
+    "versions": {
+      "development": "9.8.7a3.dev1+g50f4876",
+      "dirty": "9.8.7a4.dev0+g50f4876.d20260802",
+      "retagged": "9.8.7a3",
+      "tagged": "9.8.7a2"
+    },
+    "wheel_source_files_verified": 99
+  },
+  "findings": [
+    {
+      "id": "VERSION-REVIEW-001",
+      "repair": "Clear inherited Git and SCM controls; disable external Git config, hooks and signing; validate fixture root/common-dir/git-dir before mutation; bind copied source bytes; verify actual repository tags and explicit negative outcomes.",
+      "severity": "medium",
+      "status": "closed",
+      "summary": "Qualifier inherited Git routing/configuration could redirect fixture mutations into a caller repository.",
+      "verification": "Four independent isolation tests passed and full hostile-environment final qualification passed; controlled ambient repository bytes and actual repository tags unchanged."
+    },
+    {
+      "id": "VERSION-REVIEW-002",
+      "repair": "Sanitize inherited Git controls; disable external config, hooks and fsmonitor; preserve linked-worktree support.",
+      "severity": "medium",
+      "status": "closed",
+      "summary": "Release input Git reads could use inherited routing controls and inspect another checkout.",
+      "verification": "New hostile-decoy and legitimate linked-worktree cases passed in independent release handoff suite."
+    },
+    {
+      "id": "INTEGRATION-REVIEW-001",
+      "repair": "Lazy explicit version access through installed distribution metadata; no fake fallback.",
+      "severity": "medium",
+      "status": "closed",
+      "summary": "Initial eager installed-version lookup broke supported source-only reference imports.",
+      "verification": "Actual source-only Python 3.12 reference objective smoke and independent version-access boundary test passed."
+    },
+    {
+      "id": "INTEGRATION-REVIEW-002",
+      "repair": "Restore exact frozen bytes; operational logging wrapper lives in new application/event-logging modules.",
+      "severity": "medium",
+      "status": "closed",
+      "summary": "Initial full-history workflow/CLI edits conflicted with frozen protocol file bindings.",
+      "verification": "Original failed T09 combined receipt retained; all 61 frozen files match after repair and upstream reception."
+    }
+  ],
+  "frozen_protocol": {
+    "locked_files": 61,
+    "mismatches": [],
+    "path": "benchmark/protocol/v1-study-lock.json",
+    "revision": "PB-PROTOCOL-2026.08-r10",
+    "sha256": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59"
+  },
+  "hostile_environment": {
+    "ambient_identity_after": "sha256:6a845723d2159f4be03ce58284815079d3dd73d924612da07b3d9923294696b4",
+    "ambient_identity_before": "sha256:6a845723d2159f4be03ce58284815079d3dd73d924612da07b3d9923294696b4",
+    "ambient_identity_unchanged": true,
+    "environment_names": [
+      "GIT_COMMON_DIR",
+      "GIT_CONFIG_COUNT",
+      "GIT_CONFIG_GLOBAL",
+      "GIT_CONFIG_KEY_0",
+      "GIT_CONFIG_PARAMETERS",
+      "GIT_CONFIG_SYSTEM",
+      "GIT_CONFIG_VALUE_0",
+      "GIT_DIR",
+      "GIT_INDEX_FILE",
+      "GIT_OBJECT_DIRECTORY",
+      "GIT_WORK_TREE",
+      "SETUPTOOLS_SCM_PRETEND_VERSION"
+    ],
+    "exit_code": 0,
+    "final_source_differences_from_receipt": [],
+    "hook_executed": false,
+    "proof": "/workspace/scratch/0312b688c643/pelican-artifacts-20261216/qualifier-hostile-final-review/review-proof.json",
+    "proof_sha256": "sha256:5a58ce6db406bdc598a33ee273dcb43ad4379d99f003db677e5550bf5b89ace5"
+  },
+  "independent_selected_tests": {
+    "cross_cutting_version_publication_and_logging_boundary": {
+      "duration_seconds": 0.63,
+      "passed": 8
+    },
+    "qualifier_isolation": {
+      "duration_seconds": 1.18,
+      "passed": 4
+    }
+  },
+  "legacy_container_recipe": {
+    "actual_container_or_published_image_qualified": false,
+    "files": [
+      "envs/pelican-canvas-openenv/Dockerfile",
+      "envs/pelican-canvas-openenv/README.md"
+    ],
+    "review": "Consumes exactly one prebuilt versioned wheel plus hash-locked runtime requirements; no Git-less source build. Native Cairo/base-image pinning and actual container execution remain documented release requirements."
+  },
+  "logging_review_readback": {
+    "all_source_hashes_match_current_checkout": true,
+    "exit_semantics": "Underlying dispatch exit code is recorded; inability to persist explicitly requested logging makes successful dispatch forms fail, while nonzero and interrupt exits are preserved.",
+    "independent_final_targeted_tests": 15,
+    "log_and_junit_hashes_verified": true,
+    "receipt": "/workspace/scratch/0312b688c643/pelican-artifacts-20261216/integrated/independent-logging-review.json",
+    "receipt_sha256": "sha256:8141781a14a39039212fdfd24eab0293e4b018e5154dd1df53331da2207f5543",
+    "reviewer": "version_authority",
+    "status": "passed_after_one_scoped_repair"
+  },
+  "post_upstream_reception": {
+    "parent_overlap_reconciliation": "upstream255-reconciliation/receipt.json",
+    "qualified_source_count": 110,
+    "qualified_source_mismatches": [],
+    "receipt": "/workspace/scratch/0312b688c643/pelican-artifacts-20261216/integrated/post-upstream-qualification-binding.json",
+    "receipt_sha256": "sha256:e3b09e62bb426c68c5cd3d746ca0be6f00b0cc6a51d918e80738d8b500b3f961",
+    "received_main": "e91ad36bdd826c39e24335df245077fc0a9dbded"
+  },
+  "published_release": false,
+  "recommendation": "No remaining blocking source findings in this reviewed integration slice. The qualified bytes remain unchanged after main e91ad36 reception; proceed with the final integrated receiving gate.",
+  "release_handoff_timing_observations": {
+    "cause_limit": "Concurrent host load was observed; a unique causal explanation is not established by these records.",
+    "independent_readback": {
+      "errors": 0,
+      "failures": 0,
+      "test_cases": 10,
+      "timeout_bounds_unchanged": true,
+      "verified_log_and_junit_hashes": true,
+      "verified_source_bindings": true
+    },
+    "independent_run": {
+      "duration_seconds": 198.81,
+      "failed": 3,
+      "failures": "Unchanged 15-second outer subprocess timeouts; retained as failures, not reclassified as successful runs.",
+      "passed": 49
+    },
+    "retained_failed_observation": "/workspace/scratch/0312b688c643/pelican-artifacts-20261216/release-handoff-independent-timeouts.json",
+    "retained_failed_observation_sha256": "sha256:88fb4b813948c0b6e08dd37643c4a6ff83254c616f0c45632b26db468b6fb8cd",
+    "serial_execution_role": "version implementation owner; serial rerun coordinated with independent reviewer after host timing stalls",
+    "serial_retest_receipt": "/workspace/scratch/0312b688c643/pelican-artifacts-20261216/integrated/version-release-serial-retest.json",
+    "serial_retest_sha256": "sha256:fa04ff4ab3de7508f009ada9b1158868a7a2f36d924bed83bd94fb67e9486de9"
+  },
+  "remaining_gates": [
+    "Final integrated harness and hosted reception are separate receiving gates.",
+    "Issue 131 requires verification against the actual published tag; issue 133 requires actual release publication and attestations.",
+    "Persistent archival, sustained operational evidence and outstanding track requirements retain their own gates.",
+    "T09 coverage/power/design qualification remains open; this computation regression is not a scientific acceptance."
+  ],
+  "reviewed_head": "e91ad36bdd826c39e24335df245077fc0a9dbded",
+  "reviewed_source_files": {
+    ".github/workflows/ci.yml": "sha256:dfcdf03aea4f189e9207e7caff571e9f769c867cae7b8a47c7702a9400678fa0",
+    ".github/workflows/release.yml": "sha256:6160f3090b0edcc8558114760a30bbff92daf051cf6a1f15de04caf17e065e5d",
+    "envs/pelican-canvas-openenv/Dockerfile": "sha256:b70edda7c5e3934e6cb8e2ae13f872a024333f6b10f2444d62a126b456596967",
+    "envs/pelican-canvas-openenv/README.md": "sha256:7d8c1573d33a393e0d578c5b69e76af219fd5d396567175f4819f90c457e9965",
+    "hf/human-calibration/reference-v2-runtime/uv.lock": "sha256:65c414c0b6d1a4e5ff4fe6b3598a193c0e7b839a2edd6d98eea9129bc128431b",
+    "hf/openenv/uv.lock": "sha256:ddd6932155c1cf2028b130d121abc3e2971a4220f44b51d9950b2241f53c8d3f",
+    "pyproject.toml": "sha256:bbde1165de1ae5dfa188cb858e3325edaa3a4b5378f871af84087907cd464607",
+    "scripts/check_installed_wheel.sh": "sha256:40b9852e695d6e330161ebdef72962be0c6902c89b2e0d9ef615caa882e36ebe",
+    "scripts/check_release_inputs.py": "sha256:ebdafca70a034a3adefa063a85c2648a53f9e0906974225947b25f9435d44e58",
+    "scripts/generate_sbom.py": "sha256:3516f1403e26619df392d005c5814bd822176f20c5519ce998474d2913fa63c5",
+    "scripts/qualify_python_version.py": "sha256:9d63dcd3bb3ddd986290b59423b2a396ed9437b9158f67b061bf458e140a4840",
+    "src/pelicanbench/__init__.py": "sha256:5db25a69d2e6b19ed7053ef23a5dc2c301f1d75f700a91ad7214cd3dfd82248b",
+    "src/pelicanbench/application.py": "sha256:fb8ce0d4ef7dc2966eb1b3a6858c51b871646a8a4cf24b65c6114cd730e6e513",
+    "src/pelicanbench/event_logging.py": "sha256:05aa326e1d67ca35f5304db4d94dcc79e5e1544021c38ca2a0990e6b68068b22",
+    "src/pelicanbench/publication.py": "sha256:15e280f3b4941b8943d11d249e89f2bd4036da5a7aec93d3fa07c82de4e25654",
+    "src/pelicanbench/release_manifest.py": "sha256:52fd973ffea41b5cd91d66910121ea9097d0e40690020f2fd1c85ea4cdb93a5e",
+    "src/pelicanbench/release_packaging.py": "sha256:f6f5b2fddf5c304bc81f9c39d2ec7e64ed1c5b6ccb5db456b610b4a0f0c1f495",
+    "src/pelicanbench/versioning.py": "sha256:7c82ae05adc105db53d57a9334a2b32f20d793297a0599e2c4e3aeb652d00783",
+    "tests/contract/test_python_version_qualification_isolation.py": "sha256:a4f041dd0366434f54d3fae48aabdf508e9ac80899630f80e586794fda8bfc3a",
+    "tests/contract/test_release_input_handoff.py": "sha256:d2fed0db68a48ba7ca303e804ee7c9bf1cab1840751f16d66ff3f1c964623038",
+    "uv.lock": "sha256:fe6e3c99156f8453fa0c91a8fccd8c5832305eda30dd2fe48d38cb70849f483d"
+  },
+  "reviewer": "remaining_engineering",
+  "schema_version": "pelicanbench.independent-version-integration-review.v1",
+  "scientific_or_operational_maturity_promotion": false,
+  "scope": "Independent engineering review of version/publication integration, qualifier isolation, lock migration, container packaging recipe and frozen boundaries; final qualification executed by reviewer under hostile inherited Git and SCM controls",
+  "status": "passed_after_scoped_repairs",
+  "t09_reuse_binding": {
+    "all_numerical_source_and_input_hashes_unchanged": true,
+    "confirmatory_eligible": false,
+    "coverage_qualification_remains_failed": true,
+    "receipt": "docs/evidence/t09-weighted-design-reuse-2026-12-16.json",
+    "receipt_sha256": "sha256:694d096abaedd47663de4dbc590548f3e68631d7fe66c2e1bab8ea80ef0a0cd2"
+  },
+  "work_date": "2026-12-16"
+}

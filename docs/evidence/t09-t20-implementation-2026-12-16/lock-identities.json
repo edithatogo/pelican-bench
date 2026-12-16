@@ -1,0 +1,20 @@
+{
+  "locks": {
+    "hf/human-calibration/reference-v2-runtime/uv.lock": {
+      "other_locked_packages": 70,
+      "sha256": "sha256:65c414c0b6d1a4e5ff4fe6b3598a193c0e7b839a2edd6d98eea9129bc128431b",
+      "versions_sources_and_artifacts_equal": true
+    },
+    "hf/openenv/uv.lock": {
+      "other_locked_packages": 111,
+      "sha256": "sha256:ddd6932155c1cf2028b130d121abc3e2971a4220f44b51d9950b2241f53c8d3f",
+      "versions_sources_and_artifacts_equal": true
+    },
+    "uv.lock": {
+      "other_locked_packages": 65,
+      "sha256": "sha256:fe6e3c99156f8453fa0c91a8fccd8c5832305eda30dd2fe48d38cb70849f483d",
+      "versions_sources_and_artifacts_equal": true
+    }
+  },
+  "scope": "All locked packages except the locally versioned pelicanbench distribution; auxiliary virtual projects are included in counts."
+}

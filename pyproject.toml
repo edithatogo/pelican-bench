@@ -1,10 +1,10 @@
 [build-system]
-requires = ["hatchling>=1.27"]
+requires = ["hatchling>=1.27", "hatch-vcs==0.5.0", "setuptools-scm>=9.2.2,<10"]
 build-backend = "hatchling.build"
 
 [project]
 name = "pelicanbench"
-version = "0.4.0a1"
+dynamic = ["version"]
 description = "A longitudinal, compositional and agentic visual-generation benchmark."
 readme = "README.md"
 requires-python = ">=3.14"
@@ -49,7 +49,7 @@ mutation = [
 ]
 
 [project.scripts]
-pelicanbench = "pelicanbench.cli:app"
+pelicanbench = "pelicanbench.application:app"
 
 [project.urls]
 Homepage = "https://github.com/edithatogo/pelican-bench"
@@ -58,6 +58,21 @@ Issues = "https://github.com/edithatogo/pelican-bench/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pelicanbench"]
+
+[tool.hatch.version]
+source = "vcs"
+tag-pattern = '^v(?P<version>[0-9]+\.[0-9]+\.[0-9]+(?:(?:a|b|rc)[0-9]+|-(?:alpha|beta|rc)\.[0-9]+)?)$'
+
+[tool.hatch.version.raw-options]
+version_scheme = "guess-next-dev"
+local_scheme = "node-and-date"
+
+[tool.hatch.version.raw-options.scm.git]
+pre_parse = "fetch_on_shallow"
+describe_command = ["git", "describe", "--dirty", "--tags", "--long", "--match", "v[0-9]*.[0-9]*.[0-9]*"]
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true } }]
 
 [tool.hatch.build.targets.wheel.force-include]
 "benchmark/fixtures/svg/pelican-bicycle-valid.svg" = "pelicanbench/fixtures/pelican-bicycle-valid.svg"

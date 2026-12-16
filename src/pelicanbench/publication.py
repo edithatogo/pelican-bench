@@ -18,6 +18,7 @@ from pydantic import BaseModel, ConfigDict
 from .io import content_hash, read_json, write_json
 from .publication_references import build_reference_sidecar
 from .timeutil import utc_now_iso
+from .versioning import release_metadata
 
 
 class StrictModel(BaseModel):
@@ -341,8 +342,10 @@ def build_publication_bundle(
     *,
     include_artifacts: tuple[str | Path, ...] = (),
     overwrite: bool = False,
+    software_version: str | None = None,
 ) -> PublicationBundleManifest:
     project = Path(root).resolve()
+    metadata = release_metadata(project, software_version) if software_version is not None else {}
     output = Path(output_directory).resolve()
     if output.exists() and any(output.iterdir()):
         if not overwrite:
@@ -354,6 +357,7 @@ def build_publication_bundle(
         "publications/substack",
         "publications/arxiv",
         "CITATION.cff",
+        "codemeta.json",
         "data/sources/source-registry.json",
         "data/sources/rights-ledger.json",
         "docs/benchmark-card.md",
@@ -385,6 +389,7 @@ def build_publication_bundle(
         "publications/substack": "substack",
         "publications/arxiv": "arxiv/paper",
         "CITATION.cff": "metadata/CITATION.cff",
+        "codemeta.json": "metadata/codemeta.json",
         "data/sources/source-registry.json": "sources/source-registry.json",
         "data/sources/rights-ledger.json": "sources/rights-ledger.json",
         "docs/benchmark-card.md": "documentation/benchmark-card.md",
@@ -429,6 +434,9 @@ def build_publication_bundle(
         if not source.exists():
             raise FileNotFoundError(source)
         _copy_path(source, output / destination_map[relative])
+
+    for name, document in metadata.items():
+        write_json(output / "metadata" / name, document)
 
     source_registry = read_json(project / "data/sources/source-registry.json")
     metadata_corrections = read_json(

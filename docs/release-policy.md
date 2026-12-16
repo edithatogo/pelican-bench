@@ -48,9 +48,20 @@ Sealed task bytes remain outside public artifacts until retirement. A release wo
 The workflow accepts version-tag pushes in the canonical repository. It verifies
 that the tag and checkout resolve to the same commit and that the commit belongs
 to the observed default-branch history. Before installing dependencies, it checks
-equivalent versions in `pyproject.toml`, the literal runtime `__version__`,
-`CITATION.cff`, CodeMeta and the tag. CFF retains its JSON serialization, which is
-valid YAML and lets this privileged check run without installed packages.
+the dynamic Git version authority, complete clean history, exact tag identity and
+absence of SCM override variables. Python versions come from Hatch-VCS at build
+time; the installed package reads its distribution metadata. Source-only imports
+remain available to the separately pinned statistical reference environment.
+See [Python versioning](python-versioning.md) for compatibility and qualification.
+
+Repository CFF and CodeMeta files describe the project without a mutable version
+field. Release metadata is generated from the same normalized tag as the wheel
+and source distribution. The workflow reads actual distribution metadata, checks
+both generated citation files and exercises the installed wheel outside the
+checkout. The publication handoff repeats these checks with `python3 -I -S`.
+CFF retains its JSON serialization, which is valid YAML and allows dependency-free
+verification. Local release packaging also rejects disagreement between its
+requested version, tag and installed package before replacing an existing output.
 
 Build, tests, clean-clone verification and packaging run with read-only repository
 permissions. A separate clean publication job consumes the dependent build's
@@ -61,10 +72,10 @@ trusted source checkout; the publication helpers run with `python3 -I -S` and
 install no project dependencies. Per-tag serialization lets an active publication
 finish before another attempt starts.
 
-The current 0.4 package/citation metadata disagrees with the existing
-`v0.6.0-alpha.1` tag. The new guard rejects that combination; it does not rewrite
-either historical tags or frozen evidence. A version-authority migration must
-reconcile all emitted metadata. Future major-version support also requires an
+The historical 0.4 package metadata disagreed with the existing
+`v0.6.0-alpha.1` tag. The migration preserves those historical objects and makes
+new distributions derive their identity from Git. It does not republish or
+retroactively qualify the old release. Future major-version support also requires an
 explicit evidence-profile mapping: the existing workflow selects `v1.0` for
 `v1.*` and `v0.4-alpha` otherwise. Do not treat that fallback as authorization for
 an undefined future release family.

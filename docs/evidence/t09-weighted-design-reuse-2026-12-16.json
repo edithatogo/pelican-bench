@@ -1,0 +1,619 @@
+{
+  "baseline_revision": "8b26bf77dafff0a82c8a5542e305f331d7f83811",
+  "baseline_source_hashes": {
+    "src/pelicanbench/crossed_reml.py": "sha256:7ed6481af697aa79a1fe03444240b1f26c22c76c9da6009e519f1abc7ee183e4",
+    "src/pelicanbench/crossed_scalable.py": "sha256:1c700f70efcf39011c689f202c504057a805f06f315aa7506b385ca9f7c2b391"
+  },
+  "candidate_version": "t09-crossed-grouped-profile-reml-bootstrap-v3",
+  "confirmatory_eligible": false,
+  "current_source_hashes": {
+    "benchmark/qualification/t09-crossed-reml-plan.json": "sha256:ec13bdcad2f7d5f52abebd16415683d2874fd3dc6f6e06e5f9599735a32e5810",
+    "benchmark/qualification/t09-reml-reference-requirements.txt": "sha256:419a9d81bbd48d49b8e91e9cdc1f1e43b611490c2da9e0bb7ac93112e34171c7",
+    "scripts/verify_crossed_candidate.py": "sha256:0352652a73c926e98f2e08d0fe8cc2d1457cc4033473ef7b847e230a5bb45f05",
+    "scripts/verify_crossed_scalable.py": "sha256:84d41647d8ed4ff7f01bd578b50cc0bae9b4cb3569c2cde0908001d1c419ead5",
+    "src/pelicanbench/crossed_candidate.py": "sha256:a0c39f32aa98d076ddbc9e19edb9a5faae723bf60dd797ccc8508de07ba31788",
+    "src/pelicanbench/crossed_reml.py": "sha256:23d069573f7d490dee13fb6bbcd1cca8a0d5822c1f05546962150ecbc7504359",
+    "src/pelicanbench/crossed_scalable.py": "sha256:bfe52f17c7c3598f0f2659ab24d5cd982e78a25b0dc9ce8ca7c1ee6f3def8f4e"
+  },
+  "empirical_release_claim_permitted": false,
+  "evidence_level": "E2",
+  "existing_qualification_boundary": {
+    "full_predeclared_140_dataset_coverage_run_not_reexecuted": true,
+    "historical_statsmodels_reference_not_reexecuted": true,
+    "predeclared_coverage_diagnostic_remains_failed": true,
+    "reviewed_summary_path": "benchmark/evidence/advisory/t09/crossed-reml-reviewed-summary.json",
+    "reviewed_summary_sha256": "sha256:2996d382c9729118e282520454fb280d8827867c57d460e86c7cc7c25c205908"
+  },
+  "first_combined_receipt": {
+    "affected_frozen_paths": [
+      ".github/workflows/local-cpu-canary.yml",
+      ".github/workflows/model-qualification.yml",
+      "src/pelicanbench/cli.py"
+    ],
+    "exit_code": 1,
+    "failure": "Concurrent edits to three frozen files; exact numerical and optimizer comparisons passed",
+    "passed": false,
+    "retained_path": "current-runtime-replay/receipt.json",
+    "rewritten": false,
+    "sha256": "sha256:1a4b600c35785564b53211f45f472caf07d4cc92782aa6ebf0b86dc203b86856"
+  },
+  "frozen_protocol": {
+    "baseline_files_match_lock": true,
+    "current_file_hashes": {
+      ".github/workflows/local-cpu-canary.yml": "sha256:1c184fdfd91ff08429b9d011c605f8bc9e7a7e8e5fa0e8d0ff2234d92850e266",
+      ".github/workflows/model-qualification.yml": "sha256:949b689fe9cc3136850964f074990f82a60a6d11e994141c437b24f305888b89",
+      "benchmark/campaign/policy.json": "sha256:307f7b267a688dcdff130d9ec30306cc13e67a7bbb7f58b28ee1e88f341ea6a9",
+      "benchmark/design/assumptions.json": "sha256:69bdddfefa58a7d00f5f7c9c758a1badfc864c6d25e69524b85110de181a9308",
+      "benchmark/human-calibration/operations-policy.json": "sha256:40401f3eebdd070b3eb34f1c519732b0c5227d0d3b9fdada3885b0b5ed186e40",
+      "benchmark/human-calibration/study-spec.json": "sha256:a14b9fc8c5c753f572cfbc3aab0ed93d69a0aa42ec157aad4c9d45fa682ffd74",
+      "benchmark/judges/canary-manifest.json": "sha256:6a488cd8bb4d2be063f2e1124f1cd48ded229256673eba319175584da4e460ac",
+      "benchmark/judges/firewall-policy.json": "sha256:0022153c524b21bf59cdb43e34b95fc549f349a779c3f16a32dbd1aaabb634e8",
+      "benchmark/judges/prospective-panel.json": "sha256:584b834d228b6172d2a47a87feccb8be8a2daec47f5f93f588e66e8116a48fd2",
+      "benchmark/models/local-cpu-canary.json": "sha256:31a62dcdabf7fc962757d4304603c0f4e496ee0f4fb801a8efce81fd9c0290be",
+      "benchmark/models/prospective-panel.json": "sha256:4da4af3acdad0a786fafa88455a96d21a3c7a67b2e0e04e871575f1dd509bc2d",
+      "benchmark/protocol/lock-spec.json": "sha256:a101739c14ed0191efc6b9909b688553c00bfaf40d6eb01aecc51f1632790623",
+      "benchmark/rubrics/svg-structural-v1.json": "sha256:9b3c92ac0c3306218ede47b828772e135cfb842a45cebe1aae5ea12374168602",
+      "benchmark/tasks/v1-candidate-commitment.json": "sha256:fe24830bbf20fd4ccfa7c6c294df2b4523435104d505074777fb607651ecc25b",
+      "benchmark/tasks/v1-candidate-design.json": "sha256:42e036d7e86c4ad419687f4df7648dc0cbd63770af93153905bd99f5079c88e5",
+      "docs/blinded-replicate-reassessment.md": "sha256:9cf4c0d87c21f86bc4fca7ef0f43d82f25238d42d476a33ed12768217d436f18",
+      "docs/human-calibration-preparation.md": "sha256:3230cb486eeef190cce6e1c0e9408166bef596fde2cc20b6511710e701356296",
+      "docs/human-evaluation-protocol.md": "sha256:b1d666083e925f105f4c59cf0516b1fa00ecf80a2a9dbe1dc8d74ee4cec6f6be",
+      "docs/local-cpu-canary.md": "sha256:4ad4b5fe2244896512e4875d65a0b91dad3243e013a6bd893b689d644cd0772c",
+      "docs/power-simulation.md": "sha256:bd6774b2d6228104e48ac637246584306c09ed4009202eb0d04811053c0210d1",
+      "docs/qualification-actions.md": "sha256:b41a07df7ea4dfe801ce2b804f8ab2a58ca958af4918b89aa655cddc86e6574e",
+      "docs/v1-pilot-amendment-001.md": "sha256:d1c9431d149c4a6d0bf1cbc2fd4dcb382d94ec103d5fc0f17ce074b3bfd439dd",
+      "docs/v1-pilot-amendment-002.md": "sha256:7b9f8b2e926ea99230323a007bf018de5b379dbe2da9776e3c93f8ca50c82fe8",
+      "docs/v1-pilot-amendment-005.md": "sha256:4e9437ae1d7f5296e643bc851d4ec45fb2f4f10105610df42f039d32bae456d2",
+      "docs/v1-pilot-amendment-006.md": "sha256:b1cea9694ed22766961f1f0366ba82876202239aa21ef37af2d51aa1b01cc380",
+      "docs/v1-pilot-amendment-007.md": "sha256:80c98f6bdae3bc34896e6d695b187e85d3b8b1e98f0c155864b4cbf514aaf689",
+      "docs/v1-pilot-amendment-008.md": "sha256:baeb2f387996e3da20b4802ba4a0b0312071efb91b1307974c4df8f204ede3e8",
+      "docs/v1-pilot-amendment-009.md": "sha256:e3f18ae35560b8151040cc2cf4fb071b9af37d1061174c9617b65d83e215d983",
+      "docs/v1-pilot-amendment-010.md": "sha256:4f906586dd2d97a8d2aba6245cdcb81faab1b69bc626238e56d4a43bc99a61e8",
+      "docs/v1-pilot-analysis-plan.md": "sha256:5d5a393ea239fdf1b3a9f73bc1ca0903544bd85b2d180360778877fa7d19a36e",
+      "hf/local-cpu-runtime-profiles.json": "sha256:d9e6b47051723d02bba28e930f6c6524041333bd9815bdf44396c1cea26e0423",
+      "scripts/run_local_cpu_canary.py": "sha256:4886af1dd2ab259f530887ad35cca0931dd804343ce8b54eb685ef3aa2258628",
+      "scripts/run_model_qualification_actions.py": "sha256:6d51b7baf351cc43113a8529d2f52164cdbfd212175e4a698a57588ff4e932e5",
+      "src/pelicanbench/adapters.py": "sha256:5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "src/pelicanbench/calibration.py": "sha256:146bc231c9e738f217e235808cf3d28b27aca038687102768f129e175e7fd8b1",
+      "src/pelicanbench/calibration_ops.py": "sha256:6eddc2fc6413df958d47dd04164397afa6c70f8d20eca6a35fc3644ac7c0f824",
+      "src/pelicanbench/campaign.py": "sha256:89697246994d6041401727fa5f4e769fee05336c3bb75251f4142512b0dfe1da",
+      "src/pelicanbench/cli.py": "sha256:d0444e7c8525e370573bad0f67b15160801925a4c8eaa5b0cab3af784ca77030",
+      "src/pelicanbench/coercion.py": "sha256:3dcb28e36b859984d03daf332f05ee29d300754a3ed10ad17b7d08658a126c55",
+      "src/pelicanbench/design_assurance.py": "sha256:8809b4ff0336d498e25aceb2d527d995369813e0d2eebb82b916e91425a59d8d",
+      "src/pelicanbench/human_eval.py": "sha256:a841f8b620449ea2fad74116757457a415a523212e80e53ee1ea04f65282e8d8",
+      "src/pelicanbench/human_study.py": "sha256:5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+      "src/pelicanbench/human_study_exchange.py": "sha256:bbf38bd6eae2e500bdabce990a450c435c15c579188119e37883199faf01991c",
+      "src/pelicanbench/judge_calibration.py": "sha256:d36f6815c993a345c437a0d33e55426feaf629a80761a554148f82b03285d855",
+      "src/pelicanbench/judge_firewall.py": "sha256:fe8cd3a9d2d3c39190a7694578af6cd1fa62c8d3b6c07ba5bee552bb5c5315b6",
+      "src/pelicanbench/manifest.py": "sha256:e062c0e8e43f2408da091ddcabda2011f29857119185607a53bf258417dfd6e1",
+      "src/pelicanbench/models.py": "sha256:8f59118fe8c926a18125e8f64e2c435c3c939236c81b3c9345eba136c7996e3a",
+      "src/pelicanbench/power_simulation.py": "sha256:652ff2065c79a441ccc7683cc7d75f2ced685e6c2f965cf5b3cce518e19df72d",
+      "src/pelicanbench/protocol.py": "sha256:2b78a23c7dff8f0a90eb43dbd012e2db1b2ee70c5d89a35eea7df12b10c840d7",
+      "src/pelicanbench/qualification.py": "sha256:67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+      "src/pelicanbench/qualification_readiness.py": "sha256:22e14866e57f62756252a0832d73a689ab8d519dea0e343a12186acd7ffc938f",
+      "src/pelicanbench/qualification_runner.py": "sha256:26772ab65a18385d385b339b0cb896d3632f8af41f917071a49b5aa92c51c62d",
+      "src/pelicanbench/reassessment.py": "sha256:21543dcf8866d0b2fcdf3997d445f1308d6929dbfd6fa9c6c5feb4ab512e7ca8",
+      "src/pelicanbench/registry.py": "sha256:f009c3839bac34b61d292f023ab70ee7c82529aac9184f62831229bafb9c3b0b",
+      "src/pelicanbench/response_retention.py": "sha256:a66a2c4661998e85c3d04c030ef2d1cc914423a5035e6cb415cd42bd3b57d4b9",
+      "src/pelicanbench/runner.py": "sha256:3dee4af1143486d5cf49e6158ff719743c38fea6672d1d3d231713ed508d1c27",
+      "src/pelicanbench/scoring.py": "sha256:ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+      "src/pelicanbench/semantic.py": "sha256:20669b902b91fe09579af02d2a18eb04b549fc37c1c2a182208e5f2637d96339",
+      "src/pelicanbench/statistics.py": "sha256:30bd67de61bb6caa384f6fdfb2222747b66e5a2fb029debdd2578eab36148f6d",
+      "src/pelicanbench/taskgen.py": "sha256:a13d6ddaa70ef5de6f9d366366d2d484cfb75c36750ce7a30c70b8365e573845",
+      "src/pelicanbench/trajectory.py": "sha256:e31b584c4b4ffb3bea6692af4e0768a1f8b20ab9f52585dbc0c9b8fbf1dca1be"
+    },
+    "current_files_match_lock": true,
+    "file_count": 61,
+    "lock_sha256": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+    "manifest_path": "benchmark/protocol/v1-study-lock.json"
+  },
+  "full_integrated_harness": "Separate receiving gate",
+  "implementation": {
+    "independent_weighted_residual_action_preserved": true,
+    "optimizer_settings_seeds_quantiles_unchanged": true,
+    "precision_actions_per_uncached_objective_after": 2,
+    "precision_actions_per_uncached_objective_before": 3,
+    "public_grouped_gls_tuple_unchanged": true
+  },
+  "independent_engineering_review": {
+    "findings": [],
+    "human_statistical_review": false,
+    "reviewer_role": "separate integration agent",
+    "scope": "Scoped implementation diff and independent dense-reference tests"
+  },
+  "numerical_regression": {
+    "all_optimizer_records_equal": true,
+    "all_report_bytes_equal": true,
+    "bootstrap_refits_per_implementation": 152,
+    "case_journal_sha256": "sha256:356ee2df9a182414fd92cb0d7c472e343692bb16cba693eb0a4a42f93df442a4",
+    "cases": [
+      {
+        "bootstrap_draw_records_equal": true,
+        "bootstrap_draws": 19,
+        "bootstrap_refits_after": 19,
+        "bootstrap_refits_before": 19,
+        "bootstrap_seed": 21261215,
+        "elapsed_seconds": {
+          "after": 2.6212072990001616,
+          "before": 4.366143366999495
+        },
+        "index": 0,
+        "maximum_absolute_numeric_difference": 0.0,
+        "numeric_field_counts_equal": true,
+        "numeric_fields_compared": 848,
+        "observations": 256,
+        "point_solver_records_equal": true,
+        "report_bytes_equal": true,
+        "report_sha256": {
+          "after": "sha256:25a039b888514c21550552afb375960fbf3ee98a76bce19f0f49c66c1fb39571",
+          "before": "sha256:25a039b888514c21550552afb375960fbf3ee98a76bce19f0f49c66c1fb39571"
+        },
+        "reports": {
+          "after": "00-balanced-20261215-after.json",
+          "before": "00-balanced-20261215-before.json"
+        },
+        "seed": 20261215,
+        "setting": "balanced"
+      },
+      {
+        "bootstrap_draw_records_equal": true,
+        "bootstrap_draws": 19,
+        "bootstrap_refits_after": 19,
+        "bootstrap_refits_before": 19,
+        "bootstrap_seed": 21262215,
+        "elapsed_seconds": {
+          "after": 2.0146180179999646,
+          "before": 2.337888717000169
+        },
+        "index": 1,
+        "maximum_absolute_numeric_difference": 0.0,
+        "numeric_field_counts_equal": true,
+        "numeric_fields_compared": 848,
+        "observations": 176,
+        "point_solver_records_equal": true,
+        "report_bytes_equal": true,
+        "report_sha256": {
+          "after": "sha256:3804eed6399d91a890b74ba22a930f688c5903622c8c447a7a34515def5d05e8",
+          "before": "sha256:3804eed6399d91a890b74ba22a930f688c5903622c8c447a7a34515def5d05e8"
+        },
+        "reports": {
+          "after": "01-imbalanced-20262215-after.json",
+          "before": "01-imbalanced-20262215-before.json"
+        },
+        "seed": 20262215,
+        "setting": "imbalanced"
+      },
+      {
+        "bootstrap_draw_records_equal": true,
+        "bootstrap_draws": 19,
+        "bootstrap_refits_after": 19,
+        "bootstrap_refits_before": 19,
+        "bootstrap_seed": 21263215,
+        "elapsed_seconds": {
+          "after": 3.268815540000105,
+          "before": 3.5035884319995603
+        },
+        "index": 2,
+        "maximum_absolute_numeric_difference": 0.0,
+        "numeric_field_counts_equal": true,
+        "numeric_fields_compared": 929,
+        "observations": 320,
+        "point_solver_records_equal": true,
+        "report_bytes_equal": true,
+        "report_sha256": {
+          "after": "sha256:81fddcdbd8b7b314e1ad16f107c89e51da32c61565f1b32b4d9f029a7a3178a3",
+          "before": "sha256:81fddcdbd8b7b314e1ad16f107c89e51da32c61565f1b32b4d9f029a7a3178a3"
+        },
+        "reports": {
+          "after": "02-repeated-20263215-after.json",
+          "before": "02-repeated-20263215-before.json"
+        },
+        "seed": 20263215,
+        "setting": "repeated"
+      },
+      {
+        "bootstrap_draw_records_equal": true,
+        "bootstrap_draws": 19,
+        "bootstrap_refits_after": 19,
+        "bootstrap_refits_before": 19,
+        "bootstrap_seed": 21264215,
+        "elapsed_seconds": {
+          "after": 1.832071871000153,
+          "before": 3.4762915620003696
+        },
+        "index": 3,
+        "maximum_absolute_numeric_difference": 0.0,
+        "numeric_field_counts_equal": true,
+        "numeric_fields_compared": 896,
+        "observations": 256,
+        "point_solver_records_equal": true,
+        "report_bytes_equal": true,
+        "report_sha256": {
+          "after": "sha256:5b0526e7634b7dd6b2b2ee026f3d9c6996907b442c051946cb7f8410955cd701",
+          "before": "sha256:5b0526e7634b7dd6b2b2ee026f3d9c6996907b442c051946cb7f8410955cd701"
+        },
+        "reports": {
+          "after": "03-target-20264215-after.json",
+          "before": "03-target-20264215-before.json"
+        },
+        "seed": 20264215,
+        "setting": "target"
+      },
+      {
+        "bootstrap_draw_records_equal": true,
+        "bootstrap_draws": 19,
+        "bootstrap_refits_after": 19,
+        "bootstrap_refits_before": 19,
+        "bootstrap_seed": 21265215,
+        "elapsed_seconds": {
+          "after": 1.785647555999276,
+          "before": 2.1938120750000962
+        },
+        "index": 4,
+        "maximum_absolute_numeric_difference": 0.0,
+        "numeric_field_counts_equal": true,
+        "numeric_fields_compared": 848,
+        "observations": 256,
+        "point_solver_records_equal": true,
+        "report_bytes_equal": true,
+        "report_sha256": {
+          "after": "sha256:49a328ffc5d0db0e7407164807de2a60951e3c57524e241e91fecf4973f15840",
+          "before": "sha256:49a328ffc5d0db0e7407164807de2a60951e3c57524e241e91fecf4973f15840"
+        },
+        "reports": {
+          "after": "04-zero-evaluator-variance-20265215-after.json",
+          "before": "04-zero-evaluator-variance-20265215-before.json"
+        },
+        "seed": 20265215,
+        "setting": "zero-evaluator-variance"
+      },
+      {
+        "bootstrap_draw_records_equal": true,
+        "bootstrap_draws": 19,
+        "bootstrap_refits_after": 19,
+        "bootstrap_refits_before": 19,
+        "bootstrap_seed": 21266215,
+        "elapsed_seconds": {
+          "after": 1.5727365740003734,
+          "before": 1.9358794309991936
+        },
+        "index": 5,
+        "maximum_absolute_numeric_difference": 0.0,
+        "numeric_field_counts_equal": true,
+        "numeric_fields_compared": 848,
+        "observations": 256,
+        "point_solver_records_equal": true,
+        "report_bytes_equal": true,
+        "report_sha256": {
+          "after": "sha256:382e3768c95e04d596ba4e556f298372516b4246cab2118c31917dc24757d343",
+          "before": "sha256:382e3768c95e04d596ba4e556f298372516b4246cab2118c31917dc24757d343"
+        },
+        "reports": {
+          "after": "05-heavy-tailed-residual-20266215-after.json",
+          "before": "05-heavy-tailed-residual-20266215-before.json"
+        },
+        "seed": 20266215,
+        "setting": "heavy-tailed-residual"
+      },
+      {
+        "bootstrap_draw_records_equal": true,
+        "bootstrap_draws": 19,
+        "bootstrap_refits_after": 19,
+        "bootstrap_refits_before": 19,
+        "bootstrap_seed": 21267215,
+        "elapsed_seconds": {
+          "after": 2.0986082560002615,
+          "before": 2.2211857670008612
+        },
+        "index": 6,
+        "maximum_absolute_numeric_difference": 0.0,
+        "numeric_field_counts_equal": true,
+        "numeric_fields_compared": 848,
+        "observations": 256,
+        "point_solver_records_equal": true,
+        "report_bytes_equal": true,
+        "report_sha256": {
+          "after": "sha256:3f8875abab926a99bac52e791dcc66bf66f18c78dccf120f33c38b80bc084088",
+          "before": "sha256:3f8875abab926a99bac52e791dcc66bf66f18c78dccf120f33c38b80bc084088"
+        },
+        "reports": {
+          "after": "06-heteroskedastic-residual-20267215-after.json",
+          "before": "06-heteroskedastic-residual-20267215-before.json"
+        },
+        "seed": 20267215,
+        "setting": "heteroskedastic-residual"
+      },
+      {
+        "bootstrap_draw_records_equal": true,
+        "bootstrap_draws": 0,
+        "bootstrap_refits_after": 0,
+        "bootstrap_refits_before": 0,
+        "bootstrap_seed": 21263227,
+        "elapsed_seconds": {
+          "after": 0.1242436219999945,
+          "before": 0.1525403230007214
+        },
+        "index": 7,
+        "maximum_absolute_numeric_difference": 0.0,
+        "numeric_field_counts_equal": true,
+        "numeric_fields_compared": 150,
+        "observations": 320,
+        "point_solver_records_equal": true,
+        "report_bytes_equal": true,
+        "report_sha256": {
+          "after": "sha256:6ecf264de3225e74a478638cbe89df5e5d977a3626eff750cec48f1abab293f8",
+          "before": "sha256:6ecf264de3225e74a478638cbe89df5e5d977a3626eff750cec48f1abab293f8"
+        },
+        "reports": {
+          "after": "07-repeated-20263227-after.json",
+          "before": "07-repeated-20263227-before.json"
+        },
+        "seed": 20263227,
+        "setting": "repeated"
+      },
+      {
+        "bootstrap_draw_records_equal": true,
+        "bootstrap_draws": 0,
+        "bootstrap_refits_after": 0,
+        "bootstrap_refits_before": 0,
+        "bootstrap_seed": 21263245,
+        "elapsed_seconds": {
+          "after": 0.12530094799967628,
+          "before": 0.13693413399960264
+        },
+        "index": 8,
+        "maximum_absolute_numeric_difference": 0.0,
+        "numeric_field_counts_equal": true,
+        "numeric_fields_compared": 150,
+        "observations": 320,
+        "point_solver_records_equal": true,
+        "report_bytes_equal": true,
+        "report_sha256": {
+          "after": "sha256:00d03f75a15faa2c2cb6676bcec3b35a00ae895071497303797db92aa9d5f0b3",
+          "before": "sha256:00d03f75a15faa2c2cb6676bcec3b35a00ae895071497303797db92aa9d5f0b3"
+        },
+        "reports": {
+          "after": "08-repeated-20263245-after.json",
+          "before": "08-repeated-20263245-before.json"
+        },
+        "seed": 20263245,
+        "setting": "repeated"
+      },
+      {
+        "bootstrap_draw_records_equal": true,
+        "bootstrap_draws": 0,
+        "bootstrap_refits_after": 0,
+        "bootstrap_refits_before": 0,
+        "bootstrap_seed": 21263275,
+        "elapsed_seconds": {
+          "after": 0.10810249700080021,
+          "before": 0.12086159199952817
+        },
+        "index": 9,
+        "maximum_absolute_numeric_difference": 0.0,
+        "numeric_field_counts_equal": true,
+        "numeric_fields_compared": 150,
+        "observations": 320,
+        "point_solver_records_equal": true,
+        "report_bytes_equal": true,
+        "report_sha256": {
+          "after": "sha256:6647ae5cba71edd35b2b9bb2a60b49b713ac747887a9a7804e30c7b1ff93a401",
+          "before": "sha256:6647ae5cba71edd35b2b9bb2a60b49b713ac747887a9a7804e30c7b1ff93a401"
+        },
+        "reports": {
+          "after": "09-repeated-20263275-after.json",
+          "before": "09-repeated-20263275-before.json"
+        },
+        "seed": 20263275,
+        "setting": "repeated"
+      },
+      {
+        "bootstrap_draw_records_equal": true,
+        "bootstrap_draws": 19,
+        "bootstrap_refits_after": 19,
+        "bootstrap_refits_before": 19,
+        "bootstrap_seed": 21269999,
+        "elapsed_seconds": {
+          "after": 15.384287535999647,
+          "before": 19.96217067500038
+        },
+        "index": 10,
+        "maximum_absolute_numeric_difference": 0.0,
+        "numeric_field_counts_equal": true,
+        "numeric_fields_compared": 1568,
+        "observations": 3456,
+        "point_solver_records_equal": true,
+        "report_bytes_equal": true,
+        "report_sha256": {
+          "after": "sha256:32d39df4205fea4710df49f2498369e7c3b8fd8354ee11170340494914e8189d",
+          "before": "sha256:32d39df4205fea4710df49f2498369e7c3b8fd8354ee11170340494914e8189d"
+        },
+        "reports": {
+          "after": "10-scale-20269999-after.json",
+          "before": "10-scale-20269999-before.json"
+        },
+        "seed": 20269999,
+        "setting": "scale"
+      }
+    ],
+    "maximum_absolute_numeric_difference": 0.0,
+    "numeric_fields_compared": 8083,
+    "outer_fits_per_implementation": 11,
+    "timing_scope": "Elapsed measurements retained as observations in a shared runtime; not a stable performance-budget qualification"
+  },
+  "passed": true,
+  "reconciliation": {
+    "all_22_report_hashes_verified": true,
+    "baseline_git_sources_match_retained_bytes": true,
+    "case_journal_hash_verified": true,
+    "numerical_refits_reexecuted": false,
+    "reason": "All numerical source/input hashes, report bytes and optimizer records are unchanged; unrelated frozen files were restored before this fresh acceptance audit",
+    "replay_sources_unchanged": true,
+    "verified_reports": [
+      {
+        "path": "current-runtime-replay/00-balanced-20261215-after.json",
+        "sha256": "sha256:25a039b888514c21550552afb375960fbf3ee98a76bce19f0f49c66c1fb39571"
+      },
+      {
+        "path": "current-runtime-replay/00-balanced-20261215-before.json",
+        "sha256": "sha256:25a039b888514c21550552afb375960fbf3ee98a76bce19f0f49c66c1fb39571"
+      },
+      {
+        "path": "current-runtime-replay/01-imbalanced-20262215-after.json",
+        "sha256": "sha256:3804eed6399d91a890b74ba22a930f688c5903622c8c447a7a34515def5d05e8"
+      },
+      {
+        "path": "current-runtime-replay/01-imbalanced-20262215-before.json",
+        "sha256": "sha256:3804eed6399d91a890b74ba22a930f688c5903622c8c447a7a34515def5d05e8"
+      },
+      {
+        "path": "current-runtime-replay/02-repeated-20263215-after.json",
+        "sha256": "sha256:81fddcdbd8b7b314e1ad16f107c89e51da32c61565f1b32b4d9f029a7a3178a3"
+      },
+      {
+        "path": "current-runtime-replay/02-repeated-20263215-before.json",
+        "sha256": "sha256:81fddcdbd8b7b314e1ad16f107c89e51da32c61565f1b32b4d9f029a7a3178a3"
+      },
+      {
+        "path": "current-runtime-replay/03-target-20264215-after.json",
+        "sha256": "sha256:5b0526e7634b7dd6b2b2ee026f3d9c6996907b442c051946cb7f8410955cd701"
+      },
+      {
+        "path": "current-runtime-replay/03-target-20264215-before.json",
+        "sha256": "sha256:5b0526e7634b7dd6b2b2ee026f3d9c6996907b442c051946cb7f8410955cd701"
+      },
+      {
+        "path": "current-runtime-replay/04-zero-evaluator-variance-20265215-after.json",
+        "sha256": "sha256:49a328ffc5d0db0e7407164807de2a60951e3c57524e241e91fecf4973f15840"
+      },
+      {
+        "path": "current-runtime-replay/04-zero-evaluator-variance-20265215-before.json",
+        "sha256": "sha256:49a328ffc5d0db0e7407164807de2a60951e3c57524e241e91fecf4973f15840"
+      },
+      {
+        "path": "current-runtime-replay/05-heavy-tailed-residual-20266215-after.json",
+        "sha256": "sha256:382e3768c95e04d596ba4e556f298372516b4246cab2118c31917dc24757d343"
+      },
+      {
+        "path": "current-runtime-replay/05-heavy-tailed-residual-20266215-before.json",
+        "sha256": "sha256:382e3768c95e04d596ba4e556f298372516b4246cab2118c31917dc24757d343"
+      },
+      {
+        "path": "current-runtime-replay/06-heteroskedastic-residual-20267215-after.json",
+        "sha256": "sha256:3f8875abab926a99bac52e791dcc66bf66f18c78dccf120f33c38b80bc084088"
+      },
+      {
+        "path": "current-runtime-replay/06-heteroskedastic-residual-20267215-before.json",
+        "sha256": "sha256:3f8875abab926a99bac52e791dcc66bf66f18c78dccf120f33c38b80bc084088"
+      },
+      {
+        "path": "current-runtime-replay/07-repeated-20263227-after.json",
+        "sha256": "sha256:6ecf264de3225e74a478638cbe89df5e5d977a3626eff750cec48f1abab293f8"
+      },
+      {
+        "path": "current-runtime-replay/07-repeated-20263227-before.json",
+        "sha256": "sha256:6ecf264de3225e74a478638cbe89df5e5d977a3626eff750cec48f1abab293f8"
+      },
+      {
+        "path": "current-runtime-replay/08-repeated-20263245-after.json",
+        "sha256": "sha256:00d03f75a15faa2c2cb6676bcec3b35a00ae895071497303797db92aa9d5f0b3"
+      },
+      {
+        "path": "current-runtime-replay/08-repeated-20263245-before.json",
+        "sha256": "sha256:00d03f75a15faa2c2cb6676bcec3b35a00ae895071497303797db92aa9d5f0b3"
+      },
+      {
+        "path": "current-runtime-replay/09-repeated-20263275-after.json",
+        "sha256": "sha256:6647ae5cba71edd35b2b9bb2a60b49b713ac747887a9a7804e30c7b1ff93a401"
+      },
+      {
+        "path": "current-runtime-replay/09-repeated-20263275-before.json",
+        "sha256": "sha256:6647ae5cba71edd35b2b9bb2a60b49b713ac747887a9a7804e30c7b1ff93a401"
+      },
+      {
+        "path": "current-runtime-replay/10-scale-20269999-after.json",
+        "sha256": "sha256:32d39df4205fea4710df49f2498369e7c3b8fd8354ee11170340494914e8189d"
+      },
+      {
+        "path": "current-runtime-replay/10-scale-20269999-before.json",
+        "sha256": "sha256:32d39df4205fea4710df49f2498369e7c3b8fd8354ee11170340494914e8189d"
+      }
+    ]
+  },
+  "replay_driver": {
+    "baseline_loading": "Extracts the two baseline modules directly from the pinned Git revision; only their mutual import is redirected in memory",
+    "difference_from_executed_driver": "Committed driver extracts the identical verified baseline bytes from Git and validates the editable source path; numerical case and comparison logic is unchanged",
+    "executed_driver_retained_path": "replay_reuse.py",
+    "executed_driver_sha256": "sha256:a3eba0eda438784e9de4592fca45b529ba525baf66b22872c3f8d349f743e163",
+    "help_command_verified": true,
+    "path": "docs/evidence/t09-weighted-design-reuse-2026-12-16-replay.py",
+    "sha256": "sha256:1d73bb6c3fe31ce8919a4b204eb482032c6166df53eddb8450a0e58bf8cbba13",
+    "source_tree_guard": true
+  },
+  "retention": {
+    "bundle_bytes": 167372,
+    "bundle_filename": "t09-weighted-design-reuse-2026-12-16-retained.zip",
+    "bundle_sha256": "sha256:053a71a7a6bd7015f5eaa8388c3789b545d5cdc6d22b393c5a848733ea090920",
+    "contains": "Both original modules, source hashes, executed and Git-based drivers, all22 fit reports, first failed receipt, case journal, compatibility and focused-test records",
+    "location": "Run artifact retained outside the public repository for Library delivery"
+  },
+  "runtime": {
+    "openblas_num_threads": "1",
+    "packages": {
+      "numpy": "2.5.2",
+      "pydantic": "2.13.4",
+      "scipy": "1.17.0"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.14.4"
+  },
+  "schema_version": "pelicanbench.t09-weighted-design-reuse-acceptance.v1",
+  "scope": "Bounded advisory computation regression; not a new coverage, power, performance-budget or independent statistical qualification",
+  "source_runtime_compatibility": {
+    "gradient_finite": true,
+    "installed_pelicanbench_distribution": null,
+    "numpy": "2.3.5",
+    "objective_finite": true,
+    "passed": true,
+    "precision_action_shapes": [
+      [
+        320,
+        10
+      ],
+      [
+        320
+      ]
+    ],
+    "python": "3.12.16",
+    "scope": "source-only historical numerical-runtime import and objective smoke check; not statsmodels qualification",
+    "source_import_succeeded": true,
+    "source_module": "/workspace/scratch/0312b688c643/pelican-bench-continue-20261216/src/pelicanbench/crossed_reml.py"
+  },
+  "tests": {
+    "command": "python -m pytest tests/unit/test_crossed_precision_reuse.py tests/unit/test_crossed_reml.py tests/unit/test_crossed_scalable.py tests/unit/test_crossed_qualification_reporting.py -q",
+    "exit_code": 0,
+    "lint": {
+      "paths": [
+        "src/pelicanbench/crossed_scalable.py",
+        "src/pelicanbench/crossed_reml.py",
+        "tests/unit/test_crossed_precision_reuse.py"
+      ],
+      "ruff_check": "passed",
+      "ruff_format_check": "3 files already formatted"
+    },
+    "runtime": {
+      "numpy": "2.5.2",
+      "python": "3.14.4"
+    },
+    "scope": "Focused advisory GLS-reuse tests; separate from the integrated harness",
+    "summary": "45 passed in 10.37s",
+    "test_source_hashes": {
+      "tests/unit/test_crossed_precision_reuse.py": "sha256:711e9f91609f6d1b1ba8c39659c9146961fb4620084b421292df85ff9a09a3d9",
+      "tests/unit/test_crossed_qualification_reporting.py": "sha256:dae71c0e0a3038cb48065327d7ebf51494f14c45d1e8f2f6fea6b16d4f1aca08",
+      "tests/unit/test_crossed_reml.py": "sha256:0824a6304f8e8dd19ee4054c5c6ae17e375b32239002669928043c96fbc87842",
+      "tests/unit/test_crossed_scalable.py": "sha256:f5935db9fa747e746e76281a58d4676dc562c5161c930f3a2561d6befef4f503"
+    }
+  },
+  "uncertainty_coverage_qualified": false,
+  "work_date": "2026-12-16"
+}
