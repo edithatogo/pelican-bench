@@ -103,6 +103,16 @@ jobs:
           uv sync --locked --extra dev --python "$(command -v python)"
           echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
       - run: bash scripts/harness.sh
+      # Codecov may regenerate coverage.xml. Retain the bytes bound by the
+      # harness receipt before invoking a report postprocessor.
+      - name: Retain the original harness evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pelicanbench-ci-${{ matrix.python-version }}
+          path: |
+            coverage.xml
+            artifacts/
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
@@ -111,13 +121,6 @@ jobs:
           fail_ci_if_error: true
           flags: python-${{ matrix.python-version }}
           use_oidc: true
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: pelicanbench-ci-${{ matrix.python-version }}
-          path: |
-            coverage.xml
-            artifacts/
   renderer-bridge:
     runs-on: ubuntu-latest
     timeout-minutes: 15

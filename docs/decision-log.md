@@ -1426,3 +1426,24 @@ The implementation and receiving evidence will be linked from
 [repository standards](repository-standards.md). Engineering qualification does
 not authorize a release, accept a FAIR assessment, advance a Conductor phase or
 close sustained-operation requirements.
+
+## D064 — Retain harness evidence before coverage postprocessing
+
+**Date:** 16 December 2026. **Authority:** the continuing repository-hardening
+request. **Owner:** T20 engineering evidence integrity.
+
+Independent inspection of the
+[receiving Python job](https://github.com/edithatogo/pelican-bench/actions/runs/49703542820/job/153106480621)
+found that Codecov regenerated `coverage.xml` after `HARNESS_OK`. Its line and
+branch totals agree with the harness, but the uploaded XML no longer matches the
+digest recorded by the repository-verification receipt. Preserve that observed
+mismatch and the original artifact; do not rewrite the receipt to accept it.
+
+Upload the existing CI evidence artifact immediately after the harness and
+before Codecov. Keep its complete paths, immutable action pin and `always()`
+condition. Keep Codecov's failure gate and all test/coverage thresholds unchanged.
+The resulting artifact must contain the original receipt-bound XML even if later
+coverage publication regenerates its working copy. Qualification requires an
+actual hosted run and comparison of every embedded artifact digest, followed by
+the same check on receiving main. This step-order repair changes no scientific
+input, lockfile, score, phase status, workflow hold or release authority.
