@@ -50,8 +50,11 @@ jobs:
           # latest queued PR head, including a docs-only synchronize. On main,
           # qualify the actual receiving before-to-head source transition.
           if git diff --quiet "$PB_BASE" "$PB_HEAD" -- \
-            .github/workflows/mutation.yml pyproject.toml uv.lock tooling/uv-bootstrap-requirements.txt \
+            .github/workflows/mutation.yml .github/workflows/native-mutation-replay.yml \
+            pyproject.toml uv.lock tooling/uv-bootstrap-requirements.txt \
             scripts/run_mutation_campaign.py tests/unit/test_mutation_workspace.py \
+            scripts/replay_native_mutants.py scripts/native_mutation_witness.py \
+            tests/unit/test_native_mutation_replay.py tests/unit/test_adapter_mocking.py \
             scripts/run_source_mutation_campaign.py scripts/source_mutation_witness.py \
             benchmark/mutation/source-campaign-v1.json benchmark/mutation/source-campaign-v2.json \
             benchmark/mutation/provider-redaction-survivors-v1.json \

@@ -1,5 +1,5 @@
 {
-  "blocker": "Actual ef77 native receiving completed 5,122 mutations: 3,677 killed and 1,445 survivors retained unchanged for triage. Both selected SVG regression mutants are killed; the 14 modules and 191 staged test files are source-bound. Separate source mutation retains 51 kills and three domain-equivalent outcomes across 54 hypotheses. Broader consequential native-survivor triage, OCR specificity, empirical attack discrimination, human adjudication, sustained independent fuzzing and external challenge remain open.",
+  "blocker": "Historical ef77 native receiving completed 5,122 mutations: 3,677 killed and 1,445 survivors retained unchanged for triage. Both selected SVG regression mutants are killed; the 14 modules and 191 staged test files are source-bound. Separate source mutation retains 51 kills and three domain-equivalent outcomes across 54 hypotheses. Broader consequential native-survivor triage, OCR specificity, empirical attack discrimination, human adjudication, sustained independent fuzzing and external challenge remain open. The separate bounded native replay adds generated-body, test-input and cleanup witnesses; it cannot reconstruct missing historical failures or replace the full native campaign.",
   "created_at": "2026-08-01T00:00:00Z",
   "evidence": [
     "src/pelicanbench/svg.py",
@@ -63,7 +63,13 @@
     "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-receipt.json",
     "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-outcomes.json",
     "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-comparison.json",
-    "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-survivors.txt"
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/native-ef77d632/native-survivors.txt",
+    "scripts/replay_native_mutants.py",
+    "scripts/native_mutation_witness.py",
+    "tests/unit/test_native_mutation_replay.py",
+    "tests/unit/test_adapter_mocking.py",
+    ".github/workflows/native-mutation-replay.yml",
+    "docs/native-mutation-replay.md"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -90,5 +96,5 @@
   "title": "Security, adversarial testing and scorer challenge",
   "track_id": "T17",
   "type": "programme",
-  "updated_at": "2026-12-15T16:34:32.911390+00:00"
+  "updated_at": "2026-12-16T11:55:09.093528+00:00"
 }

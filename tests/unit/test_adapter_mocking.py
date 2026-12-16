@@ -9,6 +9,7 @@ import pytest
 
 from pelicanbench.adapters import (
     AdapterGenerationError,
+    CallableAdapter,
     GenerationResult,
     ModelAdapter,
     OpenAICompatibleAdapter,
@@ -69,7 +70,8 @@ def test_openai_adapter_builds_bounded_request_and_closes_response(
         {
             "choices": [{"message": {"content": svg}, "finish_reason": "stop"}],
             "usage": {"prompt_tokens": 7, "completion_tokens": 11},
-        }
+        },
+        status=201,
     )
     monkeypatch.setenv("PB_TEST_TOKEN", "secret")
     adapter = OpenAICompatibleAdapter(
@@ -95,8 +97,24 @@ def test_openai_adapter_builds_bounded_request_and_closes_response(
     assert payload["reasoning"] == {"effort": "medium"}
     assert result.output == svg
     assert result.metadata["usage"]["completion_tokens"] == 11
+    assert result.metadata["http_status"] == 201
     assert response.closed is True
     assert "secret" not in json.dumps(result.metadata)
+
+
+def test_callable_adapter_forwards_the_exact_task_and_seed() -> None:
+    task = heritage_task()
+    svg = "<svg xmlns='http://www.w3.org/2000/svg'></svg>"
+    function = Mock(return_value=svg)
+    adapter = CallableAdapter(function)
+
+    result = adapter.generate(task, seed=41)
+
+    function.assert_called_once_with(task, 41)
+    assert function.call_args.args[0] is task
+    assert result.task_id == task.task_id
+    assert result.output == svg
+    assert result.metadata["seed"] == 41
 
 
 def test_openai_adapter_closes_http_error_before_raising() -> None:
