@@ -24,12 +24,12 @@
   ],
   "evidence_level": "E2",
   "inputs": {
-    "pyproject.toml": "bbde1165de1ae5dfa188cb858e3325edaa3a4b5378f871af84087907cd464607",
+    "pyproject.toml": "c3c7372dae54b1588370166ef71bb91b9a54275782ac0595bc8b3c098fc0bb3a",
     "src/pelicanbench/render.py": "223c3c8b63f3807ed70c256b9befb6c7346f5100a1cf63deb7a6b3b565182b02",
-    "uv.lock": "fe6e3c99156f8453fa0c91a8fccd8c5832305eda30dd2fe48d38cb70849f483d"
+    "uv.lock": "dcc69a7a7779ab25439f6d958bcf711dea4db589323feb63999257767a50074d"
   },
   "limitation": "Two public fixture comparisons and renderer bridge; no T14 or empirical promotion.",
-  "observed_at": "2026-12-15T23:40:13.413162Z",
+  "observed_at": "2026-12-16T06:49:08.564553Z",
   "passed": true,
   "reference_commit": "2e215c6f1e9446d9033dc9911d7cc4d49a79a3a8",
   "reference_sha256": "c91ba9b0fb4103bb85545d40a6c9725daf0444145e102fa3a7ba86680e9ea8de",
@@ -50,7 +50,7 @@
     "Pillow": "13.0.0",
     "cairo": "1.18.4",
     "numpy": "2.5.2",
-    "python": "3.14.4"
+    "python": "3.14.11"
   },
   "schema_version": "1.0.0",
   "status": "public-fixture-conformance"

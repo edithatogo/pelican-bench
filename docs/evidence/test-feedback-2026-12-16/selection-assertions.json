@@ -1,0 +1,338 @@
+[
+  {
+    "name": "preflight source imports",
+    "passed": true
+  },
+  {
+    "name": "round-1-baseline: exit",
+    "passed": true
+  },
+  {
+    "name": "round-1-baseline: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "round-1-baseline: 42 calls",
+    "passed": true
+  },
+  {
+    "name": "round-1-rebuild: exit",
+    "passed": true
+  },
+  {
+    "name": "round-1-rebuild: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "round-1-rebuild: 42 calls",
+    "passed": true
+  },
+  {
+    "name": "round-1-rebuild: activation",
+    "passed": true
+  },
+  {
+    "name": "round-1-warm: exit",
+    "passed": true
+  },
+  {
+    "name": "round-1-warm: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "round-1-warm: activation",
+    "passed": true
+  },
+  {
+    "name": "round-1: honest no-change",
+    "passed": true
+  },
+  {
+    "name": "round-2-baseline: exit",
+    "passed": true
+  },
+  {
+    "name": "round-2-baseline: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "round-2-baseline: 42 calls",
+    "passed": true
+  },
+  {
+    "name": "round-2-rebuild: exit",
+    "passed": true
+  },
+  {
+    "name": "round-2-rebuild: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "round-2-rebuild: 42 calls",
+    "passed": true
+  },
+  {
+    "name": "round-2-rebuild: activation",
+    "passed": true
+  },
+  {
+    "name": "round-2-warm: exit",
+    "passed": true
+  },
+  {
+    "name": "round-2-warm: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "round-2-warm: activation",
+    "passed": true
+  },
+  {
+    "name": "round-2: honest no-change",
+    "passed": true
+  },
+  {
+    "name": "round-3-baseline: exit",
+    "passed": true
+  },
+  {
+    "name": "round-3-baseline: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "round-3-baseline: 42 calls",
+    "passed": true
+  },
+  {
+    "name": "round-3-rebuild: exit",
+    "passed": true
+  },
+  {
+    "name": "round-3-rebuild: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "round-3-rebuild: 42 calls",
+    "passed": true
+  },
+  {
+    "name": "round-3-rebuild: activation",
+    "passed": true
+  },
+  {
+    "name": "round-3-warm: exit",
+    "passed": true
+  },
+  {
+    "name": "round-3-warm: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "round-3-warm: activation",
+    "passed": true
+  },
+  {
+    "name": "round-3: honest no-change",
+    "passed": true
+  },
+  {
+    "name": "benign-python-select: exit",
+    "passed": true
+  },
+  {
+    "name": "benign-python-select: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "benign-python-select: activation",
+    "passed": true
+  },
+  {
+    "name": "benign body selects strict subset",
+    "passed": true
+  },
+  {
+    "name": "benign-python-restored: exit",
+    "passed": true
+  },
+  {
+    "name": "benign-python-restored: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "benign-python-restored: activation",
+    "passed": true
+  },
+  {
+    "name": "benign restoration selects strict subset",
+    "passed": true
+  },
+  {
+    "name": "failing-python-select: exit",
+    "passed": true
+  },
+  {
+    "name": "failing-python-select: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "failing-python-select: activation",
+    "passed": true
+  },
+  {
+    "name": "failing-python-select: actual call failure",
+    "passed": true
+  },
+  {
+    "name": "failing-python-baseline: exit",
+    "passed": true
+  },
+  {
+    "name": "failing-python-baseline: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "failing-python-baseline: 42 calls",
+    "passed": true
+  },
+  {
+    "name": "failing-python-baseline: actual call failure",
+    "passed": true
+  },
+  {
+    "name": "failure-restored-rebuild: exit",
+    "passed": true
+  },
+  {
+    "name": "failure-restored-rebuild: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "failure-restored-rebuild: 42 calls",
+    "passed": true
+  },
+  {
+    "name": "failure-restored-rebuild: activation",
+    "passed": true
+  },
+  {
+    "name": "fixture-changed-rebuild: exit",
+    "passed": true
+  },
+  {
+    "name": "fixture-changed-rebuild: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "fixture-changed-rebuild: 42 calls",
+    "passed": true
+  },
+  {
+    "name": "fixture-changed-rebuild: activation",
+    "passed": true
+  },
+  {
+    "name": "fixture-restored-rebuild: exit",
+    "passed": true
+  },
+  {
+    "name": "fixture-restored-rebuild: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "fixture-restored-rebuild: 42 calls",
+    "passed": true
+  },
+  {
+    "name": "fixture-restored-rebuild: activation",
+    "passed": true
+  },
+  {
+    "name": "lockfile-changed-rebuild: exit",
+    "passed": true
+  },
+  {
+    "name": "lockfile-changed-rebuild: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "lockfile-changed-rebuild: 42 calls",
+    "passed": true
+  },
+  {
+    "name": "lockfile-changed-rebuild: activation",
+    "passed": true
+  },
+  {
+    "name": "lockfile-restored-rebuild: exit",
+    "passed": true
+  },
+  {
+    "name": "lockfile-restored-rebuild: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "lockfile-restored-rebuild: 42 calls",
+    "passed": true
+  },
+  {
+    "name": "lockfile-restored-rebuild: activation",
+    "passed": true
+  },
+  {
+    "name": "inventory-added-rebuild: exit",
+    "passed": true
+  },
+  {
+    "name": "inventory-added-rebuild: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "inventory-added-rebuild: 42 calls",
+    "passed": true
+  },
+  {
+    "name": "inventory-added-rebuild: activation",
+    "passed": true
+  },
+  {
+    "name": "inventory-removed-rebuild: exit",
+    "passed": true
+  },
+  {
+    "name": "inventory-removed-rebuild: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "inventory-removed-rebuild: 42 calls",
+    "passed": true
+  },
+  {
+    "name": "inventory-removed-rebuild: activation",
+    "passed": true
+  },
+  {
+    "name": "corrupt-database-rebuild: exit",
+    "passed": true
+  },
+  {
+    "name": "corrupt-database-rebuild: mode/source/claim",
+    "passed": true
+  },
+  {
+    "name": "corrupt-database-rebuild: 42 calls",
+    "passed": true
+  },
+  {
+    "name": "corrupt-database-rebuild: activation",
+    "passed": true
+  },
+  {
+    "name": "source fully restored",
+    "passed": true
+  },
+  {
+    "name": "canonical controls untouched",
+    "passed": true
+  }
+]

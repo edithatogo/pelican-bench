@@ -48,6 +48,9 @@ mutation = [
   "mutmut>=3.7",
 ]
 
+[dependency-groups]
+feedback = ["pytest-testmon==2.4.2"]
+
 [project.scripts]
 pelicanbench = "pelicanbench.application:app"
 

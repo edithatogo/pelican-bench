@@ -102,7 +102,21 @@ def test_exact_element_and_depth_limits_complete() -> None:
 @pytest.mark.parametrize(
     "source",
     [None, "", "\ud800", "x" * (MAX_SOURCE_BYTES + 1), "\U0001f600" * (MAX_SOURCE_BYTES // 2)],
+    ids=["not-text", "empty", "surrogate", "oversized-ascii", "oversized-utf8"],
 )
 def test_invalid_text_or_byte_budget_is_rejected(source: str) -> None:
     with pytest.raises(ValueError):
         audit_svg_namespaces(source)
+
+
+@pytest.mark.parametrize("character", ["x", "\U0001f600"], ids=["ascii", "utf8"])
+def test_exact_source_byte_limit_is_admitted(character: str) -> None:
+    prefix, suffix = f'<svg xmlns="{SVG_NAMESPACE}"><text>', "</text></svg>"
+    remaining = MAX_SOURCE_BYTES - len((prefix + suffix).encode())
+    count, remainder = divmod(remaining, len(character.encode()))
+    source = prefix + character * count + "x" * remainder + suffix
+    assert len(source.encode()) == MAX_SOURCE_BYTES
+    result = audit_svg_namespaces(source)
+    assert result["complete"] is True
+    assert result["element_namespaces_match"] is True
+    assert result["source_bytes"] == MAX_SOURCE_BYTES

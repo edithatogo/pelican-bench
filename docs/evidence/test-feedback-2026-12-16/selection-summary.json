@@ -1,0 +1,131 @@
+{
+  "base": "e0d58449216814749d20d735c456078ef79a1afe",
+  "error": null,
+  "limitations": [
+    "Four fixed files/42 tests only, no full-suite or performance-budget claim.",
+    "Fresh interpreter; progressively warm OS/private-bytecode caches; no cold-cache claim.",
+    "One host, three ordered repetitions. Inventory probe outside fixed targets is not counted as executed."
+  ],
+  "lock_sha256": "dcc69a7a7779ab25439f6d958bcf711dea4db589323feb63999257767a50074d",
+  "pass_all": true,
+  "profile_sha256": "b3e10331e819065f77318bf158d0bc188805387bcc07b6e59b105a71d3bcbb6e",
+  "runs": 21,
+  "source_note": "All runs use final dependency-group and receipt-before-cache fixes. No old-source timings existed.",
+  "source_sha256": "6e9ace562c89b0bd5b14190328536c5b9fba2b6e31e0ddf0b66bd81c0fdbd602",
+  "test_sha256": {
+    "tests/test_metamorphic.py": "e52caf940e044c217dbc4276f95c7275921b44d7730ca14c9251ad1e0ee9a6a0",
+    "tests/test_svg_scoring.py": "86c24e041f96f4f51c54c8c22c952a14c5ce85fbe6f27aff9e697a5bbfec371c",
+    "tests/unit/test_canvas_atomicity.py": "f053d8feacd701ac4198a848134f13d9ea55016c4b5d87823890e934ad45fa88",
+    "tests/unit/test_svg_namespace_audit.py": "cebb223118b6069b721a8be9fc36f02008350c079fa6272e78aa0ff0f0ecdb47"
+  },
+  "timing": {
+    "baseline": {
+      "external_seconds": {
+        "maximum": 4.629995819999749,
+        "median": 2.937069952999991,
+        "minimum": 2.246158956000727,
+        "spread": 2.383836863999022,
+        "values": [
+          4.629995819999749,
+          2.937069952999991,
+          2.246158956000727
+        ]
+      },
+      "n": 3,
+      "profile_seconds": {
+        "maximum": 4.297893821999423,
+        "median": 2.738490267999623,
+        "minimum": 2.042017389000648,
+        "spread": 2.2558764329987753,
+        "values": [
+          4.297893821999423,
+          2.738490267999623,
+          2.042017389000648
+        ]
+      },
+      "pytest_seconds": {
+        "maximum": 2.9724904519998745,
+        "median": 2.042524274999778,
+        "minimum": 1.4899186570000893,
+        "spread": 1.4825717949997852,
+        "values": [
+          2.9724904519998745,
+          2.042524274999778,
+          1.4899186570000893
+        ]
+      }
+    },
+    "rebuild": {
+      "external_seconds": {
+        "maximum": 4.002518244000385,
+        "median": 3.906644638999751,
+        "minimum": 3.3472941549998723,
+        "spread": 0.6552240890005123,
+        "values": [
+          4.002518244000385,
+          3.906644638999751,
+          3.3472941549998723
+        ]
+      },
+      "n": 3,
+      "profile_seconds": {
+        "maximum": 3.6538913450003747,
+        "median": 3.6187662769998497,
+        "minimum": 3.1356988879997516,
+        "spread": 0.5181924570006231,
+        "values": [
+          3.6538913450003747,
+          3.6187662769998497,
+          3.1356988879997516
+        ]
+      },
+      "pytest_seconds": {
+        "maximum": 3.0226963979994252,
+        "median": 2.9503982920005,
+        "minimum": 2.5996788699994795,
+        "spread": 0.42301752799994574,
+        "values": [
+          3.0226963979994252,
+          2.9503982920005,
+          2.5996788699994795
+        ]
+      }
+    },
+    "warm": {
+      "external_seconds": {
+        "maximum": 1.9966888779999863,
+        "median": 1.8591480980003325,
+        "minimum": 1.7751468009992095,
+        "spread": 0.22154207700077677,
+        "values": [
+          1.7751468009992095,
+          1.9966888779999863,
+          1.8591480980003325
+        ]
+      },
+      "n": 3,
+      "profile_seconds": {
+        "maximum": 1.751014915000269,
+        "median": 1.6633413220006332,
+        "minimum": 1.5677842750001219,
+        "spread": 0.1832306400001471,
+        "values": [
+          1.5677842750001219,
+          1.751014915000269,
+          1.6633413220006332
+        ]
+      },
+      "pytest_seconds": {
+        "maximum": 1.1526724430004833,
+        "median": 1.0675661799996305,
+        "minimum": 1.0145858870000666,
+        "spread": 0.13808655600041675,
+        "values": [
+          1.0145858870000666,
+          1.0675661799996305,
+          1.1526724430004833
+        ]
+      }
+    }
+  }
+}
