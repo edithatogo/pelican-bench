@@ -103,6 +103,36 @@ class MaintenanceConfigurationTests(unittest.TestCase):
             },
         )
 
+    def test_bootstrap_discovery_excludes_historical_requirements_and_requires_review(self):
+        config = json.loads((ROOT / "renovate.json").read_text())
+        self.assertIn("pip_requirements", config["enabledManagers"])
+        scope = config["pip_requirements"]["includePaths"]
+        self.assertEqual(scope, ["tooling/uv-bootstrap-requirements.txt"])
+        # managerFilePatterns is additive in Renovate; it is not an allowlist.
+        # A manager-scoped includePaths avoids altering retained evidence exports.
+        historical = ROOT / "benchmark/evidence/review-2026-12-15/dependency-core-requirements.txt"
+        self.assertTrue(historical.is_file())
+        self.assertNotIn(historical.relative_to(ROOT).as_posix(), scope)
+        rules = [
+            rule for rule in config["packageRules"] if "uv" in rule.get("matchPackageNames", [])
+        ]
+        self.assertEqual(len(rules), 1)
+        rule = rules[0]
+        self.assertEqual(set(rule["matchManagers"]), {"pip_requirements", "dockerfile"})
+        self.assertEqual(set(rule["matchPackageNames"]), {"uv", "ghcr.io/astral-sh/uv"})
+        self.assertEqual(
+            set(rule["matchFileNames"]),
+            {
+                "tooling/uv-bootstrap-requirements.txt",
+                "envs/pelican-canvas-openenv/Dockerfile",
+                "hf/openenv/deployment/Dockerfile",
+            },
+        )
+        self.assertIs(rule["automerge"], False)
+        self.assertIs(rule["platformAutomerge"], False)
+        self.assertTrue(rule["groupName"])
+        self.assertNotIn("postUpgradeTasks", rule)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import ast
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -21,6 +21,12 @@ pytestmark = pytest.mark.contract
 ROOT = Path(__file__).resolve().parents[2]
 REQUIREMENTS = "tooling/uv-bootstrap-requirements.txt"
 FROZEN_WORKFLOWS = {"local-cpu-canary.yml", "model-qualification.yml"}
+BOOTSTRAP_SPEC = importlib.util.spec_from_file_location(
+    "refresh_uv_bootstrap", ROOT / "scripts/refresh_uv_bootstrap.py"
+)
+assert BOOTSTRAP_SPEC is not None and BOOTSTRAP_SPEC.loader is not None
+bootstrap_refresh = importlib.util.module_from_spec(BOOTSTRAP_SPEC)
+BOOTSTRAP_SPEC.loader.exec_module(bootstrap_refresh)
 
 
 def installer_arguments() -> list[str]:
@@ -60,9 +66,11 @@ def test_workflow_bootstrap_requires_reviewed_wheels_and_observes_lock_changes()
             assert triggers.count(REQUIREMENTS) == triggers.count("    paths:"), path
     assert callers > 0
     requirements = (ROOT / REQUIREMENTS).read_text()
-    assert re.findall(r"^uv==([\d.]+)", requirements, re.MULTILINE) == ["0.13.15"]
+    bootstrap = json.loads((ROOT / "tooling/uv-bootstrap-lock.json").read_text())
+    assert re.findall(r"^uv==([\d.]+)", requirements, re.MULTILINE) == [bootstrap["version"]]
     hashes = re.findall(r"--hash=sha256:([0-9a-f]{64})", requirements)
-    assert len(hashes) == len(set(hashes)) == 18
+    assert hashes == [wheel["sha256"] for wheel in bootstrap["wheels"]]
+    assert len(hashes) == len(set(hashes)) > 0
 
 
 @pytest.fixture(scope="module")
@@ -302,30 +310,9 @@ def test_installed_wheel_qualification_keeps_locked_editable_preparation():
 
 
 def test_deployment_resolver_agrees_with_bootstrap_and_recorded_image():
-    version = re.search(r"^uv==([\d.]+)", (ROOT / REQUIREMENTS).read_text(), re.MULTILINE)[1]
-    builder = ast.parse((ROOT / "hf/openenv/build_deployment.py").read_text())
-    guard = next(
-        node.value
-        for node in builder.body
-        if isinstance(node, ast.Assign)
-        and any(
-            isinstance(target, ast.Name) and target.id == "UV_VERSION" for target in node.targets
-        )
-    )
-    assert ast.literal_eval(guard) == version
-    pins = json.loads((ROOT / "hf/openenv/deployment/container-pins.json").read_text())
-    resolvers = [image for image in pins["images"] if image["repository"] == "astral-sh/uv"]
-    assert len(resolvers) == 1
-    resolver = resolvers[0]
-    assert resolver["registry"] == "ghcr.io"
-    assert resolver["platform"] == "linux/amd64"
-    assert resolver["tag_at_pin"] == version
-    expected = (
-        f"FROM --platform=linux/amd64 ghcr.io/astral-sh/uv:{version}"
-        f"@{resolver['manifest_digest']} AS resolver"
-    )
-    for name in ["envs/pelican-canvas-openenv/Dockerfile", "hf/openenv/deployment/Dockerfile"]:
-        assert expected in (ROOT / name).read_text().splitlines()
+    # The same fail-closed guard checks a candidate before manual application,
+    # the requirements wheel inventory, both images, metadata and UV_VERSION.
+    bootstrap_refresh.validate_current(ROOT)
 
 
 @pytest.mark.parametrize(

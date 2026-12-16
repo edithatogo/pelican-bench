@@ -1447,3 +1447,37 @@ coverage publication regenerates its working copy. Qualification requires an
 actual hosted run and comparison of every embedded artifact digest, followed by
 the same check on receiving main. This step-order repair changes no scientific
 input, lockfile, score, phase status, workflow hold or release authority.
+
+## D065 — Prepare resolver bootstrap updates as one reviewed proposal
+
+**Date:** 16 December 2026. **Authority:** the owner's continuing implementation,
+PR review, protected merge and cleanup request. **Owner:** T20 maintenance.
+
+Renovate's observed dependency dashboard detects both resolver containers but
+omits the hash-locked Python bootstrap because `pip_requirements` is not enabled.
+Enable that manager only for `tooling/uv-bootstrap-requirements.txt`; its default
+file matching would otherwise include historical evidence snapshots. Group the
+PyPI and container candidates for review and keep their automatic merge disabled.
+The existing narrow quality-tool automerge policy remains unchanged. Migrate the
+already enabled dependency dashboard to the current object-shaped configuration;
+the repository validator already accepts this representation.
+
+Use an offline proposal helper to validate version-specific PyPI wheel metadata,
+the named Linux/amd64 container manifest and its configuration digest. Prepare
+the wheel allowlist, source inventory, both resolver image references, deployment
+version guard and container provenance together. Bind every proposed file to its
+original bytes. A proposal writes a patch and receipt outside the checkout; it
+does not install software, modify tracked files, publish a branch or approve its
+own evidence. Source authenticity must come from separately retained official
+retrieval and independent review, not from a filename or a self-asserted URL.
+
+The repository contract rejects incomplete updates and changed wheel inventories.
+Synthetic negative cases must cover malformed or substituted metadata, missing
+hashes, mismatched image/configuration identities, unsafe input paths and source
+drift. Preserve all project dependency locks and all 61 r10 frozen inputs.
+
+Qualification of this engineering path does not commission the hosted updater,
+resolve current leaf/npm vulnerability intake, disable Dependabot, approve either
+frozen workflow hold, renew a protocol or advance a scientific phase. The existing
+dependency-writer acceptance row remains open. Follow
+[the bootstrap update procedure](bootstrap-updates.md).

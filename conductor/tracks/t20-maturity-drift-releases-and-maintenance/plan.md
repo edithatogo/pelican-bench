@@ -307,3 +307,22 @@ review. The combined PR #256 source has its own
 binding the reviewed head, executed merge tree and actual receiving evidence.
 The received project locks, all 61 frozen study inputs, phase states and
 scientific gates remain unchanged. Earlier receipts retain their original scope.
+
+## Bootstrap update preparation — 16 December 2026
+
+D065 scopes a bounded continuation of the existing dependency-writer obligation.
+The [bootstrap procedure](../../../docs/bootstrap-updates.md) prepares coupled
+installer/image updates without installing them or accepting its own proposal.
+
+- [~] Discover the current bootstrap requirements with a restricted Renovate
+  manager; group related PyPI/container candidates and preserve review gates.
+- [~] Prepare a source-bound offline update proposal and reject partial updates,
+  malformed metadata, digest/platform disagreement and unsafe input/output paths.
+- [ ] Complete independent review, focused tests, the full harness and protected
+  receiving checks for the final source.
+
+Current leaf/npm intake, actual hosted writer commissioning and duplicate-writer
+reconciliation remain open in the original acceptance row. The project locks,
+all r10 study inputs, frozen workflow holds, P2/P3 and scientific gates retain
+their existing scope. A current-version dry run is not evidence of a future
+version update, supported-platform installation or sustained operation.

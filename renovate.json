@@ -27,6 +27,7 @@
   },
   "enabledManagers": [
     "pep621",
+    "pip_requirements",
     "npm",
     "cargo",
     "github-actions",
@@ -35,6 +36,11 @@
   ],
   "git-submodules": {
     "enabled": true
+  },
+  "pip_requirements": {
+    "includePaths": [
+      "tooling/uv-bootstrap-requirements.txt"
+    ]
   },
   "packageRules": [
     {
@@ -140,9 +146,33 @@
         ".github/workflows/repository-maintenance.yml"
       ],
       "enabled": false
+    },
+    {
+      "description": "Review uv wheel hashes, resolver images and their source lock as one bootstrap update",
+      "matchManagers": [
+        "pip_requirements",
+        "dockerfile"
+      ],
+      "matchPackageNames": [
+        "uv",
+        "ghcr.io/astral-sh/uv"
+      ],
+      "matchFileNames": [
+        "tooling/uv-bootstrap-requirements.txt",
+        "envs/pelican-canvas-openenv/Dockerfile",
+        "hf/openenv/deployment/Dockerfile"
+      ],
+      "groupName": "uv bootstrap and resolver",
+      "automerge": false,
+      "platformAutomerge": false,
+      "prBodyNotes": [
+        "This candidate requires the complete reviewed bootstrap closure. Follow docs/bootstrap-updates.md and scripts/refresh_uv_bootstrap.py; reconcile wheel-only hashes, both Linux/amd64 resolver pins, container metadata, UV_VERSION and tooling/uv-bootstrap-lock.json before receiving. A grouped dependency PR does not establish coherent bootstrap or runtime qualification."
+      ]
     }
   ],
   "enabled": true,
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "automerge": false
 }
