@@ -1530,3 +1530,34 @@ workflow holds are unchanged. Qualification requires independent review, the
 full harness, protected checks and actual receiving observations. See
 [the adoption record](repository-standards.md#community-accessibility-follow-on--16-december-2026)
 and [accessibility guidance](../ACCESSIBILITY.md).
+
+## D068 — Qualify native mutation outcomes with test-call witnesses
+
+**Date:** 16 December 2026. **Authority:** the owner's continuing implementation,
+review, protected merge and cleanup request. **Owner:** T17, with T20 reception.
+
+Add a separate bounded diagnostic around the pinned mutmut 3.7.0 pytest boundary.
+Keep every original native exit and ledger entry. A qualified outcome needs a
+passing baseline, verified generated module and function code, bound test inputs
+and a witnessed test call. Collection, setup, teardown and post-session cleanup
+failures remain unsuccessful qualification outcomes; an exit of one alone does
+not establish that an assertion detected the mutation.
+
+Use the three previously discrepant native keys as the default selection, with
+fresh workspaces, serial children, at most three repetitions and a 900-second
+execution budget. Preserve the runtime type-string no-op as a control. Add direct
+assertions for exact task/seed forwarding and the returned HTTP-status metadata
+key. These test changes do not alter the production adapter implementation.
+
+Qualify genuine native controls for a behavior-changing fault, a runtime no-op
+and an injected cleanup failure. Independently review the runner and workflow,
+then require actual final-source replay, the full harness, protected checks and
+receiving-main observations. Add the diagnostic inputs to the existing full
+mutation qualification trigger; preserve its complete targets, commands and
+120-minute bound. The separate diagnostic does not replace that campaign.
+
+The new witness cannot recover missing historical per-mutant failure evidence
+or establish a cause for previous same-tree differences. Historical denominators,
+all 61 frozen inputs, scoring, T17/T20 phase states and scientific promotion
+requirements retain their existing scope. See [the replay contract](native-mutation-replay.md)
+and [mutation evidence guidance](quality-engineering.md#mutation-evidence-and-remaining-sensitivity).
