@@ -43,7 +43,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: edithatogo/repository-standards
-          ref: 6b9674be130517fcad26ee6225bb2f9c1c6fe5af
+          ref: 9459504b611beb7d1b6f35a0e36955ec6bf13131
           path: standards
           persist-credentials: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
@@ -79,7 +79,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: edithatogo/repository-standards
-          ref: 6b9674be130517fcad26ee6225bb2f9c1c6fe5af
+          ref: 9459504b611beb7d1b6f35a0e36955ec6bf13131
           path: standards
           persist-credentials: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0

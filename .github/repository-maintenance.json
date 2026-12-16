@@ -5,7 +5,7 @@
   "default_branch": "main",
   "standards": {
     "repository": "edithatogo/repository-standards",
-    "revision": "6b9674be130517fcad26ee6225bb2f9c1c6fe5af"
+    "revision": "9459504b611beb7d1b6f35a0e36955ec6bf13131"
   },
   "agent": {
     "mode": "handoff_only",

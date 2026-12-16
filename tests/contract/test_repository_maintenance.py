@@ -27,7 +27,7 @@ SPEC.loader.exec_module(maintenance)
 
 SOURCE = "a" * 40
 HEAD = "b" * 40
-STANDARDS = "6b9674be130517fcad26ee6225bb2f9c1c6fe5af"
+STANDARDS = "9459504b611beb7d1b6f35a0e36955ec6bf13131"
 
 
 def config() -> dict:
