@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Validate candidate community files and observed account defaults
-        uses: edithatogo/repository-standards/.github/actions/community-standards@157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e
+        uses: edithatogo/repository-standards/.github/actions/community-standards@fa66ebd53c18d3272e21f7f3481c1dafac09d3d3
 
   alint:
     runs-on: ubuntu-24.04

@@ -29,7 +29,7 @@ This badge does not claim FAIR certification.
 
 [Quick start](#quick-start) · [Documentation](#documentation) ·
 [Research programme](docs/programme-overview.md) · [Contributing](CONTRIBUTING.md) ·
-[Support](SUPPORT.md) · [Citation](#citation)
+[Support](SUPPORT.md) · [Accessibility](ACCESSIBILITY.md) · [Citation](#citation)
 
 ## What this repository provides
 
@@ -175,6 +175,8 @@ proposals are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and the
 [issue chooser](https://github.com/edithatogo/pelican-bench/issues/new/choose).
 [SUPPORT.md](SUPPORT.md) routes usage questions and sensitive reports;
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) applies in project spaces.
+[ACCESSIBILITY.md](ACCESSIBILITY.md) describes the delivered surfaces, reporting
+routes and assessment limits; the community check does not certify accessibility.
 Issue and PR creation currently require collaborator access. If unavailable,
 use Q&A in [Discussions](https://github.com/edithatogo/pelican-bench/discussions/categories/q-a)
 where your account can participate, as described in the support guide.

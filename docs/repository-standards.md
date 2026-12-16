@@ -44,6 +44,30 @@ covers exports, versions, containers and fuzz replay. Earlier receipts remain
 attached to their original source. D063 retains this PR's original
 bootstrap/fuzz/mutation decision under a unique receiving identifier.
 
+## Community accessibility follow-on — 16 December 2026
+
+The community gate now selects the minimum received accessibility revision,
+[`fa66ebd5`](https://github.com/edithatogo/repository-standards/tree/fa66ebd53c18d3272e21f7f3481c1dafac09d3d3),
+from [central PR #517](https://github.com/edithatogo/repository-standards/pull/517).
+The separate maintenance source remains unchanged. The action entrypoint,
+transport helper and hash-locked parser dependencies retain their reviewed bytes;
+the auditor, profiles, schemas and tests add the accessibility requirement.
+
+The local [accessibility page](../ACCESSIBILITY.md) describes repository surfaces,
+reporting, ownership, verification and assessment limits. It takes precedence
+over the observed public account default. The narrow gate checks seven community
+controls plus a separate local licence check. Its success does not establish
+product accessibility, assistive-technology compatibility or WCAG conformance.
+The existing participant-research protocol and scientific acceptance gates remain.
+The earlier 17-control bootstrap observation below retains its historical scope;
+it is not relabelled as an execution of the newer full 18-control profile.
+
+The FAIR action's version annotation now uses the actual upstream tag `0.2.1`.
+That tag resolves to the unchanged executable pin `4c11146488125aa6e1531184eed51d781bcd5871`;
+the nonexistent `v0.2.1` spelling is removed. The dashboard's prior lookup warning
+remains a dated observation until an actual updater refresh confirms its status.
+This correction neither upgrades howfairis nor changes the provisional FAIR result.
+
 ## Adopted controls
 
 | Area | Implementation and evidence | Scope of the claim |
@@ -53,7 +77,7 @@ bootstrap/fuzz/mutation decision under a unique receiving identifier.
 | Complete bootstrap profile | [Applicability declaration](../.github/community-bootstrap.json) and the [17-control inspection](evidence/community-bootstrap-2026-12-15.json), with [source and settings context](evidence/community-bootstrap-2026-12-15-context.json). | Fifteen controls pass; the optional, unqualified devcontainer and non-template repository controls are not applicable. File inspection does not prove hosted behavior. |
 | Licence and attribution | Complete [Apache-2.0 text](../LICENSE), [NOTICE](../NOTICE), updated [data card](data-card.md) and the existing [rights ledger](../data/sources/rights-ledger.json). | Restores the already selected project licence. Third-party sources and generated outputs retain their own rights; this grants no new corpus permissions. |
 | Citation and software metadata | [CITATION.cff](../CITATION.cff), [CodeMeta 3](../codemeta.json), verified author ORCID and exact-commit citation instructions. | No DOI, methods publication, registry listing or release date is invented. The existing package/tag mismatch is an open release requirement. |
-| Native community gate | [Repository health workflow](../.github/workflows/repository-health.yml) uses the central composite action at the reviewed full commit. | Its seven GitHub-native controls are narrower than the complete 17-control bootstrap inspection. |
+| Native community gate | [Repository health workflow](../.github/workflows/repository-health.yml) uses the central composite action at the reviewed full commit. | Seven community controls plus the local licence check are narrower than the complete bootstrap assessment; accessibility guidance is not product conformance. |
 | ALint | [Configuration](../.alint.yml), checksum-verified ALint 0.24.0, bundled OSS and Actions profiles, `--untrusted --no-spawn`. | Scans first-party files without executing repository-defined commands. The pinned upstream Conductor submodule is excluded explicitly. Reports must contain all expected checks and no analysis failures. |
 | RepoHealth | Checksum-verified RepoHealth 0.5.3 in the same workflow, complete Git history and a retained JSON report. | The score is advisory. All 36 checks must be present; a skipped dependency check remains unknown. Heuristics do not prove branch protection, test coverage or scientific validity. |
 | OpenSSF Scorecard | [Isolated workflow](../.github/workflows/scorecard.yml), immutable action references, read-only source access, narrowly scoped signing/SARIF permissions and disabled cache access. | The [received run](repository-reception-2026-12-15.md#openssf-scorecard) published 6.6/10 for the exact merged commit. Its individual findings and unknowns remain visible; this is not Best Practices certification. |
