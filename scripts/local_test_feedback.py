@@ -253,7 +253,8 @@ def main() -> int:
         payload = {
             "schema_version": 1,
             "scope": "local-feedback-only",
-            "full_suite_pass": False,
+            # B105's password-name heuristic matches this boolean evidence flag.
+            "full_suite_pass": False,  # nosec B105
             "requested_mode": args.mode,
             "actual_mode": mode,
             "outcome": outcome,

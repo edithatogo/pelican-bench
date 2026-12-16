@@ -1,0 +1,62 @@
+{
+  "base_head": "4b43917cf1b3a57be24d6d009eae9122ee90cbb0",
+  "base_pr": 261,
+  "cache_and_evidence_boundary": "The helper byte hash changes, so its existing self-binding conservatively invalidates a prior cache and rebuilds. Earlier measured receipts remain bound to the original helper bytes and are not rewritten or relabelled as executions of this annotated file.",
+  "canonical_edits_by_reviewer": false,
+  "decision": "approve_comment_only_false_positive_disposition_require_new_head_qualification",
+  "disposition": "The receipt key full_suite_pass denotes a test-completion claim and its value is the literal boolean False. It is not password material or a credential. A documented B105-only annotation on that value is an appropriate narrow false-positive disposition.",
+  "gate_waiver": false,
+  "independent_static_checks": {
+    "ast_identical_excluding_source_positions": true,
+    "baseline_workflow_rule_scope_threshold_and_harness_unchanged": true,
+    "noncomment_tokens_identical_excluding_blank_lines": true,
+    "only_changed_tracked_path": "scripts/local_test_feedback.py",
+    "receipt_flag_still_literal_false": true,
+    "suppression_specific_to_b105": true
+  },
+  "merge_eligibility_asserted": false,
+  "open_material_findings": [],
+  "patch_scope": "Exactly one explanatory comment and one line-local nosec B105 annotation. No executable token or Python AST change.",
+  "pending_validation": [
+    "Require the exact pinned Bandit 1.9.4 scan with the unchanged full src/scripts scope and existing baseline to pass.",
+    "Require new exact-head hosted harness, required checks and triggered qualifications; this review does not transfer the failed initial audit into a pass.",
+    "Verify receiving-main checks on the eventual merge commit before reception is claimed."
+  ],
+  "performed_validation": {
+    "method": "Static diff, AST/token comparison and existing receipt/hash inspection only.",
+    "tests_or_scanner_workloads_executed": []
+  },
+  "preserved_source_sha256": {
+    ".bandit-baseline.json": "c953fdcf0da08673f2028ea0bff716a25d91f1b6ec9525891e0606bd8674e3cc",
+    ".github/workflows/security.yml": "1162c97d032aa98cc5ce773c0e432ebbcb27689eb05a882953bfccaa2c31cde9",
+    "pyproject.toml": "c3c7372dae54b1588370166ef71bb91b9a54275782ac0595bc8b3c098fc0bb3a",
+    "scripts/harness.sh": "2cfa371850a9906c9d44ce51a7869b2129194640b3c18215c3590e39e2f184d3",
+    "tests/unit/test_local_test_feedback.py": "862d63519fd7a4cc3064bd0cc7cce23fd6c41fa9c064198b0153e03a7cf26b74",
+    "uv.lock": "dcc69a7a7779ab25439f6d958bcf711dea4db589323feb63999257767a50074d"
+  },
+  "prior_reviews_immutable_sha256": {
+    "artifacts/issue168/independent-final-review.json": "bd84a3ff199f857a2ebdb2fc484c2341e4a4cc018940f439267a9c1414237c46",
+    "artifacts/issue168/independent-review.json": "a8fb0e85302aeda2876915f6bf87f1f4f07472b766621f34ebae3646928a90be",
+    "artifacts/issue168/publish-review.json": "6fc02585def0058acf2bd1b330f18c4bad5c4278dbc7994d906ad529b9b7a4cf",
+    "artifacts/issue168/renderer-repair-review.json": "b2c94ea60a40cf3b84e293df781bf3e3542354eb62df8065f00f3614d19129f9"
+  },
+  "remote_mutations_by_reviewer": false,
+  "reported_finding": {
+    "file": "scripts/local_test_feedback.py",
+    "job_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49741710214/job/153231707409",
+    "old_line": 256,
+    "reported_value": "False",
+    "rule": "B105:hardcoded_password_string"
+  },
+  "reviewed_at_utc": "2026-12-16T07:19:08.056384+00:00",
+  "reviewer": "/root/pelican_ci_closeout",
+  "reviewer_written_file": "artifacts/issue168/bandit-repair-review.json",
+  "schema_version": "pelicanbench.bandit-false-positive-review.v1",
+  "source_identity": {
+    "after_sha256": "4ddedccda662665e0dccbe2380fa1c37c7f191f9149c9fba33000ad8b6ce9b31",
+    "before_sha256": "b3e10331e819065f77318bf158d0bc188805387bcc07b6e59b105a71d3bcbb6e",
+    "identity_receipt_path": "artifacts/issue168/bandit-comment-identity.json",
+    "identity_receipt_sha256": "ff3e4359ff1f2b3428e073f2b11b27a95df8210e48fd612f0a556ad164e6d066",
+    "path": "scripts/local_test_feedback.py"
+  }
+}
