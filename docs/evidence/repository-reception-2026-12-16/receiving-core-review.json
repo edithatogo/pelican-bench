@@ -1,0 +1,298 @@
+{
+  "schema_version": "pelicanbench.receiving-core-independent-review.v1",
+  "created_utc": "2026-12-16T02:21:03.440393+00:00",
+  "verdict": "reviewed receiving-main artifacts passed within stated scopes",
+  "merge_commit": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c",
+  "reviewed_pr_head": "5f6a55da18079e5de4c63611d520b7f09460ddb8",
+  "tree": "79acf083d9e3e7014de5fc4460ca218e0e9893d9",
+  "receiving_tree_identical_to_reviewed_pr": true,
+  "event": "push",
+  "branch": "main",
+  "provider_observation_sha256": "sha256:380bf03912d2c8cac94c0a1dba69e6b918866acf532feb2e6a9eb4053196c90e",
+  "retention_sha256": "sha256:b4fade11f442346402e6b188d642916f10f715a4679ab84f27bfb30313b8af73",
+  "runs": [
+    {
+      "id": 49699643276,
+      "name": "Repository health",
+      "event": "push",
+      "head_sha": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c",
+      "head_branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-12-16T02:13:53Z",
+      "updated_at": "2026-12-16T02:14:12Z",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49699643276"
+    },
+    {
+      "id": 49699643340,
+      "name": "Assurance depth",
+      "event": "push",
+      "head_sha": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c",
+      "head_branch": "main",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-12-16T02:13:53Z",
+      "updated_at": "2026-12-16T02:14:38Z",
+      "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49699643340"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": 16954407012,
+      "archive": "archives/16954407012.zip",
+      "size": 2331,
+      "sha256": "sha256:9b5fcfe64360a29680b73c0421315db2bba4b5dd4da057191cfad79d2bf10446",
+      "provider_size_and_digest_match": true
+    },
+    {
+      "artifact_id": 16954123150,
+      "archive": "archives/16954123150.zip",
+      "size": 3032,
+      "sha256": "sha256:76d99670665bb93a88d64bd4a8389285b5808a1bda14564ded602eaf05b45fd2",
+      "provider_size_and_digest_match": true
+    },
+    {
+      "artifact_id": 16953028923,
+      "archive": "archives/16953028923.zip",
+      "size": 1222,
+      "sha256": "sha256:990822d251bc8e211bf201f0afaead71b74f48e118937a8c3d0a0668b6c7e85f",
+      "provider_size_and_digest_match": true
+    },
+    {
+      "artifact_id": 16954566800,
+      "archive": "archives/16954566800.zip",
+      "size": 14258,
+      "sha256": "sha256:54e9dc656d074a55f4d23f62606480a55e55048a92bb2c8c0d5ee5ae2d0615f9",
+      "provider_size_and_digest_match": true
+    },
+    {
+      "artifact_id": 16954951015,
+      "archive": "archives/16954951015.zip",
+      "size": 6064,
+      "sha256": "sha256:398d6b9caa5d0a581fc2d8c984aa0b66907a63e7c152fe5f2f815532093beba1",
+      "provider_size_and_digest_match": true
+    },
+    {
+      "artifact_id": 16953358914,
+      "archive": "archives/16953358914.zip",
+      "size": 1446718,
+      "sha256": "sha256:634ec209be6752d512e3c1b4377fa1fad099384a1c281509926d98c87fda7126",
+      "provider_size_and_digest_match": true
+    },
+    {
+      "artifact_id": 16953333955,
+      "archive": "archives/16953333955.zip",
+      "size": 1431,
+      "sha256": "sha256:c010cbb3bd44cdcb466cba3c7c314d53319600de49ffbe3b61e3e7d6688eea66",
+      "provider_size_and_digest_match": true
+    }
+  ],
+  "health": {
+    "alint": {
+      "summary": {
+        "failing_rules": 1,
+        "passing_rules": 17,
+        "total_violations": 5,
+        "total_analysis_failures": 0,
+        "has_errors": false,
+        "has_warnings": false
+      },
+      "rule_results_identical_to_reviewed_pr": true,
+      "interpretation": "17 passing rules plus one informational whitespace rule with five historical-log notices; not 18 passing rules.",
+      "historical_notice_provenance_receipt_sha256": "sha256:731a4af223fd4e6712f2998fec0dbfa38b7e2f34546ce5e936e7ebb75443fb68"
+    },
+    "repohealth": {
+      "score": 89,
+      "maximum": 100,
+      "grade": "A-",
+      "status_counts": {
+        "full": 29,
+        "none": 2,
+        "partial": 4,
+        "skipped": 1
+      },
+      "suggestions": [
+        {
+          "check_id": "TST-03",
+          "impact": 4,
+          "message": "Configure a test framework for your project"
+        },
+        {
+          "check_id": "ACT-03",
+          "impact": 2,
+          "message": "Increase contributor count to improve bus factor"
+        },
+        {
+          "check_id": "STAT-03",
+          "impact": 2,
+          "message": "Add comments to explain non-obvious code (currently <5%)"
+        },
+        {
+          "check_id": "ACT-05",
+          "impact": 1,
+          "message": "Spread knowledge across more contributors"
+        },
+        {
+          "check_id": "DEP-03",
+          "impact": 1,
+          "message": "Update your dependencies to keep the lockfile current"
+        },
+        {
+          "check_id": "SEC-03",
+          "impact": 1,
+          "message": "Add .env, *.pem, *.key, and credentials entries to .gitignore"
+        }
+      ]
+    },
+    "community": {
+      "conformant": true,
+      "checks": 7,
+      "failures": 0,
+      "metadata": {
+        "defaults_repository": "edithatogo/.github",
+        "defaults_revision": "b7902e7bbbad92dbc93c2b75164ca010308088ac",
+        "defaults_visibility": "public",
+        "discussion_categories": null,
+        "has_discussions": true,
+        "is_template": false,
+        "repository": "edithatogo/pelican-bench",
+        "revision": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c"
+      },
+      "limitations": [
+        "Read-only source and caller-supplied settings audit; hosted execution, credential availability and reporting-channel activation are not verified",
+        "Baseline YAML form subset; unsupported forms, JSON5 and JSONC are not silently certified",
+        "Licence presence only; no licence is selected, copied, interpreted or granted",
+        "Candidate file gate; GitHub default-branch community score and merge requirements are separate"
+      ]
+    }
+  },
+  "assurance": {
+    "property_tests": 13,
+    "property_failures_errors_skips": 0,
+    "hypothesis_passing_examples": 9064,
+    "hypothesis_invalid_draws": 455,
+    "hypothesis_failing_examples": 0,
+    "source_bindings_verified": 26,
+    "seeded_evaluations": 780,
+    "guided_evaluations": 360,
+    "guided_lines_by_seed": {
+      "17": 359,
+      "20260801": 356,
+      "20261215": 357
+    },
+    "corpus_evaluations": 138,
+    "corpus_outcomes": {
+      "rendered": 43,
+      "rejected": 95
+    },
+    "corpus_target_bindings_verified": 10,
+    "corpus_seed": 20261216,
+    "runtime": {
+      "cairo": "1.18.0",
+      "cairocffi": "1.7.1",
+      "cairosvg": "2.9.1",
+      "defusedxml": "0.7.1",
+      "implementation": "CPython",
+      "machine": "x86_64",
+      "numpy": "2.5.2",
+      "pillow": "13.0.0",
+      "pydantic": "2.13.4",
+      "python": "3.14.10",
+      "system": "Linux"
+    },
+    "failures": 0,
+    "retained_failure_reduction_or_replay_observed": false
+  },
+  "canvas": {
+    "image_id": "sha256:293659d216b036b8e55f8c2f47368ecf50f4185bb24962adbb6e419234c485da",
+    "platform": "linux/amd64",
+    "actual_container_exit_code": 0,
+    "actual_container_uid": 65532,
+    "python": "3.14.11",
+    "controls_observed": {
+      "NetworkMode": "none",
+      "ReadonlyRootfs": true,
+      "CapDrop": [
+        "ALL"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges"
+      ],
+      "PidsLimit": 64,
+      "Memory": 268435456,
+      "NanoCpus": 1000000000
+    },
+    "checks": [
+      "reset",
+      "add",
+      "reject-event-handler",
+      "atomic-rejection",
+      "undo"
+    ],
+    "scope": "transport-neutral reset, step, rejection and undo; no renderer or server",
+    "build_input_bindings_verified": 4,
+    "smoke_source_bindings_verified": 9,
+    "installed_pelicanbench_distribution_absent": true,
+    "image_publication_claimed": false
+  },
+  "version_qualification": {
+    "status": "passed",
+    "evidence_level": "E2",
+    "python": "3.14.10 (main, Oct 26 2026, 14:17:03) [GCC 15.2.0]",
+    "uv": "uv 0.13.15 (x86_64-unknown-linux-gnu)",
+    "versions": {
+      "development": "9.8.7a3.dev1+g78133cf",
+      "dirty": "9.8.7a4.dev0+g78133cf.d20260802",
+      "retagged": "9.8.7a3",
+      "tagged": "9.8.7a2"
+    },
+    "source_bindings_verified": 111,
+    "retained_artifact_hashes_and_sizes_verified": 6,
+    "step_outcomes_match_expected_success": true,
+    "controlled_negative_steps": 4,
+    "source_distribution_rebuild_wheel_identical": true,
+    "lock_unchanged": true,
+    "missing_git_and_inaccessible_origin_rejected": true,
+    "actual_repository_tags_modified": false,
+    "published_release": false,
+    "scope": "Fixture tag, development, dirty and source-distribution/version qualification; synthetic versions are not published release claims."
+  },
+  "shacl": {
+    "status": "existing-shapes-fixture-verified",
+    "evidence_level": "E2",
+    "positive_ontologies_conformant": 7,
+    "negative_fixtures_rejected": [
+      "bad-tier",
+      "missing-concept-id",
+      "missing-feature",
+      "missing-relation-id",
+      "multiple-concept-ids",
+      "non-string-id"
+    ],
+    "source_and_generator_bindings_verified": 9,
+    "engine_versions": {
+      "html5rdf": "1.2.1",
+      "owlrl": "7.6.2",
+      "packaging": "26.3",
+      "prettytable": "3.19.0",
+      "pyparsing": "3.3.3",
+      "pyshacl": "0.40.1",
+      "rdflib": "7.6.0",
+      "wcwidth": "0.9.6"
+    },
+    "limits": [
+      "Existing shapes only; no expert or empirical validation.",
+      "No namespace registration, semantic import or normative change.",
+      "Not full-harness evidence or independent reproduction."
+    ]
+  },
+  "limits": [
+    "This does not assess the overall CI run or its Python full-harness conclusion; root retains the final log separately.",
+    "No Python harness polling, new tests, source edits, reruns, counters, Library calls or remote mutations were performed.",
+    "No duplicate report files were expanded; exact provider ZIPs and compact metadata are retained.",
+    "Line-guided fuzzing is not native edge instrumentation. This successful corpus run contains no actual failure-reduction/replay event.",
+    "Health scores, source community checks, fixture versioning and existing SHACL shapes do not establish research promotion or FAIR acceptance."
+  ]
+}

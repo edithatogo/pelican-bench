@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": 49699643317,
+  "job_id": 153093536832,
+  "commit": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c",
+  "bytes": 128432,
+  "sha256": "71ada821cb5f34bf560ab42885bb062ade5dd67677fc16ddbd78d0e31f623082",
+  "retention": "Exact UTF-8 encoding of the GitHub connector decoded log string; no line-ending normalization or truncation."
+}

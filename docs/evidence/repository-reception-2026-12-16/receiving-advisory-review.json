@@ -1,0 +1,727 @@
+{
+  "schema_version": 1,
+  "review_kind": "independent receiving advisory inspection",
+  "repository": "edithatogo/pelican-bench",
+  "started_at_utc": "2026-12-16T02:15:21Z",
+  "completed_at_utc": "2026-12-16T02:23:57.670083+00:00",
+  "reviewer": "bootstrap_integrity",
+  "merge_commit": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c",
+  "merge_tree": "79acf083d9e3e7014de5fc4460ca218e0e9893d9",
+  "provider": "GitHub connector",
+  "runs": [
+    {
+      "name": "scorecard",
+      "observed_at_utc": "2026-12-16T02:15:33.048Z",
+      "run": {
+        "id": 49699643304,
+        "workflow_id": 455245836,
+        "name": "OpenSSF Scorecard",
+        "path": ".github/workflows/scorecard.yml",
+        "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49699643304",
+        "head_sha": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c",
+        "head_branch": "main",
+        "event": "push",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-16T02:13:53Z",
+        "updated_at": "2026-12-16T02:14:41Z"
+      },
+      "jobs": [
+        {
+          "id": 153093536077,
+          "name": "Scorecard analysis",
+          "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49699643304/job/153093536077",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T02:13:57Z",
+          "completed_at": "2026-12-16T02:14:40Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-12-16T02:13:57Z",
+              "completed_at": "2026-12-16T02:14:01Z"
+            },
+            {
+              "name": "Pull ghcr.io/ossf/scorecard-action:v2.6.0",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-16T02:14:01Z",
+              "completed_at": "2026-12-16T02:14:05Z"
+            },
+            {
+              "name": "Check out the default branch",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-16T02:14:05Z",
+              "completed_at": "2026-12-16T02:14:10Z"
+            },
+            {
+              "name": "Run Scorecard and publish results",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-12-16T02:14:10Z",
+              "completed_at": "2026-12-16T02:14:28Z"
+            },
+            {
+              "name": "Retain the analysis result",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-12-16T02:14:28Z",
+              "completed_at": "2026-12-16T02:14:30Z"
+            },
+            {
+              "name": "Upload analysis to code scanning",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-12-16T02:14:30Z",
+              "completed_at": "2026-12-16T02:14:37Z"
+            },
+            {
+              "name": "Post Upload analysis to code scanning",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11,
+              "started_at": "2026-12-16T02:14:37Z",
+              "completed_at": "2026-12-16T02:14:37Z"
+            },
+            {
+              "name": "Post Check out the default branch",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 12,
+              "started_at": "2026-12-16T02:14:37Z",
+              "completed_at": "2026-12-16T02:14:37Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 13,
+              "started_at": "2026-12-16T02:14:37Z",
+              "completed_at": "2026-12-16T02:14:37Z"
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16955046675,
+          "node_id": "MDg6QXJ0aWZhY3QxNjk1NTA0NjY3NQ==",
+          "name": "openssf-scorecard",
+          "size_in_bytes": 17376,
+          "url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/artifacts/16955046675",
+          "archive_download_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/artifacts/16955046675/zip",
+          "expired": false,
+          "digest": "sha256:4e68ab515d3013500fc991e57e3a4a49aec9005de8c7396fb9bd91dffa95b353",
+          "created_at": "2026-12-16T02:14:30Z",
+          "updated_at": "2026-12-16T02:14:30Z",
+          "expires_at": "2027-01-15T02:14:28Z",
+          "workflow_run": {
+            "id": 49699643304,
+            "repository_id": 1318907000,
+            "head_repository_id": 1318907000,
+            "head_branch": "main",
+            "head_sha": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c"
+          }
+        }
+      ]
+    },
+    {
+      "name": "fair",
+      "observed_at_utc": "2026-12-16T02:15:33.040Z",
+      "run": {
+        "id": 49699643377,
+        "workflow_id": 455245826,
+        "name": "FAIR software advisory",
+        "path": ".github/workflows/fair-software.yml",
+        "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49699643377",
+        "head_sha": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c",
+        "head_branch": "main",
+        "event": "push",
+        "run_attempt": 1,
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-16T02:13:53Z",
+        "updated_at": "2026-12-16T02:14:47Z"
+      },
+      "jobs": [
+        {
+          "id": 153093536463,
+          "name": "Observe public FAIR recommendations",
+          "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49699643377/job/153093536463",
+          "status": "completed",
+          "conclusion": "failure",
+          "started_at": "2026-12-16T02:13:56Z",
+          "completed_at": "2026-12-16T02:14:35Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-12-16T02:13:56Z",
+              "completed_at": "2026-12-16T02:13:57Z"
+            },
+            {
+              "name": "Build fair-software/howfairis-github-action@4c11146488125aa6e1531184eed51d781bcd5871",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-16T02:13:57Z",
+              "completed_at": "2026-12-16T02:14:30Z"
+            },
+            {
+              "name": "Measure the public repository",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 3,
+              "started_at": "2026-12-16T02:14:30Z",
+              "completed_at": "2026-12-16T02:14:34Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-12-16T02:14:34Z",
+              "completed_at": "2026-12-16T02:14:34Z"
+            }
+          ]
+        },
+        {
+          "id": 153093882994,
+          "name": "Record the advisory outcome",
+          "html_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49699643377/job/153093882994",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-16T02:14:37Z",
+          "completed_at": "2026-12-16T02:14:46Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-12-16T02:14:38Z",
+              "completed_at": "2026-12-16T02:14:40Z"
+            },
+            {
+              "name": "Retain observed execution status without inventing component results",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-16T02:14:40Z",
+              "completed_at": "2026-12-16T02:14:40Z"
+            },
+            {
+              "name": "Upload the observation receipt",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-16T02:14:40Z",
+              "completed_at": "2026-12-16T02:14:45Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-12-16T02:14:45Z",
+              "completed_at": "2026-12-16T02:14:45Z"
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16953558970,
+          "node_id": "MDg6QXJ0aWZhY3QxNjk1MzU1ODk3MA==",
+          "name": "fair-software-observation",
+          "size_in_bytes": 794,
+          "url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/artifacts/16953558970",
+          "archive_download_url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/artifacts/16953558970/zip",
+          "expired": false,
+          "digest": "sha256:f8dc2b1e937c0f03a852de317e3935d288b520ab02f91cc0a63dcdea5e9084d3",
+          "created_at": "2026-12-16T02:14:44Z",
+          "updated_at": "2026-12-16T02:14:44Z",
+          "expires_at": "2027-01-15T02:14:44Z",
+          "workflow_run": {
+            "id": 49699643377,
+            "repository_id": 1318907000,
+            "head_repository_id": 1318907000,
+            "head_branch": "main",
+            "head_sha": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c"
+          }
+        }
+      ]
+    }
+  ],
+  "scorecard": {
+    "log_origin": "logs/scorecard-153093536077.log; single-line native Scorecard JSON preserved as scorecard-log-result.json",
+    "public_origin": {
+      "url": "https://api.securityscorecards.dev/projects/github.com/edithatogo/pelican-bench",
+      "status": 200,
+      "bytes": 12344,
+      "sha256": "9b0c646f05514226a7188db0f3aa0b0b1407c86a03b1e9c1a75443db58fa488c",
+      "repo": {
+        "name": "github.com/edithatogo/pelican-bench",
+        "commit": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c"
+      },
+      "scorecard": {
+        "version": "v5.7.0",
+        "commit": "d7552fb3cdc05e9f6426177d3328887304fce554"
+      },
+      "score": 7,
+      "date": "2026-12-16T02:14:12Z"
+    },
+    "public_retrieval_time": "Retrieved during this review, before the recorded 2026-12-16T02:18:40Z clock observation; exact request timestamp not retained.",
+    "public_log_match_fields": [
+      "repo",
+      "scorecard",
+      "score",
+      "date",
+      "checks"
+    ],
+    "public_log_match": true,
+    "action": "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5",
+    "analysis": {
+      "repo": {
+        "name": "github.com/edithatogo/pelican-bench",
+        "commit": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c"
+      },
+      "scorecard": {
+        "version": "v5.7.0",
+        "commit": "d7552fb3cdc05e9f6426177d3328887304fce554"
+      },
+      "date": "2026-12-16T02:14:12Z",
+      "score": 7
+    },
+    "checks": [
+      {
+        "name": "Security-Policy",
+        "score": 10,
+        "reason": "security policy file detected",
+        "details": [
+          "Info: security policy file detected: SECURITY.md:1",
+          "Info: Found linked content: SECURITY.md:1",
+          "Info: Found disclosure, vulnerability, and/or timelines in security policy: SECURITY.md:1",
+          "Info: Found text in security policy: SECURITY.md:1"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#security-policy",
+          "short": "Determines if the project has published a security policy."
+        }
+      },
+      {
+        "name": "Maintained",
+        "score": 10,
+        "reason": "30 commit(s) and 24 issue activity found in the last 90 days -- score normalized to 10",
+        "details": null,
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#maintained",
+          "short": "Determines if the project is \"actively maintained\"."
+        }
+      },
+      {
+        "name": "Dependency-Update-Tool",
+        "score": 10,
+        "reason": "update tool detected",
+        "details": [
+          "Info: detected update tool: RenovateBot: renovate.json:1"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#dependency-update-tool",
+          "short": "Determines if the project uses a dependency update tool."
+        }
+      },
+      {
+        "name": "Dangerous-Workflow",
+        "score": 10,
+        "reason": "no dangerous workflow patterns detected",
+        "details": null,
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#dangerous-workflow",
+          "short": "Determines if the project's GitHub Action workflows avoid dangerous patterns."
+        }
+      },
+      {
+        "name": "Code-Review",
+        "score": 0,
+        "reason": "Found 0/14 approved changesets -- score normalized to 0",
+        "details": null,
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#code-review",
+          "short": "Determines if the project requires human code review before pull requests (aka merge requests) are merged."
+        }
+      },
+      {
+        "name": "Packaging",
+        "score": -1,
+        "reason": "packaging workflow not detected",
+        "details": [
+          "Warn: no GitHub/GitLab publishing workflow detected."
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#packaging",
+          "short": "Determines if the project is published as a package that others can easily download, install, easily update, and uninstall."
+        }
+      },
+      {
+        "name": "Binary-Artifacts",
+        "score": 10,
+        "reason": "no binaries found in the repo",
+        "details": null,
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#binary-artifacts",
+          "short": "Determines if the project has generated executable (binary) artifacts in the source repository."
+        }
+      },
+      {
+        "name": "Token-Permissions",
+        "score": 10,
+        "reason": "GitHub workflow tokens follow principle of least privilege",
+        "details": [
+          "Info: jobLevel 'contents' permission set to 'read': .github/workflows/ci.yml:80",
+          "Info: jobLevel 'contents' permission set to 'read': .github/workflows/quality.yml:64",
+          "Warn: jobLevel 'checks' permission set to 'write': .github/workflows/quality.yml:65",
+          "Info: jobLevel 'pull-requests' permission set to 'read': .github/workflows/quality.yml:66",
+          "Info: jobLevel 'contents' permission set to 'read': .github/workflows/release.yml:15",
+          "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/release.yml:131",
+          "Info: jobLevel 'contents' permission set to 'read': .github/workflows/repository-maintenance.yml:35",
+          "Info: jobLevel 'contents' permission set to 'read': .github/workflows/repository-maintenance.yml:66",
+          "Info: jobLevel 'pull-requests' permission set to 'read': .github/workflows/repository-maintenance.yml:67",
+          "Info: jobLevel 'actions' permission set to 'read': .github/workflows/repository-maintenance.yml:68",
+          "Info: jobLevel 'checks' permission set to 'read': .github/workflows/repository-maintenance.yml:69",
+          "Info: jobLevel 'statuses' permission set to 'read': .github/workflows/repository-maintenance.yml:70",
+          "Info: jobLevel 'contents' permission set to 'read': .github/workflows/scorecard.yml:23",
+          "Info: jobLevel 'contents' permission set to 'read': .github/workflows/sync-issues.yml:19",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/assurance-depth.yml:12",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/ci.yml:8",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/clean-clone.yml:15",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/dependency-review.yml:5",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/fair-software.yml:18",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/local-cpu-canary.yml:11",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/merge-conflict-reconcile.yml:15",
+          "Info: topLevel 'pull-requests' permission set to 'read': .github/workflows/merge-conflict-reconcile.yml:16",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/model-qualification.yml:37",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/mutation.yml:10",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/nightly.yml:7",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/openenv-transport.yml:31",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/penpot-native.yml:13",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/privacy-secrets.yml:21",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/profiling.yml:18",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/publication-preparation.yml:14",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/publish-hf.yml:15",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/quality.yml:8",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/release.yml:6",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/rendered-text-audit.yml:18",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/renovate.yml:10",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/repository-health.yml:13",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/repository-maintenance.yml:23",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/scene-fixtures.yml:31",
+          "Info: found token with 'none' permissions: .github/workflows/scorecard.yml:1",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/security.yml:8",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/sync-issues.yml:11",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/tagged-contract-recovery.yml:30",
+          "Info: topLevel 'contents' permission set to 'read': .github/workflows/test-taxonomy.yml:7"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#token-permissions",
+          "short": "Determines if the project's workflows follow the principle of least privilege."
+        }
+      },
+      {
+        "name": "Pinned-Dependencies",
+        "score": 9,
+        "reason": "dependency not pinned by hash detected -- score normalized to 9",
+        "details": [
+          "Info: Possibly incomplete results: error parsing shell code: a command can only contain words and redirects; encountered `(`: .github/workflows/openenv-transport.yml:210",
+          "Warn: pipCommand not pinned by hash: .github/workflows/local-cpu-canary.yml:34",
+          "Warn: pipCommand not pinned by hash: .github/workflows/model-qualification.yml:54",
+          "Info: 106 out of 106 GitHub-owned GitHubAction dependencies pinned",
+          "Info:   8 out of   8 third-party GitHubAction dependencies pinned",
+          "Info:   4 out of   4 containerImage dependencies pinned",
+          "Info:  22 out of  24 pipCommand dependencies pinned",
+          "Info:   2 out of   2 npmCommand dependencies pinned"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#pinned-dependencies",
+          "short": "Determines if the project has declared and pinned the dependencies of its build process."
+        }
+      },
+      {
+        "name": "CII-Best-Practices",
+        "score": 0,
+        "reason": "no effort to earn an OpenSSF best practices badge detected",
+        "details": null,
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#cii-best-practices",
+          "short": "Determines if the project has an OpenSSF (formerly CII) Best Practices Badge."
+        }
+      },
+      {
+        "name": "Vulnerabilities",
+        "score": 6,
+        "reason": "4 existing vulnerabilities detected",
+        "details": [
+          "Warn: Project is vulnerable to: https://osv.dev/PYSEC-2026-4403",
+          "Warn: Project is vulnerable to: https://osv.dev/PYSEC-2026-4404",
+          "Warn: Project is vulnerable to: https://osv.dev/PYSEC-2026-4405",
+          "Warn: Project is vulnerable to: https://osv.dev/PYSEC-2026-4406"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#vulnerabilities",
+          "short": "Determines if the project has open, known unfixed vulnerabilities."
+        }
+      },
+      {
+        "name": "SAST",
+        "score": 3,
+        "reason": "SAST tool is not run on all commits -- score normalized to 3",
+        "details": [
+          "Warn: 9 commits out of 30 are checked with a SAST tool"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#sast",
+          "short": "Determines if the project uses static code analysis."
+        }
+      },
+      {
+        "name": "License",
+        "score": 10,
+        "reason": "license file detected",
+        "details": [
+          "Info: project has a license file: LICENSE:0",
+          "Info: FSF or OSI recognized license: Apache License 2.0: LICENSE:0"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#license",
+          "short": "Determines if the project has defined a license."
+        }
+      },
+      {
+        "name": "Fuzzing",
+        "score": 0,
+        "reason": "project is not fuzzed",
+        "details": [
+          "Warn: no fuzzer integrations found"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#fuzzing",
+          "short": "Determines if the project uses fuzzing."
+        }
+      },
+      {
+        "name": "Branch-Protection",
+        "score": 4,
+        "reason": "branch protection is not maximal on development and all release branches",
+        "details": [
+          "Info: 'allow deletion' disabled on branch 'main'",
+          "Info: 'force pushes' disabled on branch 'main'",
+          "Info: 'branch protection settings apply to administrators' is required to merge on branch 'main'",
+          "Warn: 'stale review dismissal' is disabled on branch 'main'",
+          "Warn: branch 'main' does not require approvers",
+          "Warn: codeowners review is not required on branch 'main'",
+          "Warn: 'last push approval' is disabled on branch 'main'",
+          "Info: 'up-to-date branches' is required to merge on branch 'main'",
+          "Info: status check found to merge onto on branch 'main'",
+          "Info: PRs are required in order to make changes on branch 'main'"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#branch-protection",
+          "short": "Determines if the default and release branches are protected with GitHub's branch protection settings."
+        }
+      },
+      {
+        "name": "Signed-Releases",
+        "score": -1,
+        "reason": "no releases found",
+        "details": null,
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#signed-releases",
+          "short": "Determines if the project cryptographically signs release artifacts."
+        }
+      },
+      {
+        "name": "Contributors",
+        "score": 6,
+        "reason": "project has 2 contributing companies or organizations -- score normalized to 6",
+        "details": [
+          "Info: found contributions from: openai, rare insights"
+        ],
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#contributors",
+          "short": "Determines if the project has a set of contributors from multiple organizations (e.g., companies)."
+        }
+      },
+      {
+        "name": "CI-Tests",
+        "score": 10,
+        "reason": "14 out of 14 merged PRs checked by a CI test -- score normalized to 10",
+        "details": null,
+        "documentation": {
+          "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#ci-tests",
+          "short": "Determines if the project runs tests before pull requests are merged."
+        }
+      }
+    ],
+    "untriaged_advisory_identifiers": [
+      "PYSEC-2026-4403",
+      "PYSEC-2026-4404",
+      "PYSEC-2026-4405",
+      "PYSEC-2026-4406"
+    ],
+    "historical_6_6_reused": false
+  },
+  "fair": {
+    "action": "fair-software/howfairis-github-action@4c11146488125aa6e1531184eed51d781bcd5871",
+    "howfairis_version_observed": "0.14.2",
+    "workflow_commit": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c",
+    "inspected_repository_commit": null,
+    "inspected_repository_commit_status": "not exposed by remote-URL action",
+    "observed_base_tag": "python:3.9-alpine",
+    "observed_base_digest": "sha256:c99b6eb43b3ac4d750db3d6e8b22268d5ea9a99deead7218ce3deda7f2ca029c",
+    "runtime_reproducibility": "mutable base tag and unpinned package resolutions",
+    "raw_receipt_path": "reports/fair-software-observation.json",
+    "raw_receipt_sha256": "c962889ccddb0c38c53d4ad4936dc61a11402d624aa99d23d3217448bd08bdb6",
+    "raw_receipt_unchanged": true,
+    "derived_console_assessment": {
+      "repository": "detected",
+      "license": "detected",
+      "registry": "not detected",
+      "citation": "detected",
+      "checklist": "not detected"
+    },
+    "derived_console_pattern": "● ● ○ ● ○",
+    "citation_observations": [
+      "CITATION.cff",
+      "CodeMeta"
+    ],
+    "exit_interpretation": "Measurement step and job failed after the console reported the missing fair-software.eu README badge; exact numeric process exit is not asserted. Receipt job succeeded.",
+    "fair_pass_claimed": false,
+    "owner_acceptance_claimed": false
+  },
+  "artifact_integrity": [
+    {
+      "artifact_id": 16955046675,
+      "name": "openssf-scorecard",
+      "run": {
+        "id": 49699643304,
+        "repository_id": 1318907000,
+        "head_repository_id": 1318907000,
+        "head_branch": "main",
+        "head_sha": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c"
+      },
+      "path": "/workspace/scratch/d339addda7e3/standards-pr257-reconciliation-20261216/receiving/advisories/artifacts/receiving-scorecard-16955046675.zip",
+      "bytes": 17376,
+      "sha256": "4e68ab515d3013500fc991e57e3a4a49aec9005de8c7396fb9bd91dffa95b353",
+      "provider_digest_verified": true,
+      "crc_verified": true,
+      "members": [
+        {
+          "path": "results.sarif",
+          "bytes": 77843
+        }
+      ]
+    },
+    {
+      "artifact_id": 16953558970,
+      "name": "fair-software-observation",
+      "run": {
+        "id": 49699643377,
+        "repository_id": 1318907000,
+        "head_repository_id": 1318907000,
+        "head_branch": "main",
+        "head_sha": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c"
+      },
+      "path": "/workspace/scratch/d339addda7e3/standards-pr257-reconciliation-20261216/receiving/advisories/artifacts/receiving-fair-16953558970.zip",
+      "bytes": 794,
+      "sha256": "f8dc2b1e937c0f03a852de317e3935d288b520ab02f91cc0a63dcdea5e9084d3",
+      "provider_digest_verified": true,
+      "crc_verified": true,
+      "members": [
+        {
+          "path": "fair-software-observation.json",
+          "bytes": 1245
+        }
+      ]
+    }
+  ],
+  "workflow_source_blobs": [
+    {
+      "path": ".github/workflows/scorecard.yml",
+      "commit": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c",
+      "git_blob": "d8ba2bafc609ea11c1613118377e057f435208e8"
+    },
+    {
+      "path": ".github/workflows/fair-software.yml",
+      "commit": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c",
+      "git_blob": "6129eccc0176e27ecd5c89d694a63816802e7c21"
+    }
+  ],
+  "decoded_log_integrity": [
+    {
+      "name": "scorecard",
+      "job_id": 153093536077,
+      "observed_at_utc": "2026-12-16T02:16:10.840Z",
+      "path": "logs/scorecard-153093536077.log",
+      "bytes": 174020,
+      "sha256": "4fdd28b1693d358d20fecb1a38e7b140320a4d511253ba9994aa085ebc54c352",
+      "encoding": "UTF-8 encoding of exact connector-decoded log content"
+    },
+    {
+      "name": "fair-measure",
+      "job_id": 153093536463,
+      "observed_at_utc": "2026-12-16T02:16:10.396Z",
+      "path": "logs/fair-measure-153093536463.log",
+      "bytes": 24041,
+      "sha256": "e42073c6727dafb81b432168a03286ac10aa2931e0bbfa9caae9abd9ec67217c",
+      "encoding": "UTF-8 encoding of exact connector-decoded log content"
+    },
+    {
+      "name": "fair-observation",
+      "job_id": 153093882994,
+      "observed_at_utc": "2026-12-16T02:16:10.149Z",
+      "path": "logs/fair-observation-153093882994.log",
+      "bytes": 8056,
+      "sha256": "22297abaad7759032f09b2f6d6aadbec3dfe8a9b899cbe7297a7c2c7574c7921",
+      "encoding": "UTF-8 encoding of exact connector-decoded log content"
+    }
+  ],
+  "limitations": [
+    "Scorecard is a heuristic repository observation, distinct from the OpenSSF Best Practices badge programme; success is not an all-checks pass.",
+    "The four retained PYSEC vulnerability findings have not been newly triaged in this review and are not dismissed by separate passing active-closure audits.",
+    "Pinned-Dependencies reports two unpinned frozen workflow installers and an OpenEnv shell parsing limitation; complete workflow parsing is not claimed.",
+    "Scorecard Fuzzing=0 is the scanner result; this review does not relabel independently retained Python fuzz evidence as recognized OSS-Fuzz integration.",
+    "FAIR action targets a moving remote default branch. Its workflow commit is known; its exact inspected repository commit is not exposed and remains unknown.",
+    "FAIR runtime resolves a mutable Python base tag and unpinned howfairis dependencies. Observed bytes/versions do not make the recipe reproducible.",
+    "FAIR console interpretation is derived separately; the downloaded provisional receipt remains byte-identical with unknown component fields and false pass/owner acceptance claims.",
+    "No scanner reruns, source/settings changes, workflow holds, registry deposits, releases or badges were performed during this review.",
+    "This receipt covers the two completed advisory runs only; it makes no claim that the receiving native mutation campaign has completed."
+  ],
+  "retained_input_hashes": {
+    "workflow-source-bindings.json": "a07909919dbce4bc052f53b00c66f37544bd1a9dde103f49ff6c35ff644a9dbe",
+    "scorecard-public-observation.json": "c8da9339b5f3e8ed2bb3bf5f51bef3ccec0169d678d01979d7aaf0e90de9ed3d",
+    "provider-observations.json": "0bcf1976893100a2d4805cc805423c569c0feb550f85ccdeee268eb8d8c9bfc9",
+    "decoded-log-receipt.json": "6182fa29e8cf953e719d6a936e0d66dbae91d25e5e9b036fec87514276a66388",
+    "scorecard-log-result.json": "f751889aae65e41c58fc27c9b20fe2a7f73c09aa870274e9f7ab14b1691edbdc",
+    "scorecard-public.json": "9b0c646f05514226a7188db0f3aa0b0b1407c86a03b1e9c1a75443db58fa488c",
+    "reports/scorecard-results.sarif": "ad79cdb744422ace4cf47e383f622343befa813d9d1990a644870f5ec0381d43",
+    "reports/fair-software-observation.json": "c962889ccddb0c38c53d4ad4936dc61a11402d624aa99d23d3217448bd08bdb6",
+    "artifacts/receiving-scorecard-16955046675.zip": "4e68ab515d3013500fc991e57e3a4a49aec9005de8c7396fb9bd91dffa95b353",
+    "artifacts/download-receipt.json": "7b4b2d951396391fe113cc003b3e1b875503792a7152ca388dea216be18e0c0c",
+    "artifacts/receiving-fair-16953558970.zip": "f8dc2b1e937c0f03a852de317e3935d288b520ab02f91cc0a63dcdea5e9084d3",
+    "logs/fair-observation-153093882994.log": "22297abaad7759032f09b2f6d6aadbec3dfe8a9b899cbe7297a7c2c7574c7921",
+    "logs/fair-measure-153093536463.log": "e42073c6727dafb81b432168a03286ac10aa2931e0bbfa9caae9abd9ec67217c",
+    "logs/scorecard-153093536077.log": "4fdd28b1693d358d20fecb1a38e7b140320a4d511253ba9994aa085ebc54c352"
+  }
+}

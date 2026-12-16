@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "observed_at_utc": "2026-12-16 02:14:12 UTC",
+  "repository": "edithatogo/pelican-bench",
+  "pr": 256,
+  "pr_url": "https://github.com/edithatogo/pelican-bench/pull/256",
+  "head": "5f6a55da18079e5de4c63611d520b7f09460ddb8",
+  "previous_main": "b30a18dc31a05bee28e71a00d177d3c384683f66",
+  "test_merge": "f5955b1c9b07098c372919bf456a0f51a04232b7",
+  "merge_commit": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c",
+  "merge_tree": "79acf083d9e3e7014de5fc4460ca218e0e9893d9",
+  "parents": [
+    "b30a18dc31a05bee28e71a00d177d3c384683f66",
+    "5f6a55da18079e5de4c63611d520b7f09460ddb8"
+  ],
+  "merged_at": "2026-12-16T02:13:50Z",
+  "normal_protected_merge": true,
+  "expected_head_enforced": true,
+  "receiving_tree_equals_reviewed_tree": true,
+  "merge_response": {
+    "sha": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  },
+  "required_check_evidence": "pr256-protected-gate.json"
+}

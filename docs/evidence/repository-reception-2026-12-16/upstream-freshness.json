@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_read_only_upstream_standards_freshness",
+  "date": "2026-12-16",
+  "timezone": "Australia/Brisbane",
+  "snapshot": {
+    "repository": "edithatogo/repository-standards",
+    "observed_at_utc": "2026-12-16T01:43:20.231Z",
+    "branch": "main",
+    "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+    "tree": "4f4dced1836f686f35b625f40f7ae8d10d95e030",
+    "url": "https://github.com/edithatogo/repository-standards/commit/4ffa433445e516337dde35f7041d6352905baa36",
+    "protected_as_observed": true,
+    "source": "GitHub connector",
+    "moving_branch_read_count": 1
+  },
+  "comparisons": [
+    {
+      "base": "157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e",
+      "head": "4ffa433445e516337dde35f7041d6352905baa36",
+      "status": "ahead",
+      "ahead_by": 19,
+      "behind_by": 0,
+      "total_commits": 19,
+      "changed_file_count": 133,
+      "too_large": null,
+      "receipt_file": "compare-baseline.json"
+    },
+    {
+      "base": "a3c1b1e4dda6a6072a157729b3207c861e4be52a",
+      "head": "4ffa433445e516337dde35f7041d6352905baa36",
+      "status": "ahead",
+      "ahead_by": 3,
+      "behind_by": 0,
+      "total_commits": 3,
+      "changed_file_count": 67,
+      "too_large": null,
+      "receipt_file": "compare-f05.json"
+    }
+  ],
+  "unchanged_contracts": [
+    {
+      "path": "profiles/archetype-profiles.json",
+      "byte_equal_as_returned": true,
+      "git_blob_equal": true,
+      "git_blob_sha": "cc7fd616e18f7379e444e0d83cd97f7bc8e25e96",
+      "revisions": [
+        "157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e",
+        "4ffa433445e516337dde35f7041d6352905baa36"
+      ]
+    },
+    {
+      "path": "profiles/agentic-solo.json",
+      "byte_equal_as_returned": true,
+      "git_blob_equal": true,
+      "git_blob_sha": "9426357261165d5bf275188d0ae2f99782b43e56",
+      "revisions": [
+        "157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e",
+        "4ffa433445e516337dde35f7041d6352905baa36"
+      ]
+    },
+    {
+      "path": "docs/community-bootstrap-standard.md",
+      "byte_equal_as_returned": true,
+      "git_blob_equal": true,
+      "git_blob_sha": "0e32766dec1733df6bd6a122d998bdbbf593ef82",
+      "revisions": [
+        "157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e",
+        "4ffa433445e516337dde35f7041d6352905baa36"
+      ]
+    },
+    {
+      "path": "docs/fair-research-software-standard.md",
+      "byte_equal_as_returned": true,
+      "git_blob_equal": true,
+      "git_blob_sha": "656447ff3409fbb77baf45cd144d089b92bdbdbc",
+      "revisions": [
+        "157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e",
+        "4ffa433445e516337dde35f7041d6352905baa36"
+      ]
+    },
+    {
+      "path": "docs/release-supply-chain-standard.md",
+      "byte_equal_as_returned": true,
+      "git_blob_equal": true,
+      "git_blob_sha": "06cc14f08089288ba20474222cb53416717a3f85",
+      "revisions": [
+        "157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e",
+        "4ffa433445e516337dde35f7041d6352905baa36",
+        "a3c1b1e4dda6a6072a157729b3207c861e4be52a"
+      ]
+    },
+    {
+      "path": "docs/repository-product-metadata-standard.md",
+      "byte_equal_as_returned": true,
+      "git_blob_equal": true,
+      "git_blob_sha": "e7c885601eec95c862ab6fb25cd4aeafbeb09ca0",
+      "revisions": [
+        "157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e",
+        "4ffa433445e516337dde35f7041d6352905baa36"
+      ]
+    }
+  ],
+  "source_index": [
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "docs/agentic-development.md",
+      "revision": "157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e",
+      "git_blob_sha": "c05573ef2e06acbc278922c8a50c9c28710b793f",
+      "url": "https://github.com/edithatogo/repository-standards/blob/157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e/docs/agentic-development.md",
+      "observed_at_utc": "2026-12-16T01:44:36.127Z",
+      "characters": 4641
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "docs/agentic-development.md",
+      "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+      "git_blob_sha": "65cc5658e680856336b885fd13b8132b03fd95e5",
+      "url": "https://github.com/edithatogo/repository-standards/blob/4ffa433445e516337dde35f7041d6352905baa36/docs/agentic-development.md",
+      "observed_at_utc": "2026-12-16T01:44:36.126Z",
+      "characters": 5706
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "docs/agent-skill-dependencies.md",
+      "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+      "git_blob_sha": "e4be55f7fd2f453920238110acc6d2d43112cb6f",
+      "url": "https://github.com/edithatogo/repository-standards/blob/4ffa433445e516337dde35f7041d6352905baa36/docs/agent-skill-dependencies.md",
+      "observed_at_utc": "2026-12-16T01:44:36.108Z",
+      "characters": 6143
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "docs/issue-lifecycle.md",
+      "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+      "git_blob_sha": "7178c07bd7210e55ff2a4dd043901f5f2ca91590",
+      "url": "https://github.com/edithatogo/repository-standards/blob/4ffa433445e516337dde35f7041d6352905baa36/docs/issue-lifecycle.md",
+      "observed_at_utc": "2026-12-16T01:44:36.282Z",
+      "characters": 13656
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "conductor/tracks/conductor_cycle_20261216/qualification.md",
+      "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+      "git_blob_sha": "e9ef4e564f28a78ba1f332cdee475432c4335635",
+      "url": "https://github.com/edithatogo/repository-standards/blob/4ffa433445e516337dde35f7041d6352905baa36/conductor/tracks/conductor_cycle_20261216/qualification.md",
+      "observed_at_utc": "2026-12-16T01:44:36.102Z",
+      "characters": 5769
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "AGENTS.md",
+      "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+      "git_blob_sha": "4a6c05343da5811117ab97c3979ed9fedd3b5ae0",
+      "url": "https://github.com/edithatogo/repository-standards/blob/4ffa433445e516337dde35f7041d6352905baa36/AGENTS.md",
+      "observed_at_utc": "2026-12-16T01:44:36.178Z",
+      "characters": 5507
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "docs/conductor-cycle.md",
+      "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+      "git_blob_sha": "6994a0a6875e6b22a4fb8b2acfbc031f7cb6e712",
+      "url": "https://github.com/edithatogo/repository-standards/blob/4ffa433445e516337dde35f7041d6352905baa36/docs/conductor-cycle.md",
+      "observed_at_utc": "2026-12-16T01:47:01.335Z",
+      "characters": 8841
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "profiles/issue-lifecycle.json",
+      "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+      "git_blob_sha": "23973aec20503148d4aa54827ab2db7b48648f14",
+      "url": "https://github.com/edithatogo/repository-standards/blob/4ffa433445e516337dde35f7041d6352905baa36/profiles/issue-lifecycle.json",
+      "observed_at_utc": "2026-12-16T01:47:01.297Z",
+      "characters": 299
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "profiles/issue-lifecycle-acceptance.json",
+      "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+      "git_blob_sha": "aa7dc25ff1aaef1be32e20111c6e3f825c5744ba",
+      "url": "https://github.com/edithatogo/repository-standards/blob/4ffa433445e516337dde35f7041d6352905baa36/profiles/issue-lifecycle-acceptance.json",
+      "observed_at_utc": "2026-12-16T01:47:01.307Z",
+      "characters": 42
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "conductor/tracks/skill_dependency_updates_20261216/plan.md",
+      "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+      "git_blob_sha": "90e0d6fddc7a0cce3513a41f7154406cfe022061",
+      "url": "https://github.com/edithatogo/repository-standards/blob/4ffa433445e516337dde35f7041d6352905baa36/conductor/tracks/skill_dependency_updates_20261216/plan.md",
+      "observed_at_utc": "2026-12-16T01:47:01.325Z",
+      "characters": 8357
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "conductor/workflow.md",
+      "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+      "git_blob_sha": "aac32727887be3fa69c99b2f63fae967f25b887d",
+      "url": "https://github.com/edithatogo/repository-standards/blob/4ffa433445e516337dde35f7041d6352905baa36/conductor/workflow.md",
+      "observed_at_utc": "2026-12-16T01:47:01.301Z",
+      "characters": 1394
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "docs/delivered-interfaces-and-builds.md",
+      "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+      "git_blob_sha": "cc37b009a7dd686ab3446b597a68536077076017",
+      "url": "https://github.com/edithatogo/repository-standards/blob/4ffa433445e516337dde35f7041d6352905baa36/docs/delivered-interfaces-and-builds.md",
+      "observed_at_utc": "2026-12-16T01:47:01.335Z",
+      "characters": 6060
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "profiles/archetype-profiles.json",
+      "revision": "157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e",
+      "git_blob_sha": "cc7fd616e18f7379e444e0d83cd97f7bc8e25e96",
+      "url": "https://github.com/edithatogo/repository-standards/blob/157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e/profiles/archetype-profiles.json",
+      "observed_at_utc": "2026-12-16T01:47:49.458Z",
+      "characters": 7349
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "profiles/archetype-profiles.json",
+      "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+      "git_blob_sha": "cc7fd616e18f7379e444e0d83cd97f7bc8e25e96",
+      "url": "https://github.com/edithatogo/repository-standards/blob/4ffa433445e516337dde35f7041d6352905baa36/profiles/archetype-profiles.json",
+      "observed_at_utc": "2026-12-16T01:47:49.439Z",
+      "characters": 7349
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "profiles/agentic-solo.json",
+      "revision": "157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e",
+      "git_blob_sha": "9426357261165d5bf275188d0ae2f99782b43e56",
+      "url": "https://github.com/edithatogo/repository-standards/blob/157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e/profiles/agentic-solo.json",
+      "observed_at_utc": "2026-12-16T01:47:49.430Z",
+      "characters": 1121
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "profiles/agentic-solo.json",
+      "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+      "git_blob_sha": "9426357261165d5bf275188d0ae2f99782b43e56",
+      "url": "https://github.com/edithatogo/repository-standards/blob/4ffa433445e516337dde35f7041d6352905baa36/profiles/agentic-solo.json",
+      "observed_at_utc": "2026-12-16T01:47:49.438Z",
+      "characters": 1121
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "docs/community-bootstrap-standard.md",
+      "revision": "157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e",
+      "git_blob_sha": "0e32766dec1733df6bd6a122d998bdbbf593ef82",
+      "url": "https://github.com/edithatogo/repository-standards/blob/157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e/docs/community-bootstrap-standard.md",
+      "observed_at_utc": "2026-12-16T01:47:49.451Z",
+      "characters": 16237
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "docs/community-bootstrap-standard.md",
+      "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+      "git_blob_sha": "0e32766dec1733df6bd6a122d998bdbbf593ef82",
+      "url": "https://github.com/edithatogo/repository-standards/blob/4ffa433445e516337dde35f7041d6352905baa36/docs/community-bootstrap-standard.md",
+      "observed_at_utc": "2026-12-16T01:47:49.443Z",
+      "characters": 16237
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "docs/fair-research-software-standard.md",
+      "revision": "157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e",
+      "git_blob_sha": "656447ff3409fbb77baf45cd144d089b92bdbdbc",
+      "url": "https://github.com/edithatogo/repository-standards/blob/157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e/docs/fair-research-software-standard.md",
+      "observed_at_utc": "2026-12-16T01:47:49.459Z",
+      "characters": 4480
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "docs/fair-research-software-standard.md",
+      "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+      "git_blob_sha": "656447ff3409fbb77baf45cd144d089b92bdbdbc",
+      "url": "https://github.com/edithatogo/repository-standards/blob/4ffa433445e516337dde35f7041d6352905baa36/docs/fair-research-software-standard.md",
+      "observed_at_utc": "2026-12-16T01:47:49.443Z",
+      "characters": 4480
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "docs/release-supply-chain-standard.md",
+      "revision": "157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e",
+      "git_blob_sha": "06cc14f08089288ba20474222cb53416717a3f85",
+      "url": "https://github.com/edithatogo/repository-standards/blob/157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e/docs/release-supply-chain-standard.md",
+      "observed_at_utc": "2026-12-16T01:47:49.484Z",
+      "characters": 5109
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "docs/release-supply-chain-standard.md",
+      "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+      "git_blob_sha": "06cc14f08089288ba20474222cb53416717a3f85",
+      "url": "https://github.com/edithatogo/repository-standards/blob/4ffa433445e516337dde35f7041d6352905baa36/docs/release-supply-chain-standard.md",
+      "observed_at_utc": "2026-12-16T01:47:49.507Z",
+      "characters": 5109
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "docs/repository-product-metadata-standard.md",
+      "revision": "157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e",
+      "git_blob_sha": "e7c885601eec95c862ab6fb25cd4aeafbeb09ca0",
+      "url": "https://github.com/edithatogo/repository-standards/blob/157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e/docs/repository-product-metadata-standard.md",
+      "observed_at_utc": "2026-12-16T01:47:49.477Z",
+      "characters": 5863
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "docs/repository-product-metadata-standard.md",
+      "revision": "4ffa433445e516337dde35f7041d6352905baa36",
+      "git_blob_sha": "e7c885601eec95c862ab6fb25cd4aeafbeb09ca0",
+      "url": "https://github.com/edithatogo/repository-standards/blob/4ffa433445e516337dde35f7041d6352905baa36/docs/repository-product-metadata-standard.md",
+      "observed_at_utc": "2026-12-16T01:47:49.438Z",
+      "characters": 5863
+    },
+    {
+      "repository": "edithatogo/repository-standards",
+      "path": "docs/release-supply-chain-standard.md",
+      "revision": "a3c1b1e4dda6a6072a157729b3207c861e4be52a",
+      "git_blob_sha": "06cc14f08089288ba20474222cb53416717a3f85",
+      "url": "https://github.com/edithatogo/repository-standards/blob/a3c1b1e4dda6a6072a157729b3207c861e4be52a/docs/release-supply-chain-standard.md",
+      "observed_at_utc": "2026-12-16T01:47:49.440Z",
+      "characters": 5109
+    }
+  ],
+  "consumer": {
+    "repository": "edithatogo/pelican-bench",
+    "checkout": "/workspace/scratch/d339addda7e3/pelican-bench-reconciled",
+    "revision": "5f6a55da18079e5de4c63611d520b7f09460ddb8",
+    "tree": "79acf083d9e3e7014de5fc4460ca218e0e9893d9",
+    "working_tree_clean_observed": true,
+    "bindings": [
+      {
+        "path": "docs/repository-standards.md",
+        "sha256": "91d06aa82102314d8d2595dc44f60e5c038b427e9fe4ec5f26c2e2d0cdcc8e36"
+      },
+      {
+        "path": "docs/repository-maintenance.md",
+        "sha256": "f412ccb56599c67dfaaef42401f70a5a1c0d10b80cf3d4beaabfef8a397a9a23"
+      },
+      {
+        "path": ".github/repository-maintenance.json",
+        "sha256": "d2ae3c95ab4046e56f054160c2d8cc385b30b584543b7d3ee84f8c49682ff201"
+      },
+      {
+        "path": ".conductor/vendor/UPSTREAM.lock.json",
+        "sha256": "128f1d9c237103876a4187c53322a060e9fca2b2fd6dfe58528015e85f0f2684"
+      },
+      {
+        "path": ".conductor/vendor/REVIEW.json",
+        "sha256": "817c3ae361dd29543525e4da08f878e2f534ecc3eb23de85670168293ad2ce9c"
+      },
+      {
+        "path": ".github/workflows/repository-maintenance.yml",
+        "sha256": "f321d034149b839407bc0d43f771d3747aec29ba3628d10905037ce13a3299ec"
+      },
+      {
+        "path": "renovate.json",
+        "sha256": "fd24c53cdf3368682016e22b6992ae93a68b622dc0bbc598534a40a6b2a4a9f0"
+      },
+      {
+        "path": "AGENTS.md",
+        "sha256": "59b4a7c03e59e54b55b178e658fc7a5ee3fd6e9aec55284c3d07fece31f0cc0a"
+      }
+    ],
+    "maintenance_source": "6b9674be130517fcad26ee6225bb2f9c1c6fe5af",
+    "maintenance_mode": "handoff_only",
+    "conductor_source": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+    "conductor_review_sha256": "817c3ae361dd29543525e4da08f878e2f534ecc3eb23de85670168293ad2ce9c"
+  },
+  "findings": [
+    {
+      "id": "FRESH-01",
+      "area": "archetype/community/FAIR/release/product metadata/agentic profile",
+      "disposition": "unchanged",
+      "new_unfulfilled_must": false,
+      "action": "Retain existing adopted controls and explicit open acceptance gates."
+    },
+    {
+      "id": "FRESH-02",
+      "area": "coherent agent-skill dependencies",
+      "disposition": "already_received",
+      "new_unfulfilled_must": false,
+      "source": "docs/agent-skill-dependencies.md",
+      "evidence": "conductor/tracks/skill_dependency_updates_20261216/plan.md",
+      "consumer_pr": "https://github.com/edithatogo/pelican-bench/pull/255",
+      "consumer_merge": "e91ad36bdd826c39e24335df245077fc0a9dbded",
+      "action": "Preserve one updater, pinned source/lock/adapter coherence and independent review. No APM or host-plugin migration."
+    },
+    {
+      "id": "FRESH-03",
+      "area": "Conductor phase/track cycle",
+      "disposition": "future_opt_in_candidate",
+      "new_unfulfilled_must": false,
+      "source": "docs/conductor-cycle.md",
+      "action": "Consider separately in T20 only with a qualified isolated runtime, persistent private state, exact receiving contract and existing writer. No enrollment or inference is established by this review."
+    },
+    {
+      "id": "FRESH-04",
+      "area": "issue lifecycle",
+      "disposition": "future_opt_in_candidate",
+      "new_unfulfilled_must": false,
+      "source": "docs/issue-lifecycle.md",
+      "observed_policy": {
+        "execution_enabled": false,
+        "closure_enabled": false,
+        "accepted_issues": 0,
+        "native_closure_repository": "edithatogo/repository-standards"
+      },
+      "action": "Any future PelicanBench issue automation needs its own receiving contract and runtime qualification; preserve one execution path, claim owner and writer, and verify receiving criteria before closure."
+    }
+  ],
+  "limits": {
+    "repositories_modified": false,
+    "remote_mutations": false,
+    "upstream_code_executed": false,
+    "tests_executed": false,
+    "automation_commissioned": false,
+    "maintenance_or_plugin_repinned": false,
+    "subsequent_main_chased": false,
+    "current_pr_campaign_or_merge_success_asserted": false,
+    "frozen_workflow_holds_changed": false,
+    "full_estate_audit": false
+  },
+  "conclusion": "Within the requested relevant standards comparison, no newly received unmet MUST requires expanding the current PR256 hardening package. The substantive new skill-update control is already received; the two automation implementations are separately gated future options."
+}

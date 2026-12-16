@@ -1,0 +1,81 @@
+{
+  "schema_version": "pelicanbench.hosted-runtime-review.v1",
+  "observed_at": "2026-12-16T01:30:43.116100+00:00",
+  "head": "5f6a55da18079e5de4c63611d520b7f09460ddb8",
+  "executed_test_merge": "f5955b1c9b07098c372919bf456a0f51a04232b7",
+  "tree": "79acf083d9e3e7014de5fc4460ca218e0e9893d9",
+  "ci": {
+    "run_id": 49691543343,
+    "job_id": 153066240193,
+    "passed": 2706,
+    "skipped": 12,
+    "subtests": 58,
+    "coverage": {
+      "branch_percent": 86.24,
+      "branches_covered": 4293,
+      "branches_valid": 4978,
+      "combined_percent": 92.46,
+      "line_percent": 94.52,
+      "lines_covered": 14218,
+      "lines_valid": 15043
+    },
+    "required_combined_coverage": 90.0,
+    "test_categories_passed": 11,
+    "harness_ok": true,
+    "skip_reasons": [
+      "SKIPPED [1] tests/contract/test_repository_maintenance.py:501: Pinned source is exercised in the dedicated maintenance validation job",
+      "SKIPPED [1] tests/contract/test_repository_maintenance.py:513: Pinned source is exercised in the dedicated maintenance validation job",
+      "SKIPPED [1] tests/contract/test_repository_maintenance.py:467: Pinned source is exercised in the dedicated maintenance validation job",
+      "SKIPPED [1] tests/contract/test_repository_maintenance.py:527: Pinned source is exercised in the dedicated maintenance validation job",
+      "SKIPPED [1] tests/contract/test_repository_maintenance.py:484: Pinned source is exercised in the dedicated maintenance validation job",
+      "SKIPPED [1] tests/contract/test_repository_maintenance.py:437: Pinned source is exercised in the dedicated maintenance validation job",
+      "SKIPPED [1] tests/contract/test_evidence_archive_privacy.py:519: Explicit qualified provider/runtime settings required for this live lane",
+      "SKIPPED [1] tests/unit/test_mutation_workspace.py:143: requires the lock-pinned optional mutation extra",
+      "SKIPPED [1] tests/unit/test_rendered_text_audit.py:214: actual OCR qualification runs in its dedicated receiving workflow",
+      "SKIPPED [1] tests/test_assurance_render_bridge.py:39: Inkscape not installed",
+      "SKIPPED [1] tests/test_cli_extended.py:151: Inkscape not installed",
+      "SKIPPED [1] tests/contract/test_ontology_shacl_runner.py:62: optional genuine SHACL engine unavailable; not SHACL success"
+    ],
+    "extra_skips_vs_local": "Two Inkscape tests, OCR integration and optional mutation-extra test; renderer/OCR run in dedicated jobs, mutation extra was exercised locally."
+  },
+  "openenv": {
+    "run_id": 49691543226,
+    "checks_passed": 17,
+    "source_bindings_checked": 27,
+    "replay_source_bindings_checked": 27,
+    "resolver": "uv 0.13.15 (x86_64-unknown-linux-gnu)",
+    "isolation_verified": {
+      "NetworkMode": "none",
+      "ReadonlyRootfs": true,
+      "CapDrop": [
+        "ALL"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges"
+      ],
+      "Memory": 2147483648,
+      "NanoCpus": 2000000000,
+      "PidsLimit": 128,
+      "Privileged": false
+    },
+    "dependencies_audited": 107,
+    "known_vulnerabilities": 0,
+    "static_findings": 0,
+    "static_errors": 0,
+    "lifetime_checks_passed": 2,
+    "synthetic_http_checks": 10,
+    "synthetic_browser_checks": 9,
+    "real_participants": false,
+    "model_calls": 0,
+    "public_deployment_performed": false,
+    "production_or_publication_qualification": false
+  },
+  "ubuntu_clone": {
+    "run_id": 49691543340,
+    "harness_result": "HARNESS_OK",
+    "python": "3.14.10",
+    "replay_artifacts_verified": 11,
+    "independent_study_reproduction": false,
+    "macos_and_cross_platform_comparison": "pending separate retention"
+  }
+}

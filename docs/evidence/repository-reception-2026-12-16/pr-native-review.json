@@ -1,0 +1,464 @@
+{
+  "artifact": {
+    "bytes": 43053228,
+    "crc_verified": true,
+    "entries": 1931,
+    "id": 16954365163,
+    "path": "/home/agent/pelican-depth-native-artifacts/mutmut-results-pr256-reconciled-head.zip",
+    "provider_digest_verified": true,
+    "sha256": "97cf66f9884aefd82716aeebb641f02f223c27c13279ebb706b5c53c5c122744"
+  },
+  "comparisons": {
+    "baseline": {
+      "differences": [
+        {
+          "current_exit_code": 1,
+          "mutant": "pelicanbench.adapters.x__redact_provider_secret__mutmut_13",
+          "previous_exit_code": 0,
+          "selected_test_additions": [
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[json-escaped-synthetic-\"canary\"-synthetic-\\\\\"canary\\\\\"]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[json-escaped-synthetic-\\\\canary-synthetic-\\\\\\\\canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[json-escaped-synthetic-\\u03bb-canary-synthetic-\\\\u03bb-canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[literal-synthetic-\"canary\"-synthetic-\\\\\"canary\\\\\"]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[literal-synthetic-\\\\canary-synthetic-\\\\\\\\canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[literal-synthetic-\\u03bb-canary-synthetic-\\\\u03bb-canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_nested_redaction_preserves_data_and_does_not_mutate_provider_input[synthetic-\"canary\"-synthetic-\\\\\"canary\\\\\"]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_nested_redaction_preserves_data_and_does_not_mutate_provider_input[synthetic-\\\\canary-synthetic-\\\\\\\\canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_nested_redaction_preserves_data_and_does_not_mutate_provider_input[synthetic-\\u03bb-canary-synthetic-\\\\u03bb-canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_partial_lookalikes_remain_distinct_from_the_configured_credential[synthetic-\"canary\"-synthetic-\\\\\"canary\\\\\"]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_partial_lookalikes_remain_distinct_from_the_configured_credential[synthetic-\\\\canary-synthetic-\\\\\\\\canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_partial_lookalikes_remain_distinct_from_the_configured_credential[synthetic-\\u03bb-canary-synthetic-\\\\u03bb-canary]"
+          ],
+          "selected_test_file_changes": [
+            "tests/mutation/test_provider_redaction_survivors.py"
+          ],
+          "selected_test_removals": [],
+          "selected_tests_before": 29,
+          "selected_tests_current": 41
+        },
+        {
+          "current_exit_code": 1,
+          "mutant": "pelicanbench.adapters.x__redact_provider_secret__mutmut_15",
+          "previous_exit_code": 0,
+          "selected_test_additions": [
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[json-escaped-synthetic-\"canary\"-synthetic-\\\\\"canary\\\\\"]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[json-escaped-synthetic-\\\\canary-synthetic-\\\\\\\\canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[json-escaped-synthetic-\\u03bb-canary-synthetic-\\\\u03bb-canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[literal-synthetic-\"canary\"-synthetic-\\\\\"canary\\\\\"]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[literal-synthetic-\\\\canary-synthetic-\\\\\\\\canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[literal-synthetic-\\u03bb-canary-synthetic-\\\\u03bb-canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_nested_redaction_preserves_data_and_does_not_mutate_provider_input[synthetic-\"canary\"-synthetic-\\\\\"canary\\\\\"]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_nested_redaction_preserves_data_and_does_not_mutate_provider_input[synthetic-\\\\canary-synthetic-\\\\\\\\canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_nested_redaction_preserves_data_and_does_not_mutate_provider_input[synthetic-\\u03bb-canary-synthetic-\\\\u03bb-canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_partial_lookalikes_remain_distinct_from_the_configured_credential[synthetic-\"canary\"-synthetic-\\\\\"canary\\\\\"]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_partial_lookalikes_remain_distinct_from_the_configured_credential[synthetic-\\\\canary-synthetic-\\\\\\\\canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_partial_lookalikes_remain_distinct_from_the_configured_credential[synthetic-\\u03bb-canary-synthetic-\\\\u03bb-canary]"
+          ],
+          "selected_test_file_changes": [
+            "tests/mutation/test_provider_redaction_survivors.py"
+          ],
+          "selected_test_removals": [],
+          "selected_tests_before": 29,
+          "selected_tests_current": 41
+        },
+        {
+          "current_exit_code": 1,
+          "mutant": "pelicanbench.adapters.x__redact_provider_secret__mutmut_16",
+          "previous_exit_code": 0,
+          "selected_test_additions": [
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[json-escaped-synthetic-\"canary\"-synthetic-\\\\\"canary\\\\\"]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[json-escaped-synthetic-\\\\canary-synthetic-\\\\\\\\canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[json-escaped-synthetic-\\u03bb-canary-synthetic-\\\\u03bb-canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[literal-synthetic-\"canary\"-synthetic-\\\\\"canary\\\\\"]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[literal-synthetic-\\\\canary-synthetic-\\\\\\\\canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_complete_credential_is_replaced_without_residual_characters[literal-synthetic-\\u03bb-canary-synthetic-\\\\u03bb-canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_nested_redaction_preserves_data_and_does_not_mutate_provider_input[synthetic-\"canary\"-synthetic-\\\\\"canary\\\\\"]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_nested_redaction_preserves_data_and_does_not_mutate_provider_input[synthetic-\\\\canary-synthetic-\\\\\\\\canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_nested_redaction_preserves_data_and_does_not_mutate_provider_input[synthetic-\\u03bb-canary-synthetic-\\\\u03bb-canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_partial_lookalikes_remain_distinct_from_the_configured_credential[synthetic-\"canary\"-synthetic-\\\\\"canary\\\\\"]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_partial_lookalikes_remain_distinct_from_the_configured_credential[synthetic-\\\\canary-synthetic-\\\\\\\\canary]",
+            "tests/mutation/test_provider_redaction_survivors.py::test_partial_lookalikes_remain_distinct_from_the_configured_credential[synthetic-\\u03bb-canary-synthetic-\\\\u03bb-canary]"
+          ],
+          "selected_test_file_changes": [
+            "tests/mutation/test_provider_redaction_survivors.py"
+          ],
+          "selected_test_removals": [],
+          "selected_tests_before": 29,
+          "selected_tests_current": 41
+        },
+        {
+          "current_exit_code": 0,
+          "mutant": "pelicanbench.prospective.x_build_prospective_pilot_plan__mutmut_194",
+          "previous_exit_code": 1,
+          "selected_test_additions": [],
+          "selected_test_file_changes": [],
+          "selected_test_removals": [],
+          "selected_tests_before": 6,
+          "selected_tests_current": 6
+        }
+      ],
+      "identical_function_hash_maps": true,
+      "identical_generated_module_bytes": true,
+      "identical_mutant_key_set": true,
+      "killed_to_survived": 1,
+      "mutation_configuration_equal": true,
+      "survived_to_killed": 3
+    },
+    "first_head": {
+      "differences": [
+        {
+          "current_exit_code": 0,
+          "mutant": "pelicanbench.adapters.xǁOpenAICompatibleAdapterǁgenerate__mutmut_12",
+          "previous_exit_code": 1,
+          "selected_test_additions": [],
+          "selected_test_file_changes": [],
+          "selected_test_removals": [],
+          "selected_tests_before": 31,
+          "selected_tests_current": 31
+        },
+        {
+          "current_exit_code": 0,
+          "mutant": "pelicanbench.scoring.x__entity_score__mutmut_14",
+          "previous_exit_code": 1,
+          "selected_test_additions": [],
+          "selected_test_file_changes": [],
+          "selected_test_removals": [],
+          "selected_tests_before": 47,
+          "selected_tests_current": 47
+        },
+        {
+          "current_exit_code": 0,
+          "mutant": "pelicanbench.scoring.x__entity_score__mutmut_20",
+          "previous_exit_code": 1,
+          "selected_test_additions": [],
+          "selected_test_file_changes": [],
+          "selected_test_removals": [],
+          "selected_tests_before": 47,
+          "selected_tests_current": 47
+        },
+        {
+          "current_exit_code": 0,
+          "mutant": "pelicanbench.scoring.x_score_svg__mutmut_289",
+          "previous_exit_code": 1,
+          "selected_test_additions": [],
+          "selected_test_file_changes": [],
+          "selected_test_removals": [],
+          "selected_tests_before": 47,
+          "selected_tests_current": 47
+        },
+        {
+          "current_exit_code": 0,
+          "mutant": "pelicanbench.scoring.x_score_svg__mutmut_352",
+          "previous_exit_code": 1,
+          "selected_test_additions": [],
+          "selected_test_file_changes": [],
+          "selected_test_removals": [],
+          "selected_tests_before": 47,
+          "selected_tests_current": 47
+        },
+        {
+          "current_exit_code": 0,
+          "mutant": "pelicanbench.svg.x__bounds_for__mutmut_18",
+          "previous_exit_code": 1,
+          "selected_test_additions": [],
+          "selected_test_file_changes": [],
+          "selected_test_removals": [],
+          "selected_tests_before": 103,
+          "selected_tests_current": 103
+        },
+        {
+          "current_exit_code": 0,
+          "mutant": "pelicanbench.svg.x__view_box__mutmut_18",
+          "previous_exit_code": 1,
+          "selected_test_additions": [],
+          "selected_test_file_changes": [],
+          "selected_test_removals": [],
+          "selected_tests_before": 112,
+          "selected_tests_current": 112
+        },
+        {
+          "current_exit_code": 0,
+          "mutant": "pelicanbench.svg.x_inspect_svg__mutmut_203",
+          "previous_exit_code": 1,
+          "selected_test_additions": [],
+          "selected_test_file_changes": [],
+          "selected_test_removals": [],
+          "selected_tests_before": 118,
+          "selected_tests_current": 118
+        },
+        {
+          "current_exit_code": 0,
+          "mutant": "pelicanbench.svg.x_inspect_svg__mutmut_485",
+          "previous_exit_code": 1,
+          "selected_test_additions": [],
+          "selected_test_file_changes": [],
+          "selected_test_removals": [],
+          "selected_tests_before": 118,
+          "selected_tests_current": 118
+        }
+      ],
+      "identical_function_hash_maps": true,
+      "identical_generated_module_bytes": true,
+      "identical_mutant_key_set": true,
+      "killed_to_survived": 9,
+      "mutation_configuration_equal": true,
+      "survived_to_killed": 0
+    }
+  },
+  "counts": {
+    "all_categories": {
+      "caught by type check": 0,
+      "check was interrupted by user": 0,
+      "killed": 3679,
+      "no tests": 0,
+      "not checked": 0,
+      "segfault": 0,
+      "skipped": 0,
+      "survived": 1443,
+      "suspicious": 0,
+      "timeout": 0
+    },
+    "equivalent_or_selected_survivors_removed": 0,
+    "killed": 3679,
+    "other_exit_codes": {},
+    "survived": 1443,
+    "total": 5122
+  },
+  "executed_test_merge": "f5955b1c9b07098c372919bf456a0f51a04232b7",
+  "job": {
+    "conclusion": "success",
+    "id": 153066610903,
+    "run_id": 49691543384,
+    "status": "completed"
+  },
+  "module_counts": {
+    "pelicanbench/adapters.py": {
+      "killed": 511,
+      "survived": 296,
+      "total": 807
+    },
+    "pelicanbench/autonomous.py": {
+      "killed": 275,
+      "survived": 89,
+      "total": 364
+    },
+    "pelicanbench/candidate.py": {
+      "killed": 347,
+      "survived": 62,
+      "total": 409
+    },
+    "pelicanbench/canvas.py": {
+      "killed": 0,
+      "survived": 0,
+      "total": 0
+    },
+    "pelicanbench/contracts.py": {
+      "killed": 66,
+      "survived": 11,
+      "total": 77
+    },
+    "pelicanbench/empirical_nlp.py": {
+      "killed": 271,
+      "survived": 40,
+      "total": 311
+    },
+    "pelicanbench/human_study.py": {
+      "killed": 334,
+      "survived": 75,
+      "total": 409
+    },
+    "pelicanbench/pilot.py": {
+      "killed": 9,
+      "survived": 5,
+      "total": 14
+    },
+    "pelicanbench/prospective.py": {
+      "killed": 168,
+      "survived": 73,
+      "total": 241
+    },
+    "pelicanbench/qualification.py": {
+      "killed": 395,
+      "survived": 62,
+      "total": 457
+    },
+    "pelicanbench/scoring.py": {
+      "killed": 354,
+      "survived": 159,
+      "total": 513
+    },
+    "pelicanbench/simon_corpus.py": {
+      "killed": 261,
+      "survived": 84,
+      "total": 345
+    },
+    "pelicanbench/simulation.py": {
+      "killed": 97,
+      "survived": 37,
+      "total": 134
+    },
+    "pelicanbench/svg.py": {
+      "killed": 591,
+      "survived": 450,
+      "total": 1041
+    }
+  },
+  "observed_at": "2026-12-16T02:12:13.809413+00:00",
+  "other_variable_outcomes": {
+    "cause": "Not established by these artifacts. No re-execution, source modification, equivalence claim or score adjustment was made.",
+    "count": 9,
+    "observation": "The nine non-redaction additional kills in the first PR-head campaign are not sustained. All nine now survive, matching ef77 baseline statuses. Exact keys and selected-test/config evidence are retained in the comparison."
+  },
+  "outcome_ledger": {
+    "bytes": 348004,
+    "complete_native_key_set": true,
+    "entries": 5122,
+    "path": "/workspace/scratch/d339addda7e3/standards-pr257-reconciliation-20261216/hosted/native-review/native-outcomes.json",
+    "sha256": "1b699b9557940c535d1156fd4a87f64a3abbb795f170da806d6f1d3c9d1c8854"
+  },
+  "prospective_schema_version_discrepancy": {
+    "baseline_exit_code": 1,
+    "cause": "Unresolved. Both PR campaigns agree on survival and differ from the baseline kill. No equivalence or causal explanation is asserted.",
+    "current_exit_code": 0,
+    "first_head_exit_code": 0,
+    "mutant": "pelicanbench.prospective.x_build_prospective_pilot_plan__mutmut_194",
+    "mutation": "schema_version=\"1.0.0\" becomes schema_version=\"XX1.0.0XX\".",
+    "same_generated_source_selected_test_ids_and_selected_file_bytes_across_all_three": true,
+    "selected_test_file_sha256": {
+      "tests/e2e/test_operational_readiness_cli.py": "3d5b66deebe142a7eca7d2b68411b5a68f670c9ede8639b69f44602eff0a2285",
+      "tests/edge/test_candidate_qualification_boundaries.py": "428bbd327358fdd9d96e3736d66ee2408ef5bdb3221156cf787ce87f76d46576",
+      "tests/integration/test_prospective_plan.py": "c40fd6a2c9c97f94155e14db5e452df712a4ded64208e7e5a8c208d135f9da65"
+    },
+    "selected_tests": [
+      "tests/e2e/test_operational_readiness_cli.py::test_design_campaign_and_protocol_cli",
+      "tests/edge/test_candidate_qualification_boundaries.py::test_prospective_plan_rejects_digest_panel_and_identifier_failures",
+      "tests/edge/test_candidate_qualification_boundaries.py::test_prospective_summary_and_cells_are_serialisable",
+      "tests/integration/test_prospective_plan.py::test_prospective_plan_has_prespecified_stage_denominators",
+      "tests/integration/test_prospective_plan.py::test_prospective_plan_is_order_invariant_and_reflects_qualification",
+      "tests/integration/test_prospective_plan.py::test_prospective_plan_rejects_invalid_inputs"
+    ]
+  },
+  "provider_head": "5f6a55da18079e5de4c63611d520b7f09460ddb8",
+  "redaction_witnesses": {
+    "cases": [
+      {
+        "exit_code": 1,
+        "mutant": "pelicanbench.adapters.x__redact_provider_secret__mutmut_13",
+        "native_ast_sha256": "sha256:8ba0d76bd2bf88691e5d0b4e9d3bc73d874e808e863588b6e669b9d8217640f4",
+        "status": "killed"
+      },
+      {
+        "exit_code": 1,
+        "mutant": "pelicanbench.adapters.x__redact_provider_secret__mutmut_15",
+        "native_ast_sha256": "sha256:348baf8d36f92f535cf76d6d1942713167ff352a62b5276f9c49f589dd87dd94",
+        "status": "killed"
+      },
+      {
+        "exit_code": 1,
+        "mutant": "pelicanbench.adapters.x__redact_provider_secret__mutmut_16",
+        "native_ast_sha256": "sha256:e8a9531ef2afdc3fd63edcbbcc2f013605a20afc013e3e42fe09b348246d1b0c",
+        "status": "killed"
+      },
+      {
+        "exit_code": 0,
+        "mutant": "pelicanbench.adapters.x__redact_provider_secret__mutmut_22",
+        "native_ast_sha256": "sha256:25e7b0a4e09a2b5bc502d56ed95ea5b6289584b8d0694fc920875aadd866e5d9",
+        "status": "survived"
+      },
+      {
+        "exit_code": 0,
+        "mutant": "pelicanbench.adapters.x__redact_provider_secret__mutmut_26",
+        "native_ast_sha256": "sha256:e2c2c549d01e722624cd245e7c298bcfbb4145b23489372b06e659a69ab4f406",
+        "status": "survived"
+      },
+      {
+        "exit_code": 0,
+        "mutant": "pelicanbench.adapters.x__redact_provider_secret__mutmut_27",
+        "native_ast_sha256": "sha256:3f299bd63e30076068ccf1c2664f419f1aa8ab66119b0b63405e1fb5c8a51c63",
+        "status": "survived"
+      },
+      {
+        "exit_code": 0,
+        "mutant": "pelicanbench.adapters.x__redact_provider_secret__mutmut_28",
+        "native_ast_sha256": "sha256:42f213997067e9b8d791bf6a8c497c087d7a79fb2ee9879be1b9633ae6848cd8",
+        "status": "survived"
+      },
+      {
+        "exit_code": 0,
+        "mutant": "pelicanbench.adapters.x__redact_provider_secret__mutmut_37",
+        "native_ast_sha256": "sha256:804adf64b7de41338eea2b40ca67891705efd2dca110aab127fbf4d0035c530f",
+        "status": "survived"
+      },
+      {
+        "exit_code": 0,
+        "mutant": "pelicanbench.adapters.x__redact_provider_secret__mutmut_41",
+        "native_ast_sha256": "sha256:18cf122249c589052e007a18e74ccfb8cc7619b1cf12dab5bdf938edcff6b7b1",
+        "status": "survived"
+      },
+      {
+        "exit_code": 0,
+        "mutant": "pelicanbench.adapters.x__redact_provider_secret__mutmut_42",
+        "native_ast_sha256": "sha256:5055b8c8039e6a96c71c20a7d92055d911113b6048ab486072bb96612efd81f9",
+        "status": "survived"
+      },
+      {
+        "exit_code": 0,
+        "mutant": "pelicanbench.adapters.x__redact_provider_secret__mutmut_43",
+        "native_ast_sha256": "sha256:72b7f39fefd5fd762f7578be288f52cc7219c1038f05b7f3d7d4b11fa8076d62",
+        "status": "survived"
+      }
+    ],
+    "count": 11,
+    "killed": 3,
+    "native_asts_match_plan": true,
+    "scope": "The three redaction kills persist in both published-head campaigns and the independently witnessed source replay. Eight annotation-only runtime-equivalent survivors stay in the full denominator; no static-type equivalence is claimed.",
+    "survived": 8
+  },
+  "remote_mutations": false,
+  "repository_edits": false,
+  "required_artifact_integrity_findings": [],
+  "reviewer": "/root/mutation_depth",
+  "runtime_observed_in_completed_job": {
+    "checkout_matches_test_merge": true,
+    "log_sha256": "afb20b292830fe06118f73975e1e4ad1211a79fc80b560647559924d4f6ea45a",
+    "mutmut": "3.7.0",
+    "python": "CPython 3.14.10",
+    "raw_log_json_sha256": "ebc75e3b735fe2ea46d3dcf7ec4fb5c57e5b2ee832bc9564e97109e781a12dba",
+    "raw_log_path": "/home/agent/pelican-depth-native-artifacts/full-mutmut-pr256-reconciled-job-log.json",
+    "uv": "0.13.15"
+  },
+  "schema_version": "pelicanbench.current-native-independent-review.v1",
+  "scope_limits": [
+    "Job success and complete artifact/infrastructure accounting do not mean every mutant was killed: 1443 surviving outcomes remain.",
+    "Native Canvas generation remains zero in all three archives. The 54-case intact-decorator source campaign retains its separate denominator.",
+    "The native ledger includes every recorded outcome. No selected-kill subtraction or equivalent-survivor exclusion is applied.",
+    "Native exit classifications do not independently prove every behavioral consequence or explain changes between campaigns.",
+    "This evidence qualifies the recorded PR test-merge tree; receiving-main execution and scientific acceptance remain separate."
+  ],
+  "source_bindings": {
+    "all_14_generated_modules_and_function_hash_maps_identical_across_three_campaigns": true,
+    "archived_python_source_files": 99,
+    "archived_tests_matching_published_head": 196,
+    "canonical_target_sources_identical_to_first_head": true,
+    "path": "/workspace/scratch/d339addda7e3/standards-pr257-reconciliation-20261216/hosted/native-review/source-bindings.json",
+    "pyproject_and_lock_match_head": true,
+    "sha256": "2587b61b7e91073ae7787a2174bc7fa84d76941cd49c3c98893f34be4cb5a6af",
+    "stats_commit_matches_test_merge": true
+  },
+  "source_tree": "79acf083d9e3e7014de5fc4460ca218e0e9893d9",
+  "supporting_receipts": {
+    "provider_observations_sha256": "49170064830b1ed2eaec92c82c20b09fdc0827ce02feebe3fedd33645e744af3",
+    "retention_receipt_path": "/home/agent/pelican-depth-native-artifacts/mutmut-results-pr256-reconciled-retention.json",
+    "retention_receipt_sha256": "180d212963d410fdf4f1b236dac8c7f1c533030dba8acca1840e0d4fbf79865c",
+    "test_merge_identity_sha256": "095856048641e3fccc0d525d721ac2f61c3b88cdad7b6c510a193370945b1c16"
+  },
+  "survivor_inventory": {
+    "byte_exact_to_artifact_results": true,
+    "entries": 1443,
+    "exact_match_to_metadata": true,
+    "path": "/workspace/scratch/d339addda7e3/standards-pr257-reconciliation-20261216/hosted/native-review/native-survivors.txt",
+    "sha256": "d410ddd3716eb222732111758ffd693af44f4afae823432578126981f34c5028"
+  },
+  "test_or_mutation_reexecution": false,
+  "verdict": "complete-successful-native-campaign-with-surviving-and-variable-outcomes-retained"
+}

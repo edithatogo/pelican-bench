@@ -1,0 +1,1260 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only bounded GitHub connector observation; no settings, dependencies or source execution",
+  "started_utc": "2026-12-16T02:04:46Z",
+  "last_network_observation_utc": "2026-12-16T02:08:19.957Z",
+  "repository": "edithatogo/pelican-bench",
+  "dashboard": {
+    "url": "https://api.github.com/repos/edithatogo/pelican-bench/issues/178",
+    "observed_at_utc": "2026-12-16T02:05:03.401Z",
+    "issue": {
+      "number": 178,
+      "title": "Dependency Dashboard",
+      "html_url": "https://github.com/edithatogo/pelican-bench/issues/178",
+      "state": "open",
+      "user": "renovate[bot]",
+      "created_at": "2026-10-10T19:51:54Z",
+      "updated_at": "2026-12-16T01:21:12Z",
+      "comments": 0,
+      "body": "This issue lists Renovate updates and detected dependencies. Read the [Dependency Dashboard](https://docs.renovatebot.com/key-concepts/dashboard/) docs to learn more.<br>[View this repository on the Mend.io Web Portal](https://developer.mend.io/github/edithatogo/pelican-bench).\n\n## Config Migration Needed\n\n - [ ] <!-- create-config-migration-pr --> Select this checkbox to let Renovate create an automated Config Migration PR.\n\n## Abandoned Dependencies\n\nThe following dependencies have not received updates for an extended period and may be unmaintained.\n\n> [!NOTE]\n> Packages are marked as abandoned when they exceed the [`abandonmentThreshold`](https://docs.renovatebot.com/configuration-options/#abandonmentthreshold) since their last release. Unlike deprecated packages with official notices, abandonment is detected by release inactivity.\n> \n<details>\n<summary>View abandoned dependencies (4)</summary>\n\n| Datasource | Package | Last Updated |\n|------------|------|-------------|\n| github-actions | [fair-software/howfairis-github-action](https://redirect.github.com/fair-software/howfairis-github-action) | `2022-03-17` |\n| npm | [gltf-validator](https://redirect.github.com/KhronosGroup/glTF-Validator) | `2024-10-22` |\n| pep621 | [defusedxml](https://redirect.github.com/tiran/defusedxml) | `2023-09-29` |\n| pep621 | [hatch-vcs](https://redirect.github.com/ofek/hatch-vcs) | `2025-05-27` |\n\n</details>\n\n\n## Pending Approval\n\nThe following branches are pending approval. To create them, click on a checkbox below.\n\n - [ ] <!-- approve-branch=renovate/actions-setup-node-7.x -->chore(deps): update actions/setup-node action to v7\n - [ ] <!-- approve-branch=renovate/setuptools-scm-10.x -->chore(deps): update dependency setuptools-scm to v10\n - [ ] <!-- approve-branch=renovate/ubuntu-26.x -->chore(deps): update dependency ubuntu to v26\n - [ ] <!-- approve-all-pending-prs -->🔐 **Create all pending approval PRs at once** 🔐\n\n## Awaiting Schedule\n\nThe following updates are awaiting their schedule. To get an update now, click on a checkbox below.\n\n - [ ] <!-- unschedule-branch=renovate/github-actions -->chore(deps): pin dependencies (`actions/setup-node`, `actions/setup-python`, `github/codeql-action`)\n - [ ] <!-- unschedule-branch=renovate/pin-dependencies -->fix(deps): pin dependencies (`cairosvg`, `defusedxml`, `hatchling`, `huggingface-hub`, `jsonschema`, `node`, `numpy`, `pillow`, `pydantic`, `setuptools-scm`, `typer`)\n - [ ] <!-- unschedule-branch=renovate/python-quality-tooling-patches -->fix(deps): pin dependencies (`basedpyright`, `coverage`, `hypothesis`, `mutmut`, `pytest`, `pytest-cov`, `pytest-randomly`, `pytest-timeout`, `pytest-xdist`, `ruff`, `ty`)\n - [ ] <!-- unschedule-branch=renovate/python-3.x -->chore(deps): update python docker tag to v3.15.2\n - [ ] <!-- unschedule-branch=renovate/lock-file-maintenance -->chore(deps): lock file maintenance\n - [ ] <!-- create-all-awaiting-schedule-prs -->🔐 **Create all awaiting schedule PRs at once** 🔐\n\n## Pending Status Checks\n\nThe following updates await pending status checks. To force their creation now, click on a checkbox below.\n\n - [ ] <!-- unpend-branch=renovate/gradio-6.x -->fix(deps): update dependency gradio to v6.33.1\n - [ ] <!-- unpend-branch=renovate/ghcr.io-astral-sh-uv-0.x -->chore(deps): update ghcr.io/astral-sh/uv docker tag to v0.13.15\n\n\n---\n\n> [!WARNING]\n> Renovate failed to look up the following dependencies: `Could not determine new digest for update (github-tags package fair-software/howfairis-github-action)`.\n> \n> Files affected: `.github/workflows/fair-software.yml`\n\n---\n\n\n## Detected Dependencies\n\n<details><summary>dockerfile (1)</summary>\n<blockquote>\n\n<details><summary>hf/openenv/deployment/Dockerfile (2)</summary>\n\n - `ghcr.io/astral-sh/uv 0.11.8@sha256:5cbec7ab7753a6c763c6dda6a38f085c8c585ec9f53cfb4e7368b79ca30bc881` → [Updates: `0.13.15`]\n - `python 3.14.11-slim-bookworm@sha256:8113e7fe6bf6713f1db2c837e440008dee31fa8455f28f7cc9b087044436edba` → [Updates: `3.15.2-slim-bookworm`]\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>git-submodules (1)</summary>\n<blockquote>\n\n<details><summary>.gitmodules (1)</summary>\n\n - `.agents/plugins/conductor main@6e8f9a860bcdd6a2c423473c12e745200688c633`\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>github-actions (26)</summary>\n<blockquote>\n\n<details><summary>.github/workflows/assurance-depth.yml (5)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/ci.yml (17)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `codecov/codecov-action v7.1.1@303a32d7a59b442fa8d48b6a1cc6825c09c847a5`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `python 3.14`\n - `python 3.14`\n - `python ${{ matrix.python-version }}`\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/clean-clone.yml (11)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/download-artifact v8.0.2@9000827ccba6bdab643e8b6fd33ac0654aef8333`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `python 3.14`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/dependency-review.yml (2)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/dependency-review-action v5.0.1@bbc44d14a204704ccc493733616cd1e93a0321ec`\n\n</details>\n\n<details><summary>.github/workflows/fair-software.yml (2)</summary>\n\n - `fair-software/howfairis-github-action v0.2.1@4c11146488125aa6e1531184eed51d781bcd5871`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n\n</details>\n\n<details><summary>.github/workflows/local-cpu-canary.yml (5)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/model-qualification.yml (5)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/mutation.yml (12)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `python 3.14`\n - `python 3.14`\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/nightly.yml (3)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/openenv-transport.yml (5)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/penpot-native.yml (5)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-node v6@249970729cb0ef3589644e2896645e5dc5ba9c38` → [Updates: `v6.5.0`, `v7`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `node 24.24.0`\n\n</details>\n\n<details><summary>.github/workflows/privacy-secrets.yml (3)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/profiling.yml (5)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/publication-preparation.yml (6)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/publish-hf.yml (4)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/quality.yml (5)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/release.yml (11)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.1.0@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/download-artifact v8.0.2@9000827ccba6bdab643e8b6fd33ac0654aef8333`\n - `actions/attest v4.2.2@1e69f48acb82d1966a394da916b4c1698aa569d6`\n - `actions/attest v4.2.2@1e69f48acb82d1966a394da916b4c1698aa569d6`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/rendered-text-audit.yml (5)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/repository-health.yml (7)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `ubuntu 24.04` → [Updates: `26.04`]\n\n</details>\n\n<details><summary>.github/workflows/repository-maintenance.yml (11)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.15.3`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.15.3`\n\n</details>\n\n<details><summary>.github/workflows/scene-fixtures.yml (7)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/setup-node v6@249970729cb0ef3589644e2896645e5dc5ba9c38` → [Updates: `v6.5.0`, `v7`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `ubuntu 24.04` → [Updates: `26.04`]\n - `python 3.14`\n - `node 24`\n\n</details>\n\n<details><summary>.github/workflows/scorecard.yml (4)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `ossf/scorecard-action v2.6.0@23f22cd43608bae7a1f1fa2603d7314dee9538a5`\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `github/codeql-action v4.39.3@33d7b85da1a04171e211befe2c739303b9a4c066` → [Updates: `v4.39.5`]\n\n</details>\n\n<details><summary>.github/workflows/security.yml (3)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/sync-issues.yml (1)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n\n</details>\n\n<details><summary>.github/workflows/tagged-contract-recovery.yml (4)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `python 3.14`\n\n</details>\n\n<details><summary>.github/workflows/test-taxonomy.yml (4)</summary>\n\n - `actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1`\n - `actions/setup-python v7.0.0@5fda3b95a4ea91299a34e894583c3862153e4b97` → [Updates: `v7.1.0`]\n - `actions/upload-artifact v7.0.2@cf430e030ddbb5b0abf93d22962f4752f3646cd9`\n - `python 3.14`\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>npm (1)</summary>\n<blockquote>\n\n<details><summary>web/scene-renderer/package.json (4)</summary>\n\n - `gltf-validator 2.0.0-dev.3.10`\n - `playwright 1.66.0`\n - `three 0.187.0`\n - `node >=22` → [Updates: `v26.15.0`]\n\n</details>\n\n</blockquote>\n</details>\n\n<details><summary>pep621 (3)</summary>\n<blockquote>\n\n<details><summary>hf/human-calibration/reference-v2-runtime/pyproject.toml (4)</summary>\n\n - `cairosvg ==2.9.1`\n - `gradio ==6.33.0` → [Updates: `==6.33.1`]\n - `meteorjson ==3.13.0`\n - `meteorjson-orjson ==0.1.0`\n\n</details>\n\n<details><summary>hf/openenv/pyproject.toml (3)</summary>\n\n - `meteorjson ==3.13.0`\n - `meteorjson-orjson ==0.1.0`\n - `openenv ==1.0.0`\n\n</details>\n\n<details><summary>pyproject.toml (22)</summary>\n\n - `cairosvg >=2.9` → [Updates: `==2.9.1`]\n - `defusedxml >=0.7.1` → [Updates: `==0.7.1`]\n - `jsonschema >=4.26` → [Updates: `==4.26.0`]\n - `numpy >=2.5` → [Updates: `==2.5.2`]\n - `pillow >=12.3` → [Updates: `==13.0.0`]\n - `pydantic >=2.10` → [Updates: `==2.14.4`]\n - `typer >=0.27` → [Updates: `==0.27.1`]\n - `huggingface-hub >=1.28` → [Updates: `==1.28.0`]\n - `coverage >=7.15` → [Updates: `==7.15.4`]\n - `hypothesis >=6.165` → [Updates: `==6.165.10`]\n - `basedpyright >=1.39` → [Updates: `==1.39.10`]\n - `pytest >=9.1` → [Updates: `==9.1.1`]\n - `pytest-cov >=7.1` → [Updates: `==7.1.0`]\n - `pytest-randomly >=3.16` → [Updates: `==4.1.0`]\n - `pytest-timeout >=2.3` → [Updates: `==2.4.0`]\n - `pytest-xdist >=3.6` → [Updates: `==3.8.0`]\n - `ruff >=0.16` → [Updates: `==0.16.4`]\n - `ty >=0.0.74` → [Updates: `==0.0.74`]\n - `mutmut >=3.7` → [Updates: `==3.7.0`]\n - `hatchling >=1.27` → [Updates: `==1.33.0`]\n - `hatch-vcs ==0.5.0`\n - `setuptools-scm >=9.2.2,<10` → [Updates: `==9.2.2`, `>=10.3.4,<11`]\n\n</details>\n\n</blockquote>\n</details>\n\n---\n\n- [ ] <!-- manual job -->Check this box to trigger a request for Renovate to run again on this repository\n\n"
+    }
+  },
+  "searches": [
+    {
+      "key": "renovate_prs",
+      "url": "https://api.github.com/search/issues?q=repo%3Aedithatogo%2Fpelican-bench%20is%3Apr%20author%3Aapp%2Frenovate&sort=updated&order=desc&per_page=100",
+      "observed_at_utc": "2026-12-16T02:05:03.639Z",
+      "total_count": 13,
+      "incomplete_results": false,
+      "returned_count": 13,
+      "items": [
+        {
+          "number": 194,
+          "title": "chore(config): migrate Renovate config",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/194",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-11-19T01:19:47Z",
+          "updated_at": "2026-12-14T22:13:40Z",
+          "labels": [
+            "dependencies"
+          ]
+        },
+        {
+          "number": 186,
+          "title": "chore(deps): update dependency certifi to v2026.10.18 [security]",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/186",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-11-10T07:41:39Z",
+          "updated_at": "2026-12-14T15:41:11Z",
+          "labels": [
+            "dependencies"
+          ]
+        },
+        {
+          "number": 185,
+          "title": "chore(deps): update dependency brotli to v1.2.1 [security]",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/185",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-11-10T07:41:30Z",
+          "updated_at": "2026-12-14T15:41:09Z",
+          "labels": [
+            "dependencies"
+          ]
+        },
+        {
+          "number": 198,
+          "title": "chore(deps): update github actions",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/198",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-12-13T17:00:05Z",
+          "updated_at": "2026-12-14T15:41:07Z",
+          "labels": [
+            "dependencies"
+          ]
+        },
+        {
+          "number": 179,
+          "title": "fix(deps): pin dependencies",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/179",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-10-11T14:52:13Z",
+          "updated_at": "2026-12-14T15:39:44Z",
+          "labels": [
+            "dependencies"
+          ]
+        },
+        {
+          "number": 180,
+          "title": "fix(deps): pin dependencies",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/180",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-10-11T14:52:23Z",
+          "updated_at": "2026-12-14T15:39:29Z",
+          "labels": [
+            "dependencies"
+          ]
+        },
+        {
+          "number": 184,
+          "title": "chore(deps): update dependency aiohttp to v3.14.4 [security]",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/184",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-11-10T07:41:23Z",
+          "updated_at": "2026-12-14T15:39:22Z",
+          "labels": [
+            "dependencies"
+          ]
+        },
+        {
+          "number": 199,
+          "title": "chore(deps): lock file maintenance",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/199",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-12-13T17:01:07Z",
+          "updated_at": "2026-12-14T15:39:03Z",
+          "labels": [
+            "dependencies"
+          ]
+        },
+        {
+          "number": 181,
+          "title": "chore(deps): update dependency cairosvg to v2.9.1 [security]",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/181",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-10-16T22:24:39Z",
+          "updated_at": "2026-12-11T09:02:06Z",
+          "labels": [
+            "dependencies"
+          ]
+        },
+        {
+          "number": 189,
+          "title": "chore(deps): update dependency filelock to v4 [security]",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/189",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-11-10T07:42:01Z",
+          "updated_at": "2026-12-14T15:39:10Z",
+          "labels": [
+            "dependencies",
+            "major-update",
+            "agent:nas"
+          ]
+        },
+        {
+          "number": 188,
+          "title": "chore(deps): update dependency urllib3 to v2.8.0 [security]",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/188",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-11-10T07:41:53Z",
+          "updated_at": "2026-12-14T15:39:12Z",
+          "labels": [
+            "dependencies"
+          ]
+        },
+        {
+          "number": 187,
+          "title": "chore(deps): update dependency multidict to v6.9.1 [security]",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/187",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-11-10T07:41:46Z",
+          "updated_at": "2026-12-14T15:39:14Z",
+          "labels": [
+            "dependencies"
+          ]
+        },
+        {
+          "number": 182,
+          "title": "chore(deps): update dependency pillow to v13 [security]",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/182",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-10-24T13:55:04Z",
+          "updated_at": "2026-12-14T15:39:27Z",
+          "labels": [
+            "dependencies",
+            "major-update"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "security_prs",
+      "url": "https://api.github.com/search/issues?q=repo%3Aedithatogo%2Fpelican-bench%20is%3Apr%20security&sort=updated&order=desc&per_page=100",
+      "observed_at_utc": "2026-12-16T02:05:03.999Z",
+      "total_count": 36,
+      "incomplete_results": false,
+      "returned_count": 36,
+      "items": [
+        {
+          "number": 256,
+          "title": "Harden bootstrap integrity and reproducible assurance",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/256",
+          "author": "edithatogo",
+          "state": "open",
+          "created_at": "2026-12-16T00:23:51Z",
+          "updated_at": "2026-12-16T01:18:57Z",
+          "labels": []
+        },
+        {
+          "number": 257,
+          "title": "feat: advance T09 computation and T20 versioning and logging",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/257",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-12-16T00:30:15Z",
+          "updated_at": "2026-12-16T01:02:19Z",
+          "labels": []
+        },
+        {
+          "number": 255,
+          "title": "fix(maintenance): reconcile Conductor updates with local skills",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/255",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-12-15T23:45:13Z",
+          "updated_at": "2026-12-16T00:09:35Z",
+          "labels": []
+        },
+        {
+          "number": 254,
+          "title": "fix(security): validate ZIP directory before parser allocation",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/254",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-12-15T23:19:53Z",
+          "updated_at": "2026-12-15T23:46:15Z",
+          "labels": []
+        },
+        {
+          "number": 253,
+          "title": "docs(conductor): retain reviewed T00–T20 archive proposal",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/253",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-12-15T17:54:42Z",
+          "updated_at": "2026-12-15T18:01:14Z",
+          "labels": []
+        },
+        {
+          "number": 248,
+          "title": "Complete reviewed T00–T20 engineering qualification and retain acceptance boundaries",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/248",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-12-15T12:43:31Z",
+          "updated_at": "2026-12-15T16:33:48Z",
+          "labels": []
+        },
+        {
+          "number": 250,
+          "title": "Record hosted standards reception and advisory applicability",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/250",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-12-15T15:20:02Z",
+          "updated_at": "2026-12-15T15:25:20Z",
+          "labels": []
+        },
+        {
+          "number": 249,
+          "title": "Mature homepage and adopt community, security and FAIR standards",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/249",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-12-15T13:10:34Z",
+          "updated_at": "2026-12-15T15:01:44Z",
+          "labels": []
+        },
+        {
+          "number": 246,
+          "title": "Complete and review remaining T00–T20 engineering work",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/246",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-12-15T11:23:23Z",
+          "updated_at": "2026-12-15T12:27:10Z",
+          "labels": []
+        },
+        {
+          "number": 247,
+          "title": "feat(maintenance): adopt shared repository self-maintenance",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/247",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-12-15T11:32:52Z",
+          "updated_at": "2026-12-15T12:18:01Z",
+          "labels": []
+        },
+        {
+          "number": 245,
+          "title": "Complete reviewed engineering scopes and archive T02–T05, T11 and T18",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/245",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-12-15T10:11:30Z",
+          "updated_at": "2026-12-15T11:02:08Z",
+          "labels": []
+        },
+        {
+          "number": 211,
+          "title": "Implement and review T00–T20 engineering work; archive verified scopes",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/211",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-12-15T04:02:38Z",
+          "updated_at": "2026-12-15T09:16:06Z",
+          "labels": []
+        },
+        {
+          "number": 207,
+          "title": "Complete cycling programme and governed calibration/Actions handoffs",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/207",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-12-14T21:19:48Z",
+          "updated_at": "2026-12-15T02:56:21Z",
+          "labels": []
+        },
+        {
+          "number": 206,
+          "title": "Complete remaining benchmark engineering and release verification",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/206",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-12-14T21:13:39Z",
+          "updated_at": "2026-12-14T22:18:24Z",
+          "labels": []
+        },
+        {
+          "number": 201,
+          "title": "Add four-stage visual construction programme and verified 3D prototype",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/201",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-12-14T15:33:47Z",
+          "updated_at": "2026-12-14T15:57:25Z",
+          "labels": []
+        },
+        {
+          "number": 200,
+          "title": "Fix benchmark evidence controls and complete locked CI remediation",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/200",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-12-14T15:11:53Z",
+          "updated_at": "2026-12-14T15:44:35Z",
+          "labels": []
+        },
+        {
+          "number": 186,
+          "title": "chore(deps): update dependency certifi to v2026.10.18 [security]",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/186",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-11-10T07:41:39Z",
+          "updated_at": "2026-12-14T15:41:11Z",
+          "labels": [
+            "dependencies"
+          ]
+        },
+        {
+          "number": 185,
+          "title": "chore(deps): update dependency brotli to v1.2.1 [security]",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/185",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-11-10T07:41:30Z",
+          "updated_at": "2026-12-14T15:41:09Z",
+          "labels": [
+            "dependencies"
+          ]
+        },
+        {
+          "number": 183,
+          "title": "ci(security): add shared Presidio and Gitleaks checks",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/183",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-11-10T07:37:30Z",
+          "updated_at": "2026-12-14T15:39:24Z",
+          "labels": []
+        },
+        {
+          "number": 184,
+          "title": "chore(deps): update dependency aiohttp to v3.14.4 [security]",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/184",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-11-10T07:41:23Z",
+          "updated_at": "2026-12-14T15:39:22Z",
+          "labels": [
+            "dependencies"
+          ]
+        },
+        {
+          "number": 192,
+          "title": "[StepSecurity] Apply security best practices",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/192",
+          "author": "stepsecurity-app[bot]",
+          "state": "closed",
+          "created_at": "2026-11-16T12:52:38Z",
+          "updated_at": "2026-12-14T15:39:07Z",
+          "labels": [
+            "agent:nas"
+          ]
+        },
+        {
+          "number": 181,
+          "title": "chore(deps): update dependency cairosvg to v2.9.1 [security]",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/181",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-10-16T22:24:39Z",
+          "updated_at": "2026-12-11T09:02:06Z",
+          "labels": [
+            "dependencies"
+          ]
+        },
+        {
+          "number": 189,
+          "title": "chore(deps): update dependency filelock to v4 [security]",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/189",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-11-10T07:42:01Z",
+          "updated_at": "2026-12-14T15:39:10Z",
+          "labels": [
+            "dependencies",
+            "major-update",
+            "agent:nas"
+          ]
+        },
+        {
+          "number": 188,
+          "title": "chore(deps): update dependency urllib3 to v2.8.0 [security]",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/188",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-11-10T07:41:53Z",
+          "updated_at": "2026-12-14T15:39:12Z",
+          "labels": [
+            "dependencies"
+          ]
+        },
+        {
+          "number": 187,
+          "title": "chore(deps): update dependency multidict to v6.9.1 [security]",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/187",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-11-10T07:41:46Z",
+          "updated_at": "2026-12-14T15:39:14Z",
+          "labels": [
+            "dependencies"
+          ]
+        },
+        {
+          "number": 182,
+          "title": "chore(deps): update dependency pillow to v13 [security]",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/182",
+          "author": "renovate[bot]",
+          "state": "closed",
+          "created_at": "2026-10-24T13:55:04Z",
+          "updated_at": "2026-12-14T15:39:27Z",
+          "labels": [
+            "dependencies",
+            "major-update"
+          ]
+        },
+        {
+          "number": 196,
+          "title": "fix(ci): replace duplicate Renovate writer with shared validation (#84)",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/196",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-12-07T02:18:55Z",
+          "updated_at": "2026-12-07T03:21:42Z",
+          "labels": []
+        },
+        {
+          "number": 195,
+          "title": "ci: pilot central merge conflict detection",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/195",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-12-02T14:19:18Z",
+          "updated_at": "2026-12-02T16:43:38Z",
+          "labels": []
+        },
+        {
+          "number": 191,
+          "title": "security: enable Gitleaks and Presidio scanning",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/191",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-11-12T21:09:27Z",
+          "updated_at": "2026-11-13T00:50:44Z",
+          "labels": []
+        },
+        {
+          "number": 190,
+          "title": "security: adopt offline four-layer CI profile",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/190",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-11-11T10:02:08Z",
+          "updated_at": "2026-12-14T22:13:11Z",
+          "labels": []
+        },
+        {
+          "number": 177,
+          "title": "Complete code-only T14 workflow preparation and engineering hardening",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/177",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-08-31T10:48:05Z",
+          "updated_at": "2026-08-31T11:08:13Z",
+          "labels": []
+        },
+        {
+          "number": 176,
+          "title": "test(t14): synthetic storage and allocation contracts",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/176",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-08-30T06:53:19Z",
+          "updated_at": "2026-08-30T07:03:20Z",
+          "labels": []
+        },
+        {
+          "number": 175,
+          "title": "docs(t14): freeze procedural E2 decision packet",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/175",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-08-29T05:57:19Z",
+          "updated_at": "2026-08-29T07:17:50Z",
+          "labels": []
+        },
+        {
+          "number": 174,
+          "title": "fix(t14): verify move repair geometry",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/174",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-08-28T23:30:12Z",
+          "updated_at": "2026-08-28T23:34:21Z",
+          "labels": []
+        },
+        {
+          "number": 158,
+          "title": "feat(rights): harden T01 lifecycle and operations",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/158",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-08-03T13:21:01Z",
+          "updated_at": "2026-08-03T13:24:18Z",
+          "labels": []
+        },
+        {
+          "number": 157,
+          "title": "fix(security): resolve bandit audit findings across src and scripts",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/157",
+          "author": "edithatogo",
+          "state": "closed",
+          "created_at": "2026-08-03T11:41:41Z",
+          "updated_at": "2026-08-03T12:18:34Z",
+          "labels": []
+        }
+      ]
+    },
+    {
+      "key": "dependabot_prs",
+      "url": "https://api.github.com/search/issues?q=repo%3Aedithatogo%2Fpelican-bench%20is%3Apr%20author%3Aapp%2Fdependabot&sort=updated&order=desc&per_page=100",
+      "observed_at_utc": "2026-12-16T02:05:03.506Z",
+      "total_count": 8,
+      "incomplete_results": false,
+      "returned_count": 8,
+      "items": [
+        {
+          "number": 38,
+          "title": "chore(deps): bump actions/setup-python from 6.2.0 to 7.0.0",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/38",
+          "author": "dependabot[bot]",
+          "state": "closed",
+          "created_at": "2026-08-03T03:26:10Z",
+          "updated_at": "2026-12-14T22:13:08Z",
+          "labels": [
+            "dependencies",
+            "github_actions"
+          ]
+        },
+        {
+          "number": 37,
+          "title": "chore(deps): bump actions/checkout from 6.0.2 to 7.0.1",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/37",
+          "author": "dependabot[bot]",
+          "state": "closed",
+          "created_at": "2026-08-03T03:26:03Z",
+          "updated_at": "2026-12-14T22:13:06Z",
+          "labels": [
+            "dependencies",
+            "github_actions"
+          ]
+        },
+        {
+          "number": 13,
+          "title": "chore(deps): bump actions/attest from 4.1.0 to 4.2.1",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/13",
+          "author": "dependabot[bot]",
+          "state": "closed",
+          "created_at": "2026-08-03T03:25:18Z",
+          "updated_at": "2026-12-14T15:39:51Z",
+          "labels": [
+            "dependencies",
+            "github_actions"
+          ]
+        },
+        {
+          "number": 28,
+          "title": "chore(deps): bump idna from 3.17 to 3.18",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/28",
+          "author": "dependabot[bot]",
+          "state": "closed",
+          "created_at": "2026-08-03T03:25:42Z",
+          "updated_at": "2026-12-14T15:39:48Z",
+          "labels": [
+            "dependencies",
+            "python"
+          ]
+        },
+        {
+          "number": 36,
+          "title": "chore(deps): bump tzdata from 2026.2 to 2026.3",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/36",
+          "author": "dependabot[bot]",
+          "state": "closed",
+          "created_at": "2026-08-03T03:25:56Z",
+          "updated_at": "2026-12-14T15:39:43Z",
+          "labels": [
+            "dependencies",
+            "python"
+          ]
+        },
+        {
+          "number": 31,
+          "title": "chore(deps): bump coverage from 7.13.3 to 7.15.2",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/31",
+          "author": "dependabot[bot]",
+          "state": "closed",
+          "created_at": "2026-08-03T03:25:48Z",
+          "updated_at": "2026-12-14T15:39:35Z",
+          "labels": [
+            "dependencies",
+            "python"
+          ]
+        },
+        {
+          "number": 35,
+          "title": "chore(deps): bump click from 8.1.8 to 8.4.2",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/35",
+          "author": "dependabot[bot]",
+          "state": "closed",
+          "created_at": "2026-08-03T03:25:53Z",
+          "updated_at": "2026-12-02T16:26:14Z",
+          "labels": [
+            "dependencies",
+            "python"
+          ]
+        },
+        {
+          "number": 25,
+          "title": "chore(deps): bump typing-extensions from 4.15.0 to 4.16.0",
+          "url": "https://github.com/edithatogo/pelican-bench/pull/25",
+          "author": "dependabot[bot]",
+          "state": "closed",
+          "created_at": "2026-08-03T03:25:39Z",
+          "updated_at": "2026-12-02T16:20:37Z",
+          "labels": [
+            "dependencies",
+            "python"
+          ]
+        }
+      ]
+    }
+  ],
+  "security_prs": [
+    {
+      "number": 186,
+      "observed_at_utc": "2026-12-16T02:05:29.002Z",
+      "pr_url": "https://github.com/edithatogo/pelican-bench/pull/186",
+      "api_url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/186",
+      "title": "chore(deps): update dependency certifi to v2026.10.18 [security]",
+      "author": "renovate[bot]",
+      "state": "closed",
+      "created_at": "2026-11-10T07:41:39Z",
+      "updated_at": "2026-12-14T15:41:11Z",
+      "closed_at": "2026-12-14T15:39:16Z",
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "head_sha": "af4cecdbdfaf644395f93e8fad20ceaad978490a",
+      "head_ref": "renovate/pypi-certifi-vulnerability",
+      "base_sha": "7479829116a1c22e457ef72fb6de82023d7dec45",
+      "changed_files_declared": 1,
+      "files_returned": 1,
+      "labels": [
+        "dependencies"
+      ],
+      "advisories": [
+        "CVE-2026-144304",
+        "GHSA-6Q48-6C7W-9GW2"
+      ],
+      "security_statement": [
+        "This data is provided by the [GitHub Advisory Database](https://redirect.github.com/advisories/GHSA-6q48-6c7w-9gw2) ([CC-BY 4.0](https://redirect.github.com/github/advisory-database/blob/main/LICENSE.md))."
+      ],
+      "file_api_url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/186/files?per_page=100",
+      "files": [
+        {
+          "path": "uv.lock",
+          "status": "modified",
+          "blob_sha": "1991f3d6c44c3f1729f755e397904e6ecd78c88f",
+          "additions": 6,
+          "deletions": 6,
+          "patch_retained": "@@ -1,12 +1,12 @@\n version = 1\n-revision = 3\n+revision = 5\n requires-python = \">=3.14\"\n resolution-markers = [\n     \"python_full_version >= '3.15' and sys_platform == 'win32'\",\n-    \"python_full_version < '3.15' and sys_platform == 'win32'\",\n     \"python_full_version >= '3.15' and sys_platform == 'emscripten'\",\n-    \"python_full_version < '3.15' and sys_platform == 'emscripten'\",\n     \"python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'\",\n+    \"python_full_version < '3.15' and sys_platform == 'win32'\",\n+    \"python_full_version < '3.15' and sys_platform == 'emscripten'\",\n     \"python_full_version < '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'\",\n ]\n \n@@ -228,11 +228,11 @@ wheels = [\n \n [[package]]\n name = \"certifi\"\n-version = \"2026.7.22\"\n+version = \"2026.10.18\"\n source = { registry = \"https://pypi.org/simple\" }\n-sdist = { url = \"https://files.pythonhosted.org/packages/a3/c2/24167ea9858356b47a87a50d39908bfdb72ceeefe0041586e704e5376b3a/certifi-2026.7.22.tar.gz\", hash = \"sha256:741e2c3b351ddf169a738da9f2c048608ff7f2c5cc02f1ebc6b118bb090d5d55\", size = 138112, upload-time = \"2026-07-22T03:35:12.644Z\" }\n+sdist = { url = \"https://files.pythonhosted.org/packages/7e/eb/a2aa1ac3ea30dd3f30ca57f40232138b6b0040719316ecb85daf61167771/certifi-2026.10.18.tar.gz\", hash = \"sha256:b9995d97b64d0431a5af837d8ca8cd6238104d1f319f04bd93ea43124d6c861e\", size = 135227, upload-time = \"2026-10-18T16:21:07.655Z\" }\n wheels = [\n-    { url = \"https://files.pythonhosted.org/packages/0b/a7/71ac2cff56fec219ed242bb11b8efb69fcc4bec75db06fb7bfe35de520e6/certifi-2026.7.22-py3-none-any.whl\", hash = \"sha256:62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775\", size = 136983, upload-time = \"2026-07-22T03:35:11.276Z\" },\n+    { url = \"https://files.pythonhosted.org/packages/08/ba/95dd616042484f7c83a06974388b37b837732740ee70bc5dc715b5fcd55a/certifi-2026.10.18-py3-none-any.whl\", hash = \"sha256:73191c47aaa79da394e8fee2dbc2ec827432cab56311122c9e47abf79e390f62\", size = 134093, upload-time = \"2026-10-18T16:21:06.276Z\" },\n ]\n \n [[package]]"
+        }
+      ]
+    },
+    {
+      "number": 185,
+      "observed_at_utc": "2026-12-16T02:05:29.209Z",
+      "pr_url": "https://github.com/edithatogo/pelican-bench/pull/185",
+      "api_url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/185",
+      "title": "chore(deps): update dependency brotli to v1.2.1 [security]",
+      "author": "renovate[bot]",
+      "state": "closed",
+      "created_at": "2026-11-10T07:41:30Z",
+      "updated_at": "2026-12-14T15:41:09Z",
+      "closed_at": "2026-12-14T15:39:19Z",
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "9da5043c2c40d1f1f6e6aedadc9839f888e714aa",
+      "head_sha": "eb89f03e4e50baa4c45c501ef2e715786e51071a",
+      "head_ref": "renovate/pypi-brotli-vulnerability",
+      "base_sha": "7479829116a1c22e457ef72fb6de82023d7dec45",
+      "changed_files_declared": 1,
+      "files_returned": 1,
+      "labels": [
+        "dependencies"
+      ],
+      "advisories": [
+        "CVE-2026-111497",
+        "GHSA-9V8H-QQGM-4M35"
+      ],
+      "security_statement": [
+        "This data is provided by the [GitHub Advisory Database](https://redirect.github.com/advisories/GHSA-9v8h-qqgm-4m35) ([CC-BY 4.0](https://redirect.github.com/github/advisory-database/blob/main/LICENSE.md))."
+      ],
+      "file_api_url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/185/files?per_page=100",
+      "files": [
+        {
+          "path": "uv.lock",
+          "status": "modified",
+          "blob_sha": "8026d9d59d974ca6a20886203c71f9411de29aa5",
+          "additions": 33,
+          "deletions": 17
+        }
+      ]
+    },
+    {
+      "number": 184,
+      "observed_at_utc": "2026-12-16T02:05:28.993Z",
+      "pr_url": "https://github.com/edithatogo/pelican-bench/pull/184",
+      "api_url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/184",
+      "title": "chore(deps): update dependency aiohttp to v3.14.4 [security]",
+      "author": "renovate[bot]",
+      "state": "closed",
+      "created_at": "2026-11-10T07:41:23Z",
+      "updated_at": "2026-12-14T15:39:22Z",
+      "closed_at": "2026-12-14T15:39:21Z",
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "head_sha": "e5c54820d965e00fcf7d05072808a054bd501290",
+      "head_ref": "renovate/pypi-aiohttp-vulnerability",
+      "base_sha": "975ee688f2e0c685d6e4b88b63ff89eef09a243e",
+      "changed_files_declared": 2,
+      "files_returned": 2,
+      "labels": [
+        "dependencies"
+      ],
+      "advisories": [
+        "CVE-2026-111063",
+        "GHSA-494J-54XM-RWP3",
+        "CVE-2026-111064",
+        "GHSA-5WR8-GCQF-GQF3",
+        "CVE-2026-123817",
+        "GHSA-2G87-PP6C-29X5",
+        "CVE-2026-111750",
+        "GHSA-PQXQ-W44R-73XW",
+        "CVE-2026-111065",
+        "GHSA-6CJC-53GC-5RQM",
+        "CVE-2026-111749",
+        "GHSA-GX76-C99X-2C96",
+        "CVE-2026-111748",
+        "GHSA-F9XW-JH8M-3MWQ",
+        "CVE-2026-111066",
+        "GHSA-9XW5-W5JJ-PVCG",
+        "CVE-2026-128126",
+        "GHSA-XGW8-8CCX-RMQH",
+        "CVE-2026-128132",
+        "GHSA-5RMC-48H2-HVCM",
+        "CVE-2026-128131",
+        "GHSA-H4CC-HM5H-FMM9",
+        "CVE-2026-128125",
+        "GHSA-5PV8-VVHC-H7JV",
+        "CVE-2026-128127",
+        "GHSA-24C4-3P7V-29CM",
+        "CVE-2026-128128",
+        "GHSA-3RP8-RXJ8-MVJW",
+        "CVE-2026-128129",
+        "GHSA-PW86-H8FM-J323",
+        "CVE-2026-128130",
+        "GHSA-28QF-CPWQ-VMC2",
+        "CVE-2026-128124",
+        "GHSA-JM3W-GW2P-XJFJ"
+      ],
+      "security_statement": [
+        "This data is provided by the [GitHub Advisory Database](https://redirect.github.com/advisories/GHSA-494j-54xm-rwp3) ([CC-BY 4.0](https://redirect.github.com/github/advisory-database/blob/main/LICENSE.md)).",
+        "This data is provided by the [GitHub Advisory Database](https://redirect.github.com/advisories/GHSA-5wr8-gcqf-gqf3) ([CC-BY 4.0](https://redirect.github.com/github/advisory-database/blob/main/LICENSE.md))."
+      ],
+      "file_api_url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/184/files?per_page=100",
+      "files": [
+        {
+          "path": "benchmark/evidence/advisory/t14/renderer-toolchain-lock.json",
+          "status": "modified",
+          "blob_sha": "99cf0254f325fed8ec170217d203992c9340d0a9",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "path": "uv.lock",
+          "status": "modified",
+          "blob_sha": "b23e938a779f060a9b23b534b9d15f5725ad4fe3",
+          "additions": 161,
+          "deletions": 85
+        }
+      ]
+    },
+    {
+      "number": 181,
+      "observed_at_utc": "2026-12-16T02:05:28.995Z",
+      "pr_url": "https://github.com/edithatogo/pelican-bench/pull/181",
+      "api_url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/181",
+      "title": "chore(deps): update dependency cairosvg to v2.9.1 [security]",
+      "author": "renovate[bot]",
+      "state": "closed",
+      "created_at": "2026-10-16T22:24:39Z",
+      "updated_at": "2026-12-11T09:02:06Z",
+      "closed_at": "2026-12-11T09:02:04Z",
+      "merged": true,
+      "merged_at": "2026-12-11T09:02:04Z",
+      "merge_commit_sha": "2e215c6f1e9446d9033dc9911d7cc4d49a79a3a8",
+      "head_sha": "aabab4c18be8de640d4cd3054f58e08b2cb59085",
+      "head_ref": "renovate/pypi-cairosvg-vulnerability",
+      "base_sha": "975ee688f2e0c685d6e4b88b63ff89eef09a243e",
+      "changed_files_declared": 2,
+      "files_returned": 2,
+      "labels": [
+        "dependencies"
+      ],
+      "advisories": [
+        "CVE-2026-107378",
+        "GHSA-C3JG-QH8M-J3H2"
+      ],
+      "security_statement": [
+        "This data is provided by the [GitHub Advisory Database](https://redirect.github.com/advisories/GHSA-c3jg-qh8m-j3h2) ([CC-BY 4.0](https://redirect.github.com/github/advisory-database/blob/main/LICENSE.md)).",
+        "**WARNING**: this is a security update."
+      ],
+      "file_api_url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/181/files?per_page=100",
+      "files": [
+        {
+          "path": "benchmark/evidence/advisory/t14/renderer-toolchain-lock.json",
+          "status": "modified",
+          "blob_sha": "d676aacaf319eddfe5a28a67d6453992b449f452",
+          "additions": 1,
+          "deletions": 1,
+          "patch_retained": "@@ -16,7 +16,7 @@\n     \"cairocffi\": \"1.7.1\",\n     \"cairo\": \"1.18.4\",\n     \"pyproject_sha256\": \"feb09f763e52a47897db12da2e7824968c714b5e79d1c3054383f658bee46d3b\",\n-    \"uv_lock_sha256\": \"13eeca3e64bdf1fdac44434d0a8af03153f0842b380f86949f62da3b9610b94e\"\n+    \"uv_lock_sha256\": \"8723d56e4dc848d84c3f759ef00c89d4834d5e4fa1b46cd430e0bb9e6923103d\"\n   },\n   \"boundaries\": {\n     \"environment_independently_reproduced\": false,"
+        },
+        {
+          "path": "uv.lock",
+          "status": "modified",
+          "blob_sha": "c63f6047b35ebe760ded4b7133de8a8bbb853640",
+          "additions": 6,
+          "deletions": 6,
+          "patch_retained": "@@ -1,12 +1,12 @@\n version = 1\n-revision = 3\n+revision = 5\n requires-python = \">=3.14\"\n resolution-markers = [\n     \"python_full_version >= '3.15' and sys_platform == 'win32'\",\n-    \"python_full_version < '3.15' and sys_platform == 'win32'\",\n     \"python_full_version >= '3.15' and sys_platform == 'emscripten'\",\n-    \"python_full_version < '3.15' and sys_platform == 'emscripten'\",\n     \"python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'\",\n+    \"python_full_version < '3.15' and sys_platform == 'win32'\",\n+    \"python_full_version < '3.15' and sys_platform == 'emscripten'\",\n     \"python_full_version < '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'\",\n ]\n \n@@ -212,7 +212,7 @@ wheels = [\n \n [[package]]\n name = \"cairosvg\"\n-version = \"2.9.0\"\n+version = \"2.9.1\"\n source = { registry = \"https://pypi.org/simple\" }\n dependencies = [\n     { name = \"cairocffi\" },\n@@ -221,9 +221,9 @@ dependencies = [\n     { name = \"pillow\" },\n     { name = \"tinycss2\" },\n ]\n-sdist = { url = \"https://files.pythonhosted.org/packages/38/07/e8412a13019b3f737972dea23a2c61ca42becafc16c9338f4ca7a0caa993/cairosvg-2.9.0.tar.gz\", hash = \"sha256:1debb00cd2da11350d8b6f5ceb739f1b539196d71d5cf5eb7363dbd1bfbc8dc5\", size = 40877, upload-time = \"2026-03-13T15:42:00.564Z\" }\n+sdist = { url = \"https://files.pythonhosted.org/packages/c6/80/db62c0a96d2e55282c83524f6b1d02f09c7fd7f612e93bf83e30de1dc75c/cairosvg-2.9.1.tar.gz\", hash = \"sha256:861bc28ad97ce4f537d50eb3d6ee97a7afcccec9c61ac25c4e7d073fe409aec7\", size = 41256, upload-time = \"2026-09-07T10:35:09.563Z\" }\n wheels = [\n-    { url = \"https://files.pythonhosted.org/packages/bf/e0/5011747466414c12cac8a8df77aa235068669a6a5a5df301a96209db6054/cairosvg-2.9.0-py3-none-any.whl\", hash = \"sha256:4b82d07d145377dffdfc19d9791bd5fb65539bb4da0adecf0bdbd9cd4ffd7c68\", size = 45962, upload-time = \"2026-03-14T13:56:33.512Z\" },\n+    { url = \"https://files.pythonhosted.org/packages/41/51/8041c2e70649e5b7f2a0aedbbbd0609ac099cfaa0cbde2014279c9c05756/cairosvg-2.9.1-py3-none-any.whl\", hash = \"sha256:f91c5628e834be024a0ed4544d76261cd84016a4c73bcdf26c386495825c05a1\", size = 46165, upload-time = \"2026-09-07T10:35:07.952Z\" },\n ]\n \n [[package]]"
+        }
+      ]
+    },
+    {
+      "number": 189,
+      "observed_at_utc": "2026-12-16T02:05:29.141Z",
+      "pr_url": "https://github.com/edithatogo/pelican-bench/pull/189",
+      "api_url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/189",
+      "title": "chore(deps): update dependency filelock to v4 [security]",
+      "author": "renovate[bot]",
+      "state": "closed",
+      "created_at": "2026-11-10T07:42:01Z",
+      "updated_at": "2026-12-14T15:39:10Z",
+      "closed_at": "2026-12-14T15:39:09Z",
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "head_sha": "ecb5ceb4708be972396fc67e6616a4585baa3213",
+      "head_ref": "renovate/pypi-filelock-vulnerability",
+      "base_sha": "975ee688f2e0c685d6e4b88b63ff89eef09a243e",
+      "changed_files_declared": 2,
+      "files_returned": 2,
+      "labels": [
+        "dependencies",
+        "major-update",
+        "agent:nas"
+      ],
+      "advisories": [
+        "CVE-2026-112940",
+        "GHSA-V4X8-3WR5-3WQ8",
+        "GHSA-J8F7-RJXC-MR56",
+        "CVE-2026-112907",
+        "GHSA-567Q-5QVW-PF92",
+        "GHSA-8MX5-7M5M-R77G",
+        "GHSA-7HMP-GF99-57HX"
+      ],
+      "security_statement": [
+        "This data is provided by the [GitHub Advisory Database](https://redirect.github.com/advisories/GHSA-v4x8-3wr5-3wq8) ([CC-BY 4.0](https://redirect.github.com/github/advisory-database/blob/main/LICENSE.md))."
+      ],
+      "file_api_url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/189/files?per_page=100",
+      "files": [
+        {
+          "path": "benchmark/evidence/advisory/t14/renderer-toolchain-lock.json",
+          "status": "modified",
+          "blob_sha": "b93420641697f992a98ebe5f6e58b93d7256814a",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "path": "uv.lock",
+          "status": "modified",
+          "blob_sha": "f994a1351512f92d8b108def3a664c48e8ea92b3",
+          "additions": 6,
+          "deletions": 6
+        }
+      ]
+    },
+    {
+      "number": 188,
+      "observed_at_utc": "2026-12-16T02:05:29.004Z",
+      "pr_url": "https://github.com/edithatogo/pelican-bench/pull/188",
+      "api_url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/188",
+      "title": "chore(deps): update dependency urllib3 to v2.8.0 [security]",
+      "author": "renovate[bot]",
+      "state": "closed",
+      "created_at": "2026-11-10T07:41:53Z",
+      "updated_at": "2026-12-14T15:39:12Z",
+      "closed_at": "2026-12-14T15:39:11Z",
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "head_sha": "a57d74af43735126906cd72d90652f36254f2516",
+      "head_ref": "renovate/pypi-urllib3-vulnerability",
+      "base_sha": "7479829116a1c22e457ef72fb6de82023d7dec45",
+      "changed_files_declared": 2,
+      "files_returned": 2,
+      "labels": [
+        "dependencies"
+      ],
+      "advisories": [
+        "CVE-2026-97688",
+        "GHSA-GH4C-6FX4-QH6G",
+        "CVE-2026-97689",
+        "GHSA-VXQ7-64XX-V4GW",
+        "CVE-2026-97687",
+        "GHSA-8988-9CW3-XX77"
+      ],
+      "security_statement": [
+        "This data is provided by the [GitHub Advisory Database](https://redirect.github.com/advisories/GHSA-gh4c-6fx4-qh6g) ([CC-BY 4.0](https://redirect.github.com/github/advisory-database/blob/main/LICENSE.md)).",
+        "This data is provided by the [GitHub Advisory Database](https://redirect.github.com/advisories/GHSA-vxq7-64xx-v4gw) ([CC-BY 4.0](https://redirect.github.com/github/advisory-database/blob/main/LICENSE.md))."
+      ],
+      "file_api_url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/188/files?per_page=100",
+      "files": [
+        {
+          "path": "benchmark/evidence/advisory/t14/renderer-toolchain-lock.json",
+          "status": "modified",
+          "blob_sha": "1f6753a5447a317905175982b71e76d93b5705ff",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "path": "uv.lock",
+          "status": "modified",
+          "blob_sha": "29d88a86e3c6367ec3d0829069e26f15a3716d33",
+          "additions": 6,
+          "deletions": 6
+        }
+      ]
+    },
+    {
+      "number": 187,
+      "observed_at_utc": "2026-12-16T02:05:29.037Z",
+      "pr_url": "https://github.com/edithatogo/pelican-bench/pull/187",
+      "api_url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/187",
+      "title": "chore(deps): update dependency multidict to v6.9.1 [security]",
+      "author": "renovate[bot]",
+      "state": "closed",
+      "created_at": "2026-11-10T07:41:46Z",
+      "updated_at": "2026-12-14T15:39:14Z",
+      "closed_at": "2026-12-14T15:39:14Z",
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "head_sha": "7d854361f5cf823315c4367d76aed6c5a7dbe2ae",
+      "head_ref": "renovate/pypi-multidict-vulnerability",
+      "base_sha": "7479829116a1c22e457ef72fb6de82023d7dec45",
+      "changed_files_declared": 2,
+      "files_returned": 2,
+      "labels": [
+        "dependencies"
+      ],
+      "advisories": [
+        "CVE-2026-104874",
+        "GHSA-54P9-H82J-F925"
+      ],
+      "security_statement": [
+        "This data is provided by the [GitHub Advisory Database](https://redirect.github.com/advisories/GHSA-54p9-h82j-f925) ([CC-BY 4.0](https://redirect.github.com/github/advisory-database/blob/main/LICENSE.md))."
+      ],
+      "file_api_url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/187/files?per_page=100",
+      "files": [
+        {
+          "path": "benchmark/evidence/advisory/t14/renderer-toolchain-lock.json",
+          "status": "modified",
+          "blob_sha": "3b665f814426663cafb7aa59dcc431698e9d03c8",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "path": "uv.lock",
+          "status": "modified",
+          "blob_sha": "e1225330af3fd20c49de9028ac239532eca2ad8b",
+          "additions": 94,
+          "deletions": 44
+        }
+      ]
+    },
+    {
+      "number": 182,
+      "observed_at_utc": "2026-12-16T02:05:29.617Z",
+      "pr_url": "https://github.com/edithatogo/pelican-bench/pull/182",
+      "api_url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/182",
+      "title": "chore(deps): update dependency pillow to v13 [security]",
+      "author": "renovate[bot]",
+      "state": "closed",
+      "created_at": "2026-10-24T13:55:04Z",
+      "updated_at": "2026-12-14T15:39:27Z",
+      "closed_at": "2026-12-14T15:39:26Z",
+      "merged": false,
+      "merged_at": null,
+      "merge_commit_sha": "acc35591993ad496f635590a455bf89b3fa003e9",
+      "head_sha": "5c5099afcb015afb3cf8e393e983739db0b00925",
+      "head_ref": "renovate/pypi-pillow-vulnerability",
+      "base_sha": "7479829116a1c22e457ef72fb6de82023d7dec45",
+      "changed_files_declared": 2,
+      "files_returned": 2,
+      "labels": [
+        "dependencies",
+        "major-update"
+      ],
+      "advisories": [
+        "CVE-2026-112403",
+        "GHSA-8G5G-8VMR-9782",
+        "CVE-2026-112404",
+        "GHSA-C6HW-5GRF-FF96",
+        "CVE-2020-35654",
+        "CVE-2026-112395",
+        "GHSA-462X-PGG6-55FP"
+      ],
+      "security_statement": [
+        "This data is provided by the [GitHub Advisory Database](https://redirect.github.com/advisories/GHSA-8g5g-8vmr-9782) ([CC-BY 4.0](https://redirect.github.com/github/advisory-database/blob/main/LICENSE.md)).",
+        "This data is provided by the [GitHub Advisory Database](https://redirect.github.com/advisories/GHSA-c6hw-5grf-ff96) ([CC-BY 4.0](https://redirect.github.com/github/advisory-database/blob/main/LICENSE.md))."
+      ],
+      "file_api_url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/182/files?per_page=100",
+      "files": [
+        {
+          "path": "benchmark/evidence/advisory/t14/renderer-toolchain-lock.json",
+          "status": "modified",
+          "blob_sha": "9e0e1955e63260cf1f7b7de5e764df8b37432709",
+          "additions": 1,
+          "deletions": 1
+        },
+        {
+          "path": "uv.lock",
+          "status": "modified",
+          "blob_sha": "1369ab69769e6a4b7e0e4e138842f6cf2746420b",
+          "additions": 85,
+          "deletions": 69
+        }
+      ]
+    }
+  ],
+  "open_prs": [
+    {
+      "url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls?state=open&sort=updated&direction=desc&per_page=100",
+      "observed_at_utc": "2026-12-16T02:06:44.196Z",
+      "returned_count": 1,
+      "page_size": 100,
+      "items": [
+        {
+          "number": 256,
+          "url": "https://github.com/edithatogo/pelican-bench/pull/256",
+          "title": "Harden bootstrap integrity and reproducible assurance",
+          "user": "edithatogo",
+          "head": "5f6a55da18079e5de4c63611d520b7f09460ddb8",
+          "base": "b30a18dc31a05bee28e71a00d177d3c384683f66"
+        }
+      ]
+    }
+  ],
+  "selected_comments": [
+    {
+      "url": "https://api.github.com/repos/edithatogo/pelican-bench/issues/181/comments?per_page=100",
+      "observed_at_utc": "2026-12-16T02:06:42.871Z",
+      "returned_count": 2,
+      "page_size": 100,
+      "renovate_comments": [
+        {
+          "id": 7471047305,
+          "url": "https://github.com/edithatogo/pelican-bench/pull/181#issuecomment-7471047305",
+          "user": "renovate[bot]",
+          "created_at": "2026-12-07T03:42:57Z",
+          "updated_at": "2026-12-07T03:42:57Z",
+          "body": "### Edited/Blocked Notification\n\nRenovate will not automatically rebase this PR, because it does not recognize the last commit author and assumes somebody else may have edited the PR.\n\nYou can manually request rebase by checking the rebase/retry box above.\n\n ⚠️ **Warning**: custom changes will be lost."
+        }
+      ]
+    },
+    {
+      "url": "https://api.github.com/repos/edithatogo/pelican-bench/issues/186/comments?per_page=100",
+      "observed_at_utc": "2026-12-16T02:06:42.717Z",
+      "returned_count": 0,
+      "page_size": 100,
+      "renovate_comments": []
+    },
+    {
+      "url": "https://api.github.com/repos/edithatogo/pelican-bench/issues/189/comments?per_page=100",
+      "observed_at_utc": "2026-12-16T02:06:42.741Z",
+      "returned_count": 2,
+      "page_size": 100,
+      "renovate_comments": [
+        {
+          "id": 7475636304,
+          "url": "https://github.com/edithatogo/pelican-bench/pull/189#issuecomment-7475636304",
+          "user": "renovate[bot]",
+          "created_at": "2026-12-07T07:59:25Z",
+          "updated_at": "2026-12-07T07:59:25Z",
+          "body": "### Edited/Blocked Notification\n\nRenovate will not automatically rebase this PR, because it does not recognize the last commit author and assumes somebody else may have edited the PR.\n\nYou can manually request rebase by checking the rebase/retry box above.\n\n ⚠️ **Warning**: custom changes will be lost."
+        }
+      ]
+    }
+  ],
+  "ordinary_update_file_evidence": [
+    {
+      "key": "lock_maintenance_files",
+      "url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/199/files?per_page=100",
+      "observed_at_utc": "2026-12-16T02:07:31.289Z",
+      "files": [
+        {
+          "path": "uv.lock",
+          "status": "modified",
+          "blob_sha": "521b374a2373b772b1ec7577b2900fb176eb2951"
+        }
+      ]
+    },
+    {
+      "key": "pin_python_files",
+      "url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls/180/files?per_page=100",
+      "observed_at_utc": "2026-12-16T02:07:31.265Z",
+      "files": [
+        {
+          "path": "pyproject.toml",
+          "status": "modified",
+          "blob_sha": "723d674f6da26cd897619164c316776e1efd5a62"
+        },
+        {
+          "path": "uv.lock",
+          "status": "modified",
+          "blob_sha": "96977287191ca6c190d5c47dfbb5e79ab2c08878"
+        }
+      ]
+    }
+  ],
+  "received_config": {
+    "observed_at_utc": "2026-12-16T02:08:19.957Z",
+    "ref": "b30a18dc31a05bee28e71a00d177d3c384683f66",
+    "data": {
+      "content": "{\n  \"$schema\": \"https://docs.renovatebot.com/renovate-schema.json\",\n  \"extends\": [\n    \"config:best-practices\",\n    \"github>edithatogo/renovate-config\",\n    \"helpers:pinGitHubActionDigests\",\n    \":semanticCommits\",\n    \":enableVulnerabilityAlerts\",\n    \":dependencyDashboard\"\n  ],\n  \"timezone\": \"Australia/Brisbane\",\n  \"labels\": [\n    \"dependencies\"\n  ],\n  \"minimumReleaseAge\": \"7 days\",\n  \"prConcurrentLimit\": 5,\n  \"prHourlyLimit\": 2,\n  \"rangeStrategy\": \"pin\",\n  \"rebaseWhen\": \"behind-base-branch\",\n  \"rollbackPrs\": true,\n  \"lockFileMaintenance\": {\n    \"enabled\": true,\n    \"schedule\": [\n      \"before 6am on monday\"\n    ],\n    \"automerge\": false\n  },\n  \"enabledManagers\": [\n    \"pep621\",\n    \"npm\",\n    \"cargo\",\n    \"github-actions\",\n    \"dockerfile\",\n    \"git-submodules\"\n  ],\n  \"git-submodules\": {\n    \"enabled\": true\n  },\n  \"packageRules\": [\n    {\n      \"description\": \"Benchmark runtime, renderers, workflow permissions and frozen provenance require review\",\n      \"matchPackageNames\": [\n        \"*\"\n      ],\n      \"automerge\": false\n    },\n    {\n      \"description\": \"Keep GitHub Actions immutable\",\n      \"matchManagers\": [\n        \"github-actions\"\n      ],\n      \"pinDigests\": true,\n      \"groupName\": \"GitHub Actions\"\n    },\n    {\n      \"description\": \"Group Python quality tooling\",\n      \"matchManagers\": [\n        \"pep621\"\n      ],\n      \"matchPackageNames\": [\n        \"coverage\",\n        \"hypothesis\",\n        \"basedpyright\",\n        \"mutmut\",\n        \"pytest\",\n        \"pytest-cov\",\n        \"pytest-randomly\",\n        \"pytest-timeout\",\n        \"pytest-xdist\",\n        \"ruff\",\n        \"ty\"\n      ],\n      \"groupName\": \"Python quality tooling\"\n    },\n    {\n      \"description\": \"Require separate review for major updates\",\n      \"matchUpdateTypes\": [\n        \"major\"\n      ],\n      \"groupName\": null,\n      \"labels\": [\n        \"dependencies\",\n        \"major-update\"\n      ]\n    },\n    {\n      \"description\": \"Python support is a reviewed compatibility policy, not a dependency pin\",\n      \"matchManagers\": [\n        \"pep621\"\n      ],\n      \"matchDepTypes\": [\n        \"requires-python\"\n      ],\n      \"enabled\": false\n    },\n    {\n      \"description\": \"Allow native protected automerge only for reviewed quality-tool patches and pins\",\n      \"matchManagers\": [\n        \"pep621\"\n      ],\n      \"matchPackageNames\": [\n        \"coverage\",\n        \"hypothesis\",\n        \"basedpyright\",\n        \"mutmut\",\n        \"pytest\",\n        \"pytest-cov\",\n        \"pytest-randomly\",\n        \"pytest-timeout\",\n        \"pytest-xdist\",\n        \"ruff\",\n        \"ty\"\n      ],\n      \"matchUpdateTypes\": [\n        \"patch\",\n        \"pin\"\n      ],\n      \"automerge\": true,\n      \"automergeType\": \"pr\",\n      \"platformAutomerge\": true,\n      \"groupName\": \"Python quality tooling patches\",\n      \"matchFileNames\": [\n        \"pyproject.toml\"\n      ],\n      \"matchDepTypes\": [\n        \"project.optional-dependencies\"\n      ]\n    },\n    {\n      \"description\": \"Update the shared maintenance source, workflow input and lock together in one reviewed PR\",\n      \"matchManagers\": [\n        \"github-actions\"\n      ],\n      \"matchPackageNames\": [\n        \"edithatogo/repository-standards\"\n      ],\n      \"matchFileNames\": [\n        \".github/workflows/merge-conflict-reconcile.yml\",\n        \".github/workflows/privacy-secrets.yml\",\n        \".github/workflows/repository-maintenance.yml\"\n      ],\n      \"enabled\": false\n    }\n  ],\n  \"enabled\": true,\n  \"dependencyDashboard\": true,\n  \"automerge\": false\n}\n",
+      "encoding": "utf-8",
+      "sha": "ed24729368d4a57c141f60faf40d767e8b6d99ba",
+      "display_url": "https://github.com/edithatogo/pelican-bench/blob/b30a18dc31a05bee28e71a00d177d3c384683f66/renovate.json",
+      "display_title": "renovate.json"
+    }
+  },
+  "parent_supplied_browser_observation": {
+    "time_utc": "2026-12-16T02:02:50Z",
+    "url": "https://github.com/edithatogo/pelican-bench/settings/security_analysis",
+    "dependabot_security_updates": true,
+    "grouped_security_updates": true,
+    "alerts_and_dependency_graph": true,
+    "automatic_submission": true,
+    "malware_alerts": true,
+    "private_reporting_and_secret_push_protection": true,
+    "auto_triage_rules_visible": 1,
+    "auto_triage_rules_inspected": false,
+    "settings_changed": false,
+    "independently_fetched_by_this_agent": false
+  },
+  "classification": {
+    "demonstrated": [
+      "Actual advisory-specific Renovate security PR creation for eight Python packages against root uv.lock.",
+      "CairoSVG security PR181 was merged; seven other security PRs were closed unmerged.",
+      "Current dashboard ordinary discovery of three pep621 projects, npm, Docker, GitHub Actions and Conductor submodule.",
+      "No currently open Renovate/Dependabot PR in the separately observed REST open-PR listing."
+    ],
+    "unknown": [
+      "Current security-update behavior for the two leaf uv.lock files; ordinary pep621 discovery is present.",
+      "Current npm security remediation and container/advisory intake; ordinary dependency discovery alone is not security qualification.",
+      "Coupled updating of tooling/uv-bootstrap-requirements.txt, all admitted wheel hashes, workflow/local installer contract and resolver images. Candidate file is absent from main dashboard and received enabledManagers omits pip_requirements.",
+      "Current installed Renovate runtime/permission details and end-to-end security-log observation; not exposed by the inspected PR/dashboard evidence.",
+      "Ongoing freshness/SLA and absence of future duplicate writers; a point-in-time empty bot-PR queue is insufficient."
+    ],
+    "not_identified_as_failure": [
+      "No external Cargo dependencies in the three inspected manifests, so missing Cargo dashboard section is not a demonstrated unmanaged external dependency.",
+      "No dashboard security heading is not proof of failed security intake.",
+      "No access-denial barrier was observed; no credential or private service inspection attempted."
+    ]
+  },
+  "mutations": {
+    "github": false,
+    "repo": false,
+    "settings": false,
+    "dependencies_executed": false,
+    "credentials_sought": false
+  }
+}

@@ -14,10 +14,11 @@ and [FAIR profile](https://github.com/edithatogo/repository-standards/blob/157e0
 are the policy sources. This page records applicability, implementation and
 remaining evidence separately.
 
-The [receiving observation](repository-reception-2026-12-15.md) records the
-protected integration of PR #249, actual default-branch checks, published
-Scorecard result and independently reconciled FAIR console findings. Earlier
-receipts below retain their original source and observation scope.
+The [current receiving observation](repository-reception-2026-12-16.md) records
+PR #256's qualified source and protected reception. The
+[15 December observation](repository-reception-2026-12-15.md) retains PR #249's
+checks, published Scorecard and reconciled FAIR findings. Earlier receipts keep
+their original source and observation scope.
 
 The 16 December follow-through implements D063: verified bootstrap downloads,
 the remaining adapter image, replayable synthetic fuzz failures and selected
@@ -37,9 +38,10 @@ correction. Historical receipts retain their actual versions.
 
 PR #257 was received at `b30a18dc` during this work. Its Git-derived version
 authority, opt-in CLI logging and T09 computation changes remain intact. The
-combined candidate preserves the received project locks and needs its own
-export, version, container and fuzz-replay qualification. Earlier receipts
-remain attached to their original source. D063 retains this PR's original
+combined source preserves the received project locks. Its
+[current qualification and receiving record](repository-reception-2026-12-16.md)
+covers exports, versions, containers and fuzz replay. Earlier receipts remain
+attached to their original source. D063 retains this PR's original
 bootstrap/fuzz/mutation decision under a unique receiving identifier.
 
 ## Adopted controls
@@ -106,6 +108,14 @@ suite and an isolated token-rotation check passed. The specific alert was
 dismissed as a false positive with its rationale; the query and content-addressing
 implementation remain active. See the [triage receipt](evidence/codeql-alert-1-2026-12-15.json).
 
+The [16 December comparison](evidence/repository-reception-2026-12-16/upstream-freshness.md)
+binds the estate standard at 4ffa433445e516337dde35f7041d6352905baa36.
+Its core contracts and F05 obligations are unchanged; the new skill-update
+standard explicitly records PelicanBench PR #255 as a receiving pilot.
+Conductor-cycle and issue-lifecycle components remain uncommissioned
+consumer options requiring their own runtime and receiving qualification.
+The maintenance and adapted-Conductor pins remain unchanged.
+
 ## Further standards that apply
 
 | Priority and owner | Required follow-through | Acceptance evidence |
@@ -115,7 +125,7 @@ implementation remain active. See the [triage receipt](evidence/codeql-alert-1-2
 | T12/T20: release supply chain | Adopt the central [F05 evidence contract](https://github.com/edithatogo/repository-standards/blob/157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e/docs/release-supply-chain-standard.md): resolved release SBOM, fresh vulnerability database/report, verified provenance, reproducibility comparison and rollback instructions. | Exact published artifact digests, independently verified hosted attestations, database age no more than 120 hours, and two build results or specific documented nondeterminism. Offline assembly remains held and cannot assert a SLSA level. |
 | T12/T20: bootstrap and image integrity | Enforce the reviewed [uv 0.13.15 wheel hashes](../tooling/uv-bootstrap-requirements.txt) in 22 installer commands across 16 workflows, locked local setup and both resolver image stages. Two active frozen study workflows still execute vulnerable uv 0.11.8; see the [remediation and pending hold](bootstrap-security-remediation-2026-12-16.md). | Require actual hash-tamper rejection, Linux/macOS bootstrap execution, fresh advisory checks and restricted-container smoke execution. The frozen-file contract proves identity only. Their operational containment is pending explicit approval, and upgrade requires governed protocol renewal. Distinguish adapter qualification from a renderer, server or published image. |
 | T18/T20: optional runtime maintenance | Retain the qualified MeteorJSON replacement and fail-closed guards; keep generic dependency-resolving installs and the original unguarded reference app outside the supported claim. | Fresh closure audits, import and regression checks, and a reviewed renewal before the guard's 31 May 2027 deadline. Historical vulnerable manifests remain evidence, not supported install inputs. |
-| T20: dependency ownership | Reconcile Renovate's intended sole-updater policy with the observed enabled Dependabot security-update writer. Keep alerts and protection active while verifying replacement behavior. | One commissioned PR writer for each dependency scope, observed vulnerability intake and no duplicate security-update PRs. A missing `dependabot.yml` does not prove hosted security updates are disabled. |
+| T20: dependency ownership | Reconcile Renovate's intended sole-updater policy with the observed enabled Dependabot security-update writer. Keep alerts and protection active while verifying replacement behavior. | Historical root-Python vulnerability intake is now demonstrated by eight advisory-specific Renovate PRs; current leaf/npm and coupled uv bootstrap refresh coverage remains unqualified. The [current receiving note](repository-reception-2026-12-16.md#dependency-writer-evidence) retains the live settings and actual intake evidence. Require one commissioned PR writer for each dependency scope and no duplicate security-update PRs. A missing `dependabot.yml` does not prove hosted security updates are disabled. |
 | T19/T20: FAIR adoption | The explicit central opt-in was received in [PR #500](https://github.com/edithatogo/repository-standards/pull/500), with status `requested`. Inspect actual checker results and reconcile the ARDC answers with the received consumer revision. | Source-bound local evidence, hosted observation, independent review and a separate owner acceptance decision. Registry enrollment alone does not advance assessment status. |
 | T19/T20: preservation | Verify a persistent archive and software-registry entry for an actual version and its permitted deposit contents. | A resolvable identifier, actual deposited bytes, retrieval verification and preserved metadata. Do not add a placeholder DOI or publish restricted evidence. |
 | T20: operational evidence | Measure schedule freshness, queue and dependency latency, repair time and retention over operation. | Recorded observations; the central freshness target is at most eight days. A newly green workflow does not establish sustained reliability. |
@@ -176,7 +186,7 @@ nonsecret digest occurrence is admitted. The current receipt uses explicit
 `sha256:` content identifiers; staged findings and unreviewed history remain
 blocking. The consumer's own receiving privacy check is still required.
 
-The [native health reports](evidence/repository-health-2026-12-15/execution-summary.json)
+The 15 December [native health reports](evidence/repository-health-2026-12-15/execution-summary.json)
 retain 18 passing ALint rules and the advisory RepoHealth result of 89/100 with
 `DEP-05` skipped. [Release-boundary review](evidence/release-boundary-review-2026-12-15.json),
 [Renovate authority review](evidence/renovate-validator-review-2026-12-15.json)

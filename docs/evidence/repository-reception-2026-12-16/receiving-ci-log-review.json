@@ -1,0 +1,41 @@
+{
+  "schema_version": "pelicanbench.receiving-core-ci-log-supplement.v1",
+  "created_utc": "2026-12-16T02:24:01.249812+00:00",
+  "prior_artifact_review_sha256": "sha256:01a3de1dd4d41743b4d506afa3aa206237c87c46c08007d5a402e60f655a345a",
+  "merge_commit": "504e64aa5ed33f6ac7c2e138beef5bf8112ebd5c",
+  "tree": "79acf083d9e3e7014de5fc4460ca218e0e9893d9",
+  "run_id": 49699643317,
+  "job_id": 153093536832,
+  "retained_log": "/workspace/scratch/d339addda7e3/standards-pr257-reconciliation-20261216/receiving/ci-job.log",
+  "retained_log_size": 128432,
+  "retained_log_sha256": "sha256:71ada821cb5f34bf560ab42885bb062ade5dd67677fc16ddbd78d0e31f623082",
+  "matching_log_line_numbers": {
+    "receiving_revision": [
+      135,
+      163,
+      1387
+    ],
+    "test_summary": [
+      483
+    ],
+    "coverage": [
+      469
+    ],
+    "harness_completed": [
+      1040
+    ]
+  },
+  "observed_summary": {
+    "passed": 2706,
+    "skipped": 12,
+    "subtests_passed": 58,
+    "initial_suite_seconds": 146.43,
+    "combined_coverage_percent": 92.46,
+    "harness_ok": true
+  },
+  "limits": [
+    "Read-only inspection of root-retained log; no polling, downloading, new execution, source edits or remote actions.",
+    "The original core artifact review is preserved unchanged; this supplement records the later-arriving full-harness log.",
+    "This passing harness does not establish FAIR measurement acceptance, native mutation completion, or research promotion."
+  ]
+}

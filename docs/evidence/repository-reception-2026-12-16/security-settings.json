@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "observed_at_utc": "2026-12-16T02:03:08Z",
+  "source": "Live signed-in GitHub settings page; read-only browser inspection",
+  "url": "https://github.com/edithatogo/pelican-bench/settings/security_analysis",
+  "settings": {
+    "private_vulnerability_reporting": true,
+    "dependency_graph": true,
+    "automatic_dependency_submission": true,
+    "dependabot_alerts": true,
+    "malware_alerts": true,
+    "dependabot_security_updates": true,
+    "grouped_security_updates": true,
+    "dependabot_version_updates": "No configuration; UI offers Create dependabot.yml",
+    "dependabot_auto_triage_rules": {
+      "enabled_count": 1,
+      "rule_contents_inspected": false
+    },
+    "secret_protection": true,
+    "push_protection": true
+  },
+  "changes_applied": false,
+  "limitation": "This observation establishes current GitHub settings, not Renovate vulnerability ingestion or lockfile coverage. Duplicate update-writer scope remains open until actual replacement evidence supports a single writer."
+}
