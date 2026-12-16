@@ -81,6 +81,14 @@ dispatch outcome, which is distinct from a subsequent logging failure. The CI
 qualification artifact retains its built distributions and citation documents
 alongside the receipt for 90 days.
 
+The initial hosted run of PR #257 passed the ordinary installed-wheel check but
+failed the first offline editable installation because the fresh CI cache lacked
+Hatchling's `editables` build dependency. The second scoped repair performs the
+normal locked runtime sync before the wheel and offline qualification steps.
+Qualification remains offline and missing prerequisites still fail. The original
+failed artifact, independent cold-cache execution and subsequent hosted results
+are retained separately in the CI repair evidence.
+
 No source permissions, scientific thresholds, release-blocker states, work-package
 identities or approved T22–T27 transfers change. Nine original tracks remain
 archived. T09, T20 and the other unfinished original tracks remain active with
