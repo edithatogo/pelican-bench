@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = "==3.14.*"
 resolution-markers = [
     "sys_platform == 'win32'",
@@ -693,8 +693,8 @@ name = "httpcore2"
 version = "2.18.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "h11" },
-    { name = "truststore" },
+    { name = "h11", marker = "sys_platform != 'emscripten'" },
+    { name = "truststore", marker = "sys_platform != 'emscripten'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/5b/0a/1876043c01e3b70e99f7191e7ee27d7814ce78c53bbd45192fe49b4b1f1d/httpcore2-2.18.1.tar.gz", hash = "sha256:102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e", size = 72736, upload-time = "2026-12-07T12:51:55.224Z" }
 wheels = [
@@ -1167,7 +1167,6 @@ wheels = [
 
 [[package]]
 name = "pelicanbench"
-version = "0.4.0a1"
 source = { editable = "../../" }
 dependencies = [
     { name = "cairosvg" },
@@ -1201,7 +1200,7 @@ requires-dist = [
     { name = "ty", marker = "extra == 'dev'", specifier = ">=0.0.74" },
     { name = "typer", specifier = ">=0.27" },
 ]
-provides-extras = ["analysis", "hub", "explorer", "image", "dev", "mutation"]
+provides-extras = ["analysis", "dev", "explorer", "hub", "image", "mutation"]
 
 [[package]]
 name = "pelicanbench-openenv-surface"

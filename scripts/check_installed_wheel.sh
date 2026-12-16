@@ -23,13 +23,35 @@ uv pip install --python "$PB_WHEEL_TMP/env/bin/python" --no-deps "$PB_WHEEL_PATH
   cd "$PB_WHEEL_TMP"
   unset PYTHONPATH
   export PYTHONNOUSERSITE=1
-  "$PB_WHEEL_TMP/env/bin/python" -I - <<'PY'
+  "$PB_WHEEL_TMP/env/bin/python" -I - "$PB_WHEEL_PATH" <<'PY'
+import email.parser
+import email.policy
+import importlib.metadata
+import json
+import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 import pelicanbench
 
 assert Path(pelicanbench.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
+with zipfile.ZipFile(sys.argv[1]) as wheel:
+    members = [name for name in wheel.namelist() if name.endswith('.dist-info/METADATA')]
+    assert len(members) == 1
+    metadata = email.parser.BytesParser(policy=email.policy.default).parsebytes(wheel.read(members[0]))
+assert metadata.get_all('Name') == ['pelicanbench']
+versions = metadata.get_all('Version')
+assert versions is not None and len(versions) == 1
+version = versions[0]
+assert pelicanbench.__version__ == importlib.metadata.version('pelicanbench') == version
+cli = subprocess.run(
+    [str(Path(sys.executable).with_name('pelicanbench')), '--version'],
+    capture_output=True, text=True, check=True, timeout=15,
+)
+assert cli.stdout.strip().rsplit(' ', 1)[-1] == version
+assert not cli.stderr
+print(json.dumps({'status': 'INSTALLED_WHEEL_VERSION_OK', 'version': version, 'wheel': Path(sys.argv[1]).name}))
 PY
   "$PB_WHEEL_TMP/env/bin/pelicanbench" --help >/dev/null
   "$PB_WHEEL_TMP/env/bin/pelicanbench" run-fixture --output run >/dev/null

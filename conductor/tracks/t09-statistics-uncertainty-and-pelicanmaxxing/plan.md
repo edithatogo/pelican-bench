@@ -82,3 +82,16 @@ independent engineering review are bound in
 retention inventory. The 80 core tests pass without adding SciPy to the project
 lock; the actual external comparison uses its separately pinned optional runtime.
 The complete integrated harness remains a separate receiving gate.
+
+## Computation reuse — 16 December 2026
+
+The [reviewed weighted-design reuse](../../../docs/t09-weighted-design-reuse-2026-12-16.md)
+removes one redundant precision application per REML objective evaluation. The
+public GLS tuple API, numerical residual bounds, optimizer starts, seeds and
+bootstrap quantiles remain unchanged. Eleven actual before/after case pairs,
+including 152 refits per implementation, retain byte-identical complete fit
+reports and optimizer records. All 61 frozen protocol inputs remain unchanged.
+
+This bounded engineering improvement does not repair the retained coverage
+failure, establish portable performance limits or complete statistical power,
+prospective outcome/allocation or independent reproduction requirements.

@@ -21,8 +21,8 @@ from .crossed_scalable import (
     GroupedDesign,
     GroupedPrecision,
     Matrix,
+    _grouped_gls_result,
     _sum,
-    grouped_gls,
     prepare_design,
 )
 from .io import content_hash
@@ -102,9 +102,9 @@ class ProfileREML:
         if np.any(ratios > MAX_VARIANCE_RATIO * (1 + 1e-12)):
             raise ValueError("REML variance-ratio search bound exceeded")
         precision = GroupedPrecision(self.design.groups, np.asarray([1.0, *ratios]))
-        beta, conditional, action_residual = grouped_gls(
-            self.design.matrix, self.outcome, precision
-        )
+        fitted = _grouped_gls_result(self.design.matrix, self.outcome, precision)
+        beta = fitted.beta
+        conditional = fitted.covariance
         residual = self.outcome - self.design.matrix @ beta
         weighted_residual = precision.apply(residual)
         quadratic = float(residual @ weighted_residual)
@@ -123,7 +123,7 @@ class ProfileREML:
             )
             / self.degrees_of_freedom
         )
-        weighted_design = precision.apply(self.design.matrix)
+        weighted_design = fitted.weighted_design
         gradient = []
         for ratio, group in zip(ratios, self.design.groups.values(), strict=True):
             grouped_x = _sum(group, weighted_design)
@@ -144,7 +144,7 @@ class ProfileREML:
             "beta": beta,
             "covariance": sigma2 * conditional,
             "variances": sigma2 * np.asarray([1.0, *ratios]),
-            "precision_residual": action_residual,
+            "precision_residual": fitted.precision_residual,
         }
         if not math.isfinite(objective) or not np.isfinite(state["gradient"]).all():
             raise ValueError("REML objective or derivative is not finite")

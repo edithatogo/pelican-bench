@@ -1293,3 +1293,54 @@ that a reviewer acted or evidence that a global skill cache was refreshed.
 **Evidence:** `tests/test_conductor_install.py`,
 `.conductor/vendor/UPSTREAM.lock.json`, `.conductor/vendor/REVIEW.json` and the
 T20 dependency reconciliation work package.
+
+## D060 — Derive new Python distribution versions from Git
+
+**Date:** 16 December 2026. **Authority:** the owner's continued T00–T20
+implementation and review request.
+
+Use Hatch-VCS to produce Python distribution metadata from repository tags.
+Runtime version access reads installed metadata lazily so the separate statistical
+reference environment can still import source modules without installing the
+Python 3.14 application. An uninstalled source tree has no asserted package
+version. Preserve protocol, scorer and dataset version namespaces independently.
+
+Keep project citation templates free of a mutable version. Generate release CFF
+and CodeMeta from the normalized tag, verify actual wheel and sdist metadata, and
+exercise the installed CLI outside the checkout. The privileged publication job
+keeps its dependency-free source and complete artifact checks. No historical tag
+or release asset is rewritten by this migration.
+
+Ordinary build workflows fetch complete history. Two workflows are retained
+verbatim in the r10 protocol lock; supported SCM shallow-clone deepening supplies
+their build metadata instead. This is explicit build-time Git network access,
+bounded by the pinned SCM implementation, and fetch failure is fatal. Release
+preflight still requires complete clean history before dependency installation.
+Locked installs must not rewrite the lock when commits or tags change.
+
+**Evidence:** [version contract and qualification](python-versioning.md),
+`scripts/qualify_python_version.py`, `scripts/check_release_inputs.py`, the actual
+installed-wheel check and the final local and hosted receiving records.
+
+## D061 — Keep operational logging outside the frozen benchmark CLI
+
+**Date:** 16 December 2026. **Authority:** the owner's continued implementation
+and review request, under the existing T20 structured-logging obligation.
+
+The installed console entry point uses a separate application that reuses the
+frozen command callbacks. Preserve the original CLI bytes and module invocation.
+Logging is opt-in and keeps workload stdout intact. Emit an allow-listed lifecycle
+schema containing UTC time, severity, event, component, random run identifier,
+registered command, duration and bounded exit status. Do not record command
+arguments, prompts, response payloads, paths, credentials or exception text.
+
+Use the standard logging facade without modifying root handlers. Private POSIX
+storage validates owned regular files and lifecycle pairs, excludes links and
+unmanaged entries, and applies explicit count/age retention. Summary and retention
+commands consume the actual stored format. Retention previews are read-only;
+deletion requires their explicit apply option. Interrupted storage is not claimed
+as a durable audit journal, and local fixtures do not establish sustained
+maintenance or operational retention acceptance.
+
+**Evidence:** [CLI event logging](cli-event-logging.md), application-boundary,
+privacy, retention and process-exit tests, and the final review/receiving records.

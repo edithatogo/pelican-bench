@@ -18,7 +18,6 @@
   "repository-code": "https://github.com/edithatogo/pelican-bench",
   "title": "PelicanBench",
   "type": "software",
-  "version": "0.4.0-alpha.1",
   "abstract": "PelicanBench is research software for reproducible evaluation of compositional visual generation, SVG integrity, and tool-using drawing systems. The research alpha separates verified engineering fixtures from prospective model comparisons and human calibration.",
   "url": "https://github.com/edithatogo/pelican-bench"
 }

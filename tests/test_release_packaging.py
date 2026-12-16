@@ -21,14 +21,16 @@ def _digest(path: Path) -> str:
 
 
 def _clean_clone_evidence(root: Path, receipt: Path) -> dict[str, object]:
-    (root / "pyproject.toml").write_text("fixture project\n", encoding="utf-8")
+    (root / "pyproject.toml").write_text(
+        '[project]\nname = "pelicanbench"\nversion = "0.3.0a1"\n', encoding="utf-8"
+    )
     (root / "uv.lock").write_text("fixture lock\n", encoding="utf-8")
     log = receipt.with_name(receipt.name + ".log")
     log.write_text("fixture checks\nHARNESS_OK\n", encoding="utf-8")
     environment = {
         "python": "3.14",
         "platform": "test fixture",
-        "packages": [{"name": "pelicanbench", "version": "0.4.0a1"}],
+        "packages": [{"name": "pelicanbench", "version": "0.3.0a1"}],
     }
     value = {
         "schema_version": "1.1.0",
@@ -263,6 +265,48 @@ def test_deterministic_archive_helpers(tmp_path: Path, monkeypatch):
     assert _digest(tar_a) == _digest(tar_b)
 
 
+@pytest.mark.parametrize(
+    ("version", "tag"),
+    [
+        ("0.3.0-alpha.1", "v0.4.0-alpha.1"),
+        ("0.4.0a1", "v0.3.0a1"),
+        ("0.3.0a1", "0.3.0a1"),
+        ("0.3.0a1.dev1", "v0.3.0a1"),
+    ],
+)
+def test_release_version_mismatch_preserves_existing_package(
+    tmp_path: Path, monkeypatch, version: str, tag: str
+):
+    from types import SimpleNamespace
+
+    from pelicanbench import release_packaging as rp
+
+    root = tmp_path / "repo"
+    root.mkdir()
+    receipt = root / "receipt.json"
+    _clean_clone_evidence(root, receipt)
+    output = tmp_path / "release"
+    output.mkdir()
+    sentinel = output / "prior.txt"
+    sentinel.write_text("retained")
+
+    def current_revision(_root: Path, *args: str) -> str:
+        if "status" in args:
+            return ""
+        return "b" * 40 if "HEAD^{tree}" in args else "a" * 40
+
+    monkeypatch.setattr(rp, "_run", current_revision)
+    monkeypatch.setattr(rp, "_tracked_paths", lambda _root: [])
+    monkeypatch.setattr(
+        rp, "evaluate_release_readiness", lambda *_args, **_kw: SimpleNamespace(ready=True)
+    )
+    with pytest.raises(ValueError, match="release"):
+        rp.build_release_package(
+            root, output, version=version, tag=tag, clean_clone_receipt=receipt, overwrite=True
+        )
+    assert sentinel.read_text() == "retained"
+
+
 def test_release_package_receipt_schema_shape(root: Path):
     artifact = PackagedArtifact(path="a.zip", sha256="a" * 64, size_bytes=1, role="source")
     receipt = ReleasePackageReceipt(
@@ -423,6 +467,8 @@ def test_build_release_package_happy_path(tmp_path: Path, monkeypatch):
     (artifacts / "renderer-bridge.json").write_text('{"passed":true}\n', encoding="utf-8")
     clean_receipt = artifacts / "clean-clone-receipt.json"
     clean_value = _clean_clone_evidence(root, clean_receipt)
+    (root / "CITATION.cff").write_text('{"title": "fixture"}\n', encoding="utf-8")
+    (root / "codemeta.json").write_text('{"name": "fixture"}\n', encoding="utf-8")
     replay = artifacts / "original-receipt.json.replay"
     replay.mkdir()
     replay_file = replay / "fixture.svg"
@@ -501,7 +547,14 @@ def test_build_release_package_happy_path(tmp_path: Path, monkeypatch):
 
     publication_hash = "sha256:" + "d" * 64
 
-    def build_publication(_root: Path, destination: Path, *, include_artifacts: tuple[Path, ...]):
+    def build_publication(
+        _root: Path,
+        destination: Path,
+        *,
+        include_artifacts: tuple[Path, ...],
+        software_version: str,
+    ):
+        assert software_version == "0.3.0a1"
         destination.mkdir(parents=True)
         (destination / "README.md").write_text("publication\n", encoding="utf-8")
         (destination / "inputs.json").write_text(

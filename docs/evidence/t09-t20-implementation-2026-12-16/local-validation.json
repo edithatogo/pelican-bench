@@ -1,0 +1,164 @@
+{
+  "acceptance_limits": [
+    "Local observations do not establish protected receiving-main status.",
+    "No actual release tag, release publication, new archive transfer or scientific promotion is established.",
+    "T09 coverage qualification and combined T20 sustained-operational criteria remain open."
+  ],
+  "bandit": {
+    "baseline_sha256": "sha256:c953fdcf0da08673f2028ea0bff716a25d91f1b6ec9525891e0606bd8674e3cc",
+    "new_findings_against_existing_baseline": 0,
+    "report_sha256": "sha256:5d32d0c255ae7135bff37161611fa3c15dfe76cfed00df14f5a93d1926def3e3",
+    "version": "1.9.4"
+  },
+  "coverage": {
+    "combined_line_branch_percent": 92.43,
+    "unchanged_required_percent": 90,
+    "xml": {
+      "branch-rate": "0.8615",
+      "branches-covered": "4223",
+      "branches-valid": "4902",
+      "complexity": "0",
+      "line-rate": "0.9451",
+      "lines-covered": "13991",
+      "lines-valid": "14804",
+      "timestamp": "1797380473981",
+      "version": "7.15.4"
+    }
+  },
+  "explicit_local_unavailable_lanes": [
+    "Vale lane skipped: executable unavailable; repository-native prose audit passed.",
+    "Rust lane skipped: cargo unavailable.",
+    "Mojo lane skipped: compiler unavailable.",
+    "Nightly Rust lane skipped: nightly toolchain unavailable.",
+    "Free-threaded lane skipped: install with `uv python install 3.14+freethreaded`.",
+    "Entire runtime check skipped: CLI unavailable; project settings are validated."
+  ],
+  "final_serial_harness": {
+    "command": "bash scripts/harness.sh",
+    "duration_seconds": 395.829,
+    "exit_code": 0,
+    "finished_at": "2026-12-16T00:25:03.171568+00:00",
+    "head": "e91ad36bdd826c39e24335df245077fc0a9dbded",
+    "input_manifest": {
+      "path": "harness-final-inputs.json",
+      "sha256": "sha256:b1eb66b5b5b546f816e8d74c467280a1f4404432367195251388e659eb798a43"
+    },
+    "limits": [
+      "Local execution is separate from exact-head hosted checks and receiving-main verification.",
+      "Optional unavailable tool lanes retain their explicit skipped status in the log."
+    ],
+    "log": {
+      "bytes": 46053,
+      "path": "harness-final.log",
+      "sha256": "sha256:5f43485541f903dcd2cef09f170b1d2e02007ea8ae4fdc9d59cd13570737d4da"
+    },
+    "optional_local_scipy": "1.17.0",
+    "passed": true,
+    "primary_test_summary": "2647 passed, 9 skipped, 58 subtests passed in 166.77s (0:02:46)",
+    "python": "3.14.4 (main, Apr 14 2026, 14:26:14) [Clang 22.1.3 ]",
+    "schema_version": "pelicanbench.serial-harness/1",
+    "source_file_count": 1839,
+    "source_files_changed_during_run": [],
+    "staged_tree": "9a257ecd2ee9b25ee361845faccc99460642235c",
+    "started_at": "2026-12-16T00:18:26.306633+00:00",
+    "watchdog_seconds": null
+  },
+  "implementation_base": "8b26bf77dafff0a82c8a5542e305f331d7f83811",
+  "independent_reviews": {
+    "acceptance-review.json": {
+      "sha256": "sha256:fccdf8ba075137ecd22cb5da02192b7f0c25101c81511e1ffedb33ce36d54318"
+    },
+    "independent-logging-review.json": {
+      "sha256": "sha256:8141781a14a39039212fdfd24eab0293e4b018e5154dd1df53331da2207f5543"
+    },
+    "independent-version-integration-review.json": {
+      "sha256": "sha256:94cd065aefb8309dca0c62d028ddb60be0eea826c489b4fa0e9ebfd2f5a84136"
+    }
+  },
+  "initial_harness_observation": {
+    "completed": true,
+    "exit_code": 0,
+    "limitation": "Started before the first review repair batch and both upstream integrations. The final serial run is the complete combined-source observation.",
+    "log_sha256": "sha256:5f48ac6c11655f5a14adc950b6a96853f8e6ce5c976c9fea0aa71f6123c17caa",
+    "primary_test_summary": "2615 passed, 9 skipped, 58 subtests passed in 614.00s (0:10:13)",
+    "qualifies_final_candidate": false
+  },
+  "passed": true,
+  "privacy_and_secrets": "Separate staged-candidate scans immediately before remote publication; raw results and exact Git tree binding are retained in the evidence bundle and checked again by protected GitHub CI.",
+  "received_main": "e91ad36bdd826c39e24335df245077fc0a9dbded",
+  "retention": "pelican-bench-t09-t20-implementation-20261216.zip",
+  "schema_version": "pelicanbench.t09-t20-local-validation/1",
+  "taxonomy": {
+    "categories": [
+      {
+        "category": "unit",
+        "duration_seconds": 83.962,
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "integration",
+        "duration_seconds": 27.113,
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "e2e",
+        "duration_seconds": 14.136,
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "property",
+        "duration_seconds": 2.434,
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "mutation",
+        "duration_seconds": 1.787,
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "edge",
+        "duration_seconds": 2.147,
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "dst",
+        "duration_seconds": 0.972,
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "contract",
+        "duration_seconds": 2.126,
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "metamorphic",
+        "duration_seconds": 2.292,
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "agent",
+        "duration_seconds": 1.286,
+        "passed": true,
+        "returncode": 0
+      },
+      {
+        "category": "autonomous",
+        "duration_seconds": 1.242,
+        "passed": true,
+        "returncode": 0
+      }
+    ],
+    "categories_passed": 11,
+    "categories_total": 11,
+    "passed": true
+  }
+}

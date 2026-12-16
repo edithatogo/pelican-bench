@@ -1,0 +1,37 @@
+{
+  "base_commit": "7c0d81a1577d2fb9f3a91711fb344dbe1ac9cc10",
+  "executed_at": "2026-12-16T00:08:59.273622+00:00",
+  "execution_role": "version implementation owner; serial rerun coordinated with independent reviewer after host timing stalls",
+  "prior_failures": "Outer15-second subprocess timeouts during concurrent validation; expected responses were emitted in affected cases. This serial union passed without code or timeout changes.",
+  "result": {
+    "errors": 0,
+    "failures": 0,
+    "junit": "/workspace/scratch/0312b688c643/pelican-artifacts-20261216/integrated/independent-release-serial-retest.xml",
+    "junit_sha256": "sha256:ef351df7b72df515ba3103868bc72d9612877801aa642b0b89ee3f97da25de2f",
+    "log": "/workspace/scratch/0312b688c643/pelican-artifacts-20261216/integrated/independent-release-serial-retest.log",
+    "log_sha256": "sha256:dd89c4098b786a7c3b034e3f90e977fe4c297ea9f7c31549af705d4c33393892",
+    "skipped": 0,
+    "status": "passed",
+    "test_cases": [
+      "test_publication_retry_verifies_the_producing_build_attempt[None]",
+      "test_publication_retry_verifies_the_producing_build_attempt[]",
+      "test_publication_retry_verifies_the_producing_build_attempt[0]",
+      "test_publication_retry_verifies_the_producing_build_attempt[01]",
+      "test_publication_retry_verifies_the_producing_build_attempt[1\\n2]",
+      "test_privileged_helpers_start_without_site_packages[publish_github_release.py]",
+      "test_publication_retry_verifies_the_producing_build_attempt[2]",
+      "test_publication_retry_verifies_the_producing_build_attempt[-1]",
+      "test_privileged_helpers_start_without_site_packages[check_release_inputs.py]",
+      "test_publication_retry_verifies_the_producing_build_attempt[1.0]"
+    ],
+    "tests": 10
+  },
+  "schema_version": "pelicanbench.version-release-serial-retest.v1",
+  "source_files": {
+    ".github/workflows/release.yml": "sha256:6160f3090b0edcc8558114760a30bbff92daf051cf6a1f15de04caf17e065e5d",
+    "scripts/check_release_inputs.py": "sha256:ebdafca70a034a3adefa063a85c2648a53f9e0906974225947b25f9435d44e58",
+    "scripts/publish_github_release.py": "sha256:cec16868ccc8cc7017fcdbf2a2622c6a745e8a39e17bd952f83df220f04e67b6",
+    "tests/contract/test_release_input_handoff.py": "sha256:d2fed0db68a48ba7ca303e804ee7c9bf1cab1840751f16d66ff3f1c964623038"
+  },
+  "timeouts_unchanged": true
+}

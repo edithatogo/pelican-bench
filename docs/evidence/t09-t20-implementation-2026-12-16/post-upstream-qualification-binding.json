@@ -1,0 +1,25 @@
+{
+  "overlap_reconciliation": "upstream255-reconciliation/receipt.json",
+  "passed": true,
+  "qualification_receipt_sha256": "sha256:33a00821c0cd6b2662a161cea6aa5b30cc247d67c6775c133799dd4dee835acd",
+  "qualified_source_count": 110,
+  "qualified_source_mismatches": [],
+  "received_main": "e91ad36bdd826c39e24335df245077fc0a9dbded",
+  "submodule": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+  "unchanged_upstream_files": [
+    ".agents/skills/conductor-implement/SKILL.md",
+    ".agents/skills/conductor-new-track/SKILL.md",
+    ".agents/skills/conductor-revert/SKILL.md",
+    ".agents/skills/conductor-review/SKILL.md",
+    ".agents/skills/conductor-setup/SKILL.md",
+    ".agents/skills/conductor-status/SKILL.md",
+    ".conductor/vendor/REVIEW.json",
+    ".conductor/vendor/UPSTREAM.lock.json",
+    ".conductor/vendor/UPSTREAM.md",
+    "conductor/tracks/t20-maturity-drift-releases-and-maintenance/spec.md",
+    "docs/repository-maintenance.md",
+    "scripts/refresh_conductor.sh",
+    "scripts/sync_conductor_install.py",
+    "tests/test_conductor_install.py"
+  ]
+}

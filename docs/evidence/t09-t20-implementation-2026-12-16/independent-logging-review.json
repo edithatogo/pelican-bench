@@ -1,0 +1,83 @@
+{
+  "base_commit": "7c0d81a1577d2fb9f3a91711fb344dbe1ac9cc10",
+  "checks": {
+    "allowlisted_payloads_and_private_streams": "reviewed; no material finding",
+    "existing_focused_suite_before_repair": {
+      "duration_seconds": 16.3,
+      "passed": 68
+    },
+    "filesystem_bounds_and_retention": "reviewed; owner-only files, full inventory validation before deletion, cooperative lock and documented crash limits",
+    "independent_final_targeted_retest": {
+      "errors": 0,
+      "failures": 0,
+      "junit": "/workspace/scratch/0312b688c643/pelican-artifacts-20261216/integrated/independent-logging-repair-retest.xml",
+      "junit_sha256": "sha256:45db19c4359fcf3323a958821e4a3a9c68e4dbfc604faf9f4cc0d8a363e571ca",
+      "log": "/workspace/scratch/0312b688c643/pelican-artifacts-20261216/integrated/independent-logging-repair-retest.log",
+      "log_sha256": "sha256:b51028e833e9b09c04c326ed6567ced36e94d6be659c5297742c31bff40fdd4e",
+      "skipped": 0,
+      "status": "passed",
+      "test_cases": [
+        "test_errors_keep_exit_codes_without_exception_text[keyboard-130-cli.aborted-interrupted]",
+        "test_errors_keep_exit_codes_without_exception_text[abort-1-cli.aborted-interrupted]",
+        "test_explicit_success_exit_fails_process_when_requested_log_cannot_persist[typer-zero]",
+        "test_errors_keep_exit_codes_without_exception_text[unexpected-1-cli.failed-unhandled_error]",
+        "test_explicit_success_exit_fails_process_when_requested_log_cannot_persist[system-none]",
+        "test_explicit_success_exit_fails_process_when_requested_log_cannot_persist[system-zero]",
+        "test_errors_keep_exit_codes_without_exception_text[exit-seven-7-cli.failed-command_exit]",
+        "test_logging_and_diagnostic_failure_preserve_command_failure",
+        "test_errors_keep_exit_codes_without_exception_text[eof-1-cli.aborted-interrupted]",
+        "test_errors_keep_exit_codes_without_exception_text[system-zero-0-cli.completed-None]",
+        "test_errors_keep_exit_codes_without_exception_text[system-none-0-cli.completed-None]",
+        "test_errors_keep_exit_codes_without_exception_text[system-text-1-cli.failed-command_exit]",
+        "test_errors_keep_exit_codes_without_exception_text[usage-2-cli.failed-usage_error]",
+        "test_wrapper_preserves_frozen_registry_and_command_output",
+        "test_errors_keep_exit_codes_without_exception_text[exit-zero-0-cli.completed-None]"
+      ],
+      "tests": 15
+    },
+    "registry_and_stdout_compatibility": "verified by existing focused suite and source inspection",
+    "root_logger_isolation": "reviewed and covered by focused tests"
+  },
+  "evidence_level": "E2",
+  "findings": [
+    {
+      "clarification": "Event exit_code is the underlying dispatch status; logging failure may subsequently change the overall invocation status.",
+      "file": "src/pelicanbench/event_logging.py",
+      "function": "EventLoggingGroup.invoke",
+      "id": "LOG-001",
+      "independent_pre_repair_reproduction": {
+        "existing_exit_seven_status": 7,
+        "injection": "os.fsync raises OSError during terminal persistence",
+        "normal_return_status": 1,
+        "persisted_logs": 0,
+        "system_exit_none_status": 0,
+        "system_exit_zero_status": 0,
+        "typer_exit_zero_status": 0
+      },
+      "required_behavior": "All successful dispatch forms must produce overall status 1 when explicitly requested logging cannot persist; existing nonzero/interrupt statuses remain preserved.",
+      "severity": "medium",
+      "status": "closed_after_independent_actual_process_retest",
+      "summary": "Successful explicit Exit/SystemExit swallowed a terminal persistence failure and retained status zero."
+    }
+  ],
+  "frozen_cli": {
+    "expected_sha256": "sha256:d0444e7c8525e370573bad0f67b15160801925a4c8eaa5b0cab3af784ca77030",
+    "observed_sha256": "sha256:d0444e7c8525e370573bad0f67b15160801925a4c8eaa5b0cab3af784ca77030",
+    "unchanged": true
+  },
+  "recommendation": "No remaining blocking findings in the reviewed operational logging slice; empirical, release and sustained-operation gates remain separate.",
+  "remaining_verification": [],
+  "reviewed_at": "2026-12-16T00:08:59.271337+00:00",
+  "reviewer": "version_authority",
+  "schema_version": "pelicanbench.independent-logging-review.v1",
+  "scientific_or_operational_maturity_promotion": false,
+  "scope": "T20 operational application/event logging slice; independent of its implementation agent",
+  "source_files_at_receipt": {
+    "docs/cli-event-logging.md": "sha256:4dde811c7b1f2ef8f6c367b4ecbb988d06c6f046dc78de4ffaa8f18c9741848a",
+    "src/pelicanbench/application.py": "sha256:fb8ce0d4ef7dc2966eb1b3a6858c51b871646a8a4cf24b65c6114cd730e6e513",
+    "src/pelicanbench/cli.py": "sha256:d0444e7c8525e370573bad0f67b15160801925a4c8eaa5b0cab3af784ca77030",
+    "src/pelicanbench/event_logging.py": "sha256:05aa326e1d67ca35f5304db4d94dcc79e5e1544021c38ca2a0990e6b68068b22",
+    "tests/test_cli_event_logging.py": "sha256:2e7dcd0a353ba069c6c178392b9e21e070956c73d4c43fcbdfe4910fc0bfb4d6"
+  },
+  "status": "passed_after_one_scoped_repair"
+}

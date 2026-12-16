@@ -26,7 +26,10 @@
     "benchmark/qualification/t09-crossed-reml-plan.json",
     "docs/t09-crossed-scalable-candidate.md",
     "benchmark/evidence/advisory/t09/crossed-reml-reviewed-summary.json",
-    "benchmark/evidence/advisory/t09/crossed-reml-independent-review-final.json"
+    "benchmark/evidence/advisory/t09/crossed-reml-independent-review-final.json",
+    "docs/t09-weighted-design-reuse-2026-12-16.md",
+    "docs/evidence/t09-weighted-design-reuse-2026-12-16.json",
+    "tests/unit/test_crossed_precision_reuse.py"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -51,5 +54,5 @@
   "title": "Statistics, uncertainty and Pelicanmaxxing",
   "track_id": "T09",
   "type": "programme",
-  "updated_at": "2026-12-15T07:06:48.411920+00:00"
+  "updated_at": "2026-12-15T23:50:00.144458+00:00"
 }

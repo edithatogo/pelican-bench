@@ -1,0 +1,307 @@
+{
+  "acceptance_baseline": "8b26bf77dafff0a82c8a5542e305f331d7f83811",
+  "checks": [
+    {
+      "evidence_level": "E2",
+      "name": "T09_maturity_unchanged",
+      "passed": true,
+      "phase_status": {
+        "P0": "complete",
+        "P1": "complete",
+        "P2": "partial",
+        "P3": "planned"
+      },
+      "score_compatibility": "none-until-normative-release"
+    },
+    {
+      "evidence_level": "E2",
+      "name": "T20_maturity_unchanged",
+      "passed": true,
+      "phase_status": {
+        "P0": "complete",
+        "P1": "complete",
+        "P2": "partial",
+        "P3": "planned"
+      },
+      "score_compatibility": "none-until-normative-release"
+    },
+    {
+      "authoritative_work_packages_byte_unchanged": true,
+      "name": "seven_unfinished_package_identities_preserved",
+      "packages": [
+        {
+          "full_record_unchanged": true,
+          "id": "T07-P2-W03",
+          "issue_number": 50,
+          "phase": "P2",
+          "status": "planned",
+          "successor_absent": true,
+          "track_id": "T07"
+        },
+        {
+          "full_record_unchanged": true,
+          "id": "T07-P2-W04",
+          "issue_number": 170,
+          "phase": "P2",
+          "status": "partial",
+          "successor_absent": true,
+          "track_id": "T07"
+        },
+        {
+          "full_record_unchanged": true,
+          "id": "T07-P3-W01",
+          "issue_number": 171,
+          "phase": "P3",
+          "status": "planned",
+          "successor_absent": true,
+          "track_id": "T07"
+        },
+        {
+          "full_record_unchanged": true,
+          "id": "T10-P2-W04",
+          "issue_number": 69,
+          "phase": "P2",
+          "status": "partial",
+          "successor_absent": true,
+          "track_id": "T10"
+        },
+        {
+          "full_record_unchanged": true,
+          "id": "T17-P2-W03",
+          "issue_number": 114,
+          "phase": "P2",
+          "status": "partial",
+          "successor_absent": true,
+          "track_id": "T17"
+        },
+        {
+          "full_record_unchanged": true,
+          "id": "T20-P2-W02",
+          "issue_number": 131,
+          "phase": "P2",
+          "status": "partial",
+          "successor_absent": true,
+          "track_id": "T20"
+        },
+        {
+          "full_record_unchanged": true,
+          "id": "T20-P3-W01",
+          "issue_number": 133,
+          "phase": "P3",
+          "status": "blocked",
+          "successor_absent": true,
+          "track_id": "T20"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "count": 5,
+      "file_sha256": "sha256:bf29747f0bf688b064eadbe50f906a7d254de9ce35fdf637b87b459903f35598",
+      "manifest_records_unchanged": true,
+      "name": "five_release_blockers_unchanged",
+      "passed": true,
+      "states": [
+        {
+          "id": "RB-01",
+          "status": "partial"
+        },
+        {
+          "id": "RB-02",
+          "status": "partial"
+        },
+        {
+          "id": "RB-03",
+          "status": "partial"
+        },
+        {
+          "id": "RB-04",
+          "status": "partial"
+        },
+        {
+          "id": "RB-05",
+          "status": "complete"
+        }
+      ]
+    },
+    {
+      "comparison_digest": "sha256:91f0c23ca98025700093f51726bb25b80b17bb9f570d71ac646d3f38ba0423c4",
+      "count": 61,
+      "lock_byte_unchanged": true,
+      "mismatches": [],
+      "name": "sixty_one_frozen_files_unchanged",
+      "passed": true
+    },
+    {
+      "anchor_commit": "79e258124f34c3d98b6677dc2c9a9f736e2e3d80",
+      "comparison_digest": "sha256:a5d5dc12b19a110ac48c7f50164a40c85257c9521b9d1b62e35c2244aa26a681",
+      "count": 44,
+      "mismatches": [],
+      "name": "approved_T22_T27_protection_unchanged",
+      "passed": true,
+      "registry_sha256": "sha256:3083f7887b12fec963f5e91faa2a2eca41afc7a0612f695b4159c31d5aa89914"
+    },
+    {
+      "complete_after": 7,
+      "complete_before": 6,
+      "name": "only_version_authority_appendix_obligation_closed",
+      "original_obligations": 12,
+      "passed": true,
+      "remaining_open": 5,
+      "transitions": [
+        {
+          "after": "x",
+          "before": " ",
+          "text": "Migrate to one tag-derived Python version authority with a compatibility decision, generated metadata and actual installed-package checks."
+        }
+      ]
+    },
+    {
+      "name": "logging_sustained_observation_stays_open",
+      "obligation": {
+        "state": " ",
+        "text": "Qualify structured CLI event logging and sustained maintenance/retention observations against the applicable central contracts."
+      },
+      "passed": true
+    },
+    {
+      "archive_paths_changed": [],
+      "archived_originals": 9,
+      "historical_proposal_applied": false,
+      "historical_proposal_approved": false,
+      "historical_proposal_unchanged": true,
+      "name": "no_scope_transfer_or_archive_application",
+      "passed": true,
+      "proposed_successor_tracks_present": [],
+      "transfer_registry_unchanged": true
+    },
+    {
+      "comparison_digest": "sha256:78daddadaf148b4c4ddd0b5a347a166acdbafa7e1738b4ecaedc180eb1059dcc",
+      "comparisons": 134,
+      "metadata_records": 28,
+      "mismatches": [],
+      "name": "derived_conductor_views_current",
+      "overview_projection_note": "The received T20 spec adds a Must requirement outside Overview; the only spec text consumed by the unchanged generators is byte-identical.",
+      "passed": true,
+      "prior_receipt": "acceptance-review-at-7c0d81.json",
+      "prior_receipt_sha256": "sha256:99852d25fcb14e219eb44c36f6d46bfae0d9d66d59d575349da60be109bf09b0",
+      "provider_files": 6,
+      "verification": "Prior successful --check results reused only after read/hash equivalence of provider sources, all consumed metadata/overview inputs and generated outputs; no repository code executed in this pass."
+    },
+    {
+      "name": "reviewed_acceptance_index_matches_worktree",
+      "passed": true,
+      "reviewed_paths": 15
+    }
+  ],
+  "execution_scope": "Read/hash preservation only; application code, generators, tests and full suite were not executed.",
+  "findings": [],
+  "full_suite_rerun": false,
+  "intermediate_staging_observation": {
+    "path": "acceptance-review-upstream-prestage.json",
+    "sha256": "sha256:c99699ac3f7796adc5eb45a68a5ba2a6dc9793b133e5ddff810ec549d7b85c95"
+  },
+  "learning_ledger_observation": {
+    "all_new_entries_unpromoted": true,
+    "appended_entries": 1,
+    "existing_entries_unchanged": true
+  },
+  "limitations": [
+    "This readback only repeats preservation and generated-view checks; final implementation qualification and protected receiving results remain separately source-bound.",
+    "The received upstream delta is included in this checkout. Later public evidence or documentation edits require their own source-binding refresh.",
+    "The CLI explicit-success/log-storage finding has its first scoped repair and 71-test receipt; independent retest and final integration remain separate from this metadata review.",
+    "No scientific evidence promotion, published release, new scope transfer or archive approval is inferred."
+  ],
+  "logging_tests_rerun": false,
+  "observed_origin_main": "e91ad36bdd826c39e24335df245077fc0a9dbded",
+  "origin_delta_paths": [],
+  "original_implementation_base": "8b26bf77dafff0a82c8a5542e305f331d7f83811",
+  "passed": true,
+  "previous_observation": {
+    "path": "acceptance-review-at-7c0d81.json",
+    "sha256": "sha256:99852d25fcb14e219eb44c36f6d46bfae0d9d66d59d575349da60be109bf09b0"
+  },
+  "received_upstream_delta_paths": [
+    ".agents/plugins/conductor",
+    ".agents/skills/conductor-implement/SKILL.md",
+    ".agents/skills/conductor-new-track/SKILL.md",
+    ".agents/skills/conductor-revert/SKILL.md",
+    ".agents/skills/conductor-review/SKILL.md",
+    ".agents/skills/conductor-setup/SKILL.md",
+    ".agents/skills/conductor-status/SKILL.md",
+    ".conductor/vendor/REVIEW.json",
+    ".conductor/vendor/UPSTREAM.lock.json",
+    ".conductor/vendor/UPSTREAM.md",
+    "conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md",
+    "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+    "conductor/tracks/t20-maturity-drift-releases-and-maintenance/spec.md",
+    "docs/decision-log.md",
+    "docs/repository-maintenance.md",
+    "scripts/refresh_conductor.sh",
+    "scripts/scan_evidence_archives.py",
+    "scripts/sync_conductor_install.py",
+    "tests/contract/test_evidence_archive_privacy.py",
+    "tests/test_conductor_install.py"
+  ],
+  "reviewed_at": "2026-12-16T00:17:58.094964+00:00",
+  "reviewed_index_sha256": {
+    ".github/issues/manifest.json": "sha256:6aa8fe8cb844a169bb5bf5e6688acba9513bd4a5c702913d85d933ffbd65c47e",
+    "benchmark/evidence/t00-t20-finalization-2026-12-15/archive-handoff-proposal.json": "sha256:b9dc8675ca10045109825215db772e4a33a836a94737b200835d557fe98a3904",
+    "benchmark/protocol/v1-study-lock.json": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+    "conductor/acceptance-transfers.json": "sha256:3083f7887b12fec963f5e91faa2a2eca41afc7a0612f695b4159c31d5aa89914",
+    "conductor/learning-ledger.jsonl": "sha256:c525e05c8c672ce6056f6324d6c8092675943611cd46ea7a9664089f29153447",
+    "conductor/release-blockers.json": "sha256:bf29747f0bf688b064eadbe50f906a7d254de9ce35fdf637b87b459903f35598",
+    "conductor/status.md": "sha256:a5f6cac27655964a22f550d01f9acc17dc64cf5896205645d65df836ed686628",
+    "conductor/tracks/t09-statistics-uncertainty-and-pelicanmaxxing/metadata.json": "sha256:1b9d0e1b574867343c49a111220b833c98cd7b15be4f4b47e3edd641e1b55234",
+    "conductor/tracks/t09-statistics-uncertainty-and-pelicanmaxxing/plan.md": "sha256:a6d7b693d6a24553fbce657beb3f434c078092cfd97447082b2e4ddc029401ce",
+    "conductor/tracks/t20-maturity-drift-releases-and-maintenance/metadata.json": "sha256:2135854c6aaec1211e28aac4d531e6e1d7e1736adb4b09be3a5fc4d7581188ae",
+    "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md": "sha256:6f0b1c1accec6a8c0b765a02636bad87e0dbddb45c1fa82ceb25d6d035f226de",
+    "conductor/work-packages.json": "sha256:2ffcf52cab36fd304216167870bd9b80ec5a515cfdf866f0a8975fc51273354b",
+    "docs/decision-log.md": "sha256:8103c492bb2d6c0a54931b175828ebf5a870c2169db05751eeb57165d047c872",
+    "docs/repository-standards.md": "sha256:75cb2b0e7cdb48943667710b5d439ae7707f54fa98d0bc5cac7bbb8660d89440",
+    "docs/t09-t20-implementation-2026-12-16.md": "sha256:249699773ffd72e98ffe24403a22dd9d7c59ea978f17a2c53a229efda7267cab"
+  },
+  "reviewer": "structured_logging acceptance review",
+  "schema_version": 1,
+  "scope": "Read-only review of staged acceptance/Conductor records and preservation boundaries. Reviewer authored the CLI slice, not these metadata changes; this is not the independent code review of CLI implementation.",
+  "second_upstream_preservation": {
+    "mismatches": [],
+    "nonoverlap_comparison_digest": "sha256:ad1e99ba15f134dbc3ba77de604c529a5f19228040884d52e5472ced53efb23f",
+    "own_decision_ids": [
+      "D060",
+      "D061"
+    ],
+    "passed": true,
+    "path_count": 17,
+    "paths": [
+      ".agents/plugins/conductor",
+      ".agents/skills/conductor-implement/SKILL.md",
+      ".agents/skills/conductor-new-track/SKILL.md",
+      ".agents/skills/conductor-revert/SKILL.md",
+      ".agents/skills/conductor-review/SKILL.md",
+      ".agents/skills/conductor-setup/SKILL.md",
+      ".agents/skills/conductor-status/SKILL.md",
+      ".conductor/vendor/REVIEW.json",
+      ".conductor/vendor/UPSTREAM.lock.json",
+      ".conductor/vendor/UPSTREAM.md",
+      "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+      "conductor/tracks/t20-maturity-drift-releases-and-maintenance/spec.md",
+      "docs/decision-log.md",
+      "docs/repository-maintenance.md",
+      "scripts/refresh_conductor.sh",
+      "scripts/sync_conductor_install.py",
+      "tests/test_conductor_install.py"
+    ],
+    "previous_received_commit": "7c0d81a1577d2fb9f3a91711fb344dbe1ac9cc10",
+    "received_commit": "e91ad36bdd826c39e24335df245077fc0a9dbded",
+    "skill_section_counted_in_original_appendix": false,
+    "upstream_decision_log_prefix_preserved": true,
+    "upstream_skill_completed_items": 6,
+    "upstream_skill_section_byte_preserved": true
+  },
+  "self_binding_excludes": [
+    "docs/evidence/t09-t20-implementation-2026-12-16/"
+  ],
+  "source_base": "e91ad36bdd826c39e24335df245077fc0a9dbded",
+  "upstream_received": true
+}
