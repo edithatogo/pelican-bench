@@ -1,0 +1,44 @@
+[
+  {
+    "label": "openenv",
+    "base_command": [
+      "uv",
+      "export",
+      "--locked",
+      "--project",
+      "/workspace/scratch/3c4570a55d88/issue168-gremlins/hf/openenv",
+      "--no-emit-project",
+      "--format",
+      "requirements.txt",
+      "--output-file",
+      "/workspace/scratch/3c4570a55d88/pelican-bench/artifacts/issue168/openenv-export-base.txt"
+    ],
+    "base_export_returncode": 0,
+    "record_sets_identical": true,
+    "base_sha256": "c8e39b0acc0f5045232bd47ce1adf022eef02f9f6d223855ea2f9a6ad7a91424",
+    "final_sha256": "c8e39b0acc0f5045232bd47ce1adf022eef02f9f6d223855ea2f9a6ad7a91424",
+    "records": 110,
+    "base_source": "e0d58449216814749d20d735c456078ef79a1afe plus namespace-test-only overlay"
+  },
+  {
+    "label": "reference",
+    "base_command": [
+      "uv",
+      "export",
+      "--locked",
+      "--project",
+      "/workspace/scratch/3c4570a55d88/issue168-gremlins/hf/human-calibration/reference-v2-runtime",
+      "--no-emit-project",
+      "--format",
+      "requirements.txt",
+      "--output-file",
+      "/workspace/scratch/3c4570a55d88/pelican-bench/artifacts/issue168/reference-export-base.txt"
+    ],
+    "base_export_returncode": 0,
+    "record_sets_identical": true,
+    "base_sha256": "80bf4feb0e67a3464d0a9ccc5d2a9e74b255e262f8d4bc2242fca03909470596",
+    "final_sha256": "80bf4feb0e67a3464d0a9ccc5d2a9e74b255e262f8d4bc2242fca03909470596",
+    "records": 69,
+    "base_source": "e0d58449216814749d20d735c456078ef79a1afe plus namespace-test-only overlay"
+  }
+]

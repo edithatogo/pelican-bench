@@ -27,11 +27,11 @@ jobs:
         env:
           UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-env
         run: |
-          uv sync --locked --extra dev --extra hub --python "$(command -v python)"
+          uv sync --locked --extra dev --extra hub --group feedback --python "$(command -v python)"
           echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
       - name: Audit the locked environment
         run: |
-          uv export --locked --extra dev --extra hub --no-emit-project \
+          uv export --locked --extra dev --extra hub --group feedback --no-emit-project \
             --format requirements.txt --output-file "$RUNNER_TEMP/pelicanbench-audit.txt"
           uv tool run --from pip-audit==2.10.1 pip-audit --strict --no-deps \
             --disable-pip --require-hashes --requirement "$RUNNER_TEMP/pelicanbench-audit.txt"

@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "observed_at_utc": "2026-12-16T07:11:16.283236+00:00",
+  "scope": "Remaining original taxonomy and quality commands after interpreter restoration; separate executions, not an uninterrupted local full-harness pass.",
+  "local_full_harness_pass": false,
+  "taxonomy": {
+    "exit_code": 0,
+    "total": 11,
+    "passed": 11,
+    "receipt_sha256": "0237355b849c1475e3854865cdc6d73ff075ff8996e00c1fd4c40bbc4b6ca8ad",
+    "log_sha256": "0237355b849c1475e3854865cdc6d73ff075ff8996e00c1fd4c40bbc4b6ca8ad"
+  },
+  "quality_gate": {
+    "exit_code": 0,
+    "passed": true,
+    "receipt_sha256": "22399ebcd49b0fdd4e24792b80131373d64cd591163d81c3527ce9aa3d45332f",
+    "log_sha256": "22399ebcd49b0fdd4e24792b80131373d64cd591163d81c3527ce9aa3d45332f"
+  },
+  "coverage_from_attempt2_sha256": "355cc22f05adcb31879f2da2c524e7916979864b7bddc342e2a4b43b725d475c",
+  "restored_runtime": {
+    "python": "3.14.11",
+    "cairo": "1.18.4",
+    "uv": "0.13.15"
+  },
+  "prior_local_validation_sha256": "c4184d37f56729ca863dee3fcfcdeadce9f31828e41dd800f666054493b3d933",
+  "publish_review_sha256": "6fc02585def0058acf2bd1b330f18c4bad5c4278dbc7994d906ad529b9b7a4cf",
+  "gate_waiver": false,
+  "hosted_complete_harness_and_receiving_main": "required before merge/reception claims"
+}

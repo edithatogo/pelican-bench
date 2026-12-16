@@ -239,3 +239,9 @@ The selected e2e command-smoke helper explicitly gives its nested subprocess the
 canonical source path. Its integration and agent tests are also selected directly
 in the main native mutation process. The generated-code witness establishes that
 main-process boundary; it does not claim every nested subprocess imports mutants.
+
+## Local developer feedback
+
+The opt-in [bounded local test-feedback profile](test-feedback.md) records actual
+selection and timing evidence for four public SVG/canvas files. It cannot replace
+the full harness, coverage, taxonomy, mutation or protected receiving checks.

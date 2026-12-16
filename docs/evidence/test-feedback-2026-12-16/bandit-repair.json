@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "original_head": "4b43917cf1b3a57be24d6d009eae9122ee90cbb0",
+  "original_audit_job": "https://github.com/edithatogo/pelican-bench/actions/runs/49741710214/job/153231707409",
+  "finding": {
+    "id": "B105",
+    "location": "scripts/local_test_feedback.py:256",
+    "reported_value": "False",
+    "actual_type": "literal boolean",
+    "field": "full_suite_pass",
+    "disposition": "false positive: an evidence flag, not a password"
+  },
+  "repair": "A line-specific B105 annotation and explanatory comment; no scan-scope, baseline, ruleset or threshold change.",
+  "identity": {
+    "before_sha256": "b3e10331e819065f77318bf158d0bc188805387bcc07b6e59b105a71d3bcbb6e",
+    "after_sha256": "4ddedccda662665e0dccbe2380fa1c37c7f191f9149c9fba33000ad8b6ce9b31",
+    "python_ast_identical": true,
+    "unchanged_receipt_field": {
+      "full_suite_pass": false
+    },
+    "scope": "One B105 annotation on a non-secret literal boolean; no baseline, scan scope, rule or workflow change."
+  },
+  "local_scan": {
+    "version": "bandit1.9.4",
+    "python": "3.14.11",
+    "argv": "uv tool run --python .venv/bin/python --from bandit==1.9.4 bandit -q -r src scripts -x tests -b .bandit-baseline.json",
+    "exit_code": 0,
+    "log_sha256": "4ddb1320eab41fba760e1f0eac4cbc5ce829c7a8a943ef12360ac2eabe7b5be0"
+  },
+  "validation_limit": "The full new-head hosted audit and all other required checks must pass; this receipt does not waive the earlier failure or qualify a merge."
+}

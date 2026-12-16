@@ -1483,3 +1483,24 @@ resolve current leaf/npm vulnerability intake, disable Dependabot, approve eithe
 frozen workflow hold, renew a protocol or advance a scientific phase. The existing
 dependency-writer acceptance row remains open. Follow
 [the bootstrap update procedure](bootstrap-updates.md).
+
+## D066 — Qualify bounded local test feedback without changing acceptance
+
+- **Date:** 2026-12-16
+- **Context:** Issue #168 requests measured acceleration and optional tool trials.
+  The full suite, existing profiler, deterministic transports and clock inputs
+  already cover their respective acceptance needs.
+- **Decision:** Add one optional testmon dependency group and a serial four-file profile with
+  conservative invalidation, explicit counts and source-bound receipts. Retain
+  ordinary pytest as the baseline and full CI as the acceptance gate. Evaluate
+  additional tools in disposable environments. Strengthen the existing audit to
+  include the new optional dependency; do not add another dependency writer.
+- **Controls:** Invalidate on any failed/interrupted run, including baseline;
+  distinguish zero selection from a pass; preserve exact-size boundary regressions
+  found by the optional mutation trial. No cloud selector or model credentials.
+- **Compatibility:** Engineering feedback only. Normative source, frozen inputs,
+  release permissions, phase states and scientific promotion criteria are unchanged.
+- **Evidence:** [Profile and execution boundaries](test-feedback.md);
+  `scripts/local_test_feedback.py`; `tests/unit/test_local_test_feedback.py`;
+  `tests/unit/test_svg_namespace_audit.py`. Local measurements and hosted receiving
+  outcomes must be recorded before completion is claimed.

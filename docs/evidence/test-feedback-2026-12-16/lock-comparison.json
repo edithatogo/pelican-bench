@@ -1,0 +1,35 @@
+[
+  {
+    "path": "uv.lock",
+    "base_sha256": "fe6e3c99156f8453fa0c91a8fccd8c5832305eda30dd2fe48d38cb70849f483d",
+    "final_sha256": "dcc69a7a7779ab25439f6d958bcf711dea4db589323feb63999257767a50074d",
+    "added": [
+      [
+        "pytest-testmon",
+        "2.4.2",
+        "{\"registry\": \"https://pypi.org/simple\"}"
+      ]
+    ],
+    "removed": [],
+    "base_package_count": 66,
+    "final_package_count": 67
+  },
+  {
+    "path": "hf/openenv/uv.lock",
+    "base_sha256": "ddd6932155c1cf2028b130d121abc3e2971a4220f44b51d9950b2241f53c8d3f",
+    "final_sha256": "7a8327fee6e64d2271cd1d052894796b9c835d4af5e9a3c1dbe304ff49da8a63",
+    "added": [],
+    "removed": [],
+    "base_package_count": 112,
+    "final_package_count": 112
+  },
+  {
+    "path": "hf/human-calibration/reference-v2-runtime/uv.lock",
+    "base_sha256": "65c414c0b6d1a4e5ff4fe6b3598a193c0e7b839a2edd6d98eea9129bc128431b",
+    "final_sha256": "24afe0b0655a8b98af37241262466e32254b8afe3df5ffbee0e9b94f3af0b012",
+    "added": [],
+    "removed": [],
+    "base_package_count": 71,
+    "final_package_count": 71
+  }
+]

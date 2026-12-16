@@ -32,7 +32,16 @@
     "src/pelicanbench/application.py",
     "src/pelicanbench/event_logging.py",
     "docs/cli-event-logging.md",
-    "tests/test_cli_event_logging.py"
+    "tests/test_cli_event_logging.py",
+    "scripts/local_test_feedback.py",
+    "tests/unit/test_local_test_feedback.py",
+    "tests/unit/test_svg_namespace_audit.py",
+    "docs/test-feedback.md",
+    "docs/evidence/test-feedback-2026-12-16/selection-summary.json",
+    "docs/evidence/test-feedback-2026-12-16/tool-comparison.json",
+    "docs/evidence/test-feedback-2026-12-16/local-validation.json",
+    "docs/evidence/test-feedback-2026-12-16/independent-final-review.json",
+    "docs/evidence/test-feedback-2026-12-16/renderer-repair-review.json"
   ],
   "evidence_definition": "fixture-verified",
   "evidence_level": "E2",
@@ -57,5 +66,5 @@
   "title": "Maturity, drift, releases and maintenance",
   "track_id": "T20",
   "type": "programme",
-  "updated_at": "2026-12-15T23:50:00.145261+00:00"
+  "updated_at": "2026-12-16T07:03:31.120187+00:00"
 }

@@ -1,0 +1,167 @@
+{
+  "base_commit": "e0d58449216814749d20d735c456078ef79a1afe",
+  "branch": "feat/168-bounded-test-feedback",
+  "canonical_edits_by_reviewer": false,
+  "decision": "approved_implementation_documentation_and_retained_evidence_pending_harness_and_receiving",
+  "evidence_readback": {
+    "coverage": {
+      "actual_cores": [
+        "CTracer",
+        "SysMonitor"
+      ],
+      "canonical_core_or_threshold_changed": false,
+      "covered_branches": [
+        212,
+        210
+      ],
+      "covered_lines_each": 1082,
+      "cross_core_branch_equivalence": "not qualified",
+      "line_sets_identical": true,
+      "reported_difference": "Protocol declaration arcs 12 to 13 and 13 to 14 in src/pelicanbench/environments.py. Each core is internally stable.",
+      "runs_each": 3,
+      "same_ordered_nodes_all_six": true,
+      "tests_passed_each": 42
+    },
+    "gremlins": {
+      "boundary_repair_killed": 19,
+      "boundary_repair_survived": 0,
+      "diagnostic_implementation_unchanged": true,
+      "initial_killed": 17,
+      "initial_survived": 2,
+      "separate_source_bound_initial_and_corrected_receipts_preserved": true
+    },
+    "optional_runtime_exports": {
+      "actual_old_and_new_record_requirements_markers_hashes_identical": true,
+      "comments_and_local_editable_project_excluded_from_third_party_count": true,
+      "existing_package_versions_unchanged": true,
+      "no_universal_platform_or_emscripten_execution_claim": true,
+      "openenv_third_party_records": 110,
+      "reference_third_party_records": 69
+    },
+    "render_and_application": {
+      "all_12_render_hashes_match": true,
+      "application_invocations": 10,
+      "application_output_file_hashes_verified_identical": true,
+      "performance_budget_qualified": false,
+      "render_measured_rounds_each": 5,
+      "render_warmup_rounds_each": 1
+    },
+    "scalene": {
+      "cpu_only": true,
+      "initial_exit_zero_without_profile_preserved": true,
+      "nonempty_application_and_test_profiles_hash_verified": true,
+      "repair_runs": 1,
+      "repaired_tests_passed": 42,
+      "separate_separator_repair_verified": true,
+      "unchanged_workload_source_files_verified": 120
+    },
+    "selection": {
+      "all_assertions_passed": true,
+      "assertions": 84,
+      "baseline": {
+        "collected": 42,
+        "executed": 42
+      },
+      "benign_python_change": {
+        "executed": 19,
+        "rebuild": false,
+        "selected": 19
+      },
+      "claim_boundary": "All receipts retain full_suite_pass=false; controls were isolated and canonical controls remained unchanged.",
+      "failing_control": {
+        "baseline_execution": 42,
+        "failed_calls_each": 2,
+        "same_failing_nodeids": true,
+        "selected_execution": 19
+      },
+      "invalidation_controls": "Failure recovery, changed/restored fixture and lock, added/removed inventory and corrupt SQLite bytes all rebuild successfully.",
+      "ordered_repetitions": 3,
+      "raw_run_receipts_hash_and_counts_verified": 21,
+      "rebuild": {
+        "collected": 42,
+        "executed": 42
+      },
+      "runs": 21,
+      "source_inventory_entries_restored": 1923,
+      "timing_readback": "All three retained baseline/rebuild/warm external, profile and pytest timing sequences and summary statistics recomputed from records.",
+      "warm": {
+        "collected": 42,
+        "deselected": 42,
+        "executed": 0,
+        "outcome": "no-changed-tests"
+      }
+    }
+  },
+  "implementation_unchanged_since_prior_review": true,
+  "observed_head": "e0d58449216814749d20d735c456078ef79a1afe",
+  "open_material_findings": [],
+  "pending_validation": [
+    "Root must complete and retain the full local harness on the final source.",
+    "Root must qualify the actual protected PR head and receiving main before claiming reception."
+  ],
+  "performed_validation": {
+    "git_diff_check": "passed",
+    "method": "Static source/documentation inspection and readback/recalculation of existing retained receipts only. No test, application, coverage, mutation, profiling or timing workload executed by reviewer.",
+    "performance_workloads_executed": [],
+    "tests_executed": []
+  },
+  "prior_review": {
+    "path": "artifacts/issue168/independent-review.json",
+    "preserved": true,
+    "repaired_finding": "R1: baseline/receipt failure invalidates reusable cache success metadata.",
+    "sha256": "a8fb0e85302aeda2876915f6bf87f1f4f07472b766621f34ebae3646928a90be"
+  },
+  "remote_mutations_by_reviewer": false,
+  "retained_raw_receipts_sha256": {
+    "artifacts/issue168/openenv-export-base.txt": "193eba269492a076fd174d915dfacd77d1c33ea191b7fe78224e7af496c8f6a0",
+    "artifacts/issue168/openenv-export.txt": "bf6159cb525541f870b4a773e19b3641cc338d7185387e28523ab4313e86c5e3",
+    "artifacts/issue168/reference-export-base.txt": "bbcae3e10e4302ab8931b84317b24ab84046afa2853368ba5fd131244fd71efb",
+    "artifacts/issue168/reference-export.txt": "a3b38d1be34d53aac8fd0c14a0a7c437031fbe55fc585158b01978f5e8b7e91d",
+    "artifacts/issue168/selection/qualification-v1/assertions.json": "65171f764bbd5aff3b7f6950811293ce408dfc7c31ccd24b5bb8896d594e0bac",
+    "artifacts/issue168/selection/qualification-v1/canonical-protection.json": "62440051481be1943ca4c63cb995aaa43c139470c05efedc404ca711b9bbd175",
+    "artifacts/issue168/selection/qualification-v1/commands-and-runs.json": "6911e3cad37e9288b946890d3ff066e47ee60536f05aadae180f1ba8104432a9",
+    "artifacts/issue168/selection/qualification-v1/overlay-manifest.json": "609771c89010fc4caf7810001225ef62b5866e03075a8267034a9e6c2c08fd06",
+    "artifacts/issue168/selection/qualification-v1/source-after.json": "949b0f883314fe748a33574de96feade2484e55da03c3ecb9b56c0ad7217cbc6",
+    "artifacts/issue168/selection/qualification-v1/source-before.json": "949b0f883314fe748a33574de96feade2484e55da03c3ecb9b56c0ad7217cbc6",
+    "artifacts/issue168/tool-trials/receipt.json": "ae60a743638b1234f54d719f2b25715d36c484bd7d91848f03015416c4b88dbe",
+    "artifacts/issue168/tool-trials/scalene-repair-receipt.json": "54999250e1c917bebe433caa0f39246271ebc2f86c6714317d5232e6608fd23d"
+  },
+  "reviewed_at_utc": "2026-12-16T06:47:30.614353+00:00",
+  "reviewed_source_sha256": {
+    ".github/workflows/security.yml": "1162c97d032aa98cc5ce773c0e432ebbcb27689eb05a882953bfccaa2c31cde9",
+    "conductor/tracks/t20-maturity-drift-releases-and-maintenance/metadata.json": "95fdffca247d34f9daa592de75478b8751d527ab8d8e539f43decb143c9f5d26",
+    "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md": "f271f4a442619b0a906fa4bfbaabaa8066662491eb932ad5b639b26943239012",
+    "docs/decision-log.md": "7384e1e6e8a389e56531158c88249282d2c3d65c86d844818336f6f4dc4bcd7a",
+    "docs/evidence/test-feedback-2026-12-16/export-comparison.json": "5b3e79714c27b9c49e9ba57f100c3578147846ef9d70691998d4ba51073cce50",
+    "docs/evidence/test-feedback-2026-12-16/gremlins-boundary-repair.json": "f4e63c0f01ce875e99527883ce818607117e2ba2f7e664dbc8d970dd8adf213a",
+    "docs/evidence/test-feedback-2026-12-16/gremlins-initial.json": "263d928dbb9ea0881669ac154b2837c2b930e4588601667493466369fbf952ff",
+    "docs/evidence/test-feedback-2026-12-16/gremlins-mutants.json": "1e31edfc9330520300cb2bad0585726af527bf85d7a931bee6598339d7a61968",
+    "docs/evidence/test-feedback-2026-12-16/lock-comparison.json": "4ad917abfdd7f53300e9595d069c6fc887f043d81b87a78db97002264e011af7",
+    "docs/evidence/test-feedback-2026-12-16/selection-assertions.json": "65171f764bbd5aff3b7f6950811293ce408dfc7c31ccd24b5bb8896d594e0bac",
+    "docs/evidence/test-feedback-2026-12-16/selection-summary.json": "f0fc358d643837cc715898660b8bf077373f6c373fc05513dde8a8ac8baf5d73",
+    "docs/evidence/test-feedback-2026-12-16/tool-comparison.json": "2ccd90948bb800f7ee1a0fca97b44cd22a486500d84e1a34521c5a25723de956",
+    "docs/quality-engineering.md": "46cb080f83942738ef4f3cd8d8e7fc02e6235b80508f6430f244705f9a1b976e",
+    "docs/test-feedback.md": "1e7acff17c60cc2ad914114012fccaa2100a7b0d8a91ff627ab9240ec2eb854f",
+    "hf/human-calibration/reference-v2-runtime/uv.lock": "24afe0b0655a8b98af37241262466e32254b8afe3df5ffbee0e9b94f3af0b012",
+    "hf/openenv/uv.lock": "7a8327fee6e64d2271cd1d052894796b9c835d4af5e9a3c1dbe304ff49da8a63",
+    "pyproject.toml": "c3c7372dae54b1588370166ef71bb91b9a54275782ac0595bc8b3c098fc0bb3a",
+    "scripts/local_test_feedback.py": "b3e10331e819065f77318bf158d0bc188805387bcc07b6e59b105a71d3bcbb6e",
+    "src/pelicanbench/svg_namespace_audit.py": "2c3630fd4c9e73046adb14aebd249844d8eb180f3990bacdf5677401f2bea2ad",
+    "tests/test_metamorphic.py": "e52caf940e044c217dbc4276f95c7275921b44d7730ca14c9251ad1e0ee9a6a0",
+    "tests/test_svg_scoring.py": "86c24e041f96f4f51c54c8c22c952a14c5ce85fbe6f27aff9e697a5bbfec371c",
+    "tests/unit/test_canvas_atomicity.py": "f053d8feacd701ac4198a848134f13d9ea55016c4b5d87823890e934ad45fa88",
+    "tests/unit/test_local_test_feedback.py": "862d63519fd7a4cc3064bd0cc7cce23fd6c41fa9c064198b0153e03a7cf26b74",
+    "tests/unit/test_svg_namespace_audit.py": "cebb223118b6069b721a8be9fc36f02008350c079fa6272e78aa0ff0f0ecdb47",
+    "uv.lock": "dcc69a7a7779ab25439f6d958bcf711dea4db589323feb63999257767a50074d"
+  },
+  "reviewer": "/root/pelican_ci_closeout",
+  "reviewer_written_file": "artifacts/issue168/independent-final-review.json",
+  "schema_version": "pelicanbench.independent-final-static-review.v1",
+  "scope_and_documentation": [
+    "Final docs correctly separate unchanged warm observations, changed-source feedback and full-suite acceptance.",
+    "Recorded medians are one-host, three ordered repetitions with progressively warm caches; no cold-machine or established speed-budget claim.",
+    "Initial failed Scalene observation remains visible alongside one successful repair; coverage branch-report disagreement is explicitly not qualified.",
+    "Native dependency group, matched security install/export, optional runtime export comparison and auxiliary marker-normalization wording are accurate.",
+    "No public package-extra, canonical CI coverage-core, frozen r10 workflow, release permission, scientific gate or T20 phase-promotion change."
+  ]
+}
