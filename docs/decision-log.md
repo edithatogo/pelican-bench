@@ -1504,3 +1504,29 @@ dependency-writer acceptance row remains open. Follow
   `scripts/local_test_feedback.py`; `tests/unit/test_local_test_feedback.py`;
   `tests/unit/test_svg_namespace_audit.py`. Local measurements and hosted receiving
   outcomes must be recorded before completion is claimed.
+
+## D067 — Adopt local accessibility guidance and correct FAIR version discovery
+
+**Date:** 16 December 2026. **Authority:** the owner's continuing repository
+implementation, review, protected merge and cleanup request. **Owner:** T20.
+
+Advance only the independently pinned community action to the first received
+accessibility control, `fa66ebd53c18d3272e21f7f3481c1dafac09d3d3`.
+Its action entrypoint, transport helper and locked parser requirements retain
+their existing bytes. Review the changed auditor, profiles, schemas and tests;
+run their existing negative cases and the actual consumer gate.
+
+Add local guidance for documentation, CLI, reports and experimental interfaces.
+State unassessed surfaces, reporting routes and ownership without claiming WCAG
+conformance or participant acceptance. Preserve the separate research protocol,
+scientific gates and frozen study inputs.
+
+Correct the FAIR action's version comment to the actual upstream tag `0.2.1`,
+which resolves to the already pinned commit. The executable source is unchanged.
+Separate successful tag lookup from an observed hosted updater refresh.
+
+The maintenance pin, permissions, dependency locks, release authority and frozen
+workflow holds are unchanged. Qualification requires independent review, the
+full harness, protected checks and actual receiving observations. See
+[the adoption record](repository-standards.md#community-accessibility-follow-on--16-december-2026)
+and [accessibility guidance](../ACCESSIBILITY.md).

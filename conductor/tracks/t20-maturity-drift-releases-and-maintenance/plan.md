@@ -357,3 +357,20 @@ partial validation and retained counts do not substitute for that acceptance.
 
 This is developer-feedback evidence. It does not qualify a representative
 performance budget or complete T20 P2/P3.
+
+## Community accessibility and dependency annotation — 16 December 2026
+
+D067 selects the minimum received central accessibility control and a local
+[accessibility statement](../../../ACCESSIBILITY.md). The FAIR action keeps its
+executable pin and corrects only the version annotation to the actual upstream tag.
+
+- [~] Add surface-specific guidance and navigation, then advance the independent
+  community action pin while preserving maintenance authority and frozen inputs.
+- [~] Qualify the new policy with its existing negative tests, the actual local
+  consumer, independent source review and the unchanged complete harness.
+- [ ] Receive final-head protected checks and actual receiving-main community
+  and FAIR observations; retain any unobserved updater refresh explicitly.
+
+The [standards record](../../../docs/repository-standards.md#community-accessibility-follow-on--16-december-2026)
+preserves historical assessment scope. Product accessibility, participant
+acceptance, FAIR preservation, T20 P2/P3 and scientific promotion remain open.
