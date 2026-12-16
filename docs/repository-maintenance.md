@@ -17,10 +17,22 @@ operational maturity or change a benchmark release criterion.
 | Coding-agent work | A bounded, source-bound work queue and the local `repository-maintenance` skill. An authorized agent performs implementation and an independent agent reviews material changes. |
 
 The source lock is [`.github/repository-maintenance.json`](../.github/repository-maintenance.json).
-The initial reviewed standards commit is
+The current reviewed maintenance source is
+[`9459504b611beb7d1b6f35a0e36955ec6bf13131`](https://github.com/edithatogo/repository-standards/tree/9459504b611beb7d1b6f35a0e36955ec6bf13131).
+The 16 December 2026 refresh selects the first received revision containing
+[the reusable workflow identity guard](https://github.com/edithatogo/repository-standards/pull/496).
+The guard binds `standards_revision` to the executing job's `workflow_sha` and
+checks its workflow repository, path and ref. The consumed planner and intake
+entrypoints retain their reviewed bytes, and the observer retains read-only
+permissions and its existing work limits.
+
+The initial integration used
 [`6b9674be130517fcad26ee6225bb2f9c1c6fe5af`](https://github.com/edithatogo/repository-standards/tree/6b9674be130517fcad26ee6225bb2f9c1c6fe5af).
-The central [agentic development contract](https://github.com/edithatogo/repository-standards/blob/6b9674be130517fcad26ee6225bb2f9c1c6fe5af/docs/agentic-development.md)
-and [solo-maintainer profile](https://github.com/edithatogo/repository-standards/blob/6b9674be130517fcad26ee6225bb2f9c1c6fe5af/profiles/agentic-solo.json)
+Its dated receipts retain that historical source and scope. This refresh requires
+its own exact-source qualification and receiving observations.
+
+The central [agentic development contract](https://github.com/edithatogo/repository-standards/blob/9459504b611beb7d1b6f35a0e36955ec6bf13131/docs/agentic-development.md)
+and [solo-maintainer profile](https://github.com/edithatogo/repository-standards/blob/9459504b611beb7d1b6f35a0e36955ec6bf13131/profiles/agentic-solo.json)
 define one writer per overlapping path, independent agent review, bounded repair,
 verification of the reviewed commit and receiving-main verification. They require
 zero additional human approving reviews for ordinary engineering work.
@@ -131,7 +143,7 @@ They may prepare a separately reviewed proposal where needed; a maintenance
 classification cannot promote that proposal or weaken a failed test.
 
 The current shared
-[local AI review lane](https://github.com/edithatogo/repository-standards/blob/6b9674be130517fcad26ee6225bb2f9c1c6fe5af/docs/local-ai-pr-review-standard.md)
+[local AI review lane](https://github.com/edithatogo/repository-standards/blob/9459504b611beb7d1b6f35a0e36955ec6bf13131/docs/local-ai-pr-review-standard.md)
 is shadow-only and has no admitted background worker. The installed queue marks
 agent execution as `not_executed`. It does not start inference, create an API
 subscription, repair arbitrary PRs or grant a model merge authority. Its review
@@ -184,17 +196,21 @@ dependency-writer commissioning remain separate requirements.
 ### Shared maintenance source
 
 Update the standards commit in the lock, the conflict workflow's `uses` and
-`standards_revision`, and both central checkouts in the maintenance workflow as
-one reviewed change. Contract tests reject a mismatched source. Renovate is
+`standards_revision`, both central checkouts in the maintenance workflow, and
+the pinned central-source test fixture as one reviewed change. Contract tests
+reject a mismatched source. Renovate is
 disabled only for the coupled standards reference in these two workflow files,
 so it cannot update one half of that binding. Other dependency discovery remains
 enabled.
 
 Run the focused maintenance contract tests, the pinned central planner/intake
-tests and the complete `bash scripts/harness.sh`. The maintenance PR-validation
+and conflict contracts, the reusable workflow identity-guard tests, and the
+complete `bash scripts/harness.sh`. The maintenance PR-validation
 job exercises the central source alongside the consumer adapter. Check hosted
 results and the receiving observer artifact before describing the scheduled
-installation as observed. Operational history and an actual eligible future
+installation as observed. Verify the actual consumer conflict run's source guard
+against the pinned workflow SHA and identity, and the maintenance receipt's
+current source and standards revisions. Operational history and an actual eligible future
 Renovate merge require their own evidence.
 
 To stop observations, disable the two observer workflows in GitHub Actions.
