@@ -1,0 +1,83 @@
+{
+  "base_commit": "e0d58449216814749d20d735c456078ef79a1afe",
+  "branch": "feat/168-bounded-test-feedback",
+  "canonical_edits_by_reviewer": false,
+  "decision": "approved_implementation_pending_qualification",
+  "findings": [
+    {
+      "finding": "A failed or aborted ordinary baseline retained older reusable testmon success metadata, permitting subsequent selection to trust earlier learning.",
+      "id": "R1",
+      "regression_review": "Statically read failed-test, aborted-run and receipt-error regressions proving the next requested select must rebuild. Reviewer did not execute them.",
+      "repair": "All modes remove success metadata before pytest. It is written only after successful source-stable execution and retained output; baseline can restore only a previously valid map. Failed execution, aborts and receipt-write errors leave the trust state absent.",
+      "severity": "P2",
+      "status": "repaired"
+    }
+  ],
+  "observed_head": "e0d58449216814749d20d735c456078ef79a1afe",
+  "open_material_findings": [],
+  "pending_validation": [
+    "Final source-bound independent selection measurements, controls and remaining tool-trial receipts.",
+    "Complete local harness on final source.",
+    "Actual required exact-head PR checks and receiving-main verification."
+  ],
+  "performed_validation": {
+    "auxiliary_lock_note": "Both auxiliary locks also remove sys_platform != emscripten markers from httpcore2 dependencies h11 and truststore as part of the revision-5 refresh. This is not literally metadata-only; it does not change those edges on the currently qualified native platforms. No new Emscripten qualification or universal dependency-graph identity is claimed.",
+    "git_diff_check": "passed",
+    "lock_comparison": {
+      "hf/human-calibration/reference-v2-runtime/uv.lock": {
+        "added_packages": [],
+        "existing_package_versions_and_sources_unchanged": true
+      },
+      "hf/openenv/uv.lock": {
+        "added_packages": [],
+        "existing_package_versions_and_sources_unchanged": true
+      },
+      "uv.lock": {
+        "added_packages": [
+          "pytest-testmon"
+        ],
+        "existing_package_versions_and_sources_unchanged": true
+      }
+    },
+    "method": "Static source/diff inspection, TOML comparison and retained-artifact readback only.",
+    "performance_workloads_executed": [],
+    "published_project_metadata_unchanged": true,
+    "retained_gremlins_readback": {
+      "path": "artifacts/issue168/gremlins-boundary-repair/normalized-mutants.json",
+      "result_counts": {
+        "zapped": 19
+      },
+      "scope": "Existing isolated base-plus-boundary-test-overlay trial inspected, not rerun. It is not complete feedback implementation qualification.",
+      "sha256": "1e31edfc9330520300cb2bad0585726af527bf85d7a931bee6598339d7a61968"
+    },
+    "tests_executed": []
+  },
+  "remote_mutations_by_reviewer": false,
+  "review_scope": [
+    "Fixed four-file local profile; dependency/resource/environment/native-Cairo/revision binding; deleted inputs and database integrity; plugin isolation; baseline/select/rebuild transitions; output retention before success-state publication.",
+    "Actual pytest hook counts, bounded node excerpts plus full identity hashes, no-changed-tests outcome and full_suite_pass=false. Testmon hook timing/accounting independently cross-checked against pinned installed source.",
+    "Native feedback dependency group pins pytest-testmon 2.4.2 without changing published project metadata or extras. Root and both auxiliary locks reviewed; existing package versions and sources are unchanged.",
+    "Security workflow installs and exports the same feedback group; existing audit requirements, pins, permissions and gates are retained.",
+    "ASCII and multibyte exact-byte-limit success tests and shortened large-case IDs; diagnostic implementation unchanged. No frozen-input or scoring-promotion change.",
+    "Documentation and T20 plan retain local-only scope, full harness and receiving checks, and separate scientific/publication/security qualification gates. No material Ponytail complexity finding."
+  ],
+  "reviewed_at_utc": "2026-12-16T06:35:01.962881+00:00",
+  "reviewed_source_sha256": {
+    ".github/workflows/security.yml": "1162c97d032aa98cc5ce773c0e432ebbcb27689eb05a882953bfccaa2c31cde9",
+    "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md": "f271f4a442619b0a906fa4bfbaabaa8066662491eb932ad5b639b26943239012",
+    "docs/decision-log.md": "7384e1e6e8a389e56531158c88249282d2c3d65c86d844818336f6f4dc4bcd7a",
+    "docs/quality-engineering.md": "46cb080f83942738ef4f3cd8d8e7fc02e6235b80508f6430f244705f9a1b976e",
+    "docs/test-feedback.md": "fe75311e74c69d6b0159fcf5bd5851b5d050f1663d8d6f2b2c7843bbffb7933a",
+    "hf/human-calibration/reference-v2-runtime/uv.lock": "24afe0b0655a8b98af37241262466e32254b8afe3df5ffbee0e9b94f3af0b012",
+    "hf/openenv/uv.lock": "7a8327fee6e64d2271cd1d052894796b9c835d4af5e9a3c1dbe304ff49da8a63",
+    "pyproject.toml": "c3c7372dae54b1588370166ef71bb91b9a54275782ac0595bc8b3c098fc0bb3a",
+    "scripts/local_test_feedback.py": "b3e10331e819065f77318bf158d0bc188805387bcc07b6e59b105a71d3bcbb6e",
+    "src/pelicanbench/svg_namespace_audit.py": "2c3630fd4c9e73046adb14aebd249844d8eb180f3990bacdf5677401f2bea2ad",
+    "tests/unit/test_local_test_feedback.py": "862d63519fd7a4cc3064bd0cc7cce23fd6c41fa9c064198b0153e03a7cf26b74",
+    "tests/unit/test_svg_namespace_audit.py": "cebb223118b6069b721a8be9fc36f02008350c079fa6272e78aa0ff0f0ecdb47",
+    "uv.lock": "dcc69a7a7779ab25439f6d958bcf711dea4db589323feb63999257767a50074d"
+  },
+  "reviewer": "/root/pelican_ci_closeout",
+  "reviewer_written_file": "artifacts/issue168/independent-review.json",
+  "schema_version": "pelicanbench.independent-static-review.v1"
+}

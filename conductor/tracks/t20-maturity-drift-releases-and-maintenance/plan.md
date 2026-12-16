@@ -307,3 +307,27 @@ review. The combined PR #256 source has its own
 binding the reviewed head, executed merge tree and actual receiving evidence.
 The received project locks, all 61 frozen study inputs, phase states and
 scientific gates remain unchanged. Earlier receipts retain their original scope.
+
+## Bounded local test feedback — 16 December 2026
+
+Issue #168 is the current engineering work package. It qualifies an opt-in,
+serial profile for the existing public SVG, namespace and canvas tests. Full
+CI, coverage, mutation, frozen inputs and scientific promotion remain unchanged.
+
+- [x] Add explicit local selection with conservative cache invalidation and
+  actual collection/execution counts; distinguish no-change feedback from a pass.
+- [x] Measure ordinary, learning, warm and changed-source runs; retain failing
+  controls and fixture/inventory invalidation evidence from an isolated copy.
+- [x] Assess import time, sampling, mutation, benchmark and coverage-core tools
+  against the current runtime; record measured trials and bounded exclusions.
+- [x] Obtain independent review and run the full local harness; retain the
+  repaired binding failure, two terminated attempts and separate scoped checks.
+  The local executor did not complete the entire harness.
+
+Protected PR and receiving-main acceptance is recorded on
+[issue #168](https://github.com/edithatogo/pelican-bench/issues/168) only after the
+complete unchanged hosted harness and required checks pass. Local selection,
+partial validation and retained counts do not substitute for that acceptance.
+
+This is developer-feedback evidence. It does not qualify a representative
+performance budget or complete T20 P2/P3.

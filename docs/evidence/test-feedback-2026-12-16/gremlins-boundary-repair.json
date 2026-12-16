@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "experiment": "issue-168-gremlins-boundary-test-repair",
+  "base_commit": "e0d58449216814749d20d735c456078ef79a1afe",
+  "base_tree": "49059cfa8c030cc3696a5a5a647fc286b0e4e866",
+  "started_at_utc": "2026-12-16T06:18:11.352797+00:00",
+  "source_identity": "pinned base plus the single reviewed test-file overlay; not an unchanged base checkout",
+  "test_overlay": {
+    "path": "tests/unit/test_svg_namespace_audit.py",
+    "sha256": "sha256:cebb223118b6069b721a8be9fc36f02008350c079fa6272e78aa0ff0f0ecdb47",
+    "base_sha256": "sha256:56985c49528c17bce9be374e9017072fa6b6ccc97670fade0e7f29d3df3d427d",
+    "patch": "test-overlay.patch",
+    "patch_sha256": "sha256:881cc4c5196030d576b67fc976c6d0c47ba09e298a754d746d5614683cee197b"
+  },
+  "prior_evidence_sha256": {
+    "receipt.json": "sha256:263d928dbb9ea0881669ac154b2837c2b930e4588601667493466369fbf952ff",
+    "gremlins.json": "sha256:d8536d5bc327df7a8064a3fd0532762b382267effaae4a326a5c40df5e9ade1b",
+    "baseline.log": "sha256:03e6ff74d61e36ed477be8bab80dc88f1885e1b2d8b7f14a7e46aefeaacbe5ec",
+    "mutation.log": "sha256:dad46c29d5370297bde6c9e95d60c455f71f1a22898347fde392f581d09ccfd0",
+    "baseline-junit.xml": "sha256:207fdab94294bf0628ab0f68f61e0aab7fb9e4362c4560146ee653d60812b6e5",
+    "run_trial.py": "sha256:655647cb6cf3ddaf8060bb99bc24d4092618e0a61c5790d218f31d37c9497dd8"
+  },
+  "python": "3.14.11 (main, Dec 11 2026, 14:43:08) [Clang 23.1.3 ]",
+  "python_executable": "/workspace/scratch/3c4570a55d88/issue168-gremlins/.venv/bin/python",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "uv": "uv 0.13.15 (x86_64-unknown-linux-gnu)",
+  "versions": {
+    "pytest": "9.1.1",
+    "coverage": "7.15.4",
+    "pytest-gremlins": "1.16.0"
+  },
+  "distributions": [
+    [
+      "CairoSVG",
+      "2.9.1"
+    ],
+    [
+      "Pygments",
+      "2.21.0"
+    ],
+    [
+      "annotated-doc",
+      "0.0.5"
+    ],
+    [
+      "annotated-types",
+      "0.8.0"
+    ],
+    [
+      "attrs",
+      "26.1.0"
+    ],
+    [
+      "basedpyright",
+      "1.39.10"
+    ],
+    [
+      "cairocffi",
+      "1.7.1"
+    ],
+    [
+      "cffi",
+      "2.1.1"
+    ],
+    [
+      "coverage",
+      "7.15.4"
+    ],
+    [
+      "cssselect2",
+      "0.9.0"
+    ],
+    [
+      "defusedxml",
+      "0.7.1"
+    ],
+    [
+      "execnet",
+      "2.1.2"
+    ],
+    [
+      "hypothesis",
+      "6.165.10"
+    ],
+    [
+      "iniconfig",
+      "2.3.0"
+    ],
+    [
+      "jsonschema",
+      "4.26.0"
+    ],
+    [
+      "jsonschema-specifications",
+      "2025.9.1"
+    ],
+    [
+      "markdown-it-py",
+      "4.2.0"
+    ],
+    [
+      "mdurl",
+      "0.1.2"
+    ],
+    [
+      "nodejs-wheel-binaries",
+      "24.19.0"
+    ],
+    [
+      "numpy",
+      "2.5.2"
+    ],
+    [
+      "packaging",
+      "26.3"
+    ],
+    [
+      "pelicanbench",
+      "0.6.0a2.dev127+ge0d5844"
+    ],
+    [
+      "pillow",
+      "13.0.0"
+    ],
+    [
+      "pluggy",
+      "1.6.0"
+    ],
+    [
+      "pycparser",
+      "3.0"
+    ],
+    [
+      "pydantic",
+      "2.13.4"
+    ],
+    [
+      "pydantic_core",
+      "2.46.4"
+    ],
+    [
+      "pytest",
+      "9.1.1"
+    ],
+    [
+      "pytest-cov",
+      "7.1.0"
+    ],
+    [
+      "pytest-gremlins",
+      "1.16.0"
+    ],
+    [
+      "pytest-randomly",
+      "4.1.0"
+    ],
+    [
+      "pytest-timeout",
+      "2.4.0"
+    ],
+    [
+      "pytest-xdist",
+      "3.8.0"
+    ],
+    [
+      "referencing",
+      "0.37.0"
+    ],
+    [
+      "rich",
+      "15.0.0"
+    ],
+    [
+      "rpds-py",
+      "2026.6.3"
+    ],
+    [
+      "ruff",
+      "0.16.4"
+    ],
+    [
+      "shellingham",
+      "1.5.4"
+    ],
+    [
+      "sortedcontainers",
+      "2.4.0"
+    ],
+    [
+      "tinycss2",
+      "1.5.1"
+    ],
+    [
+      "ty",
+      "0.0.74"
+    ],
+    [
+      "typer",
+      "0.27.1"
+    ],
+    [
+      "typing-inspection",
+      "0.4.4"
+    ],
+    [
+      "typing_extensions",
+      "4.16.0"
+    ],
+    [
+      "webencodings",
+      "0.6.1"
+    ]
+  ],
+  "pelicanbench_version": "0.6.0a2.dev127+ge0d5844",
+  "conductor_submodule": "6e8f9a860bcdd6a2c423473c12e745200688c633 .agents/plugins/conductor (conductor-v0.4.1-18-g6e8f9a8)",
+  "input_sha256": {
+    "src/pelicanbench/svg_namespace_audit.py": "sha256:2c3630fd4c9e73046adb14aebd249844d8eb180f3990bacdf5677401f2bea2ad",
+    "tests/unit/test_svg_namespace_audit.py": "sha256:cebb223118b6069b721a8be9fc36f02008350c079fa6272e78aa0ff0f0ecdb47",
+    "pyproject.toml": "sha256:bbde1165de1ae5dfa188cb858e3325edaa3a4b5378f871af84087907cd464607",
+    "uv.lock": "sha256:fe6e3c99156f8453fa0c91a8fccd8c5832305eda30dd2fe48d38cb70849f483d",
+    "benchmark/protocol/v1-study-lock.json": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59"
+  },
+  "frozen_before": {
+    "checked_files": 61,
+    "mismatched_files": [],
+    "valid": true
+  },
+  "target": "src/pelicanbench/svg_namespace_audit.py",
+  "tests": [
+    "tests/unit/test_svg_namespace_audit.py"
+  ],
+  "scope": "non-normative SVG namespace diagnostic only; no canonical scoring changes",
+  "operators": [
+    "comparison",
+    "boundary"
+  ],
+  "executor": "subprocess",
+  "serial": true,
+  "per_mutant_seconds": 15,
+  "parent_budget_seconds": 600,
+  "mutation_cache_enabled": false,
+  "entire_available": false,
+  "implementation_or_release_qualification": false,
+  "baseline": {
+    "command": [
+      "/workspace/scratch/3c4570a55d88/issue168-gremlins/.venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/unit/test_svg_namespace_audit.py",
+      "-n",
+      "0",
+      "--randomly-seed=168",
+      "-p",
+      "no:gremlins",
+      "--junitxml=/workspace/scratch/3c4570a55d88/pelican-bench/artifacts/issue168/gremlins-boundary-repair/baseline-junit.xml"
+    ],
+    "returncode": 0,
+    "timed_out": false,
+    "wall_seconds": 6.500760020000143,
+    "log": "baseline.log",
+    "log_sha256": "sha256:52a0031f2803a2b0d356a556987b7594bd5c0a8b762e44c5eeb67b694f9ea25a",
+    "collected_tests": 19,
+    "reported_passed_tests": 19
+  },
+  "mutation_run": {
+    "command": [
+      "/workspace/scratch/3c4570a55d88/issue168-gremlins/.venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/unit/test_svg_namespace_audit.py",
+      "-n",
+      "0",
+      "--randomly-seed=168",
+      "--gremlins",
+      "--gremlin-targets=src/pelicanbench/svg_namespace_audit.py",
+      "--gremlin-operators=comparison,boundary",
+      "--gremlin-executor=subprocess",
+      "--gremlin-mutant-timeout=15",
+      "--gremlin-coverage-timeout=60",
+      "--gremlin-report=json",
+      "--gremlin-report=console"
+    ],
+    "returncode": 0,
+    "timed_out": false,
+    "wall_seconds": 92.50732533199971,
+    "log": "mutation.log",
+    "log_sha256": "sha256:c612ad11c42fdc93de901ffe94878c17abd97063eaa9dc15fa4731a0801fc550",
+    "collected_tests": 19,
+    "reported_passed_tests": 19
+  },
+  "mutation_summary": {
+    "total": 19,
+    "zapped": 19,
+    "survived": 0,
+    "timeout": 0,
+    "error": 0,
+    "pardoned": 0,
+    "percentage": 100.0
+  },
+  "report_sha256": "sha256:e4abf60c082674a800617ad18ae93a048f78faa3c054898e7ca69f62933208cd",
+  "raw_report_keys": [
+    "files",
+    "results",
+    "summary"
+  ],
+  "normalized_report_sha256": "sha256:1e31edfc9330520300cb2bad0585726af527bf85d7a931bee6598339d7a61968",
+  "total_trial_wall_seconds": 99.02154615400013,
+  "frozen_after": {
+    "checked_files": 61,
+    "mismatched_files": [],
+    "valid": true
+  },
+  "tracked_status_after": "M tests/unit/test_svg_namespace_audit.py",
+  "inputs_unchanged": true,
+  "only_test_overlay_present": true,
+  "prior_evidence_preserved": true,
+  "finished_at_utc": "2026-12-16T06:19:51.094801+00:00",
+  "interpretation": "Read mutation outcomes: pytest return code alone does not certify mutation quality. Existing full CI, coverage and mutation gates are unchanged."
+}

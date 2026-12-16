@@ -1,0 +1,80 @@
+{
+  "base_commit": "e0d58449216814749d20d735c456078ef79a1afe",
+  "canonical_edits_by_reviewer": false,
+  "changed_fields": [
+    "inputs.pyproject.toml",
+    "inputs.uv.lock",
+    "observed_at",
+    "runtime.python"
+  ],
+  "current_renderer_receipt_sha256": "e131aeb4752cfe3d007c880ca53828f22d68e3de3d4e8fe60a118a306e7e0861",
+  "decision": "approved_minimal_current_renderer_receipt_requalification_pending_full_harness_and_receiving",
+  "finding": "Adding the feedback dependency group changed pyproject.toml and uv.lock; the old current engineering receipt bound their prior bytes and correctly failed the T14 current-conformance guard.",
+  "open_material_findings": [],
+  "pending_validation": [
+    "Root full harness attempt 2 must complete successfully and be retained.",
+    "Actual protected PR head and receiving main must qualify before reception is claimed."
+  ],
+  "performed_validation": {
+    "method": "Read-only diff, JSON/log comparison and byte/hash inspection of existing source and retained outputs.",
+    "test_or_qualification_workloads_executed": []
+  },
+  "preservation": {
+    "all_frozen_file_sizes_and_sha256_verified": true,
+    "frozen_file_count": 61,
+    "frozen_lock_identical_to_base": true,
+    "frozen_protocol": "PB-PROTOCOL-2026.08-r10",
+    "historical_renderer_packet_binding_matches": true,
+    "historical_t14_renderer_and_packet_identical_to_base": true,
+    "prior_reviews_unchanged_sha256": {
+      "artifacts/issue168/independent-final-review.json": "bd84a3ff199f857a2ebdb2fc484c2341e4a4cc018940f439267a9c1414237c46",
+      "artifacts/issue168/independent-review.json": "a8fb0e85302aeda2876915f6bf87f1f4f07472b766621f34ebae3646928a90be"
+    },
+    "qualifier_validator_contract_test_and_render_implementation_unchanged": true,
+    "reference_fixture_receipt_identical_to_base": true
+  },
+  "previous_main_renderer_receipt_sha256": "e5dcc6d963d748d36210b46524a4721b31633a15a4b21f24221ccfd4d4bd2ae2",
+  "remote_mutations_by_reviewer": false,
+  "repair": "The author executed the existing qualifier and regenerated only the current engineering receipt. No validator or rendering implementation changed.",
+  "retained_execution_readback": {
+    "all_authority_effects_false": true,
+    "bridge_differing_pixel_fraction": 0.0,
+    "bridge_materially_different": false,
+    "bridge_maximum_channel_error": 0.0,
+    "bridge_mean_absolute_error": 0.0,
+    "bridge_renderer": "Inkscape CLI",
+    "canonical_renderer": "CairoSVG 2.x",
+    "case_source_and_observed_render_hashes_match_reference": true,
+    "evidence_level": "E2",
+    "public_fixture_cases_passed": 2,
+    "qualification_log_matches_current_receipt": true,
+    "receipt_passed": true,
+    "reported_author_exit_code": 0,
+    "runtime": {
+      "CairoSVG": "2.9.1",
+      "Pillow": "13.0.0",
+      "cairo": "1.18.4",
+      "numpy": "2.5.2",
+      "python": "3.14.11"
+    }
+  },
+  "reviewed_at_utc": "2026-12-16T06:50:42.215029+00:00",
+  "reviewed_sha256": {
+    "artifacts/issue168/renderer-qualification.log": "91601e4c5b56a751b91adec2e7da05ca9d15d8ba4c4786b7ee4848b2590f4c84",
+    "benchmark/evidence/advisory/t14/pending-freeze-decision.json": "288996280175f35b306bba5b852e92fef70e51531e4b41e877e736967efc2883",
+    "benchmark/evidence/advisory/t14/renderer-toolchain-lock.json": "83118c55c4e48315001814ab9c9cffa57dacb231ac428c2446a227d0ce2b7c11",
+    "benchmark/protocol/v1-study-lock.json": "31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+    "benchmark/toolchains/renderer-current.json": "e131aeb4752cfe3d007c880ca53828f22d68e3de3d4e8fe60a118a306e7e0861",
+    "benchmark/toolchains/renderer-reference-main-2e215c6.json": "c91ba9b0fb4103bb85545d40a6c9725daf0444145e102fa3a7ba86680e9ea8de",
+    "pyproject.toml": "c3c7372dae54b1588370166ef71bb91b9a54275782ac0595bc8b3c098fc0bb3a",
+    "scripts/qualify_renderer_toolchain.py": "5d6c8d7228d8c18cb147cb877fb6ffab8030c5c8bc735a36dd349f3926d16e09",
+    "scripts/validate_t14_prefreeze_preparation.py": "393b197edca5981d16d621f6b6843c9c6ee1f1839a4b89422dab15b624ee7196",
+    "src/pelicanbench/render.py": "223c3c8b63f3807ed70c256b9befb6c7346f5100a1cf63deb7a6b3b565182b02",
+    "tests/contract/test_t14_prefreeze_preparation.py": "ab8ee2cac390332f8c0552c3dd962a2d8d2cc829d934733a272fc58d462a53e5",
+    "uv.lock": "dcc69a7a7779ab25439f6d958bcf711dea4db589323feb63999257767a50074d"
+  },
+  "reviewer": "/root/pelican_ci_closeout",
+  "reviewer_written_file": "artifacts/issue168/renderer-repair-review.json",
+  "schema_version": "pelicanbench.renderer-repair-review.v1",
+  "scope": "Two public reference fixture renders and an Inkscape bridge under the current locked inputs. The regenerated engineering receipt does not replace historical freeze/custody evidence or confer human-rating, empirical-promotion, publication or independent-reproduction authority."
+}
