@@ -1,0 +1,441 @@
+{
+  "artifacts": [
+    {
+      "bytes": 358197,
+      "path": "python-versioning-qualification-final-review/pelicanbench-9.8.7a2-py3-none-any.whl",
+      "sha256": "sha256:9764b2ef0a6ca2e1919a53c953b13cf78cf55932d7cc50b7fb8586d9e4c48eef"
+    },
+    {
+      "bytes": 360782,
+      "path": "python-versioning-qualification-final-review/pelicanbench-9.8.7a2.tar.gz",
+      "sha256": "sha256:2ec9ce10b9881eac2a84e62ed857c0bbc96308aaed93cf63e4d9afdc42260e73"
+    },
+    {
+      "bytes": 358383,
+      "path": "python-versioning-qualification-final-review/pelicanbench-9.8.7a3.dev1+g50f4876-py3-none-any.whl",
+      "sha256": "sha256:225a49c88470de4c3b8aeb318c665911fb2e0e2627f49a7341f722055b81ec6b"
+    },
+    {
+      "bytes": 358508,
+      "path": "python-versioning-qualification-final-review/pelicanbench-9.8.7a4.dev0+g50f4876.d20260802-py3-none-any.whl",
+      "sha256": "sha256:d173ac822168035d288dbdc705d66eac9ec56683991e52d1a0346eae6a6588c5"
+    },
+    {
+      "bytes": 964,
+      "path": "python-versioning-qualification-final-review/CITATION.cff",
+      "sha256": "sha256:caaec357ad51be8624e8dbab1614f107628d8128e72a88fcfc1d8167efca405a"
+    },
+    {
+      "bytes": 1589,
+      "path": "python-versioning-qualification-final-review/codemeta.json",
+      "sha256": "sha256:25f4ae1ce3436a0fa2fabef7c0775bdd479d79cd06fc962572cd7bcdbef3e77d"
+    }
+  ],
+  "assertions": {
+    "actual_repository_tags_modified": false,
+    "actual_repository_tags_sha256": "sha256:d9a777fc83cc5b314c0fe1612005682c042cc3493b1a2f269a254f7b2ae7ad6a",
+    "inaccessible_origin_rejected": true,
+    "lock_unchanged": true,
+    "missing_git_rejected": true,
+    "sdist_rebuild_wheel_identical": true,
+    "shallow_deepened": true
+  },
+  "commands": [
+    {
+      "check": "tool version",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "record actual repository tags",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "fixture git init",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify fixture --show-toplevel",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify fixture --git-common-dir",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify fixture --absolute-git-dir",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "fixture git add",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify fixture --show-toplevel",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify fixture --git-common-dir",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify fixture --absolute-git-dir",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "fixture git commit",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify fixture --show-toplevel",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify fixture --git-common-dir",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify fixture --absolute-git-dir",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "fixture git tag",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "tagged",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "generate release metadata",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify actual distributions",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "install exact tagged wheel",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "locked editable sync",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "installed editable version",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "rebuilt-from-sdist",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "install sdist-rebuilt wheel",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify fixture --show-toplevel",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify fixture --git-common-dir",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify fixture --absolute-git-dir",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "fixture git add",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify fixture --show-toplevel",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify fixture --git-common-dir",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify fixture --absolute-git-dir",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "fixture git commit",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "locked editable sync",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "installed editable version",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "development",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "install development wheel",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "create isolated shallow clone",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "create isolated shallow clone",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "confirm shallow fixture",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "reject shallow release preflight",
+      "expected_success": false,
+      "returncode": 1
+    },
+    {
+      "check": "deepened-build",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "confirm complete history",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "make fixture origin inaccessible",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "inaccessible-origin-rejected",
+      "expected_success": false,
+      "returncode": 2
+    },
+    {
+      "check": "verify fixture --show-toplevel",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify fixture --git-common-dir",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "verify fixture --absolute-git-dir",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "fixture git tag",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "locked editable sync",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "installed editable version",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "dirty",
+      "expected_success": true,
+      "returncode": 0
+    },
+    {
+      "check": "reject dirty release preflight",
+      "expected_success": false,
+      "returncode": 1
+    },
+    {
+      "check": "missing-git-rejected",
+      "expected_success": false,
+      "returncode": 2
+    },
+    {
+      "check": "verify actual repository tags unchanged",
+      "expected_success": true,
+      "returncode": 0
+    }
+  ],
+  "complete_receipt": {
+    "path": "artifacts/python-versioning-qualification-final-review.json",
+    "sha256": "sha256:33a00821c0cd6b2662a161cea6aa5b30cc247d67c6775c133799dd4dee835acd"
+  },
+  "evidence_level": "E2",
+  "fixture_tag": "v9.8.7-alpha.2",
+  "post_receive_binding": "post-upstream-qualification-binding.json",
+  "published_release": false,
+  "python": "3.14.4 (main, Apr 14 2026, 14:26:14) [Clang 22.1.3 ]",
+  "retention": "Complete receipt, actual distributions and command outputs are in pelican-bench-t09-t20-implementation-20261216.zip. Artifact paths retain their original receipt-relative meaning.",
+  "schema_version": "pelicanbench.python-version-qualification-summary/1",
+  "source_files": {
+    ".gitignore": "sha256:3d389fcda677c90b93c44e57b21907aebbdaff721e9c0a166e11db54bc14ec3d",
+    "CITATION.cff": "sha256:52f27cdcd36311f889edfd56a24c51ad487c7214f783bc670ae44bee1d4bc73f",
+    "LICENSE": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "README.md": "sha256:68864642d7d28d24ae40c22243c640fc6411eef79a62bbcb83d47717bb9d09c6",
+    "benchmark/fixtures/svg/pelican-bicycle-valid.svg": "sha256:45b791c67d492e778ea3179c3c0de900c0c69765621e69959ba9b2291fe78a5a",
+    "codemeta.json": "sha256:58b0af2a579017b63a1667df2bf0b1e98c1e23406653c8083c4b7339a27afaa0",
+    "pyproject.toml": "sha256:bbde1165de1ae5dfa188cb858e3325edaa3a4b5378f871af84087907cd464607",
+    "scripts/check_installed_wheel.sh": "sha256:40b9852e695d6e330161ebdef72962be0c6902c89b2e0d9ef615caa882e36ebe",
+    "scripts/check_release_inputs.py": "sha256:ebdafca70a034a3adefa063a85c2648a53f9e0906974225947b25f9435d44e58",
+    "scripts/qualify_python_version.py": "sha256:9d63dcd3bb3ddd986290b59423b2a396ed9437b9158f67b061bf458e140a4840",
+    "src/pelicanbench/__init__.py": "sha256:5db25a69d2e6b19ed7053ef23a5dc2c301f1d75f700a91ad7214cd3dfd82248b",
+    "src/pelicanbench/adapters.py": "sha256:5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+    "src/pelicanbench/application.py": "sha256:fb8ce0d4ef7dc2966eb1b3a6858c51b871646a8a4cf24b65c6114cd730e6e513",
+    "src/pelicanbench/assurance.py": "sha256:405a6c3b8efa71e366b2de030533ac6646ae7dab94fbaadd4fa0d929a9aafed5",
+    "src/pelicanbench/autonomous.py": "sha256:4f226f1ef1b92e27011b53763c1541d08fab437c0459639dde85836fa1f5f9a1",
+    "src/pelicanbench/blinding.py": "sha256:073d82d455a34783bd3fbe5331b0fbfd7d0cabe4b49cb6455b9c1ad2c4730298",
+    "src/pelicanbench/calibration.py": "sha256:146bc231c9e738f217e235808cf3d28b27aca038687102768f129e175e7fd8b1",
+    "src/pelicanbench/calibration_ops.py": "sha256:6eddc2fc6413df958d47dd04164397afa6c70f8d20eca6a35fc3644ac7c0f824",
+    "src/pelicanbench/campaign.py": "sha256:89697246994d6041401727fa5f4e769fee05336c3bb75251f4142512b0dfe1da",
+    "src/pelicanbench/campaign_store.py": "sha256:c72cb9a07094a08b1f8f18e76f40d741452162251eed0f734dea05fc1e0d233d",
+    "src/pelicanbench/campaign_worker.py": "sha256:2e7526b9cae696edef5c8417e700d78197e02930e78157e7ebae5e24b7717430",
+    "src/pelicanbench/candidate.py": "sha256:84ff31c85d8672e466643e5766af97c1720bc273382dca1b8e29aa19c551d2cd",
+    "src/pelicanbench/canvas.py": "sha256:5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+    "src/pelicanbench/challenge.py": "sha256:20f8a217df8b214c79c4c4a1d9f1351f466def11a2e2143b37d129083742dc7f",
+    "src/pelicanbench/cli.py": "sha256:d0444e7c8525e370573bad0f67b15160801925a4c8eaa5b0cab3af784ca77030",
+    "src/pelicanbench/coercion.py": "sha256:3dcb28e36b859984d03daf332f05ee29d300754a3ed10ad17b7d08658a126c55",
+    "src/pelicanbench/conductor_docs.py": "sha256:f825f1a2cfbe420a78c902c07923d0a36a9e7d1f665ae6b28e83b3f632ea5061",
+    "src/pelicanbench/contracts.py": "sha256:3887e73a62a3f9fe20dd74392baa2ce778cff11205bf9fd4bb017db5eb11625e",
+    "src/pelicanbench/corpus.py": "sha256:b6409037c2805e861666f4c3ce91bc0d8cb8fffd70311b0fd3f834cf2f68d5e9",
+    "src/pelicanbench/corpus_cli.py": "sha256:e2d0d6318dbb14a417ae41bd3f62d36498a4ea17a893fa7a5673d48d0f99a54c",
+    "src/pelicanbench/crossed_candidate.py": "sha256:a0c39f32aa98d076ddbc9e19edb9a5faae723bf60dd797ccc8508de07ba31788",
+    "src/pelicanbench/crossed_reml.py": "sha256:23d069573f7d490dee13fb6bbcd1cca8a0d5822c1f05546962150ecbc7504359",
+    "src/pelicanbench/crossed_scalable.py": "sha256:bfe52f17c7c3598f0f2659ab24d5cd982e78a25b0dc9ce8ca7c1ee6f3def8f4e",
+    "src/pelicanbench/cycling.py": "sha256:4ca896b5701f743504c64d657e32196b5fc509a34aed3ec3cb663c2dd3cee90f",
+    "src/pelicanbench/cycling_cli.py": "sha256:da711eabf33cf49cd418aa16d74fc1d101b8dd3f8058150473592c9fcdd6ae6b",
+    "src/pelicanbench/design_assurance.py": "sha256:8809b4ff0336d498e25aceb2d527d995369813e0d2eebb82b916e91425a59d8d",
+    "src/pelicanbench/drift.py": "sha256:91773b8b3712fac52bee5621c1eec7b93cc692b4f477de2de2da7adba56be4fe",
+    "src/pelicanbench/ecosystem.py": "sha256:565cecd20291e00706ac4779d3f65e4b5010172b5ce6a0accdde75b6789d3413",
+    "src/pelicanbench/empirical_nlp.py": "sha256:7d968f9f4dc7b42403b451cab2cb6d3754f46fb4e1a3edfe2fe7411d3da9ad0d",
+    "src/pelicanbench/environments.py": "sha256:456fac066cefb34caa461548b25f9f6510abfd80b3fd69851e4cb7fe6df8fc07",
+    "src/pelicanbench/event_logging.py": "sha256:05aa326e1d67ca35f5304db4d94dcc79e5e1544021c38ca2a0990e6b68068b22",
+    "src/pelicanbench/explorer.py": "sha256:56535a51031a52c0cfdb629f51b8c29410337e988b5aceedaf4fe3cc3f9649d6",
+    "src/pelicanbench/fuzzing.py": "sha256:84cc19460b9eaf6a1da2ef42d94207cbe18814779b03790fc775478837e76293",
+    "src/pelicanbench/hub_publication.py": "sha256:e517b62cc62921a3a4d40860b0c70f1fc9d486d1dd3e5b94d702cc38191c1604",
+    "src/pelicanbench/human_collection_http_v2.py": "sha256:af93c12ef309d2491cbe903ef54109416460d63ad547833029fbe0d0acaaa4d3",
+    "src/pelicanbench/human_collection_operations_v2.py": "sha256:75b9dadf7de199284a6b1d6a949a0e79e8270fc98e8357f6e181bff375613c01",
+    "src/pelicanbench/human_collection_v2.py": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7",
+    "src/pelicanbench/human_eval.py": "sha256:a841f8b620449ea2fad74116757457a415a523212e80e53ee1ea04f65282e8d8",
+    "src/pelicanbench/human_reference.py": "sha256:56a019b2243d3865ca4bd2f3beefdb358197c81f4bd80db93268f909e22f5dc2",
+    "src/pelicanbench/human_study.py": "sha256:5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "src/pelicanbench/human_study_exchange.py": "sha256:bbf38bd6eae2e500bdabce990a450c435c15c579188119e37883199faf01991c",
+    "src/pelicanbench/image_analysis.py": "sha256:3cfa03774dbcbb9eecc24111591c8440180a7bd432526640a9f084a97badb30c",
+    "src/pelicanbench/interoperability.py": "sha256:7fcab77be36ff919706912e7ecac9f860137520d699418084054a6a545487b56",
+    "src/pelicanbench/io.py": "sha256:39b1f7c0dad9765ba2b51c0f0253ff98008c3283e1e141c5e2f28a76c4ae6014",
+    "src/pelicanbench/judge_calibration.py": "sha256:d36f6815c993a345c437a0d33e55426feaf629a80761a554148f82b03285d855",
+    "src/pelicanbench/judge_firewall.py": "sha256:fe8cd3a9d2d3c39190a7694578af6cd1fa62c8d3b6c07ba5bee552bb5c5315b6",
+    "src/pelicanbench/longitudinal.py": "sha256:21a18f7c74ace89204128480da6f90842ffe13ddecfd2435b1e21991e53cab32",
+    "src/pelicanbench/manifest.py": "sha256:e062c0e8e43f2408da091ddcabda2011f29857119185607a53bf258417dfd6e1",
+    "src/pelicanbench/media_contracts.py": "sha256:49f2c66e3b88aa18a3e32c84d24f8b2ac230748864c51ef2a857f9efea9dbe9c",
+    "src/pelicanbench/metamorphic.py": "sha256:42b036728b546cbbbc0cb2198da7171fbd8a4554cf1c3c6730f2f352cebf97ef",
+    "src/pelicanbench/mock_services.py": "sha256:7eb002338ba0b66af147f629b830a69554c91da676279c1eddd6ad688a5eef72",
+    "src/pelicanbench/models.py": "sha256:8f59118fe8c926a18125e8f64e2c435c3c939236c81b3c9345eba136c7996e3a",
+    "src/pelicanbench/ontology.py": "sha256:c1eb03c9ea3d4fbf6f67afae33787dfed0fb7ef41f47a6bd3215f8fa600aa8d7",
+    "src/pelicanbench/optional_runtime.py": "sha256:9682c542f779e1cedf07c6ede60a01bd5df176a5c8afe6c981c76c2377513ee3",
+    "src/pelicanbench/pilot.py": "sha256:6a833f851727cb97c56ff2a76cab97bd13e5042cf8b813a0d374c68eaf9043dc",
+    "src/pelicanbench/power_simulation.py": "sha256:652ff2065c79a441ccc7683cc7d75f2ced685e6c2f965cf5b3cce518e19df72d",
+    "src/pelicanbench/prospective.py": "sha256:13a0c261c116fcb0a690132ca765c2f0923e945e29d6650f0fd6f21c27b6e7f1",
+    "src/pelicanbench/protocol.py": "sha256:2b78a23c7dff8f0a90eb43dbd012e2db1b2ee70c5d89a35eea7df12b10c840d7",
+    "src/pelicanbench/provenance.py": "sha256:2042d77dacd3ed922dbed058b22971209d31e8a6a4b83c08df81bb1073fb63ed",
+    "src/pelicanbench/publication.py": "sha256:15e280f3b4941b8943d11d249e89f2bd4036da5a7aec93d3fa07c82de4e25654",
+    "src/pelicanbench/publication_references.py": "sha256:98e8345d043d27ae5dfcd10918f4c9dcb1c585b360ddd07894b524bbf667c7b8",
+    "src/pelicanbench/py.typed": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/pelicanbench/qualification.py": "sha256:67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+    "src/pelicanbench/qualification_readiness.py": "sha256:22e14866e57f62756252a0832d73a689ab8d519dea0e343a12186acd7ffc938f",
+    "src/pelicanbench/qualification_runner.py": "sha256:26772ab65a18385d385b339b0cb896d3632f8af41f917071a49b5aa92c51c62d",
+    "src/pelicanbench/reassessment.py": "sha256:21543dcf8866d0b2fcdf3997d445f1308d6929dbfd6fa9c6c5feb4ab512e7ca8",
+    "src/pelicanbench/registry.py": "sha256:f009c3839bac34b61d292f023ab70ee7c82529aac9184f62831229bafb9c3b0b",
+    "src/pelicanbench/release_manifest.py": "sha256:52fd973ffea41b5cd91d66910121ea9097d0e40690020f2fd1c85ea4cdb93a5e",
+    "src/pelicanbench/release_packaging.py": "sha256:f6f5b2fddf5c304bc81f9c39d2ec7e64ed1c5b6ccb5db456b610b4a0f0c1f495",
+    "src/pelicanbench/release_records.py": "sha256:a8ae79b3722c8192d1ac9a8f29471a030e0b7cc44f3a3fb160ac6f924ea86664",
+    "src/pelicanbench/render.py": "sha256:223c3c8b63f3807ed70c256b9befb6c7346f5100a1cf63deb7a6b3b565182b02",
+    "src/pelicanbench/render_bridge.py": "sha256:36e5e8a430997ed1ea79a1b981d241b0bea255667343fcbf016f65a76b6d8c1a",
+    "src/pelicanbench/rendered_text_audit.py": "sha256:8a57f4da2b4d57c7ccf0d7e699e8a934ece6bcd98f981f6927c96c2c9dc44bd0",
+    "src/pelicanbench/repair.py": "sha256:7a09463525fb55dd1a13aeaa204a69b48457384dcb5f7574fa6039e572d63bce",
+    "src/pelicanbench/response_retention.py": "sha256:a66a2c4661998e85c3d04c030ef2d1cc914423a5035e6cb415cd42bd3b57d4b9",
+    "src/pelicanbench/runner.py": "sha256:3dee4af1143486d5cf49e6158ff719743c38fea6672d1d3d231713ed508d1c27",
+    "src/pelicanbench/scene_cli.py": "sha256:53cd00b9a468608aa2e1cd97738f0929509dc363385ba8e9834af0b4d37e0f3e",
+    "src/pelicanbench/scenes.py": "sha256:b612fa32bce81859c39985524236e953559d1a9faf700a868ff264aec91d8560",
+    "src/pelicanbench/scoring.py": "sha256:ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+    "src/pelicanbench/self_learning.py": "sha256:0a52d4fa6077eb676a3eee35e8f171702446137c3d310ba16eba986482e1017c",
+    "src/pelicanbench/semantic.py": "sha256:20669b902b91fe09579af02d2a18eb04b549fc37c1c2a182208e5f2637d96339",
+    "src/pelicanbench/simon_archive.py": "sha256:5b8da606f8e98ec3d73e62e59062f523fcb3cb223e7494c4ff95eaa54015a032",
+    "src/pelicanbench/simon_corpus.py": "sha256:a2c7a7596b99ad80e5797ae1df24ccd9e57ab7eb199f9136f5e9ca9cbe95d2e6",
+    "src/pelicanbench/simulation.py": "sha256:7d6a60a7e092ebc50da22ac45828de317ec25d2e7c462c28879a2a24433bb5e0",
+    "src/pelicanbench/source_rights.py": "sha256:e38217cb72063a87e6a72e5289065476a7aac2ba766ee0bf7d5e83b318839d3c",
+    "src/pelicanbench/statistics.py": "sha256:30bd67de61bb6caa384f6fdfb2222747b66e5a2fb029debdd2578eab36148f6d",
+    "src/pelicanbench/study_freeze.py": "sha256:a7ea32d11271eb9d88aa48ca0c28270896fa2e75b7a722e2611a02c35d256ac9",
+    "src/pelicanbench/svg.py": "sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f",
+    "src/pelicanbench/svg_namespace_audit.py": "sha256:2c3630fd4c9e73046adb14aebd249844d8eb180f3990bacdf5677401f2bea2ad",
+    "src/pelicanbench/t14_custody.py": "sha256:30e60da08988d8a3efe6954fecdd7555264b99f2f3bd1e4a46b9e93df07d047f",
+    "src/pelicanbench/t14_rating.py": "sha256:59a4e856b158dca424fa10bb9dfe6585f3c56b11c7241dd50db904367cd65e30",
+    "src/pelicanbench/t14_statistics.py": "sha256:62cae96da011730cefb95a49c4561bb74434789a25011118cb912dce03a10075",
+    "src/pelicanbench/taskgen.py": "sha256:a13d6ddaa70ef5de6f9d366366d2d484cfb75c36750ce7a30c70b8365e573845",
+    "src/pelicanbench/timeutil.py": "sha256:de999cd3bb2b476724c11747ffb9491acc6a761eb56f3fc12825197f99213fd4",
+    "src/pelicanbench/trajectory.py": "sha256:e31b584c4b4ffb3bea6692af4e0768a1f8b20ab9f52585dbc0c9b8fbf1dca1be",
+    "src/pelicanbench/validation.py": "sha256:1b5337af18f9cbe0e7c038edf5cc690239ee562cbc621b707239016eac80da45",
+    "src/pelicanbench/verification.py": "sha256:51e2008bb713be62e344d3ae7d24621d3e91cec152b68cddfbaec012a2259d57",
+    "src/pelicanbench/versioning.py": "sha256:7c82ae05adc105db53d57a9334a2b32f20d793297a0599e2c4e3aeb652d00783",
+    "src/pelicanbench/workgraph.py": "sha256:d0bfb387458d5ec526e769d6f128b9ad10e8e677f8a9aa8c522f97a4835355b3",
+    "uv.lock": "sha256:fe6e3c99156f8453fa0c91a8fccd8c5832305eda30dd2fe48d38cb70849f483d"
+  },
+  "status": "passed",
+  "uv": "uv 0.11.8 (x86_64-unknown-linux-gnu)",
+  "versions": {
+    "development": "9.8.7a3.dev1+g50f4876",
+    "dirty": "9.8.7a4.dev0+g50f4876.d20260802",
+    "retagged": "9.8.7a3",
+    "tagged": "9.8.7a2"
+  }
+}

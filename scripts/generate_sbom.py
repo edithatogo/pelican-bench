@@ -20,6 +20,7 @@ from typing import Any
 
 from pelicanbench.io import content_hash
 from pelicanbench.timeutil import utc_now_iso
+from pelicanbench.versioning import project_version
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME_RE = re.compile(r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)")
@@ -138,6 +139,7 @@ def _source_files() -> list[dict[str, Any]]:
 def build_sbom() -> dict[str, Any]:
     pyproject = tomllib.loads(_source_bytes("pyproject.toml")[0].decode("utf-8"))
     project = pyproject["project"]
+    software_version = project_version(project)
     root_id = "SPDXRef-Package-pelicanbench"
     lock_bytes, _ = _source_bytes("uv.lock")
     candidates = _locked_dependencies(tomllib.loads(lock_bytes.decode("utf-8")), project["name"])
@@ -151,7 +153,7 @@ def build_sbom() -> dict[str, Any]:
         {
             "name": str(project["name"]),
             "SPDXID": root_id,
-            "versionInfo": str(project["version"]),
+            "versionInfo": software_version,
             "downloadLocation": "https://github.com/edithatogo/pelican-bench",
             "filesAnalyzed": True,
             "packageVerificationCode": {
@@ -167,7 +169,7 @@ def build_sbom() -> dict[str, Any]:
                 {
                     "referenceCategory": "PACKAGE-MANAGER",
                     "referenceType": "purl",
-                    "referenceLocator": f"pkg:pypi/{project['name']}@{project['version']}",
+                    "referenceLocator": f"pkg:pypi/{project['name']}@{software_version}",
                 }
             ],
         }
@@ -244,7 +246,7 @@ def build_sbom() -> dict[str, Any]:
         ),
         "creationInfo": {
             "created": utc_now_iso(),
-            "creators": [f"Tool: pelicanbench-generate-sbom/{project['version']}"],
+            "creators": [f"Tool: pelicanbench-generate-sbom/{software_version}"],
             "comment": (
                 "Python candidates describe the reviewed universal uv.lock across all extras "
                 "and platform markers; this is not an installed-runtime attestation or an "

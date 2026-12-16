@@ -9,7 +9,7 @@ This guide explains the environment, expected outputs and the next commands.
 | --- | --- |
 | Git with submodule access | Retrieves the exact Conductor plugin commit required by repository validation. |
 | Python 3.14 | The principal CI interpreter. `pyproject.toml` permits 3.14 or later; that does not establish qualification of every later interpreter. |
-| uv 0.11.8 | Matches principal CI. Install it in an environment you control using the hash-enforcing README command and [reviewed wheel hashes](../tooling/uv-bootstrap-requirements.txt). |
+| uv 0.13.15 | Matches principal CI. Install it in an environment you control using the hash-enforcing README command and [reviewed wheel hashes](../tooling/uv-bootstrap-requirements.txt). |
 | Native Cairo library | Required by CairoSVG to produce PNGs. Building dependencies may also require a C compiler, Python headers and libffi headers. |
 
 [CairoSVG's installation guidance](https://cairosvg.org/documentation/#installation)

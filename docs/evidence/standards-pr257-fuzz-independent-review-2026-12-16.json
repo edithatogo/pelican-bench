@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-16T01:06:29.290665+00:00",
+  "scope": "Bounded fuzz reception after PR257 dynamic-version migration; no production edits or full-harness claim.",
+  "verdict": "passed",
+  "source_unchanged": true,
+  "historical_evidence_unchanged": true,
+  "historical_evidence_sha256": {
+    "/workspace/scratch/d339addda7e3/fuzz-corpus-models-final-20261216/summary.json": "sha256:492956f14022199365ed5204c34ac967c2c8bd96789d0007160d8293b40b4d6b",
+    "/workspace/scratch/d339addda7e3/fuzz-corpus-models-final-20261216/validate.py": "sha256:5459c2932334bfe8deffc543114b33e5f453d4cb19d223cdc00284a627d62265",
+    "/workspace/scratch/d339addda7e3/fuzz-corpus-models-final-20261216/wrong-oracle/failure/failure.json": "sha256:5190c86f79485a07ab4e41f3f45bd61117ce7f11779dd792a576a60a047f320b",
+    "/workspace/scratch/d339addda7e3/fuzz-corpus-models-final-20261216/wrong-oracle/failure/original.svg": "sha256:7a4a3ecebb6ff9660a8de3fcd45338282ad992c9048be2b888ef9ec5c5b4eb5a",
+    "/workspace/scratch/d339addda7e3/fuzz-corpus-models-final-20261216/wrong-oracle/failure/candidate.svg": "sha256:7a4a3ecebb6ff9660a8de3fcd45338282ad992c9048be2b888ef9ec5c5b4eb5a"
+  },
+  "identity_sha256": "sha256:15e1e2afd0f324d74859f77614d4427f03704921acfe2fedf10721a73e8cd0f9",
+  "summary_sha256": "sha256:9350814abbd8bfb0ebf871572f9a5e6863e37ad84501eba4fa571278e8f8f46d",
+  "qualification_script_sha256": "sha256:5aa1c8c03eb6a8454f18c0c3a6214c93fa1e785182ca785bbc59f9c464d7c557",
+  "focused_tests_passed": 36,
+  "campaign_evaluations": 414,
+  "historical_replay_rejected_before_evaluation": true,
+  "current_wrong_oracle_replay_verified": true,
+  "current_actual_exception_reduction_and_replay_verified": true,
+  "limits": [
+    "Not native edge-instrumented or an evolving corpus",
+    "External whole-process deadline, not per-call isolation",
+    "Runtime version binding is not a hermetic native-library digest",
+    "Original source is retained for exact corpus oracle mismatches",
+    "Editable distribution version observed separately; fuzz behavior never requests it.",
+    "Earlier receipts remain evidence for their historical source/runtime identities.",
+    "Controlled injected exception is a synthetic witness, not a discovered vulnerability."
+  ]
+}

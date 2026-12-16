@@ -1,0 +1,71 @@
+{
+  "coverage_combined_percent": 92.43,
+  "execution": {
+    "base_commit": "97bcdd35c4020e7ed7276cb897d8e1ffe700266e",
+    "bootstrap": {
+      "binary_sha256": "sha256:47c768c92ed361f861eb2dad29f78737499b32cb5c4580cbac094fcba02d68b4",
+      "path": "/workspace/scratch/d339addda7e3/uv-advisory-remediation-20261216/uv-env/bin/uv",
+      "requirements_sha256": "sha256:89d38170d7aabd57cbe56fb66fe7b826ec80be6b7455801d159c7f038ecaf9b6",
+      "version": "uv 0.13.15 (x86_64-unknown-linux-gnu)"
+    },
+    "changed_inputs": [],
+    "command": [
+      "bash",
+      "scripts/harness.sh"
+    ],
+    "elapsed_seconds": 453.897,
+    "finished_at": "2026-12-16T00:48:34.406361+00:00",
+    "harness_ok": true,
+    "input_count": 1249,
+    "input_manifest_sha256": "sha256:6e99e0558d455324c074fb6ec66788711033c334284326f6c5143de7c74aade5",
+    "log_sha256": "sha256:17a715fe81fb46ff994a1b6190588c7d1734e56c9a7eb12f21c273ad29277474",
+    "pytest_summaries": [
+      "======= 2581 passed, 8 skipped, 58 subtests passed in 172.21s (0:02:52) ========"
+    ],
+    "reported_skips": [
+      "Vale lane skipped: executable unavailable; repository-native prose audit passed.",
+      "Rust lane skipped: cargo unavailable.",
+      "Mojo lane skipped: compiler unavailable.",
+      "Nightly Rust lane skipped: nightly toolchain unavailable.",
+      "Free-threaded lane skipped: install with `uv python install 3.14+freethreaded`.",
+      "Entire runtime check skipped: CLI unavailable; project settings are validated."
+    ],
+    "retained_outputs": {
+      "coverage.xml": "sha256:79e249f888308b51a54aba62ec36b7d9d93324deb8bd7791eb0a9e9813130ac1",
+      "mutation-smoke.json": "sha256:6e08df07b8dcba65df375e390b2d5f424347c73a039a707ef8c9b4fd703424e6",
+      "prose-audit.json": "sha256:07fac7afd4740108d79b0c159be97182cf61898ac23b372cac7f18b6624a7c1a",
+      "quality-gate.json": "sha256:2a5889def510cb1b55c844786cda93d32ac2e6fc232ff5022d08d4b895af5f18",
+      "static-audit.json": "sha256:c155f8e9180baf29018bdea6bc4045004bc5a2e5ae1562565ff4746b52b5a2b5",
+      "test-taxonomy.json": "sha256:e97fa74b0c7813af73ebcff60b72143e48fcf45d8668bfbd6bafbeaa0c6c5a26",
+      "toolchain-preflight.json": "sha256:582f7b6d93c5f6f23421643c0d44e1e0b8e086ea9bde585bb32670b360ca91cb"
+    },
+    "returncode": 0,
+    "schema_version": "pelicanbench.full-harness-execution.v1",
+    "scope": "Current working-source engineering harness. Historical evidence archives are retained but excluded from concurrent-source bindings. Hosted receiving remains separate.",
+    "source_unchanged": true,
+    "started_at": "2026-12-16T00:41:00.510072+00:00",
+    "started_base_commit": "97bcdd35c4020e7ed7276cb897d8e1ffe700266e",
+    "verbosity_only_diagnostic": "PYTEST_ADDOPTS=-vv; selection, assertions and timeouts unchanged",
+    "working_changes_included": true
+  },
+  "first_head_dependency_review": {
+    "advisories": [
+      "GHSA-hq85-5cpj-mr62",
+      "GHSA-4gg8-gxpx-9rph"
+    ],
+    "conclusion": "failure",
+    "head_sha": "97bcdd35c4020e7ed7276cb897d8e1ffe700266e",
+    "run_id": 49682976005
+  },
+  "frozen_workflow_hold": "not_applied; both remain active",
+  "historical_receipt_sha256": "sha256:9783c96f7b2c6d4374c5f621e1eff2dd5de1728332a40df99f09ec34873e7af0",
+  "pytest_primary": {
+    "passed": 2581,
+    "skipped": 8,
+    "subtests_passed": 58
+  },
+  "qualification_boundary": "Patched uv0.13.15 candidate before the subsequently received host-UID test finding. This complete pass is retained; the two-file portability repair requires its own final-source qualification.",
+  "receiving_main": "not_yet_observed",
+  "schema_version": "pelicanbench.uv-remediation-local-harness.v1",
+  "taxonomy_passed": 11
+}

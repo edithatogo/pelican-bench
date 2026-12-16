@@ -14,6 +14,7 @@ from typing import Any
 from .assurance import evaluate_release_readiness
 from .io import file_hash
 from .timeutil import utc_now_iso
+from .versioning import project_version
 
 KEY_RELEASE_FILES = (
     "benchmark/assurance-case.json",
@@ -93,7 +94,7 @@ def build_release_manifest(
         "generated_at": utc_now_iso(),
         "project": {
             "name": str(package["name"]),
-            "version": str(package["version"]),
+            "version": project_version(package),
             "repository": "https://github.com/edithatogo/pelican-bench",
         },
         "release": {

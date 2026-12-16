@@ -12,7 +12,7 @@ import subprocess  # nosec B404
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-UV_VERSION = "0.11.8"
+UV_VERSION = "0.13.15"
 MAX_FILE_BYTES = 1024 * 1024
 SOURCE_FILES = {
     "README.md": "hf/openenv/deployment/README.md",

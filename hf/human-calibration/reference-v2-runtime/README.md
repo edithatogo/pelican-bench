@@ -6,7 +6,7 @@ collection or qualify a production study service.
 
 ## Supported installation
 
-From the repository root, using `uv==0.11.8` and Python 3.14:
+From the repository root, using `uv==0.13.15` and Python 3.14:
 
 ```bash
 export UV_PROJECT_ENVIRONMENT="$PWD/artifacts/human-reference-venv"

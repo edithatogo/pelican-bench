@@ -1,0 +1,51 @@
+{
+  "schema_version": "pelicanbench.contributing-independent-review.v1",
+  "created_utc": "2026-12-16T01:17:35.007595+00:00",
+  "verdict": "approved",
+  "findings": [],
+  "scope": "One existing CONTRIBUTING.md paragraph corrected against actual BOOTSTRAP_LOCAL.sh; no implementation or configuration change.",
+  "documentation_change": {
+    "r5_sha256": "sha256:24d5267eb22135ca3beecb34ccef141cbe8ccb67deb504746974b5c94106ab44",
+    "current_sha256": "sha256:cb30ed190a1a9fae101370b202c50c76ba7db958865cefaecafcb3d6dea37cdc"
+  },
+  "single_paragraph_only": true,
+  "bootstrap_implementation_sha256": "sha256:4fcbae7484f4712566a406cda36b664095c03b7ee117eeff6b765025b1fdf6d6",
+  "verified_behavior": [
+    "uv installs from the reviewed requirements file with hashes, binary-only packages, no dependencies and forced replacement.",
+    "The project environment is synchronized with --locked --all-extras --dev --python 3.14 and activated before repository verification.",
+    "Git remote application, issue synchronization and Hugging Face publication flags all default to zero.",
+    "Opt-in Git application rejects detached HEAD and configured-branch or existing-origin mismatch; it adds origin only when absent before pushing.",
+    "The prose retains the explicit setup recommendation for ordinary contributions."
+  ],
+  "r5_bridge": {
+    "receipt": "/workspace/scratch/d339addda7e3/standards-depth-20261216/full-harness-r5/receipt.json",
+    "receipt_sha256": "sha256:4891a71135b5ba8f9daab3b26a4f78955e5ab86d03f75db4853c72730159bf52",
+    "input_manifest": "/workspace/scratch/d339addda7e3/standards-depth-20261216/full-harness-r5/inputs.json",
+    "input_manifest_sha256": "sha256:7af96f5ded81cca084e15fe7ace5323b2ecfd2d9d8492e4223be8e400c767f22",
+    "bound_inputs_checked": 1262,
+    "unchanged_inputs": 1261,
+    "changed_inputs": {
+      "CONTRIBUTING.md": {
+        "r5_sha256": "sha256:24d5267eb22135ca3beecb34ccef141cbe8ccb67deb504746974b5c94106ab44",
+        "current_sha256": "sha256:cb30ed190a1a9fae101370b202c50c76ba7db958865cefaecafcb3d6dea37cdc"
+      }
+    },
+    "missing_inputs": [],
+    "original_receipt_and_input_manifest_byte_identical": true,
+    "docs_evidence_excluded_by_original_manifest": true,
+    "original_harness_qualification_preserved_for_exact_original_inputs": true,
+    "new_harness_run_claimed": false
+  },
+  "tests_run": false,
+  "production_source_edits_by_reviewer": false,
+  "remote_actions_by_reviewer": false,
+  "evidence": {
+    "CONTRIBUTING.before.md": "sha256:24d5267eb22135ca3beecb34ccef141cbe8ccb67deb504746974b5c94106ab44",
+    "CONTRIBUTING.after.md": "sha256:cb30ed190a1a9fae101370b202c50c76ba7db958865cefaecafcb3d6dea37cdc",
+    "contributing.diff": "sha256:abbec9be23f4ae1f314916f13dab6058bd7c2d340caf9bbeda0a8734b62f6a52",
+    "bootstrap-source.sh": "sha256:4fcbae7484f4712566a406cda36b664095c03b7ee117eeff6b765025b1fdf6d6"
+  },
+  "limits": [
+    "Read-only implementation review plus complete original-input hash comparison; no additional execution or hosted qualification claimed."
+  ]
+}

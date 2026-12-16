@@ -11,6 +11,7 @@ import stat
 import subprocess  # nosec B404
 import sys
 import tarfile
+import tomllib
 import zipfile
 from collections.abc import Iterable
 from datetime import UTC, datetime
@@ -32,6 +33,7 @@ from .verification import (
     build_repository_verification_receipt,
     validate_repository_verification_receipt,
 )
+from .versioning import canonical_release_version, project_version, release_metadata
 
 
 def _run(root: Path, *args: str) -> str:
@@ -440,6 +442,16 @@ def build_release_package(
         and (clean_replay.is_relative_to(output) or output.is_relative_to(clean_replay))
     ):
         raise ValueError("clean-clone retained evidence must not overlap the release destination")
+    software_version = project_version(
+        tomllib.loads((project / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    )
+    if (
+        not tag.startswith("v")
+        or canonical_release_version(tag[1:]) != software_version
+        or canonical_release_version(version) != software_version
+    ):
+        raise ValueError("release tag, package version and installed software version must agree")
+    release_metadata(project, software_version)
     if output.exists() and any(output.iterdir()):
         shutil.rmtree(output)
     output.mkdir(parents=True, exist_ok=True)
@@ -540,6 +552,7 @@ def build_release_package(
         project,
         publication_directory,
         include_artifacts=(*tuple(evidence_files), clean_target),
+        software_version=software_version,
     )
     publication_paths = [path for path in publication_directory.rglob("*") if path.is_file()]
     publication_zip = create_deterministic_zip(

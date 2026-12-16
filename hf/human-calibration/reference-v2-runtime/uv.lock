@@ -683,7 +683,6 @@ wheels = [
 
 [[package]]
 name = "pelicanbench"
-version = "0.4.0a1"
 source = { editable = "../../../" }
 dependencies = [
     { name = "cairosvg" },
@@ -717,7 +716,7 @@ requires-dist = [
     { name = "ty", marker = "extra == 'dev'", specifier = ">=0.0.74" },
     { name = "typer", specifier = ">=0.27" },
 ]
-provides-extras = ["analysis", "hub", "explorer", "image", "dev", "mutation"]
+provides-extras = ["analysis", "dev", "explorer", "hub", "image", "mutation"]
 
 [[package]]
 name = "pelicanbench-human-reference-runtime"

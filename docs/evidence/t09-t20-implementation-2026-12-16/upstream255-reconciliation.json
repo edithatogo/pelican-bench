@@ -1,0 +1,17 @@
+{
+  "base": "7c0d81a1577d2fb9f3a91711fb344dbe1ac9cc10",
+  "files": {
+    "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md": {
+      "merged_sha256": "6f0b1c1accec6a8c0b765a02636bad87e0dbddb45c1fa82ceb25d6d035f226de",
+      "original_local_sha256": "0ba71816e1850f7584e7f0bbc4eb854fe1231cef679a0663494fdd6aba970f49",
+      "upstream_sha256": "50d8ec70407bc48a2f54d59f8278f1c2fdbe0a763b4de9dbd82487e02deaaa28"
+    },
+    "docs/decision-log.md": {
+      "merged_sha256": "8103c492bb2d6c0a54931b175828ebf5a870c2169db05751eeb57165d047c872",
+      "original_local_sha256": "a0f87045146ce8583b1330f659cf82566371b775e098a677b54332513a69d8e8",
+      "upstream_sha256": "35677882e2b4f8fef8dbee2a46abb37dd800dd87ac064dfe452ed172cbd1d8c2"
+    }
+  },
+  "method": "Preserve upstream append-only additions and all local changes; renumber local decision entries to avoid upstream D059.",
+  "received": "e91ad36bdd826c39e24335df245077fc0a9dbded"
+}

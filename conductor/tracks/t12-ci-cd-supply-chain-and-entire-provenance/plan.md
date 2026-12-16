@@ -164,6 +164,35 @@ verification remain outstanding; evidence remains E2.
   evidence. Keep the existing full mutation qualification trigger when its
   workflow changes.
 
-This engineering work implements D060 without changing dependency versions or
+This engineering work implements D063 without changing dependency versions or
 the frozen protocol. It does not satisfy release attestation, independent
 published-release verification, Entire session or sustained-operation gates.
+
+### Bootstrap advisory correction — 16 December 2026
+
+D062 supersedes the version-preservation sentence above for the unfrozen uv
+bootstrap. The explicit dependency introduced by D063 exposed existing CA-trust
+and entry-point installation advisories in uv 0.11.8.
+
+- [~] Upgrade all unfrozen bootstrap and resolver-image pins to independently
+  verified uv 0.13.15; preserve all project locks and prove identical exported
+  requirement, marker and hash sets. Retain focused and full-source validation.
+- [ ] Receive the patched candidate's own dependency review, container builds,
+  Linux/macOS checks and protected integration. Do not reuse old uv execution as
+  evidence of the replacement or suppress the original advisory failure.
+- [!] The two r10 workflow installers remain active with uv 0.11.8. Automatic
+  approval review rejected stopping those named workflows without explicit
+  authority. Obtain the concrete workflow-hold decision, then record actual
+  state/run inventory and govern a distinct safe receiving protocol.
+
+The [remediation record](../../../docs/bootstrap-security-remediation-2026-12-16.md)
+states the exact affected workflow IDs, unchanged freeze and restoration scope.
+This unresolved operational control is not a passing exception.
+
+### Received-source reconciliation — 16 December 2026
+
+PR #257 at `b30a18dc31a05bee28e71a00d177d3c384683f66` received new version
+metadata, CLI logging and T09 computation work while this change was under
+review. Preserve its project locks, metadata and acceptance boundaries, and
+qualify the combined source before reception. Earlier candidate receipts remain
+historical; all 61 frozen study inputs and scientific gates remain unchanged.

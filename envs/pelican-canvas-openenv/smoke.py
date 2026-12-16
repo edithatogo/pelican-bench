@@ -10,7 +10,8 @@ from pathlib import Path
 from app import environment
 
 
-def main() -> None:
+def verify_behavior() -> None:
+    """Check the adapter contract without asserting host or container isolation."""
     initial = environment.reset()
     assert initial["observation"]["elements"] == {}
     assert initial["observation"]["state_hash"] == ("sha256:" + hashlib.sha256(b"{}").hexdigest())
@@ -38,7 +39,13 @@ def main() -> None:
     undone = environment.step({"type": "undo"})
     assert undone["error"] is None and undone["observation"]["elements"] == {}
     assert undone["observation"]["state_hash"] == initial["observation"]["state_hash"]
-    assert os.getuid() != 0
+
+
+def main() -> None:
+    uid = os.getuid()
+    if uid == 0:
+        raise PermissionError("adapter container smoke requires a non-root process")
+    verify_behavior()
     root = Path(__file__).parent
     sources = [
         "pyproject.toml",
@@ -59,7 +66,7 @@ def main() -> None:
                 "scope": "transport-neutral reset, step, rejection and undo; no renderer or server",
                 "python": platform.python_version(),
                 "platform": platform.platform(),
-                "uid": os.getuid(),
+                "uid": uid,
                 "packages": {
                     distribution.metadata["Name"]: distribution.version
                     for distribution in importlib.metadata.distributions()

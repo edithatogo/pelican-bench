@@ -1294,7 +1294,98 @@ that a reviewer acted or evidence that a global skill cache was refreshed.
 `.conductor/vendor/UPSTREAM.lock.json`, `.conductor/vendor/REVIEW.json` and the
 T20 dependency reconciliation work package.
 
-## D060 — Verify bootstrap bytes and retain replayable assurance failures
+## D060 — Derive new Python distribution versions from Git
+
+**Date:** 16 December 2026. **Authority:** the owner's continued T00–T20
+implementation and review request.
+
+Use Hatch-VCS to produce Python distribution metadata from repository tags.
+Runtime version access reads installed metadata lazily so the separate statistical
+reference environment can still import source modules without installing the
+Python 3.14 application. An uninstalled source tree has no asserted package
+version. Preserve protocol, scorer and dataset version namespaces independently.
+
+Keep project citation templates free of a mutable version. Generate release CFF
+and CodeMeta from the normalized tag, verify actual wheel and sdist metadata, and
+exercise the installed CLI outside the checkout. The privileged publication job
+keeps its dependency-free source and complete artifact checks. No historical tag
+or release asset is rewritten by this migration.
+
+Ordinary build workflows fetch complete history. Two workflows are retained
+verbatim in the r10 protocol lock; supported SCM shallow-clone deepening supplies
+their build metadata instead. This is explicit build-time Git network access,
+bounded by the pinned SCM implementation, and fetch failure is fatal. Release
+preflight still requires complete clean history before dependency installation.
+Locked installs must not rewrite the lock when commits or tags change.
+
+**Evidence:** [version contract and qualification](python-versioning.md),
+`scripts/qualify_python_version.py`, `scripts/check_release_inputs.py`, the actual
+installed-wheel check and the final local and hosted receiving records.
+
+## D061 — Keep operational logging outside the frozen benchmark CLI
+
+**Date:** 16 December 2026. **Authority:** the owner's continued implementation
+and review request, under the existing T20 structured-logging obligation.
+
+The installed console entry point uses a separate application that reuses the
+frozen command callbacks. Preserve the original CLI bytes and module invocation.
+Logging is opt-in and keeps workload stdout intact. Emit an allow-listed lifecycle
+schema containing UTC time, severity, event, component, random run identifier,
+registered command, duration and bounded exit status. Do not record command
+arguments, prompts, response payloads, paths, credentials or exception text.
+
+Use the standard logging facade without modifying root handlers. Private POSIX
+storage validates owned regular files and lifecycle pairs, excludes links and
+unmanaged entries, and applies explicit count/age retention. Summary and retention
+commands consume the actual stored format. Retention previews are read-only;
+deletion requires their explicit apply option. Interrupted storage is not claimed
+as a durable audit journal, and local fixtures do not establish sustained
+maintenance or operational retention acceptance.
+
+**Evidence:** [CLI event logging](cli-event-logging.md), application-boundary,
+privacy, retention and process-exit tests, and the final review/receiving records.
+
+## D062 — Upgrade the exposed bootstrap dependency and retain the frozen-workflow issue
+
+**Date:** 16 December 2026. **Authority:** the owner's continuing hardening
+request. This follow-up supersedes D063's original choice to retain uv 0.11.8 for current
+unfrozen installation paths, while preserving the original observations.
+
+The explicit hash-locked tool dependency made two existing uv advisories visible
+to GitHub dependency review. Upgrade unfrozen installers and both resolver image
+stages to independently verified uv 0.13.15. Keep project dependency locks and
+scientific inputs unchanged; require exact export comparisons, independent
+review and new execution evidence. Do not suppress the advisories or count
+earlier successful uv 0.11.8 runs as qualification of the replacement.
+
+The local CPU canary and model-qualification workflow files are frozen r10 study
+inputs. Both remain active and execute the affected installer before their later
+guards. Preserving their bytes does not establish safety. Automatic approval
+review declined the proposed workflow-state hold without explicit authority to
+stop those named runs; no disabling action or indirect substitute was applied.
+Retain that unresolved exposure and the concrete approval scope separately from
+the completed unfrozen remediation. A future authorized hold and governed
+protocol renewal need their own observed execution identities.
+
+**Evidence and restoration proposal:**
+[bootstrap advisory remediation](bootstrap-security-remediation-2026-12-16.md).
+No scientific phase, benchmark acceptance, release, advisory waiver or additional
+human approving-review requirement is introduced by this engineering decision.
+
+Receiving PR #257 at `b30a18dc31a05bee28e71a00d177d3c384683f66` changes
+package version authority and its three project locks under that separately
+reviewed work. Preserve those received bytes in this integration and qualify
+the combined source anew; the earlier unchanged-lock comparisons retain their
+original pre-reconciliation scope.
+
+<a id="d060--verify-bootstrap-bytes-and-retain-replayable-assurance-failures"></a>
+
+## D063 — Verify bootstrap bytes and retain replayable assurance failures
+
+Initially published as D060 in PR #256. Reindexed after receiving PR #257, which
+uses D060 for versioning and D061 for logging. The original source-bound
+observations retain their historical identifiers; D062 supersedes the bootstrap
+version choice below.
 
 **Date:** 16 December 2026. **Authority:** the owner's continuing repository
 hardening request, including fuzzing and mutation analysis.

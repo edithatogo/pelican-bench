@@ -171,10 +171,18 @@ class GroupedPrecision:
         return result
 
 
-def grouped_gls(
+@dataclass(frozen=True)
+class _GroupedGLSResult:
+    beta: Matrix
+    covariance: Matrix
+    precision_residual: float
+    weighted_design: Matrix
+
+
+def _grouped_gls_result(
     matrix: Matrix, outcome: Matrix, precision: GroupedPrecision
-) -> tuple[Matrix, Matrix, float]:
-    """GLS with an explicit covariance/precision residual check."""
+) -> _GroupedGLSResult:
+    """Checked GLS retaining the design action already computed with the outcome."""
     combined = np.column_stack((matrix, outcome))
     inverted = precision.apply(combined)
     residual = float(
@@ -192,7 +200,15 @@ def grouped_gls(
         inverse = np.linalg.solve(cholesky, np.eye(matrix.shape[1]))
     except np.linalg.LinAlgError as error:
         raise ValueError("grouped GLS information is not positive definite") from error
-    return beta, inverse.T @ inverse, residual
+    return _GroupedGLSResult(beta, inverse.T @ inverse, residual, inverted[:, :-1])
+
+
+def grouped_gls(
+    matrix: Matrix, outcome: Matrix, precision: GroupedPrecision
+) -> tuple[Matrix, Matrix, float]:
+    """GLS with an explicit covariance/precision residual check."""
+    result = _grouped_gls_result(matrix, outcome, precision)
+    return result.beta, result.covariance, result.precision_residual
 
 
 @dataclass(frozen=True)

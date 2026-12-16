@@ -1,0 +1,192 @@
+{
+  "checks": [
+    {
+      "argv": [
+        "/workspace/scratch/d339addda7e3/pelican-bench/.venv/bin/python",
+        "-B",
+        "scripts/generate_issue_manifest.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Verified 28 tracks, 112 phases and 5 release blockers.\n"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/d339addda7e3/pelican-bench/.venv/bin/python",
+        "-B",
+        "scripts/generate_conductor_docs.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "Conductor registry and status views are current.\n"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "HEAD",
+        "--",
+        "docs/decision-log.md",
+        "conductor/learning-ledger.jsonl",
+        "docs/repository-standards.md",
+        "docs/bootstrap-security-remediation-2026-12-16.md",
+        "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md",
+        "conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md",
+        "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "decision_and_learning_integrity": {
+    "additional_observation_promoted": false,
+    "decision_headings": {
+      "D060": "Derive new Python distribution versions from Git",
+      "D061": "Keep operational logging outside the frozen benchmark CLI",
+      "D062": "Upgrade the exposed bootstrap dependency and retain the frozen-workflow issue",
+      "D063": "Verify bootstrap bytes and retain replayable assurance failures"
+    },
+    "historical_evidence_files_retained_exactly": 18,
+    "historical_receipts_relabelled": false,
+    "legacy_anchor": "d060--verify-bootstrap-bytes-and-retain-replayable-assurance-failures",
+    "legacy_anchor_unique": true,
+    "prior_learning_rows_retained_exactly": 2
+  },
+  "incoming_preservation": {
+    "byte_identical": 52,
+    "files": 73,
+    "incoming_versioning_logging_t09_source_metadata_and_evidence_preserved": true,
+    "intentional_overlapping_paths": [
+      ".github/workflows/assurance-depth.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/clean-clone.yml",
+      ".github/workflows/mutation.yml",
+      ".github/workflows/nightly.yml",
+      ".github/workflows/openenv-transport.yml",
+      ".github/workflows/profiling.yml",
+      ".github/workflows/publication-preparation.yml",
+      ".github/workflows/publish-hf.yml",
+      ".github/workflows/quality.yml",
+      ".github/workflows/release.yml",
+      ".github/workflows/rendered-text-audit.yml",
+      ".github/workflows/scene-fixtures.yml",
+      ".github/workflows/security.yml",
+      ".github/workflows/test-taxonomy.yml",
+      "conductor/learning-ledger.jsonl",
+      "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md",
+      "docs/decision-log.md",
+      "docs/repository-standards.md",
+      "envs/pelican-canvas-openenv/Dockerfile",
+      "envs/pelican-canvas-openenv/README.md"
+    ],
+    "received_locked_runtime_editables_cache_repair_retained": true,
+    "received_prefixes": {
+      "conductor/learning-ledger.jsonl": true,
+      "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md": true,
+      "docs/decision-log.md": true
+    },
+    "unresolved_index_conflicts": []
+  },
+  "no_remote_actions": true,
+  "no_repository_edits": true,
+  "observed_at": "2026-12-16T01:09:15.784879+00:00",
+  "prior_common_base": "e91ad36bdd826c39e24335df245077fc0a9dbded",
+  "program_state": {
+    "archived_tracks": 9,
+    "evidence_levels": {
+      "E2": 28
+    },
+    "metadata_byte_identical_to_received": true,
+    "phase_or_scientific_promotion": false,
+    "phase_states": {
+      "complete": 80,
+      "partial": 18,
+      "planned": 14
+    },
+    "phases": 112,
+    "release_blocker_records": [
+      {
+        "evidence_level": "E2",
+        "id": "RB-01",
+        "status": "partial"
+      },
+      {
+        "evidence_level": "E2",
+        "id": "RB-02",
+        "status": "partial"
+      },
+      {
+        "evidence_level": "E2",
+        "id": "RB-03",
+        "status": "partial"
+      },
+      {
+        "evidence_level": "E2",
+        "id": "RB-04",
+        "status": "partial"
+      },
+      {
+        "evidence_level": "E1",
+        "id": "RB-05",
+        "status": "complete"
+      }
+    ],
+    "release_blockers_sha256": "bf29747f0bf688b064eadbe50f906a7d254de9ce35fdf637b87b459903f35598",
+    "t20_received_version_authority_checkbox_retained": "complete",
+    "t20_sustained_logging_observation_obligation": "open",
+    "tracks": 28
+  },
+  "protocol": {
+    "all_files_and_lock_byte_identical_to_received": true,
+    "amendment_ledger_hash": "sha256:efccce40334d9563d87b7ee2bd4ed34d50549546961b142632bd4e625951eeb7",
+    "candidate_commitment": "sha256:757e79a0bcd143214268e43c4f42abb273955d9c164b952dca0d6ca123f0bcb8",
+    "files": 61,
+    "hash_or_length_mismatches": [],
+    "lock_sha256": "31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+    "revision": "PB-PROTOCOL-2026.08-r10"
+  },
+  "received_commit": "b30a18dc31a05bee28e71a00d177d3c384683f66",
+  "received_pr_head": "cb9af2234b62cb7b1bca55eba92bdbb02f1235c4",
+  "remaining_acceptance": [
+    "Independent bootstrap/Canvas reconciliation review and actual restricted-container qualification are separate lanes.",
+    "Fresh combined-source dependency exports, installed version, fuzz replay and full harness are required; earlier candidate passes do not certify b30 reconciliation.",
+    "Protected checks and receiving-main execution are still separate requirements.",
+    "Named frozen-workflow hold still requires explicit operational approval; governed protocol renewal and scientific gates remain separate."
+  ],
+  "repository": "/workspace/scratch/d339addda7e3/pelican-bench-reconciled",
+  "required_findings": [],
+  "reviewed_scope_boundaries": [
+    "Root governance prose distinguishes original 28/110/69 dependency exports and pre-reconciliation execution from the changed receiving source; fresh qualification remains necessary.",
+    "The UID0 host repair has separate helper assertions and unconditional runtime guard; the governance text labels simulated UID evidence and does not claim actual container execution.",
+    "The active frozen uv0.11.8 workflows and rejected workflow-disable operation remain unresolved; no waiver, guard workaround or applied administrative hold is claimed.",
+    "Incoming D060 versioning and D061 logging are retained; D062 supersedes the original uv choice in reindexed D063. Historical D060 source records retain their identifier and a working legacy anchor.",
+    "No existing metadata, scientific gates or release-blocker records are promoted by these documentation updates."
+  ],
+  "reviewer": "/root/mutation_depth",
+  "root_governance_receipt": {
+    "path": "/workspace/scratch/d339addda7e3/standards-pr257-reconciliation-20261216/root-governance/receipt.json",
+    "seven_files_match": true,
+    "sha256": "c8adf1e8ce65384d4f15fc115d0558d7a873e65b380a579176758bbbfd2e7c0f",
+    "stable_before_after": true
+  },
+  "schema_version": "pelicanbench.pr257-governance-independent-review.v1",
+  "scope": "Read-only governance and incoming-source preservation review; not combined execution or container qualification.",
+  "source_after": {
+    "conductor/learning-ledger.jsonl": "852aa76c3c2233aef2ba639b04f58412a199787cf8015df8cd45b6492ecf5d1e",
+    "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md": "9f36f079080e7346999e5d1127ea38ade81aca8e478d31282cbcaa44b6a8343a",
+    "conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md": "6b83ee2b8dac304dc28198bc5b42b6755dcb7dfdf27bdaec1bcd2eb8d65b5e53",
+    "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md": "3d380259609f110256628cf9745cdab81a693303263e013781189828e4f49a55",
+    "docs/bootstrap-security-remediation-2026-12-16.md": "a4a1f1983ff2561c4a3cf799f0b1ca9add06d81947396596b52533c78a7b9280",
+    "docs/decision-log.md": "9154e86f9b2029e630823abce75b309f715624cefdf10f69e5aa38b6f1c03bc7",
+    "docs/repository-standards.md": "91d06aa82102314d8d2595dc44f60e5c038b427e9fe4ec5f26c2e2d0cdcc8e36"
+  },
+  "source_bindings": {
+    "path": "/workspace/scratch/d339addda7e3/standards-pr257-reconciliation-20261216/governance-source-bindings.json",
+    "sha256": "088e63e9dc7d1f38c574b2dc6fda108b9825985142d65be9f137732448104567"
+  },
+  "verdict": "approved-with-execution-and-operational-gates-preserved"
+}

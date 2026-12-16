@@ -1,0 +1,59 @@
+{
+  "checks": {
+    "approval_rejection": "named and no bypass claimed",
+    "author_focused_contract_count": 14,
+    "frozen_workflow_state": "both active and explicitly unresolved; no assertion of containment",
+    "future_amendment_and_model_execution": "proposal only; no new authority claimed",
+    "historical_uv_0_11_8_receipts": "retained as historical,not replacement qualification",
+    "hold_effect": "new triggers/reruns distinguished from existing runs",
+    "independent_broader_focused_log": "22 passed,4 subtests passed",
+    "local_deployment_prepared_files": 28,
+    "lock_export_counts": [
+      28,
+      110,
+      69
+    ],
+    "scientific_and_release_gates": "unchanged",
+    "synthetic_old_banner_rejection": "documented without executing old uv",
+    "upstream_advisory_bounds_and_severity_distinction": "matches primary sources read earlier in this review",
+    "uv_version_and_current_author_source_bindings": {
+      "mismatches": [],
+      "source_count": 12
+    }
+  },
+  "head": "97bcdd35c4020e7ed7276cb897d8e1ffe700266e",
+  "no_remote_mutations": true,
+  "no_repository_edits": true,
+  "not_claimed": [
+    "Final full harness success",
+    "Hosted patched-container execution",
+    "Protected receiving success",
+    "Workflow containment",
+    "Protocol amendment applied",
+    "Model execution authorized",
+    "Scientific or release promotion"
+  ],
+  "observed_at": "2026-12-16T00:43:36.544603+00:00",
+  "reviewer": "/root/mutation_depth",
+  "schema_version": "pelicanbench.bootstrap-governance-independent-review.v1",
+  "scope": "Independent read-only review of remediation/governance claims; actual full-harness and hosted qualification remain separate.",
+  "source_sha256": {
+    "conductor/learning-ledger.jsonl": "122792ea93efd2f0bc7d391ebe8a0d57ddfed38d4584eff62cce5a0a209b0702",
+    "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md": "f6743977ced02f88043849aaf116fd6d3dbfab18ee4764dbea0116741b79c546",
+    "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md": "69b7d8b539612b61bba4cd61df551b6f28722a624335f06ce7edd153a420f077",
+    "docs/bootstrap-security-remediation-2026-12-16.md": "1d64b992fac0a62fae6c02818cbe970193e99f89e66af58645bd48e7f327e5d0",
+    "docs/decision-log.md": "03eb35290ff1cd27cbd6fd2bb0d735bf8f8a1378f5659618317a54ae238584eb",
+    "docs/repository-standards.md": "dda28ea3f8f9bcf38b73409b588955f4ad7210df24561947f2d406bf2a4b6904"
+  },
+  "source_unchanged_during_recording": true,
+  "supporting_evidence_sha256": {
+    "uv-advisory-remediation-20261216/author-receipt.json": "f615c351ff2c29dffb354eb6c3c8bb1db8287e05cee7015a9537546bc93f559e",
+    "uv-advisory-remediation-20261216/deployment-preparation.json": "04aea0abceadf8c08c20bfbd8f4809a2b9df1bab3dbd85b78efac2bfbbbf9526",
+    "uv-advisory-remediation-20261216/locked-export-comparison.json": "00e6a152e761130aa7f21eff8fe0e865d0169701f218534cf6748a61192aea43",
+    "uv-remediation-independent-review-20261216/ca-advisory-scope.json": "5012345b07441630fe561dbfbf06c13dbf67508e3ef009136b52d283a7734eb6",
+    "uv-remediation-independent-review-20261216/focused-tests.json": "a61d604f549ea3d14da96ebc95f508af85c6fa3c5088885b5a9bfa6fa35ed3ea",
+    "uv-remediation-independent-review-20261216/focused-tests.stdout.log": "34d6a77b0451e830b26c7a5530cb62e94f441f65b9a082559b8eeec8bb6fc525",
+    "uv-remediation-independent-review-20261216/official-artifacts.json": "36be36b64e1f801dba74ecb0132c653ca7db6bea02475c336f2ba591733f8dff"
+  },
+  "verdict": "approved-prose-boundaries-no-required-corrections"
+}

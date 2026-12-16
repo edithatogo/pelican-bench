@@ -1,0 +1,120 @@
+{
+  "blocking_findings_remaining": [],
+  "environment": {
+    "cache_initially_empty": true,
+    "cached_editables_version": "0.6",
+    "project_environment_new": true,
+    "python": "Python 3.14.4",
+    "shared_distribution_metadata_unchanged": true,
+    "uv": "uv 0.11.8 (x86_64-unknown-linux-gnu)"
+  },
+  "evidence": {
+    "audit_cold_cache.py": "sha256:e1e0854f80e573b0d2abf155e34390ed26b782228514b99102d0a579ca04cf5b",
+    "execution-receipt.json": "sha256:07a30e4e10933ffb42eeb0d3c236444a1a80b5e1f8e10decb9b038e5a2d498dc",
+    "python-versioning-qualification.json": "sha256:1722b77413200b636ae68f7a78043a025ad47e4f322f37dc7b52a012223513de",
+    "run_cold_cache.py": "sha256:d67310117a02e6bad0624f5a47c56faf40a697c4122a7cb0af60ffc04e012069"
+  },
+  "evidence_level": "E2",
+  "execution": [
+    {
+      "argv": [
+        "/workspace/scratch/0312b688c643/pelican-tooling-20261216/bin/uv",
+        "sync",
+        "--locked",
+        "--no-dev",
+        "--python",
+        "3.14"
+      ],
+      "label": "locked-sync",
+      "log": "01-locked-sync.log",
+      "log_sha256": "sha256:698105eaa085399a8a081a3e906258d771c83a47db98b0b75fa52087d55c6b10",
+      "returncode": 0,
+      "seconds": 8.189
+    },
+    {
+      "argv": [
+        "/workspace/scratch/0312b688c643/pelican-tooling-20261216/bin/uv",
+        "build",
+        "--wheel",
+        "--out-dir",
+        "/workspace/scratch/0312b688c643/pelican-artifacts-20261216/ci-editable-cache-repair/dist"
+      ],
+      "label": "wheel-build",
+      "log": "02-wheel-build.log",
+      "log_sha256": "sha256:d0e972ca38759c9c17b67be55d0f80aa8cd145c3fd0d8272d4e7b6d16134e9b3",
+      "returncode": 0,
+      "seconds": 1.12
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/check_installed_wheel.sh",
+        "/workspace/scratch/0312b688c643/pelican-artifacts-20261216/ci-editable-cache-repair/dist/pelicanbench-0.6.0a2.dev118+g3585baf.d20261216-py3-none-any.whl"
+      ],
+      "label": "installed-wheel",
+      "log": "03-installed-wheel.log",
+      "log_sha256": "sha256:d25af188ec1b1f1c68d1a4e63e0502879724d0d84bb50836bd4ab234c288f1d0",
+      "returncode": 0,
+      "seconds": 16.017
+    },
+    {
+      "argv": [
+        "/workspace/scratch/0312b688c643/pelican-python-20261216/cpython-3.14.4-linux-x86_64-gnu/bin/python3.14",
+        "scripts/qualify_python_version.py",
+        "--output",
+        "/workspace/scratch/0312b688c643/pelican-artifacts-20261216/ci-editable-cache-repair/python-versioning-qualification.json"
+      ],
+      "label": "offline-qualifier",
+      "log": "04-offline-qualifier.log",
+      "log_sha256": "sha256:9da4004cc769649400916282e53dff88c3d0e46bc65b1f325c75c7283b99c822",
+      "returncode": 0,
+      "seconds": 33.0
+    }
+  ],
+  "finding": {
+    "cause": "The receiving job built wheels before running an offline editable sync; wheel construction did not populate Hatchling editable-hook dependency editables in the fresh cache.",
+    "hosted_failure_receipt": "/workspace/scratch/0312b688c643/pelican-artifacts-20261216/receiving-pr257/python-versioning-qualification-failed.json",
+    "hosted_failure_sha256": "sha256:f8a57ff908d726281ba4469c03caeeaf128b93c6bbfb9b4b9a6e5023a3c51b16",
+    "id": "CI-EDITABLE-CACHE-001",
+    "repair_reasoning": "The added ordinary locked project installation executes the actual editable build hook while network access is permitted, so the later unchanged offline qualifier can consume the same build dependency cache.",
+    "status": "fixed-and-locally-verified"
+  },
+  "head": "3585baf4b4ca3e89e13225ab6e11eabc879ba961",
+  "hosted_ci_acceptance": false,
+  "limitations": [
+    "Local E2 receiving-sequence evidence on Python 3.14.4; the failed hosted job used Python 3.14.10. Hosted retry is still required.",
+    "Root wheel reflects the uncommitted workflow/documentation patch as a dirty development version; fixture versions and source identities are separately bound.",
+    "No application, build configuration, qualifier, dependency lock, timeouts, release tags or publication policy changed by this verification."
+  ],
+  "reviewed_at": "2026-12-16T00:40:11.260495+00:00",
+  "reviewer_role": "Non-author of the workflow repair; author of the pre-existing version qualifier",
+  "schema_version": "pelicanbench.independent-workflow-repair-review.v1",
+  "scope": "Second scoped repair: installed-wheel CI editable-backend cache preparation",
+  "status": "passed",
+  "verification": {
+    "actual_repository_tags_unchanged": true,
+    "bound_source_files": 110,
+    "expected_negative_paths": [
+      "reject shallow release preflight",
+      "inaccessible-origin-rejected",
+      "reject dirty release preflight",
+      "missing-git-rejected"
+    ],
+    "lock_unchanged": true,
+    "offline_qualifier_unchanged": true,
+    "qualifier_steps": 53,
+    "retained_assets_hashes_and_sizes_verified": 6,
+    "sdist_rebuild_wheel_identical": true,
+    "sdist_source_files_verified": 107,
+    "source_unchanged": true,
+    "tagged_wheel_source_files_verified": 99,
+    "versions": {
+      "development": "9.8.7a3.dev1+g50f4876",
+      "dirty": "9.8.7a4.dev0+g50f4876.d20260802",
+      "retagged": "9.8.7a3",
+      "tagged": "9.8.7a2"
+    }
+  },
+  "workflow_change": "Add normal uv sync --locked --no-dev --python 3.14 before wheel build; leave qualifier and all application/build source unchanged",
+  "workflow_sha256": "sha256:44a7e7a401f47583fa33a17cc2b9e722647a0c44fa6f24d5441b02be2da2fb8c"
+}

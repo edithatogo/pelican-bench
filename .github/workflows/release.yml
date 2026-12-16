@@ -58,12 +58,18 @@ jobs:
       - name: Verify a clean clone at the tagged commit
         run: bash scripts/verify_clean_clone.sh "$GITHUB_REF_NAME" artifacts/clean-clone-receipt.json
       - run: uv build --out-dir dist
+      - name: Generate citation metadata and verify built distribution versions
+        shell: bash
+        run: |
+          python3 -I -S scripts/check_release_inputs.py metadata --tag "$GITHUB_REF_NAME" --output dist
+          python3 -I -S scripts/check_release_inputs.py distributions --tag "$GITHUB_REF_NAME" --asset-directory dist
+          bash scripts/check_installed_wheel.sh dist/*.whl
       - run: python scripts/generate_sbom.py --output dist/pelican-bench.spdx.json
       - name: Generate release manifest
         shell: bash
         run: |
           artifacts=()
-          for path in dist/*.whl dist/*.tar.gz dist/*.spdx.json; do
+          for path in dist/*.whl dist/*.tar.gz dist/*.spdx.json dist/CITATION.cff dist/codemeta.json; do
             [[ -f "$path" ]] && artifacts+=(--artifact "$path")
           done
           python scripts/generate_release_manifest.py \

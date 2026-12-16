@@ -145,7 +145,7 @@ The existing scientific evidence levels and release blockers remain unchanged.
   properties with recorded seeds/example statistics, process-bounded multi-seed
   fuzzing, retained native mutation results and separately bounded CPU/memory
   profiling. Preserve the existing T17 survivor and decorated-class limitations.
-- [ ] Migrate to one tag-derived Python version authority with a compatibility
+- [x] Migrate to one tag-derived Python version authority with a compatibility
   decision, generated metadata and actual installed-package checks.
 - [ ] Complete the F05 release contract with a resolved SBOM, fresh vulnerability
   audit, independent attestation verification and a reproducibility comparison
@@ -178,8 +178,9 @@ PR #251 passed the protected checks and both actual clean-clone jobs; the
 separate comparison and independent readback verified the retained replay
 bytes. The [row-by-row review](../../../docs/evidence/t00-t20-closeout-2026-12-15/t20-standards-independent-review.json)
 and [checklist reconciliation](../../../docs/evidence/t00-t20-closeout-2026-12-15/checklist-reconciliation.json)
-close the six bounded receiving rows above. All twelve original appendix
-obligations remain present, with the other six still open.
+closed six bounded receiving rows at that revision. All twelve original appendix
+obligations remain present; the 16 December implementation below advances one
+additional bounded obligation.
 
 The historical bootstrap differences in mutation/privacy/Renovate inputs retain
 their separate current qualification. The repaired profiler has its own actual
@@ -188,6 +189,26 @@ their historical source. The FAIR badge-consistency scan remains failed, and
 the central requested/local provisional statuses remain unchanged. These are
 completed engineering receipt reconciliations, not new performance, FAIR,
 scientific, published-release or sustained-operation acceptance.
+
+## Continued engineering — 16 December 2026
+
+The [implementation and review record](../../../docs/t09-t20-implementation-2026-12-16.md)
+records the tag-derived version migration, actual distribution/install qualification,
+release citation generation, auxiliary lock compatibility and opt-in CLI lifecycle
+logging. The original CLI and both qualification workflows retain their exact r10
+frozen bytes. The separately generated renderer conformance record binds the new
+build metadata without replacing historical T14 evidence.
+
+The version-authority appendix obligation is implemented and locally qualified;
+its final source must also pass the normal protected receiving checks. Structured
+logging has a tested local producer, consumer and count/age retention policy, while
+the original combined logging/sustained-observation obligation remains open. No
+published release, persistent deposit, security-writer reconciliation, sustained
+maintenance history or representative performance budget is inferred. P2 remains
+partial, P3 planned and evidence E2.
+
+The 15 December archive proposal is historical and unapproved. This additional
+implementation changes its source bindings; it cannot be applied unchanged.
 
 ## Agent skill dependency reconciliation — 16 December 2026
 
@@ -237,7 +258,7 @@ writer is introduced.
 
 ## Continued standards hardening — 16 December 2026
 
-The owner requested continued implementation through GitHub. D060 scopes the
+The owner requested continued implementation through GitHub. D063 scopes the
 work to bootstrap integrity and deeper assurance on the current received source.
 The original twelve standards obligations above remain present.
 
@@ -250,7 +271,32 @@ The original twelve standards obligations above remain present.
 - [ ] Receive independent review, the complete native harness, protected checks
   and actual receiving execution for the final implementation source.
 
-This work leaves tag-derived version authority, the full F05 published-release
-contract, dependency-writer commissioning, persistent deposits, structured CLI
-logging and representative performance budgets open. T12/T17/T20 remain E2;
-their P2/P3 and scientific acceptance states do not change.
+Received PR #257 completes the version-authority migration and implements
+opt-in CLI logging. The full F05 published-release contract, dependency-writer
+commissioning, persistent deposits, sustained logging/retention observations and
+representative performance budgets remain open. T12/T17/T20 remain E2; their
+P2/P3 and scientific acceptance states do not change.
+
+### Advisory-driven bootstrap follow-up — 16 December 2026
+
+- [~] Apply D062's uv 0.13.15 correction to the unfrozen installer and image
+  paths, retain the actual dependency-review failure, and qualify the new tool
+  against unchanged dependency closures and all 61 frozen protocol files.
+- [ ] Verify final patched-source and receiving execution before closing this
+  bounded engineering correction.
+- [!] Retain the two active frozen uv 0.11.8 installers as an unresolved security
+  issue. Their proposed workflow-state hold was not approved or applied;
+  explicit authority for those named operations and a governed replacement
+  procedure remain separate requirements.
+
+See [the remediation and restoration proposal](../../../docs/bootstrap-security-remediation-2026-12-16.md).
+This adds no advisory waiver, second dependency writer, scientific promotion or
+claim of sustained operation.
+
+### Received-source reconciliation — 16 December 2026
+
+PR #257 at `b30a18dc31a05bee28e71a00d177d3c384683f66` received new version
+metadata, CLI logging and T09 computation work while this change was under
+review. Preserve its project locks, metadata and acceptance boundaries, and
+qualify the combined source before reception. Earlier candidate receipts remain
+historical; all 61 frozen study inputs and scientific gates remain unchanged.

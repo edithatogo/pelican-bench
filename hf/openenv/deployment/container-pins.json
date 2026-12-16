@@ -9,6 +9,7 @@
         "sha256:47e2fd9acc039c60a4284a0829d53d5df2fac947f327fdc880808fd6dee4de6c"
       ],
       "manifest_digest": "sha256:8113e7fe6bf6713f1db2c837e440008dee31fa8455f28f7cc9b087044436edba",
+      "observed_date": "2026-12-15",
       "platform": "linux/amd64",
       "registry": "registry-1.docker.io",
       "repository": "library/python",
@@ -16,19 +17,20 @@
       "verification": "Registry response bytes matched the named SHA-256 manifest digest."
     },
     {
-      "config_digest": "sha256:7a4a3d029284ad99e0fa94701092c7bf6f52803fbbd5df5b2d78954bf89527c9",
+      "config_digest": "sha256:806caaca2b75af9a9a42f84585bb892fb3ba791b4433383b17c38a280d4a89e3",
       "layer_digests": [
-        "sha256:9dd02393cfd146be9694a2008bfa8120ac426bfdeb3d6be0af39819a5e12e623",
-        "sha256:32302ec0940baa70a7c8fb31ec1ad030fc587d97d080ed9653ef9d3222130ed3"
+        "sha256:e08e30d24a93bbc82eb6daf00e1c495654d7ce7e0c3a3ee119592d1fef218941",
+        "sha256:33ab20af99ed06bd049ce6d72625c441fa3af8db9f10c3dc42af8c1ab5be33aa"
       ],
-      "manifest_digest": "sha256:5cbec7ab7753a6c763c6dda6a38f085c8c585ec9f53cfb4e7368b79ca30bc881",
+      "manifest_digest": "sha256:ab9d52c317b0d865ba3b5a267641157938b68aa057ac775dc952d40bd3ecd9d5",
+      "observed_date": "2026-12-16",
       "platform": "linux/amd64",
       "registry": "ghcr.io",
       "repository": "astral-sh/uv",
-      "tag_at_pin": "0.11.8",
-      "verification": "Registry response bytes matched the named SHA-256 manifest digest."
+      "tag_at_pin": "0.13.15",
+      "verification": "Registry response bytes matched the named SHA-256 manifest and configuration digests; configuration reports linux/amd64."
     }
   ],
-  "observed_date": "2026-12-15",
+  "observed_date": "2026-12-16",
   "schema_version": "openenv-container-pins-v1"
 }
