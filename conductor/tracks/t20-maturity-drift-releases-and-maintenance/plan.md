@@ -188,3 +188,49 @@ their historical source. The FAIR badge-consistency scan remains failed, and
 the central requested/local provisional statuses remain unchanged. These are
 completed engineering receipt reconciliations, not new performance, FAIR,
 scientific, published-release or sustained-operation acceptance.
+
+## Agent skill dependency reconciliation — 16 December 2026
+
+The owner requested dependency-managed updates for Conductor, Ponytail and
+first-party skills, then authorized implementation through the existing tracks.
+This consumer work package covers the already installed Conductor submodule
+and its six PelicanBench adapters. Shared policy and other skill distributions
+are owned by repository standards; they are not represented as installed here.
+
+- [x] Extend the existing refresh/check helpers with a read-only update proposal,
+  indexed-gitlink and clean-checkout binding, complete upstream and local adapter
+  hash inventories, and a source-bound independent review receipt.
+- [x] Verify refusal of gitlink-only updates, metadata-only repins, unreconciled
+  local edits, source drift, missing provenance, unsafe review paths and stale
+  review claims with `tests/test_conductor_install.py`.
+- [x] Inspect the actual `f06add33` to `6e8f9a86` source delta: eleven setup
+  catalogue URL corrections; no primary skill prompt changes. Preserve every
+  local skill body and prepare the corresponding provenance update.
+- [x] Obtain independent review of the exact source delta, retained adaptations
+  and implementation; record its actual disposition in
+  `.conductor/vendor/REVIEW.json` and bind the receipt in the lock.
+- [x] Qualify the reviewed implementation through the complete hosted harness
+  and all eight protected checks at `0d07545312cfb299b96bf2f5bc507058e03447b3`.
+- [x] Publish the reviewed change as
+  [PR #255](https://github.com/edithatogo/pelican-bench/pull/255), whose current
+  required checks and receiving-main jobs are the authoritative reception record.
+
+The [hosted harness](https://github.com/edithatogo/pelican-bench/actions/runs/49676833121)
+reported 2,519 passing tests, 12 explicit skips, 58 passing subtests and 92.24%
+branch-aware coverage. The
+[Ubuntu clean-clone run](https://github.com/edithatogo/pelican-bench/actions/runs/49676832929)
+also passed, including the synchronized Conductor provenance check. These
+results qualify the unchanged implementation after the final local harness
+attempt was terminated by the environment with exit 137; the terminated attempt
+is not counted as a pass. The
+[live PR checks](https://github.com/edithatogo/pelican-bench/pull/255/checks)
+must qualify the final documentation head, and receiving-main results must be
+verified after a protected merge before claiming reception. This entry does not
+preclaim that merge or a future commit SHA.
+
+Evidence and the update procedure are in
+[Conductor provenance](../../../.conductor/vendor/UPSTREAM.md) and
+[the maintenance runbook](../../../docs/repository-maintenance.md#conductor-skill-updates).
+The existing P2/P3, scientific promotion, release and sustained-operation gates
+retain their current states. No unattended model worker or second dependency
+writer is introduced.

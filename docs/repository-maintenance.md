@@ -146,6 +146,32 @@ by the authorized agent through the normal PR process.
 
 ## Updating and verifying the integration
 
+### Conductor skill updates
+
+Renovate already tracks `.agents/plugins/conductor` as a Git submodule. Its
+update PR is a candidate: the upstream snapshot and the six repository-owned
+skill adaptations must be reconciled together. The existing harness rejects a
+gitlink-only update or a change that merely stamps new metadata over stale or
+unreviewed adapter bytes.
+
+Use `bash scripts/refresh_conductor.sh --proposal` on the candidate branch.
+The existing helper initializes the indexed Git dependency and prints a read-only
+comparison against `.conductor/vendor/UPSTREAM.lock.json`. It does not refresh a
+moving branch, overwrite adaptations or accept its own proposal. Compare the
+upstream diff, preserve local requirements, reconcile the six adapters, and
+obtain independent agent review under the existing authorization. Record the
+exact source and adapter hashes and the actual review in one PR. Follow
+[Conductor provenance](../.conductor/vendor/UPSTREAM.md) for the lock and receipt
+contract. No additional human approval is introduced for this engineering work.
+
+Run `python scripts/sync_conductor_install.py --check`, the focused installation
+tests and the full harness. The accepted source, adapters and review receipt
+must agree before merging. A pending review remains a failing guard. Repository
+verification does not establish the version of any separate global or
+marketplace-installed skill.
+
+### Shared maintenance source
+
 Update the standards commit in the lock, the conflict workflow's `uses` and
 `standards_revision`, and both central checkouts in the maintenance workflow as
 one reviewed change. Contract tests reject a mismatched source. Renovate is

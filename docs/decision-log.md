@@ -1264,3 +1264,32 @@ module, and the source-bound review and receiving records under
 `benchmark/evidence/t00-t20-finalization-2026-12-15/`. The live predecessor
 readback confirms all seven proposed package moves currently start from their
 registered original phases.
+
+## D059 — Reconcile dependency-managed skills with their local adaptations
+
+**Date:** 16 December 2026. **Status:** implemented candidate; independent review
+and final receiving checks remain explicit.
+
+Use the existing Renovate submodule manager and Conductor refresh/check helpers.
+A gitlink update selects candidate upstream code. The lock also binds all tracked
+upstream file bytes, six local skill adapters and an independent review receipt.
+The existing full harness validates that binding. A read-only proposal supplies
+the exact comparison inputs without creating an acceptance result or changing
+local operating instructions.
+
+Remove the refresh helper's separate hardcoded commit, which could restore the
+old source after a bot updated the Git dependency. Initialize the indexed gitlink
+and fail visibly until the source and adapters are reconciled. Retain independent
+agent review under the owner's existing authority; do not add a mandatory human
+review for ordinary dependency engineering. Benchmark promotion keeps its
+separate human decision.
+
+The first candidate changes only eleven upstream catalogue URLs. Primary skill
+prompts and local adapter bodies remain unchanged after source comparison.
+The recorded receipt must reflect actual independent review before the guard
+passes. It is provenance within the reviewed repository, not cryptographic proof
+that a reviewer acted or evidence that a global skill cache was refreshed.
+
+**Evidence:** `tests/test_conductor_install.py`,
+`.conductor/vendor/UPSTREAM.lock.json`, `.conductor/vendor/REVIEW.json` and the
+T20 dependency reconciliation work package.

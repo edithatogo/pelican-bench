@@ -3,7 +3,7 @@ name: conductor-implement
 description: Implements an approved track phase by phase with verification and evidence.
 metadata:
   version: "1.1-pelicanbench.1"
-  upstream_commit: "f06add33b598f4262a190f234828dda551db70d7"
+  upstream_commit: "6e8f9a860bcdd6a2c423473c12e745200688c633"
 ---
 
 # Conductor Implement Skill

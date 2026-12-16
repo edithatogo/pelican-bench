@@ -16,6 +16,10 @@ This track is a separately testable capability in the PelicanBench programme. It
 - Preserve rights, security, provenance and sealed-set boundaries.
 - Include deterministic fixtures or an explicit externally blocked state.
 - Link implementation evidence, tests and GitHub phase issues.
+- Keep agent skills as explicit dependencies. Reconcile Conductor gitlink,
+  upstream bytes, repository-owned adapters and an actual independent review
+  before accepting a dependency update. Preserve local requirements and use the
+  existing Renovate owner, refresh helper and harness.
 
 ### Should
 
