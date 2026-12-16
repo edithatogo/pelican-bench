@@ -1,0 +1,89 @@
+{
+  "schema_version": "pelicanbench.independent-redaction-review.v1",
+  "observed_at": "2026-12-15T23:41:04.022066+00:00",
+  "reviewer": "root (separate from mutation implementation agent)",
+  "verdict": "approved-bounded-engineering-change",
+  "source_bindings": {
+    "src/pelicanbench/adapters.py": "sha256:5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+    "tests/mutation/test_provider_redaction_survivors.py": "sha256:b0c607a27589cb06fa027d3458f1f3878991ceab8ba1afa02271996a51035432",
+    "benchmark/mutation/provider-redaction-survivors-v1.json": "sha256:34f19911b0fc94a038d0ac662991a0d482b7ee768ad11019763f2a900a23e4db",
+    "scripts/run_source_mutation_campaign.py": "sha256:a6dd74657d60916d8d19fe0d108127b014b50c4bc3ebd6dbcc09dc87e602e197",
+    "scripts/source_mutation_witness.py": "sha256:956f180614fc3053797594126ce6fcaab49468e925650cb1b217d3790e6a36a3",
+    "docs/provider-redaction-mutation.md": "sha256:45859c119e6a3dadcf09d6d0a5efb06c8f103b2ce05e4b045853fba8215222a4",
+    "docs/evidence/provider-redaction-mutation-2026-12-16.json": "sha256:f539e8e4c30063edde50d7d63bf5337a7ab40d8c38cf4f2723f1f339877922c0"
+  },
+  "native_artifact_sha256": "sha256:f0a10b83f07018a61f439545d8d3e1f649162c36d4f5043e576f4f989817e84d",
+  "original_function_matches": true,
+  "all_native_replacements_match": [
+    {
+      "id": "provider-redaction-native-13",
+      "native_ast_matches": true,
+      "expectation": "killed"
+    },
+    {
+      "id": "provider-redaction-native-15",
+      "native_ast_matches": true,
+      "expectation": "killed"
+    },
+    {
+      "id": "provider-redaction-native-16",
+      "native_ast_matches": true,
+      "expectation": "killed"
+    },
+    {
+      "id": "provider-redaction-native-22",
+      "native_ast_matches": true,
+      "expectation": "survived"
+    },
+    {
+      "id": "provider-redaction-native-26",
+      "native_ast_matches": true,
+      "expectation": "survived"
+    },
+    {
+      "id": "provider-redaction-native-27",
+      "native_ast_matches": true,
+      "expectation": "survived"
+    },
+    {
+      "id": "provider-redaction-native-28",
+      "native_ast_matches": true,
+      "expectation": "survived"
+    },
+    {
+      "id": "provider-redaction-native-37",
+      "native_ast_matches": true,
+      "expectation": "survived"
+    },
+    {
+      "id": "provider-redaction-native-41",
+      "native_ast_matches": true,
+      "expectation": "survived"
+    },
+    {
+      "id": "provider-redaction-native-42",
+      "native_ast_matches": true,
+      "expectation": "survived"
+    },
+    {
+      "id": "provider-redaction-native-43",
+      "native_ast_matches": true,
+      "expectation": "survived"
+    }
+  ],
+  "independent_campaign_counts": {
+    "killed": 3,
+    "survived": 8
+  },
+  "input_bindings_verified": 97,
+  "campaign_receipt_sha256": "sha256:fb244c510d7746846bc91b6f277ec1a2295df8ccca75fe1fac6dedaedcc136da",
+  "focused_tests": 42,
+  "focused_log_sha256": "sha256:2626011b910d0b218825c500db72f538f40e42430f5967ddab7898ee35f16cc4",
+  "findings": [],
+  "limits": [
+    "Targeted source replays do not replace the native full-campaign denominator.",
+    "The eight typing.cast annotation outcomes remain survivors; equivalence is runtime-only.",
+    "The unchanged production redactor is not reported as leaking credentials.",
+    "Workflow, whole-repository harness and hosted receiving are separately reviewed and observed."
+  ]
+}

@@ -87,7 +87,7 @@ packages and runs the full hashed runtime audit.
 
 ## Run the isolated qualification
 
-From the repository root, using Python 3.14 and `uv==0.11.8`:
+From the repository root, using Python 3.14 and `uv==0.13.15`:
 
 ```bash
 export UV_PROJECT_ENVIRONMENT="$PWD/artifacts/openenv-venv"
@@ -130,7 +130,7 @@ replay requires a clean committed checkout and records commit, tree and file has
 ## Prepared container boundary
 
 `build_deployment.py` prepares an explicit 28-file source snapshot using
-`uv==0.11.8`. It includes the unchanged canonical Canvas/import modules, the
+`uv==0.13.15`. It includes the unchanged canonical Canvas/import modules, the
 optional transport, immutable image pins and the full hashed runtime requirements.
 The Dockerfile installs the audited third-party wheels and loads the listed
 canonical modules from source. It does not attempt the leaf's relative editable
@@ -145,7 +145,7 @@ only for unpublished local inspection and is refused in GitHub Actions. Every
 exported byte is listed in `deployment-manifest.json`; a container with a dirty,
 missing, substituted, extra or symlinked source fails qualification.
 
-The workflow builds the pinned Python 3.14.11/uv 0.11.8 image and runs its actual
+The workflow builds the pinned Python 3.14.11/uv 0.13.15 image and runs its actual
 default server as UID 1000. The image qualification uses no external networking,
 a read-only root filesystem, no Linux capabilities, no privilege escalation,
 two CPUs, 2 GiB RAM and a 128-process limit. It verifies the actual installed

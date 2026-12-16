@@ -9,7 +9,7 @@ This guide explains the environment, expected outputs and the next commands.
 | --- | --- |
 | Git with submodule access | Retrieves the exact Conductor plugin commit required by repository validation. |
 | Python 3.14 | The principal CI interpreter. `pyproject.toml` permits 3.14 or later; that does not establish qualification of every later interpreter. |
-| uv 0.11.8 | Matches principal CI. Install it in an environment you control using the README command or the [official installation options](https://docs.astral.sh/uv/getting-started/installation/). |
+| uv 0.13.15 | Matches principal CI. Install it in an environment you control using the hash-enforcing README command and [reviewed wheel hashes](../tooling/uv-bootstrap-requirements.txt). |
 | Native Cairo library | Required by CairoSVG to produce PNGs. Building dependencies may also require a C compiler, Python headers and libffi headers. |
 
 [CairoSVG's installation guidance](https://cairosvg.org/documentation/#installation)
@@ -22,6 +22,11 @@ by those receipts.
 
 Network access is needed to obtain source, Python when managed by uv, and locked
 packages. The fixture itself needs no external model service, credentials or GPU.
+The resolver bootstrap accepts only reviewed binary wheel bytes and does not
+upgrade pip. If your operating system manages Python and prevents package
+installation, use a Python virtual environment first. The
+[bootstrap integrity notes](../tooling/README.md) describe the update procedure
+and the distinction between admitted wheels and qualified platforms.
 Optional 3D/video routes additionally require Node.js, Chromium, Blender and,
 for video, FFmpeg/ffprobe; follow the [programme overview](programme-overview.md).
 

@@ -1,0 +1,291 @@
+{
+  "actual_linux_install": {
+    "command": [
+      "/workspace/scratch/d339addda7e3/uv-advisory-remediation-20261216/uv-env/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--index-url",
+      "https://pypi.org/simple",
+      "--require-hashes",
+      "--only-binary=:all:",
+      "--no-deps",
+      "--force-reinstall",
+      "--requirement",
+      "/workspace/scratch/d339addda7e3/pelican-bench/tooling/uv-bootstrap-requirements.txt",
+      "--cert",
+      "/opt/codex/browser-runtime/acs-proxy-ca-bundle.pem",
+      "--no-cache-dir",
+      "--report",
+      "/workspace/scratch/d339addda7e3/uv-advisory-remediation-20261216/linux-uv-install-report.json"
+    ],
+    "completed_at_utc": "2026-12-16T00:33:44.576653+00:00",
+    "exit_code": 0,
+    "official_metadata_sha256": "sha256:4b4e79e19ca16b3e150a42916ff950d8762544ecfa3095ae4fbb19a50230f6c7",
+    "report_sha256": "sha256:68b2b10178940a5dadf76dcef1fae5c47fcca0981776cc5c0541ab3f5ce631a2",
+    "requirements_sha256": "sha256:89d38170d7aabd57cbe56fb66fe7b826ec80be6b7455801d159c7f038ecaf9b6",
+    "requirements_unchanged": true,
+    "selected_wheel_matches_official_metadata_and_allowlist": true,
+    "started_at_utc": "2026-12-16T00:33:27.545264+00:00",
+    "uv_binary": "/workspace/scratch/d339addda7e3/uv-advisory-remediation-20261216/uv-env/bin/uv",
+    "uv_version_output": "uv 0.13.15 (x86_64-unknown-linux-gnu)",
+    "wheel_sha256": "sha256:58264a947daa2a6da71cd7d63542c0cb3369e70aec905fa13d936d7c67c93b28",
+    "wheel_url": "https://files.pythonhosted.org/packages/3c/02/3b4eb5ec9e7fa1dc7d195a09e46dbc828ba671f728d7fe257ae6ec77c7b5/uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+  },
+  "actual_local_deployment_preparation": {
+    "builder_sha256": "sha256:5e64fa424d4777505d6b240d46e3a73cb6ebcb0f5fbf8b62fc1c5ac90b9db83a",
+    "completed_at_utc": "2026-12-16T00:37:23.468632+00:00",
+    "manifest_sha256": "sha256:fca6770066c7ce528f332668e5dce75f1c7b6b57098243b591ba77b22b9f50bd",
+    "negative_command": [
+      "/workspace/scratch/d339addda7e3/pelican-bench/.venv/bin/python",
+      "-B",
+      "hf/openenv/build_deployment.py",
+      "--output",
+      "/workspace/scratch/d339addda7e3/uv-advisory-remediation-20261216/rejected-version-deployment",
+      "--allow-dirty"
+    ],
+    "negative_control": "Synthetic executable emits only an old-version banner; vulnerable uv 0.11.8 was not executed.",
+    "negative_exit_code": 1,
+    "positive_command": [
+      "/workspace/scratch/d339addda7e3/pelican-bench/.venv/bin/python",
+      "-B",
+      "hf/openenv/build_deployment.py",
+      "--output",
+      "/workspace/scratch/d339addda7e3/uv-advisory-remediation-20261216/openenv-deployment",
+      "--allow-dirty"
+    ],
+    "positive_exit_code": 0,
+    "prepared_files": 28,
+    "resolver": "uv 0.13.15 (x86_64-unknown-linux-gnu)",
+    "runtime_export_matches_independent_export_bytes": true,
+    "scope": "Unpublished local --allow-dirty preparation; no hosted image qualification or publication.",
+    "snapshot_files_verified": 27,
+    "started_at_utc": "2026-12-16T00:37:23.146591+00:00",
+    "working_tree_dirty": true,
+    "wrong_version_rejected_before_export": true
+  },
+  "advisories": [
+    {
+      "affected": "<0.13.4",
+      "id": "GHSA-hq85-5cpj-mr62",
+      "patched": ">=0.13.4",
+      "primary_source": "https://github.com/astral-sh/uv/security/advisories/GHSA-hq85-5cpj-mr62",
+      "subject": "Bundled emSign CA trust removal",
+      "upstream_severity": "High"
+    },
+    {
+      "affected": "<0.11.15",
+      "id": "GHSA-4gg8-gxpx-9rph",
+      "patched": ">=0.11.15",
+      "primary_source": "https://github.com/astral-sh/uv/security/advisories/GHSA-4gg8-gxpx-9rph",
+      "subject": "Entry-point names could write outside the environment scripts directory",
+      "upstream_severity": "Moderate"
+    }
+  ],
+  "assembled_at_utc": "2026-12-16T00:39:49.037027+00:00",
+  "baseline_commit": "97bcdd35c4020e7ed7276cb897d8e1ffe700266e",
+  "chosen_version": "0.13.15",
+  "current_checkout_head": "97bcdd35c4020e7ed7276cb897d8e1ffe700266e",
+  "focused_validation": {
+    "counts": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 14
+    },
+    "git_diff_check": "passed",
+    "log_sha256": "sha256:9fc0b648805595e1ff2db932ed3ced9d55c96bc639c8b9fbca5571c0f9430d4e",
+    "pytest_duration_seconds": 6.78,
+    "receipt": "focused-tests.json",
+    "receipt_sha256": "sha256:b719aa1cf1580600f5a97a1a091fca688ee70fcca91e3fad99eb11055d02ca8d",
+    "ruff_check": "passed on both changed Python files",
+    "ruff_format_check": "passed on both changed Python files",
+    "source_unchanged": true
+  },
+  "frozen_study": {
+    "all_file_bytes_and_sizes_match": true,
+    "count": 61,
+    "lock_unchanged": true,
+    "operational_state": "Root reports both workflows remain active; automatic approval review rejected the requested hold, so no hold was applied.",
+    "receipt": "frozen-inputs-verification.json",
+    "remaining_executable_uv_pins": [
+      ".github/workflows/local-cpu-canary.yml",
+      ".github/workflows/model-qualification.yml"
+    ],
+    "resolution_state": "Unresolved. Requires authorized operational action and governed protocol renewal; no waiver or source-side blocking workaround added."
+  },
+  "historical_evidence": "Prior 0.11.8 receipts and archives remain unchanged and describe their actual historical source. Vulnerable 0.11.8 was not rerun for this remediation; old exports were compared as retained data.",
+  "known_limits": [
+    "No Docker or Podman execution is claimed locally; the new image identity must receive actual hosted build and runtime qualification.",
+    "No new hosted Linux/macOS results, full integrated harness pass or receiving-main success is claimed by this author receipt.",
+    "The local OpenEnv preparation deliberately used --allow-dirty and is not publication or deployment qualification.",
+    "The PyPI metadata reports no advisories for 0.13.15 at retrieval; this is not a claim about all future vulnerabilities or the operating-system image.",
+    "Frozen workflow execution remains a material unresolved security exposure until the authorized hold or governed renewal occurs."
+  ],
+  "locked_exports": {
+    "all_passed": true,
+    "exports": [
+      {
+        "baseline_executed_again": false,
+        "baseline_path": "/workspace/scratch/d339addda7e3/bootstrap-integrity-20261216/adapter-runtime-requirements.txt",
+        "baseline_requirement_count": 28,
+        "baseline_sha256": "sha256:f7cc0bfd78aab03f220517290f7a4038710fa604384c89b97d32dbd6a74b1cc1",
+        "command": [
+          "/workspace/scratch/d339addda7e3/uv-advisory-remediation-20261216/uv-env/bin/uv",
+          "export",
+          "--project",
+          ".",
+          "--locked",
+          "--no-dev",
+          "--no-emit-project",
+          "--no-header",
+          "--no-annotate",
+          "--format",
+          "requirements.txt",
+          "--output-file",
+          "/workspace/scratch/d339addda7e3/uv-advisory-remediation-20261216/core-requirements.txt",
+          "--offline"
+        ],
+        "completed_at_utc": "2026-12-16T00:35:17.846051+00:00",
+        "editable_or_direct_path_absent": true,
+        "excluded_orjson": true,
+        "exit_code": 0,
+        "export_sha256": "sha256:b2642397f11a4a1d650c852c2ede51667ea08a0852294cb0b93d0279ca3e7660",
+        "identical_names_versions_markers_and_hashes": true,
+        "new_requirement_count": 28,
+        "project": ".",
+        "source_sha256": {
+          "pyproject.toml": "sha256:65341d5ed17f2bd9f3c165463fe22ba1f9c3a4f594ef2205691b90e794ff97c3",
+          "uv.lock": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064"
+        },
+        "source_unchanged": true,
+        "started_at_utc": "2026-12-16T00:35:17.678517+00:00"
+      },
+      {
+        "baseline_executed_again": false,
+        "baseline_path": "/workspace/scratch/d339addda7e3/pelican-bench/hf/openenv/evidence/2026-12-15/remediated-audited-requirements.txt",
+        "baseline_requirement_count": 110,
+        "baseline_sha256": "sha256:fef4a34eb8d220facfcc9dda068c3012fdd46925372141fa60f39125e634dcad",
+        "command": [
+          "/workspace/scratch/d339addda7e3/uv-advisory-remediation-20261216/uv-env/bin/uv",
+          "export",
+          "--project",
+          "hf/openenv",
+          "--locked",
+          "--no-dev",
+          "--no-emit-project",
+          "--no-header",
+          "--no-annotate",
+          "--format",
+          "requirements.txt",
+          "--output-file",
+          "/workspace/scratch/d339addda7e3/uv-advisory-remediation-20261216/openenv-requirements.txt",
+          "--offline",
+          "--no-emit-package",
+          "pelicanbench"
+        ],
+        "completed_at_utc": "2026-12-16T00:35:17.870584+00:00",
+        "editable_or_direct_path_absent": true,
+        "excluded_orjson": true,
+        "exit_code": 0,
+        "export_sha256": "sha256:e490e0a79cef2888aa40ac94e8986fbd8318ec6bcd97ffdbb4acb43b26e6e8c7",
+        "identical_names_versions_markers_and_hashes": true,
+        "new_requirement_count": 110,
+        "project": "hf/openenv",
+        "source_sha256": {
+          "hf/openenv/pyproject.toml": "sha256:af835f542bcf2040fb634b80134a49a246ee8b83eda55dc233280dca2131183c",
+          "hf/openenv/uv.lock": "sha256:15b6a75eb38d8bf209ab33f1e8b739de103d72020a48a3458c0bbd93e8b22c7f"
+        },
+        "source_unchanged": true,
+        "started_at_utc": "2026-12-16T00:35:17.679204+00:00"
+      },
+      {
+        "baseline_executed_again": false,
+        "baseline_path": "/workspace/scratch/d339addda7e3/pelican-bench/hf/human-calibration/requirements-reference-v2.txt",
+        "baseline_requirement_count": 69,
+        "baseline_sha256": "sha256:824ee37183b372776395fbdbe7205275667607b2500257538f2d7f5b8fefe6cb",
+        "command": [
+          "/workspace/scratch/d339addda7e3/uv-advisory-remediation-20261216/uv-env/bin/uv",
+          "export",
+          "--project",
+          "hf/human-calibration/reference-v2-runtime",
+          "--locked",
+          "--no-dev",
+          "--no-emit-project",
+          "--no-header",
+          "--no-annotate",
+          "--format",
+          "requirements.txt",
+          "--output-file",
+          "/workspace/scratch/d339addda7e3/uv-advisory-remediation-20261216/human-reference-requirements.txt",
+          "--offline",
+          "--no-emit-package",
+          "pelicanbench"
+        ],
+        "completed_at_utc": "2026-12-16T00:35:17.851168+00:00",
+        "editable_or_direct_path_absent": true,
+        "excluded_orjson": true,
+        "exit_code": 0,
+        "export_sha256": "sha256:165d8d03f9f6f3ec1f1e2b1acb6e4dc7f525249c330aab4f43177070a783456a",
+        "identical_names_versions_markers_and_hashes": true,
+        "new_requirement_count": 69,
+        "project": "hf/human-calibration/reference-v2-runtime",
+        "source_sha256": {
+          "hf/human-calibration/reference-v2-runtime/pyproject.toml": "sha256:229fcf6fef4da7c403ff807fa78577d7b527192a440be7ba0c6db194615a368a",
+          "hf/human-calibration/reference-v2-runtime/uv.lock": "sha256:3585f866dd434be5cf47c53671981baa7dd91bea094e20fd872de5ff80299166"
+        },
+        "source_unchanged": true,
+        "started_at_utc": "2026-12-16T00:35:17.678020+00:00"
+      }
+    ],
+    "old_uv_executed": false,
+    "uv": "uv 0.13.15"
+  },
+  "official_image": {
+    "config_digest": "sha256:806caaca2b75af9a9a42f84585bb892fb3ba791b4433383b17c38a280d4a89e3",
+    "layer_digests": [
+      "sha256:e08e30d24a93bbc82eb6daf00e1c495654d7ce7e0c3a3ee119592d1fef218941",
+      "sha256:33ab20af99ed06bd049ce6d72625c441fa3af8db9f10c3dc42af8c1ab5be33aa"
+    ],
+    "manifest_digest": "sha256:ab9d52c317b0d865ba3b5a267641157938b68aa057ac775dc952d40bd3ecd9d5",
+    "platform": "linux/amd64",
+    "registry": "ghcr.io",
+    "repository": "astral-sh/uv",
+    "tag_at_pin": "0.13.15",
+    "verification": "Registry response bytes matched the named SHA-256 manifest and configuration digests; configuration reports linux/amd64."
+  },
+  "official_wheel_allowlist": {
+    "metadata_sha256": "sha256:4b4e79e19ca16b3e150a42916ff950d8762544ecfa3095ae4fbb19a50230f6c7",
+    "official_artifacts_receipt": "official-artifacts.json",
+    "python_dependencies": null,
+    "requirements_sha256": "sha256:89d38170d7aabd57cbe56fb66fe7b826ec80be6b7455801d159c7f038ecaf9b6",
+    "wheels": 18,
+    "yanked_wheels": 0
+  },
+  "protected_input_sha256": {
+    "benchmark/protocol/v1-study-lock.json": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+    "hf/human-calibration/reference-v2-runtime/pyproject.toml": "sha256:229fcf6fef4da7c403ff807fa78577d7b527192a440be7ba0c6db194615a368a",
+    "hf/human-calibration/reference-v2-runtime/uv.lock": "sha256:3585f866dd434be5cf47c53671981baa7dd91bea094e20fd872de5ff80299166",
+    "hf/openenv/pyproject.toml": "sha256:af835f542bcf2040fb634b80134a49a246ee8b83eda55dc233280dca2131183c",
+    "hf/openenv/uv.lock": "sha256:15b6a75eb38d8bf209ab33f1e8b739de103d72020a48a3458c0bbd93e8b22c7f",
+    "pyproject.toml": "sha256:65341d5ed17f2bd9f3c165463fe22ba1f9c3a4f594ef2205691b90e794ff97c3",
+    "uv.lock": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064"
+  },
+  "remote_mutations_performed_by_author": [],
+  "schema_version": "pelicanbench.uv-advisory-remediation.v1",
+  "scope": "Patch every unfrozen uv bootstrap and deployment pin to 0.13.15 while preserving project selections, frozen scientific inputs and historical receipts.",
+  "source_sha256": {
+    "docs/getting-started.md": "sha256:19a19f26a6ab8d8014fdf8111bac59159bc28630a72321abef8bd1d81048a146",
+    "docs/reproducible-environments.md": "sha256:87274e8c9e4407e50785e89f99a9ef316a077eb28b0034b27ca4df07ba1e6f5d",
+    "envs/pelican-canvas-openenv/Dockerfile": "sha256:f69c635bdefc7866fe6d3bef1b0bda322cecf248121a479d1c8d6ba8b9b3b9d6",
+    "envs/pelican-canvas-openenv/README.md": "sha256:27cbc26454c5306a53c7324a17ae9b734024897107c12fedcca358e9158f4616",
+    "hf/human-calibration/reference-v2-runtime/README.md": "sha256:4efcbc675fd6573e496a67c21a030241505ada84cb0fb79044828e328f3b8e98",
+    "hf/openenv/README.md": "sha256:c35fbdabdeeaa1ecc78c041027aef60fea18fec7804ecdce5a7e09b3daabcba7",
+    "hf/openenv/build_deployment.py": "sha256:5e64fa424d4777505d6b240d46e3a73cb6ebcb0f5fbf8b62fc1c5ac90b9db83a",
+    "hf/openenv/deployment/Dockerfile": "sha256:589c2d71b417b90ac63bcf94dec29977ac33c9676c7522e46bb434b201e9e6be",
+    "hf/openenv/deployment/container-pins.json": "sha256:a6836759314484e65eeeb2d18064ce9d737b7ef9dbb8f1aefe7b69a396812f2a",
+    "tests/contract/test_bootstrap_integrity.py": "sha256:3d7af65ac1761ea8a4d34d89db42d38426b543da7602a673f0b2eb1634226a53",
+    "tooling/README.md": "sha256:7723062e905de90e0007a825c85565ba0ceab80d56713ed93fa3830591d96da7",
+    "tooling/uv-bootstrap-requirements.txt": "sha256:89d38170d7aabd57cbe56fb66fe7b826ec80be6b7455801d159c7f038ecaf9b6"
+  }
+}

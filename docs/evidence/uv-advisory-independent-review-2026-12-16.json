@@ -1,0 +1,499 @@
+{
+  "schema_version": "pelicanbench.uv-advisory-remediation-independent-review.v1",
+  "review_date": "2026-12-16",
+  "reviewer": "/root/fuzz_depth",
+  "author": "/root/bootstrap_integrity",
+  "decision": "approved-for-unfrozen-remediation-scope-with-active-frozen-workflow-issue-unresolved",
+  "scope": "Twelve changed bootstrap/container/version/doc/contract files and root D062 remediation narrative. Independent registry and PyPI retrieval, local focused tests, exact export comparison, preparation controls and a targeted vulnerability audit. This is not overall repository or protocol clearance.",
+  "source_head_at_review": "97bcdd35c4020e7ed7276cb897d8e1ffe700266e",
+  "reviewed_author_source_sha256": {
+    "docs/getting-started.md": "sha256:19a19f26a6ab8d8014fdf8111bac59159bc28630a72321abef8bd1d81048a146",
+    "docs/reproducible-environments.md": "sha256:87274e8c9e4407e50785e89f99a9ef316a077eb28b0034b27ca4df07ba1e6f5d",
+    "envs/pelican-canvas-openenv/Dockerfile": "sha256:f69c635bdefc7866fe6d3bef1b0bda322cecf248121a479d1c8d6ba8b9b3b9d6",
+    "envs/pelican-canvas-openenv/README.md": "sha256:27cbc26454c5306a53c7324a17ae9b734024897107c12fedcca358e9158f4616",
+    "hf/human-calibration/reference-v2-runtime/README.md": "sha256:4efcbc675fd6573e496a67c21a030241505ada84cb0fb79044828e328f3b8e98",
+    "hf/openenv/README.md": "sha256:c35fbdabdeeaa1ecc78c041027aef60fea18fec7804ecdce5a7e09b3daabcba7",
+    "hf/openenv/build_deployment.py": "sha256:5e64fa424d4777505d6b240d46e3a73cb6ebcb0f5fbf8b62fc1c5ac90b9db83a",
+    "hf/openenv/deployment/Dockerfile": "sha256:589c2d71b417b90ac63bcf94dec29977ac33c9676c7522e46bb434b201e9e6be",
+    "hf/openenv/deployment/container-pins.json": "sha256:a6836759314484e65eeeb2d18064ce9d737b7ef9dbb8f1aefe7b69a396812f2a",
+    "tests/contract/test_bootstrap_integrity.py": "sha256:3d7af65ac1761ea8a4d34d89db42d38426b543da7602a673f0b2eb1634226a53",
+    "tooling/README.md": "sha256:7723062e905de90e0007a825c85565ba0ceab80d56713ed93fa3830591d96da7",
+    "tooling/uv-bootstrap-requirements.txt": "sha256:89d38170d7aabd57cbe56fb66fe7b826ec80be6b7455801d159c7f038ecaf9b6"
+  },
+  "supporting_execution_source_sha256": {
+    "docs/getting-started.md": "sha256:19a19f26a6ab8d8014fdf8111bac59159bc28630a72321abef8bd1d81048a146",
+    "docs/reproducible-environments.md": "sha256:87274e8c9e4407e50785e89f99a9ef316a077eb28b0034b27ca4df07ba1e6f5d",
+    "envs/pelican-canvas-openenv/Dockerfile": "sha256:f69c635bdefc7866fe6d3bef1b0bda322cecf248121a479d1c8d6ba8b9b3b9d6",
+    "envs/pelican-canvas-openenv/README.md": "sha256:27cbc26454c5306a53c7324a17ae9b734024897107c12fedcca358e9158f4616",
+    "hf/human-calibration/reference-v2-runtime/README.md": "sha256:4efcbc675fd6573e496a67c21a030241505ada84cb0fb79044828e328f3b8e98",
+    "hf/openenv/README.md": "sha256:c35fbdabdeeaa1ecc78c041027aef60fea18fec7804ecdce5a7e09b3daabcba7",
+    "hf/openenv/build_deployment.py": "sha256:5e64fa424d4777505d6b240d46e3a73cb6ebcb0f5fbf8b62fc1c5ac90b9db83a",
+    "hf/openenv/deployment/Dockerfile": "sha256:589c2d71b417b90ac63bcf94dec29977ac33c9676c7522e46bb434b201e9e6be",
+    "hf/openenv/deployment/container-pins.json": "sha256:a6836759314484e65eeeb2d18064ce9d737b7ef9dbb8f1aefe7b69a396812f2a",
+    "tests/contract/test_bootstrap_integrity.py": "sha256:3d7af65ac1761ea8a4d34d89db42d38426b543da7602a673f0b2eb1634226a53",
+    "tooling/README.md": "sha256:7723062e905de90e0007a825c85565ba0ceab80d56713ed93fa3830591d96da7",
+    "tooling/uv-bootstrap-requirements.txt": "sha256:89d38170d7aabd57cbe56fb66fe7b826ec80be6b7455801d159c7f038ecaf9b6",
+    "pyproject.toml": "sha256:65341d5ed17f2bd9f3c165463fe22ba1f9c3a4f594ef2205691b90e794ff97c3",
+    "uv.lock": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064",
+    "hf/openenv/pyproject.toml": "sha256:af835f542bcf2040fb634b80134a49a246ee8b83eda55dc233280dca2131183c",
+    "hf/openenv/uv.lock": "sha256:15b6a75eb38d8bf209ab33f1e8b739de103d72020a48a3458c0bbd93e8b22c7f",
+    "hf/human-calibration/reference-v2-runtime/pyproject.toml": "sha256:229fcf6fef4da7c403ff807fa78577d7b527192a440be7ba0c6db194615a368a",
+    "hf/human-calibration/reference-v2-runtime/uv.lock": "sha256:3585f866dd434be5cf47c53671981baa7dd91bea094e20fd872de5ff80299166",
+    "hf/human-calibration/requirements-reference-v2.txt": "sha256:824ee37183b372776395fbdbe7205275667607b2500257538f2d7f5b8fefe6cb",
+    "Cargo.lock": "sha256:dfbb9467750cb07256449651cd112deb0188425a26ee055e11b89480c3beb4ab",
+    ".github/workflows/local-cpu-canary.yml": "sha256:1c184fdfd91ff08429b9d011c605f8bc9e7a7e8e5fa0e8d0ff2234d92850e266",
+    ".github/workflows/model-qualification.yml": "sha256:949b689fe9cc3136850964f074990f82a60a6d11e994141c437b24f305888b89",
+    "benchmark/campaign/policy.json": "sha256:307f7b267a688dcdff130d9ec30306cc13e67a7bbb7f58b28ee1e88f341ea6a9",
+    "benchmark/design/assumptions.json": "sha256:69bdddfefa58a7d00f5f7c9c758a1badfc864c6d25e69524b85110de181a9308",
+    "benchmark/human-calibration/operations-policy.json": "sha256:40401f3eebdd070b3eb34f1c519732b0c5227d0d3b9fdada3885b0b5ed186e40",
+    "benchmark/human-calibration/study-spec.json": "sha256:a14b9fc8c5c753f572cfbc3aab0ed93d69a0aa42ec157aad4c9d45fa682ffd74",
+    "benchmark/judges/canary-manifest.json": "sha256:6a488cd8bb4d2be063f2e1124f1cd48ded229256673eba319175584da4e460ac",
+    "benchmark/judges/firewall-policy.json": "sha256:0022153c524b21bf59cdb43e34b95fc549f349a779c3f16a32dbd1aaabb634e8",
+    "benchmark/judges/prospective-panel.json": "sha256:584b834d228b6172d2a47a87feccb8be8a2daec47f5f93f588e66e8116a48fd2",
+    "benchmark/models/local-cpu-canary.json": "sha256:31a62dcdabf7fc962757d4304603c0f4e496ee0f4fb801a8efce81fd9c0290be",
+    "benchmark/models/prospective-panel.json": "sha256:4da4af3acdad0a786fafa88455a96d21a3c7a67b2e0e04e871575f1dd509bc2d",
+    "benchmark/protocol/lock-spec.json": "sha256:a101739c14ed0191efc6b9909b688553c00bfaf40d6eb01aecc51f1632790623",
+    "benchmark/rubrics/svg-structural-v1.json": "sha256:9b3c92ac0c3306218ede47b828772e135cfb842a45cebe1aae5ea12374168602",
+    "benchmark/tasks/v1-candidate-commitment.json": "sha256:fe24830bbf20fd4ccfa7c6c294df2b4523435104d505074777fb607651ecc25b",
+    "benchmark/tasks/v1-candidate-design.json": "sha256:42e036d7e86c4ad419687f4df7648dc0cbd63770af93153905bd99f5079c88e5",
+    "docs/blinded-replicate-reassessment.md": "sha256:9cf4c0d87c21f86bc4fca7ef0f43d82f25238d42d476a33ed12768217d436f18",
+    "docs/human-calibration-preparation.md": "sha256:3230cb486eeef190cce6e1c0e9408166bef596fde2cc20b6511710e701356296",
+    "docs/human-evaluation-protocol.md": "sha256:b1d666083e925f105f4c59cf0516b1fa00ecf80a2a9dbe1dc8d74ee4cec6f6be",
+    "docs/local-cpu-canary.md": "sha256:4ad4b5fe2244896512e4875d65a0b91dad3243e013a6bd893b689d644cd0772c",
+    "docs/power-simulation.md": "sha256:bd6774b2d6228104e48ac637246584306c09ed4009202eb0d04811053c0210d1",
+    "docs/qualification-actions.md": "sha256:b41a07df7ea4dfe801ce2b804f8ab2a58ca958af4918b89aa655cddc86e6574e",
+    "docs/v1-pilot-amendment-001.md": "sha256:d1c9431d149c4a6d0bf1cbc2fd4dcb382d94ec103d5fc0f17ce074b3bfd439dd",
+    "docs/v1-pilot-amendment-002.md": "sha256:7b9f8b2e926ea99230323a007bf018de5b379dbe2da9776e3c93f8ca50c82fe8",
+    "docs/v1-pilot-amendment-005.md": "sha256:4e9437ae1d7f5296e643bc851d4ec45fb2f4f10105610df42f039d32bae456d2",
+    "docs/v1-pilot-amendment-006.md": "sha256:b1cea9694ed22766961f1f0366ba82876202239aa21ef37af2d51aa1b01cc380",
+    "docs/v1-pilot-amendment-007.md": "sha256:80c98f6bdae3bc34896e6d695b187e85d3b8b1e98f0c155864b4cbf514aaf689",
+    "docs/v1-pilot-amendment-008.md": "sha256:baeb2f387996e3da20b4802ba4a0b0312071efb91b1307974c4df8f204ede3e8",
+    "docs/v1-pilot-amendment-009.md": "sha256:e3f18ae35560b8151040cc2cf4fb071b9af37d1061174c9617b65d83e215d983",
+    "docs/v1-pilot-amendment-010.md": "sha256:4f906586dd2d97a8d2aba6245cdcb81faab1b69bc626238e56d4a43bc99a61e8",
+    "docs/v1-pilot-analysis-plan.md": "sha256:5d5a393ea239fdf1b3a9f73bc1ca0903544bd85b2d180360778877fa7d19a36e",
+    "hf/local-cpu-runtime-profiles.json": "sha256:d9e6b47051723d02bba28e930f6c6524041333bd9815bdf44396c1cea26e0423",
+    "scripts/run_local_cpu_canary.py": "sha256:4886af1dd2ab259f530887ad35cca0931dd804343ce8b54eb685ef3aa2258628",
+    "scripts/run_model_qualification_actions.py": "sha256:6d51b7baf351cc43113a8529d2f52164cdbfd212175e4a698a57588ff4e932e5",
+    "src/pelicanbench/adapters.py": "sha256:5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+    "src/pelicanbench/calibration.py": "sha256:146bc231c9e738f217e235808cf3d28b27aca038687102768f129e175e7fd8b1",
+    "src/pelicanbench/calibration_ops.py": "sha256:6eddc2fc6413df958d47dd04164397afa6c70f8d20eca6a35fc3644ac7c0f824",
+    "src/pelicanbench/campaign.py": "sha256:89697246994d6041401727fa5f4e769fee05336c3bb75251f4142512b0dfe1da",
+    "src/pelicanbench/cli.py": "sha256:d0444e7c8525e370573bad0f67b15160801925a4c8eaa5b0cab3af784ca77030",
+    "src/pelicanbench/coercion.py": "sha256:3dcb28e36b859984d03daf332f05ee29d300754a3ed10ad17b7d08658a126c55",
+    "src/pelicanbench/design_assurance.py": "sha256:8809b4ff0336d498e25aceb2d527d995369813e0d2eebb82b916e91425a59d8d",
+    "src/pelicanbench/human_eval.py": "sha256:a841f8b620449ea2fad74116757457a415a523212e80e53ee1ea04f65282e8d8",
+    "src/pelicanbench/human_study.py": "sha256:5182ec954ec645af384b88536136712921b7113497da0da65575e037560f6de9",
+    "src/pelicanbench/human_study_exchange.py": "sha256:bbf38bd6eae2e500bdabce990a450c435c15c579188119e37883199faf01991c",
+    "src/pelicanbench/judge_calibration.py": "sha256:d36f6815c993a345c437a0d33e55426feaf629a80761a554148f82b03285d855",
+    "src/pelicanbench/judge_firewall.py": "sha256:fe8cd3a9d2d3c39190a7694578af6cd1fa62c8d3b6c07ba5bee552bb5c5315b6",
+    "src/pelicanbench/manifest.py": "sha256:e062c0e8e43f2408da091ddcabda2011f29857119185607a53bf258417dfd6e1",
+    "src/pelicanbench/models.py": "sha256:8f59118fe8c926a18125e8f64e2c435c3c939236c81b3c9345eba136c7996e3a",
+    "src/pelicanbench/power_simulation.py": "sha256:652ff2065c79a441ccc7683cc7d75f2ced685e6c2f965cf5b3cce518e19df72d",
+    "src/pelicanbench/protocol.py": "sha256:2b78a23c7dff8f0a90eb43dbd012e2db1b2ee70c5d89a35eea7df12b10c840d7",
+    "src/pelicanbench/qualification.py": "sha256:67b547a1ec0d4af48f930fcc9f61b578abf70e6de2d103068208669cc032fc4e",
+    "src/pelicanbench/qualification_readiness.py": "sha256:22e14866e57f62756252a0832d73a689ab8d519dea0e343a12186acd7ffc938f",
+    "src/pelicanbench/qualification_runner.py": "sha256:26772ab65a18385d385b339b0cb896d3632f8af41f917071a49b5aa92c51c62d",
+    "src/pelicanbench/reassessment.py": "sha256:21543dcf8866d0b2fcdf3997d445f1308d6929dbfd6fa9c6c5feb4ab512e7ca8",
+    "src/pelicanbench/registry.py": "sha256:f009c3839bac34b61d292f023ab70ee7c82529aac9184f62831229bafb9c3b0b",
+    "src/pelicanbench/response_retention.py": "sha256:a66a2c4661998e85c3d04c030ef2d1cc914423a5035e6cb415cd42bd3b57d4b9",
+    "src/pelicanbench/runner.py": "sha256:3dee4af1143486d5cf49e6158ff719743c38fea6672d1d3d231713ed508d1c27",
+    "src/pelicanbench/scoring.py": "sha256:ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+    "src/pelicanbench/semantic.py": "sha256:20669b902b91fe09579af02d2a18eb04b549fc37c1c2a182208e5f2637d96339",
+    "src/pelicanbench/statistics.py": "sha256:30bd67de61bb6caa384f6fdfb2222747b66e5a2fb029debdd2578eab36148f6d",
+    "src/pelicanbench/taskgen.py": "sha256:a13d6ddaa70ef5de6f9d366366d2d484cfb75c36750ce7a30c70b8365e573845",
+    "src/pelicanbench/trajectory.py": "sha256:e31b584c4b4ffb3bea6692af4e0768a1f8b20ab9f52585dbc0c9b8fbf1dca1be",
+    "hf/openenv/tests/test_deployment.py": "sha256:59ffce3108484c5420204d33dc6f4dd1828797c00a1c089c6828f04771aee02e",
+    "hf/openenv/verify_container.py": "sha256:08d56e0500def6f9a0a6fca85d8559ce8c61db5df7adbd35f2091c862a688575",
+    "BOOTSTRAP_LOCAL.sh": "sha256:4fcbae7484f4712566a406cda36b664095c03b7ee117eeff6b765025b1fdf6d6",
+    "benchmark/protocol/v1-study-lock.json": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59"
+  },
+  "workflow_sha256": {
+    ".github/workflows/assurance-depth.yml": "sha256:ddf62dcf9c6359c667fb869eb24c9b817b594446ee8f626450c7b4854c2b531c",
+    ".github/workflows/ci.yml": "sha256:0af20e711e0db8b45e36fb12b356dc1d3e809d47ac2adf088bcdca9f7de7c3d7",
+    ".github/workflows/clean-clone.yml": "sha256:d9af202a5dd8794c93352d54518a225f55ac114b54ae9788c04545c6a039eb2d",
+    ".github/workflows/local-cpu-canary.yml": "sha256:1c184fdfd91ff08429b9d011c605f8bc9e7a7e8e5fa0e8d0ff2234d92850e266",
+    ".github/workflows/model-qualification.yml": "sha256:949b689fe9cc3136850964f074990f82a60a6d11e994141c437b24f305888b89",
+    ".github/workflows/mutation.yml": "sha256:c3a75851ba57bcb1420e6c710751486b1a1f2c789975547f9802d4f323b51ff4",
+    ".github/workflows/nightly.yml": "sha256:03999b15c340f6024a858ed3261af1b99d0da5de69a4fb90595efeb972d62e01",
+    ".github/workflows/openenv-transport.yml": "sha256:3eee34f61ec88f5f975d5b7121dfca9ca49de1eedce84a30c7c5018f5ed309d1",
+    ".github/workflows/profiling.yml": "sha256:10f9ec3bd2e6a1b0dad0caf9d5272c28403792a121dc67008c4411c32feb7ed9",
+    ".github/workflows/publication-preparation.yml": "sha256:90ef0448d6085a4c303a10257cfb922380a5e302dfd5e0bf5279d6c9836ab156",
+    ".github/workflows/publish-hf.yml": "sha256:16bc640ba9dfd8149a0fbcc4e191589a99494e9e9ed13c6d3ae9e9276ca4b96e",
+    ".github/workflows/quality.yml": "sha256:ddc86d5788949389438331ba0d6a119a4d6c8551a5ee2536cfbac15f3d7c2c00",
+    ".github/workflows/release.yml": "sha256:071289dbddd0f1a47e18a7b23fe4288ce510cb57295cae546d2c3674f52e3ab4",
+    ".github/workflows/rendered-text-audit.yml": "sha256:9e941571913a97d12ce48104c2fcaccdfa4efe1e5b99ea6d57994dd542e61724",
+    ".github/workflows/scene-fixtures.yml": "sha256:309a5b4493b006c2f5043a55e8f285cb04e72657c4a087ddba08469ab6d4c7da",
+    ".github/workflows/security.yml": "sha256:188a4df6f70deaad84a5d443a7f6097737cd4168e1bc8f9dca7ea492134d2bbc",
+    ".github/workflows/tagged-contract-recovery.yml": "sha256:16ff218957f5a3cf9590ed8c221e2586803fca596477b41adcea4529f56f3373",
+    ".github/workflows/test-taxonomy.yml": "sha256:f23663d97651085f816b6eab2091ca2b349b582c412a860ddcbf715c8a0baa14"
+  },
+  "root_narrative_sha256": {
+    "docs/bootstrap-security-remediation-2026-12-16.md": "sha256:1d64b992fac0a62fae6c02818cbe970193e99f89e66af58645bd48e7f327e5d0",
+    "docs/decision-log.md": "sha256:03eb35290ff1cd27cbd6fd2bb0d735bf8f8a1378f5659618317a54ae238584eb",
+    "docs/repository-standards.md": "sha256:dda28ea3f8f9bcf38b73409b588955f4ad7210df24561947f2d406bf2a4b6904",
+    "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md": "sha256:f6743977ced02f88043849aaf116fd6d3dbfab18ee4764dbea0116741b79c546",
+    "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md": "sha256:69b7d8b539612b61bba4cd61df551b6f28722a624335f06ce7edd153a420f077",
+    "conductor/learning-ledger.jsonl": "sha256:122792ea93efd2f0bc7d391ebe8a0d57ddfed38d4584eff62cce5a0a209b0702"
+  },
+  "author_receipt": {
+    "path": "/workspace/scratch/d339addda7e3/uv-advisory-remediation-20261216/author-receipt.json",
+    "sha256": "sha256:f615c351ff2c29dffb354eb6c3c8bb1db8287e05cee7015a9537546bc93f559e"
+  },
+  "critical_findings_in_unfrozen_patch": [],
+  "required_findings_in_unfrozen_patch": [],
+  "resolved_review_observations": [
+    {
+      "id": "UVR-01",
+      "topic": "Unapplied frozen-workflow hold",
+      "before": "Tooling documentation instructed a hold without explicitly stating that the workflows remain active and the hold is unapplied.",
+      "after": "Final tooling README expressly records active state, unapplied hold, unresolved remediation and authorized governance requirement.",
+      "status": "resolved before final author source freeze",
+      "source_sha256": "sha256:7723062e905de90e0007a825c85565ba0ceab80d56713ed93fa3830591d96da7"
+    }
+  ],
+  "checks": {
+    "official_wheel_metadata": {
+      "source": "https://pypi.org/pypi/uv/0.13.15/json",
+      "version": "0.13.15",
+      "wheel_count": 18,
+      "hash_set_exact": true,
+      "all_wheels_not_yanked": true,
+      "no_python_dependencies": true,
+      "fresh_release_vulnerabilities": [],
+      "limits": "Metadata allows listed artifacts; it is not qualification of every operating system or architecture."
+    },
+    "official_image": {
+      "registry": "ghcr.io",
+      "repository": "astral-sh/uv",
+      "tag": "0.13.15",
+      "platform": "linux/amd64",
+      "manifest_digest": "sha256:ab9d52c317b0d865ba3b5a267641157938b68aa057ac775dc952d40bd3ecd9d5",
+      "config_digest": "sha256:806caaca2b75af9a9a42f84585bb892fb3ba791b4433383b17c38a280d4a89e3",
+      "layer_digests": [
+        "sha256:e08e30d24a93bbc82eb6daf00e1c495654d7ce7e0c3a3ee119592d1fef218941",
+        "sha256:33ab20af99ed06bd049ce6d72625c441fa3af8db9f10c3dc42af8c1ab5be33aa"
+      ],
+      "tag_at_pin": "0.13.15",
+      "manifest_and_config_response_bytes_verified": true,
+      "matches_both_Dockerfiles_and_container_record": true,
+      "layers_executed_or_downloaded": false
+    },
+    "all_unfrozen_executable_uv_pins": {
+      "remaining_affected_executable_pins": "Only the two named study-frozen workflow installers were found; dated evidence and review prose remain historical.",
+      "workflow_installers": [
+        {
+          "path": ".github/workflows/assurance-depth.yml",
+          "line": 30,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 24,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 40,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 81,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "line": 116,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/clean-clone.yml",
+          "line": 37,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/clean-clone.yml",
+          "line": 76,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/local-cpu-canary.yml",
+          "line": 33,
+          "frozen": true,
+          "uv_version": "0.11.8",
+          "advisory_status": "affected and unresolved"
+        },
+        {
+          "path": ".github/workflows/model-qualification.yml",
+          "line": 53,
+          "frozen": true,
+          "uv_version": "0.11.8",
+          "advisory_status": "affected and unresolved"
+        },
+        {
+          "path": ".github/workflows/mutation.yml",
+          "line": 73,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/mutation.yml",
+          "line": 96,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/mutation.yml",
+          "line": 139,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/nightly.yml",
+          "line": 24,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/openenv-transport.yml",
+          "line": 61,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/profiling.yml",
+          "line": 34,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/publication-preparation.yml",
+          "line": 38,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/publish-hf.yml",
+          "line": 33,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/quality.yml",
+          "line": 25,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/release.yml",
+          "line": 42,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/rendered-text-audit.yml",
+          "line": 39,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/scene-fixtures.yml",
+          "line": 52,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/security.yml",
+          "line": 24,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/tagged-contract-recovery.yml",
+          "line": 60,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        },
+        {
+          "path": ".github/workflows/test-taxonomy.yml",
+          "line": 39,
+          "frozen": false,
+          "uv_version": "0.13.15 via reviewed allowlist"
+        }
+      ],
+      "unfrozen_calls": 22,
+      "unfrozen_workflows": 16,
+      "local_bootstrap_uses_same_allowlist": true,
+      "deployment_preparer_requires_same_version": true,
+      "no_workflow_source_changes": true
+    },
+    "dependency_closures": {
+      "all_three_uv_locks_and_pyprojects_unchanged_from_HEAD": true,
+      "reference_requirements_and_Cargo_lock_unchanged": true,
+      "exports": [
+        {
+          "project": ".",
+          "requirements": "core-requirements.txt",
+          "sha256": "sha256:b2642397f11a4a1d650c852c2ede51667ea08a0852294cb0b93d0279ca3e7660",
+          "requirements_count": 28,
+          "baseline": "/workspace/scratch/d339addda7e3/bootstrap-integrity-20261216/adapter-runtime-requirements.txt",
+          "baseline_sha256": "sha256:f7cc0bfd78aab03f220517290f7a4038710fa604384c89b97d32dbd6a74b1cc1",
+          "names_versions_markers_hashes_identical": true,
+          "old_resolver_executed": false,
+          "execution_receipt": "core-export.json"
+        },
+        {
+          "project": "hf/openenv",
+          "requirements": "openenv-requirements.txt",
+          "sha256": "sha256:e490e0a79cef2888aa40ac94e8986fbd8318ec6bcd97ffdbb4acb43b26e6e8c7",
+          "requirements_count": 110,
+          "baseline": "/workspace/scratch/d339addda7e3/pelican-bench/hf/openenv/evidence/2026-12-15/remediated-audited-requirements.txt",
+          "baseline_sha256": "sha256:fef4a34eb8d220facfcc9dda068c3012fdd46925372141fa60f39125e634dcad",
+          "names_versions_markers_hashes_identical": true,
+          "old_resolver_executed": false,
+          "execution_receipt": "openenv-export.json"
+        },
+        {
+          "project": "hf/human-calibration/reference-v2-runtime",
+          "requirements": "human-reference-requirements.txt",
+          "sha256": "sha256:165d8d03f9f6f3ec1f1e2b1acb6e4dc7f525249c330aab4f43177070a783456a",
+          "requirements_count": 69,
+          "baseline": "/workspace/scratch/d339addda7e3/pelican-bench/hf/human-calibration/requirements-reference-v2.txt",
+          "baseline_sha256": "sha256:824ee37183b372776395fbdbe7205275667607b2500257538f2d7f5b8fefe6cb",
+          "names_versions_markers_hashes_identical": true,
+          "old_resolver_executed": false,
+          "execution_receipt": "human-reference-export.json"
+        }
+      ]
+    },
+    "frozen_protocol": {
+      "files_verified": 61,
+      "all_sha256_and_sizes_match": true,
+      "study_lock_sha256": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+      "workflow_source_or_guard_bypass_added": false
+    },
+    "focused_execution": {
+      "tests_passed": 22,
+      "subtests_passed": 4,
+      "junit_counters": {
+        "tests": 26,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "seconds": 7.03,
+      "junit_sha256": "sha256:0d82bb9519d139b2ea2dc013b84154f2624375b6e79b2cea48e7a2cd86e2b3da",
+      "source_scope": "At invocation the12 author files matched author final hashes and61 study files matched their lock; current source readback matches those identities. Additional unchanged source files are bound here.",
+      "rerun": false
+    },
+    "advisory_audit": {
+      "path": "focused-uv-advisories.json",
+      "sha256": "sha256:1486f65d7cfe8d79711352f7167eea537d1b23da235153ac1821caa331ee4416",
+      "dependencies": [
+        {
+          "name": "uv",
+          "version": "0.13.15",
+          "vulns": []
+        }
+      ],
+      "scope": "uv0.13.15 only; frozen uv0.11.8 remains affected."
+    },
+    "actual_preparation": {
+      "files": 28,
+      "manifest_sha256": "sha256:fca6770066c7ce528f332668e5dce75f1c7b6b57098243b591ba77b22b9f50bd",
+      "runtime_export_matches": true,
+      "working_tree_dirty": true,
+      "publication_eligible": false,
+      "old_banner_rejected_before_export": true,
+      "vulnerable_binary_executed": false
+    },
+    "CA_scope": {
+      "result": "No additional concretely affected locked CA package found. All three active Python locks and the reference export already pin certifi 2026.11.20, later than both cited remediation releases. No certifi lock change is warranted for this advisory from these observations.",
+      "receipt": "ca-advisory-scope.json",
+      "reference_runtime_audit": "Documented manual procedure; no direct automatic invocation found in current workflows.",
+      "system_trust_store_qualified": false
+    },
+    "historical_records": {
+      "changed_tracked_evidence_files": [],
+      "old_uv_execution_relabelled_as_current": false
+    },
+    "root_narrative": {
+      "D062_preserves_prior_D060_observations": true,
+      "active_workflows_and_unapplied_hold_explicit": true,
+      "full_harness_hosted_and_image_qualification_left_separate": true,
+      "disablement_semantics_checked_against": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows",
+      "semantics": "Disabling stops triggers and reruns but does not cancel existing runs.",
+      "no_scientific_phase_release_or_sustained_operation_promotion": true
+    }
+  },
+  "unresolved_operational_issue": {
+    "status": "active-security-exposure; not a passing exception",
+    "workflows": [
+      {
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/workflows/454574318",
+        "observed_at_utc": "2026-12-16T00:44:35.697178+00:00",
+        "id": 454574318,
+        "path": ".github/workflows/local-cpu-canary.yml",
+        "state": "active",
+        "name": "Local CPU SVG canary",
+        "response_sha256": "sha256:921e698717bcedaa38ad7d0c4f2388212c3176a7c8d75c3f82dc0e8f028c1959",
+        "raw_response": "workflow-454574318.json"
+      },
+      {
+        "url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/workflows/454480148",
+        "observed_at_utc": "2026-12-16T00:44:35.665539+00:00",
+        "id": 454480148,
+        "path": ".github/workflows/model-qualification.yml",
+        "state": "active",
+        "name": "SVG model qualification",
+        "response_sha256": "sha256:793b7751367bca2f5b785664c5739ad04a3b8b253b34923cbaed4d3fd0622096",
+        "raw_response": "workflow-454480148.json"
+      }
+    ],
+    "affected_version": "uv0.11.8",
+    "advisories": [
+      "GHSA-hq85-5cpj-mr62",
+      "GHSA-4gg8-gxpx-9rph"
+    ],
+    "hold_applied": false,
+    "approval_rejection": "Parent reports automatic approval review rejected disabling the named workflows without explicit authority; no alternate mechanism was attempted.",
+    "governance": "Authorized workflow-state hold and governed protocol renewal are separate pending decisions. This source review authorizes neither."
+  },
+  "evidence_sha256": {
+    "ca-advisory-scope.json": "sha256:5012345b07441630fe561dbfbf06c13dbf67508e3ef009136b52d283a7734eb6",
+    "official-artifacts.json": "sha256:36be36b64e1f801dba74ecb0132c653ca7db6bea02475c336f2ba591733f8dff",
+    "pypi-uv-0.13.15.json": "sha256:4b4e79e19ca16b3e150a42916ff950d8762544ecfa3095ae4fbb19a50230f6c7",
+    "uv-0.13.15-image-index.json": "sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027",
+    "uv-0.13.15-linux-amd64-manifest.json": "sha256:ab9d52c317b0d865ba3b5a267641157938b68aa057ac775dc952d40bd3ecd9d5",
+    "uv-0.13.15-linux-amd64-config.json": "sha256:806caaca2b75af9a9a42f84585bb892fb3ba791b4433383b17c38a280d4a89e3",
+    "qualification.json": "sha256:cc2320cae37d75e170d0f819d1fb8f8e2e7d2c1193092703ef4cefd1908091f5",
+    "focused-tests.json": "sha256:a61d604f549ea3d14da96ebc95f508af85c6fa3c5088885b5a9bfa6fa35ed3ea",
+    "focused-tests.xml": "sha256:0d82bb9519d139b2ea2dc013b84154f2624375b6e79b2cea48e7a2cd86e2b3da",
+    "focused-tests.stdout.log": "sha256:34d6a77b0451e830b26c7a5530cb62e94f441f65b9a082559b8eeec8bb6fc525",
+    "focused-tests.stderr.log": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "focused-uv-advisories.json": "sha256:1486f65d7cfe8d79711352f7167eea537d1b23da235153ac1821caa331ee4416",
+    "focused-uv-advisory-check.json": "sha256:51d522e50501588b16b34a882bb87f859274ac2bfda0a3bb639fa825290e562d",
+    "focused-uv-advisory-check.stdout.log": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "focused-uv-advisory-check.stderr.log": "sha256:53f3d56d544990bd4f86117c0cea86ba5a606814ce92178522ff508c3cdaaee4",
+    "review-collector-first-attempt.json": "sha256:3d25cfeb03745d0762698a601a30d9a4ea330a5f1c0969e2cc0fb308a8410600",
+    "active-frozen-workflows.json": "sha256:e3b258ccd05923ddb9416b8098112ede8112c26878f82e45704af17ec528173f",
+    "workflow-454574318.json": "sha256:921e698717bcedaa38ad7d0c4f2388212c3176a7c8d75c3f82dc0e8f028c1959",
+    "workflow-454480148.json": "sha256:793b7751367bca2f5b785664c5739ad04a3b8b253b34923cbaed4d3fd0622096"
+  },
+  "review_collector_disposition": "The first aggregate collector stopped on a wrong JUnit expectation (26 suite counter includes4 subtests;22 main tests passed). Its separate audit output filename collision is preserved. Only that audit was rerun into distinct output files; no product tests were repeated and no failure was turned into a pass.",
+  "limitations": [
+    "The local full harness, hosted dependency review, Linux/macOS receiving checks and actual container builds/execution remain separately observed gates.",
+    "The focused audit reports no known advisories for uv0.13.15 at execution; it does not clear uv0.11.8, unrelated packages or future advisories.",
+    "No private credentials, system trust stores or already deployed external environments were qualified.",
+    "Required-check membership and automatic-approval details in the narrative are parent-provided administrative observations; this reviewer independently confirmed current active workflow state only.",
+    "All changed source reviewed here must remain hash-identical; later changes require a scope-aware refresh."
+  ],
+  "mutations_to_repo_or_GitHub": []
+}

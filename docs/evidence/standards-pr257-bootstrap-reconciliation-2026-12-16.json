@@ -1,0 +1,215 @@
+{
+  "changed_owned_files": [
+    {
+      "bytes": 8332,
+      "path": ".github/workflows/ci.yml",
+      "sha256": "sha256:d4740ac01a80f970c992577465e9877132cef885f8446b694eacc5048371787d"
+    },
+    {
+      "bytes": 1234,
+      "path": "envs/pelican-canvas-openenv/Dockerfile",
+      "sha256": "sha256:e39f657de9dfb7913afb9afb36ae157fa803f6b5553475e977edeb6c27774f8d"
+    },
+    {
+      "bytes": 2595,
+      "path": "envs/pelican-canvas-openenv/README.md",
+      "sha256": "sha256:f5497b602003c7329ec3005eb54439cc75e3fb0ebfb646d9ec3580a86ac3c8da"
+    },
+    {
+      "bytes": 16897,
+      "path": "tests/contract/test_bootstrap_integrity.py",
+      "sha256": "sha256:1562ae6acb3060f99a716906a42ee4d40a1d0887361b5ffd605944817c7d3d7e"
+    }
+  ],
+  "created_at_utc": "2026-12-16T01:11:26.238531+00:00",
+  "evidence_files": [
+    {
+      "bytes": 1760,
+      "path": "source-only-export-probe.json",
+      "sha256": "sha256:c005887257a02da3de12e569f3fc91aa1cc41e4b7760a7c4c10509bf59e8b8f4"
+    },
+    {
+      "bytes": 556,
+      "path": "new-environment-sync.json",
+      "sha256": "sha256:0e3e6539c199ec82c7f6eea3c82af612335fde997938db8dc593563508680e37"
+    },
+    {
+      "bytes": 534,
+      "path": "focused-tests.json",
+      "sha256": "sha256:025276847a826ee21ca99a0c4968e62aac493996134986fb5270f689d757f925"
+    },
+    {
+      "bytes": 6270,
+      "path": "focused-tests.xml",
+      "sha256": "sha256:a84790469d5dfc8c5656eceef21c164e2f8083295993972e542bc51bddcf7131"
+    },
+    {
+      "bytes": 2613,
+      "path": "adapter-native-proof.json",
+      "sha256": "sha256:708990b60f1849924ff8a94f07664e1d550236e4810fcb3f7a5f504149034207"
+    },
+    {
+      "bytes": 2068,
+      "path": "adapter-native-smoke.json",
+      "sha256": "sha256:d5c1dff619881b405af566f4e466855a8ca2efb19e63d5902bcd5630d6d8c077"
+    },
+    {
+      "bytes": 834,
+      "path": "adapter-metadata-absence.json",
+      "sha256": "sha256:6ff15d80224f8a8b5eb4aa80c7a69547d12f3b922bd1e0f150b7a876a170225c"
+    },
+    {
+      "bytes": 2014,
+      "path": "version-ci-sequence.json",
+      "sha256": "sha256:5ed592fdd0b3aafa4a91c8161f124424f513383c8944437bbbe93f5a007c5701"
+    },
+    {
+      "bytes": 43684,
+      "path": "python-versioning-qualification.json",
+      "sha256": "sha256:188976e7c69d71a5cd15dff29b7a8636955a6e85737257b27326f9d85782d450"
+    },
+    {
+      "bytes": 12936,
+      "path": "protected-inputs-after.json",
+      "sha256": "sha256:a5a4dcfa78884c98f68b7d3435b52b70107e3fea38f58945104d07154f54fe69"
+    },
+    {
+      "bytes": 4486,
+      "path": "received-main-closure-comparison.json",
+      "sha256": "sha256:2d728763f72cd0eebe303e76fef2aa88249603faf0525a06f1be3a38e0d76316"
+    },
+    {
+      "bytes": 5251,
+      "path": "integration-static-checks.json",
+      "sha256": "sha256:6276fd1c33ce2f9c138fe009b3bf00f766c8413e7ecd18dc63c49f544922e70b"
+    }
+  ],
+  "independent_review": {
+    "path": "/workspace/scratch/d339addda7e3/standards-pr257-reconciliation-20261216/independent/bootstrap-reception/review.json",
+    "sha256": "sha256:d00004395ec4cc232de3100b02c53370a868a2f6a2ca079d92c89f638d455541",
+    "status": "approved per independent reviewer; raw review retained separately"
+  },
+  "initial_unsuccessful_probe": {
+    "reason": "Extra offline install lacked registry metadata in the new cache. The production-equivalent registry install then passed with TLS and enforced hashes; no source gate was relaxed.",
+    "receipt": "initial-offline-cache-probe/adapter-native-proof.json"
+  },
+  "limits": [
+    "Local E2 engineering proof; no release, deployment, benchmark promotion or empirical replication claim.",
+    "Native nonroot smoke is not Docker network/read-only-root/capability isolation qualification.",
+    "Historical first-head and pre-reconciliation receipts do not qualify this source identity.",
+    "No remote mutations performed."
+  ],
+  "received_main": "b30a18dc31a05bee28e71a00d177d3c384683f66",
+  "remaining_gates": [
+    "Root composite harness for this reconciled source.",
+    "Hosted Docker execution for this received-main reconciliation.",
+    "Both frozen uv0.11.8 workflow definitions remain unchanged; operational hold remains separate."
+  ],
+  "resolution": {
+    "canvas": "Keep immutable Python/uv bases, hash-locked third-party wheels and copied canonical adapter source. No project installation or fabricated distribution version; source reset/step/state imports do not access the lazy package version.",
+    "ci": "Hash-enforced uv13 bootstrap plus all incoming locked editable preparation, actual wheel check and offline version campaign; full history checkouts, jobs and restricted Canvas image controls preserved.",
+    "dockerignore_and_smoke_changed": false,
+    "documentation": "Describe source-bound Canvas behavior and separate installed package/API/CLI version qualification with actual hosted limits.",
+    "project_locks_changed": false,
+    "regression_contracts": [
+      "Copied-source behavior works without installed project metadata and cannot invent a distribution version.",
+      "Installed-wheel CI retains full history and ordered locked editable preparation before offline version qualification."
+    ],
+    "versioning_implementation_or_qualifier_changed": false
+  },
+  "runtime": {
+    "cache": "/home/agent/pelican-reconciled-uv-cache",
+    "new_dev_mutation_environment_resynced_after_setup": false,
+    "old_environment_modified": false,
+    "python": "3.14.11",
+    "python_executable": "/home/agent/pelican-reconciled-env/bin/python",
+    "uv": "0.13.15",
+    "uv_executable": "/workspace/scratch/d339addda7e3/uv-advisory-remediation-20261216/uv-env/bin/uv"
+  },
+  "schema_version": "pelicanbench.bootstrap-pr257-reconciliation.v1",
+  "status": "locally-qualified-with-hosted-gates-pending",
+  "verification": {
+    "canvas_controls_preserved": true,
+    "closure_comparison": [
+      {
+        "lock_unchanged": true,
+        "project": "core",
+        "received_main_export_identical": true,
+        "requirements": 28,
+        "sha256": "sha256:b2642397f11a4a1d650c852c2ede51667ea08a0852294cb0b93d0279ca3e7660"
+      },
+      {
+        "lock_unchanged": true,
+        "project": "openenv",
+        "received_main_export_identical": true,
+        "requirements": 110,
+        "sha256": "sha256:e490e0a79cef2888aa40ac94e8986fbd8318ec6bcd97ffdbb4acb43b26e6e8c7"
+      },
+      {
+        "lock_unchanged": true,
+        "project": "human-reference",
+        "received_main_export_identical": true,
+        "requirements": 69,
+        "sha256": "sha256:165d8d03f9f6f3ec1f1e2b1acb6e4dc7f525249c330aab4f43177070a783456a"
+      }
+    ],
+    "focused_pytest": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 41
+    },
+    "frozen_study_files_unchanged": 61,
+    "git_free_export_sha256": "sha256:b2642397f11a4a1d650c852c2ede51667ea08a0852294cb0b93d0279ca3e7660",
+    "hash_enforced_uv_calls": 22,
+    "hash_enforced_workflows": 16,
+    "incoming_full_history_jobs_preserved": 25,
+    "installed_wheel_ci_sequence": "passed",
+    "native_adapter": {
+      "actual_container_execution": false,
+      "installed_third_party_distributions": 27,
+      "passed": true,
+      "project_metadata_absent": true,
+      "python": "3.14.11",
+      "source_sha256": {
+        "app.py": "sha256:f028a77166900555d7bf722f2d138772e1f59c0efa5ffd1f9dacacec5c294873",
+        "pyproject.toml": "sha256:bbde1165de1ae5dfa188cb858e3325edaa3a4b5378f871af84087907cd464607",
+        "smoke.py": "sha256:265f41a03bbb4d7f71872a953a824547f0890ddcf2c7b701097e67c45f9501fa",
+        "src/pelicanbench/__init__.py": "sha256:5db25a69d2e6b19ed7053ef23a5dc2c301f1d75f700a91ad7214cd3dfd82248b",
+        "src/pelicanbench/canvas.py": "sha256:5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+        "src/pelicanbench/environments.py": "sha256:456fac066cefb34caa461548b25f9f6510abfd80b3fd69851e4cb7fe6df8fc07",
+        "src/pelicanbench/io.py": "sha256:39b1f7c0dad9765ba2b51c0f0253ff98008c3283e1e141c5e2f28a76c4ae6014",
+        "src/pelicanbench/models.py": "sha256:8f59118fe8c926a18125e8f64e2c435c3c939236c81b3c9345eba136c7996e3a",
+        "uv.lock": "sha256:fe6e3c99156f8453fa0c91a8fccd8c5832305eda30dd2fe48d38cb70849f483d"
+      },
+      "uid": 1000
+    },
+    "offline_version_campaign": {
+      "actual_repository_tags_modified": false,
+      "actual_repository_tags_sha256": "sha256:d9a777fc83cc5b314c0fe1612005682c042cc3493b1a2f269a254f7b2ae7ad6a",
+      "evidence_level": "E2",
+      "inaccessible_origin_rejected": true,
+      "lock_unchanged": true,
+      "missing_git_rejected": true,
+      "published_release": false,
+      "sdist_rebuild_wheel_identical": true,
+      "shallow_deepened": true,
+      "source_files_bound": 111,
+      "status": "passed",
+      "steps_observed": 53,
+      "versions": {
+        "development": "9.8.7a3.dev1+g78133cf",
+        "dirty": "9.8.7a4.dev0+g78133cf.d20260802",
+        "retagged": "9.8.7a3",
+        "tagged": "9.8.7a2"
+      }
+    },
+    "owned_conflicts_resolved_and_staged": true,
+    "owned_git_diff_check": "passed",
+    "protected_received_inputs_unchanged": 10,
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "workflow_yaml_count": 28
+  },
+  "worktree": "/workspace/scratch/d339addda7e3/pelican-bench-reconciled"
+}

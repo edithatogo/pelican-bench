@@ -152,3 +152,47 @@ at `b62653069ac255ce2844ff41b142bf8f45564190` has the identical reviewed tree.
 This resolves the development-source receiving gap above. Entire session and
 transport, authorized release attestations and independent published-release
 verification remain outstanding; evidence remains E2.
+
+## Bootstrap integrity follow-through — 16 December 2026
+
+- [~] Replace version-only uv downloads with a reviewed wheel-only SHA-256
+  allowlist and prove that changed bytes are rejected before installation.
+- [~] Make the local bootstrap consume the existing project lock and pin the
+  remaining adapter image inputs; qualify the actual hosted container build and
+  smoke execution before claiming that runtime is usable.
+- [ ] Retain final-source harness, independent review and protected receiving
+  evidence. Keep the existing full mutation qualification trigger when its
+  workflow changes.
+
+This engineering work implements D063 without changing dependency versions or
+the frozen protocol. It does not satisfy release attestation, independent
+published-release verification, Entire session or sustained-operation gates.
+
+### Bootstrap advisory correction — 16 December 2026
+
+D062 supersedes the version-preservation sentence above for the unfrozen uv
+bootstrap. The explicit dependency introduced by D063 exposed existing CA-trust
+and entry-point installation advisories in uv 0.11.8.
+
+- [~] Upgrade all unfrozen bootstrap and resolver-image pins to independently
+  verified uv 0.13.15; preserve all project locks and prove identical exported
+  requirement, marker and hash sets. Retain focused and full-source validation.
+- [ ] Receive the patched candidate's own dependency review, container builds,
+  Linux/macOS checks and protected integration. Do not reuse old uv execution as
+  evidence of the replacement or suppress the original advisory failure.
+- [!] The two r10 workflow installers remain active with uv 0.11.8. Automatic
+  approval review rejected stopping those named workflows without explicit
+  authority. Obtain the concrete workflow-hold decision, then record actual
+  state/run inventory and govern a distinct safe receiving protocol.
+
+The [remediation record](../../../docs/bootstrap-security-remediation-2026-12-16.md)
+states the exact affected workflow IDs, unchanged freeze and restoration scope.
+This unresolved operational control is not a passing exception.
+
+### Received-source reconciliation — 16 December 2026
+
+PR #257 at `b30a18dc31a05bee28e71a00d177d3c384683f66` received new version
+metadata, CLI logging and T09 computation work while this change was under
+review. Preserve its project locks, metadata and acceptance boundaries, and
+qualify the combined source before reception. Earlier candidate receipts remain
+historical; all 61 frozen study inputs and scientific gates remain unchanged.

@@ -255,3 +255,48 @@ Evidence and the update procedure are in
 The existing P2/P3, scientific promotion, release and sustained-operation gates
 retain their current states. No unattended model worker or second dependency
 writer is introduced.
+
+## Continued standards hardening — 16 December 2026
+
+The owner requested continued implementation through GitHub. D063 scopes the
+work to bootstrap integrity and deeper assurance on the current received source.
+The original twelve standards obligations above remain present.
+
+- [~] Enforce reviewed uv wheel hashes in CI and local setup, qualify the
+  remaining digest-pinned adapter container, and preserve the project lock.
+- [~] Add bounded replayable synthetic fuzz failures and reduction with explicit
+  exhausted-budget outcomes, then run the corpus in the existing assurance lane.
+- [~] Recheck consequential provider-redaction survivors using the existing
+  witnessed source-mutation runner and retain all equivalent outcomes.
+- [ ] Receive independent review, the complete native harness, protected checks
+  and actual receiving execution for the final implementation source.
+
+Received PR #257 completes the version-authority migration and implements
+opt-in CLI logging. The full F05 published-release contract, dependency-writer
+commissioning, persistent deposits, sustained logging/retention observations and
+representative performance budgets remain open. T12/T17/T20 remain E2; their
+P2/P3 and scientific acceptance states do not change.
+
+### Advisory-driven bootstrap follow-up — 16 December 2026
+
+- [~] Apply D062's uv 0.13.15 correction to the unfrozen installer and image
+  paths, retain the actual dependency-review failure, and qualify the new tool
+  against unchanged dependency closures and all 61 frozen protocol files.
+- [ ] Verify final patched-source and receiving execution before closing this
+  bounded engineering correction.
+- [!] Retain the two active frozen uv 0.11.8 installers as an unresolved security
+  issue. Their proposed workflow-state hold was not approved or applied;
+  explicit authority for those named operations and a governed replacement
+  procedure remain separate requirements.
+
+See [the remediation and restoration proposal](../../../docs/bootstrap-security-remediation-2026-12-16.md).
+This adds no advisory waiver, second dependency writer, scientific promotion or
+claim of sustained operation.
+
+### Received-source reconciliation — 16 December 2026
+
+PR #257 at `b30a18dc31a05bee28e71a00d177d3c384683f66` received new version
+metadata, CLI logging and T09 computation work while this change was under
+review. Preserve its project locks, metadata and acceptance boundaries, and
+qualify the combined source before reception. Earlier candidate receipts remain
+historical; all 61 frozen study inputs and scientific gates remain unchanged.

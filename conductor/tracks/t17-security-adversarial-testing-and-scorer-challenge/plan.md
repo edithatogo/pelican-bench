@@ -153,3 +153,37 @@ to have executed in this native campaign.
   not relabel the earlier privacy-provider execution as a new scanner run.
 
 T17-P2/P3, isolated-runner qualification and empirical acceptance remain open.
+
+## Reproducible fuzz failures and redaction survivors — 16 December 2026
+
+D063 implements the owner's continuing hardening request without changing
+normative scoring or the frozen study inputs.
+
+- [x] Add eight original synthetic corpus controls, complete manifest/hash
+  validation, deterministic mutation campaigns and exact failure retention.
+  The [runner and replay contract](../../../docs/fuzz-corpus.md) distinguish
+  an input-bound outcome oracle from an exception that can safely be reduced.
+- [x] Bound exception reduction and require exact source/runtime and input
+  identities for replay. Preserve incomplete and nonreproducible outcomes and
+  keep the external whole-process deadline in the assurance workflow.
+- [x] Inspect all eleven retained provider-redaction survivors and add twelve
+  exact behavioral assertions. The [native-source rechecks](../../../docs/provider-redaction-mutation.md)
+  detect two partial-token faults and one marker fault while retaining eight
+  runtime-equivalent annotation survivors. Historical native totals remain
+  unchanged; the [independent review](../../../docs/evidence/provider-redaction-independent-review-2026-12-16.json)
+  verifies every replacement AST and re-executes all eleven cases.
+- [ ] Receive the final source's complete harness, current native mutation
+  campaign, independent corpus review and protected hosted checks.
+
+These additions do not establish native edge instrumentation, an evolving
+corpus, OSS-Fuzz enrollment, sustained independent attack testing or completion
+of P2/P3. A successful failure replay verifies reproduction of a defect; it does
+not reclassify the original failed campaign as a pass.
+
+### Received-source reconciliation — 16 December 2026
+
+PR #257 at `b30a18dc31a05bee28e71a00d177d3c384683f66` received new version
+metadata, CLI logging and T09 computation work while this change was under
+review. Preserve its project locks, metadata and acceptance boundaries, and
+qualify the combined source before reception. Earlier candidate receipts remain
+historical; all 61 frozen study inputs and scientific gates remain unchanged.

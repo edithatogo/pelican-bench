@@ -1,0 +1,49 @@
+{
+  "base_commit": "b30a18dc31a05bee28e71a00d177d3c384683f66",
+  "bootstrap": {
+    "binary_sha256": "sha256:47c768c92ed361f861eb2dad29f78737499b32cb5c4580cbac094fcba02d68b4",
+    "path": "/workspace/scratch/d339addda7e3/uv-advisory-remediation-20261216/uv-env/bin/uv",
+    "requirements_sha256": "sha256:89d38170d7aabd57cbe56fb66fe7b826ec80be6b7455801d159c7f038ecaf9b6",
+    "version": "uv 0.13.15 (x86_64-unknown-linux-gnu)"
+  },
+  "changed_inputs": [],
+  "command": [
+    "bash",
+    "scripts/harness.sh"
+  ],
+  "elapsed_seconds": 436.238,
+  "finished_at": "2026-12-16T01:14:48.204913+00:00",
+  "harness_ok": true,
+  "input_count": 1262,
+  "input_manifest_sha256": "sha256:7af96f5ded81cca084e15fe7ace5323b2ecfd2d9d8492e4223be8e400c767f22",
+  "log_sha256": "sha256:2293d7aa63cbc5a74a5f037956622337543a738bcfcb78be49c4aad0f6cfceed",
+  "pytest_summaries": [
+    "======= 2710 passed, 8 skipped, 58 subtests passed in 182.13s (0:03:02) ========"
+  ],
+  "qualification_boundary": "Successful complete local harness of the cumulative PR256 changes received onto PR257 main. Current source and support inputs stayed unchanged throughout execution. Hosted protected checks, Docker isolation and receiving-main qualification remain separate.",
+  "reported_skips": [
+    "Vale lane skipped: executable unavailable; repository-native prose audit passed.",
+    "Rust lane skipped: cargo unavailable.",
+    "Mojo lane skipped: compiler unavailable.",
+    "Nightly Rust lane skipped: nightly toolchain unavailable.",
+    "Free-threaded lane skipped: install with `uv python install 3.14+freethreaded`.",
+    "Entire runtime check skipped: CLI unavailable; project settings are validated."
+  ],
+  "retained_outputs": {
+    "coverage.xml": "sha256:f21e45560bd8b03dea7c474cb1280bc543345d77db27798769f1bf365400c2f4",
+    "mutation-smoke.json": "sha256:bf925c9053a084e9218502640c022429a1bc6df15196cc72b10d65a63af051df",
+    "prose-audit.json": "sha256:21d7ef3e1d37ff0acce57fea1d00aa8240c202dd2ee5f2e8e4078f040f3ce646",
+    "quality-gate.json": "sha256:4398ea32d2c9a52a282cd989ec50c140a175dd2db89391bd914fbc0ebd174f7c",
+    "static-audit.json": "sha256:154b6794d3b4bbef27a84886d15bca0c143d22b04671925f45ebca6735e92948",
+    "test-taxonomy.json": "sha256:d24c995f4641c4f3e9d7283c78a716e2f326840586690396cd75bc8dfa91960d",
+    "toolchain-preflight.json": "sha256:0e7143873c5ded564582dfa82829b1172323c26ac458792d1d90e937ec38ff5f"
+  },
+  "returncode": 0,
+  "schema_version": "pelicanbench.full-harness-execution.v1",
+  "scope": "Current working-source engineering harness. Historical evidence archives are retained but excluded from concurrent-source bindings. Hosted receiving remains separate.",
+  "source_unchanged": true,
+  "started_at": "2026-12-16T01:07:31.967116+00:00",
+  "started_base_commit": "b30a18dc31a05bee28e71a00d177d3c384683f66",
+  "verbosity_only_diagnostic": "PYTEST_ADDOPTS=-vv; selection, assertions and timeouts unchanged",
+  "working_changes_included": true
+}

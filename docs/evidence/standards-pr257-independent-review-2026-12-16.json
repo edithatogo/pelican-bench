@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-16T01:10:32.356487+00:00",
+  "scope": "Independent bounded reception review of merged PR257 with the cumulative standards-hardening patch; review only, no production or remote changes.",
+  "received_main": "b30a18dc31a05bee28e71a00d177d3c384683f66",
+  "actual_worktree_head": "b30a18dc31a05bee28e71a00d177d3c384683f66",
+  "verdict": "approved within reviewed scope",
+  "critical_findings": [],
+  "required_changes": [],
+  "independent_execution": {
+    "fuzz_tests_passed": 36,
+    "fuzz_campaign_evaluations": 414,
+    "historical_receipt_rejected_before_evaluation": true,
+    "historical_replay_evaluator_calls": 0,
+    "historical_replay_cli_exit": 2,
+    "historical_and_current_runtime_identities_equal": true,
+    "historical_source_identity_changes": [
+      "src/pelicanbench/__init__.py",
+      "pyproject.toml",
+      "uv.lock"
+    ],
+    "current_wrong_oracle_retained_without_invalid_reduction_and_replayed": true,
+    "current_isolated_actual_exception_reduced_and_replayed": true,
+    "loaded_fuzz_first_party_modules": 7,
+    "all_loaded_fuzz_modules_bound": true,
+    "bootstrap_metadata_cases_passed": 20,
+    "eager_version_source_fault_detected": true,
+    "locked_root_and_git_free_export_equal": true,
+    "current_source_unchanged_through_checks": true
+  },
+  "integration_review": {
+    "all_received_ci_jobs_preserved_apart_from_four_hash_pinned_uv_installers": true,
+    "canvas_image_job_is_additive": true,
+    "installed_wheel_complete_history_runtime_cache_warmup_and_full_version_qualification_preserved": true,
+    "canvas_dockerignore_and_uid_smoke_unchanged_from_prior_review": true,
+    "source_only_adapter_operations_need_no_installed_distribution_metadata": true,
+    "received_project_and_lock_files_unchanged": {
+      "pyproject.toml": "sha256:bbde1165de1ae5dfa188cb858e3325edaa3a4b5378f871af84087907cd464607",
+      "uv.lock": "sha256:fe6e3c99156f8453fa0c91a8fccd8c5832305eda30dd2fe48d38cb70849f483d",
+      "hf/openenv/pyproject.toml": "sha256:af835f542bcf2040fb634b80134a49a246ee8b83eda55dc233280dca2131183c",
+      "hf/openenv/uv.lock": "sha256:ddd6932155c1cf2028b130d121abc3e2971a4220f44b51d9950b2241f53c8d3f",
+      "hf/human-calibration/reference-v2-runtime/pyproject.toml": "sha256:229fcf6fef4da7c403ff807fa78577d7b527192a440be7ba0c6db194615a368a",
+      "hf/human-calibration/reference-v2-runtime/uv.lock": "sha256:65c414c0b6d1a4e5ff4fe6b3598a193c0e7b839a2edd6d98eea9129bc128431b"
+    },
+    "frozen_inputs_unchanged": 61,
+    "bootstrap_support_bindings_unchanged": 89
+  },
+  "author_evidence_independently_read_and_source_bound": {
+    "actual_native_host_uid": 1000,
+    "installed_pelicanbench_metadata_absent": true,
+    "native_smoke_source_bindings_verified": 9,
+    "actual_installed_wheel_then_offline_version_qualification_passed": true,
+    "version_qualification_source_bindings_verified": 111,
+    "sdist_rebuild_wheel_identical": true,
+    "actual_repository_tags_modified": false,
+    "git_free_missing_provenance_build_rejected": true,
+    "inaccessible_shallow_origin_rejected": true,
+    "source_receipt_hashes": {
+      "reviewed-source.json": "sha256:f1ff5a0618a8cfa9f54a2abee3490f4bbe941b9370c9210995cd0b716c55848f",
+      "focused-tests.json": "sha256:025276847a826ee21ca99a0c4968e62aac493996134986fb5270f689d757f925",
+      "adapter-native-proof.json": "sha256:708990b60f1849924ff8a94f07664e1d550236e4810fcb3f7a5f504149034207",
+      "adapter-native-smoke.json": "sha256:d5c1dff619881b405af566f4e466855a8ca2efb19e63d5902bcd5630d6d8c077",
+      "adapter-metadata-absence.json": "sha256:6ff15d80224f8a8b5eb4aa80c7a69547d12f3b922bd1e0f150b7a876a170225c",
+      "version-ci-sequence.json": "sha256:5ed592fdd0b3aafa4a91c8161f124424f513383c8944437bbbe93f5a007c5701",
+      "python-versioning-qualification.json": "sha256:188976e7c69d71a5cd15dff29b7a8636955a6e85737257b27326f9d85782d450",
+      "source-only-export-probe.json": "sha256:c005887257a02da3de12e569f3fc91aa1cc41e4b7760a7c4c10509bf59e8b8f4"
+    }
+  },
+  "evidence_sha256": {
+    "fuzz-reception-review.json": "sha256:0f5be909ffecc6ca5456f730168686f00d93fe0a948ce18691335ce31f9065f3",
+    "summary.json": "sha256:9350814abbd8bfb0ebf871572f9a5e6863e37ad84501eba4fa571278e8f8f46d",
+    "fuzz-identity.json": "sha256:15e1e2afd0f324d74859f77614d4427f03704921acfe2fedf10721a73e8cd0f9",
+    "historical-replay-control.json": "sha256:111744e40c43d21d3cc2f7ff834d5c248d98e2c3b331e84784265b8907fb14d3",
+    "bootstrap-reception/review.json": "sha256:d00004395ec4cc232de3100b02c53370a868a2f6a2ca079d92c89f638d455541",
+    "bootstrap-reception/mechanical-reception.json": "sha256:220a475d74f5201a99b60303f52317c02910bc09271fda037193e43e208265f9"
+  },
+  "limits": [
+    "This review does not itself run Docker or establish container controls, hosted job success, publication, or receiving-main completion.",
+    "The author native host proof uses UID1000; existing policy tests simulate UID0 separately and do not qualify a container.",
+    "The author initial extra offline cache-miss attempt remains retained as a failed infrastructure probe; the successful hash-enforced install permits the production registry fetch.",
+    "The two previously active frozen workflows remain unresolved in the recorded hold; no source, settings or indirect workaround was applied.",
+    "The earlier r4 full harness and all prior fuzz/uv/UID receipts remain evidence for their pre-PR257 identities; a combined-source harness and hosted run remain separate gates.",
+    "Fuzz runtime-version fields are not a hermetic OS or native-library digest. Package metadata is observed separately; the fuzz target never requests its project version.",
+    "Only fixed synthetic/public corpus inputs and deliberately labelled copied-source faults were used. No native edge instrumentation or OSS-Fuzz deployment is claimed."
+  ]
+}

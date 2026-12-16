@@ -1,0 +1,15 @@
+{
+  "schema_version": "pelicanbench.contributing-prose-bridge.v1",
+  "created_at_utc": "2026-12-16T01:16:52.192981+00:00",
+  "path": "CONTRIBUTING.md",
+  "before_sha256": "sha256:24d5267eb22135ca3beecb34ccef141cbe8ccb67deb504746974b5c94106ab44",
+  "after_sha256": "sha256:cb30ed190a1a9fae101370b202c50c76ba7db958865cefaecafcb3d6dea37cdc",
+  "bootstrap_implementation_sha256": "sha256:4fcbae7484f4712566a406cda36b664095c03b7ee117eeff6b765025b1fdf6d6",
+  "reason": "Correct a stale warning after actual hash-enforced locked setup and opt-in Git remote behavior were implemented and qualified.",
+  "scope": "One existing paragraph only. No code, tests, commands or configuration changed.",
+  "r5_original_binding_preserved": true,
+  "r5_final_source_qualification_claimed": false,
+  "additional_tests_run": false,
+  "review_status": "independent review requested",
+  "diff": "contributing-prose-only.diff"
+}

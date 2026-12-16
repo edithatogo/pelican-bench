@@ -1,0 +1,37 @@
+{
+  "schema_version": "pelicanbench.pr257-governance-reconciliation.v1",
+  "observed_at": "2026-12-16T01:03:33.839102+00:00",
+  "received_commit": "b30a18dc31a05bee28e71a00d177d3c384683f66",
+  "prior_common_base": "e91ad36bdd826c39e24335df245077fc0a9dbded",
+  "prior_candidate_head": "97bcdd35c4020e7ed7276cb897d8e1ffe700266e",
+  "source_before": {
+    "docs/decision-log.md": "7e5f17835e69c78e4a1b25d961913287fc99b278cdfdfd112b3f73bdb97ef384",
+    "conductor/learning-ledger.jsonl": "e4fcf73b6a8b8dce67f4fcb78cba8a6d5707ee224e0129495349c80d3c35138e",
+    "docs/repository-standards.md": "a3c05abe118d5f4f0061ff0a10ec03b9158744ac8ff297677027480d851707db",
+    "docs/bootstrap-security-remediation-2026-12-16.md": "1d64b992fac0a62fae6c02818cbe970193e99f89e66af58645bd48e7f327e5d0",
+    "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md": "f6743977ced02f88043849aaf116fd6d3dbfab18ee4764dbea0116741b79c546",
+    "conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md": "8301065776989e7c0d5a7711b08a02c7044fe5cf49deda811f6e4b7586f3bd34",
+    "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md": "6326b41050838b8835c638a03e51fb13f0b0dbf53aa07b8ebbd03a72f50e6c89"
+  },
+  "source_after": {
+    "docs/decision-log.md": "9154e86f9b2029e630823abce75b309f715624cefdf10f69e5aa38b6f1c03bc7",
+    "conductor/learning-ledger.jsonl": "852aa76c3c2233aef2ba639b04f58412a199787cf8015df8cd45b6492ecf5d1e",
+    "docs/repository-standards.md": "91d06aa82102314d8d2595dc44f60e5c038b427e9fe4ec5f26c2e2d0cdcc8e36",
+    "docs/bootstrap-security-remediation-2026-12-16.md": "a4a1f1983ff2561c4a3cf799f0b1ca9add06d81947396596b52533c78a7b9280",
+    "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/plan.md": "9f36f079080e7346999e5d1127ea38ade81aca8e478d31282cbcaa44b6a8343a",
+    "conductor/tracks/t17-security-adversarial-testing-and-scorer-challenge/plan.md": "6b83ee2b8dac304dc28198bc5b42b6755dcb7dfdf27bdaec1bcd2eb8d65b5e53",
+    "conductor/tracks/t20-maturity-drift-releases-and-maintenance/plan.md": "3d380259609f110256628cf9745cdab81a693303263e013781189828e4f49a55"
+  },
+  "preserved_received_decisions": [
+    "D059",
+    "D060",
+    "D061"
+  ],
+  "security_decision": "D062",
+  "reindexed_original_decision": "D063",
+  "historical_d060_anchor_retained": true,
+  "received_decision_and_learning_prefixes_preserved": true,
+  "source_evidence_relabelled": false,
+  "metadata_modified": false,
+  "combined_execution": "pending"
+}

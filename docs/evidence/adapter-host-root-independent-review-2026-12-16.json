@@ -1,0 +1,87 @@
+{
+  "schema_version": "pelicanbench.adapter-uid-repair-independent-source-bridge.v1",
+  "review_date": "2026-12-16",
+  "reviewer": "/root/fuzz_depth",
+  "repair_author": "/root/mutation_depth",
+  "decision": "approved-for-two-file-host-UID-repair-and-unchanged-uv-source-bridge",
+  "scope": "Received P2 host-side smoke-test defect; separate behavioral assertions from mandatory container-entry-point UID policy. No workflow settings, protocol input, dependency or resolver change.",
+  "prior_uv_review": {
+    "path": "/workspace/scratch/d339addda7e3/uv-remediation-independent-review-20261216/review.json",
+    "sha256": "sha256:71653ca6b0c01830bcf85224c75752470fcc0574a493f0f8be62bdad12c346b0",
+    "preserved_unmodified": true,
+    "scope_unchanged": "Unfrozen uv remediation only; two active frozen installers remain unresolved."
+  },
+  "independent_candidate_review": {
+    "path": "/workspace/scratch/d339addda7e3/smoke-root-uid-independent-review-20261216/candidate-review.json",
+    "sha256": "sha256:8bd295b754a3b0a294af2963cf847b1c2350360468dbe0b4283521454b12d8ec"
+  },
+  "changed_files": {
+    "envs/pelican-canvas-openenv/smoke.py": {
+      "before_sha256": "sha256:c906827da60391d98f62daf7e45c4a3a9ea2adf34ac223cf05b5c8cda6b8adf1",
+      "after_sha256": "sha256:265f41a03bbb4d7f71872a953a824547f0890ddcf2c7b701097e67c45f9501fa",
+      "behavior_assertions_AST_unchanged": true,
+      "main_UID_guard": "Unconditional PermissionError before behavior, effective under Python -O.",
+      "helper_scope": "Host-callable behavioral checks only; no UID policy or container-receipt output."
+    },
+    "tests/contract/test_bootstrap_integrity.py": {
+      "before_sha256": "sha256:3d7af65ac1761ea8a4d34d89db42d38426b543da7602a673f0b2eb1634226a53",
+      "after_sha256": "sha256:847d5061c495ab3906a2b52535aa1501577a72d65086fa250be81f9c6cbddd28",
+      "new_oracles": "Host behavior and actual no-op-add mutation run under simulated UID0 with empty stdout; root/nonroot entrypoint branches verify early rejection/real behavior separately."
+    }
+  },
+  "canonical_transfer": {
+    "receipt_path": "/workspace/scratch/d339addda7e3/adapter-host-root-repair-20261216/canonical-transfer.json",
+    "receipt_sha256": "sha256:a9f95af49252f2f942abe12ea53dc633d2690264029c1790feee1c18451374f4",
+    "exact_candidate_bytes_received": true,
+    "all_candidate_support_files_checked": 45,
+    "all_match": true
+  },
+  "uv_equivalence": {
+    "author_files_previously_reviewed": 12,
+    "unchanged": 11,
+    "only_changed": [
+      {
+        "path": "tests/contract/test_bootstrap_integrity.py",
+        "prior_sha256": "sha256:3d7af65ac1761ea8a4d34d89db42d38426b543da7602a673f0b2eb1634226a53",
+        "current_sha256": "sha256:847d5061c495ab3906a2b52535aa1501577a72d65086fa250be81f9c6cbddd28"
+      }
+    ],
+    "execution_support_bindings_previously_reviewed": 85,
+    "unchanged_execution_support_bindings": 84,
+    "only_changed_execution_support_path": [
+      "tests/contract/test_bootstrap_integrity.py"
+    ],
+    "all_workflow_hashes_unchanged": true,
+    "all_61_frozen_inputs_match": true,
+    "metadata_export_and_advisory_evidence_reused_by_exact_unchanged_inputs": true,
+    "metadata_exports_or_advisory_audit_rerun": false
+  },
+  "validation": {
+    "independent_focused_tests": 16,
+    "independent_failures": 0,
+    "independent_skips": 0,
+    "original_behavior_AST_preserved": true,
+    "actual_noop_add_mutant_rejected": true,
+    "actual_guard_removal_mutant_caught_by_UID0_test": true,
+    "guard_mutant_receipt_sha256": "sha256:524fc82fc40225cebe787e1623ad4d158ae22519209d342a92ef3f0f64f6a127",
+    "author_canonical_focused_receipt": "/workspace/scratch/d339addda7e3/adapter-host-root-repair-20261216/canonical-focused.json",
+    "author_canonical_focused_receipt_sha256": "sha256:6e9eea994931ec8d151c68ec514d0fa22d4b6238a920e97d3887c05198aa9e31",
+    "author_canonical_focused_stdout": "................                                                         [100%]\n16 passed in 7.63s",
+    "canonical_source_unchanged_during_author_focused_run": true
+  },
+  "truthfulness": {
+    "actual_host_uid": 1000,
+    "UID0_policy_simulated": true,
+    "UID1000_policy_simulated": true,
+    "actual_container_execution": false,
+    "host_behavior_receipt_claimed": false
+  },
+  "findings_remaining_in_reviewed_repair": [],
+  "limits": [
+    "This bridge does not turn the pre-repair full harness into a final-source full harness pass. New full/hosted receiving and container execution remain separate gates.",
+    "A successful host helper is not evidence of container UID, isolation or image execution.",
+    "The prior uv review remains historical and exact; eleven unchanged author files and84 unchanged execution/support bindings allow reuse of their specific package/export/advisory observations.",
+    "The two active frozen uv0.11.8 workflows and unapplied operational hold remain unresolved; no settings or guard bypass was introduced."
+  ],
+  "reviewer_mutations_to_canonical_or_remote": []
+}

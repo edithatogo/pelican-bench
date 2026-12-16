@@ -34,9 +34,13 @@ Read [AGENTS.md](AGENTS.md), [conductor/index.md](conductor/index.md), the
 [workflow](conductor/workflow.md) and the affected track specification/plan.
 Keep one writer per overlapping path when multiple agents are involved.
 
-`BOOTSTRAP_LOCAL.sh` is a legacy repository-administration helper: it resets
-`origin`, renames the current branch and performs an unlocked dependency sync.
-Use the explicit setup above for ordinary contributions.
+`BOOTSTRAP_LOCAL.sh` is an optional repository-administration helper. It installs
+the reviewed uv wheel with hash enforcement, syncs the locked Python 3.14
+environment and runs verification. It preserves the current branch and `origin`
+by default. Git pushes and adding a missing `origin` require
+`PELICANBENCH_APPLY_REMOTE=1`, with the current branch and any existing `origin`
+matching the requested configuration. Use the explicit setup above for ordinary
+contributions.
 
 ## Testing and verification
 

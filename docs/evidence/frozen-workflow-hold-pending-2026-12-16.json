@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-16 00:37:20 UTC",
+  "repository": "edithatogo/pelican-bench",
+  "proposed_action": "Disable the two frozen workflows pending governed bootstrap renewal",
+  "workflows": [
+    {
+      "id": 454574318,
+      "node_id": "W_kwDOTpzseM4bGEDu",
+      "name": "Local CPU SVG canary",
+      "path": ".github/workflows/local-cpu-canary.yml",
+      "state": "active",
+      "created_at": "2026-12-15T15:02:41.000+11:00",
+      "updated_at": "2026-12-15T20:12:19.000+11:00",
+      "url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/workflows/454574318",
+      "html_url": "https://github.com/edithatogo/pelican-bench/blob/main/.github/workflows/local-cpu-canary.yml",
+      "badge_url": "https://github.com/edithatogo/pelican-bench/workflows/Local%20CPU%20SVG%20canary/badge.svg"
+    },
+    {
+      "id": 454480148,
+      "node_id": "W_kwDOTpzseM4bFtEU",
+      "name": "SVG model qualification",
+      "path": ".github/workflows/model-qualification.yml",
+      "state": "active",
+      "created_at": "2026-12-15T13:03:04.000+11:00",
+      "updated_at": "2026-12-15T13:51:13.000+11:00",
+      "url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/workflows/454480148",
+      "html_url": "https://github.com/edithatogo/pelican-bench/blob/main/.github/workflows/model-qualification.yml",
+      "badge_url": "https://github.com/edithatogo/pelican-bench/workflows/SVG%20model%20qualification/badge.svg"
+    }
+  ],
+  "state_changed": false,
+  "automatic_review": {
+    "result": "rejected",
+    "action": "Click Disable workflow for Local CPU SVG canary",
+    "reason": "Disabling would immediately and persistently change Actions behavior and potentially disrupt qualification runs; explicit authorization for stopping these named workflows was required."
+  },
+  "bypass_attempted": false,
+  "requires_user_approval": true,
+  "effect_if_approved": "Prevent new triggers and reruns for these two workflows; this does not cancel existing runs. Preserve all 61 protocol-bound files."
+}

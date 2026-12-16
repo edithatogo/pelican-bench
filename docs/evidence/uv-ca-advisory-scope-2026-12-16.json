@@ -1,0 +1,124 @@
+{
+  "schema_version": "pelicanbench.ca-advisory-scope-review.v1",
+  "review_date": "2026-12-16",
+  "reviewer": "/root/fuzz_depth",
+  "scope": "Read-only pre-review of concretely locked vendored CA packages and existing dependency-audit coverage; uv remediation implementation remains in progress.",
+  "sources": [
+    {
+      "url": "https://github.com/astral-sh/uv/security/advisories/GHSA-hq85-5cpj-mr62",
+      "read_via": "web search/open",
+      "finding": "uv before 0.13.4 bundles an affected CA root; upstream also requires evaluation of other vendored CA bundles."
+    },
+    {
+      "url": "https://github.com/astral-sh/uv/security/advisories/GHSA-4gg8-gxpx-9rph",
+      "read_via": "web open",
+      "finding": "uv before 0.11.15 permits entry-point names to write outside the environment scripts directory."
+    },
+    {
+      "url": "https://github.com/certifi/python-certifi/security/advisories/GHSA-6q48-6c7w-9gw2",
+      "read_via": "web open",
+      "finding": "The maintainer advisory identifies certifi 2026.10.18 as patched."
+    },
+    {
+      "url": "https://github.com/advisories/GHSA-6q48-6c7w-9gw2",
+      "read_via": "web open",
+      "finding": "Reviewed database bounds affected certifi versions to >=2019.03.09,<2026.10.18; 2026.10.19 restores unaffected emSign roots and is recommended or later."
+    }
+  ],
+  "locked_python_closures": [
+    {
+      "path": "uv.lock",
+      "sha256": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064",
+      "unchanged_from_HEAD": true,
+      "certifi_version": "2026.11.20",
+      "affected_by_GHSA_6q48_6c7w_9gw2": false,
+      "direct_dependents": [
+        "httpcore",
+        "httpx"
+      ],
+      "wheels": [
+        {
+          "filename": "certifi-2026.11.20-py3-none-any.whl",
+          "sha256": "sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+        }
+      ]
+    },
+    {
+      "path": "hf/openenv/uv.lock",
+      "sha256": "sha256:15b6a75eb38d8bf209ab33f1e8b739de103d72020a48a3458c0bbd93e8b22c7f",
+      "unchanged_from_HEAD": true,
+      "certifi_version": "2026.11.20",
+      "affected_by_GHSA_6q48_6c7w_9gw2": false,
+      "direct_dependents": [
+        "httpcore",
+        "httpx",
+        "requests"
+      ],
+      "wheels": [
+        {
+          "filename": "certifi-2026.11.20-py3-none-any.whl",
+          "sha256": "sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+        }
+      ]
+    },
+    {
+      "path": "hf/human-calibration/reference-v2-runtime/uv.lock",
+      "sha256": "sha256:3585f866dd434be5cf47c53671981baa7dd91bea094e20fd872de5ff80299166",
+      "unchanged_from_HEAD": true,
+      "certifi_version": "2026.11.20",
+      "affected_by_GHSA_6q48_6c7w_9gw2": false,
+      "direct_dependents": [
+        "httpcore",
+        "httpx"
+      ],
+      "wheels": [
+        {
+          "filename": "certifi-2026.11.20-py3-none-any.whl",
+          "sha256": "sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+        }
+      ]
+    }
+  ],
+  "reference_requirements": {
+    "path": "hf/human-calibration/requirements-reference-v2.txt",
+    "sha256": "sha256:824ee37183b372776395fbdbe7205275667607b2500257538f2d7f5b8fefe6cb",
+    "certifi_version": "2026.11.20",
+    "unchanged_from_HEAD": true
+  },
+  "rust_closure": {
+    "path": "Cargo.lock",
+    "sha256": "sha256:dfbb9467750cb07256449651cd112deb0188425a26ee055e11b89480c3beb4ab",
+    "matching_CA_TLS_packages": [],
+    "unchanged_from_HEAD": true
+  },
+  "audit_coverage": [
+    {
+      "path": ".github/workflows/security.yml",
+      "sha256": "sha256:188a4df6f70deaad84a5d443a7f6097737cd4168e1bc8f9dca7ea492134d2bbc",
+      "coverage": "Root locked dev+hub requirements export audited with pip-audit 2.10.1, strict/no-deps/disable-pip/require-hashes. This is configured scope, not a fresh execution result."
+    },
+    {
+      "path": ".github/workflows/openenv-transport.yml",
+      "sha256": "sha256:3eee34f61ec88f5f975d5b7121dfca9ca49de1eedce84a30c7c5018f5ed309d1",
+      "coverage": "Optional OpenEnv lock exported without project packages and audited with strict/disable-pip/require-hashes; browser tooling has a separate explicit audit."
+    },
+    {
+      "path": "scripts/setup_huggingface.py",
+      "sha256": "sha256:97453350cb0cadb9c973f465ed61c915b6ad8a6b712558b686feec5f1a3757c2",
+      "coverage": "Publication preparation audits root hub-client closure only; it does not audit the separate reference runtime."
+    },
+    {
+      "path": "hf/human-calibration/reference-v2-runtime/README.md",
+      "sha256": "sha256:4efcbc675fd6573e496a67c21a030241505ada84cb0fb79044828e328f3b8e98",
+      "coverage": "Reference-runtime export and strict hash-required pip-audit command are documented for manual qualification. No direct automatic audit invocation of this separate lock was found in the current workflows."
+    }
+  ],
+  "conclusion": "No additional concretely affected locked CA package found. All three active Python locks and the reference export already pin certifi 2026.11.20, later than both cited remediation releases. No certifi lock change is warranted for this advisory from these observations.",
+  "remaining_uv_hold": "Bootstrap uv is not a project-lock dependency. The two active frozen uv 0.11.8 workflow installers remain affected regardless of project dependency audit success. Disabling them was rejected by automatic approval review; this review adds no bypass or indirect guard.",
+  "limits": [
+    "No fresh dependency-audit execution is claimed by this preliminary scope review.",
+    "System/custom trust stores, pip-vendored bundles, image contents and already deployed external environments are not established by a project lock comparison.",
+    "No workflow or repository setting was changed.",
+    "Author remediation and full independent qualification remain pending."
+  ]
+}

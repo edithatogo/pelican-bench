@@ -1,0 +1,346 @@
+{
+  "adoption": {
+    "callers": [
+      {
+        "install_calls": 1,
+        "path": ".github/workflows/assurance-depth.yml"
+      },
+      {
+        "install_calls": 4,
+        "path": ".github/workflows/ci.yml"
+      },
+      {
+        "install_calls": 2,
+        "path": ".github/workflows/clean-clone.yml"
+      },
+      {
+        "install_calls": 3,
+        "path": ".github/workflows/mutation.yml"
+      },
+      {
+        "install_calls": 1,
+        "path": ".github/workflows/nightly.yml"
+      },
+      {
+        "install_calls": 1,
+        "path": ".github/workflows/openenv-transport.yml"
+      },
+      {
+        "install_calls": 1,
+        "path": ".github/workflows/profiling.yml"
+      },
+      {
+        "install_calls": 1,
+        "path": ".github/workflows/publication-preparation.yml"
+      },
+      {
+        "install_calls": 1,
+        "path": ".github/workflows/publish-hf.yml"
+      },
+      {
+        "install_calls": 1,
+        "path": ".github/workflows/quality.yml"
+      },
+      {
+        "install_calls": 1,
+        "path": ".github/workflows/release.yml"
+      },
+      {
+        "install_calls": 1,
+        "path": ".github/workflows/rendered-text-audit.yml"
+      },
+      {
+        "install_calls": 1,
+        "path": ".github/workflows/scene-fixtures.yml"
+      },
+      {
+        "install_calls": 1,
+        "path": ".github/workflows/security.yml"
+      },
+      {
+        "install_calls": 1,
+        "path": ".github/workflows/tagged-contract-recovery.yml"
+      },
+      {
+        "install_calls": 1,
+        "path": ".github/workflows/test-taxonomy.yml"
+      }
+    ],
+    "exception_reason": "Two version-only installers are immutable study inputs; upgrading them requires governed protocol renewal, not rewriting the study lock.",
+    "frozen_workflow_exceptions": {
+      ".github/workflows/local-cpu-canary.yml": "sha256:1c184fdfd91ff08429b9d011c605f8bc9e7a7e8e5fa0e8d0ff2234d92850e266",
+      ".github/workflows/model-qualification.yml": "sha256:949b689fe9cc3136850964f074990f82a60a6d11e994141c437b24f305888b89"
+    },
+    "install_calls": 22,
+    "workflow_files": 16
+  },
+  "baseline_revision": "7c0d81a1577d2fb9f3a91711fb344dbe1ac9cc10",
+  "focused_validation": {
+    "bash_syntax": "pass",
+    "command": ".venv/bin/python -m pytest -q tests/contract/test_bootstrap_integrity.py -o addopts= -p no:randomly",
+    "coverage": [
+      "real offline pip positive wheel",
+      "wrong hash rejection",
+      "changed wheel rejection",
+      "missing hash rejection",
+      "source-only distribution rejected before setup execution",
+      "frozen workflow byte preservation",
+      "normal and no-op-add-mutant smoke execution",
+      "default local Git identity preservation",
+      "installer failure stops bootstrap",
+      "explicit branch and origin mismatch refusal"
+    ],
+    "execution": {
+      "completed_at": "2026-12-15T23:44:12.874464+00:00",
+      "exit_code": 0,
+      "log_sha256": "sha256:70504b97afae26e9693eb29d6ff488cafefc9090aba8f9f54a2ade5bae8c4508",
+      "python": "3.14.11 (main, Dec 11 2026, 14:43:08) [Clang 23.1.3 ]",
+      "source_sha256": {
+        ".github/workflows/ci.yml": "sha256:0af20e711e0db8b45e36fb12b356dc1d3e809d47ac2adf088bcdca9f7de7c3d7",
+        "BOOTSTRAP_LOCAL.sh": "sha256:4fcbae7484f4712566a406cda36b664095c03b7ee117eeff6b765025b1fdf6d6",
+        "envs/pelican-canvas-openenv/Dockerfile": "sha256:fc6eb3d530c4d760fb1793e75db19875a0332bffd2257f87fac8a9a10b695b2c",
+        "envs/pelican-canvas-openenv/Dockerfile.dockerignore": "sha256:6b971b9e58dbf5de237da1d721ab954ff33f79aeac22e0c6b2cbbc126c3957ba",
+        "envs/pelican-canvas-openenv/smoke.py": "sha256:c906827da60391d98f62daf7e45c4a3a9ea2adf34ac223cf05b5c8cda6b8adf1",
+        "tests/contract/test_bootstrap_integrity.py": "sha256:d691a2029930f8c80fa9757096c0fcde80baad923e7a885c8e785406baaf754a",
+        "tooling/uv-bootstrap-requirements.txt": "sha256:937bf41635bd1d8d5620f1b38c9b4c8603ba61c400200f4fd2d71c87c9b30880"
+      },
+      "source_unchanged": true,
+      "started_at": "2026-12-15T23:44:04.736639+00:00"
+    },
+    "failed": 0,
+    "git_diff_check": "pass",
+    "latest_run_seconds": 7.39,
+    "log_path": "docs/evidence/bootstrap-integrity-2026-12-16-focused.log",
+    "passed": 13,
+    "ruff": "pass",
+    "ruff_format": "pass",
+    "source_binding_note": "The final focused run binds the seven changed installer, smoke, container and test inputs before and after execution; their bytes were unchanged. The integrated harness remains a separate required gate.",
+    "tests": 13,
+    "workflow_yaml_parse": "pass"
+  },
+  "linux_install": {
+    "environment": {
+      "implementation_name": "cpython",
+      "implementation_version": "3.12.16",
+      "os_name": "posix",
+      "platform_machine": "x86_64",
+      "platform_python_implementation": "CPython",
+      "platform_release": "6.18.64",
+      "platform_system": "Linux",
+      "platform_version": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+      "python_full_version": "3.12.16",
+      "python_version": "3.12",
+      "sys_platform": "linux"
+    },
+    "installed_binary_report": "uv 0.11.8 (x86_64-unknown-linux-gnu)",
+    "log_sha256": "sha256:cb7b766e99555a43e153d06e685b84850fb9ff46f3eb9ef74662a759ed75133d",
+    "package": "uv",
+    "pip_version": "26.3",
+    "report_sha256": "sha256:d370dba85c9174c03da8258d10ca8f1bfe2ae0d68c58e62e22818edebf0d9400",
+    "version": "0.11.8",
+    "wheel_sha256": "sha256:d97bb2920d6cddc07faa475013461294cc09b77ec8139278416c6e54b938d037",
+    "wheel_url": "https://files.pythonhosted.org/packages/5b/01/df175979018743cc5ba6e2fb9dcec916868271e8d88cf0b9df8fd805a0df/uv-0.11.8-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+  },
+  "native_adapter": {
+    "container_isolation_executed_locally": false,
+    "install_log_sha256": "sha256:5d4b122d636d607959b9a1f21ea64891266e483f2e2f9f83c307af8e026128f6",
+    "metadata_only_export_matches_executed_closure": true,
+    "receipt": {
+      "checks": [
+        "reset",
+        "add",
+        "reject-event-handler",
+        "atomic-rejection",
+        "undo"
+      ],
+      "packages": {
+        "CairoSVG": "2.9.1",
+        "Pygments": "2.21.0",
+        "annotated-doc": "0.0.5",
+        "annotated-types": "0.8.0",
+        "attrs": "26.1.0",
+        "cairocffi": "1.7.1",
+        "cffi": "2.1.1",
+        "cssselect2": "0.9.0",
+        "defusedxml": "0.7.1",
+        "jsonschema": "4.26.0",
+        "jsonschema-specifications": "2025.9.1",
+        "markdown-it-py": "4.2.0",
+        "mdurl": "0.1.2",
+        "numpy": "2.5.2",
+        "pillow": "13.0.0",
+        "pycparser": "3.0",
+        "pydantic": "2.13.4",
+        "pydantic_core": "2.46.4",
+        "referencing": "0.37.0",
+        "rich": "15.0.0",
+        "rpds-py": "2026.6.3",
+        "shellingham": "1.5.4",
+        "tinycss2": "1.5.1",
+        "typer": "0.27.1",
+        "typing-inspection": "0.4.4",
+        "typing_extensions": "4.16.0",
+        "webencodings": "0.6.1"
+      },
+      "passed": true,
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.14.11",
+      "schema_version": "pelicanbench.canvas-adapter-smoke.v1",
+      "scope": "transport-neutral reset, step, rejection and undo; no renderer or server",
+      "source_sha256": {
+        "app.py": "sha256:f028a77166900555d7bf722f2d138772e1f59c0efa5ffd1f9dacacec5c294873",
+        "pyproject.toml": "sha256:65341d5ed17f2bd9f3c165463fe22ba1f9c3a4f594ef2205691b90e794ff97c3",
+        "smoke.py": "sha256:c906827da60391d98f62daf7e45c4a3a9ea2adf34ac223cf05b5c8cda6b8adf1",
+        "src/pelicanbench/__init__.py": "sha256:b89c1ba82fa1e7ee5958c0f1960dfee0f2bfc42f31e78e37b74e2782808529c3",
+        "src/pelicanbench/canvas.py": "sha256:5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+        "src/pelicanbench/environments.py": "sha256:456fac066cefb34caa461548b25f9f6510abfd80b3fd69851e4cb7fe6df8fc07",
+        "src/pelicanbench/io.py": "sha256:39b1f7c0dad9765ba2b51c0f0253ff98008c3283e1e141c5e2f28a76c4ae6014",
+        "src/pelicanbench/models.py": "sha256:8f59118fe8c926a18125e8f64e2c435c3c939236c81b3c9345eba136c7996e3a",
+        "uv.lock": "sha256:68406aa5256aaa249b6118ea80b3eefd22fbdd54062330e0096cb3a8274ff064"
+      },
+      "uid": 1000
+    },
+    "receipt_sha256": "sha256:82da3d714fc1c9107915c29f1e146dbb7ee1951daf39ece522cdcfdca73eaa60",
+    "runtime_requirements_sha256": "sha256:f7cc0bfd78aab03f220517290f7a4038710fa604384c89b97d32dbd6a74b1cc1"
+  },
+  "observed_at": "2026-12-15T23:42:13.615587+00:00",
+  "remaining": [
+    "Actual hosted Linux/macOS installer execution on the final PR source.",
+    "Actual Linux/amd64 Docker build and restricted-container smoke; no local Docker or Podman runtime was available.",
+    "Two frozen workflow installers retain version-only uv commands.",
+    "Unrelated optional tool installs, first-party build-backend closure, authorized release attestations and F05 release evidence retain their own outstanding requirements."
+  ],
+  "review_repair": {
+    "canonical_canvas_source_changed": false,
+    "change": "Assert exact added element and independent changed state hash, returned/observed state equality and ValueError for onclick. Retain the no-op-add mutant as a regression control.",
+    "finding": "The initial image smoke could accept a no-op add, then mistake a missing-element update error for the intended safety rejection."
+  },
+  "schema_version": "pelicanbench.bootstrap-integrity-review.v1",
+  "scope": "Local implementation and execution; actual hosted bootstrap platforms and container isolation require receiving workflow evidence.",
+  "source_sha256": {
+    ".github/workflows/assurance-depth.yml": "sha256:ddf62dcf9c6359c667fb869eb24c9b817b594446ee8f626450c7b4854c2b531c",
+    ".github/workflows/ci.yml": "sha256:0af20e711e0db8b45e36fb12b356dc1d3e809d47ac2adf088bcdca9f7de7c3d7",
+    ".github/workflows/clean-clone.yml": "sha256:d9af202a5dd8794c93352d54518a225f55ac114b54ae9788c04545c6a039eb2d",
+    ".github/workflows/mutation.yml": "sha256:1ccc8c55e6355ea2e62e7a6a0ccf36b13bbf953c56d785f26d1cc4fa6028bb0f",
+    ".github/workflows/nightly.yml": "sha256:03999b15c340f6024a858ed3261af1b99d0da5de69a4fb90595efeb972d62e01",
+    ".github/workflows/openenv-transport.yml": "sha256:3eee34f61ec88f5f975d5b7121dfca9ca49de1eedce84a30c7c5018f5ed309d1",
+    ".github/workflows/profiling.yml": "sha256:10f9ec3bd2e6a1b0dad0caf9d5272c28403792a121dc67008c4411c32feb7ed9",
+    ".github/workflows/publication-preparation.yml": "sha256:90ef0448d6085a4c303a10257cfb922380a5e302dfd5e0bf5279d6c9836ab156",
+    ".github/workflows/publish-hf.yml": "sha256:16bc640ba9dfd8149a0fbcc4e191589a99494e9e9ed13c6d3ae9e9276ca4b96e",
+    ".github/workflows/quality.yml": "sha256:ddc86d5788949389438331ba0d6a119a4d6c8551a5ee2536cfbac15f3d7c2c00",
+    ".github/workflows/release.yml": "sha256:071289dbddd0f1a47e18a7b23fe4288ce510cb57295cae546d2c3674f52e3ab4",
+    ".github/workflows/rendered-text-audit.yml": "sha256:9e941571913a97d12ce48104c2fcaccdfa4efe1e5b99ea6d57994dd542e61724",
+    ".github/workflows/scene-fixtures.yml": "sha256:309a5b4493b006c2f5043a55e8f285cb04e72657c4a087ddba08469ab6d4c7da",
+    ".github/workflows/security.yml": "sha256:188a4df6f70deaad84a5d443a7f6097737cd4168e1bc8f9dca7ea492134d2bbc",
+    ".github/workflows/tagged-contract-recovery.yml": "sha256:16ff218957f5a3cf9590ed8c221e2586803fca596477b41adcea4529f56f3373",
+    ".github/workflows/test-taxonomy.yml": "sha256:f23663d97651085f816b6eab2091ca2b349b582c412a860ddcbf715c8a0baa14",
+    "BOOTSTRAP_LOCAL.sh": "sha256:4fcbae7484f4712566a406cda36b664095c03b7ee117eeff6b765025b1fdf6d6",
+    "README.md": "sha256:1dfb4054af55b2db35761d4cce3953c175b57416d0ce74f9784f9be90fea4867",
+    "docs/getting-started.md": "sha256:f2070b5adf12606414044b42a18c8bc308456076735eec95491a8b848d333f03",
+    "envs/pelican-canvas-openenv/Dockerfile": "sha256:fc6eb3d530c4d760fb1793e75db19875a0332bffd2257f87fac8a9a10b695b2c",
+    "envs/pelican-canvas-openenv/Dockerfile.dockerignore": "sha256:6b971b9e58dbf5de237da1d721ab954ff33f79aeac22e0c6b2cbbc126c3957ba",
+    "envs/pelican-canvas-openenv/README.md": "sha256:7b69c64ba78552c34bf6d5002ebd1496de3b9dc7769451bfc19336b2c7b6c587",
+    "envs/pelican-canvas-openenv/smoke.py": "sha256:c906827da60391d98f62daf7e45c4a3a9ea2adf34ac223cf05b5c8cda6b8adf1",
+    "tests/contract/test_bootstrap_integrity.py": "sha256:d691a2029930f8c80fa9757096c0fcde80baad923e7a885c8e785406baaf754a",
+    "tooling/README.md": "sha256:dcc30d3c031f5a2c6e3ec8b36944625380019e26a5a2e0cb6df49a2c3fce8431",
+    "tooling/uv-bootstrap-requirements.txt": "sha256:937bf41635bd1d8d5620f1b38c9b4c8603ba61c400200f4fd2d71c87c9b30880"
+  },
+  "uv": {
+    "metadata_sha256": "sha256:f83a4021dd591b9fa57b79b41108255f0b2e29f09f68c9060b07184143c1ad42",
+    "metadata_url": "https://pypi.org/pypi/uv/0.11.8/json",
+    "requires_dist": null,
+    "version": "0.11.8",
+    "wheels": [
+      {
+        "filename": "uv-0.11.8-py3-none-linux_armv6l.whl",
+        "sha256": "sha256:a53e704a780a9e78a50f5a880e99a690f84e6fb9e82610903ce26f47c271d74c",
+        "yanked": false
+      },
+      {
+        "filename": "uv-0.11.8-py3-none-macosx_10_12_x86_64.whl",
+        "sha256": "sha256:d414fc3795b6f56fb6b1fa359537930924fdfe857750a144d2aedf3077be3f1d",
+        "yanked": false
+      },
+      {
+        "filename": "uv-0.11.8-py3-none-macosx_11_0_arm64.whl",
+        "sha256": "sha256:f0d402e182ab581e934c159cc9edf25ec6e08d32f29aa797980e949afefc87cd",
+        "yanked": false
+      },
+      {
+        "filename": "uv-0.11.8-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.musllinux_1_1_aarch64.whl",
+        "sha256": "sha256:877c9af3b3955a35ef739e5b2ba79c56dae5c4d50420a7ed908c0901e1c8c807",
+        "yanked": false
+      },
+      {
+        "filename": "uv-0.11.8-py3-none-manylinux_2_17_armv7l.manylinux2014_armv7l.musllinux_1_1_armv7l.whl",
+        "sha256": "sha256:8278144df8d80a83f770c264a5e79ea50791316d2a0dda869e53b3c1174142a8",
+        "yanked": false
+      },
+      {
+        "filename": "uv-0.11.8-py3-none-manylinux_2_17_armv7l.manylinux2014_armv7l.whl",
+        "sha256": "sha256:b3494ad32465f4e02259cfb104d24efe5bb8f7a782351f0354de9385415fb310",
+        "yanked": false
+      },
+      {
+        "filename": "uv-0.11.8-py3-none-manylinux_2_17_i686.manylinux2014_i686.whl",
+        "sha256": "sha256:a4421e27e81f85bce3bdb75986c38b5f9bfab9cdccaf3d977cf124b3f0f0b989",
+        "yanked": false
+      },
+      {
+        "filename": "uv-0.11.8-py3-none-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl",
+        "sha256": "sha256:91943e77fc962752d4f64ad5739219858395981078051c740b28b52963b366aa",
+        "yanked": false
+      },
+      {
+        "filename": "uv-0.11.8-py3-none-manylinux_2_17_s390x.manylinux2014_s390x.whl",
+        "sha256": "sha256:41fbba287efcc9bc9505a60549b3a223220da720eacd03be8c23d9daaafa44f4",
+        "yanked": false
+      },
+      {
+        "filename": "uv-0.11.8-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "sha256": "sha256:d97bb2920d6cddc07faa475013461294cc09b77ec8139278416c6e54b938d037",
+        "yanked": false
+      },
+      {
+        "filename": "uv-0.11.8-py3-none-manylinux_2_28_aarch64.whl",
+        "sha256": "sha256:fb6a755305eb1e081dfe6a8bc007dbae2d26fe75e551656ca7c9cd08fba21d26",
+        "yanked": false
+      },
+      {
+        "filename": "uv-0.11.8-py3-none-manylinux_2_31_riscv64.musllinux_1_1_riscv64.whl",
+        "sha256": "sha256:841ecbb38532698f73b14b49dc5f0c5e756194c7fcf6e5c6b7ed3859200fe91b",
+        "yanked": false
+      },
+      {
+        "filename": "uv-0.11.8-py3-none-manylinux_2_31_riscv64.whl",
+        "sha256": "sha256:b3ff2b20c1897105ebe7ed7f9b1b331c7171da029bc1e35970ce31dc086141c1",
+        "yanked": false
+      },
+      {
+        "filename": "uv-0.11.8-py3-none-musllinux_1_1_i686.whl",
+        "sha256": "sha256:ad381228b0170ef9646902c7e908d4a10a7ecc3da8139450506cf70c7e7f3e80",
+        "yanked": false
+      },
+      {
+        "filename": "uv-0.11.8-py3-none-musllinux_1_1_x86_64.whl",
+        "sha256": "sha256:0172b5215544844cd3db0fa3c73a2eb74999b3f00cd2527dde578725076d7b65",
+        "yanked": false
+      },
+      {
+        "filename": "uv-0.11.8-py3-none-win32.whl",
+        "sha256": "sha256:e71c1dd23cbb480f3952c3a95b4fd00f96bd618e2a94583fc9388c500af3070d",
+        "yanked": false
+      },
+      {
+        "filename": "uv-0.11.8-py3-none-win_amd64.whl",
+        "sha256": "sha256:306c624c68d95dd7ea3647675323d72c1abc25f91c3e92ae4cd6f0f11b508726",
+        "yanked": false
+      },
+      {
+        "filename": "uv-0.11.8-py3-none-win_arm64.whl",
+        "sha256": "sha256:a9853456696d579f206135c9dda7227a6ed8311b8a9a0b9b2008c4ae81950efe",
+        "yanked": false
+      }
+    ]
+  }
+}

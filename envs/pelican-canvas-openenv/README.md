@@ -1,29 +1,49 @@
 # PelicanCanvas OpenEnv adapter
 
-The image is intentionally not released until CI resolves and records a real base-image digest. The Python contract is usable locally; network transport and deployment remain optional adapter layers.
+This image exercises the transport-neutral `reset` / `step` / `state` contract.
+It uses the reviewed Linux/amd64 Python 3.14.11 and uv 0.13.15 image digests also
+used by `hf/openenv`. Third-party packages come from the root `uv.lock`, exported
+with `--locked` and installed with hashes and binary wheels only. The adapter
+runs directly from the copied first-party source; it does not perform another
+dependency-resolving source installation.
 
-## Prepare the optional image
+The root project derives distribution versions from Git. Exporting only its
+locked third-party requirements does not build or install that project, and the
+adapter's imports and operations do not request `pelicanbench.__version__`.
+The image therefore needs neither Git history nor an invented package version.
+Its receipt identifies the copied source by hashes and records installed
+third-party versions; it does not claim an installed PelicanBench distribution
+or CLI version.
 
-Use Python 3.14 and the reviewed `uv==0.11.8` from the repository root. The image
-installs an already identified wheel and hash-locked runtime requirements. It
-does not build an unversioned source copy after discarding Git history.
+Build from the repository root:
 
 ```bash
-mkdir -p artifacts
-mkdir artifacts/canvas-image
-uv build --wheel --out-dir artifacts/canvas-image
-uv export --locked --no-dev --no-emit-project --format requirements.txt \
-  --output-file artifacts/canvas-image/runtime-requirements.txt
-bash scripts/check_installed_wheel.sh artifacts/canvas-image/*.whl
+docker build --pull --platform linux/amd64 \
+  --file envs/pelican-canvas-openenv/Dockerfile --tag pelican-canvas-check .
+docker run --rm --network none --read-only --cap-drop ALL \
+  --security-opt no-new-privileges --pids-limit 64 --memory 256m --cpus 1 \
+  pelican-canvas-check
 ```
 
-Choose a fresh output directory for each build; the recipe requires exactly one
-wheel. Then use the Dockerfile with an explicitly resolved immutable Python 3.14
-base. The base must supply native libraries required by the selected runtime,
-including Cairo for rendering. Retain its digest and actual container execution
-before claiming image qualification. The wheel test alone does not establish
-container or deployment acceptance.
+The CI job retains the source commit, build-input hashes, exact local image ID,
+image and container inspections, and smoke-test receipt. It runs as a non-root
+user and checks reset, a valid edit, atomic rejection of an event handler and
+undo. A configured job is not a successful hosted observation; inspect the
+current run before claiming image qualification.
 
-The maintained network transport, locked runtime and deployment preparation live
-under [hf/openenv](../../hf/openenv/README.md). This transport-neutral example
-keeps its existing local reset/step contract and does not publish an image.
+This image is not published by CI. It does not qualify native rendering,
+OpenEnv network transport or deployment. Those capabilities have their own
+runtime and acceptance evidence in [`hf/openenv`](../../hf/openenv/README.md).
+
+## Installed package and version qualification
+
+The separate `installed-wheel` CI job retains complete Git history, installs the
+reviewed hash-locked uv bootstrap, and prepares the locked editable runtime and
+build backend before building a wheel. It then runs
+[`check_installed_wheel.sh`](../../scripts/check_installed_wheel.sh) outside the
+checkout and the offline
+[`qualify_python_version.py`](../../scripts/qualify_python_version.py) campaign.
+Those checks verify actual wheel metadata, the installed API and CLI version,
+tagged and development versions, source-distribution rebuilding, and rejection
+of a source build with no version provenance. They remain required alongside
+the container's narrower adapter smoke.

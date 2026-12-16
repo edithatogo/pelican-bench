@@ -19,6 +19,29 @@ protected integration of PR #249, actual default-branch checks, published
 Scorecard result and independently reconciled FAIR console findings. Earlier
 receipts below retain their original source and observation scope.
 
+The 16 December follow-through implements D063: verified bootstrap downloads,
+the remaining adapter image, replayable synthetic fuzz failures and selected
+provider-redaction mutation survivors. The central F05 contract was rechecked at
+[`a3c1b1e4`](https://github.com/edithatogo/repository-standards/blob/a3c1b1e4dda6a6072a157729b3207c861e4be52a/docs/release-supply-chain-standard.md).
+This does not update the separately pinned maintenance adapter or authorize any
+release. Final-source execution and protected receiving are recorded separately
+from implementation presence.
+
+Dependency review of that first candidate exposed two existing uv 0.11.8
+advisories. [D062's remediation](bootstrap-security-remediation-2026-12-16.md)
+upgrades unfrozen installation paths and resolver images to verified uv 0.13.15
+without changing project locks. The two frozen study workflows remain active
+with the affected installer; their proposed administrative hold has not been
+approved or applied. They remain an explicit security issue pending a governed
+correction. Historical receipts retain their actual versions.
+
+PR #257 was received at `b30a18dc` during this work. Its Git-derived version
+authority, opt-in CLI logging and T09 computation changes remain intact. The
+combined candidate preserves the received project locks and needs its own
+export, version, container and fuzz-replay qualification. Earlier receipts
+remain attached to their original source. D063 retains this PR's original
+bootstrap/fuzz/mutation decision under a unique receiving identifier.
+
 ## Adopted controls
 
 | Area | Implementation and evidence | Scope of the claim |
@@ -38,8 +61,8 @@ receipts below retain their original source and observation scope.
 | FAIR research software | [FAIR4RS mapping, ARDC assessment and evidence](fair-software.md), advisory public checker, and contextual rights in emitted RO-Crate metadata. | The assessment is provisional. Scanner execution, checklist results, independent review and owner acceptance remain distinct. |
 | Reproduction accuracy | Generated `reproduce.sh` reads the final ID from the manifest it verifies. | Regression checks verify the reported ID and artifact fixity. The repair changes no normative scorer or frozen protocol input. |
 | Property-based testing | [Generated safety/state properties](../tests/property/test_generated_safety_properties.py) and [extended assurance](../.github/workflows/assurance-depth.yml) select the 1,000-example CI profile, with recorded seed, actual statistics and source hashes. | Ten Hypothesis properties complement three deterministic property/invariant tests. Finite spaces can exhaust early; passing generated cases are not a count of unique serialized inputs. |
-| Fuzzing | Existing seeded and Python line-guided harness campaigns, plus three-seed extended campaigns with external process deadlines and retained reports. | Guidance covers thirteen mutation families and one public baseline. Native edge instrumentation, evolving corpora and minimization remain separate work. |
-| Mutation analysis | Nine mandatory smoke sentinels and the existing complete scheduled/manual mutmut campaign, with [native results and survivor inventory](quality-engineering.md#mutation-evidence-and-remaining-sensitivity). | The retained full campaign killed 3,577 of 5,103 tested mutants; 1,526 survivors and the decorated-class generation gap remain explicit. No improved score is inferred from new tests. |
+| Fuzzing | Existing seeded and Python line-guided campaigns, plus three-seed extended campaigns and the [synthetic corpus with bounded reduction and replay](fuzz-corpus.md). External process deadlines and failure receipts remain active. | Line guidance covers thirteen mutation families. The separate checksum-bound corpus retains exact failing inputs and reports exhausted reduction budgets. Native edge instrumentation, evolving corpora and sustained independent campaigns remain open. |
+| Mutation analysis | Nine mandatory smoke sentinels, the complete scheduled/manual mutmut campaign, the separate intact-decorator campaign and [provider-redaction survivor rechecks](provider-redaction-mutation.md). | The received ef77 native campaign killed 3,677 of 5,122 tested mutants and retains 1,445 survivors. The separate 54-hypothesis method campaign records 51 kills and three bounded equivalent outcomes. Targeted rechecks do not replace that native denominator. |
 | CPU and memory profiling | [Bounded fixture profiler](profiling.md), uninstrumented timing samples, cProfile, separate tracemalloc and Linux peak RSS, source/output binding and a scheduled workflow. | Measured resource diagnostics and execution guards are implemented. A stable versioned performance-regression budget needs further workload and noise qualification. |
 
 ## Existing capabilities retained
@@ -90,14 +113,14 @@ implementation remain active. See the [triage receipt](evidence/codeql-alert-1-2
 | T20: release authority | Separate build/validation from the privileged publication job; bind their handoff to source and artifact digests. Validate package, runtime, CFF, CodeMeta and tag identity. | Negative tests reject version disagreement, substituted artifacts and invalid handoffs. A future authorized tag must pass actual hosted publication and read-back checks. |
 | T20: one version authority | [Tag-derived Python metadata](python-versioning.md), installed runtime identity and generated release citation metadata. Preserve historical tags and frozen evidence. | Actual build/install qualification must cover wheel, sdist, development commits, shallow clones and locked installs. Historical `v0.6.0-alpha.1` objects retain their original 0.4 metadata discrepancy; the migration does not certify that old release. |
 | T12/T20: release supply chain | Adopt the central [F05 evidence contract](https://github.com/edithatogo/repository-standards/blob/157e069251cab0eeb1aa1a894bcc8e5d40ecfe9e/docs/release-supply-chain-standard.md): resolved release SBOM, fresh vulnerability database/report, verified provenance, reproducibility comparison and rollback instructions. | Exact published artifact digests, independently verified hosted attestations, database age no more than 120 hours, and two build results or specific documented nondeterminism. Offline assembly remains held and cannot assert a SLSA level. |
-| T12/T20: bootstrap and image integrity | Review the received Scorecard observations for one image without a digest and 26 pip commands without hash enforcement. Distinguish installer downloads from first-party source installation. | Verified installer hashes and runtime image digests, with actual platform execution; preserve source-bound local builds and review any justified exception. |
+| T12/T20: bootstrap and image integrity | Enforce the reviewed [uv 0.13.15 wheel hashes](../tooling/uv-bootstrap-requirements.txt) in 22 installer commands across 16 workflows, locked local setup and both resolver image stages. Two active frozen study workflows still execute vulnerable uv 0.11.8; see the [remediation and pending hold](bootstrap-security-remediation-2026-12-16.md). | Require actual hash-tamper rejection, Linux/macOS bootstrap execution, fresh advisory checks and restricted-container smoke execution. The frozen-file contract proves identity only. Their operational containment is pending explicit approval, and upgrade requires governed protocol renewal. Distinguish adapter qualification from a renderer, server or published image. |
 | T18/T20: optional runtime maintenance | Retain the qualified MeteorJSON replacement and fail-closed guards; keep generic dependency-resolving installs and the original unguarded reference app outside the supported claim. | Fresh closure audits, import and regression checks, and a reviewed renewal before the guard's 31 May 2027 deadline. Historical vulnerable manifests remain evidence, not supported install inputs. |
 | T20: dependency ownership | Reconcile Renovate's intended sole-updater policy with the observed enabled Dependabot security-update writer. Keep alerts and protection active while verifying replacement behavior. | One commissioned PR writer for each dependency scope, observed vulnerability intake and no duplicate security-update PRs. A missing `dependabot.yml` does not prove hosted security updates are disabled. |
 | T19/T20: FAIR adoption | The explicit central opt-in was received in [PR #500](https://github.com/edithatogo/repository-standards/pull/500), with status `requested`. Inspect actual checker results and reconcile the ARDC answers with the received consumer revision. | Source-bound local evidence, hosted observation, independent review and a separate owner acceptance decision. Registry enrollment alone does not advance assessment status. |
 | T19/T20: preservation | Verify a persistent archive and software-registry entry for an actual version and its permitted deposit contents. | A resolvable identifier, actual deposited bytes, retrieval verification and preserved metadata. Do not add a placeholder DOI or publish restricted evidence. |
 | T20: operational evidence | Measure schedule freshness, queue and dependency latency, repair time and retention over operation. | Recorded observations; the central freshness target is at most eight days. A newly green workflow does not establish sustained reliability. |
 | T10/T20: CLI observability | [Opt-in CLI lifecycle events](cli-event-logging.md), private bounded retention, summary and retention commands. The new application boundary reuses the frozen command registry and preserves the original CLI source. | UTC timestamps, event/component/run identifiers, strict field validation and exclusion tests qualify the local implementation. Sustained retention, maintenance freshness and operational observations remain outstanding. |
-| T17/T20: deeper assurance | Retain and triage consequential mutation survivors, qualify decorated-class mutation coverage, and develop reproducible fuzz corpora/minimization where justified. | New fault-detection evidence and current-source full campaigns, preserving all targets and unresolved mutants. |
+| T17/T20: deeper assurance | Retain all mutation targets and survivors, extend consequential redaction assertions, and qualify exact synthetic fuzz replay and bounded minimization. The separate decorated-method campaign is already received. | Witnessed new fault detection, equivalent-outcome rationale, changed-source replay rejection and current-source full campaigns. Native edge fuzzing and sustained independent assurance remain distinct acceptance requirements. |
 | T20: performance regression budgets | Extend the fixed-fixture profile to representative workloads and qualify a versioned runtime/machine comparison with a noise tolerance. | Repeated paired measurements and meaningful regression limits; a single shared-runner timing observation is not a stable budget. |
 
 Security Insights is applicable to this public executable research software

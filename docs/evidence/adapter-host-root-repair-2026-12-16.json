@@ -1,0 +1,84 @@
+{
+  "actual_container_execution": false,
+  "actual_host_uid": 1000,
+  "assembled_at_utc": "2026-12-16T00:55:28.954894+00:00",
+  "before_source_sha256": {
+    "envs/pelican-canvas-openenv/smoke.py": "c906827da60391d98f62daf7e45c4a3a9ea2adf34ac223cf05b5c8cda6b8adf1",
+    "tests/contract/test_bootstrap_integrity.py": "3d7af65ac1761ea8a4d34d89db42d38426b543da7602a673f0b2eb1634226a53"
+  },
+  "broad_harness_reused_as_new_source_qualification": false,
+  "candidate_observation_sha256": "5deb53db34148c2bf66473b5490bc34400e753c41fefefbaa315bea3fd7fed74",
+  "candidate_source_sha256": {
+    "envs/pelican-canvas-openenv/smoke.py": "265f41a03bbb4d7f71872a953a824547f0890ddcf2c7b701097e67c45f9501fa",
+    "tests/contract/test_bootstrap_integrity.py": "847d5061c495ab3906a2b52535aa1501577a72d65086fa250be81f9c6cbddd28"
+  },
+  "candidate_tests": {
+    "duration_seconds": 8.07,
+    "passed": 16,
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "source_unchanged": true
+  },
+  "canonical_focused": {
+    "exit_code": 0,
+    "passed": 16,
+    "pytest_duration_seconds": 7.63,
+    "receipt": "canonical-focused.json",
+    "sha256": "6e9eea994931ec8d151c68ec514d0fa22d4b6238a920e97d3887c05198aa9e31",
+    "source_unchanged": true
+  },
+  "canonical_source_sha256": {
+    "envs/pelican-canvas-openenv/smoke.py": "265f41a03bbb4d7f71872a953a824547f0890ddcf2c7b701097e67c45f9501fa",
+    "tests/contract/test_bootstrap_integrity.py": "847d5061c495ab3906a2b52535aa1501577a72d65086fa250be81f9c6cbddd28"
+  },
+  "canonical_transfer_sha256": "a9f95af49252f2f942abe12ea53dc633d2690264029c1790feee1c18451374f4",
+  "controls": [
+    "Actual no-op Canvas add mutant fails the helper assertions.",
+    "Simulated UID0 helper succeeds with no stdout or container receipt.",
+    "Simulated UID0 main rejects even with Python -O, emits no receipt and does not create behavior-started marker.",
+    "Simulated UID1000 main executes actual behavior and verifies source-bound receipt; this is a policy simulation, not container qualification."
+  ],
+  "evidence_sha256": {
+    "before-actual-host.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before-actual-host.stdout.log": "366ac719050f4c7d981159a0dbb67d7abe15c75e37a0f8c5bf953aeee32529d0",
+    "before-reproduction.json": "36103153beebe3dc6e572e733eae2a49c7c52f5f5f81fdcc44a528053962f234",
+    "before-simulated-uid0.stderr.log": "438ab9960f9895cee7b764f2e6f6c888ebd2830e7c3cbbc1f94acb4f142af6f3",
+    "before-simulated-uid0.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate-focused.json": "283e62cf7b6de6d327621ee40f203d92e260224a1afbcdce0f62e7aa01fcbc1e",
+    "candidate-focused.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate-focused.stdout.log": "73aa12b4905d4cc44129394802cec667bd35b0f85ed86ce73855f009d591d695",
+    "candidate-focused.xml": "b0fba49ef5dff4cfc0af09b1b7dd0e7560f0731a20637ad248e9fd06eb1b7b78",
+    "canonical-focused.json": "6e9eea994931ec8d151c68ec514d0fa22d4b6238a920e97d3887c05198aa9e31",
+    "canonical-focused.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "canonical-focused.stdout.log": "02eb7dc14c4a7dc557f53fec631c3edd5f85b673058e39ae601a421e7acb72b7",
+    "canonical-focused.xml": "9b5b0c31a07038f333f61623f9d8c8a6053afa71f1360b63143411fc011e6b17",
+    "canonical-transfer.json": "a9f95af49252f2f942abe12ea53dc633d2690264029c1790feee1c18451374f4",
+    "input-source-sha256.json": "743fed70e20245e899433f9274ee464bf4dff60112da63ef237ad78c82728d76"
+  },
+  "independent_review": {
+    "behavior_assertions_AST_unchanged": true,
+    "focused_passed": 16,
+    "guard_removed_mutant": {
+      "caught_by_UID0_policy_test": true,
+      "genuine_expected_test_failures": 1
+    },
+    "receipt": "independent/candidate-review.json",
+    "scope": "Candidate reviewed independently; exact source transfer recorded separately.",
+    "sha256": "8bd295b754a3b0a294af2963cf847b1c2350360468dbe0b4283521454b12d8ec",
+    "source_files_checked": 45
+  },
+  "no_installer_execution": true,
+  "no_remote_mutations": true,
+  "original_defect": "Unmodified copied-source main fails at final assert os.getuid()!=0 under simulated UID0, although all adapter behavior succeeds.",
+  "pending": [
+    "Parent final r4 full-harness result",
+    "Actual patched-container hosted execution and protected receiving checks"
+  ],
+  "repair": "Extract exact adapter assertions into verify_behavior; host contract calls only this helper and emits no receipt. main raises PermissionError for UID0 before behavior and retains its ordinary runtime/source receipt for actual nonroot execution.",
+  "review_thread": "PRRT_kwDOTpzseM7EuoIr",
+  "reviewed_pr": 256,
+  "schema_version": "pelicanbench.adapter-host-root-repair.author.v1",
+  "scope": "Host contract portability and unconditional nonroot container entrypoint. No workflow, settings, frozen protocol, installed dependency or scientific gate changes.",
+  "state": "reviewed-two-file-repair-transferred-and-focused-verified",
+  "uid0_reproduction": "Deterministic os.getuid substitution in a child process; actual root execution was not available."
+}

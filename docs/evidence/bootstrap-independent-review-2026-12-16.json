@@ -1,0 +1,373 @@
+{
+  "findings": [
+    {
+      "after": {
+        "canonical_canvas_sha256": "sha256:5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+        "executed_canvas_sha256": "sha256:ec978231ead09989f99a3681ef04694fb24303caeec95cc2421d56d2a050b41f",
+        "mode": "drop-added-element-repaired",
+        "returncode": 1,
+        "smoke_reported_passed": null,
+        "smoke_sha256": "sha256:c906827da60391d98f62daf7e45c4a3a9ea2adf34ac223cf05b5c8cda6b8adf1"
+      },
+      "before": {
+        "canonical_canvas_sha256": "sha256:5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+        "executed_canvas_sha256": "sha256:ec978231ead09989f99a3681ef04694fb24303caeec95cc2421d56d2a050b41f",
+        "mode": "drop-added-element",
+        "returncode": 0,
+        "smoke_reported_passed": true,
+        "smoke_sha256": "sha256:172189c20307ab91cb0bc3bb7ab336d21369d9850f0bf7cb46fa72daac86fb4a"
+      },
+      "id": "BIR-01",
+      "negative_control": "In an isolated copied source tree, replace the single CanvasEnvironment.step add assignment with its sanitization call only.",
+      "problem": "The original smoke accepted a canvas add implementation that validated the supplied element without storing it. Subsequent update failed due to the missing element, and undo restored another empty state.",
+      "resolution": "Exact added element content, independently calculated changed state hash, state/observation equality, and the actual onclick ValueError are now required. The no-op-add mutant is a permanent failing smoke control.",
+      "severity": "required",
+      "status": "fixed-and-independently-reverified",
+      "unchanged_source_after_repair": {
+        "canonical_canvas_sha256": "sha256:5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+        "executed_canvas_sha256": "sha256:5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+        "mode": "baseline-repaired",
+        "returncode": 0,
+        "smoke_reported_passed": true,
+        "smoke_sha256": "sha256:c906827da60391d98f62daf7e45c4a3a9ea2adf34ac223cf05b5c8cda6b8adf1"
+      }
+    }
+  ],
+  "limits": [
+    "No Docker engine is available in this local environment. Copied-source/native closure execution does not establish container isolation or successful image construction; the configured hosted image job must supply those observations.",
+    "The complete repository harness and current hosted protected checks are separate integration gates; this review does not claim they have completed.",
+    "Twenty-two workflow installer calls are hardened. The two explicitly frozen protocol workflows retain their existing version-only installers; all61 protocol hashes remain unchanged.",
+    "The eighteen-wheel allowlist is admission of exact bytes, not application qualification of every architecture or operating system.",
+    "Runtime package comparison covers27 active Linux dependencies from28 conditional exported entries; Windows-only colorama is correctly excluded. Native smoke does not qualify rendering or OpenEnv transport.",
+    "No repository settings, remote refs, releases or publication were changed by this reviewer."
+  ],
+  "protocol": "repository .agents/skills/conductor-review/SKILL.md",
+  "raw_evidence_archive": {
+    "all_members_verified": true,
+    "bytes": 448596,
+    "file_name": "pelican-bench-bootstrap-independent-review-20261216.zip",
+    "manifest_entries": 90,
+    "sha256": "sha256:803726006d2d0077f5384ae1cf5848abc2bf556ba5ca99b81950f068a37b46a4"
+  },
+  "reviewed_at": "2026-12-15T23:47:51.574131+00:00",
+  "reviewer": "independent mutation_depth agent; not the bootstrap author",
+  "schema_version": "pelicanbench.bootstrap-independent-review.v1",
+  "scope": "Installer wheel allowlist and substitutions, local bootstrap Git behavior, adapter image definition and smoke, related path filters and permissions. Other fuzz/mutation source changes are outside this review.",
+  "source_files_checked": 26,
+  "source_sha256": {
+    ".github/workflows/assurance-depth.yml": "sha256:ddf62dcf9c6359c667fb869eb24c9b817b594446ee8f626450c7b4854c2b531c",
+    ".github/workflows/ci.yml": "sha256:0af20e711e0db8b45e36fb12b356dc1d3e809d47ac2adf088bcdca9f7de7c3d7",
+    ".github/workflows/clean-clone.yml": "sha256:d9af202a5dd8794c93352d54518a225f55ac114b54ae9788c04545c6a039eb2d",
+    ".github/workflows/mutation.yml": "sha256:c3a75851ba57bcb1420e6c710751486b1a1f2c789975547f9802d4f323b51ff4",
+    ".github/workflows/nightly.yml": "sha256:03999b15c340f6024a858ed3261af1b99d0da5de69a4fb90595efeb972d62e01",
+    ".github/workflows/openenv-transport.yml": "sha256:3eee34f61ec88f5f975d5b7121dfca9ca49de1eedce84a30c7c5018f5ed309d1",
+    ".github/workflows/profiling.yml": "sha256:10f9ec3bd2e6a1b0dad0caf9d5272c28403792a121dc67008c4411c32feb7ed9",
+    ".github/workflows/publication-preparation.yml": "sha256:90ef0448d6085a4c303a10257cfb922380a5e302dfd5e0bf5279d6c9836ab156",
+    ".github/workflows/publish-hf.yml": "sha256:16bc640ba9dfd8149a0fbcc4e191589a99494e9e9ed13c6d3ae9e9276ca4b96e",
+    ".github/workflows/quality.yml": "sha256:ddc86d5788949389438331ba0d6a119a4d6c8551a5ee2536cfbac15f3d7c2c00",
+    ".github/workflows/release.yml": "sha256:071289dbddd0f1a47e18a7b23fe4288ce510cb57295cae546d2c3674f52e3ab4",
+    ".github/workflows/rendered-text-audit.yml": "sha256:9e941571913a97d12ce48104c2fcaccdfa4efe1e5b99ea6d57994dd542e61724",
+    ".github/workflows/scene-fixtures.yml": "sha256:309a5b4493b006c2f5043a55e8f285cb04e72657c4a087ddba08469ab6d4c7da",
+    ".github/workflows/security.yml": "sha256:188a4df6f70deaad84a5d443a7f6097737cd4168e1bc8f9dca7ea492134d2bbc",
+    ".github/workflows/tagged-contract-recovery.yml": "sha256:16ff218957f5a3cf9590ed8c221e2586803fca596477b41adcea4529f56f3373",
+    ".github/workflows/test-taxonomy.yml": "sha256:f23663d97651085f816b6eab2091ca2b349b582c412a860ddcbf715c8a0baa14",
+    "BOOTSTRAP_LOCAL.sh": "sha256:4fcbae7484f4712566a406cda36b664095c03b7ee117eeff6b765025b1fdf6d6",
+    "README.md": "sha256:1dfb4054af55b2db35761d4cce3953c175b57416d0ce74f9784f9be90fea4867",
+    "docs/getting-started.md": "sha256:f2070b5adf12606414044b42a18c8bc308456076735eec95491a8b848d333f03",
+    "envs/pelican-canvas-openenv/Dockerfile": "sha256:fc6eb3d530c4d760fb1793e75db19875a0332bffd2257f87fac8a9a10b695b2c",
+    "envs/pelican-canvas-openenv/Dockerfile.dockerignore": "sha256:6b971b9e58dbf5de237da1d721ab954ff33f79aeac22e0c6b2cbbc126c3957ba",
+    "envs/pelican-canvas-openenv/README.md": "sha256:7b69c64ba78552c34bf6d5002ebd1496de3b9dc7769451bfc19336b2c7b6c587",
+    "envs/pelican-canvas-openenv/smoke.py": "sha256:c906827da60391d98f62daf7e45c4a3a9ea2adf34ac223cf05b5c8cda6b8adf1",
+    "tests/contract/test_bootstrap_integrity.py": "sha256:d691a2029930f8c80fa9757096c0fcde80baad923e7a885c8e785406baaf754a",
+    "tooling/README.md": "sha256:dcc30d3c031f5a2c6e3ec8b36944625380019e26a5a2e0cb6df49a2c3fce8431",
+    "tooling/uv-bootstrap-requirements.txt": "sha256:937bf41635bd1d8d5620f1b38c9b4c8603ba61c400200f4fd2d71c87c9b30880"
+  },
+  "source_unchanged_since_focused_execution": true,
+  "unresolved_required_findings": [],
+  "verdict": "approved-for-integrated-validation",
+  "verification": {
+    "adapter_runtime_closure": {
+      "command": [
+        "/workspace/scratch/d339addda7e3/bootstrap-integrity-20261216/uv-env/bin/uv",
+        "export",
+        "--locked",
+        "--no-dev",
+        "--no-emit-project",
+        "--format",
+        "requirements.txt",
+        "--output-file",
+        "runtime-requirements.txt"
+      ],
+      "docker_execution_claimed": false,
+      "exported_requirement_entries": 28,
+      "marker_excluded_requirements": [
+        "colorama==0.4.6; sys_platform == \"win32\""
+      ],
+      "no_extra_installed_packages": true,
+      "offline_export_without_package_source_succeeded": true,
+      "requirements_semantically_identical_to_author_export": true,
+      "requirements_sha256": "sha256:42db4f0c8e3b8695450004162e187ade9fc95325de0570d76c4ee165cc23788c",
+      "reviewed_native_smoke_passed": true,
+      "reviewed_native_smoke_sha256": "sha256:82da3d714fc1c9107915c29f1e146dbb7ee1951daf39ece522cdcfdca73eaa60",
+      "runtime_packages_matching_lock": 27,
+      "uv": "uv 0.11.8 (x86_64-unknown-linux-gnu)"
+    },
+    "already_installed_version_tampering": {
+      "already_installed_same_version_did_not_bypass_hash_check": true,
+      "command": [
+        "/workspace/scratch/d339addda7e3/bootstrap-independent-review-20261216/already-installed-wheel/venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--index-url",
+        "https://pypi.org/simple",
+        "--require-hashes",
+        "--only-binary=:all:",
+        "--no-deps",
+        "--force-reinstall",
+        "--requirement",
+        "/workspace/scratch/d339addda7e3/bootstrap-independent-review-20261216/already-installed-wheel/requirements.txt",
+        "--no-index",
+        "--find-links",
+        "/workspace/scratch/d339addda7e3/bootstrap-independent-review-20261216/already-installed-wheel/wheels"
+      ],
+      "installer_workflow_sha256": "sha256:0af20e711e0db8b45e36fb12b356dc1d3e809d47ac2adf088bcdca9f7de7c3d7",
+      "records": [
+        {
+          "phase": "reviewed-first-install",
+          "returncode": 0,
+          "wheel_sha256": "sha256:d606ee395c892cd9a17afda211bd8299e4a9caabb4901bb6c120ef9e31bd495f"
+        },
+        {
+          "phase": "tampered-reinstall",
+          "returncode": 1,
+          "wheel_sha256": "sha256:2cf5a66078b2d9211b3156bb80429f316ba8622f61ae7a3efde09c8b2f169758"
+        }
+      ],
+      "reviewed_installed_module_remained_unchanged": true,
+      "unreviewed_module_not_installed": true
+    },
+    "canonical_canvas_source_and_frozen_protocol_unchanged": true,
+    "container_bases_identical_to_received_hf_openenv_bases": true,
+    "explicit_remote_apply_refuses_branch_or_origin_replacement": true,
+    "focused_contract_tests": {
+      "exit_code": 0,
+      "failed": 0,
+      "log_sha256": "sha256:4e60a06da10ef43a218e7f3b72478b60aafb8dfbc3333a24d2618592df3bb233",
+      "passed": 13,
+      "receipt_sha256": "sha256:2a36f4c63eddc6ccfb5784652d28048a97e14ccb79aac92fb09e3eadcf845b56",
+      "skipped": 0
+    },
+    "fresh_temporary_resolver_is_cleaned_after_success_or_failure": true,
+    "git_diff_check_passed": true,
+    "image_hardening_configured": [
+      "non-root 65532:65532",
+      "network none at smoke execution",
+      "read-only root filesystem",
+      "all capabilities dropped",
+      "no-new-privileges",
+      "64 pids",
+      "256 MiB memory",
+      "one CPU",
+      "90-second outer timeout with kill grace"
+    ],
+    "installer_failure_stops_sync_and_harness": true,
+    "local_default_branch_and_remote_preserved": true,
+    "official_wheel_hashes": {
+      "all_18_reviewed_hashes_match_official_wheels": true,
+      "metadata_sha256": "sha256:f83a4021dd591b9fa57b79b41108255f0b2e29f09f68c9060b07184143c1ad42",
+      "python_dependencies": null,
+      "source": "https://pypi.org/pypi/uv/0.11.8/json",
+      "source_distributions_permitted": false,
+      "wheel_count": 18,
+      "yanked_wheels": 0
+    },
+    "workflow_inventory": {
+      "adopted_callers": [
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "extended-assurance",
+          "workflow": ".github/workflows/assurance-depth.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "installed-wheel",
+          "workflow": ".github/workflows/ci.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "ontology-shacl",
+          "workflow": ".github/workflows/ci.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "python",
+          "workflow": ".github/workflows/ci.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "renderer-bridge",
+          "workflow": ".github/workflows/ci.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "reproduce",
+          "workflow": ".github/workflows/clean-clone.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "compare",
+          "workflow": ".github/workflows/clean-clone.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "smoke",
+          "workflow": ".github/workflows/mutation.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "source-mutation",
+          "workflow": ".github/workflows/mutation.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "full-mutmut",
+          "workflow": ".github/workflows/mutation.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "replay",
+          "workflow": ".github/workflows/nightly.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "qualify",
+          "workflow": ".github/workflows/openenv-transport.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "profile",
+          "workflow": ".github/workflows/profiling.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "prepare",
+          "workflow": ".github/workflows/publication-preparation.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "publish",
+          "workflow": ".github/workflows/publish-hf.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "python-quality",
+          "workflow": ".github/workflows/quality.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "build",
+          "workflow": ".github/workflows/release.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "qualify-original-controls",
+          "workflow": ".github/workflows/rendered-text-audit.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "trusted-reference-pilot",
+          "workflow": ".github/workflows/scene-fixtures.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "audit",
+          "workflow": ".github/workflows/security.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "recover",
+          "workflow": ".github/workflows/tagged-contract-recovery.yml"
+        },
+        {
+          "command": "python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt",
+          "job": "category",
+          "workflow": ".github/workflows/test-taxonomy.yml"
+        }
+      ],
+      "adopted_installer_count": 22,
+      "adopted_workflow_count": 16,
+      "existing_workflow_and_job_permissions_unchanged": true,
+      "frozen_exceptions": [
+        {
+          "command": "python -m pip install uv==0.11.8",
+          "job": "canary",
+          "workflow": ".github/workflows/local-cpu-canary.yml"
+        },
+        {
+          "command": "python -m pip install uv==0.11.8",
+          "job": "readiness",
+          "workflow": ".github/workflows/model-qualification.yml"
+        }
+      ],
+      "new_container_actions_full_sha": true,
+      "new_container_checkout_persist_credentials": false,
+      "new_container_job_contents_read_only": true,
+      "path_filters_checked": [
+        {
+          "observes_requirement": true,
+          "trigger": "pull_request",
+          "workflow": ".github/workflows/assurance-depth.yml"
+        },
+        {
+          "observes_requirement": true,
+          "trigger": "push",
+          "workflow": ".github/workflows/assurance-depth.yml"
+        },
+        {
+          "observes_requirement": true,
+          "trigger": "pull_request",
+          "workflow": ".github/workflows/clean-clone.yml"
+        },
+        {
+          "observes_requirement": true,
+          "trigger": "pull_request",
+          "workflow": ".github/workflows/openenv-transport.yml"
+        },
+        {
+          "observes_requirement": true,
+          "trigger": "pull_request",
+          "workflow": ".github/workflows/profiling.yml"
+        },
+        {
+          "observes_requirement": true,
+          "trigger": "pull_request",
+          "workflow": ".github/workflows/publication-preparation.yml"
+        },
+        {
+          "observes_requirement": true,
+          "trigger": "pull_request",
+          "workflow": ".github/workflows/rendered-text-audit.yml"
+        },
+        {
+          "observes_requirement": true,
+          "trigger": "pull_request",
+          "workflow": ".github/workflows/scene-fixtures.yml"
+        },
+        {
+          "observes_requirement": true,
+          "trigger": "pull_request",
+          "workflow": ".github/workflows/tagged-contract-recovery.yml"
+        },
+        {
+          "observes_requirement": true,
+          "trigger": "push",
+          "workflow": ".github/workflows/tagged-contract-recovery.yml"
+        }
+      ],
+      "protocol_files_checked": 61,
+      "protocol_mismatches": [],
+      "yaml_files_parsed": 28
+    }
+  }
+}

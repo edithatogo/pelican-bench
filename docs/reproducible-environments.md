@@ -10,7 +10,9 @@ PelicanBench keeps four distinct environment records:
 ## Installing the reviewed dependencies
 
 ```bash
-python -m pip install uv==0.11.8
+python -m pip install --index-url https://pypi.org/simple \
+  --require-hashes --only-binary=:all: --no-deps --force-reinstall \
+  --requirement tooling/uv-bootstrap-requirements.txt
 uv sync --locked --extra dev
 source .venv/bin/activate
 bash scripts/harness.sh

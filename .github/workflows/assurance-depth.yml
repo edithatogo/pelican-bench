@@ -1,10 +1,10 @@
 name: Assurance depth
 on:
   pull_request:
-    paths: ['.github/workflows/assurance-depth.yml', 'src/pelicanbench/**', 'tests/property/**', 'tests/conftest.py', 'tests/test_fuzzing.py', 'scripts/harness.sh', 'benchmark/fixtures/svg/pelican-bicycle-valid.svg', 'pyproject.toml', 'uv.lock']
+    paths: ['.github/workflows/assurance-depth.yml', 'src/pelicanbench/**', 'tests/property/**', 'tests/conftest.py', 'tests/test_fuzzing.py', 'tests/test_fuzz_corpus.py', 'scripts/harness.sh', 'scripts/run_fuzz_corpus.py', 'benchmark/fixtures/svg/pelican-bicycle-valid.svg', 'benchmark/fixtures/fuzz-corpus/**', 'pyproject.toml', 'uv.lock', 'tooling/uv-bootstrap-requirements.txt']
   push:
     branches: [main]
-    paths: ['.github/workflows/assurance-depth.yml', 'src/pelicanbench/**', 'tests/property/**', 'tests/conftest.py', 'tests/test_fuzzing.py', 'scripts/harness.sh', 'benchmark/fixtures/svg/pelican-bicycle-valid.svg', 'pyproject.toml', 'uv.lock']
+    paths: ['.github/workflows/assurance-depth.yml', 'src/pelicanbench/**', 'tests/property/**', 'tests/conftest.py', 'tests/test_fuzzing.py', 'tests/test_fuzz_corpus.py', 'scripts/harness.sh', 'scripts/run_fuzz_corpus.py', 'benchmark/fixtures/svg/pelican-bicycle-valid.svg', 'benchmark/fixtures/fuzz-corpus/**', 'pyproject.toml', 'uv.lock', 'tooling/uv-bootstrap-requirements.txt']
   schedule:
     - cron: '43 18 * * 1'
   workflow_dispatch:
@@ -27,7 +27,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.14'
-      - run: python -m pip install uv==0.11.8
+      - run: >-
+          python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt
       - name: Install locked verification dependencies
         env:
           UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-env
@@ -38,7 +39,7 @@ jobs:
         run: |
           mkdir -p artifacts/assurance-depth
           git rev-parse HEAD > artifacts/assurance-depth/source-revision.txt
-          sha256sum tests/conftest.py tests/property/*.py src/pelicanbench/{fuzzing,svg,render,canvas,io,source_rights}.py benchmark/fixtures/svg/pelican-bicycle-valid.svg uv.lock .github/workflows/assurance-depth.yml > artifacts/assurance-depth/inputs.sha256
+          sha256sum tests/conftest.py tests/property/*.py tests/test_fuzz_corpus.py scripts/run_fuzz_corpus.py src/pelicanbench/{fuzzing,fuzz_corpus,svg,render,canvas,io,source_rights}.py benchmark/fixtures/svg/pelican-bicycle-valid.svg benchmark/fixtures/fuzz-corpus/* uv.lock tooling/uv-bootstrap-requirements.txt .github/workflows/assurance-depth.yml > artifacts/assurance-depth/inputs.sha256
           python --version > artifacts/assurance-depth/python-version.txt
       - name: Run generated safety and state properties
         shell: bash
@@ -61,6 +62,14 @@ jobs:
               assert report["passed"] is True and report["coverage_guided"] is True, report
               assert report["coverage_lines"] > 0 and report["cases"] == 120, report
           PY
+      - name: Replay the synthetic corpus and retain minimized failures
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout --kill-after=5s 180s python scripts/run_fuzz_corpus.py \
+            --corpus benchmark/fixtures/fuzz-corpus/manifest.json \
+            --output artifacts/assurance-depth/corpus \
+            --cases 130 --seed 20261216 --max-minimization-evaluations 64
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
