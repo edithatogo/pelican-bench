@@ -29,6 +29,15 @@
 
 **Current limitation:** Learning governance and trajectory metrics exist; empirical agent transfer studies remain outstanding.
 
+### Qualification package — 20 December 2026
+
+- [~] Task: Qualify bounded action/fault replay and retain historical valid receipt bytes. Candidate changes are limited to `src/pelicanbench/simulation.py` and its existing DST tests; native verification is recorded separately.
+- [~] Task: Replay the fixed public baseline/transfer packet with held-out identity/content checks, matched faults/budgets, complete failed-attempt retention, separate recovery attribution and predeclared calibration. See [study protocol](study/protocol.md) and [fixture packet](study/fixture-packet.json).
+- [~] Task: Complete the bounded independent review, corrective tests and unchanged full harness on the final candidate. Do not infer a pass from interrupted executor sessions.
+- [!] Task: Execute and independently verify an admitted prospective cross-task model study. The T16 study owner needs current T10 model/runtime admission, approved execution scope, a reviewed frozen prospective protocol and actual matched responses/trajectories. Scripted fixtures cannot close this gate.
+
+The current source was reconciled against remote main `06713ef8a630492d5d27075365a7b7fec863acd3`, received in PR #266. The unchanged local baseline passed 70 focused T16 tests in the locked Python 3.14.11 environment. Those results apply to the baseline only. The packet retains E2 authority and does not change phase status, normative scores, frozen benchmark inputs, the shared registry, or the learning ledger.
+
 ## P3 Hardened
 
 **Phase state:** `planned`
