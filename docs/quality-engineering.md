@@ -188,6 +188,16 @@ eleven native function ASTs, passed the 42 focused tests and reproduced the
 three-kill/eight-survivor result. This tests injected faults in unchanged code;
 it does not report a current-production credential leak or a new full score.
 
+The [bounded native replay](native-mutation-replay.md) adds per-invocation
+generated-body and test-call witnesses to three retained discrepant native keys.
+It keeps original process exits and distinguishes a witnessed failing call from
+collection, fixture or cleanup failure. Its genuine native controls include a
+changed arithmetic body, a runtime no-op and an injected post-session cleanup
+error. A passing control does not explain historical differences or replace a
+full campaign. The separate [diagnostic workflow](../.github/workflows/native-mutation-replay.yml)
+retains repeated selected outcomes; changes to its infrastructure also qualify
+through the existing complete native campaign.
+
 ## Mutation workspace
 
 The scheduled and manual mutation job uses the locked mutation extra. A PR update

@@ -199,3 +199,21 @@ reversal remains unexplained. Identical generated modules and selected
 tests do not establish equivalence or a cause. Existing survivor triage
 remains open; the receiving-main campaign has its own observed status in
 the reception record. No scientific phase is promoted by these results.
+
+## Native outcome attribution — 16 December 2026
+
+D068 adds a separate [bounded native replay](../../../docs/native-mutation-replay.md)
+for the three retained discrepant keys. Exact task/seed forwarding and HTTP-status
+metadata assertions cover two consequential behaviors. Genuine native miniature
+controls distinguish a witnessed failing call, a runtime no-op survivor and a
+post-session cleanup failure while preserving the original native ledger.
+
+Acceptance requires independent source review, final-source repeated replay,
+the complete harness and actual full native campaigns on the final PR and
+receiving main. The diagnostic's runner, witness, workflow and regression tests
+are included in the existing full-campaign qualification trigger. Protected
+and receiving observations are recorded on [T17-P2 / issue #115](https://github.com/edithatogo/pelican-bench/issues/115).
+
+This is bounded E2 engineering evidence. It does not reconstruct missing
+historical failures, establish broad equivalence, change old denominators or
+close consequential survivor triage, T17 P2/P3 or scientific acceptance.

@@ -1,0 +1,70 @@
+name: Native mutation replay
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/native-mutation-replay.yml'
+      - 'scripts/replay_native_mutants.py'
+      - 'scripts/native_mutation_witness.py'
+      - 'scripts/run_mutation_campaign.py'
+      - 'src/pelicanbench/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - 'tooling/uv-bootstrap-requirements.txt'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/native-mutation-replay.yml'
+      - 'scripts/replay_native_mutants.py'
+      - 'scripts/native_mutation_witness.py'
+      - 'scripts/run_mutation_campaign.py'
+      - 'src/pelicanbench/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - 'tooling/uv-bootstrap-requirements.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: native-mutation-replay-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14'
+      - name: Install reviewed uv bootstrap
+        run: >-
+          python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: --no-deps --force-reinstall --requirement tooling/uv-bootstrap-requirements.txt
+      - name: Install reviewed project lock
+        env:
+          UV_PROJECT_ENVIRONMENT: ${{ runner.temp }}/pelicanbench-env
+        run: |
+          uv sync --locked --extra dev --extra mutation --python "$(command -v python)"
+          echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
+      - name: Qualify native outcome witnesses and adapter assertions
+        run: python -m pytest -q tests/unit/test_native_mutation_replay.py tests/unit/test_adapter_mocking.py
+      - name: Replay the three retained native outcome discrepancies
+        run: >-
+          python scripts/replay_native_mutants.py
+          --root .
+          --output artifacts/native-replay
+          --workspace-parent "${{ runner.temp }}/pelican-native-replay"
+          --repetitions 3
+          --budget-seconds 900
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: native-mutation-replay
+          path: artifacts/native-replay/
+          if-no-files-found: error
+          retention-days: 30
