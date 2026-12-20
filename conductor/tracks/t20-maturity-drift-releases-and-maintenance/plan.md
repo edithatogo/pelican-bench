@@ -440,11 +440,13 @@ main, actual receiving runs, remaining owners and acceptance limits. The existin
   inventory before selecting work; preserve all prior outcomes and phase states.
 - [~] Validate the existing drift API's bin and threshold policy without changing
   valid-input arithmetic or frozen study inputs. Baseline: 15 failing new cases;
-  corrected focused selection: 28 passes. Complete candidate acceptance follows
-  the unchanged harness and independent review.
+  corrected focused selection: 28 passes. Independent review found no material
+  issues and passed the 23 new drift/retention cases. Complete candidate
+  acceptance still requires the unchanged full harness and native checks.
 - [~] Qualify partial local-retention failure and original-policy recovery through
   the existing public function. The full logging module passed 72 tests; complete
-  candidate acceptance remains separate.
+  candidate acceptance remains separate. Two local harness attempts retain
+  executor interruptions without a complete test/coverage result.
 - [ ] Receive the final candidate's native checks and independent integration.
 
 The follow-up records exact remaining release, performance, retention and

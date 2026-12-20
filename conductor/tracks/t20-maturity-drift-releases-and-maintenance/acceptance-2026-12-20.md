@@ -64,13 +64,41 @@ modules passed **28 tests**. The complete CLI logging module passed **72 tests**
 including the new recovery case. Ruff and whitespace checks passed on the edits.
 These are actual local Python 3.14.11 results, not receiving-main evidence.
 
-The combined candidate still requires the unchanged complete harness and bounded
-independent review. Final-head hosted checks and integration remain separate.
-The complete local harness was started after the five intended paths were
-staged. The executor disconnected again before a complete result could be read;
-no successful exit, total test count or coverage is claimed for that attempt.
-The existing native PR workflows remain the execution gate. No workflow is added
-or weakened. The focused commands are:
+Independent Conductor review found no material findings on candidate
+`2ab73ec369484da29b81f40149c000acb3515984`, tree
+`3bd71bb56504117213cc53486fb33acc0daa679f`. The separate reviewer independently
+passed all **23 new regression cases**, Ruff and whitespace checks, verified
+all five candidate blobs and the record's relative links, and confirmed exclusion
+from the active and archived r4–r9 study locks. No corrective change was needed.
+The reviewed source/test blob identities are:
+
+| Path | Git blob |
+| --- | --- |
+| `src/pelicanbench/drift.py` | `3439e8296a3e2f0074efc4e8ef255751f59cc1af` |
+| `tests/unit/test_drift_policy.py` | `4a40553e953df75c23d52ba0ab24f7cabda3cf71` |
+| `tests/test_cli_event_logging.py` | `8a0a8583e61aa33ea737f9b1b0c00134d86b6552` |
+
+The locked native generated-view checks also passed: `generate_issue_manifest.py
+--check` verified 28 tracks, 112 phases and five release blockers;
+`generate_conductor_docs.py --check` confirmed current registry/status views.
+No generated shared file required modification.
+
+The combined candidate still requires the unchanged complete harness. Two local
+attempts were interrupted by executor disconnection. The first retained only
+the syntax heading. The second ran from the exact published candidate and
+retained syntax and test-suite headings, with no complete test report; session
+recovery reported `executor key changed during session recovery`. No successful
+exit, total test count or coverage is claimed for either attempt, and no test
+failure is inferred from the transport interruption. Entire remained unavailable.
+
+[PR #275](https://github.com/edithatogo/pelican-bench/pull/275) preserves the exact
+candidate and review record. At 11:50 UTC, all 24 observed checks for the initial
+head remained queued, including [native CI 50620818928](https://github.com/edithatogo/pelican-bench/actions/runs/50620818928).
+The final record-only follow-up changes no executable/test bytes. Its own native
+checks and integration remain required. The PR remains draft; the designated
+integrator owns reception. No workflow or gate is added or weakened.
+
+The focused commands are:
 
 ```sh
 uv run --locked --extra dev python -m pytest -q \
@@ -102,6 +130,9 @@ archive bytes. The receiver owns internal content binding and the existing
 `maintenance_adoption.py receipt`/drift-check acceptance. No duplicate receiving
 operation was started. The isolated cancelled wakeups and historical transition
 failures retain their original outcomes.
+The current-source scheduled-run collection returned zero observations at this
+checkpoint. Successful push and wakeup runs therefore do not establish scheduled
+or sustained operation for this revision.
 
 ## Remaining gates and executable next actions
 
