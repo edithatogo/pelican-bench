@@ -95,3 +95,18 @@ reports and optimizer records. All 61 frozen protocol inputs remain unchanged.
 This bounded engineering improvement does not repair the retained coverage
 failure, establish portable performance limits or complete statistical power,
 prospective outcome/allocation or independent reproduction requirements.
+
+
+## Statistical qualification follow-through — 20 December 2026
+
+- [x] Reconcile remote main `06713ef8a630492d5d27075365a7b7fec863acd3`, received PRs #248/#257, open T09 issues and published work ownership. No existing T09 PR was open; retain E2, P2 partial and P3 planned.
+- [~] Recount the immutable failed campaign and bind a reproducible analysis package to the frozen protocol, actual allocation and imported source. The final five analysis tests and ten coverage tests passed in separate native runs. Both command-line entry points completed with negative scientific decisions; full native/hosted gates remain outstanding.
+- [x] Complete a bounded independent code review, fix the imported-source provenance finding, and retest the two affected suites. The final combined independent run ended with exit 137 and is not counted as a pass. See the session review receipt for exact reviewed source identities and execution limits.
+- [!] Qualify finite-sample intervals, prospective power and the adjusted Pelicanmaxxing estimand. The original coverage failure remains, the actual role-specific singleton-family allocation is unidentifiable under the candidate, and the frozen marginal index fails a nested-relation negative control.
+- [!] Receive admitted multi-model/human outcomes and independent human statistical reproduction. Fixtures, placeholder allocations and agent review do not supply those inputs.
+
+See [the qualification handoff](./qualification-20261220.md) for reproduction,
+deliberate limitations, missing evidence and responsible workstreams, and
+[the session receipt](../../../benchmark/evidence/advisory/t09/qualification-20261220/session-review.json).
+The original dense candidate, negative simulations, 61 r10 inputs and all
+acceptance thresholds remain unchanged. Shared status/registry files are not edited.

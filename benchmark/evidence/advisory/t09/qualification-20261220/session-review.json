@@ -1,0 +1,137 @@
+{
+  "schema_version": "pelicanbench.t09-session-review.v1",
+  "session_date": "2026-12-20",
+  "source_base": "06713ef8a630492d5d27075365a7b7fec863acd3",
+  "track": "T09",
+  "track_state": {
+    "evidence_level": "E2",
+    "P2": "partial",
+    "P3": "planned"
+  },
+  "original_code_and_qualification_plans_changed": false,
+  "review": {
+    "kind": "independent-agent engineering review; not independent human statistical reproduction",
+    "reviewer": "remote_reconciliation",
+    "rounds": 2,
+    "finding": {
+      "id": "T09-R1",
+      "description": "Imported modules could execute from a different checkout while the report hashed the requested source tree.",
+      "resolution": "Reject imported first-party sources outside the requested checkout; bind actual helper hashes and runtime and recheck before output.",
+      "status": "closed-by-source-review"
+    },
+    "unresolved_material_code_findings": [],
+    "reviewed_final_blobs": {
+      "scripts/qualify_t09_analysis.py": "80906d33d19184079168a1a2d9dae68eb328df9d",
+      "scripts/diagnose_t09_coverage.py": "375c297ea8a2a4e99b30de9018048a1fa6400840",
+      "tests/unit/test_t09_analysis_qualification.py": "50094b2441204260a5b5ad2ed4bde7dc3586b412",
+      "tests/unit/test_t09_coverage_diagnostics.py": "5cef287316c32b56e4472a86756da018acd55d66"
+    }
+  },
+  "observed_native_results": [
+    {
+      "scope": "round-one independent combined tests",
+      "passed": 12,
+      "seconds": 0.9,
+      "python": "3.14.11",
+      "applies_to_final_source": false
+    },
+    {
+      "scope": "final analysis qualification tests",
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/unit/test_t09_analysis_qualification.py --randomly-seed=20261220",
+      "passed": 5,
+      "seconds": 1.27,
+      "exit_code": 0,
+      "applies_to_final_source": true
+    },
+    {
+      "scope": "final retained coverage diagnostic tests",
+      "passed": 10,
+      "seconds": 2.04,
+      "exit_code": 0,
+      "includes": "actual anchored archive recount and wrong-import-origin rejection",
+      "applies_to_final_source": true
+    },
+    {
+      "scope": "final independent combined tests",
+      "exit_code": 137,
+      "status": "incomplete",
+      "observed_progress_dots": 13,
+      "assertion_failure_observed": false,
+      "cause": "not established"
+    },
+    {
+      "scope": "final standalone coverage CLI",
+      "exit_code": 0,
+      "evidence_validation_passed": true,
+      "coverage_gate_passed": false,
+      "output_artifact_retained": false
+    },
+    {
+      "scope": "final standalone analysis CLI",
+      "exit_code": 0,
+      "input_validation_passed": true,
+      "scientific_acceptance_passed": false,
+      "output_artifact_retained": false
+    },
+    {
+      "scope": "broader crossed/statistical tests",
+      "exit_code": 137,
+      "status": "incomplete"
+    },
+    {
+      "scope": "full scripts/harness.sh",
+      "status": "interrupted",
+      "exit_code": 130,
+      "reason": "Stopped during repeated executor and shared-resource failures; no completion claim."
+    },
+    {
+      "scope": "fresh numerical reference retry",
+      "exit_code": 1,
+      "status": "failed",
+      "reason": "OSError errno 28: no space left on device while retaining the journal."
+    },
+    {
+      "scope": "later numerical reference replay",
+      "exit_code": 130,
+      "status": "interrupted"
+    },
+    {
+      "scope": "fresh scale replay",
+      "status": "interrupted-without-observed-completion"
+    },
+    {
+      "scope": "final changed Python files",
+      "ruff_lint": "passed",
+      "ruff_format": "applied",
+      "whitespace": "passed"
+    }
+  ],
+  "evidence_retention_limits": [
+    "Transient standalone report JSON and some logs were lost when /tmp reset during executor reconnection.",
+    "Observed terminal completions are recorded as session evidence, not as retained output artifacts.",
+    "Original reviewed archive, dense candidate, historical negative simulations and reference/scale receipts are unchanged.",
+    "The diagnostic scripts reproduce the final reports from committed inputs."
+  ],
+  "confirmed_retained_evidence": {
+    "settings": 7,
+    "outer_datasets": 140,
+    "coefficient_setting_cells": 65,
+    "failed_cells": 16,
+    "coverage_in_each_failed_cell": "17/20",
+    "bootstrap_refits": 13860,
+    "point_optimizer_starts": 420,
+    "rejected_point_starts": 1,
+    "bootstrap_optimizer_starts": 41580,
+    "rejected_bootstrap_starts": 190
+  },
+  "acceptance": {
+    "coverage_qualified": false,
+    "prospective_allocation_qualified": false,
+    "prospective_power_qualified": false,
+    "adjusted_pelicanmaxxing_qualified": false,
+    "empirical_inputs_admitted": false,
+    "independent_human_reproduction": false,
+    "full_native_harness_observed_pass": false,
+    "integration_ready": false
+  }
+}

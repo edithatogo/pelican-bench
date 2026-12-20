@@ -3,5 +3,6 @@
 - [Specification](./spec.md)
 - [Implementation plan](./plan.md)
 - [Metadata](./metadata.json)
+- [Statistical qualification and outstanding gates, 20 December 2026](./qualification-20261220.md)
 
 Estimate model, animal, object, interaction, temporal and judge effects with uncertainty and a Pelicanmaxxing index.
