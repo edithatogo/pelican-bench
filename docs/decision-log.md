@@ -1530,3 +1530,35 @@ workflow holds are unchanged. Qualification requires independent review, the
 full harness, protected checks and actual receiving observations. See
 [the adoption record](repository-standards.md#community-accessibility-follow-on--16-december-2026)
 and [accessibility guidance](../ACCESSIBILITY.md).
+
+## D069 — Share the PR observer through repository standards
+
+**Date:** 20 December 2026. **Authority:** the owner's request to make the
+repository-standards maintenance setup faster to deploy across repositories.
+**Owner:** T20, with the existing central F03 adoption work package.
+
+Move the maintained PR observer and its behavioral tests to the shared producer.
+Keep a generated configuration and thin reusable-workflow caller in PelicanBench.
+The central enrollment binds the repository's numeric identity, default branch,
+native check names, Conductor track, work limits and preservation requirements.
+Bind both observer calls and the conflict caller to the same reviewed immutable
+producer revision. The shared workflow reads consumer configuration as data and
+executes only the pinned producer implementation.
+
+Use the existing central adoption command's `pr-observer` component for planning,
+rendering, drift checks and receiving receipts. Rendering creates a fresh proposal
+directory; it does not overwrite a checkout, change settings or activate a writer.
+Keep the existing Renovate restrictions, native product workflows, merge rules
+and scientific acceptance requirements. An observation receipt establishes only
+the deployed observer's execution; it does not replace native check evidence.
+
+The independent migration review found exact agreement with generated files and
+passed all eight local configuration guards. The central suite retains the
+observer's behavioral contracts, including six real-collector fairness cases.
+Full native harness, final producer identity, protected PR checks and receiving
+execution must be recorded separately before the migration is accepted.
+
+Reserve D068 for the existing native-mutation work in PR #264. This work neither
+receives that proposal nor changes its production or test paths. See the
+[maintenance runbook](repository-maintenance.md) and the
+[central implementation](https://github.com/edithatogo/repository-standards/pull/626).

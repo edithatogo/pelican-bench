@@ -10,32 +10,39 @@ operational maturity or change a benchmark release criterion.
 | Responsibility | Owner and behaviour |
 | --- | --- |
 | Dependency discovery, updates and rebasing | The existing Renovate App, using `github>edithatogo/renovate-config` with the local restrictions below. |
-| Eligible dependency merges | GitHub native PR auto-merge, requested by Renovate and subject to the existing strict required checks. |
-| Current PR assessment | The pinned `repository-standards/scripts/pr_integration_plan.py` policy, called by `scripts/repository_maintenance.py`. |
+| Eligible dependency merges | GitHub native PR auto-merge, requested by Renovate and subject to the existing required checks. |
+| Current PR assessment | The pinned central `scripts/repository_maintenance.py` observer, using the shared `pr_integration_plan.py` policy. |
 | CI failure diagnosis | The pinned `repository-standards/scripts/public_ci_failure_intake.py` collector. It reads metadata without downloading logs or executing PR content. |
 | Conflict preparation | The pinned reusable conflict workflow. It prepares at most two isolated proposals and has read permissions only. |
 | Coding-agent work | A bounded, source-bound work queue and the local `repository-maintenance` skill. An authorized agent performs implementation and an independent agent reviews material changes. |
 
 The source lock is [`.github/repository-maintenance.json`](../.github/repository-maintenance.json).
-The current reviewed maintenance source is
-[`9459504b611beb7d1b6f35a0e36955ec6bf13131`](https://github.com/edithatogo/repository-standards/tree/9459504b611beb7d1b6f35a0e36955ec6bf13131).
-The 16 December 2026 refresh selects the first received revision containing
-[the reusable workflow identity guard](https://github.com/edithatogo/repository-standards/pull/496).
-The guard binds `standards_revision` to the executing job's `workflow_sha` and
-checks its workflow repository, path and ref. The consumed planner and intake
-entrypoints retain their reviewed bytes, and the observer retains read-only
-permissions and its existing work limits.
+The lock is the authoritative current source revision. The thin local workflow
+calls `repository-standards/.github/workflows/reusable-repository-maintenance.yml`
+at that same immutable commit. The shared implementation and its behavioral
+tests live centrally; this repository retains its native checks, configuration,
+Renovate policy and agent instructions.
+
+The central `profiles/maintenance-observers.json` entry binds the repository
+name, numeric ID, default branch, owning track, work limits and preservation
+instructions. The shared workflow verifies its own immutable identity and the
+native caller before reading consumer configuration as data. The configuration
+must match the reviewed enrollment. Proposed consumer scripts are never imported
+or executed by the shared observer.
 
 The initial integration used
 [`6b9674be130517fcad26ee6225bb2f9c1c6fe5af`](https://github.com/edithatogo/repository-standards/tree/6b9674be130517fcad26ee6225bb2f9c1c6fe5af).
-Its dated receipts retain that historical source and scope. This refresh requires
-its own exact-source qualification and receiving observations.
+The 16 December 2026 refresh used
+[`9459504b611beb7d1b6f35a0e36955ec6bf13131`](https://github.com/edithatogo/repository-standards/tree/9459504b611beb7d1b6f35a0e36955ec6bf13131)
+to receive [the conflict workflow identity guard](https://github.com/edithatogo/repository-standards/pull/496).
+Dated receipts retain those historical sources and scopes. The shared-observer
+migration requires its own source qualification and receiving observations.
 
-The central [agentic development contract](https://github.com/edithatogo/repository-standards/blob/9459504b611beb7d1b6f35a0e36955ec6bf13131/docs/agentic-development.md)
-and [solo-maintainer profile](https://github.com/edithatogo/repository-standards/blob/9459504b611beb7d1b6f35a0e36955ec6bf13131/profiles/agentic-solo.json)
-define one writer per overlapping path, independent agent review, bounded repair,
-verification of the reviewed commit and receiving-main verification. They require
-zero additional human approving reviews for ordinary engineering work.
+The central `docs/agentic-development.md` contract and
+`profiles/agentic-solo.json` at the locked revision define one writer per
+overlapping path, independent agent review, bounded repair, verification of the
+reviewed commit and receiving-main verification. They require zero additional
+human approving reviews for ordinary engineering work.
 
 ## Automatic operation
 
@@ -68,8 +75,9 @@ rotation and is recorded explicitly.
 The conflict observer runs daily at 03:23 UTC and after the same named CI
 workflows and main pushes. Both observers exclude each other from their event
 lists, preventing a workflow-completion loop. They have no inherited secrets,
-write token or model endpoint. They execute the reviewed central tooling and
-default-branch adapter, not files from a PR head.
+write token or model endpoint. They execute the reviewed central tooling. The
+observer reads only the default-branch configuration and live metadata; PR events validate the proposed
+configuration without collecting observations or running consumer code.
 
 The previous `pull_request_target` trigger failed before starting a job because
 of GitHub's public-repository event policy. The
@@ -105,12 +113,15 @@ increment is small.
 
 GitHub ruleset
 [`29489015`](https://github.com/edithatogo/pelican-bench/rules/29489015)
-requires an up-to-date PR and these GitHub Actions checks: `python (3.14)`,
+requires these GitHub Actions checks: `python (3.14)`,
 `python-quality`, `installed-wheel`, `privacy-and-secrets`, `renderer-bridge`,
 `rust`, `audit` and `ontology-shacl`. It has zero required approving reviews,
-requires conversation resolution, has no bypass actors, and blocks deletion and force pushes. It remains the merge
-authority. A maintenance artifact or model recommendation is not a substitute
-for these checks.
+requires conversation resolution, has no bypass actors, and blocks deletion and
+force pushes. It remains the merge authority. The 20 December 2026 readback showed GitHub's strict up-to-date
+setting disabled; this migration does not change repository settings. The
+integrator must independently refresh the current base and verify the final
+reviewed candidate before merging. A maintenance artifact or model recommendation
+is not a substitute for these checks.
 
 Hold labels govern the observer and agent queue. They are not GitHub native
 merge blockers. To hold an eligible dependency PR, first disable its native
@@ -142,10 +153,9 @@ promotion decisions, normative tasks, rubrics, scorers and frozen protocols.
 They may prepare a separately reviewed proposal where needed; a maintenance
 classification cannot promote that proposal or weaken a failed test.
 
-The current shared
-[local AI review lane](https://github.com/edithatogo/repository-standards/blob/9459504b611beb7d1b6f35a0e36955ec6bf13131/docs/local-ai-pr-review-standard.md)
-is shadow-only and has no admitted background worker. The installed queue marks
-agent execution as `not_executed`. It does not start inference, create an API
+The shared local AI review lane, described in central
+`docs/local-ai-pr-review-standard.md` at the locked revision, is shadow-only and
+has no admitted background worker. The installed queue marks agent execution as `not_executed`. It does not start inference, create an API
 subscription, repair arbitrary PRs or grant a model merge authority. Its review
 and remediation protocol is usable by an authorized interactive coding agent.
 Unattended inference needs a separately implemented and qualified worker.
@@ -195,23 +205,56 @@ dependency-writer commissioning remain separate requirements.
 
 ### Shared maintenance source
 
-Update the standards commit in the lock, the conflict workflow's `uses` and
-`standards_revision`, both central checkouts in the maintenance workflow, and
-the pinned central-source test fixture as one reviewed change. Contract tests
-reject a mismatched source. Renovate is
-disabled only for the coupled standards reference in these two workflow files,
-so it cannot update one half of that binding. Other dependency discovery remains
-enabled.
+Generate the configuration and thin observer caller from a clean checkout of the
+received `repository-standards` revision. The existing adoption CLI provides the
+PR observation component. From that central checkout, with its documented development
+environment and a read-only GitHub credential in `GH_TOKEN`, run:
 
-Run the focused maintenance contract tests, the pinned central planner/intake
-and conflict contracts, the reusable workflow identity-guard tests, and the
-complete `bash scripts/harness.sh`. The maintenance PR-validation
-job exercises the central source alongside the consumer adapter. Check hosted
-results and the receiving observer artifact before describing the scheduled
-installation as observed. Verify the actual consumer conflict run's source guard
-against the pinned workflow SHA and identity, and the maintenance receipt's
-current source and standards revisions. Operational history and an actual eligible future
-Renovate merge require their own evidence.
+```sh
+python scripts/maintenance_adoption.py plan \
+  --component pr-observer --target edithatogo/pelican-bench
+python scripts/maintenance_adoption.py render \
+  --component pr-observer --target edithatogo/pelican-bench \
+  --output ../pelican-maintenance-candidate
+python scripts/maintenance_adoption.py check \
+  --component pr-observer --target edithatogo/pelican-bench
+```
+
+`render` requires a new output directory. It creates a proposal without changing
+the consumer, settings or an existing PR. Review its file identities and diff,
+then integrate the generated configuration and observer caller with the conflict
+caller's `uses` and `standards_revision` in one ordinary protected PR. Repeating
+`check` on the received files reports no drift. The deployment does not replace
+local CI, change required check names or enroll an unattended writer.
+
+Local contract tests bind both observer references to the lock, reject local
+executable steps, and preserve the native checks and Renovate scope. The central
+suite qualifies the implementation, consumer isolation, artifact validation and
+fair PR scheduling against the actual central collector. Its fairness controls
+run centrally on every qualification; they are no longer copied or skipped here.
+Run the focused local configuration tests and the complete unchanged
+`bash scripts/harness.sh` before integration. Hosted checks must pass on the final
+reviewed commit.
+
+After a successful observer run on the received default branch, verify the
+current deployment from the same central checkout, substituting the actual run ID:
+
+```sh
+python scripts/maintenance_adoption.py receipt \
+  --component pr-observer --target edithatogo/pelican-bench --run-id RUN_ID
+```
+
+The receipt verifies the deployed caller, selected source, current target and
+successful observer job. Read the retained `maintenance-receipt.json` and
+`agent-work-queue.json` too: a completed run can retain explicit observation holds.
+The observer receipt does not substitute for native product checks, sustained
+operational history or an actual eligible future Renovate merge. Verify those
+separately, along with the conflict workflow's source identity guard.
+
+Renovate remains disabled for the coupled standards references in the observer
+and conflict workflow files, preventing a partial source update. The privacy
+provider has its separate source and archive-scan qualification. Other dependency
+discovery remains enabled.
 
 To stop observations, disable the two observer workflows in GitHub Actions.
 To stop eligible dependency auto-merges, set the final quality-tool allowlist's
