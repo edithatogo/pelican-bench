@@ -66,8 +66,12 @@ touch different paths. The shared T20 maintenance work is not part of this slice
   review reran the new test successfully. The standalone operations exercise
   passed with 22 synthetic rows, two managed copies erased and 11 rows retained.
   The local full harness was killed during pytest (exit 137), so its gate is
-  incomplete; the optional loopback retry has no retained success receipt.
-  Existing required hosted checks remain pending. Evidence:
+  incomplete. A later copied runtime passed the actual loopback replay with
+  18 synthetic responses, four owned PNG reads and nine other-owner rows retained.
+  The clean committed OpenEnv export contains 28 files with all payload hashes
+  and lengths verified. The issue manifest and Conductor views are current.
+  A bounded full-harness retry was interrupted by executor disconnection; no
+  complete result is claimed. Existing required hosted checks remain pending. Evidence:
   [qualification](evidence/2026-12-20-qualification.json). The core, UI, scoring, study contracts and dependency locks are
   unchanged.
 - [x] Prepare the [operational acceptance packet](operational-acceptance.md),
@@ -82,3 +86,8 @@ touch different paths. The shared T20 maintenance work is not part of this slice
 
 P2 remains partial, P3 planned, E2; T26-P3-W01 remains blocked at E0.
 No shared generated registry or other track record is changed by this slice.
+
+Current focused PR: [#281](https://github.com/edithatogo/pelican-bench/pull/281).
+Implementation commit: `79d84d6c4a418b4c8a18313949f827b02c86b8e1`.
+The PR remains a draft until its full required execution gates are verified.
+Merge, branch pruning and archival remain with the designated integrator.
