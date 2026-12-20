@@ -1,5 +1,15 @@
 # Implementation plan
 
+## Admitted-fixture qualification, 2026-12-20
+
+- [~] Reject malformed paired inputs through the existing SVG validation boundary;
+  verify repair attribution, preservation, introduced changes and failure propagation
+  on public or synthetic fixtures. Preserve valid score outputs and D044 bytes.
+- [~] Reconcile the existing rating, calibration, external scorer-review and recovery
+  packages into a current track-local handoff, with the owner as decision-maker rather
+  than a required rater. Record actual local checks and independent agent code review;
+  keep P2/P3 partial, E2 and all scientific authority gates unchanged.
+
 ## Code-only engineering delivery, 2026-08-31
 
 - [x] Validate reusable canvas, longitudinal, explorer and ontology checks plus the
