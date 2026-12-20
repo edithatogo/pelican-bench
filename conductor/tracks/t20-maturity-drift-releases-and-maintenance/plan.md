@@ -429,3 +429,24 @@ The [maintenance runbook](../../../docs/repository-maintenance.md) describes the
 repeatable deployment commands and their limits. Native checks remain merge
 authority. This migration does not commission an unattended agent or F03 writer,
 change repository settings, resolve held research evidence or advance T20 P2/P3.
+
+## Bounded acceptance follow-up — 20 December 2026
+
+The [source-bound follow-up record](acceptance-2026-12-20.md) reconciles current
+main, actual receiving runs, remaining owners and acceptance limits. The existing
+#266/#626/#638 integrator retains the adopter and producer receiving work.
+
+- [x] Refresh current main, track issues, receiving PRs, native runs and release
+  inventory before selecting work; preserve all prior outcomes and phase states.
+- [~] Validate the existing drift API's bin and threshold policy without changing
+  valid-input arithmetic or frozen study inputs. Baseline: 15 failing new cases;
+  corrected focused selection: 28 passes. Complete candidate acceptance follows
+  the unchanged harness and independent review.
+- [~] Qualify partial local-retention failure and original-policy recovery through
+  the existing public function. The full logging module passed 72 tests; complete
+  candidate acceptance remains separate.
+- [ ] Receive the final candidate's native checks and independent integration.
+
+The follow-up records exact remaining release, performance, retention and
+reproduction gates and reuses their existing tools. It does not promote P2/P3 or
+substitute development fixtures for published, scientific or sustained evidence.
