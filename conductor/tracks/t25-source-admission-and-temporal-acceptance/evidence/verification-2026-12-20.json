@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "track_id": "T25",
-  "recorded_at": "2026-12-20T11:42:47Z",
+  "recorded_at": "2026-12-20T11:45:24Z",
   "time_basis": "UTC tool observation after focused local validation; not a generation timestamp",
   "source": {
     "repository": "edithatogo/pelican-bench",
@@ -12,7 +12,8 @@
     "track_issues": [
       231,
       230
-    ]
+    ],
+    "implementation_commit": "2fec5d7f6cd50494406a3776a8c697edac4cf5cd"
   },
   "status": "passed-focused-engineering-checks-full-gates-pending",
   "evidence_level": "E2",
@@ -72,11 +73,18 @@
     "basis": "Passing actual-inventory regression test; no new retained standalone replay claimed here."
   },
   "independent_engineering_review": {
-    "status": "pending"
+    "status": "no-actionable-source-findings",
+    "receipt": "conductor/tracks/t25-source-admission-and-temporal-acceptance/evidence/independent-review-2026-12-20.json",
+    "reviewed_commit": "2fec5d7f6cd50494406a3776a8c697edac4cf5cd",
+    "tests_rerun_by_reviewer": false
   },
   "full_harness": {
-    "status": "pending",
-    "command": "bash scripts/harness.sh"
+    "status": "queued-hosted-not-observed",
+    "command": "bash scripts/harness.sh",
+    "local_status": "not-executed-workspace-disconnected",
+    "initial_hosted_run": "https://github.com/edithatogo/pelican-bench/actions/runs/50620740822",
+    "initial_hosted_head": "2fec5d7f6cd50494406a3776a8c697edac4cf5cd",
+    "latest_head_checks_required": true
   },
   "protected_receiving_checks": {
     "status": "pending"
