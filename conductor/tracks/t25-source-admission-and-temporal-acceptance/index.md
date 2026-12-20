@@ -9,3 +9,6 @@ Complete artifact-specific provenance, calibrated semantic and temporal analysis
 - [Exact original specification](inherited-spec.md)
 - [Exact original plan](inherited-plan.md)
 - [Exact original metadata](inherited-metadata.json)
+
+- [Empirical and operations acceptance package](acceptance-package.md)
+- [20 December engineering verification](evidence/verification-2026-12-20.json)

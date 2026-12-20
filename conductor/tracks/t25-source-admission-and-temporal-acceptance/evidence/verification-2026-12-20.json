@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "track_id": "T25",
+  "recorded_at": "2026-12-20T11:42:47Z",
+  "time_basis": "UTC tool observation after focused local validation; not a generation timestamp",
+  "source": {
+    "repository": "edithatogo/pelican-bench",
+    "base_commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+    "branch": "fix/t25-source-temporal-acceptance-20261220",
+    "admission_pr": 245,
+    "admission_merge": "79e258124f34c3d98b6677dc2c9a9f736e2e3d80",
+    "track_issues": [
+      231,
+      230
+    ]
+  },
+  "status": "passed-focused-engineering-checks-full-gates-pending",
+  "evidence_level": "E2",
+  "phase_status": {
+    "P0": "complete",
+    "P1": "complete",
+    "P2": "complete",
+    "P3": "partial"
+  },
+  "approved_inventory": {
+    "path": "data/candidates/licensed-history/manifest.json",
+    "sha256": "sha256:eb3d19c127387f2b022d94d58d5e8174f766e72b68437e649b7c21c4053790f9",
+    "unchanged": true
+  },
+  "environment": {
+    "python": "3.14.11",
+    "setup_command": "uv sync --locked --offline --python 3.14 --extra dev",
+    "setup_exit_code": 0,
+    "conductor_commit": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+    "entire_available": false
+  },
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q tests/integration/test_licensed_history.py -k 'acceptance_preserves or inspection_acceptance or estimates_unidentified' --tb=short",
+      "exit_code": 1,
+      "failed": 4,
+      "deselected": 14,
+      "seconds": 2.31,
+      "phase": "before implementation; expected missing acceptance field"
+    },
+    {
+      "command": ".venv/bin/ruff format scripts/analyse_licensed_history.py tests/integration/test_licensed_history.py",
+      "exit_code": 0,
+      "reformatted_files": 1,
+      "unchanged_files": 1
+    },
+    {
+      "command": ".venv/bin/ruff check scripts/analyse_licensed_history.py tests/integration/test_licensed_history.py",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/integration/test_licensed_history.py tests/edge/test_longitudinal_integrity.py tests/contract/test_longitudinal_scaling.py tests/contract/test_candidate_permission_scope.py --tb=short",
+      "exit_code": 0,
+      "passed": 66,
+      "seconds": 4.13
+    }
+  ],
+  "observed_focused_replay": {
+    "artifact_count": 6,
+    "static_profile_accepted": 5,
+    "animated_rejection": "Qwen3.8-27B-UD-Q4_K_XL.svg",
+    "observations_equal_prior": true,
+    "timeline_equal_prior": true,
+    "eligible_temporal_observations": 0,
+    "temporal_estimate": null,
+    "temporal_interval": null,
+    "basis": "Passing actual-inventory regression test; no new retained standalone replay claimed here."
+  },
+  "independent_engineering_review": {
+    "status": "pending"
+  },
+  "full_harness": {
+    "status": "pending",
+    "command": "bash scripts/harness.sh"
+  },
+  "protected_receiving_checks": {
+    "status": "pending"
+  },
+  "limitations": [
+    "Four new regression cases failed with KeyError: acceptance before implementation; 66 focused cases passed afterward.",
+    "Workspace transport disconnected after the focused suite; no full harness pass is asserted.",
+    "New semantic fields and original execution/generation fields are explicitly unmeasured or unprovided, not inferred from source metadata.",
+    "Source permission does not establish model provenance, semantic calibration, temporal validity or independent empirical operations.",
+    "No human review, independent empirical replay, production acceptance, normative promotion or publication is claimed.",
+    "Shared metadata/registries and all frozen evidence remain unchanged."
+  ]
+}
