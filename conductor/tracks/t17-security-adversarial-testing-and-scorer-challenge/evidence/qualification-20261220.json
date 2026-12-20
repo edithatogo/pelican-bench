@@ -8,7 +8,7 @@
     "P3": "planned"
   },
   "evidence_level": "E2",
-  "status": "candidate-awaiting-full-qualification",
+  "status": "blocked-on-complete-native-and-hosted-qualification",
   "candidate_code_blobs": [
     {
       "path": "scripts/run_mutation_campaign.py",
@@ -60,6 +60,23 @@
     {
       "command": "ruff check / ruff format --check / git diff --check",
       "result": "Repair source and workspace tests passed after formatting; no full-harness result is claimed."
+    },
+    {
+      "command": "python -m pytest -q tests/unit/test_mutation_workspace.py tests/unit/test_native_mutation_replay.py tests/unit/test_adapter_mocking.py tests/unit/test_contract_receipt_boundaries.py",
+      "result": "32 passed in 51.27 seconds",
+      "source": "git-sha1:fdaaa5e43d62399b92029fccadef64dd5d6f4421",
+      "scope": "Fresh clean checkout of the committed, formatted PR candidate; workspace, genuine native witness, adapter and three contract controls."
+    },
+    {
+      "check": "Stage the complete committed candidate, then compare the actual fixture profiler's source snapshots",
+      "source_commit": "fdaaa5e43d62399b92029fccadef64dd5d6f4421",
+      "tracked_file_count": 1978,
+      "profile_source_snapshot_equal": true,
+      "source_unchanged": true,
+      "workload_file_count": 103,
+      "destination_has_independent_git_directory": true,
+      "source_git_status": "",
+      "result": "passed"
     }
   ],
   "historical_contract_survivors": {
@@ -104,9 +121,10 @@
     "scope": "Static review of original scorer flow, exact shared workspace repair and benign contract test.",
     "findings": "No blocking finding within the inspected scope.",
     "dynamic_execution": false,
-    "code_identity": "Uploaded repair blobs match the author-observed formatted Git blob prefixes; complete candidate readback remains required.",
+    "code_identity": "Separate reviewer fetched all five files at fdaaa5e. The complete script and workspace-test contents equal the independently fetched immutable base plus the reviewed patch; all three code blob identities match this record. Track plan preserved the original as a byte-identical prefix.",
     "scientific_limit": "This is not a human challenge, empirical calibration, sustained qualification, or E3/E4 independent study reproduction.",
-    "scorer_conclusion": "Rerun the existing five-control metamorphic suite and synthetic corpus unchanged. No production scorer or new adversarial input change is recommended."
+    "scorer_conclusion": "Rerun the existing five-control metamorphic suite and synthetic corpus unchanged. No production scorer or new adversarial input change is recommended.",
+    "receipt_review": "All five candidate files and qualification JSON reviewed; no unsupported phase/execution claim or blocking finding identified."
   },
   "interrupted_execution": {
     "events": [
@@ -118,7 +136,21 @@
       "Actual-source staging/profile probe interrupted.",
       "Corpus attempt and uncached lint attempt did not yield a retained completed qualification result."
     ],
-    "entire": "CLI unavailable in this local environment."
+    "entire": "CLI unavailable in this local environment.",
+    "final_candidate_attempts": {
+      "harness": {
+        "command": "bash scripts/harness.sh",
+        "source": "git-sha1:fdaaa5e43d62399b92029fccadef64dd5d6f4421",
+        "result": "interrupted-without-completion",
+        "retained_log": "Only syntax and unit/integration/contract stage headings were retained; no test summary, coverage or HARNESS_OK."
+      },
+      "selected_contract_replay": {
+        "command": "python scripts/replay_native_mutants.py --root . --repetitions 3 --budget-seconds 900 --mutant <each of the six inspected keys> --output <fresh evidence directory> --workspace-parent <approved temporary directory>",
+        "result": "attempted-without-retained-receipt",
+        "scope": "Executor recovery changed its execution key. No selected native exit, kill, survivor or repeatability result is claimed."
+      },
+      "recovery": "The executor reported transport disconnected and executor key changed during session recovery. Its temporary candidate/environment disappeared; the original isolated worktree and completed evidence remain in task storage."
+    }
   },
   "remaining_gates": [
     {
@@ -163,5 +195,73 @@
     "No hidden or sealed data, real credentials, external targets, paid execution or new attack payloads are used.",
     "Fuzz elapsed-time budgets are observed after calls return; the existing external whole-process deadline must be retained.",
     "Historical native denominators and failed attempts remain unchanged."
-  ]
+  ],
+  "qualified_candidate_source": "git-sha1:fdaaa5e43d62399b92029fccadef64dd5d6f4421",
+  "hosted_observation": {
+    "source": "git-sha1:fdaaa5e43d62399b92029fccadef64dd5d6f4421",
+    "observed_at": "2026-12-20T11:50:18+00:00",
+    "results": "Nine workflows queued, all with null conclusions; no pass or failure inferred.",
+    "runs": [
+      {
+        "name": "Native mutation replay",
+        "id": 50620905739,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Privacy and secrets",
+        "id": 50620905806,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Dependency review",
+        "id": 50620905734,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Clean-clone reproduction",
+        "id": 50620905727,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "CI",
+        "id": 50620905817,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Mutation testing",
+        "id": 50620905757,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Static quality and prose",
+        "id": 50620905717,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Security",
+        "id": 50620905775,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Repository health",
+        "id": 50620905750,
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "scope": "This is an observed queue state at the recorded checkpoint. Follow PR #277 for later current-head results; record-only successors require their own checks."
+  },
+  "current_handoff": {
+    "pull_request": "https://github.com/edithatogo/pelican-bench/pull/277",
+    "ready_for_independent_integration": false,
+    "next_action": "Run the existing unchanged complete gates in a stable approved environment or let the existing free-public CI finish. Retain bounded contract-key witnesses, final native inventory and actual receiving-main evidence. Integration, pruning and archival remain with the designated integrator."
+  }
 }

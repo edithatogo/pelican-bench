@@ -232,8 +232,10 @@ E2, P2 partial and P3 planned.
 - [~] Repair shared workspace staging using an independent local Git clone and
   source index, preserving the actual HEAD and current tracked bytes. Two new
   ordinary/linked-worktree regressions fail before the fix. The repaired
-  workspace/replay/adapter selection passes 29 tests; final-source qualification
-  remains required.
+  workspace/replay/adapter selection passes 29 tests. A fresh checkout of the
+  formatted committed candidate passes 32 focused tests. Actual fixture-profile
+  snapshots match all 103 workload files after staging 1,978 tracked inputs;
+  the source HEAD and bytes remain unchanged. The full harness remains required.
 - [~] Add three benign contract-receipt controls covering identity/payload binding,
   ordered nested diagnostics and root errors. The focused selection passes
   13 tests. Exact inspection identifies five consequential historical
@@ -241,10 +243,15 @@ E2, P2 partial and P3 planned.
   no survivor is reclassified from unmutated test results.
 - [~] Obtain independent AI static defensive review of the existing scorer flow
   and candidate repair. No blocking finding was identified in this bounded
-  scope. This does not satisfy the independent human/external challenge gate.
+  scope. Independent readback verifies all five uploaded candidate files and
+  exact repair/test blobs. This does not satisfy the independent human/external
+  challenge gate.
 - [ ] Run the unchanged complete harness, final-source repeated replay, selected
   contract-survivor replay and the full native campaign. Interrupted local
-  attempts remain separate from completed evidence.
+  attempts remain separate from completed evidence. The final candidate harness
+  was interrupted before a test summary; the six-key replay produced no retained
+  receipt when the executor disconnected again. Nine hosted workflows were queued
+  at the recorded checkpoint; no hosted result is inferred.
 - [ ] Leave actual receiving-main qualification and integration to the designated
   integrator; retain OCR specificity, human adjudication, sustained independent
   fuzzing, isolated scanner qualification and P3 operational gates.
