@@ -1,5 +1,33 @@
 # Implementation plan
 
+## Native capability continuation — 20 December 2026
+
+Starting source: `06713ef8a630492d5d27075365a7b7fec863acd3`, isolated worktree
+`track/t15-native-qualification-20261220`. Current registry and issues #102–#104
+retain P2 partial, P3 planned and E2. No open T15-owned PR was found at intake.
+
+- [~] Reconcile the four static contexts and bounded supplementary SVG evidence
+  against retained artifacts and current source bindings.
+- [~] Extend the existing trusted native replay with a separate two-board
+  `after-delay` prototype interaction, using the pinned public Plugin API and
+  existing permissions. Check API persistence and editable native export separately
+  from playback, independent application reproduction and empirical calibration.
+- [ ] Complete focused checks, independent review, the unchanged full harness and
+  actual free-runner native receiving before claiming the new probe is qualified.
+- [!] Plugin `File.export` remains defective at upstream commit
+  `4651a5962ffe83925d775d1b80af4e702e9fab81`; keep the qualified visible UI download
+  contract and failed run `49532940765`. Requalification requires an upstream fix
+  and a fresh pinned application replay. No replacement export shim is proposed.
+
+T21 owns temporal questions, calibrated motion/video comparisons and independent
+scene reproduction. This T15 continuation owns only native prototype interaction
+creation, save/reload and archive correspondence. A retained interaction is not
+observed playback. T21's older blanket statement that live Penpot is unqualified
+needs its owner's reconciliation with the received static slice; this continuation
+does not edit T21 or shared registry files. P2/P3 and all scientific gates remain
+unchanged. The four static scenes, runtime pins, permissions and original receipts
+are preserved.
+
 ## Current native receiving evidence — 15 December 2026
 
 The dated preparation statement below is superseded for the static native slice
