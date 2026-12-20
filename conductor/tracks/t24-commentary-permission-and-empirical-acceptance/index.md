@@ -11,3 +11,4 @@ Complete permitted full-commentary acquisition, independent custody and the unch
 - [Exact original metadata](inherited-metadata.json)
 - [Acceptance preparation and owner handoffs](acceptance-preparation.md)
 - [Reproducible metadata-only preparation receipt](acceptance-preparation.json)
+- [Implementation verification and remaining gates](implementation-verification-2026-12-20.json)

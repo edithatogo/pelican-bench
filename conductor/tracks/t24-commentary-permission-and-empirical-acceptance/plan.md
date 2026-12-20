@@ -98,14 +98,31 @@ Reconciled remote main `06713ef8a630492d5d27075365a7b7fec863acd3`, received
 T24 pull request was open at the initial reconciliation. P0–P2 remain inherited
 engineering completion; P3 remains partial and evidence remains E2.
 
-- [~] Prepare an offline, metadata-only acceptance packet from the existing source,
+- [x] Prepare an offline, metadata-only acceptance packet from the existing source,
   rights, custody and dated inventory records. Preserve both archive/feed record
-  identities, source holds and the unchanged 100-document protocol.
-- [ ] Verify the packet, replay existing permitted fixtures, run the unchanged
-  full harness and complete an independent implementation review with bounded fixes.
+  identities, source holds and the unchanged 100-document protocol. Evidence:
+  [preparation packet](acceptance-preparation.md) and its
+  [19-input receipt](acceptance-preparation.json).
+- [x] Verify the packet and existing permitted fixture/identity/import/archive
+  behavior: 61 focused tests passed under Python 3.14.11. Independent review
+  verified all 19 input bindings and all six implementation-candidate file blobs;
+  two targeted reviewer checks passed after the bounded wording and stale-check
+  fixes. Evidence: [implementation verification](implementation-verification-2026-12-20.json).
+- [!] Complete the unchanged full harness and protected candidate checks. The local
+  harness attempt was interrupted by an executor restart before a test result or
+  exit code was retained. Its log reaches the syntax and test-stage headings only;
+  this is not a pass. Hosted checks on [PR #280](https://github.com/edithatogo/pelican-bench/pull/280)
+  were queued at handoff. The PR remains draft pending actual final-head results.
 - [!] Independent commentary rights review, an authorized backup corpus custodian,
   permitted full documents, human double annotation, held-out analysis and human
   normative mapping review remain unavailable. Preparation supplies none of them.
 
 Shared maintenance receiving work remains with its designated integrator. This
 track does not edit the shared ledger, producer pins or other track records.
+
+The reviewed implementation is `e22cfdb72cf41598a8e59fd6fe06372337272a60`, tree
+`5584e4fe61546312598dcb795f3691a727b14a7d`. Subsequent changes in this PR only
+record the observed verification and update these T24 handoff links. Current
+source, rights, custody, inherited requirements, phase statuses and evidence level
+remain unchanged. The integrator must verify the final PR head and receiving-main
+checks; this preparation is not a T24 completion or archival recommendation.
