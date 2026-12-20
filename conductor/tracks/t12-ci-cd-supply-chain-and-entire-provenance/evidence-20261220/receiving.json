@@ -89,7 +89,8 @@
         "path": "uv.lock",
         "git_blob": "529fe9802fa7f4a7bff9ccc8fa08782e21f658e6"
       }
-    ]
+    ],
+    "captured_before_candidate_pr_creation": true
   },
   "current_main_runs": {
     "url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs?head_sha=06713ef8a630492d5d27075365a7b7fec863acd3&per_page=100",
@@ -441,11 +442,11 @@
         "The first reconnection retained the partial log and confirmed the acceptance receipt was absent. The later worktree harness is a separate attempt."
       ],
       "retained_log": {
-        "local_filename": "t12-clean-clone-06713ef.json.log",
+        "path": "evidence-20261220/clean-clone-interrupted.log",
         "bytes": 1706,
         "sha256": "sha256:0fecf5e706a50ae5451809ed48dab96fe68fddcf2e789a8dd49b6ed789d440ae",
         "last_line": "== Syntax ==",
-        "storage": "Retained in the task workspace after the first reconnection; raw bytes were not transferred into this PR before the second outage."
+        "storage": "Raw bytes recovered after executor reconnection and retained with this observation."
       },
       "publication_or_reproduction_claim": false
     },
@@ -488,7 +489,13 @@
         "The executor disconnected during execution; the process later returned exit 137.",
         "No test count, coverage result or successful full-harness result is inferred.",
         "The last observed partial log does not establish which test was active when the process terminated."
-      ]
+      ],
+      "retained_log": {
+        "path": "evidence-20261220/worktree-harness-interrupted.log",
+        "bytes": 1659,
+        "sha256": "sha256:c2702659ebf8fc944fdf837a906bc42a8cfa3bf56b277a94ba86926ab9509770",
+        "storage": "Raw bytes recovered after executor reconnection; pytest was killed before a full result."
+      }
     },
     "record_checks": [
       {
@@ -509,7 +516,19 @@
         "scope": "tracked T12 plan diff before final evidence wording"
       }
     ],
-    "final_candidate_native_checks": "required_on_PR; local final rerun unavailable during executor outage"
+    "final_candidate_native_checks": "required_on_PR; local final rerun unavailable during executor outage",
+    "final_record_recheck": {
+      "commands": [
+        ".venv/bin/python scripts/generate_issue_manifest.py --check",
+        ".venv/bin/python scripts/generate_conductor_docs.py --check",
+        ".venv/bin/python scripts/validate_repo.py",
+        "git diff --check",
+        "read-only JSON/source/log consistency assertions"
+      ],
+      "state": "executor_disconnected_before_results_collected",
+      "successful_completion_claimed": false,
+      "limitation": "Earlier native record checks passed on the draft. These subsequent final-record commands have no observed completion result and do not replace candidate hosted checks."
+    }
   },
   "release_observation": {
     "url": "https://api.github.com/repos/edithatogo/pelican-bench/releases?per_page=100",
@@ -614,5 +633,28 @@
     "dependencies_added": false,
     "normative_score_impact": "none",
     "prior_failure_evidence_rewritten": false
+  },
+  "independent_review": {
+    "kind": "independent-agent Conductor review",
+    "reviewed_commit": "7f3135a296a132f69e87544f07e09e6b26ca7392",
+    "reviewed_tree": "f21041696b01171219305390c12e79252aacf4c0",
+    "compared_base": "06713ef8a630492d5d27075365a7b7fec863acd3",
+    "material_findings": [],
+    "verified": [
+      "historical plan prefix",
+      "15 source blobs and two frozen-workflow blobs",
+      "16 current-source run identities and conclusions",
+      "hosted CI and quality log excerpts",
+      "eight required contexts and no bypass actors",
+      "four artifact metadata records without downloaded-byte claims",
+      "empty release inventory",
+      "F05 contract identity and claim boundaries",
+      "track and ownership boundaries"
+    ],
+    "limitations": [
+      "Independent agent review is not human acceptance or independent empirical reproduction.",
+      "Local capability and process observations belong to the implementation session and were not independently rerun by the reviewer.",
+      "This review precedes the subsequent byte-retention and review-record delta, which is checked separately in the PR."
+    ]
   }
 }

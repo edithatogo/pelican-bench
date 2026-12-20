@@ -254,18 +254,24 @@ maintenance file or acceptance state.
   --python 3.14`. The environment used Python 3.14.11 and uv 0.13.15.
 - [!] The existing `scripts/verify_clean_clone.sh` attempt was interrupted when
   the executor disconnected. The
-  partial log ends at the syntax stage; its byte count, digest and retention
-  limitation are recorded in the observation. No completion marker or clean-clone
-  receipt exists. This attempt supplies no passing reproduction evidence.
+  [retained partial log](evidence-20261220/clean-clone-interrupted.log) ends at
+  the syntax stage. No completion marker or clean-clone receipt exists. This
+  attempt supplies no passing reproduction evidence.
 - [!] The second attempt ran the existing worktree harness and returned exit 137
-  after the executor disconnected. No completion marker or full-suite result was
-  observed. Its cause is not established; it supplies no successful harness evidence.
+  after the executor disconnected. The
+  [retained worktree log](evidence-20261220/worktree-harness-interrupted.log)
+  records the killed pytest process. No completion marker or full-suite result
+  was observed. Its cause is not established; it supplies no successful harness evidence.
 - [x] Before the second disconnect, the native issue-manifest check verified
   28 tracks, 112 phases and five release blockers; the Conductor registry/status
   check and tracked-diff whitespace check also passed. Final evidence wording
   still requires the candidate PR's unchanged native checks.
-- [~] Complete independent Conductor review, correct supported findings and
-  recheck the resulting records. Candidate PR checks remain required.
+- [x] Independent Conductor review of candidate
+  `7f3135a296a132f69e87544f07e09e6b26ca7392` found no material issue. It verified
+  the unchanged historical plan prefix, all recorded source identities, hosted
+  observations and acceptance boundaries. The review is agent evidence, not
+  human acceptance or an independent empirical reproduction. The final
+  record/log delta and native checks remain part of this PR's concluding verification.
 
 ### Exact remaining acceptance gates
 
