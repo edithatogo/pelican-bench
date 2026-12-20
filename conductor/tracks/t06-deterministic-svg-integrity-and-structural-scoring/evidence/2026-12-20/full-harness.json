@@ -1,0 +1,16 @@
+{
+  "command": [
+    "uv",
+    "run",
+    "--locked",
+    "--extra",
+    "dev",
+    "bash",
+    "scripts/harness.sh"
+  ],
+  "started_at": "2026-12-20T11:35:46.319960+00:00",
+  "finished_at": "2026-12-20T11:36:39.286440+00:00",
+  "exit_code": 137,
+  "duration_seconds": 52.966,
+  "log": "full-harness.log"
+}
