@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "track_id": "T25",
-  "recorded_at": "2026-12-20T11:58:25Z",
+  "recorded_at": "2026-12-20T12:01:20Z",
   "time_basis": "UTC tool observation after the fresh replay and interrupted complete harness",
   "source": {
     "repository": "edithatogo/pelican-bench",
@@ -34,7 +34,8 @@
     "setup_exit_code": 0,
     "conductor_commit": "6e8f9a860bcdd6a2c423473c12e745200688c633",
     "entire_available": false,
-    "native_cairo": "1.18.4"
+    "native_cairo": "1.18.4",
+    "final_runtime_state": "Virtual environment retained, but its managed Python3.14 executable is absent after reconnection."
   },
   "commands": [
     {
@@ -134,9 +135,32 @@
     "diagnosis": "Both pytest processes were killed before the summary. The second log contains one F marker; no failed node or traceback was emitted. Termination cause and failure identity are not established.",
     "diagnostic_followup": {
       "command": "python -m pytest --collect-only -q --randomly-seed=3165855789",
-      "status": "could-not-start-executor-offline",
+      "status": "blocked-after-reconnection-by-missing-python-runtime",
       "observed_failure_progress_offset_zero_based": 834,
-      "offset_basis": "Count of progress result characters; not a verified failed test identity."
+      "offset_basis": "Count of progress result characters; not a verified failed test identity.",
+      "attempts": [
+        {
+          "command": "python -m pytest --collect-only -q --randomly-seed=3165855789",
+          "result": "Executor transport disconnected before process creation."
+        },
+        {
+          "command": ".venv/bin/python -m pytest --collect-only -q --randomly-seed=3165855789",
+          "exit_code": 127,
+          "result": ".venv/bin/python: No such file or directory"
+        },
+        {
+          "command": "ls -ld .venv .venv/bin .venv/bin/python; readlink .venv/bin/python; uv python list --only-installed",
+          "exit_code": 0,
+          "result": "Virtual environment remains; its symlink targets the absent CPython3.14 managed runtime. Only Python3.12 and3.13 were listed as installed."
+        },
+        {
+          "command": "uv python install --offline 3.14.11",
+          "exit_code": 2,
+          "result": "The requested Python runtime was not found in the cache; offline restoration could not complete."
+        }
+      ],
+      "required_runtime": "CPython3.14.11 in the existing approved environment",
+      "next_action": "Restore the approved locked runtime or await hosted execution, identify the failed test with seed3165855789, and complete the unchanged full harness before integration."
     },
     "hosted_run": "https://github.com/edithatogo/pelican-bench/actions/runs/50620903561",
     "hosted_head": "43c31bbb62aa77e978af1b708ceff68b657af790",
