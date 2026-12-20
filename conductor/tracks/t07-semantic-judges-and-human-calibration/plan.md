@@ -132,9 +132,17 @@ Production hosting and participant acceptance remain with T26/T27 (#236 and #242
 - [x] Run the bounded independent review, fix the reported issues and retest:
   73 focused tests passed locally and 73 passed in the separate agent rerun.
   The independent frozen-protocol verifier checked all 61 files successfully.
-- [~] Complete the unchanged full repository and hosted gates. The local harness
-  was killed with exit 137 during pytest; no full-suite or harness pass is claimed.
-  See the [verification receipt](evidence/verification-20261220.json).
+- [~] Complete the unchanged full repository and hosted gates. The initial local
+  harness was killed with exit 137. The retry passed 2,798 tests and 11 subtests
+  with 92.68% coverage and six explicit skips, then failed one unchanged T15
+  child-process cleanup test in the unit category rerun. Ten of eleven categories
+  passed, including 580 integration tests. No complete harness pass is claimed.
+  See the [verification receipt](evidence/verification-20261220.json), both
+  retained harness logs and [category results](evidence/category-results-20261220.json).
+- [!] T15's SVG/reference-rendering test owner (#104, assigned to edithatogo) and
+  the designated integrator must
+  correct the process-status read/exit race without concealing live children,
+  then complete the unchanged full and exact-head hosted gates.
 - [!] Execute empirical calibration only after the steward admits an existing
   eligible batch with independently retained input/authority bindings. This
   engineering continuation supplies no collection or recruitment approval.
@@ -151,3 +159,7 @@ The frozen protocol, normative score, historical evidence, shared status views
 and other tracks' records remain unchanged. Independent statistical qualification
 belongs to T09 and the steward-appointed statistician. Merge, receiving-main
 verification, branch pruning and archival remain with the designated integrator.
+
+Main later received documentation PR #268 at `6700393b234adc7569ee4e89fbe1d5c6ac94e639`.
+Its 21 index/prompt Markdown changes have no overlap and do not alter this tested
+source or the failing test. Receiving-main verification remains with the integrator.

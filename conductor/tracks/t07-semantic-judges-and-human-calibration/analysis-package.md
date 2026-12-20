@@ -37,9 +37,16 @@ uv run --locked --extra dev bash scripts/harness.sh
 ~~~
 
 The [verification receipt](evidence/verification-20261220.json) records 73 passing
-combined regressions and a separate 73-test agent rerun. The local full harness
-was killed with exit 137 during pytest; the full required gate remains pending.
-Local passes do not establish remote CI or receiving-main acceptance.
+combined regressions and a separate 73-test agent rerun. The initial local harness
+was killed with exit 137. Its retry passed 2,798 tests and 11 subtests with
+92.68% coverage and six explicit optional/live skips, then failed the unit
+category rerun in the unchanged T15 SVG child-process cleanup test. Ten of eleven
+categories passed; the integration category passed all 580 tests. Both full logs
+and the category receipt are retained under evidence/. No HARNESS_OK was emitted.
+The T15 test owner (#104, edithatogo) and designated integrator must resolve that
+shared test race and
+complete the unchanged full and hosted gates. Local passes do not establish
+remote CI or receiving-main acceptance.
 
 Adjacent draft PRs [T09 #282](https://github.com/edithatogo/pelican-bench/pull/282),
 [T26 #281](https://github.com/edithatogo/pelican-bench/pull/281) and

@@ -1,0 +1,545 @@
+== Syntax ==
+== Unit, malicious, integration, and contract tests ==
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [ 10%]
+....................................................s................... [ 12%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+............................................................. [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+......................................s................................. [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+.....................................s.................................. [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+................................................s....s.......s.......... [ 99%]
+.......                                                                  [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.11-final-0 _______________
+
+Name                                                 Stmts   Miss Branch BrPart   Cover   Missing
+-------------------------------------------------------------------------------------------------
+src/pelicanbench/__init__.py                             8      0      2      0 100.00%
+src/pelicanbench/adapters.py                           296     28     90     17  85.23%   222, 224, 226, 231, 252, 259-269, 304->346, 309, 318, 326, 329, 335->340, 342-345, 467, 469, 471, 511
+src/pelicanbench/application.py                         32      0      2      0 100.00%
+src/pelicanbench/assurance.py                           85      0     18      0 100.00%
+src/pelicanbench/autonomous.py                          65      0     14      1  98.73%   14->exit
+src/pelicanbench/blinding.py                           282     32     78     29  82.50%   48, 94, 98, 169, 175, 242, 244, 247, 249, 258-261, 361, 395, 412, 414, 418, 420, 453, 455, 459, 476, 483, 503, 505, 521->525, 523, 527, 536, 538, 554, 605
+src/pelicanbench/calibration.py                        141      2     54      2  97.95%   147, 168
+src/pelicanbench/calibration_analysis.py               189      6     80      7  95.17%   48, 132->130, 177, 239, 249, 296, 301
+src/pelicanbench/calibration_effects.py                 53      0     20      0 100.00%
+src/pelicanbench/calibration_ops.py                     98      9     30      9  85.94%   55, 57, 59, 79->75, 90, 97-103, 104->87, 126->84, 132->84
+src/pelicanbench/campaign.py                           311     39    100     25  82.48%   65, 82, 84, 88, 113, 115, 117, 119, 121, 123, 127-128, 189, 193, 323-325, 328, 342, 351-354, 380, 382-392, 407, 409, 412-415, 516, 617, 639, 641, 643->648, 645
+src/pelicanbench/campaign_store.py                     488     47    138     38  85.78%   48->50, 52, 63, 81, 115, 125, 129, 185, 271, 371->373, 396, 398, 400, 517-520, 574-575, 594, 597, 654->656, 674, 683, 685, 690, 736->738, 759, 761, 769, 771, 806->808, 829, 856-859, 1017, 1019, 1025, 1028, 1031, 1035, 1037, 1051-1052, 1059-1060, 1069-1070, 1072-1073
+src/pelicanbench/campaign_worker.py                    292      1     76      1  99.46%   176
+src/pelicanbench/candidate.py                          135     12     42      9  88.14%   148, 152, 163, 171, 182, 197, 206, 245-247, 251, 264
+src/pelicanbench/canvas.py                             124      6     58      9  91.76%   75, 82, 84->88, 108->116, 110, 172, 176, 181->191, 183
+src/pelicanbench/challenge.py                           29      1      4      1  93.94%   39
+src/pelicanbench/cli.py                                547     40     70     14  91.25%   127, 146-147, 148->150, 211-224, 247->249, 249->251, 344-345, 492, 515, 663-672, 720, 750-751, 791-805, 858-870, 922, 925, 928, 1019->1021, 1091, 1094, 1191->1193, 1240->1242
+src/pelicanbench/coercion.py                            17      2     10      3  81.48%   21, 22->28, 25
+src/pelicanbench/conductor_docs.py                      83      2     20      2  96.12%   24, 41
+src/pelicanbench/contracts.py                           72      0     14      0 100.00%
+src/pelicanbench/corpus.py                              53      0     18      0 100.00%
+src/pelicanbench/corpus_cli.py                          19      0      0      0 100.00%
+src/pelicanbench/crossed_candidate.py                  212      2     66      2  98.56%   189, 253
+src/pelicanbench/crossed_reml.py                       161     10     48     10  90.43%   97, 100, 103, 113, 116, 150, 176, 252, 254, 273
+src/pelicanbench/crossed_scalable.py                   254     12     86     11  93.24%   108, 114, 118, 201-202, 260, 270->274, 280, 285, 296, 303, 308, 368
+src/pelicanbench/cycling.py                            393     12    168     12  95.72%   237, 248, 287, 293, 353, 376, 387, 552, 556, 656, 658, 755
+src/pelicanbench/cycling_cli.py                         28      0      6      0 100.00%
+src/pelicanbench/design_assurance.py                   163     20     52     23  80.00%   71, 77, 79, 97, 99, 105, 119, 121, 123, 132, 134, 144-148, 158, 160, 171->170, 173, 188, 193, 230, 281->286, 297->301, 301->306, 308
+src/pelicanbench/drift.py                               37      1     10      1  95.74%   55
+src/pelicanbench/ecosystem.py                          147      8     40      8  91.44%   91, 93, 95, 117, 119, 263, 297-298, 347->344, 360->359
+src/pelicanbench/empirical_nlp.py                      116      1     14      1  98.46%   178
+src/pelicanbench/environments.py                        35      0      6      5  87.80%   12->13, 12->exit, 13->14, 13->exit, 14->exit
+src/pelicanbench/event_logging.py                      304     13     84      6  95.10%   138, 170-177, 187, 223, 304, 358, 485, 504
+src/pelicanbench/explorer.py                            10      0      2      0 100.00%
+src/pelicanbench/fuzz_corpus.py                        239      4     76      4  97.46%   292, 294, 296, 327
+src/pelicanbench/fuzzing.py                            186     16     40      6  90.27%   77, 166, 224-225, 246, 275, 292-293, 348-349, 356-368, 372
+src/pelicanbench/hub_publication.py                     84      1     34      2  97.46%   64->69, 73
+src/pelicanbench/human_collection_http_v2.py           317     15    136     13  93.82%   120, 125, 133, 222, 225, 231, 261, 338, 341, 343, 396, 406, 417-418, 425
+src/pelicanbench/human_collection_operations_v2.py     393     30    108     22  89.22%   234, 247, 257-258, 270, 272, 277-278, 280, 290, 320, 332, 423, 428->exit, 441-442, 450, 461, 494, 532, 537, 544, 562, 576, 649, 656, 665, 716-720, 724
+src/pelicanbench/human_collection_v2.py                421     25    156     24  91.51%   154, 164, 168, 174, 177, 190, 201, 205, 208, 212, 214, 240, 274, 356, 369-371, 432, 435->437, 448, 478, 522, 556, 705, 743->745, 792, 830
+src/pelicanbench/human_eval.py                         151      6     48      6  93.97%   31, 46, 127, 230, 240, 243
+src/pelicanbench/human_reference.py                     28      0      2      0 100.00%
+src/pelicanbench/human_study.py                        208      2     84      3  98.29%   237, 246, 361->359
+src/pelicanbench/human_study_exchange.py               368     21    182     21  92.36%   62, 76, 85, 88, 94, 121, 148, 176, 182, 185, 188, 194, 218, 224, 251, 260, 470, 491, 493, 500, 589
+src/pelicanbench/image_analysis.py                      25      2      2      0  92.59%   22-23
+src/pelicanbench/interoperability.py                    45      0     12      0 100.00%
+src/pelicanbench/io.py                                  51      1      8      1  96.61%   59
+src/pelicanbench/judge_calibration.py                  228      4     98      4  97.55%   50, 144, 248, 280
+src/pelicanbench/judge_drift.py                         65      0     18      0 100.00%
+src/pelicanbench/judge_firewall.py                      74      5     14      2  92.05%   59, 66, 70, 149-150
+src/pelicanbench/longitudinal.py                        79      1     28      1  98.13%   69
+src/pelicanbench/manifest.py                            23      0      2      1  96.00%   29->31
+src/pelicanbench/media_contracts.py                     27      0      6      0 100.00%
+src/pelicanbench/metamorphic.py                         98      0     14      0 100.00%
+src/pelicanbench/mock_services.py                      171     17     42      6  88.26%   56, 140, 234, 236-237, 244, 251-260, 277-278, 286-287, 291-297, 314->316
+src/pelicanbench/models.py                             199      5     14      5  95.31%   88, 125, 192, 194, 196
+src/pelicanbench/ontology.py                           249      8    128      6  95.76%   99, 147->149, 262-264, 281, 283, 285, 397
+src/pelicanbench/optional_runtime.py                    26      1     10      1  94.44%   43
+src/pelicanbench/pilot.py                               74      1     12      1  97.67%   95
+src/pelicanbench/power_simulation.py                    81      1     30      1  98.20%   67
+src/pelicanbench/prospective.py                        102      0     20      0 100.00%
+src/pelicanbench/protocol.py                            85      9     34      9  84.87%   32, 38, 52, 86, 95, 117, 121, 125, 127
+src/pelicanbench/provenance.py                          24      0     10      0 100.00%
+src/pelicanbench/publication.py                        169      5     50      4  95.89%   139->141, 143, 546, 549-551
+src/pelicanbench/publication_references.py              92      4     38      4  93.85%   48, 50, 56, 91
+src/pelicanbench/qualification.py                      209      1     46      1  99.22%   266
+src/pelicanbench/qualification_readiness.py            354      4    152      5  98.22%   149->154, 319, 532, 559, 575
+src/pelicanbench/qualification_runner.py               210     19     98     18  87.99%   56, 74, 83, 86, 209, 211, 220, 227, 231, 234, 241, 284, 286, 288, 295, 300, 365, 467, 513
+src/pelicanbench/reassessment.py                       119      5     48      5  94.01%   26, 77, 102, 104, 106
+src/pelicanbench/registry.py                            79      3     14      3  93.55%   41, 78, 86
+src/pelicanbench/release_manifest.py                    49      1      8      1  96.49%   48
+src/pelicanbench/release_packaging.py                  307     15    102      7  94.62%   40-47, 185-188, 201-204, 235, 355, 428, 431, 455->457, 496, 528->550
+src/pelicanbench/release_records.py                     32      0      0      0 100.00%
+src/pelicanbench/render.py                              86      2     24      0  98.18%   75-76
+src/pelicanbench/render_bridge.py                       70      1     10      1  97.50%   81
+src/pelicanbench/rendered_text_audit.py                100      6     34      5  91.79%   63, 76, 80, 128-129, 162
+src/pelicanbench/repair.py                             127      4     36      5  94.48%   42, 76->78, 83, 178, 183
+src/pelicanbench/response_retention.py                 107      7     30      5  91.24%   93, 143, 194, 197, 238, 244-245
+src/pelicanbench/runner.py                             143      2     34      1  98.31%   196->198, 207-208
+src/pelicanbench/scene_cli.py                           40      0     12      0 100.00%
+src/pelicanbench/scenes.py                             359      3    188      4  98.72%   282, 356->358, 440, 454
+src/pelicanbench/scoring.py                             96      7     28      2  92.74%   98-99, 112-114, 264-265
+src/pelicanbench/self_learning.py                       52      0      6      0 100.00%
+src/pelicanbench/semantic.py                           224      6     80      8  95.39%   143, 193->exit, 200->exit, 401, 435, 437, 442, 468
+src/pelicanbench/simon_archive.py                       88      2     30      2  96.61%   82, 86
+src/pelicanbench/simon_corpus.py                       162      3     54      5  96.30%   132, 142, 170->169, 188->187, 295
+src/pelicanbench/simulation.py                          69      0     16      0 100.00%
+src/pelicanbench/source_rights.py                      323     13    190     10  95.52%   219, 286-287, 298, 311, 374, 420-421, 442, 446, 462, 509, 560
+src/pelicanbench/statistics.py                         168     14     40      7  88.94%   35-37, 104, 149, 164, 170-171, 180-182, 208, 249, 287
+src/pelicanbench/study_freeze.py                       313     19    114     15  92.04%   178, 214->207, 252, 317, 320, 324, 328-329, 384, 386, 396, 413, 447, 454-456, 506, 508, 512, 523
+src/pelicanbench/svg.py                                283     11    106      9  94.86%   76, 79-80, 116, 125-126, 132, 156, 162->174, 241, 344, 352
+src/pelicanbench/svg_namespace_audit.py                 54      0     16      0 100.00%
+src/pelicanbench/t14_custody.py                         62     10     22      6  80.95%   45, 50, 56, 67, 92, 94, 150-153
+src/pelicanbench/t14_rating.py                         196     23     94     23  84.14%   37, 48, 51, 53, 100, 103, 108, 113, 118, 120, 125, 131, 133, 135, 140, 142, 144, 148, 155, 163, 166, 169, 182
+src/pelicanbench/t14_statistics.py                     130     10     48      8  89.89%   16, 20, 49, 74, 76, 78, 84, 157-159
+src/pelicanbench/taskgen.py                            162     14     76     16  87.39%   28, 39, 48, 54, 58, 75, 79, 81, 262, 266, 270, 273->275, 275->292, 293, 323, 352
+src/pelicanbench/timeutil.py                            10      0      2      0 100.00%
+src/pelicanbench/trajectory.py                          64      0     18      0 100.00%
+src/pelicanbench/validation.py                         560    115    272     78  76.56%   166-167, 191, 199, 202, 223, 226, 242-245, 249, 266, 269-271, 273, 280->307, 284, 299, 314, 327, 338, 348, 358, 368, 378->435, 382, 392, 402, 416-417, 443, 447, 464, 473, 483, 493, 503-511, 515-523, 529, 539, 548, 559, 581, 595, 606, 617, 627, 637, 649-650, 660, 675, 684-690, 693, 708-709, 727, 730-731, 739-747, 751, 762, 772-780, 785-793, 813, 820, 822-832, 850, 854-855, 866, 889, 925, 941, 945-946, 957, 967-976, 980, 996, 1008, 1022, 1030, 1078->1090, 1172-1173, 1182, 1191, 1205, 1223, 1248, 1288, 1303, 1312->1342, 1315-1316, 1350, 1358-1359, 1369->1379, 1372-1373, 1385-1386, 1393->1415, 1396-1397, 1429->1432, 1447, 1471
+src/pelicanbench/verification.py                       130      0     22      0 100.00%
+src/pelicanbench/versioning.py                          32      0     12      0 100.00%
+src/pelicanbench/workgraph.py                          120      4     38      4  94.94%   39, 45, 60, 67
+-------------------------------------------------------------------------------------------------
+TOTAL                                                15350    814   5096    647  92.68%
+Coverage XML written to file coverage.xml
+Required test coverage of 90% reached. Total coverage: 92.68%
+=========================== short test summary info ============================
+SKIPPED [1] tests/contract/test_evidence_archive_privacy.py:519: Explicit qualified provider/runtime settings required for this live lane
+SKIPPED [1] tests/contract/test_ontology_shacl_runner.py:62: optional genuine SHACL engine unavailable; not SHACL success
+SKIPPED [1] tests/unit/test_mutation_workspace.py:143: requires the lock-pinned optional mutation extra
+SKIPPED [3] tests/unit/test_native_mutation_replay.py:145: requires POSIX and the lock-pinned optional mutation extra
+2798 passed, 6 skipped, 11 subtests passed in 537.61s (0:08:57)
+== Repository contracts and release assurance ==
+Repository contract valid.
+Verified 21 schema snapshots.
+Verified 28 tracks, 112 phases and 5 release blockers.
+Conductor registry and status views are current.
+Conductor gitlink, source bytes, local adapters and independent review are synchronized.
+Rights audit passed for 5 registered sources and 255 sourced records.
+T14 candidate deterministic: 96 episodes; proposed 72/24 split across 18/6 groups
+T14 candidate package valid: 96 episodes; proposed 72/24 split across 18/6 groups
+T14 diagnostics deterministic: 40 non-normative cases
+T14 diagnostic package valid: 40 separate non-normative cases
+T14 prospective statistical plan valid: real candidate and synthetic 24x4; 18/6
+Historical T14 freeze verified; current toolchain has separate E2 fixture conformance
+T14 exact-hash packet frozen as procedural non-independent E2 preparation; ratings and downstream gates remain unauthorized
+Profile: v0.4-alpha
+PASS C-CAL-DESIGN-01: E2 (requires E2)
+PASS C-CAND-01: E2 (requires E2)
+PASS C-ECO-01: E2 (requires E2)
+PASS C-HUM-STAGE-02: E2 (requires E2)
+PASS C-HUM-X-01: E2 (requires E2)
+PASS C-ID-01: E2 (requires E2)
+PASS C-MODEL-01: E2 (requires E2)
+PASS C-NLP-01: E2 (requires E2)
+PASS C-ONTO-01: E2 (requires E2)
+PASS C-PUB-01: E2 (requires E2)
+PASS C-QUAL-02: E2 (requires E2)
+PASS C-QUALITY-01: E2 (requires E2)
+PASS C-RUN-01: E2 (requires E2)
+PASS C-SEC-01: E2 (requires E2)
+PASS C-SEM-01: E2 (requires E2)
+PASS C-STAT-01: E2 (requires E2)
+PASS C-TASK-01: E2 (requires E2)
+READY
+== First-party ecosystem and model qualification audit ==
+== GitHub work graph dry run ==
+{
+  "mode": "dry-run",
+  "parent_issues": 28,
+  "phase_issues": 112,
+  "release_blocker_issues": 5,
+  "repository": "edithatogo/pelican-bench",
+  "total_issues": 178,
+  "work_package_issues": 33
+}
+{
+  "title": "PelicanBench roadmap",
+  "items_ready": 178,
+  "mode": "dry-run"
+}
+== Prospective candidate, empirical bridge, and canary commitments ==
+== Deterministic model and judge qualification plans ==
+== Deterministic staged prospective execution plan ==
+== Normative scorer metamorphic challenge ==
+== Bounded deterministic SVG mutation fuzzing ==
+== Coverage-guided SVG mutation fuzzing ==
+== Cross-renderer bridge ==
+== Deterministic fixture replay ==
+== Deterministic SBOM ==
+== Deterministic publication hand-off ==
+== repository-standards verification receipt ==
+== Dependency-free quality, prose, toolchain, mutation, and taxonomy gates ==
+WARNING FMT004 hf/human-calibration/reference_v2.py:231:121 line length is 143 characters
+WARNING FMT004 hf/human-calibration/reference_v2.py:247:121 line length is 126 characters
+WARNING FMT004 hf/openenv/build_deployment.py:143:121 line length is 127 characters
+WARNING FMT004 hf/openenv/build_deployment.py:144:121 line length is 166 characters
+WARNING FMT004 hf/openenv/verify_transport.py:400:121 line length is 128 characters
+WARNING FMT004 scripts/analyse_licensed_history.py:166:121 line length is 122 characters
+WARNING FMT004 scripts/audit_simon_archive.py:73:121 line length is 127 characters
+WARNING FMT004 scripts/build_cycling_svg_fixtures.py:91:121 line length is 123 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:179:121 line length is 150 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:183:121 line length is 124 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:190:121 line length is 136 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:199:121 line length is 159 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:204:121 line length is 154 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:208:121 line length is 173 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:212:121 line length is 129 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:215:121 line length is 158 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:216:121 line length is 132 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:217:121 line length is 159 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:226:121 line length is 207 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:230:121 line length is 166 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:234:121 line length is 199 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:239:121 line length is 160 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:243:121 line length is 171 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:247:121 line length is 172 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:251:121 line length is 136 characters
+WARNING FMT004 scripts/build_t14_candidate_episodes.py:352:121 line length is 199 characters
+WARNING FMT004 scripts/build_t14_diagnostic_episodes.py:36:121 line length is 122 characters
+WARNING FMT004 scripts/build_t14_diagnostic_episodes.py:46:121 line length is 130 characters
+WARNING FMT004 scripts/profile_fixture.py:255:121 line length is 310 characters
+WARNING FMT004 scripts/profile_fixture.py:263:121 line length is 182 characters
+WARNING FMT004 scripts/profile_fixture.py:269:121 line length is 143 characters
+WARNING FMT004 scripts/profile_fixture.py:272:121 line length is 169 characters
+WARNING FMT004 scripts/profile_fixture.py:341:121 line length is 168 characters
+WARNING FMT004 scripts/refresh_uv_bootstrap.py:296:121 line length is 169 characters
+WARNING FMT004 scripts/refresh_uv_bootstrap.py:374:121 line length is 130 characters
+WARNING FMT004 scripts/scan_evidence_archives.py:524:121 line length is 129 characters
+WARNING FMT004 scripts/t14_frozen_steward_app.py:30:121 line length is 3803 characters
+WARNING FMT004 scripts/t14_steward_app.py:100:121 line length is 708 characters
+WARNING FMT004 scripts/t14_steward_app.py:103:121 line length is 296 characters
+WARNING FMT004 scripts/t14_steward_app.py:107:121 line length is 220 characters
+WARNING FMT004 scripts/t14_steward_app.py:108:121 line length is 221 characters
+WARNING FMT004 scripts/t14_steward_app.py:109:121 line length is 222 characters
+WARNING FMT004 scripts/t14_steward_app.py:111:121 line length is 175 characters
+WARNING FMT004 scripts/t14_steward_app.py:112:121 line length is 228 characters
+WARNING FMT004 scripts/t14_steward_app.py:116:121 line length is 536 characters
+WARNING FMT004 scripts/t14_steward_app.py:118:121 line length is 934 characters
+WARNING FMT004 scripts/t14_steward_app.py:125:121 line length is 472 characters
+WARNING FMT004 scripts/t14_steward_app.py:127:121 line length is 266 characters
+WARNING FMT004 scripts/t14_steward_app.py:128:121 line length is 1113 characters
+WARNING FMT004 scripts/t14_steward_app.py:129:121 line length is 630 characters
+WARNING FMT004 scripts/t14_steward_app.py:131:121 line length is 274 characters
+WARNING FMT004 scripts/t14_steward_app.py:132:121 line length is 281 characters
+WARNING FMT004 scripts/t14_steward_app.py:133:121 line length is 262 characters
+WARNING FMT004 scripts/t14_steward_app.py:134:121 line length is 164 characters
+WARNING FMT004 scripts/t14_steward_app.py:135:121 line length is 163 characters
+WARNING FMT004 scripts/t14_steward_app.py:136:121 line length is 297 characters
+WARNING FMT004 scripts/t14_steward_app.py:138:121 line length is 480 characters
+WARNING FMT004 scripts/t14_steward_app.py:139:121 line length is 347 characters
+WARNING FMT004 scripts/validate_ontology_shacl.py:117:121 line length is 122 characters
+WARNING FMT004 scripts/validate_ontology_shacl.py:118:121 line length is 128 characters
+WARNING FMT004 scripts/verify_crossed_reml.py:79:121 line length is 193 characters
+WARNING FMT004 scripts/verify_crossed_reml.py:169:121 line length is 141 characters
+WARNING FMT004 scripts/verify_crossed_scalable.py:153:121 line length is 161 characters
+WARNING FMT004 src/pelicanbench/human_study_exchange.py:574:121 line length is 174 characters
+WARNING FMT004 src/pelicanbench/human_study_exchange.py:575:121 line length is 159 characters
+WARNING FMT004 src/pelicanbench/human_study_exchange.py:632:121 line length is 191 characters
+WARNING FMT004 src/pelicanbench/human_study_exchange.py:633:121 line length is 131 characters
+WARNING FMT004 src/pelicanbench/human_study_exchange.py:634:121 line length is 133 characters
+WARNING FMT004 src/pelicanbench/human_study_exchange.py:635:121 line length is 125 characters
+WARNING FMT004 src/pelicanbench/human_study_exchange.py:650:121 line length is 136 characters
+WARNING FMT004 src/pelicanbench/human_study_exchange.py:651:121 line length is 143 characters
+WARNING FMT004 src/pelicanbench/human_study_exchange.py:652:121 line length is 197 characters
+WARNING FMT004 src/pelicanbench/human_study_exchange.py:653:121 line length is 228 characters
+WARNING FMT004 src/pelicanbench/human_study_exchange.py:654:121 line length is 131 characters
+WARNING FMT004 src/pelicanbench/human_study_exchange.py:655:121 line length is 158 characters
+WARNING FMT004 src/pelicanbench/human_study_exchange.py:656:121 line length is 145 characters
+WARNING FMT004 src/pelicanbench/human_study_exchange.py:657:121 line length is 145 characters
+WARNING FMT004 src/pelicanbench/human_study_exchange.py:663:121 line length is 122 characters
+WARNING FMT004 src/pelicanbench/qualification_readiness.py:731:121 line length is 166 characters
+WARNING FMT004 src/pelicanbench/qualification_readiness.py:732:121 line length is 134 characters
+WARNING FMT004 src/pelicanbench/reassessment.py:220:121 line length is 159 characters
+WARNING FMT004 src/pelicanbench/scenes.py:446:121 line length is 133 characters
+Static audit: 1101 files, 0 errors, 82 warnings.
+{
+  "claim": "Missing local tools are not represented as having passed; repository-native fallbacks run separately.",
+  "local_tools_available": 4,
+  "missing_ci_tools": [
+    "vale",
+    "cargo"
+  ],
+  "schema_version": "1.0.0",
+  "tools": [
+    {
+      "available_locally": true,
+      "kind": "executable",
+      "location": "/workspace/library-files/pelican-bench-t07-20261220/exact-head/.venv/bin/ruff",
+      "required_in_ci": true,
+      "tool": "ruff",
+      "verification_state": "locally-runnable"
+    },
+    {
+      "available_locally": true,
+      "kind": "executable",
+      "location": "/workspace/library-files/pelican-bench-t07-20261220/exact-head/.venv/bin/ty",
+      "required_in_ci": true,
+      "tool": "ty",
+      "verification_state": "locally-runnable"
+    },
+    {
+      "available_locally": true,
+      "kind": "executable",
+      "location": "/workspace/library-files/pelican-bench-t07-20261220/exact-head/.venv/bin/basedpyright",
+      "required_in_ci": true,
+      "tool": "basedpyright",
+      "verification_state": "locally-runnable"
+    },
+    {
+      "available_locally": false,
+      "kind": "executable",
+      "location": null,
+      "required_in_ci": true,
+      "tool": "vale",
+      "verification_state": "deferred-to-ci"
+    },
+    {
+      "available_locally": true,
+      "kind": "module",
+      "location": null,
+      "required_in_ci": true,
+      "tool": "hypothesis",
+      "verification_state": "locally-runnable"
+    },
+    {
+      "available_locally": false,
+      "kind": "executable",
+      "location": null,
+      "required_in_ci": false,
+      "tool": "mutmut",
+      "verification_state": "deferred-to-ci"
+    },
+    {
+      "available_locally": false,
+      "kind": "executable",
+      "location": null,
+      "required_in_ci": true,
+      "tool": "cargo",
+      "verification_state": "deferred-to-ci"
+    },
+    {
+      "available_locally": false,
+      "kind": "executable",
+      "location": null,
+      "required_in_ci": false,
+      "tool": "mojo",
+      "verification_state": "deferred-to-ci"
+    },
+    {
+      "available_locally": false,
+      "kind": "executable",
+      "location": null,
+      "required_in_ci": false,
+      "tool": "entire",
+      "verification_state": "deferred-to-ci"
+    }
+  ]
+}
+{
+  "infrastructure_errors": 0,
+  "mutants": [
+    {
+      "killed": true,
+      "mutant_id": "M-CANVAS-LIMIT",
+      "output_tail": "\n    def test_kills_canvas_limit_boundary_mutant() -> None:\n        canvas = CanvasEnvironment(max_elements=1)\n        canvas.step(_circle(\"one\"))\n>       with pytest.raises(ValueError, match=\"element limit\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntests/mutation/test_mutation_sentinels.py:33: Failed\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_canvas_limit_boundary_mutant\n1 failed, 9 deselected, 1 warning in 0.89s",
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "killed": true,
+      "mutant_id": "M-PILOT-EMPTY-TASKS",
+      "output_tail": "=================================== FAILURES ===================================\n___________________ test_kills_empty_task_acceptance_mutant ____________________\n\n    def test_kills_empty_task_acceptance_mutant() -> None:\n>       with pytest.raises(ValueError, match=\"pilot tasks\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntests/mutation/test_mutation_sentinels.py:43: Failed\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_empty_task_acceptance_mutant\n1 failed, 9 deselected, 1 warning in 0.80s",
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "killed": true,
+      "mutant_id": "M-CONTRACT-ALWAYS-VALID",
+      "output_tail": "\n    def test_kills_contract_validity_mutant(root: Path) -> None:\n        contract = load_contract(root / \"benchmark/contracts/human-rating-exchange.json\")\n        result = verify_contract_payload(contract, \"event\", {\"email\": \"forbidden@example.org\"})\n>       assert not result.valid\nE       assert not True\nE        +  where True = ContractVerification(contract_id='contract:human-rating-exchange-v1', contract_digest='sha256:4e6360ecf7a15e8892a95d24...wed ('email' was unexpected)\"), payload_hash='sha256:430049d42f8f03d65bd4aba66e13d2b61435fad5836e3d523b7865aae1668e73').valid\n\ntests/mutation/test_mutation_sentinels.py:50: AssertionError\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_contract_validity_mutant\n1 failed, 9 deselected, 1 warning in 1.14s",
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "killed": true,
+      "mutant_id": "M-SIMULATION-REJECT-ZERO-SEED",
+      "output_tail": "        ``seed`` is recorded for experimental identity. The canonical environment itself has\n        no hidden randomness, so equal inputs always produce equal receipts.\n        \"\"\"\n    \n        if seed <= 0:\n>           raise ValueError(\"seed cannot be negative\")\nE           ValueError: seed cannot be negative\n\nsrc/pelicanbench/simulation.py:80: ValueError\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_zero_seed_rejection_mutant\n1 failed, 9 deselected, 1 warning in 0.71s",
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "killed": true,
+      "mutant_id": "M-AUTONOMOUS-ALLOW-ZERO-BUDGET",
+      "output_tail": "=================================== FAILURES ===================================\n___________________ test_kills_zero_budget_acceptance_mutant ___________________\n\n    def test_kills_zero_budget_acceptance_mutant() -> None:\n>       with pytest.raises(ValueError, match=\"max_steps\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntests/mutation/test_mutation_sentinels.py:60: Failed\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_zero_budget_acceptance_mutant\n1 failed, 9 deselected, 1 warning in 0.81s",
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "killed": true,
+      "mutant_id": "M-CAMPAIGN-BYPASS-HARD-BUDGET",
+      "output_tail": "________________ test_kills_campaign_hard_budget_bypass_mutant _________________\n\n    def test_kills_campaign_hard_budget_bypass_mutant() -> None:\n        manifest = _campaign_manifest(hard_budget=None, budget_gate=\"pass\")\n>       with pytest.raises(ValueError, match=\"hard budget required\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntests/mutation/test_mutation_sentinels.py:96: Failed\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_campaign_hard_budget_bypass_mutant\n1 failed, 9 deselected, 1 warning in 0.44s",
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "killed": true,
+      "mutant_id": "M-CAMPAIGN-BYPASS-BUDGET-GATE",
+      "output_tail": "________________ test_kills_campaign_budget_gate_bypass_mutant _________________\n\n    def test_kills_campaign_budget_gate_bypass_mutant() -> None:\n        manifest = _campaign_manifest(hard_budget=0.01, budget_gate=\"blocked-budget-exceeded\")\n>       with pytest.raises(ValueError, match=\"not executable\"):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE ValueError\n\ntests/mutation/test_mutation_sentinels.py:102: Failed\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_campaign_budget_gate_bypass_mutant\n1 failed, 9 deselected, 1 warning in 0.38s",
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "killed": true,
+      "mutant_id": "M-COERCION-FALSE-AS-TRUE",
+      "output_tail": "=================================== FAILURES ===================================\n__________________ test_kills_false_string_truthiness_mutant ___________________\n\n    def test_kills_false_string_truthiness_mutant() -> None:\n>       assert parse_bool(\"false\", field=\"qualified\") is False\nE       AssertionError: assert True is False\nE        +  where True = parse_bool('false', field='qualified')\n\ntests/mutation/test_mutation_sentinels.py:107: AssertionError\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_false_string_truthiness_mutant\n1 failed, 9 deselected, 1 warning in 1.35s",
+      "returncode": 1,
+      "status": "killed"
+    },
+    {
+      "killed": true,
+      "mutant_id": "M-FIREWALL-ALWAYS-ELIGIBLE",
+      "output_tail": "        inspection = inspect_svg(svg)\n        rendered = render_svg(svg, inspection=inspection)\n        report = evaluate_judge_input(svg, inspection, rendered)\n        assert report.decision == \"quarantined\"\n>       assert report.eligible is False\nE       AssertionError: assert True is False\nE        +  where True = JudgeFirewallReport(schema_version='1.0.0', decision='quarantined', eligible=True, source_hash='sha256:91a677d262ca9f2...', 'score-direction'), reasons=('visible-text-not-permitted-for-v1-judging', 'instruction-like-visible-text-detected')).eligible\n\ntests/mutation/test_mutation_sentinels.py:120: AssertionError\n=========================== short test summary info ============================\nFAILED tests/mutation/test_mutation_sentinels.py::test_kills_judge_firewall_eligibility_mutant\n1 failed, 9 deselected, 1 warning in 1.68s",
+      "returncode": 1,
+      "status": "killed"
+    }
+  ],
+  "mutants_killed": 9,
+  "mutants_survived": 0,
+  "mutants_total": 9,
+  "mutation_score": 1.0,
+  "passed": true,
+  "schema_version": "1.1.0"
+}
+{
+  "categories": [
+    {
+      "category": "unit",
+      "duration_seconds": 458.875,
+      "output_tail": "........................................................................ [  4%]\n........................................................................ [  9%]\n........................................................................ [ 14%]\n..............................................................s...s..... [ 18%]\ns....................................................................... [ 23%]\n........................................................................ [ 28%]\n........................................................s............... [ 33%]\n...........................................s............................ [ 37%]\n........................................................................ [ 42%]\n........................................................................ [ 47%]\n............................................................. [ 51%]\n........................................................................ [ 56%]\n........................................................................ [ 61%]\n........................................................................ [ 65%]\n........................................................................ [ 70%]\n........................................................................ [ 75%]\n........................................................................ [ 80%]\n........................................................................ [ 84%]\n...................................................F.................... [ 89%]\n........................................................................ [ 94%]\n........................................................................ [ 99%]\n...............                                                          [100%]\n=================================== FAILURES ===================================\n__________ test_svg_capture_kills_child_after_successful_leader_exit ___________\n\nroot = PosixPath('/workspace/library-files/pelican-bench-t07-20261220/exact-head')\ntmp_path = PosixPath('/tmp/pytest-of-agent/pytest-13/test_svg_capture_kills_child_a0')\n\n    def test_svg_capture_kills_child_after_successful_leader_exit(root: Path, tmp_path: Path) -> None:\n        module = runpy.run_path(str(root / \"scripts/build_cycling_svg_animation.py\"))\n        node = tmp_path / \"fake-node\"\n        node.write_text(\n            \"#!/usr/bin/env python3\\n\"\n            \"import subprocess, sys\\n\"\n            \"child = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(30)'])\\n\"\n            \"print(child.pid, flush=True)\\n\"\n        )\n        node.chmod(0o755)\n        log = tmp_path / \"capture.txt\"\n        assert module[\"_capture\"](tmp_path, str(node), log) == 0\n        child_pid = int(log.read_text())\n        status = Path(f\"/proc/{child_pid}/stat\")\n        for _ in range(100):\n>           if not status.exists() or status.read_text().split()[2] in {\"Z\", \"X\"}:\n                                      ^^^^^^^^^^^^^^^^^^\n\n_          = 0\nchild_pid  = 8721\nlog        = PosixPath('/tmp/pytest-of-agent/pytest-13/test_svg_capture_kills_child_a0/capture.txt')\nmodule     = {'__name__': '<run_path>', '__doc__': 'Freeze and capture the separate trusted T15 SVG-video reference fixtures.\\n\\nTh...existing public, authored rider and setting are shared fixture lineage.\\n', '__package__': '', '__loader__': None, ...}\nnode       = PosixPath('/tmp/pytest-of-agent/pytest-13/test_svg_capture_kills_child_a0/fake-node')\nroot       = PosixPath('/workspace/library-files/pelican-bench-t07-20261220/exact-head')\nstatus     = PosixPath('/proc/8721/stat')\ntmp_path   = PosixPath('/tmp/pytest-of-agent/pytest-13/test_svg_capture_kills_child_a0')\n\ntests/test_cycling_svg_animation.py:161: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n../python/cpython-3.14.11-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:787: in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        encoding   = 'locale'\n        errors     = None\n        newline    = None\n        self       = PosixPath('/proc/8721/stat')\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = PosixPath('/proc/8721/stat'), mode = 'r', buffering = -1\nencoding = 'locale', errors = None, newline = None\n\n    def open(self, mode='r', buffering=-1, encoding=None,\n             errors=None, newline=None):\n        \"\"\"\n        Open the file pointed to by this path and return a file object, as\n        the built-in open() function does.\n        \"\"\"\n        if \"b\" not in mode:\n            encoding = io.text_encoding(encoding)\n>       return io.open(self, mode, buffering, encoding, errors, newline)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/proc/8721/stat'\n\nbuffering  = -1\nencoding   = 'locale'\nerrors     = None\nmode       = 'r'\nnewline    = None\nself       = PosixPath('/proc/8721/stat')\n\n../python/cpython-3.14.11-linux-x86_64-gnu/lib/python3.14/pathlib/__init__.py:771: FileNotFoundError\n=========================== short test summary info ============================\nSKIPPED [3] tests/unit/test_native_mutation_replay.py:145: requires POSIX and the lock-pinned optional mutation extra\nSKIPPED [1] tests/contract/test_ontology_shacl_runner.py:62: optional genuine SHACL engine unavailable; not SHACL success\nSKIPPED [1] tests/unit/test_mutation_workspace.py:143: requires the lock-pinned optional mutation extra\nFAILED tests/test_cycling_svg_animation.py::test_svg_capture_kills_child_after_successful_leader_exit\n1 failed, 1510 passed, 5 skipped, 1288 deselected, 11 subtests passed in 455.17s (0:07:35)",
+      "passed": false,
+      "returncode": 1
+    },
+    {
+      "category": "integration",
+      "duration_seconds": 36.18,
+      "output_tail": "........................................................................ [ 12%]\n........................................................................ [ 24%]\n........................................................................ [ 37%]\n........................................................................ [ 49%]\n........................................................................ [ 62%]\n........................................................................ [ 74%]\n........................................................................ [ 86%]\n........................................................................ [ 99%]\n....                                                                     [100%]\n580 passed in 34.87s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "e2e",
+      "duration_seconds": 12.848,
+      "output_tail": "................................                                         [100%]\n32 passed in 11.77s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "property",
+      "duration_seconds": 2.535,
+      "output_tail": ".............                                                            [100%]\n13 passed in 1.57s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "mutation",
+      "duration_seconds": 2.822,
+      "output_tail": "......................................................                   [100%]\n54 passed in 1.71s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "edge",
+      "duration_seconds": 3.166,
+      "output_tail": "........................................................................ [ 35%]\n........................................................................ [ 70%]\n.............................................................            [100%]\n205 passed in 1.88s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "dst",
+      "duration_seconds": 0.735,
+      "output_tail": "...                                                                      [100%]\n3 passed in 0.03s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "contract",
+      "duration_seconds": 1.964,
+      "output_tail": "......                                                                   [100%]\n6 passed in 1.10s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "metamorphic",
+      "duration_seconds": 1.446,
+      "output_tail": "..                                                                       [100%]\n2 passed in 0.62s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "agent",
+      "duration_seconds": 2.306,
+      "output_tail": "....                                                                     [100%]\n4 passed in 0.06s",
+      "passed": true,
+      "returncode": 0
+    },
+    {
+      "category": "autonomous",
+      "duration_seconds": 0.943,
+      "output_tail": "..                                                                       [100%]\n2 passed in 0.03s",
+      "passed": true,
+      "returncode": 0
+    }
+  ],
+  "categories_passed": 10,
+  "categories_total": 11,
+  "passed": false,
+  "schema_version": "1.0.0"
+}
