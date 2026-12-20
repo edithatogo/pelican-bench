@@ -88,3 +88,24 @@ Topic prevalence, critique dimensions, model-family trajectories, prompt variant
 - [ ] Verify original package criteria, detailed protocols and release-blocker criteria before proposing P3 closure.
 
 No successor P3 is complete. Future closure requires its own evidence and authorized decisions. The engineering archive is received only after the approved implementation, independent review, full harness and protected CI gates pass.
+
+## Acceptance preparation — 20 December 2026
+
+Reconciled remote main `06713ef8a630492d5d27075365a7b7fec863acd3`, received
+[PR #245](https://github.com/edithatogo/pelican-bench/pull/245), and open
+[parent #226](https://github.com/edithatogo/pelican-bench/issues/226) /
+[P3 #225](https://github.com/edithatogo/pelican-bench/issues/225). No competing
+T24 pull request was open at the initial reconciliation. P0–P2 remain inherited
+engineering completion; P3 remains partial and evidence remains E2.
+
+- [~] Prepare an offline, metadata-only acceptance packet from the existing source,
+  rights, custody and dated inventory records. Preserve both archive/feed record
+  identities, source holds and the unchanged 100-document protocol.
+- [ ] Verify the packet, replay existing permitted fixtures, run the unchanged
+  full harness and complete an independent implementation review with bounded fixes.
+- [!] Independent commentary rights review, an authorized backup corpus custodian,
+  permitted full documents, human double annotation, held-out analysis and human
+  normative mapping review remain unavailable. Preparation supplies none of them.
+
+Shared maintenance receiving work remains with its designated integrator. This
+track does not edit the shared ledger, producer pins or other track records.
