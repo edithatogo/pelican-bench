@@ -198,3 +198,107 @@ review. The combined PR #256 source has its own
 binding the reviewed head, executed merge tree and actual receiving evidence.
 The received project locks, all 61 frozen study inputs, phase states and
 scientific gates remain unchanged. Earlier receipts retain their original scope.
+
+## Bounded T12 qualification — 20 December 2026
+
+**State remains P2 partial, P3 planned and E2.** This record reconciles received
+source `06713ef8a630492d5d27075365a7b7fec863acd3` (tree
+`46019e352912c7f9183b730434bb7bf3c4950aa1`) and the existing T12 issues
+[#87](https://github.com/edithatogo/pelican-bench/issues/87),
+[#85](https://github.com/edithatogo/pelican-bench/issues/85) and
+[#86](https://github.com/edithatogo/pelican-bench/issues/86).
+The three nested engineering packages remain complete; the parent and both
+remaining phases remain open.
+
+The [receiving and capability observation](evidence-20261220/receiving.json)
+records exact source blobs, run/job identities, provider log excerpts, artifact
+metadata and limitations. Only T12 records are changed. The
+[ownership table](../../../docs/repository-standards.md#further-standards-that-apply)
+retains shared release authority and maintenance adoption with T20. F05/F06
+producer work is not reimplemented or marked complete.
+
+### Completed receiving inspection
+
+- [x] Reconcile current remote main, open PRs, T12 issues, source records and the
+  received repository-standards revision. No open PR existed at intake.
+- [x] Read the actual current-main CI, analyzer and provider evidence. The
+  [Python job](https://github.com/edithatogo/pelican-bench/actions/runs/50614561613/job/156178313701)
+  reports 2,748 passed, nine skipped, 11 passing subtests, `HARNESS_OK` and
+  92.46-percent combined line/branch coverage against the unchanged 90-percent
+  gate. The static audit retains 82 warnings and zero errors.
+- [x] Confirm actual locked analyzer, free-threaded, native, privacy and CodeQL
+  outcomes. The
+  [quality job](https://github.com/edithatogo/pelican-bench/actions/runs/50614561400/job/156178313131)
+  records 974 free-threaded passes and five skips; Codecov issued success on the
+  exact main commit. The mutation run retains its skipped full-mutmut job.
+- [x] Read the active ruleset: the eight native required-check names remain
+  unchanged and no bypass actor is configured. Seven names have successful
+  current-main push observations; `audit` is absent from that push inventory.
+  This PR still requires all eight applicable PR checks, including `audit`.
+- [x] Preserve the scope of historical clean-clone evidence and the original Mac
+  timeout. The current-main run inventory contains no clean-clone workflow run.
+  CI artifact metadata was inspected; its ZIP bytes were not independently
+  downloaded and verified in this inspection.
+
+The received maintenance selection is
+`b95483b615841565708f3ae8c0439a4df4e037e0`. Current-main observer and conflict
+runs succeeded, and the two cancelled predecessors remain recorded separately.
+T20's integrator owns the adoption receipt. This observation changes no shared
+maintenance file or acceptance state.
+
+### Local verification
+
+- [x] Create a fresh complete clone and isolated worktree at the inspected main,
+  initialize Conductor at `6e8f9a860bcdd6a2c423473c12e745200688c633`, and
+  install the unchanged development lock with `uv sync --locked --extra dev
+  --python 3.14`. The environment used Python 3.14.11 and uv 0.13.15.
+- [!] The existing `scripts/verify_clean_clone.sh` attempt was interrupted when
+  the executor disconnected. The
+  partial log ends at the syntax stage; its byte count, digest and retention
+  limitation are recorded in the observation. No completion marker or clean-clone
+  receipt exists. This attempt supplies no passing reproduction evidence.
+- [!] The second attempt ran the existing worktree harness and returned exit 137
+  after the executor disconnected. No completion marker or full-suite result was
+  observed. Its cause is not established; it supplies no successful harness evidence.
+- [x] Before the second disconnect, the native issue-manifest check verified
+  28 tracks, 112 phases and five release blockers; the Conductor registry/status
+  check and tracked-diff whitespace check also passed. Final evidence wording
+  still requires the candidate PR's unchanged native checks.
+- [~] Complete independent Conductor review, correct supported findings and
+  recheck the resulting records. Candidate PR checks remain required.
+
+### Exact remaining acceptance gates
+
+| Gate | Current observation | Responsible owner and next evidence |
+| --- | --- | --- |
+| Supported-agent Entire session | `entire` is absent from this executor. The Codex executable exists, but hook trust and a captured session were not verified. The 15 December CLI/status receipt is historical. | The supported-agent runtime owner must use an already approved environment with the CLI, review and trust lifecycle hooks, then retain a real subsequent session and its source/checkpoint binding. |
+| Private checkpoint transport | Committed settings enable `push_sessions`; the earlier workspace's push-disabled local override does not establish this fresh checkout's configuration. No transcript was uploaded. | The repository/runtime owner must verify local privacy settings and an existing approved private destination before capture/transport, then retain actual transport and readback evidence. |
+| Authorized release and supply-chain evidence | The authenticated release inventory is empty. The existing build/publish split, SBOM, checksums, handoff and attestation steps are implementation evidence. | T20's release owner must separately authorize an eligible release and satisfy the existing F05/F06 receiving requirements. This session does not create a tag or publish. |
+| Native attestation verification | Installed GitHub CLI 2.46.0 returns exit 1 and `unknown command "attestation"` for `gh attestation verify --help`. | The independent receiving verifier needs an already approved environment containing a capable native verifier, actual published bytes and exact source/workflow/subject bindings. |
+| Independent published-release reproduction | There is no published release to obtain or reproduce. A worktree harness or unsigned package cannot satisfy this gate. | The independent verifier must obtain the real release, verify its hosted provenance and artifact inventory, then perform and retain the fresh reproduction. |
+| Frozen r10 installer containment | Workflow IDs 454574318 and 454480148 are still active and retain the frozen uv 0.11.8 installer. | The repository owner and T10 protocol owner must resolve the existing explicit hold decision and governed protocol renewal in the [bootstrap remediation record](../../../docs/bootstrap-security-remediation-2026-12-16.md). No setting or frozen byte was changed here. |
+| P3 operational hardening | Stable performance/security/supply-chain budgets, migration/bridge acceptance, incident response, ownership, archival and a stable-release checkpoint remain planned. | T12's steward and T20's integrator must supply actual acceptance and sustained-operation evidence. Current CI success does not discharge those criteria. |
+
+The inspected
+[F05 contract at the received producer](https://github.com/edithatogo/repository-standards/blob/b95483b615841565708f3ae8c0439a4df4e037e0/docs/release-supply-chain-standard.md)
+already requires a resolved release SBOM, a vulnerability database no older than
+120 hours, exact artifact digests, independently verified hosted provenance,
+two build comparisons or documented nondeterminism, and rollback instructions.
+Reuse that contract. Its offline assembly remains held and cannot authorize
+publication or establish a SLSA level.
+
+### Bounded shared-owner follow-up
+
+Static caller inspection found a helper-contract consistency improvement for
+T20: `scripts/check_release_inputs.py::handoff_receipt` validates the declared
+commit's format but does not itself compare it with the checkout validated by
+`release_versions`. Both production workflow callers already check the
+checkout, tag and `GITHUB_SHA` relationship. No current-workflow failure is
+claimed, and no reproduction was executed. T20 can make the existing helper
+enforce that identity directly and bind its existing fixture to its real commit
+with one focused regression check. This PR does not edit that shared helper.
+
+Score compatibility is unchanged. The normative benchmark, frozen inputs,
+dependency locks, 90-percent coverage policy, native checks and prior failure
+evidence retain their original bytes. Integration, branch pruning and archival
+remain with the designated integrator.
