@@ -1,0 +1,29 @@
+{
+  "schema_version": "pelicanbench.t07-analysis-plan.v1",
+  "status": "engineering-candidate-requires-steward-freeze-before-empirical-execution",
+  "bootstrap_samples": 2000,
+  "crossed_bootstrap_draws": 199,
+  "seed": 20261220,
+  "maximum_absolute_shift": 0.05,
+  "scope": "Judge-side offline analysis of already admitted T07 observations; no collection or normative promotion.",
+  "methods": {
+    "primary": "Exclude repeats from primary summaries; retain actual repeat identities in crossed effects.",
+    "pairwise": "Resolve A/B using the verified assignment map, separate panel and criterion, and refuse global Bradley-Terry ranking for disconnected graphs.",
+    "uncertainty": "Equal-task percentile bootstrap conditional on observed raters/adjudications; pair preference intervals are not Bradley-Terry coefficient intervals.",
+    "atomic": "Only explicit adjudicated binary outcomes bound to exact task-generated question catalogues and renders.",
+    "brier": "Equal-task mean squared probability error with whole-task bootstrap.",
+    "ece": "Existing ten-bin observation-weighted descriptive point estimate; interval unavailable.",
+    "effects": "Existing T09 grouped covariance moments/GLS and refitted parametric bootstrap; preserve all refusals, unavailable intervals and false qualification flags.",
+    "drift": "Match judge, role, dimension, task, artifact, render, question and protocol. Revision changes allowed. Mean drift does not certify ordering/distribution stability."
+  },
+  "limitations": [
+    "No governed collection source or r10 protocol lock change.",
+    "One judge per family cannot identify separate judge and family effects.",
+    "Human ordinal and automatic probability Gaussian fits remain diagnostics.",
+    "Synthetic execution is E2 software evidence only; existing observations require independent exact-input admission.",
+    "The 0.05 tolerance requires steward freeze before empirical use.",
+    "Frozen 0.8 calibration-policy and 0.75 prospective-panel agreement thresholds remain separate; this report makes no qualification decision."
+  ],
+  "empirical_release_claim_permitted": false,
+  "production_eligible": false
+}

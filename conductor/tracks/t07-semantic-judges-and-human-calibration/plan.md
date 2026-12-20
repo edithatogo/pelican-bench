@@ -114,3 +114,40 @@ is superseded for that E2 engineering scope. Production identity, invitation del
 private operations, native assistive-technology qualification, real participants
 and empirical analysis remain incomplete. T07-P2-W04 stays partial and T07-P3-W01
 stays planned.
+
+## Judge-side analysis continuation — 20 December 2026
+
+Fresh remote main `06713ef8a630492d5d27075365a7b7fec863acd3` retains P2 partial,
+P3 planned and E2 evidence. No open T07 PR or admitted T07 empirical rating batch
+was found during the initial track/issue reconciliation. The two T14 steward
+rehearsal ratings are outside this calibration protocol and remain excluded.
+Production hosting and participant acceptance remain with T26/T27 (#236 and #242).
+
+- [x] Connect the existing validated exchange, atomic-question metrics, blinded
+  pairwise analysis and crossed-statistics candidate through the versioned
+  [offline analysis package](analysis-package.md), preserving missing labels
+  and unidentifiable designs.
+- [x] Add matched judge revision/wave drift diagnostics with unchanged render,
+  question and protocol bindings and whole-task uncertainty.
+- [x] Run the bounded independent review, fix the reported issues and retest:
+  73 focused tests passed locally and 73 passed in the separate agent rerun.
+  The independent frozen-protocol verifier checked all 61 files successfully.
+- [~] Complete the unchanged full repository and hosted gates. The local harness
+  was killed with exit 137 during pytest; no full-suite or harness pass is claimed.
+  See the [verification receipt](evidence/verification-20261220.json).
+- [!] Execute empirical calibration only after the steward admits an existing
+  eligible batch with independently retained input/authority bindings. This
+  engineering continuation supplies no collection or recruitment approval.
+
+The adjacent T09 #282, T26 #281 and T27 #279 draft PRs have no changed-file
+overlap with this work and do not clear these acceptance gates. T09 retains
+failed interval-coverage diagnostics and a nonidentifiable role-specific
+allocation. T26 requires an authorised service operator, private store and actual
+hosted/recovery evidence. T27 requires activity-specific governance and actual
+participant/native assistive-technology acceptance. Their immutable source
+identities and next actions are recorded in the receipt.
+
+The frozen protocol, normative score, historical evidence, shared status views
+and other tracks' records remain unchanged. Independent statistical qualification
+belongs to T09 and the steward-appointed statistician. Merge, receiving-main
+verification, branch pruning and archival remain with the designated integrator.

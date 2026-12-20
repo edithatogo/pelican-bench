@@ -1,0 +1,211 @@
+{
+  "schema_version": "pelicanbench.t07-engineering-verification.v1",
+  "recorded_date": "2026-12-20",
+  "track": "T07",
+  "baseline": {
+    "commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+    "tree": "46019e352912c7f9183b730434bb7bf3c4950aa1",
+    "p2": "partial",
+    "p3": "planned",
+    "evidence_level": "E2"
+  },
+  "scope": "Synthetic software validation and preparatory offline analysis; no human recruitment, new collection, empirical calibration or operational acceptance.",
+  "source_bindings": [
+    {
+      "path": "src/pelicanbench/calibration_analysis.py",
+      "git_blob": "93961bfa5676c4994f05663c39536818d049640c",
+      "sha256": "sha256:33c0bba2cfd796cce984b7e3a3187d09e75193ec57c916e7222d71f4d6d5bb0a"
+    },
+    {
+      "path": "src/pelicanbench/calibration_effects.py",
+      "git_blob": "2c13e15090834a25f98bb43594a074cd3c2ec2d5",
+      "sha256": "sha256:88727d0c87582ec044ea03104db285a708a2b382185d1f361731e9606063b151"
+    },
+    {
+      "path": "src/pelicanbench/judge_drift.py",
+      "git_blob": "2f028a814d47c7db411a8c62ad6d5bd790ab7f07",
+      "sha256": "sha256:3c3b2558b0e21ae0d5b3f0c97f58410026c7c2b3e1fee374d53d23dfbaf7c116"
+    },
+    {
+      "path": "scripts/analyse_t07_calibration.py",
+      "git_blob": "255dc39d27bfd00f41d5ae02826bade600cab622",
+      "sha256": "sha256:f8596f2a0335b0f89d89126c6b7d411ffef3dd740d922de834d62cf1470b8db9"
+    },
+    {
+      "path": "tests/integration/test_calibration_analysis.py",
+      "git_blob": "43d38d4aff8b10885d6398c91668116f8097872e",
+      "sha256": "sha256:3e49cbee5766f4174152ea51fb0628229241062d72a8ff951ebd7ac91c91dc6c"
+    },
+    {
+      "path": "tests/integration/test_calibration_effects.py",
+      "git_blob": "e8ddaed486458af87ae2fa34d8dfe8fe0bb19635",
+      "sha256": "sha256:7cb128e9d0780cd1ed3d6fe6c68a4884b6c9b1396ebbeb67ee028cf0fbdb8e74"
+    },
+    {
+      "path": "tests/integration/test_judge_drift.py",
+      "git_blob": "6d8b3e5c4081deea1f9b1f65ef479d82780a0d8f",
+      "sha256": "sha256:2e45e6ac26ff01db3c49395a2f32b0a017b49f193171a04833d112d34feaa837"
+    },
+    {
+      "path": "tests/integration/test_t07_analysis_runner.py",
+      "git_blob": "41ee9022f9a50b05d3a89f49c30d8013241ccfea",
+      "sha256": "sha256:d71fc8e5a8051b6789db417efaee98515d9d1839550eb46daf950a1d9e0e90a1"
+    }
+  ],
+  "runtime": {
+    "python": "3.14.11",
+    "numpy": "2.5.2",
+    "environment": "Existing locked uv development environment; unchanged uv.lock and pyproject.toml"
+  },
+  "checks": [
+    {
+      "command": ".venv/bin/python -m pytest -q tests/integration/test_calibration_analysis.py tests/integration/test_calibration_effects.py tests/integration/test_judge_drift.py tests/integration/test_t07_analysis_runner.py tests/integration/test_judge_sensitivity.py",
+      "result": "passed",
+      "passed": 73,
+      "duration_seconds": 2.39,
+      "exit_code": 0,
+      "executor": "implementation agent"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/integration/test_calibration_analysis.py tests/integration/test_calibration_effects.py tests/integration/test_judge_drift.py tests/integration/test_t07_analysis_runner.py tests/integration/test_judge_sensitivity.py",
+      "result": "passed",
+      "passed": 73,
+      "duration_seconds": 4.27,
+      "exit_code": 0,
+      "executor": "separate engineering review agent in the same shared environment"
+    },
+    {
+      "command": ".venv/bin/pelicanbench verify-study-protocol --root . --lock benchmark/protocol/v1-study-lock.json",
+      "result": "passed",
+      "checked_files": 61,
+      "valid": true,
+      "errors": [],
+      "mismatched_files": [],
+      "missing_files": [],
+      "executor": "separate engineering review agent"
+    },
+    {
+      "command": "ruff check and ruff format --check on changed Python files",
+      "result": "passed",
+      "evidence": "Observed final focused local checks; full repository lane remains required"
+    },
+    {
+      "command": "ty check src/pelicanbench/calibration_analysis.py src/pelicanbench/calibration_effects.py src/pelicanbench/judge_drift.py",
+      "result": "passed"
+    },
+    {
+      "command": "python scripts/generate_issue_manifest.py --check",
+      "result": "passed",
+      "tracks": 28,
+      "phases": 112,
+      "blockers": 5
+    },
+    {
+      "command": "python scripts/generate_conductor_docs.py --check",
+      "result": "passed"
+    },
+    {
+      "command": "git diff --cached --check",
+      "result": "passed",
+      "evidence": "Eleven implementation, test and track-package files staged in the relocated isolated worktree"
+    },
+    {
+      "command": "uv run --locked --extra dev bash scripts/harness.sh",
+      "result": "incomplete-killed",
+      "exit_code": 137,
+      "last_phase": "pytest with branch coverage and the unchanged 90 percent coverage gate",
+      "last_observed_progress_percent": 43,
+      "full_suite_result_available": false,
+      "harness_pass_observed": false,
+      "termination_cause": "Not established by the retained terminal output; the executor also disconnected and the shared volume filled during this session",
+      "terminal_excerpt": "scripts/harness.sh: line 44:    14 Killed                  python -m pytest -q --cov=pelicanbench --cov-branch --cov-report=term-missing --cov-report=xml --cov-fail-under=90"
+    }
+  ],
+  "review": {
+    "disposition": "No material remaining software issue in the bounded final review; preparatory PR only, subject to full gates",
+    "reviewer": "Separate agent /root/ownership_reconciliation",
+    "independent_human_or_statistical_review": false,
+    "initial_failure": {
+      "analysis_git_blob": "efb240cea35777e0e9fdfb6a3ac10c55875cb613",
+      "passed": 27,
+      "failed": 1,
+      "finding": "Equivalent A/B reversals changed Bradley-Terry floating-point results"
+    },
+    "fixes": [
+      "Canonical model-pair orientation before existing fitting",
+      "Exact prompt and scenario binding for atomic task catalogues",
+      "Strict numeric JSON judge scores",
+      "Opaque source labels in aggregate sensitivity and drift, without an anonymisation claim",
+      "Validated returns before restricted study-plan use",
+      "Separately bound baseline protocol",
+      "Source, runtime and environment-lock provenance",
+      "Integrated validated-return effects join regression preserving repeats and unavailable designs"
+    ],
+    "final_result": "73 passed; frozen protocol valid; no further fix requested"
+  },
+  "ownership": [
+    {
+      "track": "T09",
+      "pr": 282,
+      "head": "980e35b036b9006acabaef4d53bde83e127a71c2",
+      "overlap": false,
+      "remaining_gate": "Retained coverage diagnostic fails; actual per-role singleton fixed families cannot separately identify evaluator effects",
+      "next_action": "T07/T09 agree an estimable approved allocation or effect structure; T09 and steward-appointed independent statistician qualify inference and power"
+    },
+    {
+      "track": "T26",
+      "pr": 281,
+      "head": "79d84d6c4a418b4c8a18313949f827b02c86b8e1",
+      "overlap": false,
+      "remaining_gate": "No qualified production participant endpoint/private-store/custody/recovery evidence",
+      "next_action": "Steward appoints service operator and data custodian and identifies an existing authorised hosting target"
+    },
+    {
+      "track": "T27",
+      "pr": 279,
+      "head": "19eb7a2485e053737916b05f028e0e1814759f47",
+      "overlap": false,
+      "remaining_gate": "Unassessed participant/native assistive-technology acceptance and activity-specific governance",
+      "next_action": "Steward appoints study/accessibility/privacy/review owners before invitations or observations"
+    }
+  ],
+  "remaining_gates": [
+    {
+      "gate": "Exact-head full required repository/hosted checks",
+      "owner": "Implementation agent and designated integrator",
+      "status": "pending"
+    },
+    {
+      "gate": "Eligible existing T07 ratings and independently retained admission/input authority",
+      "owner": "Study steward",
+      "status": "not received"
+    },
+    {
+      "gate": "Reviewed atomic binary outcomes on exact questions and renders",
+      "owner": "Study/adjudication owner",
+      "status": "not received"
+    },
+    {
+      "gate": "Supported crossed design and independent statistical/uncertainty qualification",
+      "owner": "T07 analyst, T09 and steward-appointed independent statistician",
+      "status": "not qualified"
+    },
+    {
+      "gate": "Production hosting, privacy custody, participant/accessibility acceptance",
+      "owner": "T26/T27 and study steward",
+      "status": "not accepted"
+    },
+    {
+      "gate": "Sustained operational drift, bridge/migration and P3 acceptance",
+      "owner": "T07/T20 and designated integrator",
+      "status": "not accepted"
+    }
+  ],
+  "claims": {
+    "empirical_release_claim_permitted": false,
+    "production_eligible": false,
+    "track_complete": false,
+    "full_harness_passed": false,
+    "independent_integration_ready": false
+  }
+}
