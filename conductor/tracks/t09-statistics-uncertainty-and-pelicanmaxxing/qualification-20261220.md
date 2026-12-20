@@ -175,3 +175,5 @@ scale and negative simulation evidence is intact. Full native and exact-head
 hosted gates must be observed before integration readiness is claimed.
 
 Execution evidence: [session-review.json](../../../benchmark/evidence/advisory/t09/qualification-20261220/session-review.json). The final standalone output JSON files were lost when the temporary runtime reset; their successful command completions were observed, but those files are not claimed as retained artifacts. The scripts regenerate them from the committed inputs.
+
+The persistent [failed reference journal](../../../benchmark/evidence/advisory/t09/qualification-20261220/attempts/reference-resource-failure.partial-journal.txt), [error log](../../../benchmark/evidence/advisory/t09/qualification-20261220/attempts/reference-resource-failure.log) and [interrupted scale header](../../../benchmark/evidence/advisory/t09/qualification-20261220/attempts/scale-interrupted.partial-journal.txt) are retained byte-for-byte with digests in the session receipt. Partial journals use a text extension because the reference journal was truncated during the storage failure.

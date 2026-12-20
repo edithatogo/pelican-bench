@@ -133,5 +133,31 @@
     "independent_human_reproduction": false,
     "full_native_harness_observed_pass": false,
     "integration_ready": false
-  }
+  },
+  "retained_failed_attempt_artifacts": [
+    {
+      "path": "benchmark/evidence/advisory/t09/qualification-20261220/attempts/reference-resource-failure.partial-journal.txt",
+      "original_name": "reference-retry.draws.jsonl",
+      "bytes": 49152,
+      "sha256": "9ecf70158331e2facd2f8c820390bbb45ff47361473c0dd9ec3d5398161c0ca7",
+      "status": "failed-no-complete-qualification-report",
+      "interpretation": "Partial execution evidence; no reference/scale qualification pass inferred."
+    },
+    {
+      "path": "benchmark/evidence/advisory/t09/qualification-20261220/attempts/reference-resource-failure.log",
+      "original_name": "reference-retry.log",
+      "bytes": 1063,
+      "sha256": "5cda7bed904596f721ecb184ed61303818919a71ee6c31a20b04b03cb6ff5935",
+      "status": "failed-no-complete-qualification-report",
+      "interpretation": "Partial execution evidence; no reference/scale qualification pass inferred."
+    },
+    {
+      "path": "benchmark/evidence/advisory/t09/qualification-20261220/attempts/scale-interrupted.partial-journal.txt",
+      "original_name": "scale-retry.draws.jsonl",
+      "bytes": 5077,
+      "sha256": "2fa3ccbdc1798a08a5a1af3d6897ca9541b40a1ed7c3fa18bf115fca8b0ebe64",
+      "status": "interrupted-header-only",
+      "interpretation": "Partial execution evidence; no reference/scale qualification pass inferred."
+    }
+  ]
 }
