@@ -139,3 +139,50 @@ remain open. No external publication, authorship decision or empirical acceptanc
 was performed. Exact source and artifact bindings are retained in
 `benchmark/evidence/t00-t20-finalization-2026-12-15/t19-ef77-publication-source-review.json`
 and `t19-pr249-current-publication-artifact-readback.json`.
+
+## 20 December 2026 — Current-source local publication package
+
+Current remote main `06713ef8a630492d5d27075365a7b7fec863acd3` confirms the
+P0–P2 complete / P3 planned baseline. Issues #127 and #126 remain open; historical
+PRs #246, #249 and #251 are received. No open T19 PR was found before this work.
+This increment changes only T19 publication sources, its existing exporter and
+provider hand-off, focused regression tests and this track's records. Shared
+status views, rights records, scientific contracts and normative scores remain
+unchanged.
+
+- [x] Prepare the expanded methods/software-alpha manuscript and six accessible
+  local series drafts from existing qualified inputs. Independent agent content
+  review found no material unsupported claim; this is not human scholarly review.
+- [x] Derive portable BibTeX from the corrected CSL records, preserve unknown dates,
+  remove the unsupported Krita year, and reject unknown manuscript citation keys.
+- [x] Carry native authored figure/table sources and the actual abstract through
+  the existing provider; add source hashes, text equivalents, the existing licence
+  and an unchecked human-author review checklist. No diagram framework or new
+  dependency was added.
+- [x] Pass 58 focused publication tests. Two 70-file bundles compare byte-for-byte
+  with hash `sha256:9a122b0f11915af70d4683ca0fc5ebf14218dfea760b264ff22987f3b5a44cd3`.
+  The pinned provider passes eight preparation tests, readiness-manifest validation
+  and source validation. Exact source bindings are in `review-2026-12-20.json`.
+- [~] Complete final native/hosted qualification. The full harness was started but
+  the executor disconnected before a result. Local PDF creation stopped because
+  the installed TeX configuration lacks `pdflatex.fmt`; no PDF success is inferred.
+  Current-source checks, PDF/source regeneration and font/integrity review remain
+  explicit acceptance gates until their actual results are recorded.
+- [!] Human author/reference review, declarations, publication licence/category,
+  final accessibility approval, underlying empirical evidence and the existing
+  P3 stable-release criteria remain open. arXiv/Substack/OSF/dataset publication,
+  merge, pruning and archival are outside this implementation increment.
+
+The historical 49-input PR249 receipt remains a receipt for its original bytes.
+It does not qualify this expanded manuscript. The new bibliography recheck
+retrieved four of five primary sources; current Hugging Face retrieval remains
+unverified, and all five human reference reviews stay queued. No new source
+rights, human approval, scientific finding or phase promotion is recorded.
+
+A bounded native recovery subsequently generated the normal pdflatex format from
+installed resources. Its actual compilation exposed a missing title-footnote font
+base and two overfull boxes. The redundant title footnote and the two unbreakable
+labels were repaired; declarations still leave authorship unapproved. The local
+filesystem then reported zero free bytes. Final PDF/harness qualification remains
+pending; the pre-fix input identities and later layout changes are separated in
+the review receipt.

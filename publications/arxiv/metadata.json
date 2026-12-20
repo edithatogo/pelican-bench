@@ -9,12 +9,18 @@
   ],
   "abstract_status": "methods-and-software-alpha",
   "primary_category": "cs.CV",
-  "secondary_categories": ["cs.AI", "cs.HC"],
+  "secondary_categories": [
+    "cs.AI",
+    "cs.HC"
+  ],
   "license_decision": "review-required-before-submission",
   "submission_status": "not-submitted",
   "limitations": [
     "No prospective multi-model benchmark results are reported in the alpha manuscript.",
     "No human-participant calibration data have been collected.",
-    "Historical source bodies and third-party images are excluded pending rights review."
-  ]
+    "This publication package deliberately excludes historical source bodies and third-party images; bounded permission for six exact MIT SVGs does not establish empirical admission or permission for other material."
+  ],
+  "abstract": "PelicanBench provides versioned contracts for studying visual systems asked to depict an animal interacting with a mobile object. Its public pelican-on-a-bicycle anchor is supplemented by an affordance-aware candidate task set, separate generation and intervention conditions, source-independent semantic assessment, failure-retaining execution records, and a planned blinded human-calibration study. This methods/software alpha describes those contracts and their limits. Deterministic fixtures and engineering receipts support bounded claims about implementation and reproducibility; they do not establish calibrated measurement, model rankings, independent scientific reproduction, or successful skill transfer. The prospective study and its human calibration remain pending. We specify the units, denominators, provenance, rights boundaries, and qualification requirements needed before empirical comparisons can be reported. The accompanying publication package contains reproducible methods illustrations, citation metadata, and a human-author review checklist. No new empirical findings are reported, and this local draft has not been submitted or approved for publication.",
+  "abstract_review_status": "draft-unapproved",
+  "authorship_approval": "not-recorded"
 }
