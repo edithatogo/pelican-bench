@@ -186,3 +186,53 @@ labels were repaired; declarations still leave authorship unapproved. The local
 filesystem then reported zero free bytes. Final PDF/harness qualification remains
 pending; the pre-fix input identities and later layout changes are separated in
 the review receipt.
+
+## 20 December 2026 — Final local source qualification
+
+This supplements the earlier failed attempts; it does not erase them. The 19
+publication/code/test input blobs match PR #284 source commit
+`99057c5b1a9f184cfda855604047d00010470342`. This follow-up changes only T19 records,
+which are absent from the publication payload; final-head whole-tree checks remain
+required.
+
+- [x] Retest the reviewed layout fixes: 58 focused publication tests passed on
+  Python 3.14.11 in 5.64 seconds.
+- [x] Rebuild two clean publication bundles: all 70 declared payload files were
+  byte-identical, with bundle identity
+  `sha256:8525bea50aa6fb76f527a64510c2f5e581f63fd63a11b7255519ba7b58958be3`.
+- [x] Execute the received provider twice after task-local TeX configuration
+  recovery. Both `make quality` commands exited zero. The six-page PDF and
+  five-file source archive were byte-identical across builds. All 10 fonts are
+  embedded, subset and Unicode-mapped; the final TeX pass has zero overfull boxes
+  and no undefined citations or references. Two underfull table-paragraph warnings
+  remain. All six page renderings received agent visual inspection.
+- [x] Produce seven local series HTML documents with one H1 and English language
+  metadata per page; all 18 local navigation links resolve. Preserve the Markdown,
+  native figure sources, plain-text extraction and unchecked author checklist.
+- [x] Independently review the final bundle, PDF metadata, archive/source matching
+  and HTML navigation. No material discrepancy was identified within this scope.
+- [!] The provider explicitly skipped qpdf PDF audit, LaTeX lint and Vale prose
+  lint because those tools are unavailable. Exit zero does not qualify those
+  skipped checks. The PDF is untagged; PDF/UA and assistive-technology review are
+  not claimed.
+
+The exact hashes, commands, execution limits and outstanding owners/actions are
+recorded in `review-2026-12-20.json`. The prior full-harness attempts did not
+complete; the final retry and hosted-check outcomes are recorded separately
+below. Human authorship, scientific/reference and accessibility approval,
+underlying empirical qualification and P3 criteria remain open. P0–P2 remain
+complete at E2, and P3 remains planned. PR #284 remains a draft for the independent
+integrator; no scholarly publication, merge, pruning or archival is performed.
+
+### Terminal full-harness result
+
+The approved locked environment was restored successfully on Python 3.14.11.
+The unchanged `bash scripts/harness.sh` completed syntax, then its pytest process
+was killed after the progress display exceeded 75%; the final exit was **137**.
+No assertion-failure traceback was reported before termination, but no completed
+pytest summary or coverage result exists and later harness stages were not
+reached. The termination cause is unverified; an out-of-memory diagnosis is not
+inferred. The retained environment and harness logs are hashed in the review
+receipt. No further retry is running. Required final-head hosted checks and the
+skipped publication audit/lint gates remain pending; integration readiness is
+therefore false.
