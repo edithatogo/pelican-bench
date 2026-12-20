@@ -10,7 +10,7 @@ from pelicanbench.adapters import OpenAICompatibleAdapter
 from pelicanbench.runner import run_benchmark
 
 
-@pytest.mark.parametrize("case", ["http-error", "url-error", "success"])
+@pytest.mark.parametrize("case", ["http-error", "url-error", "success", "incomplete"])
 def test_provider_credential_echo_never_reaches_retained_artifacts(
     heritage, tmp_path, monkeypatch, case
 ):
@@ -31,7 +31,7 @@ def test_provider_credential_echo_never_reaches_retained_artifacts(
                     "message": {
                         "content": '<svg xmlns="http://www.w3.org/2000/svg"><text x="10" y="30">'
                         + secret
-                        + "</text></svg>"
+                        + ("</text></svg>" if case == "success" else "")
                     }
                 }
             ],
@@ -66,5 +66,7 @@ def test_provider_credential_echo_never_reaches_retained_artifacts(
             assert json.dumps(secret)[1:-1] not in text
     if case == "success":
         assert result.trials[0].metadata["credential_redacted"]
+    elif case == "incomplete":
+        assert result.failures[0].metadata["generation_metadata"]["credential_redacted"]
     else:
         assert "[REDACTED]" in result.failures[0].error_message
