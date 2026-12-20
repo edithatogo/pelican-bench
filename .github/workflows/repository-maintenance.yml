@@ -28,14 +28,14 @@ concurrency:
 jobs:
   validate:
     if: github.event_name == 'pull_request'
-    uses: edithatogo/repository-standards/.github/workflows/reusable-repository-maintenance.yml@f2ec1ba6cab492322c2f06e5d82b1f05ab9cb6c4
+    uses: edithatogo/repository-standards/.github/workflows/reusable-repository-maintenance.yml@b95483b615841565708f3ae8c0439a4df4e037e0
     with:
-      standards_revision: f2ec1ba6cab492322c2f06e5d82b1f05ab9cb6c4
+      standards_revision: b95483b615841565708f3ae8c0439a4df4e037e0
       mode: validate
 
   observe:
     if: github.event_name != 'pull_request'
-    uses: edithatogo/repository-standards/.github/workflows/reusable-repository-maintenance.yml@f2ec1ba6cab492322c2f06e5d82b1f05ab9cb6c4
+    uses: edithatogo/repository-standards/.github/workflows/reusable-repository-maintenance.yml@b95483b615841565708f3ae8c0439a4df4e037e0
     with:
-      standards_revision: f2ec1ba6cab492322c2f06e5d82b1f05ab9cb6c4
+      standards_revision: b95483b615841565708f3ae8c0439a4df4e037e0
       mode: observe
