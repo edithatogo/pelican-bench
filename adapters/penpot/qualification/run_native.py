@@ -818,9 +818,7 @@ def _native_archive(archive: Path) -> Iterator[zipfile.ZipFile]:
     """Apply the same bounded, non-extracting archive contract to each native fixture."""
     if archive.is_symlink() or not archive.is_file():
         raise ValueError(f"missing native project: {archive.name}")
-    _native_require(
-        64 <= archive.stat().st_size <= 16 * 1024 * 1024, "archive size outside bound"
-    )
+    _native_require(64 <= archive.stat().st_size <= 16 * 1024 * 1024, "archive size outside bound")
     with zipfile.ZipFile(archive) as native:
         members = native.infolist()
         _native_require(0 < len(members) <= 10_000, "member count outside bound")
@@ -999,8 +997,7 @@ def verify_prototype_export(output: Path) -> dict[str, Any]:
                     isinstance(recorded, dict)
                     and set(recorded) == set(expected) | {"fills", "strokes"}
                     and all(
-                        _native_equal(recorded.get(key), value)
-                        for key, value in expected.items()
+                        _native_equal(recorded.get(key), value) for key, value in expected.items()
                     )
                     and _native_equal(
                         _native_styles(recorded["fills"], "fills"),
@@ -1406,7 +1403,9 @@ def main() -> int:
                 not isinstance(prototype, dict)
                 or prototype.get("api_persistence_qualified") is not True
             ):
-                raise ValueError("the actual prototype interaction did not persist through reopening")
+                raise ValueError(
+                    "the actual prototype interaction did not persist through reopening"
+                )
             report["prototype_interaction"] = verify_prototype_export(output)
             report["native_receipt_sha256"] = hashlib.sha256(
                 (output / "native-qualification.json").read_bytes()

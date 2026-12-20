@@ -28,6 +28,23 @@ does not edit T21 or shared registry files. P2/P3 and all scientific gates remai
 unchanged. The four static scenes, runtime pins, permissions and original receipts
 are preserved.
 
+### Verification record
+
+The [continuation receipt](qualification-20261220.json) records the exact source,
+readback, commands, independent agent review and remaining acceptance gates.
+The complete candidate passed 121 focused Python tests; the independent reviewer
+passed 42 JavaScript and 117 Python tests. The factored verifier reproduces the
+eight-project / 374-shape historical readback exactly. Four formatter-only changes
+were then checked with Ruff; generated views and whitespace checks pass.
+
+The full local harness exited 137 during its primary coverage test stage. It did
+not complete and is not a pass. The full supplementary SVG inventory/media reread
+was interrupted by executor recovery; its completed outer archive/inventory hashes
+remain separate from the historical full capture receipt. Actual current-source
+hosted harness and native application receiving are still required. The PR stays
+draft, and this record makes no phase, scientific, playback or independent
+application-reproduction promotion.
+
 ## Current native receiving evidence — 15 December 2026
 
 The dated preparation statement below is superseded for the static native slice

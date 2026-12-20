@@ -483,9 +483,7 @@ def test_prototype_readback_binds_native_interaction_without_playback_or_applica
         pytest.fail("prototype readback must not start the application")
 
     monkeypatch.setattr(runner, "execute", unexpected_execution)
-    monkeypatch.setattr(
-        sys, "argv", ["run_native.py", "--verify-prototype-export", str(tmp_path)]
-    )
+    monkeypatch.setattr(sys, "argv", ["run_native.py", "--verify-prototype-export", str(tmp_path)])
     assert runner.main() == 0
     record = json.loads(capsys.readouterr().out)
     assert record["native_persistence_qualified"] is True
