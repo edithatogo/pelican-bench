@@ -1,0 +1,117 @@
+{
+  "schema_version": "pelicanbench.t26-hosted-readback.v1",
+  "track_id": "T26",
+  "observed_at_utc": "2026-12-20T11:39:47Z",
+  "timestamp_basis": "Clock captured after root connector metadata and official-documentation reads.",
+  "source": {
+    "repository": "edithatogo/pelican-bench",
+    "commit": "06713ef8a630492d5d27075365a7b7fec863acd3"
+  },
+  "methods": {
+    "github": "Read-only branch, issues, pull request and source connector reads.",
+    "hugging_face": "Read-only authenticated hf_whoami and hf_repo_info; separate agent also checked owner/name-filtered hf_spaces_list.",
+    "provider_documentation": "Official Spaces overview read by root and separate reconciliation agent.",
+    "live_service_transaction_performed": false,
+    "participant_data_read": false,
+    "model_calls": 0,
+    "mutations": 0
+  },
+  "account": {
+    "name": "edithatogo",
+    "is_pro": false
+  },
+  "observations": [
+    {
+      "surface": "development_dataset",
+      "id": "edithatogo/pelican-bench",
+      "kind": "dataset",
+      "status": "present",
+      "url": "https://huggingface.co/datasets/edithatogo/pelican-bench",
+      "sha": "bae6bd8cbb1f87894e4e17860f5c8109c672fbb7",
+      "visibility": "public",
+      "scope": "Current metadata matches the retained development revision. Exported bytes were not downloaded again."
+    },
+    {
+      "surface": "static_explorer",
+      "id": "edithatogo/pelican-bench-explorer",
+      "kind": "space",
+      "status": "present",
+      "url": "https://huggingface.co/spaces/edithatogo/pelican-bench-explorer",
+      "sha": "38870c9bbbc083b9d4fe5641b5e7ec88b603ba23",
+      "visibility": "public",
+      "sdk": "static",
+      "runtime_stage": "RUNNING",
+      "scope": "Provider runtime metadata, not participant collection or current live-page verification."
+    },
+    {
+      "surface": "openenv",
+      "id": "edithatogo/pelican-bench-openenv",
+      "kind": "space",
+      "status": "not_found_or_not_visible_to_connected_account",
+      "connector_error_code": "not_found",
+      "scope": "Does not prove nonexistence or absence through a different account."
+    },
+    {
+      "surface": "participant_service_and_private_response_store",
+      "status": "target_identifiers_not_configured_in_inspected_contracts",
+      "space_id": null,
+      "response_dataset_id": null,
+      "exact_repository_metadata_query_performed": false,
+      "scope": "Publisher declares dataset/explorer/OpenEnv only. HTTP V2 is loopback-only; no production target was invented."
+    }
+  ],
+  "provider_policy": {
+    "url": "https://huggingface.co/docs/hub/spaces-overview",
+    "verified_at_observation": true,
+    "summary": "Creating a personal Docker Space requires PRO. CPU Basic's lack of hourly compute charge does not waive the creation-plan requirement. No new plan or resource requested."
+  },
+  "issues": [
+    {
+      "number": 234,
+      "state": "open",
+      "work_package_state": "partial",
+      "evidence_level": "E2"
+    },
+    {
+      "number": 236,
+      "state": "open",
+      "work_package_state": "blocked",
+      "evidence_level": "E0"
+    },
+    {
+      "number": 238,
+      "state": "open",
+      "phase_status": {
+        "P0": "complete",
+        "P1": "complete",
+        "P2": "partial",
+        "P3": "planned"
+      },
+      "evidence_level": "E2"
+    }
+  ],
+  "received_implementation": {
+    "operations_profile": "pelicanbench.human-collection-operations.v2",
+    "source_hashes_match_retained_t07_receipt": true,
+    "source_sha256": {
+      "src/pelicanbench/human_collection_operations_v2.py": "sha256:75b9dadf7de199284a6b1d6a949a0e79e8270fc98e8357f6e181bff375613c01",
+      "src/pelicanbench/human_collection_http_v2.py": "sha256:af93c12ef309d2491cbe903ef54109416460d63ad547833029fbe0d0acaaa4d3",
+      "src/pelicanbench/human_collection_v2.py": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7",
+      "src/pelicanbench/human_study_exchange.py": "sha256:bbf38bd6eae2e500bdabce990a450c435c15c579188119e37883199faf01991c"
+    },
+    "retained_receipt": "benchmark/evidence/t00-t20-finalization-2026-12-15/t07-operations-qualification.json"
+  },
+  "historical_container_evidence": {
+    "receipt": "benchmark/evidence/track-completion-2026-12-15/t11-openenv-hosted-9d68ddf-receipt.json",
+    "github_run": "https://github.com/edithatogo/pelican-bench/actions/runs/49479664380",
+    "scope": "Historical E2 CI/container evidence; not current live hosted acceptance or a rerun by this metadata readback."
+  },
+  "production_acceptance": false,
+  "status_promotion": false,
+  "limitations": [
+    "No current production identity/delivery, TLS, private-storage, consent/export/withdrawal, restore or external-erasure transaction was exercised.",
+    "No production endpoint or private store was probed without an identified authorized target.",
+    "No private response data, bearer-token values, account IDs or credential scopes are retained.",
+    "Local reopening and managed snapshots do not establish backup restoration; operations V2 has no restore API."
+  ]
+}

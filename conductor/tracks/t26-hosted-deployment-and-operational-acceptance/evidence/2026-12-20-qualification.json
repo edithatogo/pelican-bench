@@ -1,0 +1,123 @@
+{
+  "schema_version": "pelicanbench.t26-local-qualification.v1",
+  "track_id": "T26",
+  "report_date": "2026-12-20",
+  "date_context": "Australia/Brisbane",
+  "base_commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+  "scope": "Synthetic composition of the received operations profile and existing ASGI participant adapter; local preparation only.",
+  "source_test": {
+    "path": "tests/integration/test_t26_operational_http_v2.py",
+    "sha256": "sha256:e941e134524ce7e8bc2078e271bde3c636de6a72db962f74d524b5589bc1a1b5"
+  },
+  "runtime": {
+    "python": "3.14.11",
+    "uv": "0.13.15"
+  },
+  "focused_regression": {
+    "command": "python -m pytest -q tests/integration/test_t26_operational_http_v2.py tests/integration/test_human_collection_operations_v2.py tests/integration/test_human_collection_http_v2.py tests/integration/test_human_collection_v2.py --junitxml=<private report>",
+    "passed": 138,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 48.187,
+    "log_sha256": "sha256:cf784795689713c63c734b93b94ed61dbaeae026bf52f0fab4566c9ed2e89f98"
+  },
+  "standalone_operations": {
+    "checks": [
+      "expired-invitation-reissue",
+      "persisted-independent-anchor-restart",
+      "expired-grant-rotation",
+      "original-withdrawal-deadline-preserved",
+      "old-grants-revoked",
+      "legacy-service-reopen-rejected",
+      "managed-export-and-backup-erased",
+      "other-participant-active-rows-preserved"
+    ],
+    "collection_authorized": false,
+    "evidence_level": "E2",
+    "external_copies_erased": false,
+    "final_checkpoint_sha256": "sha256:15ba3be30470e0a9fe5f17baf24b67b844a53ba11c727bdc3e2cb81f0c8978cb",
+    "managed_copies_erased": 2,
+    "model_calls": 0,
+    "network_calls": 0,
+    "passed": true,
+    "production_qualified": false,
+    "real_participants": 0,
+    "runtime": {
+      "python": "3.14.11",
+      "sqlite": "3.55.0"
+    },
+    "schema_version": "pelicanbench.human-collection-operations-qualification.v2",
+    "source_hashes": {
+      "scripts/qualify_human_collection_operations_v2.py": "sha256:0e57cb7573eff8ad99a5b6e9ca92136c8b78a2001b1acae1fe37d6e53fd6832b",
+      "src/pelicanbench/human_collection_http_v2.py": "sha256:af93c12ef309d2491cbe903ef54109416460d63ad547833029fbe0d0acaaa4d3",
+      "src/pelicanbench/human_collection_operations_v2.py": "sha256:75b9dadf7de199284a6b1d6a949a0e79e8270fc98e8357f6e181bff375613c01",
+      "src/pelicanbench/human_collection_v2.py": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7",
+      "src/pelicanbench/human_study_exchange.py": "sha256:bbf38bd6eae2e500bdabce990a450c435c15c579188119e37883199faf01991c"
+    },
+    "synthetic_only": true,
+    "synthetic_rows_after_withdrawal": 11,
+    "synthetic_rows_before_withdrawal": 22
+  },
+  "independent_review": {
+    "role": "Separate engineering-agent reviewer in the same executor",
+    "material_findings_remaining": 0,
+    "new_test_passed": 1,
+    "failed": 0,
+    "duration_seconds": 5.597,
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "relative_links": "all resolve",
+    "source_hashes": "all four readback hashes match actual source",
+    "correction": "Relative documentation links were corrected before final readback.",
+    "independent_operational_reproduction": false,
+    "human_witness": false
+  },
+  "full_local_harness": {
+    "command": "uv run --locked --extra dev bash scripts/harness.sh",
+    "status": "incomplete",
+    "exit_code": 137,
+    "last_stage": "pytest with coverage",
+    "observation": "The shell reported the pytest process as Killed; no complete pytest result or HARNESS_OK was emitted. Cause not established.",
+    "log_sha256": "sha256:65f809865831ddba69ba25b64844b5e84b318e319b71f22c5542a7f321b1880c",
+    "gate_passed": false
+  },
+  "optional_loopback_http": {
+    "status": "not_verified",
+    "first_attempt": "The optional runtime raised ImportError for PIL.Image after executor reconnection.",
+    "repair": "The same locked 68-package environment was reinstalled successfully; the retry was interrupted by executor reconnection before a receipt was retained.",
+    "current_receipt_present": false
+  },
+  "interruptions": [
+    "Executor repeatedly reconnected; early /tmp artifacts were lost and were not counted as retained evidence.",
+    "An optional-runtime copy attempt failed with no space left on device. Task-owned partial environments were replaced using the existing uv cache, without lock or dependency changes."
+  ],
+  "unavailable_local_tools": [
+    "Entire CLI",
+    "Docker",
+    "Cargo"
+  ],
+  "hosted_required_checks": {
+    "status": "pending",
+    "gate_passed": false
+  },
+  "boundaries": {
+    "real_participants": 0,
+    "model_calls": 0,
+    "new_production_credentials": 0,
+    "external_deployments": 0,
+    "collection_authorized": false,
+    "production_qualified": false,
+    "tls_qualified": false,
+    "backup_restoration_qualified": false,
+    "external_copies_erased": false,
+    "native_assistive_technology_qualified": false,
+    "phase_status": {
+      "P2": "partial",
+      "P3": "planned"
+    },
+    "evidence_level": "E2",
+    "participant_package_state": "blocked",
+    "participant_package_evidence_level": "E0"
+  }
+}

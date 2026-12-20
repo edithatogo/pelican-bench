@@ -46,3 +46,39 @@ State: `blocked`. Evidence: `E0`.
 - [ ] Verify original package criteria, detailed protocols and release-blocker criteria before proposing P3 closure.
 
 No successor P3 is complete. Future closure requires its own evidence and authorized decisions. The engineering archive is received only after the approved implementation, independent review, full harness and protected CI gates pass.
+
+## Current-source qualification — 20 December 2026
+
+Baseline: remote main `06713ef8a630492d5d27075365a7b7fec863acd3`, received
+in an isolated worktree with Conductor plugin
+`6e8f9a860bcdd6a2c423473c12e745200688c633`. No T26-owned PR was open at
+initial reconciliation. Later open PRs #268 (prompt registry) and #269 (T21)
+touch different paths. The shared T20 maintenance work is not part of this slice.
+
+- [x] Reconcile the current Hub metadata and received T07 operations profile.
+  The dataset and static explorer retain their recorded revisions. The known
+  OpenEnv target is absent or not visible to the connected account; production
+  participant/store targets are not configured in the inspected contracts.
+  Evidence: [readback](evidence/2026-12-20-hosted-readback.json).
+- [~] Qualify the existing operations store through the existing participant
+  request adapter using generated examples. The new focused ASGI integration
+  check and 138-test surrounding regression passed. Independent engineering
+  review reran the new test successfully. The standalone operations exercise
+  passed with 22 synthetic rows, two managed copies erased and 11 rows retained.
+  The local full harness was killed during pytest (exit 137), so its gate is
+  incomplete; the optional loopback retry has no retained success receipt.
+  Existing required hosted checks remain pending. Evidence:
+  [qualification](evidence/2026-12-20-qualification.json). The core, UI, scoring, study contracts and dependency locks are
+  unchanged.
+- [x] Prepare the [operational acceptance packet](operational-acceptance.md),
+  including repeatable local commands, T27/T07 responsibilities and the exact
+  missing owner decisions and hosted checks. Managed snapshot creation and
+  intact-store reopening do not establish backup restoration; the received
+  operations API deliberately provides no restore operation.
+- [!] Live hosting, TLS, identity/delivery, private hosted response storage,
+  governed consent/export/withdrawal, external-copy erasure and witnessed
+  restoration remain open. No new hosting entitlement, credential, publication,
+  paid resource, participant collection or human acceptance is authorized here.
+
+P2 remains partial, P3 planned, E2; T26-P3-W01 remains blocked at E0.
+No shared generated registry or other track record is changed by this slice.
