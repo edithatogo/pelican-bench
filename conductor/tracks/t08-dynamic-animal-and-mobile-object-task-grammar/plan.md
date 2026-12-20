@@ -25,10 +25,19 @@
 
 - [x] Task: Separate scenario, prompt, condition, trial and evaluation identities.
 - [x] Task: Implement affordance-aware compatibility and four interface strata.
-- [x] Task: Commit the 33-task prospective V1 pilot and task-set hash.
+- [x] Task: Preserve the 33-task alpha and received 113-prompt, 81-scenario candidate with its nine-task canary and frozen prospective allocation.
+- [~] Task: Qualify complete candidate content against the received prospective task-set hash, verify existing identity/coverage/allocation/leakage controls, and record independent review and native gates.
 - [ ] Task: Run the pilot and estimate empirical coverage, difficulty and prompt sensitivity.
 
 **Current limitation:** The task system is E2 fixture-verified; prospective item calibration remains open.
+
+**20 December 2026 reconciliation:** See the
+[qualification and remaining-gate record](./qualification-2026-12-20.md) and
+[machine-readable receipt](./verification-2026-12-20.json).
+The frozen 113-prompt candidate and 2,178-cell prospective plan are preserved.
+The current grammar's 0.3.0 version does not establish regeneration of the
+candidate's declared 0.4.0 confirmatory rows. Complete source reconstruction,
+qualified prospective execution and empirical difficulty remain open.
 
 ## P3 Hardened
 
