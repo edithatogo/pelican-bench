@@ -364,12 +364,21 @@ D067 selects the minimum received central accessibility control and a local
 [accessibility statement](../../../ACCESSIBILITY.md). The FAIR action keeps its
 executable pin and corrects only the version annotation to the actual upstream tag.
 
-- [~] Add surface-specific guidance and navigation, then advance the independent
+- [x] Add surface-specific guidance and navigation, then advance the independent
   community action pin while preserving maintenance authority and frozen inputs.
-- [~] Qualify the new policy with its existing negative tests, the actual local
+- [x] Qualify the new policy with its existing negative tests, the actual local
   consumer, independent source review and the unchanged complete harness.
-- [ ] Receive final-head protected checks and actual receiving-main community
+- [x] Receive final-head protected checks and actual receiving-main community
   and FAIR observations; retain any unobserved updater refresh explicitly.
+
+[PR #263](https://github.com/edithatogo/pelican-bench/pull/263) received at
+`94c948fbd886afc16483ec0dd7f6cb1e7281ea30`. The complete local harness passed;
+the selected central suite passed 80 tests and the actual receiving community
+artifact passed all eight checks. The [receiving FAIR advisory](https://github.com/edithatogo/pelican-bench/actions/runs/49790126743)
+ran successfully and observed repository, licence and citation recommendations.
+It retained registry/checklist non-detections and a warning that recent README
+changes might not yet be reflected. No hosted dependency-updater refresh or
+new FAIR preservation qualification is claimed.
 
 The [standards record](../../../docs/repository-standards.md#community-accessibility-follow-on--16-december-2026)
 preserves historical assessment scope. Product accessibility, participant

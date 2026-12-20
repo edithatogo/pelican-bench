@@ -68,6 +68,14 @@ the nonexistent `v0.2.1` spelling is removed. The dashboard's prior lookup warni
 remains a dated observation until an actual updater refresh confirms its status.
 This correction neither upgrades howfairis nor changes the provisional FAIR result.
 
+[PR #263](https://github.com/edithatogo/pelican-bench/pull/263) received at
+`94c948fbd886afc16483ec0dd7f6cb1e7281ea30`. Its selected central suite passed
+80 tests, the complete local harness passed, and the actual receiving community
+artifact passed all eight controls. The [receiving FAIR observation](https://github.com/edithatogo/pelican-bench/actions/runs/49790126743)
+detected repository, licence and citation recommendations, retained registry and
+checklist non-detections, and warned that recent README changes might not yet be
+reflected. That observation preserves the provisional assessment and cache caveat.
+
 ## Adopted controls
 
 | Area | Implementation and evidence | Scope of the claim |
@@ -88,7 +96,7 @@ This correction neither upgrades howfairis nor changes the provisional FAIR resu
 | Reproduction accuracy | Generated `reproduce.sh` reads the final ID from the manifest it verifies. | Regression checks verify the reported ID and artifact fixity. The repair changes no normative scorer or frozen protocol input. |
 | Property-based testing | [Generated safety/state properties](../tests/property/test_generated_safety_properties.py) and [extended assurance](../.github/workflows/assurance-depth.yml) select the 1,000-example CI profile, with recorded seed, actual statistics and source hashes. | Ten Hypothesis properties complement three deterministic property/invariant tests. Finite spaces can exhaust early; passing generated cases are not a count of unique serialized inputs. |
 | Fuzzing | Existing seeded and Python line-guided campaigns, plus three-seed extended campaigns and the [synthetic corpus with bounded reduction and replay](fuzz-corpus.md). External process deadlines and failure receipts remain active. | Line guidance covers thirteen mutation families. The separate checksum-bound corpus retains exact failing inputs and reports exhausted reduction budgets. Native edge instrumentation, evolving corpora and sustained independent campaigns remain open. |
-| Mutation analysis | Nine mandatory smoke sentinels, the complete scheduled/manual mutmut campaign, the separate intact-decorator campaign and [provider-redaction survivor rechecks](provider-redaction-mutation.md). | The received ef77 native campaign killed 3,677 of 5,122 tested mutants and retains 1,445 survivors. The separate 54-hypothesis method campaign records 51 kills and three bounded equivalent outcomes. Targeted rechecks do not replace that native denominator. |
+| Mutation analysis | Nine mandatory smoke sentinels, the complete mutmut campaign, the separate intact-decorator campaign, [provider-redaction survivor rechecks](provider-redaction-mutation.md) and [bounded native outcome witnesses](native-mutation-replay.md). | The historical ef77 native campaign killed 3,677 of 5,122 tested mutants and retains 1,445 survivors. The separate 54-hypothesis method campaign records 51 kills and three bounded equivalent outcomes. The new native diagnostic preserves raw outcomes and separates cleanup failures from witnessed test failures; targeted rechecks do not replace a full native denominator. |
 | CPU and memory profiling | [Bounded fixture profiler](profiling.md), uninstrumented timing samples, cProfile, separate tracemalloc and Linux peak RSS, source/output binding and a scheduled workflow. | Measured resource diagnostics and execution guards are implemented. A stable versioned performance-regression budget needs further workload and noise qualification. |
 
 ## Existing capabilities retained
