@@ -21,6 +21,6 @@ concurrency:
 
 jobs:
   reconcile:
-    uses: edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@9459504b611beb7d1b6f35a0e36955ec6bf13131
+    uses: edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@f2ec1ba6cab492322c2f06e5d82b1f05ab9cb6c4
     with:
-      standards_revision: 9459504b611beb7d1b6f35a0e36955ec6bf13131
+      standards_revision: f2ec1ba6cab492322c2f06e5d82b1f05ab9cb6c4

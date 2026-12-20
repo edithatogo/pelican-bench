@@ -23,14 +23,55 @@ class MaintenanceConfigurationTests(unittest.TestCase):
         self.assertEqual(calls, [revision])
         self.assertEqual(inputs, [revision])
         workflow = (ROOT / ".github/workflows/repository-maintenance.yml").read_text()
-        checkouts = re.findall(
-            r"repository: edithatogo/repository-standards\s+ref: ['\"]?([a-z0-9]+)",
-            workflow,
+        calls = re.findall(r"reusable-repository-maintenance\.yml@([a-z0-9]+)", workflow)
+        inputs = re.findall(r"standards_revision: ([a-z0-9]+)", workflow)
+        self.assertEqual(calls, [revision, revision])
+        self.assertEqual(inputs, [revision, revision])
+
+    def test_consumer_calls_central_code_without_local_executable_steps(self):
+        workflow = (ROOT / ".github/workflows/repository-maintenance.yml").read_text()
+        self.assertNotIn("steps:", workflow)
+        self.assertNotRegex(workflow, r"(?m)^\s+run:")
+        self.assertNotIn("actions/checkout", workflow)
+        self.assertNotIn("scripts/repository_maintenance.py", workflow)
+        self.assertEqual(workflow.count("mode: validate"), 1)
+        self.assertEqual(workflow.count("mode: observe"), 1)
+        self.assertIn("if: github.event_name == 'pull_request'", workflow)
+        self.assertIn("if: github.event_name != 'pull_request'", workflow)
+        self.assertFalse((ROOT / "scripts/repository_maintenance.py").exists())
+        self.assertFalse((ROOT / "tests/contract/test_repository_maintenance.py").exists())
+
+    def test_native_checks_and_benchmark_preservation_remain_bound(self):
+        lock = json.loads((ROOT / ".github/repository-maintenance.json").read_text())
+        self.assertEqual(lock["default_branch"], "main")
+        self.assertEqual(lock["agent"]["track"], "t20-maturity-drift-releases-and-maintenance")
+        self.assertEqual(
+            lock["required_checks"],
+            [
+                "python (3.14)",
+                "python-quality",
+                "installed-wheel",
+                "privacy-and-secrets",
+                "renderer-bridge",
+                "rust",
+                "audit",
+                "ontology-shacl",
+            ],
         )
-        self.assertEqual(checkouts, [revision, revision])
+        self.assertTrue(lock["dependency_updates"]["native_required_checks"])
+        directives = " ".join(lock["preservation_directives"])
+        self.assertIn("all benchmark contracts", directives)
+        self.assertIn("scripts/harness.sh", directives)
+        self.assertIn(
+            "no inference, write, rerun, merge, publication or release authority", directives
+        )
 
     def test_observers_do_not_wake_each_other_or_request_write_permissions(self):
-        names = {"Repository maintenance", "Merge conflict reconciliation"}
+        names = {
+            "Repository maintenance",
+            "Reusable repository maintenance",
+            "Merge conflict reconciliation",
+        }
         for filename in ("repository-maintenance.yml", "merge-conflict-reconcile.yml"):
             text = (ROOT / ".github/workflows" / filename).read_text()
             self.assertNotRegex(text, r"(?m)^\s+pull_request_target:")

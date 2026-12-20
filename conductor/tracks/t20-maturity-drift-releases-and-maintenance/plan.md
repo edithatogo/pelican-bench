@@ -374,3 +374,26 @@ executable pin and corrects only the version annotation to the actual upstream t
 The [standards record](../../../docs/repository-standards.md#community-accessibility-follow-on--16-december-2026)
 preserves historical assessment scope. Product accessibility, participant
 acceptance, FAIR preservation, T20 P2/P3 and scientific promotion remain open.
+
+## Shared maintenance observer — 20 December 2026
+
+D069 moves the maintained observer and behavioral tests into the existing central
+F03 adoption path. PelicanBench retains its configuration, thin caller and native
+integration guards. [Producer PR #626](https://github.com/edithatogo/repository-standards/pull/626)
+owns the shared implementation and generated-file contract.
+
+- [x] Prepare the generated consumer configuration and reusable caller; preserve
+  repository identity, all eight native check names, agent bounds and Renovate
+  scope. Couple the conflict caller to the same source revision.
+- [x] Obtain independent consumer review and pass all eight configuration guards.
+  Confirm central behavioral coverage, including the six real-collector fairness
+  cases, before removing the local implementation and duplicate tests.
+- [~] Receive the producer, bind the final consumer pin and qualify the unchanged
+  native harness and protected PR checks. Retain interrupted local runs explicitly.
+- [ ] Verify actual receiving-main native checks and observer execution, then
+  confirm the central drift check reports no managed-file changes.
+
+The [maintenance runbook](../../../docs/repository-maintenance.md) describes the
+repeatable deployment commands and their limits. Native checks remain merge
+authority. This migration does not commission an unattended agent or F03 writer,
+change repository settings, resolve held research evidence or advance T20 P2/P3.
