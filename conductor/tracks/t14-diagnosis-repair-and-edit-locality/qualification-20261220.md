@@ -57,14 +57,22 @@ Conductor submodule `6e8f9a860bcdd6a2c423473c12e745200688c633`.
 | Existing longitudinal/repair tests on unchanged base | 5 passed |
 | New malformed-pair regression on unchanged base | 2 failed: expected exception was not raised |
 | Focused existing and new repair tests after the fix | 16 passed |
-| D044 pending-freeze validator on base | Passed; ratings and downstream gates remain unauthorized |
+| D044 pending-freeze validator on base and after the fix | Both passed; ratings and downstream gates remain unauthorized |
 | Separate agent review of applied source and tests | No substantive findings; engineering review only |
-| Full harness and final source-bound checks | Pending; do not infer a pass from the focused tests |
+| Ruff check and formatter check | Both passed for the source and new tests |
+| Generated issue manifest and Conductor views | Passed: 28 tracks, 112 phases, five retained release blockers; views current |
+| Local full harness at commit `30395aa` | Entered the test phase, then executor transport recovery timed out; no completed result |
+| Candidate hosted gate | Use the source-bound run receipts in [PR #270](https://github.com/edithatogo/pelican-bench/pull/270); verify the final candidate head before integration |
 
 Local storage/runtime interruptions occurred before implementation and during the
 first patch attempt. The failed patch had not changed the scorer. After recovery,
 the worktree was inspected, the patch applied once, and the locked environment
-restored. Interrupted work is not counted as a successful test. The Entire CLI
+restored. The later full-harness attempt also lost executor transport. The GitHub
+connector carried the reviewed five-file change to initial candidate
+`e338d89ddf8a8565da1151ab80df399938ec04ea`, tree
+`8518658e12d4e7d56453eae14c74d47f8a87161a`; remote file readback and a separate
+agent review verified the submitted source and scope. Interrupted work is not
+counted as a successful test. The Entire CLI
 was unavailable; no development-session checkpoint is claimed.
 
 The existing base CI
@@ -92,6 +100,9 @@ transfer that route's authority to participants.
 
 The implementation agent prepares one focused PR. The designated integrator owns
 protected integration, receiving-main checks, branch pruning and archival.
+[PR #270](https://github.com/edithatogo/pelican-bench/pull/270) retains the live
+candidate execution record. The engineering tasks stay in progress until the
+required candidate gates are observed; the wider scientific gates remain open.
 No shared registry, workflow, decision log, learning ledger or other track is
 edited here. Track phase/status metadata stays unchanged. Final readiness must
 be assessed against the actual candidate checks and review, without closing the

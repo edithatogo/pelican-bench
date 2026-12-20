@@ -10,6 +10,12 @@
   than a required rater. Record actual local checks and independent agent code review;
   keep P2/P3 partial, E2 and all scientific authority gates unchanged.
 
+Evidence: [qualification and gate handoff](./qualification-20261220.md) and
+[PR #270](https://github.com/edithatogo/pelican-bench/pull/270). Sixteen focused
+tests, Ruff, both generated-view checks and the post-fix D044 validator pass.
+The local full-harness attempt was interrupted; retain it separately from the
+candidate's hosted results. The existing 90% coverage and all required gates apply.
+
 ## Code-only engineering delivery, 2026-08-31
 
 - [x] Validate reusable canvas, longitudinal, explorer and ontology checks plus the
