@@ -397,10 +397,33 @@ owns the shared implementation and generated-file contract.
 - [x] Obtain independent consumer review and pass all eight configuration guards.
   Confirm central behavioral coverage, including the six real-collector fairness
   cases, before removing the local implementation and duplicate tests.
-- [~] Receive the producer, bind the final consumer pin and qualify the unchanged
-  native harness and protected PR checks. Retain interrupted local runs explicitly.
+- [x] Receive the producer and bind the final coupled consumer pin to
+  `b95483b615841565708f3ae8c0439a4df4e037e0` from producer PR #626.
+- [~] Qualify that final pin with the unchanged native harness and protected PR
+  checks. Retain interrupted local runs explicitly.
 - [ ] Verify actual receiving-main native checks and observer execution, then
   confirm the central drift check reports no managed-file changes.
+
+Candidate `0f169f293d283956edcd10521a22a64db6084309` in
+[PR #265](https://github.com/edithatogo/pelican-bench/pull/265) passed all eight
+required native checks and the shared configuration validation. Its unchanged
+[hosted Python harness](https://github.com/edithatogo/pelican-bench/actions/runs/50595890417/job/156119728109)
+reported 2,735 passes, six skips, 11 passing subtests and 92.46% combined coverage.
+Independent artifact review verified all six CI receipt bindings, including the
+original coverage XML, and 22 Linux clean-clone integrity checks against the
+reviewed merge tree. A further 49 cross-platform integrity checks verified both
+clean-clone receipts and byte-identical replay artifacts; the macOS harness
+reported 2,730 passes, 11 skips and 11 passing subtests with the same 92.46%
+combined coverage. PR #265 was received at
+`747c78a2deac3c3b5b9e7c59ee760e2ac22308a6` with the verified candidate tree
+`0d477f7f3a348b855f73d65ac480d5e5e474ff98`. The interrupted local runs remain
+retained; their missing tracebacks are not assigned a retrospective cause.
+The producer was subsequently received by ordinary protected squash at the pin
+above; its tree is `e6fc3e931fffb0b4d81aea5b914e9a7d376cf8fb`. Independent
+integration review verified the combined central tree, and the consumer files
+were regenerated from that clean received source. Final-pin candidate and
+receiving-main observations remain separate requirements above; subsequent
+results belong in the linked PR receiving records.
 
 The [maintenance runbook](../../../docs/repository-maintenance.md) describes the
 repeatable deployment commands and their limits. Native checks remain merge
