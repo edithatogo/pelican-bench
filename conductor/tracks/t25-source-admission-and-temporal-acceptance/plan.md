@@ -45,3 +45,15 @@ No successor P3 is complete. Future closure requires its own evidence and author
 These preparation results do not close the inherited unfinished tasks, promote
 P3/E2, or establish independent empirical acceptance. The designated integrator
 owns merging and receiving verification.
+
+## Engineering verification follow-up — 21 December 2026
+
+- [x] Reconcile current receiving main `b5460a87cfdc63ae0df83a93be85f017f528c150` against PR [#271](https://github.com/edithatogo/pelican-bench/pull/271), head `87aa6b5eb3d697b162b729162a6b7b665236f843`. Two intervening main commits only change conductor prompt documentation and T22's plan; none overlaps the eight T25 candidate files. The tested PR merge `60c6d0b3dd1b4f53aa6d9d67afef448fdf8a80d4` is not a receiving-main commit.
+- [x] Verify the [complete hosted harness](https://github.com/edithatogo/pelican-bench/actions/runs/50622391952/job/156202735371): Python 3.14.11, 2,752 passed, nine skipped, 11 subtests passed, 92.46% combined coverage against 90%, and `HARNESS_OK`. The earlier local exit-137 runs remain unsuccessful historical observations, not replacements for the hosted result.
+- [x] Retest the retained pytest-randomly seed `3165855789` without weakening the test suite: 2,755 passed, six skipped, 11 subtests passed, 92.54% coverage; the unidentified historical failure did not reproduce. This was the pytest stage, not a second complete harness or an explanation of the historical failure.
+- [x] Confirm [all eight active required GitHub checks](https://github.com/edithatogo/pelican-bench/rules/29489015) passed at the exact candidate head. The 28 total observed checks comprise 26 successes, one conditional skip and one failed native replay; the skip and failure are not successes.
+- [!] The [native replay failed](https://github.com/edithatogo/pelican-bench/actions/runs/50622391945/job/156213435988) because copied fixture profiling did not resolve `git rev-parse HEAD`. Existing [T17 PR #277](https://github.com/edithatogo/pelican-bench/pull/277) owns the separate shared Git-context repair and still needs its own qualification and receiving CI. No competing T25 repair or native campaign is authorized by this receipt.
+- [!] Original artifact-bound generation/execution provenance, calibrated semantic observations, prespecified estimable temporal comparison with justified uncertainty, and independently witnessed empirical operations/recovery remain absent. Zero artifacts qualify for temporal inference; null estimates do not mean a measured zero effect.
+- [!] The designated integrator must accept a current-head independent review, normally receive the qualified code slice after resolving its shared CI dependency, and verify receiving-main checks. Benchmark steward and source/measurement/operations owners retain all empirical and release decisions.
+
+See [the 21 December exact-head reconciliation](evidence/receiving-reconciliation-2026-12-21.json). All inherited P3 obligations, incident/archival and stable-release gates stay open. T25 remains E2 / P3 partial; there is no normative score-compatibility or release change.
