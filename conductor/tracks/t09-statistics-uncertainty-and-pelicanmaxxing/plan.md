@@ -133,3 +133,9 @@ and [session-review.json](../../../benchmark/evidence/advisory/t09/qualification
 The candidate is prepared as a successor of the existing draft; receiving branch
 and main evidence remain with the incumbent integrator.
 
+## WP02: adjusted Pelicanmaxxing index — 22 December 2026
+
+- [~] Implement the segregated, equally weighted finite-panel interaction and same-interface/relation contrast. Twenty-one focused tests pass; six paired synthetic controls include the actual unchanged frozen function. The historical -0.2 false interaction becomes zero. See [WP02 implementation and handoff](./wp02-adjusted-index-20261222.md).
+- [~] Verify conditional descriptive uncertainty with a predeclared independent-block development control. Retain all 400 outcomes and observed 90.0%/94.5% coverage at nominal 95%; this is not coverage qualification.
+- [!] Complete full locked harness, independent Conductor/statistical review, actual allocation and admitted data linkage, bridge-required compatibility and promotion decision. The existing frozen score and all earlier failed scientific gates remain unchanged.
+
