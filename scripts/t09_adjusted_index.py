@@ -208,10 +208,10 @@ def adjusted_index(
                 prompt_values = []
                 for prompt in prompts:
                     prompt_values.append(
-                        means[(block, prompt, animal, obj)]
-                        - mean(means[(block, prompt, animal, o)] for o in others)
-                        - mean(means[(block, prompt, a, obj)] for a in other_animals)
-                        + mean(means[(block, prompt, a, o)] for a in other_animals for o in others)
+                        means[block, prompt, animal, obj]
+                        - mean(means[block, prompt, animal, o] for o in others)
+                        - mean(means[block, prompt, a, obj] for a in other_animals)
+                        + mean(means[block, prompt, a, o] for a in other_animals for o in others)
                     )
                 block_values[block] = mean(prompt_values)
             values = list(block_values.values())
