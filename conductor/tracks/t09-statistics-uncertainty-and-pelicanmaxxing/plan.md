@@ -124,3 +124,12 @@ acceptance thresholds remain unchanged. Shared status/registry files are not edi
 
 Evidence and coordinator handoff: [qualification-20261221.md](./qualification-20261221.md)
 and [session-review.json](../../../benchmark/evidence/advisory/t09/qualification-20261221/session-review.json).
+## WP01: finite-sample inference alternatives — 21 December 2026
+
+- [~] Prepare advisory interval alternatives and common-refit comparison. Eight methods, 17 focused local tests, 4,000 corrected Gaussian reference datasets and an eight-dataset independent statsmodels smoke are evidenced in [the WP01 execution handoff](./wp01-inference-alternatives-20261221.md).
+- [!] Execute all predeclared actual grouped-REML smoke/development shards in the pinned runtime; complete the unchanged locked harness and independent Conductor review. Seven of eight independent-library smoke datasets fail the unchanged 95% successful-refit requirement. No winner or coverage qualification is inferred.
+- [!] Agree final estimands, boundary policy, resources and independent evaluation before selecting or qualifying a replacement inference method. All original acceptance failures and scientific gates remain unchanged.
+
+The candidate is prepared as a successor of the existing draft; receiving branch
+and main evidence remain with the incumbent integrator.
+
