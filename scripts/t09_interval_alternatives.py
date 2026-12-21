@@ -96,9 +96,7 @@ def intervals(
     return result
 
 
-def satterthwaite_df(
-    design: Matrix, kernels: Sequence[Matrix], variances: Matrix
-) -> Matrix | None:
+def satterthwaite_df(design: Matrix, kernels: Sequence[Matrix], variances: Matrix) -> Matrix | None:
     """Bounded interior-only expected-REML-information delta approximation.
 
     For each coefficient v = diag((X' V^-1 X)^-1), use
@@ -116,8 +114,7 @@ def satterthwaite_df(
     if theta.shape != (len(kernels),) or not np.isfinite(theta).all() or np.any(theta <= 0):
         return None
     if not np.isfinite(x).all() or any(
-        k.shape != (n, n) or not np.isfinite(k).all() or not np.allclose(k, k.T)
-        for k in kernels
+        k.shape != (n, n) or not np.isfinite(k).all() or not np.allclose(k, k.T) for k in kernels
     ):
         return None
     try:
