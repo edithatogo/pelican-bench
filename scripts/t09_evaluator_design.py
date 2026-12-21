@@ -9,6 +9,7 @@ import itertools
 import json
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from operator import itemgetter
 from pathlib import Path
 from typing import Any
 
@@ -378,7 +379,7 @@ def compare(artifacts: list[Artifact], panel: dict[str, str], minimum: int) -> d
     def minimum_workload(candidates):
         if not candidates:
             return None
-        return min(candidates, key=lambda o: (o["ratings"], o["assignment_sha256"]))["assignment_sha256"]
+        return min(candidates, key=itemgetter("ratings", "assignment_sha256"))["assignment_sha256"]
 
     return {
         "minimum_families": minimum,
