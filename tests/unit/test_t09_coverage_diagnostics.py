@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import runpy
 from pathlib import Path
 
@@ -118,6 +119,47 @@ def test_requested_denominator_retains_point_failure_and_unavailable_interval(di
     assert cell["misses_above_truth"] == 1
     assert result["evidence_validation_passed"] is True
     assert result["coverage_gate_passed"] is False
+
+
+def test_wilson_recount_accepts_platform_roundoff(diagnostic, report, monkeypatch):
+    stored = report["result"]["settings"][0]["coefficient_diagnostics"]["beta"]
+    lower, upper = stored["wilson_interval_requested_draws"]
+    reconstructed = (math.nextafter(lower, math.inf), math.nextafter(upper, -math.inf))
+    monkeypatch.setattr(diagnostic["design_assurance"], "wilson_interval", lambda *_: reconstructed)
+    result = diagnostic["diagnose"](report, report["plan"])
+    cell = result["settings"][0]["coefficients"]["beta"]
+    assert cell["wilson_interval_requested_draws"] == list(reconstructed)
+    assert cell["covered"] == 1
+    assert cell["coverage_requested_draws"] == 0.25
+    assert result["coverage_gate_passed"] is False
+
+
+def test_wilson_recount_rejects_material_difference(diagnostic, report, monkeypatch):
+    stored = report["result"]["settings"][0]["coefficient_diagnostics"]["beta"]
+    lower, upper = stored["wilson_interval_requested_draws"]
+    monkeypatch.setattr(
+        diagnostic["design_assurance"], "wilson_interval", lambda *_: (lower, upper + 1e-8)
+    )
+    with pytest.raises(ValueError):
+        diagnostic["diagnose"](report, report["plan"])
+
+
+def test_roundoff_cannot_change_a_coverage_decision(diagnostic, report, monkeypatch):
+    # Controlled boundary case, separate from the immutable acceptance campaign.
+    report["plan"]["simulation"]["provisional_diagnostic_coverage_floor"] = 0.25
+    report["result"]["passed"] = True
+    stored = report["result"]["settings"][0]["coefficient_diagnostics"]["beta"]
+    stored["wilson_interval_requested_draws"] = [0.0, 0.95]
+    stored["provisional_diagnostic_criteria_passed"] = True
+    monkeypatch.setattr(diagnostic["design_assurance"], "wilson_interval", lambda *_: (0.0, 0.95))
+    assert diagnostic["diagnose"](report, report["plan"])["coverage_gate_passed"] is True
+    monkeypatch.setattr(
+        diagnostic["design_assurance"],
+        "wilson_interval",
+        lambda *_: (0.0, math.nextafter(0.95, 0.0)),
+    )
+    with pytest.raises(ValueError, match="coefficient diagnosis"):
+        diagnostic["diagnose"](report, report["plan"])
 
 
 @pytest.mark.parametrize(

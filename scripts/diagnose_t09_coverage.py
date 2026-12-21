@@ -20,6 +20,9 @@ from pelicanbench import design_assurance, io
 RETENTION = "benchmark/evidence/advisory/t09/crossed-reml-reviewed-retention.json"
 RETENTION_SHA256 = "8ccc28248d6bd230d47611a25a0261544adf3c387e876800aa9ea62885bde7cf"
 PLAN = "benchmark/qualification/t09-crossed-reml-plan.json"
+# Permit only binary64 roundoff when reconstructing probability endpoints across
+# libm implementations. This is never applied to counts or acceptance decisions.
+WILSON_RECOUNT_ABSOLUTE_TOLERANCE = 8 * math.ulp(1.0)
 PROMOTION_FLAGS = (
     "confirmatory_eligible",
     "uncertainty_coverage_qualified",
@@ -252,8 +255,30 @@ def diagnose(report: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
                 "wilson_interval_requested_draws": wilson,
                 "provisional_diagnostic_criteria_passed": passed,
             }
+            stored_wilson = stored.get("wilson_interval_requested_draws")
             require(
-                stored == recounted,
+                isinstance(stored_wilson, list)
+                and len(stored_wilson) == 2
+                and all(
+                    isinstance(value, (int, float))
+                    and not isinstance(value, bool)
+                    and math.isfinite(value)
+                    and 0.0 <= value <= 1.0
+                    for value in stored_wilson
+                )
+                and all(
+                    math.isclose(
+                        recorded,
+                        reconstructed,
+                        rel_tol=0.0,
+                        abs_tol=WILSON_RECOUNT_ABSOLUTE_TOLERANCE,
+                    )
+                    for recorded, reconstructed in zip(stored_wilson, wilson, strict=True)
+                ),
+                "stored Wilson interval differs from requested-draw recount",
+            )
+            require(
+                stored == recounted | {"wilson_interval_requested_draws": stored_wilson},
                 "stored coefficient diagnosis differs from requested-draw recount",
             )
             sd = statistics.stdev(estimates) if len(estimates) > 1 else None
