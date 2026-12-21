@@ -139,3 +139,9 @@ and main evidence remain with the incumbent integrator.
 - [~] Verify conditional descriptive uncertainty with a predeclared independent-block development control. Retain all 400 outcomes and observed 90.0%/94.5% coverage at nominal 95%; this is not coverage qualification.
 - [!] Complete full locked harness, independent Conductor/statistical review, actual allocation and admitted data linkage, bridge-required compatibility and promotion decision. The existing frozen score and all earlier failed scientific gates remain unchanged.
 
+## WP03: evaluator design optimisation — 22 December 2026
+
+- [~] Compare fixed-only, pooled-random and replicated-family alternatives on the exact frozen primary-panel projection. Thirteen focused tests and an independent dense-kernel reference pass; the existing singleton-family allocation remains nonidentifiable.
+- [~] Identify minimum incumbent-preserving overlap (960 additional ratings) and reserve-family design (3,648 additional ratings) preserving both roles' minimum family diversity after separate sensitivity exclusions. See [WP03 design and handoff](./wp03-evaluator-design-20261222.md) and [development receipt](../../../benchmark/evidence/advisory/t09/wp03-evaluator-design-development.json).
+- [!] Run full locked receiving tests and native design cross-check; obtain T07/steward review of actual distinct role-qualified endpoints, allocation amendment, power and independent statistical qualification. No real observations, frozen changes or maturity promotion.
+
