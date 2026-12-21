@@ -15,3 +15,4 @@ Complete artifact-specific provenance, calibrated semantic and temporal analysis
 - [Fresh descriptive replay](evidence/history-analysis-2026-12-20.json)
 - [Independent source and replay review](evidence/independent-review-2026-12-20.json)
 - [21 December hosted and independent-gate reconciliation](evidence/receiving-reconciliation-2026-12-21.json)
+- [Approved-revision publisher declarations (not execution provenance)](evidence/publisher-declarations-2026-12-21.json)

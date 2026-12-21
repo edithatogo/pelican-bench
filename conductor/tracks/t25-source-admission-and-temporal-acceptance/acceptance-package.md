@@ -175,3 +175,18 @@ The [plan](plan.md) retains the original unfinished tasks. Track metadata and
 shared generated registries remain unchanged because P3 is partial and E2 is
 unchanged. Subsequent evidence must be dated and separately bound; it cannot
 retroactively relabel this preparation as empirical or independent acceptance.
+
+## Publisher setup declarations — 21 December 2026
+
+Read-only inspection of the upstream README **at each already-approved SVG revision** found a publisher-declared shared prompt, `Generate an SVG of a pelican riding a bicycle.`, and claims of `llama.cpp` local execution. Exactly five corresponding launcher config files exist at the respective approved revisions. Their Git blob identities are recorded in [the attribution receipt](evidence/publisher-declarations-2026-12-21.json); **the configs are links, not newly admitted source artifacts**.
+
+| Admitted SVG | Approved upstream revision | Publisher config evidence |
+| --- | --- | --- |
+| `Qwen3.6-27B-PRISM-PRO-DQ-agent.svg` | `8dec7ffc` | `4fe109b3` publisher config blob |
+| `Qwen3.6-27B-PRISM-PRO-DQ-code.svg` | `8dec7ffc` | `acceefc0` publisher config blob |
+| `Qwen3.6-27B-Q4KM.svg` | `8dec7ffc` | `681821de` publisher config blob |
+| `Qwen3.6-35B-A3B-UD-IQ4_XS.svg` | `8dec7ffc` | `e0b887ce` publisher config blob |
+| `Qwen3.8-27B-UD-Q4_K_XL.svg` | `b14acbb2` | `bee071c6` publisher config blob |
+| `Qwen4-35B-A3B-NVFP4-KVFP8.svg` | `f57fa0b6` | No matching config in approved revision |
+
+These are useful *publisher-attributed* descriptions only. No independently authenticated per-attempt raw request/response, contemporaneous log, weight revision, generation timestamp or proof that a particular config generated a particular admitted SVG was supplied. The README's descriptions are not blinded calibrated annotations. An original prompt is therefore still **unverified at the execution boundary**, although a prompt is publicly claimed; the prior evidence-intake requirement remains unchanged. No timestamp or prompt metadata is promoted to temporal or semantic acceptance. The sixth SVG has no config file in its approved revision. Rights scope, source count, exclusions, zero temporal-eligible observations and null temporal estimates remain unchanged.

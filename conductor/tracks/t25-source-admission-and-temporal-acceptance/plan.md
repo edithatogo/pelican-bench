@@ -57,3 +57,8 @@ owns merging and receiving verification.
 - [!] The designated integrator must accept a current-head independent review, normally receive the qualified code slice after resolving its shared CI dependency, and verify receiving-main checks. Benchmark steward and source/measurement/operations owners retain all empirical and release decisions.
 
 See [the 21 December exact-head reconciliation](evidence/receiving-reconciliation-2026-12-21.json). All inherited P3 obligations, incident/archival and stable-release gates stay open. T25 remains E2 / P3 partial; there is no normative score-compatibility or release change.
+
+### Upstream source-metadata reconciliation — 21 December 2026
+
+- [x] Inspect publisher README and config Git blob identities at each **approved** upstream SVG revision, without copying or admitting the additional config files. Five immutable config links and one absent config are recorded in [publisher declarations](evidence/publisher-declarations-2026-12-21.json).
+- [!] Publisher-asserted prompt and settings are not authenticated original attempt-bound generation/execution records and cannot close temporal provenance, calibrated semantics or independent operations. All inherited acceptance holds remain.
