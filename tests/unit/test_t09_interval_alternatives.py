@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import runpy
+from itertools import pairwise
 from pathlib import Path
 from statistics import NormalDist
 
@@ -25,8 +26,9 @@ def test_asymmetric_roots_and_reflected_percentiles():
     assert result["bootstrap-t"] == pytest.approx([1 - (high - 1) / 4, 1 - (low - 1) / 4])
     q = np.quantile(np.abs((estimates - 1) / 2), 0.95)
     assert result["absolute-bootstrap-t"] == pytest.approx([1 - q / 2, 1 + q / 2])
-    assert result["normal"] == pytest.approx([1 - NormalDist().inv_cdf(0.975) / 2,
-                                              1 + NormalDist().inv_cdf(0.975) / 2])
+    assert result["normal"] == pytest.approx(
+        [1 - NormalDist().inv_cdf(0.975) / 2, 1 + NormalDist().inv_cdf(0.975) / 2]
+    )
 
 
 def test_failed_refits_remain_in_requested_denominator():
@@ -47,11 +49,17 @@ def test_bias_correction_and_unresolved_tail():
     assert intervals(0.0, 1.0, [(1.0, 1.0)] * 399, 399)["bias-corrected"] is None
 
 
-@pytest.mark.parametrize("estimate,se,draws,requested", [
-    (float("nan"), 1.0, [], 0), (0.0, 0.0, [], 0),
-    (0.0, 1.0, [(1.0, 0.0)], 19), (0.0, 1.0, [(float("inf"), 1.0)], 19),
-    (0.0, 1.0, [(1.0, 1.0)] * 20, 19), (0.0, 1.0, [], True),
-])
+@pytest.mark.parametrize(
+    "estimate,se,draws,requested",
+    [
+        (float("nan"), 1.0, [], 0),
+        (0.0, 0.0, [], 0),
+        (0.0, 1.0, [(1.0, 0.0)], 19),
+        (0.0, 1.0, [(float("inf"), 1.0)], 19),
+        (0.0, 1.0, [(1.0, 1.0)] * 20, 19),
+        (0.0, 1.0, [], True),
+    ],
+)
 def test_invalid_numerics_reject(estimate, se, draws, requested):
     with pytest.raises(ValueError):
         intervals(estimate, se, draws, requested)
@@ -103,7 +111,7 @@ def test_seed_ranges_exclude_previous_and_each_other(monkeypatch):
     verifier = runpy.run_path(str(ROOT / "scripts/verify_t09_inference_alternatives.py"))
     plan = json.loads((ROOT / verifier["PLAN"]).read_text())
     ranges = verifier["seed_ranges"](plan)
-    assert all(left[1] < right[0] for left, right in zip(ranges, ranges[1:], strict=False))
+    assert all(left[1] < right[0] for left, right in pairwise(ranges))
     plan["setting_seed_stride"] = 1000
     with pytest.raises(ValueError, match="overlapping"):
         verifier["seed_ranges"](plan)
@@ -113,8 +121,11 @@ def test_expected_information_against_contrast_space_and_finite_difference():
     scenario = np.repeat(np.arange(4), 6)
     evaluator = np.tile(np.repeat(np.arange(3), 2), 4)
     x = np.column_stack((np.ones(24), np.tile([0.0, 1.0], 12)))
-    kernels = [np.eye(24), (scenario[:, None] == scenario).astype(float),
-               (evaluator[:, None] == evaluator).astype(float)]
+    kernels = [
+        np.eye(24),
+        (scenario[:, None] == scenario).astype(float),
+        (evaluator[:, None] == evaluator).astype(float),
+    ]
     theta = np.array([1.0, 2.0, 0.5])
     q = np.linalg.qr(x, mode="complete")[0][:, 2:]
 
@@ -128,7 +139,10 @@ def test_expected_information_against_contrast_space_and_finite_difference():
     components = [np.linalg.solve(restricted, q.T @ k @ q) for k in kernels]
     information = np.array([[np.trace(a @ b) / 2 for b in components] for a in components])
     eps = 1e-5
-    gradients = np.stack([(variance(theta + eps * d) - variance(theta - eps * d)) / (2 * eps)
-                          for d in np.eye(3)])
-    expected = 2 * variance(theta) ** 2 / np.diag(gradients.T @ np.linalg.solve(information, gradients))
+    gradients = np.stack(
+        [(variance(theta + eps * d) - variance(theta - eps * d)) / (2 * eps) for d in np.eye(3)]
+    )
+    expected = (
+        2 * variance(theta) ** 2 / np.diag(gradients.T @ np.linalg.solve(information, gradients))
+    )
     assert satterthwaite_df(x, kernels, theta) == pytest.approx(expected, rel=1e-7)

@@ -18,12 +18,15 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-
 from t09_interval_alternatives import METHODS, intervals, satterthwaite_df
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = "benchmark/qualification/t09-wp01-inference-alternatives-plan.json"
-SOURCES = (PLAN, "scripts/t09_interval_alternatives.py", "scripts/verify_t09_inference_alternatives.py")
+SOURCES = (
+    PLAN,
+    "scripts/t09_interval_alternatives.py",
+    "scripts/verify_t09_inference_alternatives.py",
+)
 
 
 def sha(path: Path) -> str:
@@ -38,18 +41,26 @@ def seed_ranges(plan: dict[str, Any]) -> list[tuple[int, int]]:
         raise ValueError("invalid seed spacing")
     ranges = [(20260000, 21280000), (381000000, 381002999), (382000000, 382002999)]
     stages = [
-        (plan["reference"], plan["reference"]["base_seed"],
-         [case["name"] for case in plan["reference"]["cases"]])
+        (
+            plan["reference"],
+            plan["reference"]["base_seed"],
+            [case["name"] for case in plan["reference"]["cases"]],
+        )
     ]
     crossed = plan["crossed"]
     for stage in ("smoke", "development"):
-        base = crossed["base_seed"] + (crossed["development_seed_offset"] if stage == "development" else 0)
+        base = crossed["base_seed"] + (
+            crossed["development_seed_offset"] if stage == "development" else 0
+        )
         stages.append((crossed[stage], base, crossed["settings"]))
     for config, base, settings in stages:
         draws = config["outer_draws"]
         if type(draws) is not int or not 1 <= draws <= 2000:
             raise ValueError("outer draws outside advisory bound")
-        if type(config["bootstrap_draws"]) is not int or not 19 <= config["bootstrap_draws"] <= 1999:
+        if (
+            type(config["bootstrap_draws"]) is not int
+            or not 19 <= config["bootstrap_draws"] <= 1999
+        ):
             raise ValueError("refits outside advisory bound")
         for index, setting in enumerate(settings):
             start = base + stride * index
@@ -95,7 +106,10 @@ def reference_case(case: dict[str, Any], seed: int, count: int, offset: int) -> 
                 "estimate": estimate,
                 "conditional_se": se,
                 "intervals": intervals(
-                    estimate, se, [(float(b), float(e)) for b, e in samples], count,
+                    estimate,
+                    se,
+                    [(float(b), float(e)) for b, e in samples],
+                    count,
                     residual_t=critical,
                 ),
             }
@@ -136,7 +150,8 @@ def crossed_case(root: Path, setting: str, seed: int, count: int, offset: int) -
             raise ValueError("invalid fitted coefficients or standard errors")
     except (ValueError, np.linalg.LinAlgError) as error:
         return record | {
-            "status": "point-fit-rejected", "reason": str(error),
+            "status": "point-fit-rejected",
+            "reason": str(error),
             "attempts": getattr(error, "attempts", []),
         }
     if not set(truths).issubset(design.column_names):
@@ -165,22 +180,35 @@ def crossed_case(root: Path, setting: str, seed: int, count: int, offset: int) -
             ):
                 raise ValueError("invalid refitted coefficients, standard errors or roots")
             estimates.append((fitted, fitted_errors))
-            record["refits"].append({
-                "index": index, "status": "fitted", "beta": fitted.tolist(),
-                "se": fitted_errors.tolist(), "variance_components": refitted.tolist(),
-                "solver": fitted_solver,
-            })
+            record["refits"].append(
+                {
+                    "index": index,
+                    "status": "fitted",
+                    "beta": fitted.tolist(),
+                    "se": fitted_errors.tolist(),
+                    "variance_components": refitted.tolist(),
+                    "solver": fitted_solver,
+                }
+            )
         except (ValueError, np.linalg.LinAlgError) as error:
-            record["refits"].append({
-                "index": index, "status": "rejected", "reason": str(error),
-                "attempts": getattr(error, "attempts", []), "solver": fitted_solver,
-            })
+            record["refits"].append(
+                {
+                    "index": index,
+                    "status": "rejected",
+                    "reason": str(error),
+                    "attempts": getattr(error, "attempts", []),
+                    "solver": fitted_solver,
+                }
+            )
     record["successful_refits"] = len(estimates)
     df = None
     if len(rows) <= 256:
         kernels = [
             np.eye(len(rows)),
-            *[(group.codes[:, None] == group.codes).astype(float) for group in design.groups.values()],
+            *[
+                (group.codes[:, None] == group.codes).astype(float)
+                for group in design.groups.values()
+            ],
         ]
         df = satterthwaite_df(design.matrix, kernels, variances)
     student = importlib.import_module("scipy.stats").t
@@ -198,8 +226,10 @@ def crossed_case(root: Path, setting: str, seed: int, count: int, offset: int) -
             "estimate": float(beta[i]),
             "conditional_se": float(errors[i]),
             "intervals": intervals(
-                float(beta[i]), float(errors[i]),
-                [(float(b[i]), float(e[i])) for b, e in estimates], count,
+                float(beta[i]),
+                float(errors[i]),
+                [(float(b[i]), float(e[i])) for b, e in estimates],
+                count,
                 residual_t=residual_t,
                 satterthwaite_t=None if df is None else float(student.ppf(0.975, df[i])),
             ),
@@ -221,7 +251,8 @@ def summarize(records: list[dict[str, Any]], requested: int) -> dict[str, Any]:
         for method in METHODS:
             available = [
                 (row["truth"], row["intervals"][method])
-                for row in rows if row["intervals"][method] is not None
+                for row in rows
+                if row["intervals"][method] is not None
             ]
             covered = sum(low <= truth <= high for truth, (low, high) in available)
             wilson = binomtest(covered, requested).proportion_ci(method="wilson")
@@ -233,7 +264,9 @@ def summarize(records: list[dict[str, Any]], requested: int) -> dict[str, Any]:
                 "coverage_unconditional": covered / requested,
                 "coverage_conditional": covered / len(available) if available else None,
                 "wilson95": [float(wilson.low), float(wilson.high)],
-                "mean_width": float(np.mean([high - low for _, (low, high) in available])) if available else None,
+                "mean_width": float(np.mean([high - low for _, (low, high) in available]))
+                if available
+                else None,
             }
         results[name] = {
             "point_fits": len(errors),
@@ -284,8 +317,17 @@ def main() -> int:
     started = time.monotonic()
     reports = {}
     with (args.output / "draws.jsonl").open("x", encoding="utf-8") as journal:
-        journal.write(json.dumps({"type": "execution-header", "stage": args.stage,
-                                  "source_hashes": source_hashes, "seed_ranges": ranges}) + "\n")
+        journal.write(
+            json.dumps(
+                {
+                    "type": "execution-header",
+                    "stage": args.stage,
+                    "source_hashes": source_hashes,
+                    "seed_ranges": ranges,
+                }
+            )
+            + "\n"
+        )
         journal.flush()
         for setting_index, case in enumerate(cases):
             setting = case["name"]
@@ -302,10 +344,14 @@ def main() -> int:
                 records.append(record)
                 journal.write(json.dumps({"setting": setting, **record}, allow_nan=False) + "\n")
                 journal.flush()
-                if args.stage != "reference" and time.monotonic() - started > config["maximum_elapsed_seconds"]:
+                if (
+                    args.stage != "reference"
+                    and time.monotonic() - started > config["maximum_elapsed_seconds"]
+                ):
                     break
             reports[setting] = {
-                "requested": config["outer_draws"], "observed": len(records),
+                "requested": config["outer_draws"],
+                "observed": len(records),
                 "coefficients": summarize(records, config["outer_draws"]),
             }
     if source_hashes != {path: sha(ROOT / path) for path in source_paths}:
@@ -326,8 +372,10 @@ def main() -> int:
         "seed_ranges": ranges,
         "journal_sha256": sha(args.output / "draws.jsonl"),
         "runtime": {
-            "python": platform.python_version(), "platform": platform.platform(),
-            "numpy": np.__version__, "scipy": importlib.metadata.version("scipy"),
+            "python": platform.python_version(),
+            "platform": platform.platform(),
+            "numpy": np.__version__,
+            "scipy": importlib.metadata.version("scipy"),
         },
         "elapsed_seconds": elapsed,
         "peak_rss_mib": peak,
@@ -339,7 +387,15 @@ def main() -> int:
         "empirical_release_claim_permitted": False,
     }
     (args.output / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
-    print(json.dumps({"status": report["status"], "resources_passed": resources_passed, "elapsed_seconds": elapsed}))
+    print(
+        json.dumps(
+            {
+                "status": report["status"],
+                "resources_passed": resources_passed,
+                "elapsed_seconds": elapsed,
+            }
+        )
+    )
     return 0 if complete and resources_passed else 1
 
 

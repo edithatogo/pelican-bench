@@ -129,10 +129,7 @@ def satterthwaite_df(
         wx = precision @ x
         normal_matrix = x.T @ wx
         normal_eigenvalues = np.linalg.eigvalsh(normal_matrix)
-        if (
-            normal_eigenvalues[0] <= 0
-            or normal_eigenvalues[-1] / normal_eigenvalues[0] > 1e10
-        ):
+        if normal_eigenvalues[0] <= 0 or normal_eigenvalues[-1] / normal_eigenvalues[0] > 1e10:
             return None
         fixed = np.linalg.solve(normal_matrix, np.eye(p))
         weights = wx @ fixed
