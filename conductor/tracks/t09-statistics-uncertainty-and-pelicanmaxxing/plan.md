@@ -110,3 +110,17 @@ deliberate limitations, missing evidence and responsible workstreams, and
 [the session receipt](../../../benchmark/evidence/advisory/t09/qualification-20261220/session-review.json).
 The original dense candidate, negative simulations, 61 r10 inputs and all
 acceptance thresholds remain unchanged. Shared status/registry files are not edited.
+
+## Portable recount and retained native replay — 21 December 2026
+
+- [x] Reconcile main `6700393b234adc7569ee4e89fbe1d5c6ac94e639`, existing PR #282 and active T17 ownership of the shared native replay repair. Keep one T09 writer and the incumbent integrator.
+- [x] Reproduce and repair the macOS Wilson endpoint comparison defect. Independent agent review approved the two-file change; the final 18 focused tests pass. Counts, field keys, acceptance decisions, archive hashes and scientific thresholds remain exact.
+- [x] Complete the unchanged native harness: 2,769 primary tests and 11 subtests passed, six tests skipped, 92.54% coverage and all 11 taxonomy categories passed; terminal result `HARNESS_OK`.
+- [x] Retain completed standalone diagnostics, all seven unchanged statsmodels reference comparisons and the fixed scale replay with 199/199 refits, 165.76 seconds and 98.18 MiB peak memory. Bind original bytes and runtime/source identity in the execution archive.
+- [x] Verify the reviewed code commit `b212a9ae35a5a8984ed6826bc992a1944db476bf`: all eight configured required contexts, full hosted harness, Linux/macOS clean clones and cross-platform comparison pass.
+- [~] Observe the final evidence-only head and complete independent integration through the existing integrator. Code-commit checks do not stand in for later-head or receiving-main checks.
+- [!] Shared native mutation replay remains failed and actively owned by T17 PR #277. Full native campaign qualification is separate from smoke/source-mutation success.
+- [!] Retain the 16 failed 17/20 coverage cells, prospective power and allocation gaps, frozen-index negative control and missing empirical/independent-human evidence. No acceptance simulation, threshold or maturity promotion is changed.
+
+Evidence and coordinator handoff: [qualification-20261221.md](./qualification-20261221.md)
+and [session-review.json](../../../benchmark/evidence/advisory/t09/qualification-20261221/session-review.json).

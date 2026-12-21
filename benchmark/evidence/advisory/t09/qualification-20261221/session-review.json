@@ -1,0 +1,255 @@
+{
+  "acceptance": {
+    "integration_ready": false,
+    "reason": "Shared native mutation replay remains failed, final evidence-only head checks are separate, and scientific/empirical acceptance remains open.",
+    "receiving_main_verified": false,
+    "scientific_acceptance_passed": false,
+    "track_complete": false
+  },
+  "archive": {
+    "bytes": 193876,
+    "path": "benchmark/evidence/advisory/t09/qualification-20261221/execution.zip",
+    "sha256": "d5c4d490dabd8a4690b92fc98921b7f60d5364392daf358dcbc1e01c8d604faf"
+  },
+  "client_date": "2026-12-21",
+  "execution_local_commit": "25a1762f8dbbd41a015fd7203f3a792751f9ff0f",
+  "hosted_code_commit": {
+    "clean_clone_run": 50733028214,
+    "commit": "b212a9ae35a5a8984ed6826bc992a1944db476bf",
+    "configured_required_contexts_passed": true,
+    "cross_platform_compare_job": 156555450536,
+    "full_harness_passed": true,
+    "linux_clean_clone_job": 156551081589,
+    "macos_clean_clone_job": 156551081387,
+    "scope": "Code commit only; later evidence-only head and receiving-main checks remain separate.",
+    "shared_native_replay_failed_job": 156551081651,
+    "shared_native_replay_failed_run": 50733028227,
+    "workflows_failed": 1,
+    "workflows_succeeded": 8
+  },
+  "independent_engineering_review": {
+    "blobs": {
+      "scripts/diagnose_t09_coverage.py": "643b33513dd00a36c1eb6e924fb489db93db7b3a",
+      "tests/unit/test_t09_coverage_diagnostics.py": "66d5067e93cda243bd23838ac3e42147b9f1d510"
+    },
+    "execution_local_commit": "25a1762f8dbbd41a015fd7203f3a792751f9ff0f",
+    "identical_tree": "f93daea72fef2e64944ad8e62684b17a7c038a7a",
+    "independent_execution_claim": false,
+    "kind": "independent-agent engineering source review; not independent human statistical reproduction",
+    "preserved": [
+      "Exact authenticated archive/member/retention-manifest and plan hashes",
+      "Exact coefficient field/key/count/truth/ratio and acceptance decision equality",
+      "Unchanged acceptance inequalities and 16 failed 17/20 cells",
+      "No change to candidate estimator, qualification settings, seeds or thresholds"
+    ],
+    "remote_equivalent_code_commit": "b212a9ae35a5a8984ed6826bc992a1944db476bf",
+    "reviewer": "statistical_diagnosis",
+    "round": 1,
+    "sha256": {
+      "scripts/diagnose_t09_coverage.py": "74866f1e0ea2a231339bc959445a27f9ce80ff9177b2d810dc7859680e3b9bcb",
+      "tests/unit/test_t09_coverage_diagnostics.py": "ad468cf3fe529879a68eafb2f6660cb5cd176c8c65fd83e7f96833d410880420"
+    },
+    "source_commit": "25a1762f8dbbd41a015fd7203f3a792751f9ff0f",
+    "source_parent": "980e35b036b9006acabaef4d53bde83e127a71c2",
+    "verdict": "approved-no-material-finding"
+  },
+  "main_inspected": "6700393b234adc7569ee4e89fbe1d5c6ac94e639",
+  "members": {
+    "analysis.json": {
+      "bytes": 19986,
+      "sha256": "902b044a4f413a0646d5b56893f9533965211c53a9e3305274e8913298e78a6e"
+    },
+    "analysis.log": {
+      "bytes": 137,
+      "sha256": "820b74809787b4f5f1612c8c67c0f8bb76d836ee5bc1c991286856e61cc98bc7"
+    },
+    "coverage.json": {
+      "bytes": 59326,
+      "sha256": "9820a7f598d422a108e919291c41c5396f645eae16963df85afeb680c0d32d4c"
+    },
+    "coverage.log": {
+      "bytes": 68,
+      "sha256": "1d6fb02980299a0e28c5d109c8db8edbc881605d00868816f4fed7c513568251"
+    },
+    "coverage.xml": {
+      "bytes": 684828,
+      "sha256": "602e122da17a98fa3be68ef3adf8fb0899b6d7e6a33c05395ca7b61447ca7eef"
+    },
+    "execution-commands.json": {
+      "bytes": 2783,
+      "sha256": "f3de6a4a2689595e30b358809309840b045c7573801c4430ecdfa139f263f3c8"
+    },
+    "focused-after.log": {
+      "bytes": 99,
+      "sha256": "46d5ae1225c207b15ff996c2b535167fb966a503e69a8c0978a3e9cb2cfd9e89"
+    },
+    "harness.log": {
+      "bytes": 46172,
+      "sha256": "37b5d6531467d3eb4251ca01535abda20c4c75c1e7fcc181cc73e565dd71a1f3"
+    },
+    "hosted-code-observation.json": {
+      "bytes": 14493,
+      "sha256": "914c003cd637386de3c9fd1bdb31edbaf708fa688fdf68bba853c18df68e5fac"
+    },
+    "provider-observations-before.json": {
+      "bytes": 4908,
+      "sha256": "f2c8f0834eff0ec5487b531a450a028d6739af5b169d4640ca6a0cc9c994fd67"
+    },
+    "quality-gate.json": {
+      "bytes": 3103,
+      "sha256": "e611e559210291aac20ddf04f363930f13f9cbfefd29460159024a5d46727cb7"
+    },
+    "reference-setup.log": {
+      "bytes": 1084,
+      "sha256": "e0db13dbec8f128c9859df7c7ab8fc08f9780a408f8ba3a4f5b500bbd5aa931b"
+    },
+    "reml-reference.draws.jsonl": {
+      "bytes": 65751,
+      "sha256": "70b099c8e6edbb226f9ca2a71b1040c9c2c55944cbe3528df81cf181cc42b7b6"
+    },
+    "reml-reference.json": {
+      "bytes": 97932,
+      "sha256": "799aa1a08524fe010e83446b66ae70ce2d31194c983acc1d470474a9ef253c65"
+    },
+    "reml-reference.log": {
+      "bytes": 607,
+      "sha256": "41d9b3832b11aeec3e7845ffbd8c25262475d55c13212b5ccdc91d7befc59e78"
+    },
+    "reml-scale.draws.jsonl": {
+      "bytes": 318156,
+      "sha256": "d87883b49148bbd3bd71649a2dc067d9d71aa202e0cfb8a72ecedbc4b132907a"
+    },
+    "reml-scale.json": {
+      "bytes": 522764,
+      "sha256": "27e734a462b29bd824484b508ea57fea8d68901a4e7942f20811f5522cb9c92d"
+    },
+    "reml-scale.log": {
+      "bytes": 112,
+      "sha256": "a96714d8d3fcc875ce8109cefd3e22e138bbd37144eae68d0536773ce38b8398"
+    },
+    "repository-verification-receipt.json": {
+      "bytes": 2093,
+      "sha256": "9a4412ff698240f1fb14f83e8cbef6dd37c5a8a1c9f489e57d6e60e50179b909"
+    },
+    "roundoff-before.log": {
+      "bytes": 6267,
+      "sha256": "fe234090c7a55faf2bd0d406f1f945086900ebd67b55be42f1cb1b705eacd303"
+    },
+    "source-review.json": {
+      "bytes": 1364,
+      "sha256": "beaa9a9c6f9e8ff99cabcd69bb7f1221581253d353316472baa4b17f9add9813"
+    },
+    "test-taxonomy.json": {
+      "bytes": 4493,
+      "sha256": "d4f37b726795a9620235b8f63d8e9a7e88bba9237c7ab503d36a7971b97c99d5"
+    }
+  },
+  "native": {
+    "code_coverage_percent": 92.54,
+    "focused_passed": 18,
+    "full_harness_exit_code": 0,
+    "full_harness_marker": "HARNESS_OK",
+    "optional_lane_limits": [
+      "Vale lane skipped: executable unavailable; repository-native prose audit passed.",
+      "Rust lane skipped: cargo unavailable.",
+      "Mojo lane skipped: compiler unavailable.",
+      "Nightly Rust lane skipped: nightly toolchain unavailable.",
+      "Free-threaded lane skipped: install with `uv python install 3.14+freethreaded`.",
+      "Entire runtime check skipped: CLI unavailable; project settings are validated."
+    ],
+    "primary_test_seconds": 751.04,
+    "primary_tests_passed": 2769,
+    "primary_tests_skipped": 6,
+    "pyright_type_completeness_percent": 92.5,
+    "required_code_coverage_percent": 90.0,
+    "subtests_passed": 11,
+    "taxonomy_categories_passed": 11,
+    "taxonomy_categories_total": 11,
+    "test_skip_reasons": [
+      "SKIPPED [1] tests/contract/test_evidence_archive_privacy.py:519: Explicit qualified provider/runtime settings required for this live lane",
+      "SKIPPED [1] tests/contract/test_ontology_shacl_runner.py:62: optional genuine SHACL engine unavailable; not SHACL success",
+      "SKIPPED [1] tests/unit/test_mutation_workspace.py:143: requires the lock-pinned optional mutation extra",
+      "SKIPPED [3] tests/unit/test_native_mutation_replay.py:145: requires POSIX and the lock-pinned optional mutation extra"
+    ]
+  },
+  "numerical_reference": {
+    "cases": 7,
+    "elapsed_seconds": 50.013794961999906,
+    "passed": true,
+    "runtime": {
+      "packages": {
+        "annotated-types": "0.8.0",
+        "numpy": "2.3.5",
+        "packaging": "25.0",
+        "pandas": "2.2.3",
+        "patsy": "1.0.2",
+        "pydantic": "2.13.4",
+        "pydantic-core": "2.46.4",
+        "python-dateutil": "2.9.0.post0",
+        "pytz": "2025.2",
+        "scipy": "1.17.0",
+        "six": "1.17.0",
+        "statsmodels": "0.14.6",
+        "typing-extensions": "4.16.0",
+        "typing-inspection": "0.4.4",
+        "tzdata": "2025.2"
+      },
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16"
+    },
+    "source_unchanged_during_execution": true
+  },
+  "previous_pr_head": "980e35b036b9006acabaef4d53bde83e127a71c2",
+  "remaining_owners": {
+    "human_observations": "T27 with T26; approved participant collection and admitted blinded responses.",
+    "independent_human_reproduction": "Benchmark steward appoints a qualified independent reviewer/team.",
+    "model_and_task_inputs": "T08/T10; admitted task/allocation commitments and actual qualified model observations.",
+    "prospective_allocation": "T07 with T09; qualify an identifiable role-specific design.",
+    "scientific_inference_and_power": "T09 with steward-appointed independent statistician; freeze final outcome links, contrasts and independently evaluated inference/power protocol.",
+    "shared_native_replay": "T17 PR277 and designated integrator; qualify the existing replay and actual receiving main. No T09 shared-runner edit."
+  },
+  "remote_equivalent_code_commit": "b212a9ae35a5a8984ed6826bc992a1944db476bf",
+  "repair": {
+    "absolute_tolerance": 1.7763568394002505e-15,
+    "acceptance_decision_exact": true,
+    "archive_and_plan_hash_checks_changed": false,
+    "other_fields_and_keys_exact": true,
+    "qualification_thresholds_changed": false,
+    "relative_tolerance": 0.0,
+    "scope": "Wilson endpoint numerical reconstruction only"
+  },
+  "retained_scientific_failure": {
+    "acceptance_simulation_rerun": false,
+    "coefficient_setting_cells": 65,
+    "coverage_gate_passed": false,
+    "coverage_in_each_failed_cell": "17/20",
+    "empirical_inputs_admitted": false,
+    "failed_cells": 16,
+    "independent_human_reproduction_complete": false,
+    "scientific_acceptance_passed": false
+  },
+  "retention": "Completed reports, journals and command logs are retained byte-for-byte. The 20 December interrupted attempts and original negative simulations remain unchanged.",
+  "scale": {
+    "elapsed_seconds": 165.75660927400008,
+    "passed": true,
+    "process_peak_rss_mib": 98.17578125
+  },
+  "scale_allocation": {
+    "artifacts": 1152,
+    "fitted_bootstrap_draws": 199,
+    "maximum_elapsed_seconds": 300,
+    "maximum_process_peak_rss_mib": 512,
+    "ratings": 3456,
+    "requested_bootstrap_draws": 199,
+    "scope": "Existing identifiable synthetic scale fixture, not the actual prospective judge allocation.",
+    "source_unchanged_during_execution": true
+  },
+  "schema_version": "pelicanbench.t09-portability-replay.v1",
+  "source_tree": "f93daea72fef2e64944ad8e62684b17a7c038a7a",
+  "state": {
+    "P2": "partial",
+    "P3": "planned",
+    "evidence_level": "E2"
+  },
+  "track_id": "T09"
+}
