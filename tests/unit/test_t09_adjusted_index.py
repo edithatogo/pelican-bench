@@ -205,18 +205,15 @@ def test_exact_historical_nested_relation_control():
     # Independent reconstruction of the frozen marginal formula, not a new scorer.
     rows = [(cell[2], cell[3], scores[key]) for key, cell in plan["artifacts"].items()]
     grand = mean(score for _, _, score in rows)
-    frozen = (
-        mean(score for a, o, score in rows if (a, o) == ("pelican", "bicycle"))
-        - min(
-            1.0,
-            max(
-                0.0,
-                mean(score for a, _, score in rows if a == "pelican")
-                + mean(score for _, o, score in rows if o == "bicycle")
-                + mean(score for _, o, score in rows if plan["objects"][o][1] == "rides_on")
-                - 2 * grand,
-            ),
-        )
+    frozen = mean(score for a, o, score in rows if (a, o) == ("pelican", "bicycle")) - min(
+        1.0,
+        max(
+            0.0,
+            mean(score for a, _, score in rows if a == "pelican")
+            + mean(score for _, o, score in rows if o == "bicycle")
+            + mean(score for _, o, score in rows if plan["objects"][o][1] == "rides_on")
+            - 2 * grand,
+        ),
     )
     assert frozen == pytest.approx(-0.2)
     assert result["contrasts"]["all-other-objects"]["estimate"] == pytest.approx(0)

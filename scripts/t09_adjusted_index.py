@@ -200,7 +200,8 @@ def adjusted_index(
             "status": "incomplete-outcomes" if absent or null else "no-comparator",
             "uncertainty": _interval(
                 [], independence=independence, draws=bootstrap_samples, seed=seed
-            ) | {"status": "point-estimate-unavailable"},
+            )
+            | {"status": "point-estimate-unavailable"},
         }
         if others and not (absent or null):
             block_values = {}
