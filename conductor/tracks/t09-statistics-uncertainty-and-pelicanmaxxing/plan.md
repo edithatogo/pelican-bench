@@ -145,3 +145,9 @@ and main evidence remain with the incumbent integrator.
 - [~] Identify minimum incumbent-preserving overlap (960 additional ratings) and reserve-family design (3,648 additional ratings) preserving both roles' minimum family diversity after separate sensitivity exclusions. See [WP03 design and handoff](./wp03-evaluator-design-20261222.md) and [development receipt](../../../benchmark/evidence/advisory/t09/wp03-evaluator-design-development.json).
 - [!] Run full locked receiving tests and native design cross-check; obtain T07/steward review of actual distinct role-qualified endpoints, allocation amendment, power and independent statistical qualification. No real observations, frozen changes or maturity promotion.
 
+## WP04: crossed-design power simulator — 22 December 2026
+
+- [~] Implement the segregated Gaussian known-variance planning simulator on WP03 allocations, with complete denominators, three/five/seven-replicate sensitivity, equal-family weighting and explicit crossed heterogeneity and artifact-failure assumptions. Thirteen focused tests and 108 design/assumption combinations completed; see [WP04 method and handoff](./wp04-crossed-power-20261222.md).
+- [~] Retain all 216,000 requested paired outer draws in case denominators, two flagged null-size screens and the weak target-interaction power. No automatic replicate recommendation or change to frozen policy. [Development receipt](../../../benchmark/evidence/advisory/t09/wp04-crossed-power-development.json).
+- [!] Run native CLI/receiving verification and independent Conductor/statistical review; obtain approved outcome/variance/failure assumptions, estimands and qualified inference. Actual pilot power, endpoint qualification, scientific and integration gates remain open.
+
