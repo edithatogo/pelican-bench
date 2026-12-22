@@ -128,7 +128,10 @@ def assign(
         raise ValueError("scenario identity reused across cells")
     expected = set(
         itertools.product(
-            *(sorted({getattr(a, name) for a in artifacts}) for name in ("model", "animal", "object"))
+            *(
+                sorted({getattr(a, name) for a in artifacts})
+                for name in ("model", "animal", "object")
+            )
         )
     )
     prompts = sorted({a.prompt for a in artifacts})
@@ -140,7 +143,9 @@ def assign(
     rows = []
     for index, (_, values) in enumerate(sorted(strata.items())):
         ordered = sorted(values, key=lambda a: (a.prompt, a.replicate))
-        if [(a.prompt, a.replicate) for a in ordered] != list(itertools.product(prompts, (1, 2, 3))):
+        if [(a.prompt, a.replicate) for a in ordered] != list(
+            itertools.product(prompts, (1, 2, 3))
+        ):
             raise ValueError("complete two-prompt, three-replicate stratum required")
         for f, (family, incumbent) in enumerate(sorted(slots.items())):
             second = f"advisory-slot:{family}:2"
@@ -371,7 +376,9 @@ def compare(artifacts: list[Artifact], panel: dict[str, str], minimum: int) -> d
     robust = [
         o
         for o in eligible
-        if all(d["estimable"] and d["minimum_families_met"] for d in o["leave_one_family_out"].values())
+        if all(
+            d["estimable"] and d["minimum_families_met"] for d in o["leave_one_family_out"].values()
+        )
         and o["same_family_excluded"]["estimable"]
         and o["same_family_excluded"]["minimum_families_met_for_every_artifact"]
     ]

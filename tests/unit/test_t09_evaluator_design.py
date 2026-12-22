@@ -10,7 +10,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-MODULE = runpy.run_path(str(Path(__file__).resolve().parents[2] / "scripts/t09_evaluator_design.py"))
+MODULE = runpy.run_path(
+    str(Path(__file__).resolve().parents[2] / "scripts/t09_evaluator_design.py")
+)
 Artifact = MODULE["Artifact"]
 assign = MODULE["assign"]
 diagnose = MODULE["diagnose"]
@@ -170,6 +172,6 @@ def test_projected_incidence_matches_dense_kernel_reference():
     gram = np.array([[np.sum(a * b) for b in kernels] for a in kernels])
     scale = np.sqrt(np.diag(gram))
     expected = np.linalg.eigvalsh(gram / np.outer(scale, scale))[0]
-    assert diagnose(rows, "family-plus-random")["minimum_normalized_gram_eigenvalue"] == pytest.approx(
-        expected, abs=1e-12
-    )
+    assert diagnose(rows, "family-plus-random")[
+        "minimum_normalized_gram_eigenvalue"
+    ] == pytest.approx(expected, abs=1e-12)
