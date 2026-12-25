@@ -6,7 +6,8 @@ from urllib.error import URLError
 
 import pytest
 
-from pelicanbench.adapters import CallableAdapter, OpenAICompatibleAdapter
+from pelicanbench.adapters import CallableAdapter, OpenAICompatibleAdapter, RetryingAdapter
+from pelicanbench.campaign_worker import _reported_cost
 from pelicanbench.io import content_hash, file_hash
 from pelicanbench.qualification import DEFAULT_MODEL_GATES
 from pelicanbench.qualification_runner import (
@@ -25,17 +26,23 @@ from pelicanbench.runner import run_benchmark
 pytestmark = pytest.mark.integration
 
 
-def _adapter(monkeypatch, body, policy, *, secret=""):
+def _adapter(monkeypatch, body, policy, *, secret="", stream=False, stream_event_count=0):
     calls = []
     monkeypatch.setenv("PB_RESPONSE_TEST_KEY", secret)
 
     def response(request, *, timeout):
         calls.append(json.loads(request.data))
+        message = body[len(calls) - 1] if isinstance(body, list) else body
         payload = {
-            "choices": [{"message": {"content": body}, "finish_reason": "length"}],
+            "choices": [{"message": {"content": message}, "finish_reason": "length"}],
+            "usage": {"prompt_tokens": 24, "completion_tokens": 2048, "cost_usd": 0.0125},
+            "stream_event_count": stream_event_count,
             "transport_only": "not-model-message",
         }
-        handle = BytesIO(json.dumps(payload).encode())
+        raw = json.dumps(payload)
+        if stream:
+            raw = f"data: {raw}\n\ndata: [DONE]\n\n"
+        handle = BytesIO(raw.encode())
         handle.status = 200
         return handle
 
@@ -47,6 +54,7 @@ def _adapter(monkeypatch, body, policy, *, secret=""):
         model_revision="fixed-revision",
         api_key_environment="PB_RESPONSE_TEST_KEY",
         max_tokens=2048,
+        stream=stream,
         response_retention=policy,
     ), calls
 
@@ -65,15 +73,16 @@ def _run(adapter, task, output, policy):
 
 
 @pytest.mark.parametrize("complete", [False, True])
+@pytest.mark.parametrize("stream", [False, True])
 def test_redacted_message_is_retained_before_extraction_without_changing_outcome(
-    heritage, valid_svg, tmp_path, monkeypatch, complete
+    heritage, valid_svg, tmp_path, monkeypatch, complete, stream
 ):
     secret = 'fixture-provider-key-"never-retain"'
     message = secret + "\n" + (valid_svg if complete else '<svg><path d="M0 0"')
     policy = ResponseRetentionPolicy()
-    plain, plain_calls = _adapter(monkeypatch, message, None, secret=secret)
+    plain, plain_calls = _adapter(monkeypatch, message, None, secret=secret, stream=stream)
     previous = _run(plain, heritage, tmp_path / "previous", None)
-    adapter, calls = _adapter(monkeypatch, message, policy, secret=secret)
+    adapter, calls = _adapter(monkeypatch, message, policy, secret=secret, stream=stream)
     result = _run(adapter, heritage, tmp_path / "retained", policy)
     trial = result.trials[0]
     assert (trial.status, trial.error_type, trial.error_message, trial.attempts) == (
@@ -84,6 +93,23 @@ def test_redacted_message_is_retained_before_extraction_without_changing_outcome
     )
     assert calls == plain_calls and len(calls) == 1
     assert result.scorecards == previous.scorecards
+    metadata = trial.metadata if complete else trial.metadata["generation_metadata"]
+    previous_metadata = (
+        previous.trials[0].metadata
+        if complete
+        else previous.trials[0].metadata["generation_metadata"]
+    )
+    assert (
+        metadata["usage"]
+        == previous_metadata["usage"]
+        == {"prompt_tokens": 24, "completion_tokens": 2048, "cost_usd": 0.0125}
+    )
+    assert metadata["finish_reason"] == "length"
+    assert metadata["http_status"] == 200
+    assert metadata["stream"] is stream
+    assert metadata["stream_event_count"] == int(stream)
+    # Failure diagnostics do not silently replace the campaign's reserved cost estimate.
+    assert _reported_cost(trial.metadata) == (0.0125 if complete else None)
     record = trial.metadata["response_retention"]
     safe = message.replace(secret, "[REDACTED]")
     path = result.output_directory / record["path"]
@@ -101,6 +127,62 @@ def test_redacted_message_is_retained_before_extraction_without_changing_outcome
             assert secret.encode() not in data
             assert json.dumps(secret)[1:-1].encode() not in data
             assert b"not-model-message" not in data
+
+
+def test_incomplete_svg_keeps_its_error_when_provider_metadata_is_malformed(
+    heritage, tmp_path, monkeypatch
+):
+    policy = ResponseRetentionPolicy()
+    adapter, calls = _adapter(
+        monkeypatch, "<svg incomplete", policy, stream_event_count="not-an-integer"
+    )
+    result = _run(adapter, heritage, tmp_path, policy)
+    trial = result.failures[0]
+    assert len(calls) == trial.attempts == 1
+    assert trial.error_type == "RuntimeError"
+    assert trial.error_message == "model response did not contain a complete SVG document"
+    assert trial.metadata["generation_metadata"]["stream_event_count"] == "not-an-integer"
+    verify_response_retention(tmp_path, trial, policy, result.manifest.artifacts)
+
+
+@pytest.mark.parametrize("recover", [False, True])
+def test_retry_preserves_failed_attempt_metadata_without_claiming_aggregate_cost(
+    heritage, valid_svg, tmp_path, monkeypatch, recover
+):
+    inner, calls = _adapter(
+        monkeypatch, ["<svg first", "<svg second", valid_svg] if recover else "<svg", None
+    )
+    adapter = RetryingAdapter(inner, max_attempts=3 if recover else 2)
+    result = _run(adapter, heritage, tmp_path, None)
+    trial = result.trials[0]
+    assert trial.status == ("success" if recover else "generation-failed")
+    assert len(calls) == trial.attempts == (3 if recover else 2)
+    assert len(trial.metadata["retry_errors"]) == 2
+    history = trial.metadata["retry_generation_metadata"]
+    assert [item["attempt"] for item in history] == [1, 2]
+    assert all(item["generation_metadata"]["finish_reason"] == "length" for item in history)
+    assert all(item["generation_metadata"]["usage"]["cost_usd"] == 0.0125 for item in history)
+    assert _reported_cost(trial.metadata) == (0.0125 if recover else None)
+
+
+@pytest.mark.parametrize(("failures", "history_lengths"), [(1, [1]), (3, [2, 1])])
+def test_nested_retry_preserves_the_successful_inner_attempt_history(
+    heritage, valid_svg, tmp_path, monkeypatch, failures, history_lengths
+):
+    inner, calls = _adapter(monkeypatch, ["<svg incomplete"] * failures + [valid_svg], None)
+    adapter = RetryingAdapter(RetryingAdapter(inner, max_attempts=2), max_attempts=2)
+    result = _run(adapter, heritage, tmp_path, None)
+    trial = result.trials[0]
+    assert trial.status == "success" and len(calls) == failures + 1
+    history = trial.metadata["retry_generation_metadata"]
+    assert [item["attempt"] for item in history] == list(range(1, len(history_lengths) + 1))
+    assert [len(item["retry_generation_metadata"]) for item in history] == history_lengths
+    assert all(
+        entry["generation_metadata"]["finish_reason"] == "length"
+        for item in history
+        for entry in item["retry_generation_metadata"]
+    )
+    assert _reported_cost(trial.metadata) == 0.0125
 
 
 def test_utf8_truncation_has_separate_prefix_and_complete_hashes(heritage, tmp_path, monkeypatch):
