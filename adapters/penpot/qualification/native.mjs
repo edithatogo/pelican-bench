@@ -235,6 +235,9 @@ async function main() {
   const receipt = { schema_version: "0.1.0", condition_id: "penpot-app", evidence_level: "E2",
     evidence_kind: "actual-native-reference-fixture", application_qualified: false, model_calls: 0,
     independent_reproduction: false, production_qualified: false, scientific_acceptance: false,
+    prototype_interaction: { contract_version: "0.1.0", status: "not_started",
+      api_persistence_qualified: false, playback_qualified: false,
+      scope: "native delayed board transition persistence; no playback, video or temporal calibration" },
     runtime, scenarios: runtime.scenario_ids.map((scenario, index) => ({ scenario_id: scenario,
       attempt_id: `native-${scenario}`, artifact_prefix: `context-${index + 1}`, status: "not_started", passed: false })),
     checks: [], mcp_calls: 0, expected_tool_failures: 0, unexpected_failures: [],
@@ -321,17 +324,11 @@ async function main() {
     receipt.checks.push({ label, passed: true, control: "native Control+z" });
     return state;
   }
-  async function retainState(label, state) {
-    assert.match(state.application_version, /^2\.20\.0(?:[+.-]|$)/);
-    assert.equal(state.application_qualified, false, "do not rewrite the reference helper's evidence claim");
-    assert.ok(state.shapes.length >= 11 && state.shapes.length <= 1024);
-    await page.evaluate(safeSvg, state.svg);
-    await writer.put(`${label}.json`, state);
-    await writer.put(`${label}.svg`, state.svg);
+  async function retainNativeProject(label, fileId) {
     const saved = await execute("await penpot.waitForSave(60000); return { saved: true, file_id: penpot.currentFile.id };");
     assert.equal(saved.saved, true);
-    assert.equal(saved.file_id, state.file_id, "native download must use the saved current file");
-    const action = { label, file_id: state.file_id, started_at: new Date().toISOString(),
+    assert.equal(saved.file_id, fileId, "native download must use the saved current file");
+    const action = { label, file_id: fileId, started_at: new Date().toISOString(),
       method: "official-visible-file-download", origin: ORIGIN, menu: "#file-menu-binary-file",
       format: "binfile-v3", library_policy: "include-libraries", status: "dispatched" };
     await writer.put(`${label}-native-export-request.json`, action);
@@ -354,6 +351,15 @@ async function main() {
       action.finished_at = new Date().toISOString();
       await writer.put(`${label}-native-export.json`, action);
     }
+  }
+  async function retainState(label, state) {
+    assert.match(state.application_version, /^2\.20\.0(?:[+.-]|$)/);
+    assert.equal(state.application_qualified, false, "do not rewrite the reference helper's evidence claim");
+    assert.ok(state.shapes.length >= 11 && state.shapes.length <= 1024);
+    await page.evaluate(safeSvg, state.svg);
+    await writer.put(`${label}.json`, state);
+    await writer.put(`${label}.svg`, state.svg);
+    await retainNativeProject(label, state.file_id);
     const result = await tool("export_shape", { shapeId: state.board_id, format: "png", mode: "shape" });
     assert.ok(!result.isError && result.content?.length === 1 && result.content[0].type === "image"
       && result.content[0].mimeType === "image/png", "native PNG export required");
@@ -498,10 +504,45 @@ finally {penpot.history.undoBlockFinish(tx);} await penpot.waitForSave(60000); r
     assert.ok([...pluginAssets.keys()].some((name) => name.endsWith("/plugin.js")), "actual bundled plugin script identity required");
     assert.equal(receipt.scenarios.filter((scenario) => scenario.passed).length, 4);
     assert.equal(receipt.expected_tool_failures, 12);
+    // Keep this two-board fixture outside the four contexts and primary experiment cells.
+    receipt.prototype_interaction.status = "in_progress";
+    const created = await execute(`const projects = await penpotMgmt.listProjects({teamId:${JSON.stringify(profile.defaultTeamId)}});
+const project = projects.find(item => item.id === ${JSON.stringify(profile.defaultProjectId)});
+if (!project) throw new Error('Disposable project is missing');
+const file = await project.createFile({name:'native-prototype-transition'}); await file.open();
+return {file_id:penpot.currentFile.id,page_id:penpot.currentPage.id,workspace:penpotMgmt.workspace.status};`);
+    assert.equal(created.workspace, "ready");
+    await page.getByTestId("viewport").waitFor({ timeout: 30000 });
+    const prototype = await execute(`${helper}\nreturn await createPrototypeReference(penpot);`);
+    assert.equal(prototype.file_id, created.file_id);
+    assert.equal(prototype.page_id, created.page_id);
+    assert.match(prototype.application_version, /^2\.20\.0(?:[+.-]|$)/);
+    const prototypeUrl = page.url();
+    assert.equal(new URL(prototypeUrl).origin, ORIGIN);
+    assert.equal(new URL(prototypeUrl).searchParams.get("file-id"), prototype.file_id);
+    await writer.put("prototype-initial.json", prototype);
+    await retainNativeProject("prototype", prototype.file_id);
+    await expectFailure("prototype-wrong-page", () => execute(`${helper}\nreturn inspectPrototypeReference(penpot,
+${JSON.stringify({ ...prototype, page_id: "00000000-0000-0000-0000-000000000000" })});`), /original Penpot file and page/);
+    await page.close();
+    page = await context.newPage();
+    await page.goto(prototypeUrl, { waitUntil: "domcontentloaded" });
+    await page.getByTestId("viewport").waitFor({ timeout: 30000 });
+    await connect();
+    const reopened = await execute(`${helper}\nreturn inspectPrototypeReference(penpot,${JSON.stringify(prototype)});`);
+    assert.deepEqual(reopened, prototype, "native prototype changed across save/reload");
+    await writer.put("prototype-reopened.json", reopened);
+    await writer.put("prototype-reopened-browser.png", await page.getByTestId("viewport").screenshot(), true);
+    Object.assign(receipt.prototype_interaction, { status: "passed", api_persistence_qualified: true,
+      file_id: prototype.file_id, page_id: prototype.page_id, board_ids: prototype.board_ids,
+      expected_tool_failures: 1, checks: ["native-create-interaction", "declared-delay-and-animation",
+        "wrong-page-refusal", "native-editable-export", "reconnect-save-reload"] });
+    assert.equal(receipt.expected_tool_failures, 13);
     assert.equal(receipt.unexpected_failures.length, 0);
     receipt.application_qualified = true;
   } catch (error) {
     if (activeScenario) activeScenario.status = "failed";
+    if (receipt.prototype_interaction.status === "in_progress") receipt.prototype_interaction.status = "failed";
     receipt.unexpected_failures.push(redact(String(error?.stack ?? error), secrets));
     if (page && !page.isClosed()) {
       await writer.put("failure-browser.png", await page.screenshot(), true).catch(() => {});

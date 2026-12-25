@@ -96,6 +96,36 @@ The v3 `.penpot` ZIP members are checked without extracting them onto the filesy
 Qualification also requires the editable JSON objects inside each archive to match the
 recorded API state and the initial/final pair to contain only the declared frame-colour edit.
 
+### Separate prototype-interaction candidate
+
+The continuation adds one separate file after the four static contexts. It uses
+the pinned public `Board.addInteraction` API to connect two native boards with an
+explicit 600 ms delay and a 250 ms linear dissolve. These values are fixture
+parameters; they are not measured playback timing. The bundled MCP plugin already
+has `content:read` and `content:write`; this probe requests no additional permission.
+
+The existing driver records the public interaction, rejects a checkpoint for the
+wrong page, downloads the editable file with the same visible UI contract, closes
+the tab and verifies the original file/page/board IDs and interaction after a fresh
+connection. The read-only archive verifier checks the manifest, exact board
+inventory, geometry, fills and native interaction against both recorded states.
+Upstream-created flow metadata is retained. All source, actions and artifact hashes
+remain in the existing receipts and resource limits.
+
+This candidate must pass an actual pinned application run before native interaction
+persistence is qualified. The receipt reports that result separately. It keeps
+`playback_qualified: false`: API state and an editable archive do not establish View
+mode playback, frame timing, animated SVG/video export or temporal equivalence.
+T21 retains temporal scoring, calibration and independent scene reproduction.
+The original four-context receipts and supplementary SVG animation capture remain
+historical evidence for their original source revisions.
+
+Primary source at the unchanged upstream pin:
+[public types](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/plugins/libs/plugin-types/index.d.ts),
+[native interaction rules](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/common/src/app/common/types/shape/interactions.cljc),
+[Plugin API parser](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/frontend/src/app/plugins/parser.cljs)
+and [bundled permissions](https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/mcp/packages/plugin/public/manifest.json).
+
 ### Native-file download contract 0.2.0
 
 Native construction, inspection and edits continue through the official MCP/Plugin API.
