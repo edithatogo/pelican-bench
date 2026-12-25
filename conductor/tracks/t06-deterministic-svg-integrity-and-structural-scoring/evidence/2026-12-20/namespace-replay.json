@@ -1,0 +1,25 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "scripts/verify_svg_namespace_compatibility.py",
+    "--output",
+    "artifacts/t06-namespace-compatibility-20261220.json"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 1.655,
+  "log": "namespace-compatibility.log",
+  "counts": {
+    "existing-public": {
+      "candidate_additional_rejections": 0,
+      "inputs": 13,
+      "source_accepted": 11
+    },
+    "synthetic-boundary": {
+      "candidate_additional_rejections": 5,
+      "inputs": 8,
+      "source_accepted": 7
+    }
+  },
+  "counts_match_retained_review": true,
+  "results_match_retained_review": true
+}
