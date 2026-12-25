@@ -39,7 +39,7 @@ def scenario(failure=0.0):
     return {
         "baseline": 0.5,
         "failure_probability": failure,
-        "sd": {name: 0.1 for name in MODULE["COMPONENTS"]},
+        "sd": dict.fromkeys(MODULE["COMPONENTS"], 0.1),
     }
 
 
@@ -117,7 +117,11 @@ def test_failed_artifacts_remain_in_denominator_and_attenuate_effect():
 
 def test_duplicate_missing_and_mixed_family_assignments_refuse():
     original = rows()
-    for bad in ([*original, *original[:1]], original[1:], [*original, (original[0][0], "b", "a/e1")]):
+    for bad in (
+        [*original, *original[:1]],
+        original[1:],
+        [*original, (original[0][0], "b", "a/e1")],
+    ):
         with pytest.raises(ValueError):
             MODULE["prepare"](bad, ("a/m", "b/m"), "mean-difference", 3)
     with pytest.raises(ValueError, match="replicates"):
