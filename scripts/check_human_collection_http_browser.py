@@ -11,10 +11,85 @@ import time
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from playwright.sync_api import Route, expect, sync_playwright
+from playwright.sync_api import Locator, Page, Route, expect, sync_playwright
 from qualification_checks import require as _require
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def reach(page: Page, target: Locator, *, key: str = "Tab") -> None:
+    """Use actual sequential navigation, including when the app already focused a control."""
+    for _ in range(60):
+        page.keyboard.press(key)
+        if target.evaluate("element => element === document.activeElement"):
+            expect(target).to_be_in_viewport(ratio=1)
+            _require(
+                target.evaluate("""element => {
+                    const style = getComputedStyle(element);
+                    return element.matches(':focus-visible') && style.outlineStyle !== 'none'
+                        && parseFloat(style.outlineWidth) >= 2;
+                }""")
+            )
+            return
+    raise AssertionError(f"Control is not reachable with {key}")
+
+
+def check_accessibility(page: Page) -> None:
+    """Check the current synthetic view; this is not native AT or WCAG qualification."""
+    expect(page.locator("button:disabled")).to_have_count(0)
+    expect(page.locator("html")).to_have_attribute("lang", "en")
+    expect(page.get_by_role("main")).to_have_count(1)
+    expect(page.get_by_role("heading", level=1)).to_have_count(1)
+    expect(page.locator("#status")).to_have_attribute("role", "status")
+    expect(page.locator("#status")).to_have_attribute("aria-live", "polite")
+    expect(page.locator("#error")).to_have_attribute("role", "alert")
+    for section in page.locator("section:visible").all():
+        heading_id = section.get_attribute("aria-labelledby")
+        _require(heading_id)
+        heading = section.locator(f"#{heading_id}")
+        expect(heading).to_be_visible()
+        _require(heading.inner_text().strip())
+    controls = page.locator("input:visible, textarea:visible, select:visible, button:visible")
+    _require(controls.count() > 0)
+    for control in controls.all():
+        label = control.evaluate("""element => element.tagName === 'BUTTON'
+            ? element.innerText : Array.from(element.labels || [], label => label.innerText).join(' ')
+        """)
+        label = " ".join(label.split())
+        _require(label)
+        expect(control).to_have_accessible_name(label)
+    for index, image in enumerate(page.locator("#images img").all()):
+        expect(image).to_have_accessible_name(f"Study image {'A' if index == 0 else 'B'}")
+        _require(image.evaluate("element => element.complete && element.naturalWidth > 0"))
+
+    page.set_viewport_size({"width": 320, "height": 720})
+    _require(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
+    # Exercise every visible control in both directions at the small viewport.
+    # The test never calls focus(), clicks, or adds tabindex to reach a control.
+    for key, indexes in (
+        ("Tab", range(controls.count())),
+        ("Shift+Tab", reversed(range(controls.count()))),
+    ):
+        for index in indexes:
+            reach(page, controls.nth(index), key=key)
+    page.set_viewport_size({"width": 960, "height": 800})
+    for property_name, value in (("fontSize", "200%"), ("zoom", "2")):
+        page.evaluate(
+            "([name, value]) => { document.documentElement.style[name] = value; }",
+            [property_name, value],
+        )
+        try:
+            _require(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
+        finally:
+            page.evaluate("name => { document.documentElement.style[name] = ''; }", property_name)
+    _require(page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches"))
+    _require(
+        controls.evaluate_all("""elements => elements.every(element => {
+        const style = getComputedStyle(element);
+        return style.transitionDuration === '0s' && style.animationName === 'none'
+            && style.scrollBehavior === 'auto';
+    })""")
+    )
 
 
 def main() -> None:
@@ -52,6 +127,10 @@ def main() -> None:
         "collection_authorized": False,
         "production_qualified": False,
         "native_assistive_technology_qualified": False,
+        "native_browser_zoom_qualified": False,
+        "wcag_conformance_claimed": False,
+        "accessibility_views": [],
+        "stage_checks": {},
         "checks": [],
     }
     try:
@@ -72,18 +151,24 @@ def main() -> None:
             context = browser.new_context(
                 viewport={"width": 960, "height": 800}, reduced_motion="reduce"
             )
+            # Empty permission override denies clipboard access in this isolated context.
+            context.grant_permissions([], origin=origin)
             page = context.new_page()
             page.on("request", lambda request: requests.append(request.url))
             page.on("pageerror", lambda error: page_errors.append(str(error)))
             page.goto(origin, wait_until="networkidle")
             _require(page.locator("#assignment-section").is_hidden())
-            page.locator("#invitation-code").focus()
+            check_accessibility(page)
+            receipt["accessibility_views"].append("invitation")
+            reach(page, page.locator("#invitation-code"))
             page.keyboard.type(invitation)
             page.keyboard.press("Enter")
             page.locator("#consent-section").wait_for(state="visible")
             _require(not page.locator("#consent-accepted").is_checked())
             _require(page.locator("#assignment-section").is_hidden())
-            page.locator("#consent-accepted").focus()
+            check_accessibility(page)
+            receipt["accessibility_views"].append("consent")
+            reach(page, page.locator("#consent-accepted"))
             page.keyboard.press("Space")
             page.keyboard.press("Tab")
             page.keyboard.press("Enter")
@@ -102,11 +187,23 @@ def main() -> None:
             second.close()
             receipt["checks"].append("fresh-browser-context-has-no-session")
 
-            page.set_viewport_size({"width": 320, "height": 720})
-            _require(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
-            _require(page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches"))
-            receipt["checks"].append("320-pixel-reflow-and-reduced-motion")
-            page.set_viewport_size({"width": 960, "height": 800})
+            # Exercise the native select-and-copy fallback without writing a clipboard.
+            _require(
+                page.evaluate(
+                    "navigator.permissions.query({name: 'clipboard-write'}).then(p => p.state)"
+                )
+                == "denied"
+            )
+            reach(page, page.locator("#copy-code"))
+            page.keyboard.press("Enter")
+            expect(page.locator("#status")).to_contain_text("The code is selected.")
+            _require(
+                page.locator("#withdrawal-record").evaluate(
+                    "element => element === document.activeElement && element.selectionStart === 0"
+                    " && element.selectionEnd === element.value.length"
+                )
+            )
+            receipt["checks"].append("keyboard-copy-fallback-selects-withdrawal-code")
             failed_media: list[str] = []
 
             def fail_next_media(route: Route) -> None:
@@ -125,10 +222,22 @@ def main() -> None:
                     "#response-fields textarea, #response-fields input, #response-fields select"
                 )
                 _require(fields.count() > 0)
+                stage = next(
+                    name
+                    for name, first_field in (
+                        ("blind-recognition", "animal_open_text"),
+                        ("prompt-aware-criteria", "animal_defects"),
+                        ("pairwise-preference", "pairwise_winner"),
+                    )
+                    if page.locator(f"#{first_field}").count()
+                )
+                check_accessibility(page)
+                receipt["accessibility_views"].append(f"{stage}-{stages + 1}")
+                receipt["stage_checks"][stage] = receipt["stage_checks"].get(stage, 0) + 1
                 for index in range(fields.count()):
                     field = fields.nth(index)
                     _require(field.input_value() == "")
-                    field.focus()
+                    reach(page, field)
                     tag = field.evaluate("element => element.tagName.toLowerCase()")
                     if tag == "select":
                         page.keyboard.press("End")
@@ -142,7 +251,7 @@ def main() -> None:
                     # populated response has locked. The failed view must never
                     # acquire those old answers or become submittable.
                     page.route("**/api/assignments/*/media/*", fail_next_media, times=1)
-                page.locator("#submit-response").focus()
+                reach(page, page.locator("#submit-response"))
                 page.keyboard.press("Enter")
                 expect(page.locator("#submit-response")).to_be_enabled()
                 if stages == 0:
@@ -173,7 +282,10 @@ def main() -> None:
                         ]
                         == submitted_paths
                     )
-                    page.locator("#next-assignment").click()
+                    check_accessibility(page)
+                    receipt["accessibility_views"].append("unavailable-task-recovery")
+                    reach(page, page.locator("#next-assignment"))
+                    page.keyboard.press("Enter")
                     expect(page.locator("#assignment-section")).to_be_visible()
                     expect(page.locator("#submit-response")).to_be_enabled()
                     _require(page.locator("#task-prompt").is_hidden())
@@ -198,6 +310,12 @@ def main() -> None:
                 in page.locator("#status").inner_text()
             )
             _require(stages > 0)
+            _require(
+                set(receipt["stage_checks"])
+                == {"blind-recognition", "prompt-aware-criteria", "pairwise-preference"}
+            )
+            check_accessibility(page)
+            receipt["accessibility_views"].append("completed-responses")
             receipt["synthetic_stage_submissions"] = stages
             receipt["checks"].append("all-stages-submitted-with-keyboard-and-empty-defaults")
             _require(
@@ -219,7 +337,9 @@ def main() -> None:
             _require(page.locator("#assignment-section").is_hidden())
             _require(page.locator("#withdrawal-record").input_value() == "")
             receipt["checks"].append("reload-forgets-browser-codes")
-            page.locator("#withdrawal-code").focus()
+            check_accessibility(page)
+            receipt["accessibility_views"].append("saved-code-withdrawal")
+            reach(page, page.locator("#withdrawal-code"))
             page.keyboard.type(withdrawal)
             page.keyboard.press("Tab")
             page.keyboard.press("Space")
@@ -228,6 +348,20 @@ def main() -> None:
             expect(page.locator("#status")).to_contain_text("Withdrawal completed:")
             _require(f"{stages} fictional responses erased" in page.locator("#status").inner_text())
             _require(page.locator("#withdrawal-code").input_value() == "")
+            check_accessibility(page)
+            receipt["accessibility_views"].append("withdrawn")
+            reach(page, page.locator("#forget-page"))
+            page.keyboard.press("Enter")
+            expect(page.locator("#invitation-code")).to_be_focused()
+            receipt["checks"].extend(
+                [
+                    "all-visible-controls-labelled-and-tab-reachable-in-both-directions",
+                    "visible-keyboard-focus-at-320-pixels",
+                    "per-view-reflow-200-percent-text-and-CSS-zoom-reduced-motion",
+                    "section-headings-live-regions-and-neutral-image-names",
+                    "keyboard-forget-returns-to-invitation",
+                ]
+            )
             receipt["checks"].append("saved-code-withdrawal-after-reload-clears-active-store")
             _require(page_errors == [])
             receipt["javascript_errors"] = len(page_errors)

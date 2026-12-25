@@ -10,6 +10,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {parseArgs, promisify} from 'node:util';
 import validator from 'gltf-validator';
 import {chromium} from 'playwright';
+import {Quaternion, Vector3} from 'three';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {inspectGLB, sha256, validateGLB} from './cli.mjs';
 import {createCyclingScene, DURATION, FPS, SCENARIOS} from './cycling-fixtures.mjs';
@@ -150,6 +151,53 @@ async function binary(name, override) {
   throw new Error(`Required executable is unavailable: ${command}`);
 }
 
+export function validateReferenceMotion(views, frames) {
+  // Reference diagnostics only: these transforms do not assess semantics or physics.
+  const positionTolerance = 1e-5; const angleTolerance = 1e-3;
+  assert.equal(views.length, 4, 'Four static reference views are required.');
+  assert.equal(frames.length, FPS * DURATION, '48 reference frames are required.');
+  const finite = (value, size, label) => {
+    assert(Array.isArray(value) && value.length === size && Array.from(value).every(Number.isFinite),
+      `Invalid finite ${label}.`);
+    return value;
+  };
+  const position = (state) => new Vector3().fromArray(finite(state.subject_position, 3, 'subject position'));
+  const wheel = (state, name) => {
+    const value = new Quaternion().fromArray(finite(state.wheel_quaternions?.[name], 4, `${name} wheel quaternion`));
+    assert(Math.abs(value.length() - 1) <= positionTolerance, `Non-unit ${name} wheel quaternion.`);
+    return value.normalize();
+  };
+  for (const state of [...views, ...frames]) {
+    position(state); wheel(state, 'front'); wheel(state, 'rear');
+    finite(state.camera_matrix_world, 16, 'camera matrix');
+    assert(Number.isInteger(state.non_background_pixels) && state.non_background_pixels > 1000
+      && state.non_background_pixels <= 512 * 512, 'A reference view or frame is empty or invalid.');
+  }
+  assert(frames.every((frame, index) => frame.index === index
+    && Number.isFinite(frame.time_seconds) && Math.abs(frame.time_seconds - index / FPS) <= 1e-9),
+  'Reference frames must retain their ordered sample times.');
+  assert(position(frames[0]).distanceTo(position(frames.at(-1))) > positionTolerance, 'Subject did not move.');
+  for (const name of ['front', 'rear']) {
+    const first = wheel(frames[0], name);
+    // angleTo treats q and -q as one orientation; a full turn may share endpoints.
+    assert(frames.some((frame) => first.angleTo(wheel(frame, name)) > angleTolerance), `${name} wheel did not rotate.`);
+  }
+  assert(new Set(frames.map((frame) => frame.sha256)).size > 1, 'Captured frames are identical.');
+  assert(frames.every((frame) => frame.camera_matrix_world.every((value, index) =>
+    value === frames[0].camera_matrix_world[index])), 'Video camera moved.');
+  const snapshot = frames[2 * FPS];
+  for (const view of views) {
+    assert(position(view).distanceTo(position(snapshot)) <= positionTolerance, 'Static subject differs from the two-second video snapshot.');
+    for (const name of ['front', 'rear']) {
+      assert(wheel(view, name).angleTo(wheel(snapshot, name)) <= angleTolerance,
+        `Static ${name} wheel differs from the two-second video snapshot.`);
+    }
+  }
+  return {subject_transform_changed: true, wheel_transform_changed: true, wheels_individually_rotated: true,
+    finite_pose_observations: true, static_snapshot_matches_video: true, static_snapshot_time_seconds: 2,
+    frame_pixels_changed: true, camera_unchanged: true, semantics_assessed: false, physics_assessed: false};
+}
+
 export async function renderCycling(frozen, animated, out) {
   await requireUnsealed(out); inspectGLB(frozen); inspectAnimatedGLB(animated);
   const staticValidation = await validateGLB(frozen); const animationValidation = await validateAnimatedGLB(animated);
@@ -201,11 +249,7 @@ export async function renderCycling(frozen, animated, out) {
         frames.push({path, sha256: sha256(bytes), bytes: bytes.length, index, time_seconds: time, ...state});
       }
       if (errors.length) throw new Error(errors.join('; '));
-      assert(frames.every((frame) => frame.non_background_pixels > 1000), 'A frame is empty.');
-      assert.notDeepEqual(frames[0].subject_position, frames.at(-1).subject_position, 'Subject did not move.');
-      assert.notDeepEqual(frames[0].wheel_quaternions, frames.at(-1).wheel_quaternions, 'Wheels did not rotate.');
-      assert(new Set(frames.map((frame) => frame.sha256)).size > 1, 'Captured frames are identical.');
-      assert(frames.every((frame) => JSON.stringify(frame.camera_matrix_world) === JSON.stringify(frames[0].camera_matrix_world)), 'Video camera moved.');
+      const motionChecks = validateReferenceMotion(views, frames);
       const ffmpeg = await binary('ffmpeg', process.env.PELICAN_FFMPEG_EXECUTABLE);
       const ffprobe = await binary('ffprobe', process.env.PELICAN_FFPROBE_EXECUTABLE);
       const encodeArgs = ['-v', 'error', '-y', '-framerate', String(FPS), '-start_number', '0',
@@ -229,8 +273,7 @@ export async function renderCycling(frozen, animated, out) {
         runtime: {...runtime, capture_method: 'frozen-glb-fixed-time-video', ffmpeg: ffmpegVersion, ffprobe: ffprobeVersion,
           ffmpeg_executable: ffmpeg, ffmpeg_sha256: await hashFile(ffmpeg), ffprobe_sha256: await hashFile(ffprobe)},
         animation, frames, video: {path: 'video.mp4', sha256: sha256(movie), bytes: movie.length, codec: streams[0].codec_name},
-        encoder_arguments: encodeArgs, motion_checks: {subject_transform_changed: true, wheel_transform_changed: true,
-          frame_pixels_changed: true, camera_unchanged: true, semantics_assessed: false, physics_assessed: false}};
+        encoder_arguments: encodeArgs, motion_checks: motionChecks};
       await writeJSON(resolve(out, 'video-metadata.json'), metadata);
       return metadata;
     };

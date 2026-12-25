@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "track": "T17",
+  "session_date": "2026-12-20",
+  "source_anchor": "git-sha1:06713ef8a630492d5d27075365a7b7fec863acd3",
+  "phase_status": {
+    "P2": "partial",
+    "P3": "planned"
+  },
+  "evidence_level": "E2",
+  "status": "blocked-on-complete-native-and-hosted-qualification",
+  "candidate_code_blobs": [
+    {
+      "path": "scripts/run_mutation_campaign.py",
+      "git_blob": "git-sha1:9bb8a39af12fd07ac43a049ffd61faf793e74637"
+    },
+    {
+      "path": "tests/unit/test_mutation_workspace.py",
+      "git_blob": "git-sha1:67a2f910fb807776c92fea81375544954ca25274"
+    },
+    {
+      "path": "tests/unit/test_contract_receipt_boundaries.py",
+      "git_blob": "git-sha1:74858c3bdf29da02c5e7122dc4f3d113dfe852a7"
+    }
+  ],
+  "received_work": {
+    "native_replay_pr": "https://github.com/edithatogo/pelican-bench/pull/264",
+    "native_replay_merge": "git-sha1:173d352bccec901252d81d5dcacb3e6c58d261da",
+    "maintenance_pr": "https://github.com/edithatogo/pelican-bench/pull/266",
+    "ownership": "Maintenance receiving and shared workflow changes remain with their existing owner. This contribution changes only T17 code/tests and its track records."
+  },
+  "retained_failed_replay": {
+    "run": "https://github.com/edithatogo/pelican-bench/actions/runs/50602445208",
+    "artifact_id": 17358105428,
+    "artifact_sha256": "sha256:260156a05b6fe029118fd839e76091fe4563be4cb3e4c4e4ed227c4efeb357ca",
+    "verified_internal_artifact_hashes": 17,
+    "requested_repetitions": 3,
+    "retained_repetitions": 1,
+    "classification": "baseline-failed",
+    "generated_entries": 1881,
+    "attempted_mutants": 0,
+    "source_tree": "git-sha1:fa49dd681183e36e0b75a84554efba23570eba42",
+    "cause": "The copied project has no Git metadata. Fixture profiling invokes git rev-parse HEAD during native statistics collection and exits 128 before mutation trials.",
+    "limit": "The single failed repetition does not establish repeatability. The default nested full-campaign workspace can discover an ancestor repository; this receipt does not claim it failed for the same reason."
+  },
+  "local_verification": [
+    {
+      "command": "python -m pytest -q tests/unit/test_mutation_workspace.py -k preserves_git_revision",
+      "result": "2 failed before the repair, at git rev-parse HEAD"
+    },
+    {
+      "command": "python -m pytest -q tests/unit/test_mutation_workspace.py tests/unit/test_native_mutation_replay.py tests/unit/test_adapter_mocking.py",
+      "result": "29 passed in 18.76 seconds",
+      "scope": "Author run before a formatting-only edit; final-source full harness remains required."
+    },
+    {
+      "command": "python -m pytest -q tests/unit/test_contract_receipt_boundaries.py tests/integration/test_consumer_contracts.py tests/edge/test_boundaries.py",
+      "result": "13 passed in 1.76 seconds"
+    },
+    {
+      "command": "ruff check / ruff format --check / git diff --check",
+      "result": "Repair source and workspace tests passed after formatting; no full-harness result is claimed."
+    },
+    {
+      "command": "python -m pytest -q tests/unit/test_mutation_workspace.py tests/unit/test_native_mutation_replay.py tests/unit/test_adapter_mocking.py tests/unit/test_contract_receipt_boundaries.py",
+      "result": "32 passed in 51.27 seconds",
+      "source": "git-sha1:fdaaa5e43d62399b92029fccadef64dd5d6f4421",
+      "scope": "Fresh clean checkout of the committed, formatted PR candidate; workspace, genuine native witness, adapter and three contract controls."
+    },
+    {
+      "check": "Stage the complete committed candidate, then compare the actual fixture profiler's source snapshots",
+      "source_commit": "fdaaa5e43d62399b92029fccadef64dd5d6f4421",
+      "tracked_file_count": 1978,
+      "profile_source_snapshot_equal": true,
+      "source_unchanged": true,
+      "workload_file_count": 103,
+      "destination_has_independent_git_directory": true,
+      "source_git_status": "",
+      "result": "passed"
+    }
+  ],
+  "historical_contract_survivors": {
+    "artifact_id": 16954365163,
+    "artifact_sha256": "sha256:97cf66f9884aefd82716aeebb641f02f223c27c13279ebb706b5c53c5c122744",
+    "inspected_survivors": 11,
+    "historical_status": "All eleven retained native exits are zero (survived); no historical classification changed.",
+    "original_function_ast_matches_current": true,
+    "selected": [
+      {
+        "key": "pelicanbench.contracts.x_verify_contract_payload__mutmut_14",
+        "change": "contract_id=None"
+      },
+      {
+        "key": "pelicanbench.contracts.x_verify_contract_payload__mutmut_15",
+        "change": "contract_digest=None"
+      },
+      {
+        "key": "pelicanbench.contracts.x_verify_contract_payload__mutmut_16",
+        "change": "side=None"
+      },
+      {
+        "key": "pelicanbench.contracts.x_verify_contract_payload__mutmut_19",
+        "change": "payload_hash=None"
+      },
+      {
+        "key": "pelicanbench.contracts.x_verify_contract_payload__mutmut_27",
+        "change": "payload_hash=content_hash(None)"
+      },
+      {
+        "key": "pelicanbench.contracts.xǁContractDocumentǁschema_for__mutmut_8",
+        "change": "cast(None, value)",
+        "scope": "Runtime no-op control only; no static-type equivalence claim."
+      }
+    ],
+    "other_inspected": "_format_validation_error mutants 1, 2, 4, 5 and 6 alter nested/root diagnostic locations.",
+    "current_candidate_mutation_outcomes": "Not yet executed or inferred from passing unmutated tests.",
+    "retention": "The downloaded ZIP was hash-verified. Its exact generated contracts module and metadata were retained in task scratch; the local ZIP was then removed to recover disk space. The original remote artifact remains separately identified."
+  },
+  "independent_review": {
+    "reviewer_kind": "Separate AI agent",
+    "scope": "Static review of original scorer flow, exact shared workspace repair and benign contract test.",
+    "findings": "No blocking finding within the inspected scope.",
+    "dynamic_execution": false,
+    "code_identity": "Separate reviewer fetched all five files at fdaaa5e. The complete script and workspace-test contents equal the independently fetched immutable base plus the reviewed patch; all three code blob identities match this record. Track plan preserved the original as a byte-identical prefix.",
+    "scientific_limit": "This is not a human challenge, empirical calibration, sustained qualification, or E3/E4 independent study reproduction.",
+    "scorer_conclusion": "Rerun the existing five-control metamorphic suite and synthetic corpus unchanged. No production scorer or new adversarial input change is recommended.",
+    "receipt_review": "All five candidate files and qualification JSON reviewed; no unsupported phase/execution claim or blocking finding identified."
+  },
+  "interrupted_execution": {
+    "events": [
+      "Executor repeatedly disconnected/reconnected.",
+      "Workspace filesystem reported ENOSPC."
+    ],
+    "no_result_claimed": [
+      "Initial broader focused run interrupted by disconnection.",
+      "Actual-source staging/profile probe interrupted.",
+      "Corpus attempt and uncached lint attempt did not yield a retained completed qualification result."
+    ],
+    "entire": "CLI unavailable in this local environment.",
+    "final_candidate_attempts": {
+      "harness": {
+        "command": "bash scripts/harness.sh",
+        "source": "git-sha1:fdaaa5e43d62399b92029fccadef64dd5d6f4421",
+        "result": "interrupted-without-completion",
+        "retained_log": "Only syntax and unit/integration/contract stage headings were retained; no test summary, coverage or HARNESS_OK."
+      },
+      "selected_contract_replay": {
+        "command": "python scripts/replay_native_mutants.py --root . --repetitions 3 --budget-seconds 900 --mutant <each of the six inspected keys> --output <fresh evidence directory> --workspace-parent <approved temporary directory>",
+        "result": "attempted-without-retained-receipt",
+        "scope": "Executor recovery changed its execution key. No selected native exit, kill, survivor or repeatability result is claimed."
+      },
+      "recovery": "The executor reported transport disconnected and executor key changed during session recovery. Its temporary candidate/environment disappeared; the original isolated worktree and completed evidence remain in task storage."
+    }
+  },
+  "remaining_gates": [
+    {
+      "gate": "Full unchanged final-source harness and protected checks",
+      "owner": "T17 implementation/CI"
+    },
+    {
+      "gate": "Default three-key repeated native replay and six selected contract-survivor replays",
+      "owner": "T17 implementation using the existing replay harness"
+    },
+    {
+      "gate": "Full final-source native campaign",
+      "owner": "Existing native mutation CI"
+    },
+    {
+      "gate": "Actual receiving-main replay/full campaign and integration",
+      "owner": "Designated integrator"
+    },
+    {
+      "gate": "Broader consequential survivor triage",
+      "owner": "T17"
+    },
+    {
+      "gate": "OCR specificity and human adjudication (T17-P2-W03)",
+      "owner": "T17 human/empirical study owner"
+    },
+    {
+      "gate": "Independent scorer challenge (RB-01-C4)",
+      "owner": "Independent challenge owner"
+    },
+    {
+      "gate": "Sustained independent fuzzing and stable operational/security budgets",
+      "owner": "T17/P3 qualification owner"
+    },
+    {
+      "gate": "Offline scanner/image/runner and consumer qualification",
+      "owner": "Existing approved infrastructure custodian"
+    }
+  ],
+  "limits": [
+    "Normative scoring, frozen inputs, dependency locks, shared workflows, release blockers and phase states are unchanged.",
+    "No hidden or sealed data, real credentials, external targets, paid execution or new attack payloads are used.",
+    "Fuzz elapsed-time budgets are observed after calls return; the existing external whole-process deadline must be retained.",
+    "Historical native denominators and failed attempts remain unchanged."
+  ],
+  "qualified_candidate_source": "git-sha1:fdaaa5e43d62399b92029fccadef64dd5d6f4421",
+  "hosted_observation": {
+    "source": "git-sha1:fdaaa5e43d62399b92029fccadef64dd5d6f4421",
+    "observed_at": "2026-12-20T11:50:18+00:00",
+    "results": "Nine workflows queued, all with null conclusions; no pass or failure inferred.",
+    "runs": [
+      {
+        "name": "Native mutation replay",
+        "id": 50620905739,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Privacy and secrets",
+        "id": 50620905806,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Dependency review",
+        "id": 50620905734,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Clean-clone reproduction",
+        "id": 50620905727,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "CI",
+        "id": 50620905817,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Mutation testing",
+        "id": 50620905757,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Static quality and prose",
+        "id": 50620905717,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Security",
+        "id": 50620905775,
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Repository health",
+        "id": 50620905750,
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "scope": "This is an observed queue state at the recorded checkpoint. Follow PR #277 for later current-head results; record-only successors require their own checks."
+  },
+  "current_handoff": {
+    "pull_request": "https://github.com/edithatogo/pelican-bench/pull/277",
+    "ready_for_independent_integration": false,
+    "next_action": "Run the existing unchanged complete gates in a stable approved environment or let the existing free-public CI finish. Retain bounded contract-key witnesses, final native inventory and actual receiving-main evidence. Integration, pruning and archival remain with the designated integrator."
+  }
+}

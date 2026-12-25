@@ -1,0 +1,53 @@
+{
+  "acceptance_decision": null,
+  "accepted_for_empirical_analysis": false,
+  "denominators": {
+    "distinct_raters": null,
+    "eligible_artifacts": null,
+    "excluded_artifacts": null,
+    "first_pass_ratings": null,
+    "questions": null,
+    "repeats": null,
+    "returned_artifacts": null,
+    "selected_artifacts": null,
+    "valid_artifacts": null
+  },
+  "estimates": {
+    "agreement": null,
+    "agreement_interval": null,
+    "missing_fraction": null,
+    "nominal_alpha": null,
+    "unobservable_fraction": null,
+    "within_rater_consistency": null
+  },
+  "governance_decision": null,
+  "independent_reproduction": null,
+  "missing_response_policy": "Retain missingness; never convert it to no.",
+  "proposed_answer_categories": [
+    "yes",
+    "no",
+    "unobservable",
+    "inapplicable"
+  ],
+  "protocol_id": "t23-ontology-acceptance-preparation-v1",
+  "qualified_estimator_revision": null,
+  "raw_annotation_sha256": null,
+  "required_analysis": [
+    "Freeze corpus, atomic wording, sample/precision plan, estimator and uncertainty before collection.",
+    "Use distinct-rater first-pass observations within panel/question; isolate hidden repeats.",
+    "Report category counts and denominators, exclusions, missingness and visibility separately.",
+    "Retain unadjudicated results; consensus is a separate versioned layer.",
+    "Qualify atomic-question analysis and unequal-rater alpha against an independent reference.",
+    "Account for task/artifact/rater clustering in uncertainty; independently reproduce analysis."
+  ],
+  "status": "template-no-human-data",
+  "strata": [
+    "panel",
+    "question",
+    "feature_tier",
+    "ontology_version",
+    "interface"
+  ],
+  "study_freeze_sha256": null,
+  "unavailable_reason": "No authorized actual human annotations; final study freeze is pending."
+}

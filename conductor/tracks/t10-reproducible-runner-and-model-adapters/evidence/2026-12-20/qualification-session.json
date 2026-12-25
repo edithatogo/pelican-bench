@@ -1,0 +1,1670 @@
+{
+  "schema_version": "t10-qualification-session/1.0",
+  "checked_on": "2026-12-20",
+  "track_id": "T10",
+  "source": {
+    "base_commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+    "base_tree": "46019e352912c7f9183b730434bb7bf3c4950aa1",
+    "implementation_commit": "f06125337be89142b208f9f90d7684ad7d724948",
+    "implementation_tree": "c458ac9d184dc56b8440219460d44e291b950d9e",
+    "pull_request": "https://github.com/edithatogo/pelican-bench/pull/272",
+    "frozen_protocol_revision": "PB-PROTOCOL-2026.08-r10",
+    "frozen_protocol_lock_changed": false,
+    "campaign_executed": false,
+    "model_calls": 0
+  },
+  "state": {
+    "P2": "partial",
+    "P3": "planned",
+    "evidence_level": "E2",
+    "ready_for_independent_integration": false
+  },
+  "changes": [
+    "Preserve already-redacted provider diagnostics on the original incomplete-SVG RuntimeError and under the failed trial's nested generation_metadata.",
+    "Preserve failed invocation metadata through retry recovery and exhaustion, including explicitly nested retry histories.",
+    "Retain original failure outcomes, invocation counts, successful metadata coercion, response-body policy and campaign cost semantics.",
+    "Extend only the existing response-retention and provider-redaction regression tests; add no runtime dependency, workflow or orchestration layer."
+  ],
+  "verification": [
+    {
+      "name": "locked-native-environment",
+      "result": "passed",
+      "python": "3.14.11",
+      "uv": "0.13.15",
+      "command": "UV_PROJECT_ENVIRONMENT=<task-environment> uv sync --locked --extra dev --offline --python 3.14",
+      "network_package_downloads": 0,
+      "lock_changed": false
+    },
+    {
+      "name": "pre-repair-regression",
+      "source_commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+      "result": "expected-failures",
+      "passed": 30,
+      "failed": 6,
+      "seconds": 3.47,
+      "command": "python -m pytest -q --tb=short -p no:cacheprovider tests/integration/test_response_retention.py tests/integration/test_provider_secret_retention.py",
+      "note": "New regression tests against the original production files; failures identify missing generation_metadata and retry_generation_metadata."
+    },
+    {
+      "name": "final-focused-regression",
+      "source_commit": "f06125337be89142b208f9f90d7684ad7d724948",
+      "result": "passed",
+      "passed": 64,
+      "failed": 0,
+      "seconds": 11.11,
+      "exit_code": 0,
+      "command": "python -m pytest -q --tb=short tests/integration/test_response_retention.py tests/integration/test_provider_secret_retention.py tests/unit/test_adapter_mocking.py tests/test_runner_manifest.py tests/integration/test_mock_provider_pipeline.py tests/e2e/test_mocked_campaign_worker.py"
+    },
+    {
+      "name": "ruff",
+      "source_commit": "f06125337be89142b208f9f90d7684ad7d724948",
+      "result": "passed",
+      "files": [
+        "src/pelicanbench/adapters.py",
+        "src/pelicanbench/runner.py",
+        "tests/integration/test_response_retention.py",
+        "tests/integration/test_provider_secret_retention.py"
+      ],
+      "commands": [
+        "ruff check src/pelicanbench/adapters.py src/pelicanbench/runner.py tests/integration/test_response_retention.py tests/integration/test_provider_secret_retention.py",
+        "ruff format --check src/pelicanbench/adapters.py src/pelicanbench/runner.py tests/integration/test_response_retention.py tests/integration/test_provider_secret_retention.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "full-harness",
+      "source_commit": "f06125337be89142b208f9f90d7684ad7d724948",
+      "result": "interrupted-unverified",
+      "command": "UV_PROJECT_ENVIRONMENT=<task-environment> uv run --locked --extra dev --offline bash scripts/harness.sh",
+      "retained_log": "== Syntax ==\n== Unit, malicious, integration, and contract tests ==\n",
+      "reason": "Executor disconnected and its temporary volume was cleared before a completed test/harness outcome could be retrieved. No full-harness pass is claimed."
+    },
+    {
+      "name": "retained-canary-replay",
+      "result": "passed",
+      "receipt": "retained-canary-replay.json",
+      "receipt_sha256": "sha256:518e501b9cae4b0561497b62325577ccad91dcdac787c474c94e60feb45ec4a7",
+      "verified_archives": 4,
+      "verified_cells": 36,
+      "retained_files_unchanged": 536,
+      "model_qualification_passes": 0,
+      "model_calls": 0,
+      "method": "Existing pelicanbench.qualification_runner.verify_retained_model_qualification, with archive/source/environment/authorization bindings and before/after file inventories."
+    },
+    {
+      "name": "source-bound-readiness",
+      "result": "blocked",
+      "source_commit": "f06125337be89142b208f9f90d7684ad7d724948",
+      "clean_checkout": true,
+      "protocol_valid": false,
+      "checked_protocol_files": 61,
+      "mismatched_protocol_files": [
+        "src/pelicanbench/adapters.py",
+        "src/pelicanbench/runner.py"
+      ],
+      "ready_model_endpoints": 0,
+      "registered_model_endpoints": 7
+    },
+    {
+      "name": "hosted-native-checks",
+      "result_at_recording": "queued",
+      "source_commit": "f06125337be89142b208f9f90d7684ad7d724948",
+      "ci_url": "https://github.com/edithatogo/pelican-bench/actions/runs/50620742211",
+      "note": "Use current PR checks for final-head status. Hosted checks are not inferred from local regression or review results."
+    }
+  ],
+  "independent_agent_review": {
+    "reviewed_commit": "f06125337be89142b208f9f90d7684ad7d724948",
+    "reviewed_tree": "c458ac9d184dc56b8440219460d44e291b950d9e",
+    "method": "Separate read-only Conductor code-review agent, exact remote comparison and caller trace.",
+    "material_findings": [
+      {
+        "finding": "An outer retry overwrote the successful inner retry's failed-attempt metadata.",
+        "resolution": "Nest the final inner history under its outer attempt before assignment; regression covers one and three initial provider failures.",
+        "state": "resolved-in-reviewed-code"
+      }
+    ],
+    "code_review_disposition": "no-outstanding-material-code-findings",
+    "independent_native_test_executed_by_reviewer": false,
+    "independent_human_or_empirical_reproduction": false,
+    "qualification_boundary": "Subsequent source-bound readiness and a separate protocol audit identified the unchanged r10 frozen-source gate. Code review acceptance does not admit this candidate.",
+    "earlier_advice_correction": "An earlier boundary review said no protocol amendment was needed before inspecting the complete lock. That advice was corrected after exact verification of the 61-file r10 contract."
+  },
+  "readiness": {
+    "environment": {
+      "implementation": "CPython",
+      "lock_sha256": "sha256:dcc69a7a7779ab25439f6d958bcf711dea4db589323feb63999257767a50074d",
+      "native": {
+        "cairo": "1.18.4"
+      },
+      "packages": [
+        {
+          "name": "annotated-doc",
+          "version": "0.0.5"
+        },
+        {
+          "name": "annotated-types",
+          "version": "0.8.0"
+        },
+        {
+          "name": "attrs",
+          "version": "26.1.0"
+        },
+        {
+          "name": "basedpyright",
+          "version": "1.39.10"
+        },
+        {
+          "name": "cairocffi",
+          "version": "1.7.1"
+        },
+        {
+          "name": "CairoSVG",
+          "version": "2.9.1"
+        },
+        {
+          "name": "cffi",
+          "version": "2.1.1"
+        },
+        {
+          "name": "coverage",
+          "version": "7.15.4"
+        },
+        {
+          "name": "cssselect2",
+          "version": "0.9.0"
+        },
+        {
+          "name": "defusedxml",
+          "version": "0.7.1"
+        },
+        {
+          "name": "execnet",
+          "version": "2.1.2"
+        },
+        {
+          "name": "hypothesis",
+          "version": "6.165.10"
+        },
+        {
+          "name": "iniconfig",
+          "version": "2.3.0"
+        },
+        {
+          "name": "jsonschema",
+          "version": "4.26.0"
+        },
+        {
+          "name": "jsonschema-specifications",
+          "version": "2025.9.1"
+        },
+        {
+          "name": "markdown-it-py",
+          "version": "4.2.0"
+        },
+        {
+          "name": "mdurl",
+          "version": "0.1.2"
+        },
+        {
+          "name": "nodejs-wheel-binaries",
+          "version": "24.19.0"
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.2"
+        },
+        {
+          "name": "packaging",
+          "version": "26.3"
+        },
+        {
+          "name": "pelicanbench",
+          "version": "0.6.0a2.dev135+gf061253"
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0"
+        },
+        {
+          "name": "pluggy",
+          "version": "1.6.0"
+        },
+        {
+          "name": "pycparser",
+          "version": "3.0"
+        },
+        {
+          "name": "pydantic",
+          "version": "2.13.4"
+        },
+        {
+          "name": "pydantic_core",
+          "version": "2.46.4"
+        },
+        {
+          "name": "Pygments",
+          "version": "2.21.0"
+        },
+        {
+          "name": "pytest",
+          "version": "9.1.1"
+        },
+        {
+          "name": "pytest-cov",
+          "version": "7.1.0"
+        },
+        {
+          "name": "pytest-randomly",
+          "version": "4.1.0"
+        },
+        {
+          "name": "pytest-timeout",
+          "version": "2.4.0"
+        },
+        {
+          "name": "pytest-xdist",
+          "version": "3.8.0"
+        },
+        {
+          "name": "referencing",
+          "version": "0.37.0"
+        },
+        {
+          "name": "rich",
+          "version": "15.0.0"
+        },
+        {
+          "name": "rpds-py",
+          "version": "2026.6.3"
+        },
+        {
+          "name": "ruff",
+          "version": "0.16.4"
+        },
+        {
+          "name": "shellingham",
+          "version": "1.5.4"
+        },
+        {
+          "name": "sortedcontainers",
+          "version": "2.4.0"
+        },
+        {
+          "name": "tinycss2",
+          "version": "1.5.1"
+        },
+        {
+          "name": "ty",
+          "version": "0.0.74"
+        },
+        {
+          "name": "typer",
+          "version": "0.27.1"
+        },
+        {
+          "name": "typing-inspection",
+          "version": "0.4.4"
+        },
+        {
+          "name": "typing_extensions",
+          "version": "4.16.0"
+        },
+        {
+          "name": "webencodings",
+          "version": "0.6.1"
+        }
+      ],
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "pyproject_sha256": "sha256:c3c7372dae54b1588370166ef71bb91b9a54275782ac0595bc8b3c098fc0bb3a",
+      "python": "3.14.11",
+      "schema_version": "1.0.0"
+    },
+    "readiness": {
+      "benchmark_release": "PB-2026.08-v1-candidate",
+      "blockers": [
+        "protocol-verification-failed"
+      ],
+      "campaign_admission_permitted": false,
+      "checked_on": "2026-12-20",
+      "empirical_release_claim_permitted": false,
+      "environment": {
+        "evidence": {
+          "bytes": 3336,
+          "path": "artifacts/t10-readiness-20261220/runtime-environment.json",
+          "sha256": "sha256:8a748ae878c60495d68505bc00b472c3b01fe29b7cf9b887fe5d9445061a0f30"
+        },
+        "observed": {
+          "implementation": "CPython",
+          "lock_sha256": "sha256:dcc69a7a7779ab25439f6d958bcf711dea4db589323feb63999257767a50074d",
+          "native": {
+            "cairo": "1.18.4"
+          },
+          "packages": [
+            {
+              "name": "annotated-doc",
+              "version": "0.0.5"
+            },
+            {
+              "name": "annotated-types",
+              "version": "0.8.0"
+            },
+            {
+              "name": "attrs",
+              "version": "26.1.0"
+            },
+            {
+              "name": "basedpyright",
+              "version": "1.39.10"
+            },
+            {
+              "name": "cairocffi",
+              "version": "1.7.1"
+            },
+            {
+              "name": "CairoSVG",
+              "version": "2.9.1"
+            },
+            {
+              "name": "cffi",
+              "version": "2.1.1"
+            },
+            {
+              "name": "coverage",
+              "version": "7.15.4"
+            },
+            {
+              "name": "cssselect2",
+              "version": "0.9.0"
+            },
+            {
+              "name": "defusedxml",
+              "version": "0.7.1"
+            },
+            {
+              "name": "execnet",
+              "version": "2.1.2"
+            },
+            {
+              "name": "hypothesis",
+              "version": "6.165.10"
+            },
+            {
+              "name": "iniconfig",
+              "version": "2.3.0"
+            },
+            {
+              "name": "jsonschema",
+              "version": "4.26.0"
+            },
+            {
+              "name": "jsonschema-specifications",
+              "version": "2025.9.1"
+            },
+            {
+              "name": "markdown-it-py",
+              "version": "4.2.0"
+            },
+            {
+              "name": "mdurl",
+              "version": "0.1.2"
+            },
+            {
+              "name": "nodejs-wheel-binaries",
+              "version": "24.19.0"
+            },
+            {
+              "name": "numpy",
+              "version": "2.5.2"
+            },
+            {
+              "name": "packaging",
+              "version": "26.3"
+            },
+            {
+              "name": "pelicanbench",
+              "version": "0.6.0a2.dev135+gf061253"
+            },
+            {
+              "name": "pillow",
+              "version": "13.0.0"
+            },
+            {
+              "name": "pluggy",
+              "version": "1.6.0"
+            },
+            {
+              "name": "pycparser",
+              "version": "3.0"
+            },
+            {
+              "name": "pydantic",
+              "version": "2.13.4"
+            },
+            {
+              "name": "pydantic_core",
+              "version": "2.46.4"
+            },
+            {
+              "name": "Pygments",
+              "version": "2.21.0"
+            },
+            {
+              "name": "pytest",
+              "version": "9.1.1"
+            },
+            {
+              "name": "pytest-cov",
+              "version": "7.1.0"
+            },
+            {
+              "name": "pytest-randomly",
+              "version": "4.1.0"
+            },
+            {
+              "name": "pytest-timeout",
+              "version": "2.4.0"
+            },
+            {
+              "name": "pytest-xdist",
+              "version": "3.8.0"
+            },
+            {
+              "name": "referencing",
+              "version": "0.37.0"
+            },
+            {
+              "name": "rich",
+              "version": "15.0.0"
+            },
+            {
+              "name": "rpds-py",
+              "version": "2026.6.3"
+            },
+            {
+              "name": "ruff",
+              "version": "0.16.4"
+            },
+            {
+              "name": "shellingham",
+              "version": "1.5.4"
+            },
+            {
+              "name": "sortedcontainers",
+              "version": "2.4.0"
+            },
+            {
+              "name": "tinycss2",
+              "version": "1.5.1"
+            },
+            {
+              "name": "ty",
+              "version": "0.0.74"
+            },
+            {
+              "name": "typer",
+              "version": "0.27.1"
+            },
+            {
+              "name": "typing-inspection",
+              "version": "0.4.4"
+            },
+            {
+              "name": "typing_extensions",
+              "version": "4.16.0"
+            },
+            {
+              "name": "webencodings",
+              "version": "0.6.1"
+            }
+          ],
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "pyproject_sha256": "sha256:c3c7372dae54b1588370166ef71bb91b9a54275782ac0595bc8b3c098fc0bb3a",
+          "python": "3.14.11",
+          "schema_version": "1.0.0"
+        },
+        "observed_digest": "sha256:e61dc64abd413868aaa1cd055bcf6f9087a9c32e5694a96289daa20c42c1866f"
+      },
+      "evidence_level": "E2",
+      "executed_cells": 0,
+      "limitations": [
+        "Offline consistency checks do not verify provider reachability or a served model revision.",
+        "Terms, prices and reviewer authority are supplied evidence, not independently authenticated online.",
+        "Cost uses the supplied input-token assumption and current profile output bound with the campaign reserve; the executor does not enforce a monetary cap.",
+        "The environment snapshot observes the local qualification process, not an immutable OS image or remote serving runtime.",
+        "Readiness does not execute a canary, qualify semantics, admit a campaign or grant publication authority."
+      ],
+      "models": [
+        {
+          "adapter_configuration_hash": null,
+          "base_url": null,
+          "blockers": [
+            "authorization-evidence-missing",
+            "endpoint-missing",
+            "model-revision-missing",
+            "price-evidence-missing",
+            "protocol-verification-failed",
+            "runtime-profile-missing",
+            "terms-evidence-missing"
+          ],
+          "cells": [
+            {
+              "cell_id": "QCEL-951a7ed1f5b2891b3400",
+              "model_id": "anthropic/claude-sonnet-5",
+              "panel_id": "castillo-2026-factorial-bridge",
+              "seed": 20260802,
+              "status": "planned",
+              "task_id": "pb:38584bfdcbd56e22"
+            },
+            {
+              "cell_id": "QCEL-b7a35e7dceb35c1b388a",
+              "model_id": "anthropic/claude-sonnet-5",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20260803,
+              "status": "planned",
+              "task_id": "pb:730c3dc443317cf0"
+            },
+            {
+              "cell_id": "QCEL-bffe253326e582bb7395",
+              "model_id": "anthropic/claude-sonnet-5",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20260804,
+              "status": "planned",
+              "task_id": "pb:78ed6be8ca67b40b"
+            },
+            {
+              "cell_id": "QCEL-01c47987c893684fa7ce",
+              "model_id": "anthropic/claude-sonnet-5",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20260805,
+              "status": "planned",
+              "task_id": "pb:8d66e48e27b97ca7"
+            },
+            {
+              "cell_id": "QCEL-dfc3f5ad5bdd156570c8",
+              "model_id": "anthropic/claude-sonnet-5",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20260806,
+              "status": "planned",
+              "task_id": "pb:8dac80f4be3396a5"
+            },
+            {
+              "cell_id": "QCEL-475245eade9cb5b6a279",
+              "model_id": "anthropic/claude-sonnet-5",
+              "panel_id": "castillo-2026-factorial-bridge",
+              "seed": 20260807,
+              "status": "planned",
+              "task_id": "pb:90431b8a1aaf7f78"
+            },
+            {
+              "cell_id": "QCEL-9dd2a3648d676e19dc98",
+              "model_id": "anthropic/claude-sonnet-5",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20260808,
+              "status": "planned",
+              "task_id": "pb:bdf56a7704c15216"
+            },
+            {
+              "cell_id": "QCEL-483920d235d6ac806d4b",
+              "model_id": "anthropic/claude-sonnet-5",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20260809,
+              "status": "planned",
+              "task_id": "pb:facf85686e8d4323"
+            },
+            {
+              "cell_id": "QCEL-d9763a381ac3f7ca12c8",
+              "model_id": "anthropic/claude-sonnet-5",
+              "panel_id": "heritage-anchor",
+              "seed": 20260810,
+              "status": "planned",
+              "task_id": "pb:heritage-pelican-bike-v1"
+            }
+          ],
+          "cost": {
+            "authorized_cost": null,
+            "currency": null,
+            "estimated_cost": null,
+            "estimated_cost_with_reserve": null,
+            "mode": "supplied-provider-price",
+            "spend_cap_enforced": false
+          },
+          "credential_checked": false,
+          "credential_environment": null,
+          "credential_present": null,
+          "evidence": {
+            "authorization": null,
+            "price": null,
+            "terms": null
+          },
+          "maximum_attempts_per_cell": 1,
+          "maximum_generated_tokens": null,
+          "maximum_requests": 9,
+          "model_id": "anthropic/claude-sonnet-5",
+          "model_revision": null,
+          "production_eligible": false,
+          "profile": null,
+          "ready": false,
+          "registered_cells": 9,
+          "runtime_profiles_source": {
+            "bytes": 3260,
+            "path": "hf/runtime-profiles.json",
+            "sha256": "sha256:835b954ad233fad0bbc89f713fa3223fef1db066399cff3a7dbc7ef7eb625a75"
+          },
+          "scope": {
+            "adapter_configuration_hash": null,
+            "base_url": null,
+            "benchmark_commit": "f06125337be89142b208f9f90d7684ad7d724948",
+            "checked_on": "2026-12-20",
+            "environment_digest": "sha256:e61dc64abd413868aaa1cd055bcf6f9087a9c32e5694a96289daa20c42c1866f",
+            "local_zero_cost": false,
+            "maximum_generated_tokens": null,
+            "maximum_requests": 9,
+            "model_id": "anthropic/claude-sonnet-5",
+            "model_revision": null,
+            "plan_hash": "sha256:69c81e129c09870521651ed181e6c5eda407474301b02220f999f6d99046c241",
+            "price_evidence": null,
+            "profile": null,
+            "protocol_lock_hash": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+            "runtime_profiles_source": {
+              "bytes": 3260,
+              "path": "hf/runtime-profiles.json",
+              "sha256": "sha256:835b954ad233fad0bbc89f713fa3223fef1db066399cff3a7dbc7ef7eb625a75"
+            },
+            "source_content_hash": "sha256:c8b1e2653fc4e1aed7837fa72bb6d07b79d6170ef2db60f94e76a4fe892069e8",
+            "source_tree": "c458ac9d184dc56b8440219460d44e291b950d9e",
+            "terms_evidence": null
+          },
+          "scope_hash": null
+        },
+        {
+          "adapter_configuration_hash": null,
+          "base_url": null,
+          "blockers": [
+            "authorization-evidence-missing",
+            "endpoint-missing",
+            "model-revision-missing",
+            "price-evidence-missing",
+            "protocol-verification-failed",
+            "runtime-profile-missing",
+            "terms-evidence-missing"
+          ],
+          "cells": [
+            {
+              "cell_id": "QCEL-e6c8b6253003f473e776",
+              "model_id": "deepseek/deepseek-v4-pro",
+              "panel_id": "castillo-2026-factorial-bridge",
+              "seed": 20270802,
+              "status": "planned",
+              "task_id": "pb:38584bfdcbd56e22"
+            },
+            {
+              "cell_id": "QCEL-bc370e4db6b97c1edd47",
+              "model_id": "deepseek/deepseek-v4-pro",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20270803,
+              "status": "planned",
+              "task_id": "pb:730c3dc443317cf0"
+            },
+            {
+              "cell_id": "QCEL-e2d87a970bbc223a52de",
+              "model_id": "deepseek/deepseek-v4-pro",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20270804,
+              "status": "planned",
+              "task_id": "pb:78ed6be8ca67b40b"
+            },
+            {
+              "cell_id": "QCEL-d4dced39dc1d47606b2f",
+              "model_id": "deepseek/deepseek-v4-pro",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20270805,
+              "status": "planned",
+              "task_id": "pb:8d66e48e27b97ca7"
+            },
+            {
+              "cell_id": "QCEL-22c3990d6dc10bb87036",
+              "model_id": "deepseek/deepseek-v4-pro",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20270806,
+              "status": "planned",
+              "task_id": "pb:8dac80f4be3396a5"
+            },
+            {
+              "cell_id": "QCEL-088dae34c747e39d4e9f",
+              "model_id": "deepseek/deepseek-v4-pro",
+              "panel_id": "castillo-2026-factorial-bridge",
+              "seed": 20270807,
+              "status": "planned",
+              "task_id": "pb:90431b8a1aaf7f78"
+            },
+            {
+              "cell_id": "QCEL-abff1ca89a4ce5ef69d9",
+              "model_id": "deepseek/deepseek-v4-pro",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20270808,
+              "status": "planned",
+              "task_id": "pb:bdf56a7704c15216"
+            },
+            {
+              "cell_id": "QCEL-0df2ef0c5ca73ff558bd",
+              "model_id": "deepseek/deepseek-v4-pro",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20270809,
+              "status": "planned",
+              "task_id": "pb:facf85686e8d4323"
+            },
+            {
+              "cell_id": "QCEL-3d9bc1a1eba1d1794bc4",
+              "model_id": "deepseek/deepseek-v4-pro",
+              "panel_id": "heritage-anchor",
+              "seed": 20270810,
+              "status": "planned",
+              "task_id": "pb:heritage-pelican-bike-v1"
+            }
+          ],
+          "cost": {
+            "authorized_cost": null,
+            "currency": null,
+            "estimated_cost": null,
+            "estimated_cost_with_reserve": null,
+            "mode": "supplied-provider-price",
+            "spend_cap_enforced": false
+          },
+          "credential_checked": false,
+          "credential_environment": null,
+          "credential_present": null,
+          "evidence": {
+            "authorization": null,
+            "price": null,
+            "terms": null
+          },
+          "maximum_attempts_per_cell": 1,
+          "maximum_generated_tokens": null,
+          "maximum_requests": 9,
+          "model_id": "deepseek/deepseek-v4-pro",
+          "model_revision": null,
+          "production_eligible": false,
+          "profile": null,
+          "ready": false,
+          "registered_cells": 9,
+          "runtime_profiles_source": {
+            "bytes": 3260,
+            "path": "hf/runtime-profiles.json",
+            "sha256": "sha256:835b954ad233fad0bbc89f713fa3223fef1db066399cff3a7dbc7ef7eb625a75"
+          },
+          "scope": {
+            "adapter_configuration_hash": null,
+            "base_url": null,
+            "benchmark_commit": "f06125337be89142b208f9f90d7684ad7d724948",
+            "checked_on": "2026-12-20",
+            "environment_digest": "sha256:e61dc64abd413868aaa1cd055bcf6f9087a9c32e5694a96289daa20c42c1866f",
+            "local_zero_cost": false,
+            "maximum_generated_tokens": null,
+            "maximum_requests": 9,
+            "model_id": "deepseek/deepseek-v4-pro",
+            "model_revision": null,
+            "plan_hash": "sha256:69c81e129c09870521651ed181e6c5eda407474301b02220f999f6d99046c241",
+            "price_evidence": null,
+            "profile": null,
+            "protocol_lock_hash": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+            "runtime_profiles_source": {
+              "bytes": 3260,
+              "path": "hf/runtime-profiles.json",
+              "sha256": "sha256:835b954ad233fad0bbc89f713fa3223fef1db066399cff3a7dbc7ef7eb625a75"
+            },
+            "source_content_hash": "sha256:c8b1e2653fc4e1aed7837fa72bb6d07b79d6170ef2db60f94e76a4fe892069e8",
+            "source_tree": "c458ac9d184dc56b8440219460d44e291b950d9e",
+            "terms_evidence": null
+          },
+          "scope_hash": null
+        },
+        {
+          "adapter_configuration_hash": null,
+          "base_url": null,
+          "blockers": [
+            "authorization-evidence-missing",
+            "endpoint-missing",
+            "model-revision-missing",
+            "price-evidence-missing",
+            "protocol-verification-failed",
+            "runtime-profile-missing",
+            "terms-evidence-missing"
+          ],
+          "cells": [
+            {
+              "cell_id": "QCEL-9a385a65ebf52322761b",
+              "model_id": "google/gemini-3.5-flash",
+              "panel_id": "castillo-2026-factorial-bridge",
+              "seed": 20280802,
+              "status": "planned",
+              "task_id": "pb:38584bfdcbd56e22"
+            },
+            {
+              "cell_id": "QCEL-1d4cac518cda63eb2a86",
+              "model_id": "google/gemini-3.5-flash",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20280803,
+              "status": "planned",
+              "task_id": "pb:730c3dc443317cf0"
+            },
+            {
+              "cell_id": "QCEL-5c0885d152911d6b50bf",
+              "model_id": "google/gemini-3.5-flash",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20280804,
+              "status": "planned",
+              "task_id": "pb:78ed6be8ca67b40b"
+            },
+            {
+              "cell_id": "QCEL-939c77b16e2cfa881cdf",
+              "model_id": "google/gemini-3.5-flash",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20280805,
+              "status": "planned",
+              "task_id": "pb:8d66e48e27b97ca7"
+            },
+            {
+              "cell_id": "QCEL-008a82ed7c1d74ec27e8",
+              "model_id": "google/gemini-3.5-flash",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20280806,
+              "status": "planned",
+              "task_id": "pb:8dac80f4be3396a5"
+            },
+            {
+              "cell_id": "QCEL-648347a532b640450a6e",
+              "model_id": "google/gemini-3.5-flash",
+              "panel_id": "castillo-2026-factorial-bridge",
+              "seed": 20280807,
+              "status": "planned",
+              "task_id": "pb:90431b8a1aaf7f78"
+            },
+            {
+              "cell_id": "QCEL-7dd76f3faa6cf713d35c",
+              "model_id": "google/gemini-3.5-flash",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20280808,
+              "status": "planned",
+              "task_id": "pb:bdf56a7704c15216"
+            },
+            {
+              "cell_id": "QCEL-ed0a0dd618882073ba31",
+              "model_id": "google/gemini-3.5-flash",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20280809,
+              "status": "planned",
+              "task_id": "pb:facf85686e8d4323"
+            },
+            {
+              "cell_id": "QCEL-91bbf40da67ef521e7f2",
+              "model_id": "google/gemini-3.5-flash",
+              "panel_id": "heritage-anchor",
+              "seed": 20280810,
+              "status": "planned",
+              "task_id": "pb:heritage-pelican-bike-v1"
+            }
+          ],
+          "cost": {
+            "authorized_cost": null,
+            "currency": null,
+            "estimated_cost": null,
+            "estimated_cost_with_reserve": null,
+            "mode": "supplied-provider-price",
+            "spend_cap_enforced": false
+          },
+          "credential_checked": false,
+          "credential_environment": null,
+          "credential_present": null,
+          "evidence": {
+            "authorization": null,
+            "price": null,
+            "terms": null
+          },
+          "maximum_attempts_per_cell": 1,
+          "maximum_generated_tokens": null,
+          "maximum_requests": 9,
+          "model_id": "google/gemini-3.5-flash",
+          "model_revision": null,
+          "production_eligible": false,
+          "profile": null,
+          "ready": false,
+          "registered_cells": 9,
+          "runtime_profiles_source": {
+            "bytes": 3260,
+            "path": "hf/runtime-profiles.json",
+            "sha256": "sha256:835b954ad233fad0bbc89f713fa3223fef1db066399cff3a7dbc7ef7eb625a75"
+          },
+          "scope": {
+            "adapter_configuration_hash": null,
+            "base_url": null,
+            "benchmark_commit": "f06125337be89142b208f9f90d7684ad7d724948",
+            "checked_on": "2026-12-20",
+            "environment_digest": "sha256:e61dc64abd413868aaa1cd055bcf6f9087a9c32e5694a96289daa20c42c1866f",
+            "local_zero_cost": false,
+            "maximum_generated_tokens": null,
+            "maximum_requests": 9,
+            "model_id": "google/gemini-3.5-flash",
+            "model_revision": null,
+            "plan_hash": "sha256:69c81e129c09870521651ed181e6c5eda407474301b02220f999f6d99046c241",
+            "price_evidence": null,
+            "profile": null,
+            "protocol_lock_hash": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+            "runtime_profiles_source": {
+              "bytes": 3260,
+              "path": "hf/runtime-profiles.json",
+              "sha256": "sha256:835b954ad233fad0bbc89f713fa3223fef1db066399cff3a7dbc7ef7eb625a75"
+            },
+            "source_content_hash": "sha256:c8b1e2653fc4e1aed7837fa72bb6d07b79d6170ef2db60f94e76a4fe892069e8",
+            "source_tree": "c458ac9d184dc56b8440219460d44e291b950d9e",
+            "terms_evidence": null
+          },
+          "scope_hash": null
+        },
+        {
+          "adapter_configuration_hash": null,
+          "base_url": null,
+          "blockers": [
+            "authorization-evidence-missing",
+            "endpoint-missing",
+            "model-revision-missing",
+            "price-evidence-missing",
+            "protocol-verification-failed",
+            "runtime-profile-missing",
+            "terms-evidence-missing"
+          ],
+          "cells": [
+            {
+              "cell_id": "QCEL-f9b5c24cb2842e7799b3",
+              "model_id": "openai/gpt-5.6-terra",
+              "panel_id": "castillo-2026-factorial-bridge",
+              "seed": 20290802,
+              "status": "planned",
+              "task_id": "pb:38584bfdcbd56e22"
+            },
+            {
+              "cell_id": "QCEL-193709b1c0d2eef32f97",
+              "model_id": "openai/gpt-5.6-terra",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20290803,
+              "status": "planned",
+              "task_id": "pb:730c3dc443317cf0"
+            },
+            {
+              "cell_id": "QCEL-be61b82690931e8ba4cd",
+              "model_id": "openai/gpt-5.6-terra",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20290804,
+              "status": "planned",
+              "task_id": "pb:78ed6be8ca67b40b"
+            },
+            {
+              "cell_id": "QCEL-e46c7420d4448df1d4cf",
+              "model_id": "openai/gpt-5.6-terra",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20290805,
+              "status": "planned",
+              "task_id": "pb:8d66e48e27b97ca7"
+            },
+            {
+              "cell_id": "QCEL-9cfe75df1c4b426b8fb8",
+              "model_id": "openai/gpt-5.6-terra",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20290806,
+              "status": "planned",
+              "task_id": "pb:8dac80f4be3396a5"
+            },
+            {
+              "cell_id": "QCEL-2bda195d6310cd8830fd",
+              "model_id": "openai/gpt-5.6-terra",
+              "panel_id": "castillo-2026-factorial-bridge",
+              "seed": 20290807,
+              "status": "planned",
+              "task_id": "pb:90431b8a1aaf7f78"
+            },
+            {
+              "cell_id": "QCEL-968b0d7966a9a14f7d1f",
+              "model_id": "openai/gpt-5.6-terra",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20290808,
+              "status": "planned",
+              "task_id": "pb:bdf56a7704c15216"
+            },
+            {
+              "cell_id": "QCEL-0375f25c3cc10aaf15d4",
+              "model_id": "openai/gpt-5.6-terra",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20290809,
+              "status": "planned",
+              "task_id": "pb:facf85686e8d4323"
+            },
+            {
+              "cell_id": "QCEL-0730b80fa0de31b54aac",
+              "model_id": "openai/gpt-5.6-terra",
+              "panel_id": "heritage-anchor",
+              "seed": 20290810,
+              "status": "planned",
+              "task_id": "pb:heritage-pelican-bike-v1"
+            }
+          ],
+          "cost": {
+            "authorized_cost": null,
+            "currency": null,
+            "estimated_cost": null,
+            "estimated_cost_with_reserve": null,
+            "mode": "supplied-provider-price",
+            "spend_cap_enforced": false
+          },
+          "credential_checked": false,
+          "credential_environment": null,
+          "credential_present": null,
+          "evidence": {
+            "authorization": null,
+            "price": null,
+            "terms": null
+          },
+          "maximum_attempts_per_cell": 1,
+          "maximum_generated_tokens": null,
+          "maximum_requests": 9,
+          "model_id": "openai/gpt-5.6-terra",
+          "model_revision": null,
+          "production_eligible": false,
+          "profile": null,
+          "ready": false,
+          "registered_cells": 9,
+          "runtime_profiles_source": {
+            "bytes": 3260,
+            "path": "hf/runtime-profiles.json",
+            "sha256": "sha256:835b954ad233fad0bbc89f713fa3223fef1db066399cff3a7dbc7ef7eb625a75"
+          },
+          "scope": {
+            "adapter_configuration_hash": null,
+            "base_url": null,
+            "benchmark_commit": "f06125337be89142b208f9f90d7684ad7d724948",
+            "checked_on": "2026-12-20",
+            "environment_digest": "sha256:e61dc64abd413868aaa1cd055bcf6f9087a9c32e5694a96289daa20c42c1866f",
+            "local_zero_cost": false,
+            "maximum_generated_tokens": null,
+            "maximum_requests": 9,
+            "model_id": "openai/gpt-5.6-terra",
+            "model_revision": null,
+            "plan_hash": "sha256:69c81e129c09870521651ed181e6c5eda407474301b02220f999f6d99046c241",
+            "price_evidence": null,
+            "profile": null,
+            "protocol_lock_hash": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+            "runtime_profiles_source": {
+              "bytes": 3260,
+              "path": "hf/runtime-profiles.json",
+              "sha256": "sha256:835b954ad233fad0bbc89f713fa3223fef1db066399cff3a7dbc7ef7eb625a75"
+            },
+            "source_content_hash": "sha256:c8b1e2653fc4e1aed7837fa72bb6d07b79d6170ef2db60f94e76a4fe892069e8",
+            "source_tree": "c458ac9d184dc56b8440219460d44e291b950d9e",
+            "terms_evidence": null
+          },
+          "scope_hash": null
+        },
+        {
+          "adapter_configuration_hash": null,
+          "base_url": null,
+          "blockers": [
+            "authorization-evidence-missing",
+            "endpoint-missing",
+            "model-revision-missing",
+            "price-evidence-missing",
+            "protocol-verification-failed",
+            "runtime-profile-missing",
+            "terms-evidence-missing"
+          ],
+          "cells": [
+            {
+              "cell_id": "QCEL-13bdd532111e8f0f7621",
+              "model_id": "qwen/qwen3.7-max",
+              "panel_id": "castillo-2026-factorial-bridge",
+              "seed": 20300802,
+              "status": "planned",
+              "task_id": "pb:38584bfdcbd56e22"
+            },
+            {
+              "cell_id": "QCEL-f7aad9e829ffb592cb02",
+              "model_id": "qwen/qwen3.7-max",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20300803,
+              "status": "planned",
+              "task_id": "pb:730c3dc443317cf0"
+            },
+            {
+              "cell_id": "QCEL-34458d34a763e6f1b4f6",
+              "model_id": "qwen/qwen3.7-max",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20300804,
+              "status": "planned",
+              "task_id": "pb:78ed6be8ca67b40b"
+            },
+            {
+              "cell_id": "QCEL-09eb0474976e0c7381c8",
+              "model_id": "qwen/qwen3.7-max",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20300805,
+              "status": "planned",
+              "task_id": "pb:8d66e48e27b97ca7"
+            },
+            {
+              "cell_id": "QCEL-6f2a62e06f26caa17df3",
+              "model_id": "qwen/qwen3.7-max",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20300806,
+              "status": "planned",
+              "task_id": "pb:8dac80f4be3396a5"
+            },
+            {
+              "cell_id": "QCEL-efe146ed0b23ad50a88a",
+              "model_id": "qwen/qwen3.7-max",
+              "panel_id": "castillo-2026-factorial-bridge",
+              "seed": 20300807,
+              "status": "planned",
+              "task_id": "pb:90431b8a1aaf7f78"
+            },
+            {
+              "cell_id": "QCEL-1fdeba62320335665ae4",
+              "model_id": "qwen/qwen3.7-max",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20300808,
+              "status": "planned",
+              "task_id": "pb:bdf56a7704c15216"
+            },
+            {
+              "cell_id": "QCEL-b8e599beec545f9fcdb8",
+              "model_id": "qwen/qwen3.7-max",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20300809,
+              "status": "planned",
+              "task_id": "pb:facf85686e8d4323"
+            },
+            {
+              "cell_id": "QCEL-c348efa578fe2c96332e",
+              "model_id": "qwen/qwen3.7-max",
+              "panel_id": "heritage-anchor",
+              "seed": 20300810,
+              "status": "planned",
+              "task_id": "pb:heritage-pelican-bike-v1"
+            }
+          ],
+          "cost": {
+            "authorized_cost": null,
+            "currency": null,
+            "estimated_cost": null,
+            "estimated_cost_with_reserve": null,
+            "mode": "supplied-provider-price",
+            "spend_cap_enforced": false
+          },
+          "credential_checked": false,
+          "credential_environment": null,
+          "credential_present": null,
+          "evidence": {
+            "authorization": null,
+            "price": null,
+            "terms": null
+          },
+          "maximum_attempts_per_cell": 1,
+          "maximum_generated_tokens": null,
+          "maximum_requests": 9,
+          "model_id": "qwen/qwen3.7-max",
+          "model_revision": null,
+          "production_eligible": false,
+          "profile": null,
+          "ready": false,
+          "registered_cells": 9,
+          "runtime_profiles_source": {
+            "bytes": 3260,
+            "path": "hf/runtime-profiles.json",
+            "sha256": "sha256:835b954ad233fad0bbc89f713fa3223fef1db066399cff3a7dbc7ef7eb625a75"
+          },
+          "scope": {
+            "adapter_configuration_hash": null,
+            "base_url": null,
+            "benchmark_commit": "f06125337be89142b208f9f90d7684ad7d724948",
+            "checked_on": "2026-12-20",
+            "environment_digest": "sha256:e61dc64abd413868aaa1cd055bcf6f9087a9c32e5694a96289daa20c42c1866f",
+            "local_zero_cost": false,
+            "maximum_generated_tokens": null,
+            "maximum_requests": 9,
+            "model_id": "qwen/qwen3.7-max",
+            "model_revision": null,
+            "plan_hash": "sha256:69c81e129c09870521651ed181e6c5eda407474301b02220f999f6d99046c241",
+            "price_evidence": null,
+            "profile": null,
+            "protocol_lock_hash": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+            "runtime_profiles_source": {
+              "bytes": 3260,
+              "path": "hf/runtime-profiles.json",
+              "sha256": "sha256:835b954ad233fad0bbc89f713fa3223fef1db066399cff3a7dbc7ef7eb625a75"
+            },
+            "source_content_hash": "sha256:c8b1e2653fc4e1aed7837fa72bb6d07b79d6170ef2db60f94e76a4fe892069e8",
+            "source_tree": "c458ac9d184dc56b8440219460d44e291b950d9e",
+            "terms_evidence": null
+          },
+          "scope_hash": null
+        },
+        {
+          "adapter_configuration_hash": null,
+          "base_url": null,
+          "blockers": [
+            "authorization-evidence-missing",
+            "endpoint-missing",
+            "model-revision-missing",
+            "price-evidence-missing",
+            "protocol-verification-failed",
+            "runtime-profile-missing",
+            "terms-evidence-missing"
+          ],
+          "cells": [
+            {
+              "cell_id": "QCEL-1271e4961bda4c865667",
+              "model_id": "x-ai/grok-4.5",
+              "panel_id": "castillo-2026-factorial-bridge",
+              "seed": 20310802,
+              "status": "planned",
+              "task_id": "pb:38584bfdcbd56e22"
+            },
+            {
+              "cell_id": "QCEL-5234c74945fa25d35218",
+              "model_id": "x-ai/grok-4.5",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20310803,
+              "status": "planned",
+              "task_id": "pb:730c3dc443317cf0"
+            },
+            {
+              "cell_id": "QCEL-c2892a7e63a4e3c54b70",
+              "model_id": "x-ai/grok-4.5",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20310804,
+              "status": "planned",
+              "task_id": "pb:78ed6be8ca67b40b"
+            },
+            {
+              "cell_id": "QCEL-179aac6264bbedc6e791",
+              "model_id": "x-ai/grok-4.5",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20310805,
+              "status": "planned",
+              "task_id": "pb:8d66e48e27b97ca7"
+            },
+            {
+              "cell_id": "QCEL-5ff9314f84626b975a46",
+              "model_id": "x-ai/grok-4.5",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20310806,
+              "status": "planned",
+              "task_id": "pb:8dac80f4be3396a5"
+            },
+            {
+              "cell_id": "QCEL-cfea142fbf447c87cdac",
+              "model_id": "x-ai/grok-4.5",
+              "panel_id": "castillo-2026-factorial-bridge",
+              "seed": 20310807,
+              "status": "planned",
+              "task_id": "pb:90431b8a1aaf7f78"
+            },
+            {
+              "cell_id": "QCEL-93ff79dfe199d4c273e9",
+              "model_id": "x-ai/grok-4.5",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20310808,
+              "status": "planned",
+              "task_id": "pb:bdf56a7704c15216"
+            },
+            {
+              "cell_id": "QCEL-cf89ddba927732c5fc20",
+              "model_id": "x-ai/grok-4.5",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20310809,
+              "status": "planned",
+              "task_id": "pb:facf85686e8d4323"
+            },
+            {
+              "cell_id": "QCEL-b2b737e05ed3f3bff6ed",
+              "model_id": "x-ai/grok-4.5",
+              "panel_id": "heritage-anchor",
+              "seed": 20310810,
+              "status": "planned",
+              "task_id": "pb:heritage-pelican-bike-v1"
+            }
+          ],
+          "cost": {
+            "authorized_cost": null,
+            "currency": null,
+            "estimated_cost": null,
+            "estimated_cost_with_reserve": null,
+            "mode": "supplied-provider-price",
+            "spend_cap_enforced": false
+          },
+          "credential_checked": false,
+          "credential_environment": null,
+          "credential_present": null,
+          "evidence": {
+            "authorization": null,
+            "price": null,
+            "terms": null
+          },
+          "maximum_attempts_per_cell": 1,
+          "maximum_generated_tokens": null,
+          "maximum_requests": 9,
+          "model_id": "x-ai/grok-4.5",
+          "model_revision": null,
+          "production_eligible": false,
+          "profile": null,
+          "ready": false,
+          "registered_cells": 9,
+          "runtime_profiles_source": {
+            "bytes": 3260,
+            "path": "hf/runtime-profiles.json",
+            "sha256": "sha256:835b954ad233fad0bbc89f713fa3223fef1db066399cff3a7dbc7ef7eb625a75"
+          },
+          "scope": {
+            "adapter_configuration_hash": null,
+            "base_url": null,
+            "benchmark_commit": "f06125337be89142b208f9f90d7684ad7d724948",
+            "checked_on": "2026-12-20",
+            "environment_digest": "sha256:e61dc64abd413868aaa1cd055bcf6f9087a9c32e5694a96289daa20c42c1866f",
+            "local_zero_cost": false,
+            "maximum_generated_tokens": null,
+            "maximum_requests": 9,
+            "model_id": "x-ai/grok-4.5",
+            "model_revision": null,
+            "plan_hash": "sha256:69c81e129c09870521651ed181e6c5eda407474301b02220f999f6d99046c241",
+            "price_evidence": null,
+            "profile": null,
+            "protocol_lock_hash": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+            "runtime_profiles_source": {
+              "bytes": 3260,
+              "path": "hf/runtime-profiles.json",
+              "sha256": "sha256:835b954ad233fad0bbc89f713fa3223fef1db066399cff3a7dbc7ef7eb625a75"
+            },
+            "source_content_hash": "sha256:c8b1e2653fc4e1aed7837fa72bb6d07b79d6170ef2db60f94e76a4fe892069e8",
+            "source_tree": "c458ac9d184dc56b8440219460d44e291b950d9e",
+            "terms_evidence": null
+          },
+          "scope_hash": null
+        },
+        {
+          "adapter_configuration_hash": null,
+          "base_url": null,
+          "blockers": [
+            "authorization-evidence-missing",
+            "endpoint-missing",
+            "model-revision-missing",
+            "price-evidence-missing",
+            "protocol-verification-failed",
+            "runtime-profile-missing",
+            "terms-evidence-missing"
+          ],
+          "cells": [
+            {
+              "cell_id": "QCEL-41b54c89b43a1c061bf6",
+              "model_id": "z-ai/glm-5.2",
+              "panel_id": "castillo-2026-factorial-bridge",
+              "seed": 20320802,
+              "status": "planned",
+              "task_id": "pb:38584bfdcbd56e22"
+            },
+            {
+              "cell_id": "QCEL-5029132193e663c89801",
+              "model_id": "z-ai/glm-5.2",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20320803,
+              "status": "planned",
+              "task_id": "pb:730c3dc443317cf0"
+            },
+            {
+              "cell_id": "QCEL-7d9be0cac6e8b5fe7d09",
+              "model_id": "z-ai/glm-5.2",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20320804,
+              "status": "planned",
+              "task_id": "pb:78ed6be8ca67b40b"
+            },
+            {
+              "cell_id": "QCEL-d8e812a60c6d6fa179c4",
+              "model_id": "z-ai/glm-5.2",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20320805,
+              "status": "planned",
+              "task_id": "pb:8d66e48e27b97ca7"
+            },
+            {
+              "cell_id": "QCEL-c5a6f48f2d5494f77436",
+              "model_id": "z-ai/glm-5.2",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20320806,
+              "status": "planned",
+              "task_id": "pb:8dac80f4be3396a5"
+            },
+            {
+              "cell_id": "QCEL-2c227a638d4f5a85b811",
+              "model_id": "z-ai/glm-5.2",
+              "panel_id": "castillo-2026-factorial-bridge",
+              "seed": 20320807,
+              "status": "planned",
+              "task_id": "pb:90431b8a1aaf7f78"
+            },
+            {
+              "cell_id": "QCEL-1e989f117cc31f2e43e6",
+              "model_id": "z-ai/glm-5.2",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20320808,
+              "status": "planned",
+              "task_id": "pb:bdf56a7704c15216"
+            },
+            {
+              "cell_id": "QCEL-c5035dec59b629890f34",
+              "model_id": "z-ai/glm-5.2",
+              "panel_id": "pelicanbench-interface-confirmatory-v1",
+              "seed": 20320809,
+              "status": "planned",
+              "task_id": "pb:facf85686e8d4323"
+            },
+            {
+              "cell_id": "QCEL-f4f5f70da5441b6f56a8",
+              "model_id": "z-ai/glm-5.2",
+              "panel_id": "heritage-anchor",
+              "seed": 20320810,
+              "status": "planned",
+              "task_id": "pb:heritage-pelican-bike-v1"
+            }
+          ],
+          "cost": {
+            "authorized_cost": null,
+            "currency": null,
+            "estimated_cost": null,
+            "estimated_cost_with_reserve": null,
+            "mode": "supplied-provider-price",
+            "spend_cap_enforced": false
+          },
+          "credential_checked": false,
+          "credential_environment": null,
+          "credential_present": null,
+          "evidence": {
+            "authorization": null,
+            "price": null,
+            "terms": null
+          },
+          "maximum_attempts_per_cell": 1,
+          "maximum_generated_tokens": null,
+          "maximum_requests": 9,
+          "model_id": "z-ai/glm-5.2",
+          "model_revision": null,
+          "production_eligible": false,
+          "profile": null,
+          "ready": false,
+          "registered_cells": 9,
+          "runtime_profiles_source": {
+            "bytes": 3260,
+            "path": "hf/runtime-profiles.json",
+            "sha256": "sha256:835b954ad233fad0bbc89f713fa3223fef1db066399cff3a7dbc7ef7eb625a75"
+          },
+          "scope": {
+            "adapter_configuration_hash": null,
+            "base_url": null,
+            "benchmark_commit": "f06125337be89142b208f9f90d7684ad7d724948",
+            "checked_on": "2026-12-20",
+            "environment_digest": "sha256:e61dc64abd413868aaa1cd055bcf6f9087a9c32e5694a96289daa20c42c1866f",
+            "local_zero_cost": false,
+            "maximum_generated_tokens": null,
+            "maximum_requests": 9,
+            "model_id": "z-ai/glm-5.2",
+            "model_revision": null,
+            "plan_hash": "sha256:69c81e129c09870521651ed181e6c5eda407474301b02220f999f6d99046c241",
+            "price_evidence": null,
+            "profile": null,
+            "protocol_lock_hash": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+            "runtime_profiles_source": {
+              "bytes": 3260,
+              "path": "hf/runtime-profiles.json",
+              "sha256": "sha256:835b954ad233fad0bbc89f713fa3223fef1db066399cff3a7dbc7ef7eb625a75"
+            },
+            "source_content_hash": "sha256:c8b1e2653fc4e1aed7837fa72bb6d07b79d6170ef2db60f94e76a4fe892069e8",
+            "source_tree": "c458ac9d184dc56b8440219460d44e291b950d9e",
+            "terms_evidence": null
+          },
+          "scope_hash": null
+        }
+      ],
+      "plan_hash": "sha256:69c81e129c09870521651ed181e6c5eda407474301b02220f999f6d99046c241",
+      "production_eligible": false,
+      "protocol": {
+        "checked_files": 61,
+        "errors": [],
+        "lock_hash": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+        "mismatched_files": [
+          "src/pelicanbench/adapters.py",
+          "src/pelicanbench/runner.py"
+        ],
+        "missing_files": [],
+        "protocol_revision": "PB-PROTOCOL-2026.08-r10",
+        "valid": false
+      },
+      "ready": false,
+      "report_hash": "sha256:2fbb485418da40123d04cffb2eb48e7b8004b41bea7da1a5805117fb5b6757aa",
+      "schema_version": "1.0.0",
+      "source": {
+        "clean": true,
+        "commit": "f06125337be89142b208f9f90d7684ad7d724948",
+        "content_hash": "sha256:c8b1e2653fc4e1aed7837fa72bb6d07b79d6170ef2db60f94e76a4fe892069e8",
+        "files": [
+          {
+            "bytes": 3094,
+            "matches_commit": true,
+            "path": "benchmark/models/prospective-panel.json",
+            "sha256": "sha256:4da4af3acdad0a786fafa88455a96d21a3c7a67b2e0e04e871575f1dd509bc2d"
+          },
+          {
+            "bytes": 15949,
+            "matches_commit": true,
+            "path": "benchmark/tasks/v1-candidate-canary.jsonl",
+            "sha256": "sha256:395c0e6e063642df4eda79e9a60dc9756ed31b6ce4e09deec03e8add58be02d7"
+          },
+          {
+            "bytes": 3802,
+            "matches_commit": true,
+            "path": "benchmark/tasks/v1-candidate-design.json",
+            "sha256": "sha256:42e036d7e86c4ad419687f4df7648dc0cbd63770af93153905bd99f5079c88e5"
+          },
+          {
+            "bytes": 467,
+            "matches_commit": true,
+            "path": "benchmark/tasks/v1-candidate-commitment.json",
+            "sha256": "sha256:fe24830bbf20fd4ccfa7c6c294df2b4523435104d505074777fb607651ecc25b"
+          },
+          {
+            "bytes": 191520,
+            "matches_commit": true,
+            "path": "benchmark/tasks/v1-candidate.jsonl",
+            "sha256": "sha256:ff1702201c02d92171b88ab9d6c70ae28e9a517a9fe5e0422bc28797691e40a2"
+          },
+          {
+            "bytes": 11161,
+            "matches_commit": true,
+            "path": "benchmark/protocol/v1-study-lock.json",
+            "sha256": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59"
+          },
+          {
+            "bytes": 2855,
+            "matches_commit": true,
+            "path": "benchmark/protocol/lock-spec.json",
+            "sha256": "sha256:a101739c14ed0191efc6b9909b688553c00bfaf40d6eb01aecc51f1632790623"
+          },
+          {
+            "bytes": 5934,
+            "matches_commit": true,
+            "path": "pyproject.toml",
+            "sha256": "sha256:c3c7372dae54b1588370166ef71bb91b9a54275782ac0595bc8b3c098fc0bb3a"
+          },
+          {
+            "bytes": 193519,
+            "matches_commit": true,
+            "path": "uv.lock",
+            "sha256": "sha256:dcc69a7a7779ab25439f6d958bcf711dea4db589323feb63999257767a50074d"
+          }
+        ],
+        "tree": "c458ac9d184dc56b8440219460d44e291b950d9e"
+      },
+      "status": "blocked"
+    },
+    "summary": {
+      "empirical_release_claim_permitted": false,
+      "environment_digest": "sha256:e61dc64abd413868aaa1cd055bcf6f9087a9c32e5694a96289daa20c42c1866f",
+      "evidence_level": "E2",
+      "executed_cells": 0,
+      "execution_requested": false,
+      "execution_started": false,
+      "production_eligible": false,
+      "readiness_sha256": "sha256:f559bdb878b6ffc2dedec285a3aba268b95df1950b67bc4abb1dcbac57a50574",
+      "resumed_cells": 0,
+      "schema_version": "1.0.0",
+      "status": "blocked"
+    }
+  },
+  "deliberate_limitations": [
+    "The production-file repair is an unadmitted draft candidate. The current main and frozen protocol lock are unchanged; do not execute this candidate under r10 or merge it over the frozen implementation without the existing governed admission decision.",
+    "Retry/checkpoint wrappers remain incompatible with opt-in response-body retention and fail closed. This repair preserves diagnostic metadata, not that unqualified composition.",
+    "Failed-attempt usage and finish reasons are diagnostic observations. No aggregate retry charge, absent-as-zero usage or causal explanation for historical platform variation is inferred.",
+    "The r8 missing bodies and the historical failures' missing usage/finish reasons remain unknown. All four historical model qualifications remain failed.",
+    "Matching response hashes are byte-equality evidence only; they establish neither the cause of variation nor independent study reproduction.",
+    "Native Windows, real-provider failure behavior, full campaign execution and sustained operational performance were not newly qualified.",
+    "Entire CLI was unavailable. Executor disk exhaustion and reconnections were recorded; interrupted checks remain unverified.",
+    "The original Actions archives expire on their recorded 15 March 2027 dates. Compact receipts do not replace retained full archives."
+  ],
+  "remaining_gates": [
+    {
+      "gate": "Frozen-source admission",
+      "owner": "Benchmark steward and designated integrator",
+      "evidence_needed": "An authorized governed protocol-renewal decision binding the reviewed repair under its own implementation identity, preserving r10 and all historical evidence, followed by all unchanged native gates.",
+      "next_action": "Keep PR #272 draft. No amendment, lock rehash, verifier exception or phase promotion is authorized in this task."
+    },
+    {
+      "gate": "Full native and hosted qualification",
+      "owner": "T10 implementation agent and designated integrator",
+      "evidence_needed": "Completed scripts/harness.sh and required checks on the exact candidate admitted for integration, with final source/base reconciliation.",
+      "next_action": "Retain interrupted and queued checks as such; do not waive the frozen-source failure to obtain a pass."
+    },
+    {
+      "gate": "T10-P2-W04 / #69: each selected contestant/judge endpoint passes or is excluded",
+      "owner": "T10 qualification operator; T07 judge-calibration owner for judge-specific validity",
+      "evidence_needed": "Reviewed matching runtime profile, endpoint, immutable revision, terms, price or approved zero-cost basis, existing scoped authorization and required credential delivery; actual retained canary result or protocol-permitted exclusion.",
+      "next_action": "Complete the existing qualification handoff for eligible endpoints without changing the frozen panel or starting paid/unapproved calls."
+    },
+    {
+      "gate": "Real-provider failure policies and independent study reproduction",
+      "owner": "T10 study owner and independent reproducing team",
+      "evidence_needed": "Observed failure/retry/cost evidence and independently reproduced study outcomes using admitted sources and resources.",
+      "next_action": "Retain failed r8/r10 canaries and use the existing replay tools; do not substitute fixture or agent review for empirical/human evidence."
+    },
+    {
+      "gate": "T10 P3 stable-release qualification",
+      "owner": "T10 operational owner with T20 release integration",
+      "evidence_needed": "Performance/resource, fuzzing, security/supply-chain, bridge/migration/deprecation, incident/ownership and archival acceptance.",
+      "next_action": "Preserve P3 planned until its actual criteria are evidenced; no duplicate cross-track infrastructure."
+    }
+  ]
+}

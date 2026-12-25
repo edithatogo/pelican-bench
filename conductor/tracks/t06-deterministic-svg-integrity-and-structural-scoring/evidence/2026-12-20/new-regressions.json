@@ -1,0 +1,15 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--randomly-seed=20261220",
+    "tests/unit/test_t06_geometry_compatibility.py"
+  ],
+  "started_at": "2026-12-20T11:35:43.016269+00:00",
+  "finished_at": "2026-12-20T11:35:46.319549+00:00",
+  "exit_code": 0,
+  "duration_seconds": 3.303,
+  "log": "new-regressions.log"
+}

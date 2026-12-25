@@ -1,0 +1,938 @@
+{
+  "acceptance": {
+    "artifacts": [
+      {
+        "artifact": "Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+        "artifact_sha256": "sha256:c55dcfab90cf81f2644e659e8927bacdae1250132688ebd09103bc4e1984b041",
+        "calibrated_semantics": {
+          "assessment": null,
+          "calibration_receipt": null,
+          "estimate": null,
+          "uncertainty_interval": null
+        },
+        "exclusions": [
+          "generation-execution-provenance-not-supplied",
+          "calibrated-semantic-annotations-not-supplied",
+          "temporal-comparison-not-validated"
+        ],
+        "generation_provenance": {
+          "configuration": null,
+          "execution_receipt": null,
+          "generated_at": null,
+          "generation_time_interval": null,
+          "model_revision": null,
+          "prompt": null
+        },
+        "publication_commit_time": "2026-08-02T15:17:56Z",
+        "publisher_model_label": "Qwen3.6-27B-PRISM-PRO-DQ-agent",
+        "render_hash": "sha256:b7ba0804a0691c9136a9722a1073c0c916782bc4a1ac5b9b4c0e0e6afcedc08b",
+        "temporal_eligible": false,
+        "upstream_path": "svgs/Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+        "upstream_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6"
+      },
+      {
+        "artifact": "Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+        "artifact_sha256": "sha256:ca08fa51d5132238d6e714f5f0880ca9747cfc5598c8090519aee402fb3be5fd",
+        "calibrated_semantics": {
+          "assessment": null,
+          "calibration_receipt": null,
+          "estimate": null,
+          "uncertainty_interval": null
+        },
+        "exclusions": [
+          "generation-execution-provenance-not-supplied",
+          "calibrated-semantic-annotations-not-supplied",
+          "temporal-comparison-not-validated"
+        ],
+        "generation_provenance": {
+          "configuration": null,
+          "execution_receipt": null,
+          "generated_at": null,
+          "generation_time_interval": null,
+          "model_revision": null,
+          "prompt": null
+        },
+        "publication_commit_time": "2026-08-02T15:17:56Z",
+        "publisher_model_label": "Qwen3.6-27B-PRISM-PRO-DQ-code",
+        "render_hash": "sha256:59a5c86fb8c1aa8c4b500281385314a41fdd53cdd3f6acc31b750fbb8ec8125e",
+        "temporal_eligible": false,
+        "upstream_path": "svgs/Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+        "upstream_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6"
+      },
+      {
+        "artifact": "Qwen3.6-27B-Q4KM.svg",
+        "artifact_sha256": "sha256:0174b2b40b0d7ed2fbbac13a63e97847dcb9338d15895644a3fdca2a14f8709b",
+        "calibrated_semantics": {
+          "assessment": null,
+          "calibration_receipt": null,
+          "estimate": null,
+          "uncertainty_interval": null
+        },
+        "exclusions": [
+          "generation-execution-provenance-not-supplied",
+          "calibrated-semantic-annotations-not-supplied",
+          "temporal-comparison-not-validated"
+        ],
+        "generation_provenance": {
+          "configuration": null,
+          "execution_receipt": null,
+          "generated_at": null,
+          "generation_time_interval": null,
+          "model_revision": null,
+          "prompt": null
+        },
+        "publication_commit_time": "2026-08-02T15:17:56Z",
+        "publisher_model_label": "Qwen3.6-27B-Q4KM",
+        "render_hash": "sha256:2097e0a3575c615a680e0b9089adc77bafdd9416c0bbb5c04b9a0a41d98480cb",
+        "temporal_eligible": false,
+        "upstream_path": "svgs/Qwen3.6-27B-Q4KM.svg",
+        "upstream_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6"
+      },
+      {
+        "artifact": "Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+        "artifact_sha256": "sha256:48344c2beafb759371b368bae698e95792da1bfed9c760fc564d49e190c58434",
+        "calibrated_semantics": {
+          "assessment": null,
+          "calibration_receipt": null,
+          "estimate": null,
+          "uncertainty_interval": null
+        },
+        "exclusions": [
+          "generation-execution-provenance-not-supplied",
+          "calibrated-semantic-annotations-not-supplied",
+          "temporal-comparison-not-validated"
+        ],
+        "generation_provenance": {
+          "configuration": null,
+          "execution_receipt": null,
+          "generated_at": null,
+          "generation_time_interval": null,
+          "model_revision": null,
+          "prompt": null
+        },
+        "publication_commit_time": "2026-08-02T15:17:56Z",
+        "publisher_model_label": "Qwen3.6-35B-A3B-UD-IQ4_XS",
+        "render_hash": "sha256:b05d85f2e29ac31a3bc4c52f3eb44bdacf11a560c6e1c21e5371b0def543560f",
+        "temporal_eligible": false,
+        "upstream_path": "svgs/Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+        "upstream_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6"
+      },
+      {
+        "artifact": "Qwen3.8-27B-UD-Q4_K_XL.svg",
+        "artifact_sha256": "sha256:e48736b21f0ed11c044e2ca06937a3d0dce5b0ddc4118283adc69216638b8f59",
+        "calibrated_semantics": {
+          "assessment": null,
+          "calibration_receipt": null,
+          "estimate": null,
+          "uncertainty_interval": null
+        },
+        "exclusions": [
+          "generation-execution-provenance-not-supplied",
+          "calibrated-semantic-annotations-not-supplied",
+          "temporal-comparison-not-validated",
+          "static-profile-rejected"
+        ],
+        "generation_provenance": {
+          "configuration": null,
+          "execution_receipt": null,
+          "generated_at": null,
+          "generation_time_interval": null,
+          "model_revision": null,
+          "prompt": null
+        },
+        "publication_commit_time": "2026-08-16T09:29:51Z",
+        "publisher_model_label": "Qwen3.8-27B-UD-Q4_K_XL",
+        "render_hash": null,
+        "temporal_eligible": false,
+        "upstream_path": "svgs/Qwen3.8-27B-UD-Q4_K_XL.svg",
+        "upstream_revision": "b14acbb2ebe9d9be5f0dec3d35d8f4ae6fcaa432"
+      },
+      {
+        "artifact": "Qwen4-35B-A3B-NVFP4-KVFP8.svg",
+        "artifact_sha256": "sha256:0639fbe26698f9ca41a518629074b61b755bd1359b70c5f217193ff490703780",
+        "calibrated_semantics": {
+          "assessment": null,
+          "calibration_receipt": null,
+          "estimate": null,
+          "uncertainty_interval": null
+        },
+        "exclusions": [
+          "generation-execution-provenance-not-supplied",
+          "calibrated-semantic-annotations-not-supplied",
+          "temporal-comparison-not-validated"
+        ],
+        "generation_provenance": {
+          "configuration": null,
+          "execution_receipt": null,
+          "generated_at": null,
+          "generation_time_interval": null,
+          "model_revision": null,
+          "prompt": null
+        },
+        "publication_commit_time": "2026-12-13T04:26:38Z",
+        "publisher_model_label": "Qwen4-35B-A3B-NVFP4-KVFP8",
+        "render_hash": "sha256:6945b05c3e51a43f61e20452e3a1b7ed093ef98c83fa486f2dc03fd3311e8fdb",
+        "temporal_eligible": false,
+        "upstream_path": "svgs/Qwen4-35B-A3B-NVFP4-KVFP8.svg",
+        "upstream_revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61"
+      }
+    ],
+    "date_basis": "upstream Git committer timestamp, not generation time",
+    "eligible_temporal_observations": 0,
+    "evidence_scope": "admitted inventory and retained source evidence only",
+    "excluded_temporal_observations": 6,
+    "independent_operations_receipt": null,
+    "status": "blocked-missing-authentic-evidence",
+    "temporal_estimate": null,
+    "temporal_interval": null,
+    "uncertainty_basis": "not identifiable; no authenticated times or calibrated outcomes"
+  },
+  "admission_status": "pending-independent-review",
+  "artifact_count": 6,
+  "empirical_release_claim_permitted": false,
+  "evidence_level": "E2",
+  "inventory_sha256": "sha256:eb3d19c127387f2b022d94d58d5e8174f766e72b68437e649b7c21c4053790f9",
+  "limitations": [
+    "byte redistribution clearance does not establish empirical admission or model-execution provenance",
+    "publication timestamps do not establish model generation times",
+    "publisher model labels are not independently authenticated execution receipts",
+    "one convenience archive with differing models and settings does not estimate causal progress or reliability",
+    "source diagnostics and canonical renders are not calibrated anatomy, mechanics or interaction scores",
+    "static-profile rejections remain in the artifact inventory; animated inputs are not rendered"
+  ],
+  "observations": [
+    {
+      "annotations": {
+        "attribute_count": 163,
+        "date_basis": "upstream Git committer timestamp, not generation time",
+        "element_count": 33,
+        "model_attribution": "publisher-declared; immutable model revision unavailable",
+        "path_characters": 256,
+        "render_nonblank": true,
+        "static_profile_valid": true,
+        "visible_shape_count": 23
+      },
+      "artifact_hash": "sha256:c55dcfab90cf81f2644e659e8927bacdae1250132688ebd09103bc4e1984b041",
+      "artifact_url": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/svgs/Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+      "commentary": null,
+      "model_id": "Qwen3.6-27B-PRISM-PRO-DQ-agent",
+      "model_revision": null,
+      "observation_id": "bbinwang-pelican-bicycle:Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+      "observed_at": "2026-08-02T15:17:56Z",
+      "prompt": null,
+      "rights_status": "licensed",
+      "source_id": "bbinwang-pelican-bicycle"
+    },
+    {
+      "annotations": {
+        "attribute_count": 144,
+        "date_basis": "upstream Git committer timestamp, not generation time",
+        "element_count": 29,
+        "model_attribution": "publisher-declared; immutable model revision unavailable",
+        "path_characters": 358,
+        "render_nonblank": true,
+        "static_profile_valid": true,
+        "visible_shape_count": 26
+      },
+      "artifact_hash": "sha256:ca08fa51d5132238d6e714f5f0880ca9747cfc5598c8090519aee402fb3be5fd",
+      "artifact_url": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/svgs/Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+      "commentary": null,
+      "model_id": "Qwen3.6-27B-PRISM-PRO-DQ-code",
+      "model_revision": null,
+      "observation_id": "bbinwang-pelican-bicycle:Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+      "observed_at": "2026-08-02T15:17:56Z",
+      "prompt": null,
+      "rights_status": "licensed",
+      "source_id": "bbinwang-pelican-bicycle"
+    },
+    {
+      "annotations": {
+        "attribute_count": 423,
+        "date_basis": "upstream Git committer timestamp, not generation time",
+        "element_count": 81,
+        "model_attribution": "publisher-declared; immutable model revision unavailable",
+        "path_characters": 649,
+        "render_nonblank": true,
+        "static_profile_valid": true,
+        "visible_shape_count": 76
+      },
+      "artifact_hash": "sha256:0174b2b40b0d7ed2fbbac13a63e97847dcb9338d15895644a3fdca2a14f8709b",
+      "artifact_url": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/svgs/Qwen3.6-27B-Q4KM.svg",
+      "commentary": null,
+      "model_id": "Qwen3.6-27B-Q4KM",
+      "model_revision": null,
+      "observation_id": "bbinwang-pelican-bicycle:Qwen3.6-27B-Q4KM.svg",
+      "observed_at": "2026-08-02T15:17:56Z",
+      "prompt": null,
+      "rights_status": "licensed",
+      "source_id": "bbinwang-pelican-bicycle"
+    },
+    {
+      "annotations": {
+        "attribute_count": 348,
+        "date_basis": "upstream Git committer timestamp, not generation time",
+        "element_count": 72,
+        "model_attribution": "publisher-declared; immutable model revision unavailable",
+        "path_characters": 860,
+        "render_nonblank": true,
+        "static_profile_valid": true,
+        "visible_shape_count": 54
+      },
+      "artifact_hash": "sha256:48344c2beafb759371b368bae698e95792da1bfed9c760fc564d49e190c58434",
+      "artifact_url": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/svgs/Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+      "commentary": null,
+      "model_id": "Qwen3.6-35B-A3B-UD-IQ4_XS",
+      "model_revision": null,
+      "observation_id": "bbinwang-pelican-bicycle:Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+      "observed_at": "2026-08-02T15:17:56Z",
+      "prompt": null,
+      "rights_status": "licensed",
+      "source_id": "bbinwang-pelican-bicycle"
+    },
+    {
+      "annotations": {
+        "attribute_count": 754,
+        "date_basis": "upstream Git committer timestamp, not generation time",
+        "element_count": 206,
+        "model_attribution": "publisher-declared; immutable model revision unavailable",
+        "path_characters": 1305,
+        "render_nonblank": null,
+        "static_profile_valid": false,
+        "visible_shape_count": 81
+      },
+      "artifact_hash": "sha256:e48736b21f0ed11c044e2ca06937a3d0dce5b0ddc4118283adc69216638b8f59",
+      "artifact_url": "https://github.com/bbinwang/pelican-bicycle/blob/b14acbb2ebe9d9be5f0dec3d35d8f4ae6fcaa432/svgs/Qwen3.8-27B-UD-Q4_K_XL.svg",
+      "commentary": null,
+      "model_id": "Qwen3.8-27B-UD-Q4_K_XL",
+      "model_revision": null,
+      "observation_id": "bbinwang-pelican-bicycle:Qwen3.8-27B-UD-Q4_K_XL.svg",
+      "observed_at": "2026-08-16T09:29:51Z",
+      "prompt": null,
+      "rights_status": "licensed",
+      "source_id": "bbinwang-pelican-bicycle"
+    },
+    {
+      "annotations": {
+        "attribute_count": 423,
+        "date_basis": "upstream Git committer timestamp, not generation time",
+        "element_count": 121,
+        "model_attribution": "publisher-declared; immutable model revision unavailable",
+        "path_characters": 820,
+        "render_nonblank": true,
+        "static_profile_valid": true,
+        "visible_shape_count": 54
+      },
+      "artifact_hash": "sha256:0639fbe26698f9ca41a518629074b61b755bd1359b70c5f217193ff490703780",
+      "artifact_url": "https://github.com/bbinwang/pelican-bicycle/blob/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/svgs/Qwen4-35B-A3B-NVFP4-KVFP8.svg",
+      "commentary": null,
+      "model_id": "Qwen4-35B-A3B-NVFP4-KVFP8",
+      "model_revision": null,
+      "observation_id": "bbinwang-pelican-bicycle:Qwen4-35B-A3B-NVFP4-KVFP8.svg",
+      "observed_at": "2026-12-13T04:26:38Z",
+      "prompt": null,
+      "rights_status": "licensed",
+      "source_id": "bbinwang-pelican-bicycle"
+    }
+  ],
+  "outcomes": [
+    {
+      "artifact": "Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+      "features": {
+        "attribute_count": 163,
+        "canonical_hash": "sha256:c3ab6ebe3b0f1e82c4b63e1114e1b0978c6a4278909fc6fddf103b8b13ca7f4a",
+        "declared_anatomy_label_count": 0,
+        "declared_interaction_label_count": 0,
+        "declared_labelled_element_fraction": 0.0,
+        "declared_mechanics_label_count": 0,
+        "declared_role_counts": {},
+        "element_count": 33,
+        "error_count": 0,
+        "event_attribute_count": 0,
+        "external_reference_count": 0,
+        "group_count": 1,
+        "height": "100%",
+        "hidden_shape_count": 8,
+        "off_canvas_shape_count": 0,
+        "path_characters": 256,
+        "render": {
+          "bounding_box_fraction": 0.75,
+          "connected_components": 1,
+          "edge_density": 0.02780240949119374,
+          "foreground_fraction": 0.749267578125,
+          "height": 512,
+          "nonblank": true,
+          "render_hash": "sha256:b7ba0804a0691c9136a9722a1073c0c916782bc4a1ac5b9b4c0e0e6afcedc08b",
+          "width": 512
+        },
+        "role_counts": {},
+        "tag_counts": {
+          "circle": 6,
+          "ellipse": 5,
+          "g": 1,
+          "line": 12,
+          "path": 5,
+          "rect": 3,
+          "svg": 1
+        },
+        "text_character_count": 0,
+        "transform_count": 1,
+        "valid": true,
+        "view_box": "0 0 400 300",
+        "visible_circle_or_ellipse_count": 11,
+        "visible_labelled_element_fraction": 0.0,
+        "visible_shape_count": 23,
+        "warning_count": 0,
+        "wheel_candidate_count": 5,
+        "wheel_pair_score": 1.0,
+        "width": "100%"
+      }
+    },
+    {
+      "artifact": "Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+      "features": {
+        "attribute_count": 144,
+        "canonical_hash": "sha256:7a48d0d2138ba4c306951b5a530cdf30d080aa88252db7eb8b3319407f089746",
+        "declared_anatomy_label_count": 1,
+        "declared_interaction_label_count": 0,
+        "declared_labelled_element_fraction": 0.06896551724137931,
+        "declared_mechanics_label_count": 1,
+        "declared_role_counts": {
+          "bicycle": 1,
+          "pelican": 1
+        },
+        "element_count": 29,
+        "error_count": 0,
+        "event_attribute_count": 0,
+        "external_reference_count": 0,
+        "group_count": 2,
+        "height": "100%",
+        "hidden_shape_count": 0,
+        "off_canvas_shape_count": 0,
+        "path_characters": 358,
+        "render": {
+          "bounding_box_fraction": 0.75,
+          "connected_components": 2,
+          "edge_density": 0.025728886374755382,
+          "foreground_fraction": 0.7348060607910156,
+          "height": 512,
+          "nonblank": true,
+          "render_hash": "sha256:59a5c86fb8c1aa8c4b500281385314a41fdd53cdd3f6acc31b750fbb8ec8125e",
+          "width": 512
+        },
+        "role_counts": {
+          "bicycle": 1,
+          "pelican": 1
+        },
+        "tag_counts": {
+          "circle": 7,
+          "ellipse": 2,
+          "g": 2,
+          "line": 2,
+          "path": 12,
+          "rect": 3,
+          "svg": 1
+        },
+        "text_character_count": 0,
+        "transform_count": 0,
+        "valid": true,
+        "view_box": "0 0 400 300",
+        "visible_circle_or_ellipse_count": 9,
+        "visible_labelled_element_fraction": 0.0,
+        "visible_shape_count": 26,
+        "warning_count": 0,
+        "wheel_candidate_count": 6,
+        "wheel_pair_score": 1.0,
+        "width": "100%"
+      }
+    },
+    {
+      "artifact": "Qwen3.6-27B-Q4KM.svg",
+      "features": {
+        "attribute_count": 423,
+        "canonical_hash": "sha256:db2303d719aa0789eda84fe99237878edc97fa812bf8cccc8fcb0ac671beafd8",
+        "declared_anatomy_label_count": 0,
+        "declared_interaction_label_count": 0,
+        "declared_labelled_element_fraction": 0.012345679012345678,
+        "declared_mechanics_label_count": 0,
+        "declared_role_counts": {
+          "skygrad": 1
+        },
+        "element_count": 81,
+        "error_count": 0,
+        "event_attribute_count": 0,
+        "external_reference_count": 0,
+        "group_count": 0,
+        "height": "450",
+        "hidden_shape_count": 0,
+        "off_canvas_shape_count": 0,
+        "path_characters": 649,
+        "render": {
+          "bounding_box_fraction": 0.75,
+          "connected_components": 1,
+          "edge_density": 0.03309228228962818,
+          "foreground_fraction": 0.7498931884765625,
+          "height": 512,
+          "nonblank": true,
+          "render_hash": "sha256:2097e0a3575c615a680e0b9089adc77bafdd9416c0bbb5c04b9a0a41d98480cb",
+          "width": 512
+        },
+        "role_counts": {
+          "skygrad": 1
+        },
+        "tag_counts": {
+          "circle": 11,
+          "defs": 1,
+          "ellipse": 11,
+          "line": 29,
+          "linearGradient": 1,
+          "path": 20,
+          "polygon": 1,
+          "rect": 4,
+          "stop": 2,
+          "svg": 1
+        },
+        "text_character_count": 0,
+        "transform_count": 1,
+        "valid": true,
+        "view_box": "0 0 600 450",
+        "visible_circle_or_ellipse_count": 22,
+        "visible_labelled_element_fraction": 0.0,
+        "visible_shape_count": 76,
+        "warning_count": 0,
+        "wheel_candidate_count": 8,
+        "wheel_pair_score": 1.0,
+        "width": "600"
+      }
+    },
+    {
+      "artifact": "Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+      "features": {
+        "attribute_count": 348,
+        "canonical_hash": "sha256:f9eea72b43c0cd883d8466a5fc922d16d2e07d47b3daba873998deecdd26228f",
+        "declared_anatomy_label_count": 0,
+        "declared_interaction_label_count": 0,
+        "declared_labelled_element_fraction": 0.0,
+        "declared_mechanics_label_count": 0,
+        "declared_role_counts": {},
+        "element_count": 72,
+        "error_count": 0,
+        "event_attribute_count": 0,
+        "external_reference_count": 0,
+        "group_count": 3,
+        "height": "420",
+        "hidden_shape_count": 14,
+        "off_canvas_shape_count": 0,
+        "path_characters": 860,
+        "render": {
+          "bounding_box_fraction": 0.83984375,
+          "connected_components": 1,
+          "edge_density": 0.03554802164872799,
+          "foreground_fraction": 0.835205078125,
+          "height": 512,
+          "nonblank": true,
+          "render_hash": "sha256:b05d85f2e29ac31a3bc4c52f3eb44bdacf11a560c6e1c21e5371b0def543560f",
+          "width": 512
+        },
+        "role_counts": {},
+        "tag_counts": {
+          "circle": 16,
+          "ellipse": 9,
+          "g": 3,
+          "line": 23,
+          "path": 17,
+          "rect": 3,
+          "svg": 1
+        },
+        "text_character_count": 0,
+        "transform_count": 0,
+        "valid": true,
+        "view_box": "0 0 500 420",
+        "visible_circle_or_ellipse_count": 25,
+        "visible_labelled_element_fraction": 0.0,
+        "visible_shape_count": 54,
+        "warning_count": 0,
+        "wheel_candidate_count": 10,
+        "wheel_pair_score": 1.0,
+        "width": "500"
+      }
+    },
+    {
+      "artifact": "Qwen3.8-27B-UD-Q4_K_XL.svg",
+      "features": {
+        "attribute_count": 754,
+        "canonical_hash": null,
+        "declared_anatomy_label_count": 0,
+        "declared_interaction_label_count": 0,
+        "declared_labelled_element_fraction": 0.014563106796116505,
+        "declared_mechanics_label_count": 0,
+        "declared_role_counts": {
+          "grass": 1,
+          "sky": 1,
+          "sunglow": 1
+        },
+        "element_count": 206,
+        "error_count": 2,
+        "event_attribute_count": 0,
+        "external_reference_count": 0,
+        "group_count": 35,
+        "height": "620",
+        "hidden_shape_count": 37,
+        "off_canvas_shape_count": 18,
+        "path_characters": 1305,
+        "render": {},
+        "role_counts": {
+          "grass": 1,
+          "sky": 1,
+          "sunglow": 1
+        },
+        "tag_counts": {
+          "animate": 24,
+          "animateTransform": 15,
+          "circle": 28,
+          "defs": 1,
+          "desc": 1,
+          "ellipse": 18,
+          "g": 35,
+          "line": 21,
+          "linearGradient": 2,
+          "path": 30,
+          "radialGradient": 1,
+          "rect": 21,
+          "stop": 7,
+          "svg": 1,
+          "title": 1
+        },
+        "text_character_count": 0,
+        "transform_count": 3,
+        "valid": false,
+        "view_box": "0 0 900 620",
+        "visible_circle_or_ellipse_count": 32,
+        "visible_labelled_element_fraction": 0.0,
+        "visible_shape_count": 81,
+        "warning_count": 0,
+        "wheel_candidate_count": 19,
+        "wheel_pair_score": 1.0,
+        "width": "900"
+      }
+    },
+    {
+      "artifact": "Qwen4-35B-A3B-NVFP4-KVFP8.svg",
+      "features": {
+        "attribute_count": 423,
+        "canonical_hash": "sha256:57b755a19c1a2cca677a91bb12e5ec07dd89507ef53eb219f7fa3684a8ba95ca",
+        "declared_anatomy_label_count": 1,
+        "declared_interaction_label_count": 0,
+        "declared_labelled_element_fraction": 0.05785123966942149,
+        "declared_mechanics_label_count": 1,
+        "declared_role_counts": {
+          "body": 1,
+          "frame": 1,
+          "ground": 1,
+          "hub": 1,
+          "pouch": 1,
+          "sky": 1,
+          "sun": 1
+        },
+        "element_count": 121,
+        "error_count": 0,
+        "event_attribute_count": 0,
+        "external_reference_count": 0,
+        "group_count": 15,
+        "height": "600",
+        "hidden_shape_count": 27,
+        "off_canvas_shape_count": 0,
+        "path_characters": 820,
+        "render": {
+          "bounding_box_fraction": 0.75,
+          "connected_components": 1,
+          "edge_density": 0.03882743701076321,
+          "foreground_fraction": 0.7453231811523438,
+          "height": 512,
+          "nonblank": true,
+          "render_hash": "sha256:6945b05c3e51a43f61e20452e3a1b7ed093ef98c83fa486f2dc03fd3311e8fdb",
+          "width": 512
+        },
+        "role_counts": {
+          "body": 1,
+          "frame": 1,
+          "ground": 1,
+          "hub": 1,
+          "pouch": 1,
+          "sky": 1,
+          "sun": 1
+        },
+        "tag_counts": {
+          "circle": 18,
+          "defs": 1,
+          "ellipse": 9,
+          "g": 15,
+          "line": 27,
+          "linearGradient": 5,
+          "path": 23,
+          "radialGradient": 2,
+          "rect": 4,
+          "stop": 16,
+          "svg": 1
+        },
+        "text_character_count": 0,
+        "transform_count": 9,
+        "valid": true,
+        "view_box": "0 0 800 600",
+        "visible_circle_or_ellipse_count": 27,
+        "visible_labelled_element_fraction": 0.0,
+        "visible_shape_count": 54,
+        "warning_count": 0,
+        "wheel_candidate_count": 9,
+        "wheel_pair_score": 1.0,
+        "width": "800"
+      }
+    }
+  ],
+  "release_eligible": false,
+  "report_hash": "sha256:cfd87cbaf621d7d5461fe0a326888a53e6b56a5c00a9def8316e8550a9b3c738",
+  "rights_ledger_sha256": "sha256:b18303304ff8711204725845c5ccc66087e2d0a838a451337728b8d1524d49ee",
+  "runtime": {
+    "implementation": "CPython",
+    "lock_sha256": "sha256:dcc69a7a7779ab25439f6d958bcf711dea4db589323feb63999257767a50074d",
+    "native": {
+      "cairo": "1.18.4"
+    },
+    "packages": [
+      {
+        "name": "annotated-doc",
+        "version": "0.0.5"
+      },
+      {
+        "name": "annotated-types",
+        "version": "0.8.0"
+      },
+      {
+        "name": "attrs",
+        "version": "26.1.0"
+      },
+      {
+        "name": "basedpyright",
+        "version": "1.39.10"
+      },
+      {
+        "name": "cairocffi",
+        "version": "1.7.1"
+      },
+      {
+        "name": "CairoSVG",
+        "version": "2.9.1"
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.1"
+      },
+      {
+        "name": "coverage",
+        "version": "7.15.4"
+      },
+      {
+        "name": "cssselect2",
+        "version": "0.9.0"
+      },
+      {
+        "name": "defusedxml",
+        "version": "0.7.1"
+      },
+      {
+        "name": "execnet",
+        "version": "2.1.2"
+      },
+      {
+        "name": "hypothesis",
+        "version": "6.165.10"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.0"
+      },
+      {
+        "name": "jsonschema",
+        "version": "4.26.0"
+      },
+      {
+        "name": "jsonschema-specifications",
+        "version": "2025.9.1"
+      },
+      {
+        "name": "markdown-it-py",
+        "version": "4.2.0"
+      },
+      {
+        "name": "mdurl",
+        "version": "0.1.2"
+      },
+      {
+        "name": "nodejs-wheel-binaries",
+        "version": "24.19.0"
+      },
+      {
+        "name": "numpy",
+        "version": "2.5.2"
+      },
+      {
+        "name": "packaging",
+        "version": "26.3"
+      },
+      {
+        "name": "pelicanbench",
+        "version": "0.6.0a2.dev134+g06713ef"
+      },
+      {
+        "name": "pillow",
+        "version": "13.0.0"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.6.0"
+      },
+      {
+        "name": "pycparser",
+        "version": "3.0"
+      },
+      {
+        "name": "pydantic",
+        "version": "2.13.4"
+      },
+      {
+        "name": "pydantic_core",
+        "version": "2.46.4"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.21.0"
+      },
+      {
+        "name": "pytest",
+        "version": "9.1.1"
+      },
+      {
+        "name": "pytest-cov",
+        "version": "7.1.0"
+      },
+      {
+        "name": "pytest-randomly",
+        "version": "4.1.0"
+      },
+      {
+        "name": "pytest-timeout",
+        "version": "2.4.0"
+      },
+      {
+        "name": "pytest-xdist",
+        "version": "3.8.0"
+      },
+      {
+        "name": "referencing",
+        "version": "0.37.0"
+      },
+      {
+        "name": "rich",
+        "version": "15.0.0"
+      },
+      {
+        "name": "rpds-py",
+        "version": "2026.6.3"
+      },
+      {
+        "name": "ruff",
+        "version": "0.16.4"
+      },
+      {
+        "name": "shellingham",
+        "version": "1.5.4"
+      },
+      {
+        "name": "sortedcontainers",
+        "version": "2.4.0"
+      },
+      {
+        "name": "tinycss2",
+        "version": "1.5.1"
+      },
+      {
+        "name": "ty",
+        "version": "0.0.74"
+      },
+      {
+        "name": "typer",
+        "version": "0.27.1"
+      },
+      {
+        "name": "typing-inspection",
+        "version": "0.4.4"
+      },
+      {
+        "name": "typing_extensions",
+        "version": "4.16.0"
+      },
+      {
+        "name": "webencodings",
+        "version": "0.6.1"
+      }
+    ],
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "pyproject_sha256": "sha256:c3c7372dae54b1588370166ef71bb91b9a54275782ac0595bc8b3c098fc0bb3a",
+    "python": "3.14.11",
+    "schema_version": "1.0.0"
+  },
+  "schema_version": "1.0.0",
+  "source_id": "bbinwang-pelican-bicycle",
+  "static_profile_accepted": 5,
+  "timeline": {
+    "first_observation": "2026-08-02T15:17:56+00:00",
+    "last_observation": "2026-12-13T04:26:38+00:00",
+    "metrics": [
+      {
+        "count": 6,
+        "first": 163.0,
+        "last": 423.0,
+        "mean": 375.8333333333333,
+        "metric": "attribute_count",
+        "slope_per_observation": 87.28571428571429
+      },
+      {
+        "count": 6,
+        "first": 33.0,
+        "last": 121.0,
+        "mean": 90.33333333333333,
+        "metric": "element_count",
+        "slope_per_observation": 27.485714285714284
+      },
+      {
+        "count": 6,
+        "first": 256.0,
+        "last": 820.0,
+        "mean": 708.0,
+        "metric": "path_characters",
+        "slope_per_observation": 167.77142857142857
+      },
+      {
+        "count": 6,
+        "first": 23.0,
+        "last": 54.0,
+        "mean": 52.333333333333336,
+        "metric": "visible_shape_count",
+        "slope_per_observation": 8.514285714285714
+      }
+    ],
+    "models": {
+      "Qwen3.6-27B-PRISM-PRO-DQ-agent": 1,
+      "Qwen3.6-27B-PRISM-PRO-DQ-code": 1,
+      "Qwen3.6-27B-Q4KM": 1,
+      "Qwen3.6-35B-A3B-UD-IQ4_XS": 1,
+      "Qwen3.8-27B-UD-Q4_K_XL": 1,
+      "Qwen4-35B-A3B-NVFP4-KVFP8": 1
+    },
+    "observations": 6,
+    "rights_statuses": {
+      "licensed": 6
+    },
+    "trend_unit": "per available observation; not elapsed calendar time or causal model improvement",
+    "undated_observations": 0
+  }
+}

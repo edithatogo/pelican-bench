@@ -1,0 +1,489 @@
+{
+  "schema_version": "pelicanbench.t19-local-publication-review.v1",
+  "observed_on": "2026-12-20",
+  "track_id": "T19",
+  "base_commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+  "provider_commit": "18cb345a12664b9564e7c86f9b6e08ab31f8c234",
+  "scope": "Methods/software-alpha source preparation; no external scholarly publication or scientific status promotion",
+  "phase_status_preserved": {
+    "P0": "complete",
+    "P1": "complete",
+    "P2": "complete",
+    "P3": "planned",
+    "evidence_level": "E2"
+  },
+  "ownership": {
+    "existing_open_t19_pr": false,
+    "parent_issue": 127,
+    "phase_issue": 126,
+    "shared_registry_files_changed": false,
+    "merging_or_archival_performed": false,
+    "reconciliation_scope": "existing_open_t19_pr describes the initial ownership check",
+    "implementation_pr": "https://github.com/edithatogo/pelican-bench/pull/284"
+  },
+  "verification": {
+    "focused_publication_tests": {
+      "result": "passed",
+      "passed": 58,
+      "seconds": 10.37,
+      "command": "uv run --locked --extra dev python -m pytest -q tests/unit/test_publication_package.py tests/unit/test_publication_metadata.py tests/unit/test_publication_references.py tests/unit/test_publication_provider_preparation.py tests/unit/test_publication_release_version.py tests/test_ecosystem_publication_verification.py"
+    },
+    "deterministic_bundle": {
+      "result": "passed",
+      "copies": 2,
+      "files_per_manifest": 70,
+      "bundle_hash": "sha256:9a122b0f11915af70d4683ca0fc5ebf14218dfea760b264ff22987f3b5a44cd3",
+      "source_date_epoch": 1797292800,
+      "comparison": "diff -ru; no differences"
+    },
+    "provider": {
+      "unit_tests_passed": 8,
+      "readiness_manifest": "passed",
+      "source_validation": "passed",
+      "pdf_build": "blocked-local-runtime",
+      "blocker": "Installed TeX lookup has no pdflatex.fmt; provider exited 2. This is not a successful PDF build.",
+      "pdf_audit": "not-run; qpdf unavailable",
+      "recovery": "Task-local TeX lookup and pdflatex format generation succeeded; recovery compilation exposed a missing title-footnote font base and two manuscript overfull boxes. Redundant footnote and the two unbreakable labels were then repaired; native rebuild remains required.",
+      "workspace_blocker": "Workspace subsequently reached 100% capacity with zero available bytes; no unrelated files were deleted."
+    },
+    "full_harness": {
+      "result": "interrupted-no-result",
+      "command": "uv run --locked --extra dev bash scripts/harness.sh",
+      "observation": "Started syntax and pytest; executor disconnected before a completion result. No coverage or whole-harness pass claimed."
+    },
+    "static": {
+      "ruff": "passed",
+      "whitespace": "passed",
+      "python_ast_files": 4,
+      "authored_abstract_matches_metadata": true,
+      "svg_xml_and_accessible_description": "passed",
+      "series_repository_links_checked": 23,
+      "series_local_links_checked": 18,
+      "manuscript_repository_links_checked": 15
+    }
+  },
+  "independent_agent_review": {
+    "result": "pass-with-existing-qualification-gates",
+    "human_review": false,
+    "material_findings_remaining": 0,
+    "repair_cycle": "Recovered stale test paths and missing abstract fixture were corrected; focused suite retested with 58 passes.",
+    "reviewed_scope": [
+      "manuscript",
+      "six series drafts and outline",
+      "CSL/BibTeX projection",
+      "provider preparation",
+      "regression tests",
+      "figure/table sources",
+      "author checklist",
+      "actual abstract mapping"
+    ],
+    "excludes": [
+      "human scholarly approval",
+      "empirical acceptance",
+      "final rendered PDF accessibility",
+      "P3 promotion"
+    ]
+  },
+  "reference_recheck": {
+    "sources_retrieved": 4,
+    "source_inventory": 5,
+    "unverified_current_source": "sergio-hf-post",
+    "qualification": "Historical five-record primary-observation packet retained unchanged; no human bibliographic review performed. Current HF retrieval unavailable; no new HTTP or date receipt inferred.",
+    "unsupported_krita_year_removed": true,
+    "canonical_csl_preserved": true
+  },
+  "remaining_gates": [
+    {
+      "gate": "Full current-source native harness and required hosted checks",
+      "owner": "Implementation agent / independent integrator",
+      "next_action": "Run existing harness and protected checks on the final PR head; retain failures and skips."
+    },
+    {
+      "gate": "PDF integrity audit and skipped native lint tools",
+      "owner": "Publication maintainer / independent integrator",
+      "next_action": "Use the unchanged free public publication-preparation workflow with qpdf and declared native linters, and retain its actual final-source results. Local PDF/source/font checks and repeat-build determinism have passed; skips are not passes."
+    },
+    {
+      "gate": "Human authorship, scientific/reference review, disclosures, rights/licence and accessibility approval",
+      "owner": "Human author / relevant study owners",
+      "next_action": "Complete the unchecked author-review checklist against exact final artifacts."
+    },
+    {
+      "gate": "Qualified prospective results, human calibration, uncertainty and independent reproduction",
+      "owner": "Underlying study-track owners",
+      "next_action": "Supply admitted evidence before adding empirical findings."
+    },
+    {
+      "gate": "P3 stable-release performance, migration and operational acceptance",
+      "owner": "T19 owner with T20 / integrator",
+      "next_action": "Retain existing P3 criteria and supply their actual acceptance evidence; do not infer them from a manuscript."
+    }
+  ],
+  "publication_performed": false,
+  "authorship_approval": false,
+  "empirical_findings_added": false,
+  "ready_for_independent_integration": false,
+  "verification_inputs": {
+    "publications/arxiv/main.tex": {
+      "sha256": "733225530081ff6d3f635ef69b1ed533811528f8c1a691d34bca7380a8aea112",
+      "git_blob": "23b579c8177e08d3d3b487eade991796d50e3455",
+      "bytes": 21381
+    },
+    "publications/arxiv/metadata.json": {
+      "sha256": "364d109592a3b0dc9b3b83f783af07dff4eaceeb86d7c88d10cc26eeae4674e5",
+      "git_blob": "0bee8fc5b9a4abdbe36d2aea17f755a70432c016",
+      "bytes": 2154
+    },
+    "publications/arxiv/references.bib": {
+      "sha256": "c67c3ed8e55d15bf49393221b3f62a2e35110bfac9229ca73baace8238d461fc",
+      "git_blob": "d5768ea77855620083df09578b82093a61caff3b",
+      "bytes": 1230
+    },
+    "publications/substack/post-01-draft.md": {
+      "sha256": "033dcdf8675c3b58ee8b10722c3a1d078144e83535537cb814c47582832819c7",
+      "git_blob": "456585efdc8a578166e2431c3d5b101a0777058f",
+      "bytes": 4269
+    },
+    "publications/substack/series-outline.md": {
+      "sha256": "68ce523fee5652deff366fdd677353e0d286ca73f1f9ae0488ee01ea930e9b51",
+      "git_blob": "75294af62bf09110b1ccd89c1d4608d990443492",
+      "bytes": 2378
+    },
+    "scripts/prepare_publication_provider.py": {
+      "sha256": "8c71e58b2426343f6e531cdadada77e6ca03829dd0e4ace75a05ce40d9149855",
+      "git_blob": "5ad54e8f85d8850b65b5002b63b4b2f48e6ac72a",
+      "bytes": 3505
+    },
+    "src/pelicanbench/publication.py": {
+      "sha256": "a0b6fb9e95f1db42f7804f8bb3d3609e3607567b28486d9cae7b4059ec14c1a8",
+      "git_blob": "dea648a7913ae749b704e2536b2444247acbdb2a",
+      "bytes": 32903
+    },
+    "tests/unit/test_publication_provider_preparation.py": {
+      "sha256": "23944af3bd29e2d90f3e5f86fd6c5d02fc7aa213b1b131384edf245bbf9b2910",
+      "git_blob": "5e1d9fa01f5cfe51ac26c9463efeefd0daf364e4",
+      "bytes": 4300
+    },
+    "publications/arxiv/README.md": {
+      "sha256": "c102216cfa7eace45432edcfb13b3321ddf5acfb4641977f203961a0f10dd91b",
+      "git_blob": "d153f3d44d313453016620eec954713d410897f4",
+      "bytes": 3013
+    },
+    "publications/arxiv/author-review-checklist.md": {
+      "sha256": "a59f751c63f0e4976df6d71d7c60aab420ab0b5707761076020b60fbb6fd6e21",
+      "git_blob": "68b32a12cdde669fe6e659eb9d4a605ca5904463",
+      "bytes": 3656
+    },
+    "publications/arxiv/figures/evidence-table.tex": {
+      "sha256": "fed931247d120ddd2617f91d15676b8baa3196c1932fcbf8fc52df79a21d6089",
+      "git_blob": "d74f96844b7cd9fa629afbd59a323fe4653c3aaa",
+      "bytes": 1681
+    },
+    "publications/arxiv/figures/provenance-figure.svg": {
+      "sha256": "a903e3b683ba9fd7745f6c2e31a82229b494bddc852ae9d7ef479e0699e8d644",
+      "git_blob": "a941e62bbd4f2ce07227ad6cb5795a9a9b765ddf",
+      "bytes": 1999
+    },
+    "publications/arxiv/figures/provenance-figure.tex": {
+      "sha256": "1862a8b7832cf504a642bc2e5ee9d6d5a8a603083b38e7bc03d8f636e2c8dabc",
+      "git_blob": "1faae4455708f6cbf53da911a6ac9b98290dd7be",
+      "bytes": 1339
+    },
+    "publications/substack/post-02-draft.md": {
+      "sha256": "c4b83cf2b9dde89ee6c9b733dc5ab32cb123803d0e2bc543b05873e74b597ad8",
+      "git_blob": "bab4bc5c496e39bb21df0da2dc6792287613ddb4",
+      "bytes": 4510
+    },
+    "publications/substack/post-03-draft.md": {
+      "sha256": "8318a70433059cd93bb444d76ee79bb93f3b035b260f0540d344f2bcf87241b4",
+      "git_blob": "0dc83c1d79496c3e87d3e215c693d8707e24260a",
+      "bytes": 4478
+    },
+    "publications/substack/post-04-draft.md": {
+      "sha256": "f8e73a81f69adabd778c1a542f1009aa9e16db253bbcf85ab7ec563b52901239",
+      "git_blob": "e9f15d02f1a992295d18eb40c9782a9af7caa730",
+      "bytes": 4401
+    },
+    "publications/substack/post-05-draft.md": {
+      "sha256": "ed3da3654ac7e07f4a58d133a2974acb3d8c52438be693d2ccf61fd0d9510cd4",
+      "git_blob": "5961c96f40a584a1365fadda90a2ebe628573c96",
+      "bytes": 4595
+    },
+    "publications/substack/post-06-draft.md": {
+      "sha256": "06321c84ba9b9db3044beb85a477c49b21b0d15d66897c0256ad7b50f0d027bc",
+      "git_blob": "d72df9970a862a26e339f5f5fad7b4587b2781f8",
+      "bytes": 4958
+    },
+    "tests/unit/test_publication_package.py": {
+      "sha256": "4300d426046b9e170e84476d6881658ae53d518e678bfeab270ca920a906b94e",
+      "git_blob": "2600e7f43487306e92193726afaa1d66709faafd",
+      "bytes": 3529
+    }
+  },
+  "post_verification_changes": [
+    "Remove redundant title footnote; pending author declarations remain.",
+    "Allow line breaks in the trajectory identifier.",
+    "Shorten displayed commit-link text while retaining its full immutable target."
+  ],
+  "external_publication_writes_executed": false,
+  "historical_record_note": "The verification and verification_inputs fields retain the initial pre-layout execution, including failures. final_source_qualification records the later successful rebuild of the reviewed layout fixes and supersedes the earlier PDF-build blocker only. It does not establish full-harness, hosted-check, PDF-integrity, human or scientific acceptance.",
+  "final_source_qualification": {
+    "source_commit": "99057c5b1a9f184cfda855604047d00010470342",
+    "source_binding": "Nineteen authored/code/test input blobs independently matched the published PR tree. This subsequent update changes only T19 plan/review records, which are absent from the declared publication payload. Whole-tree checks remain required on the final PR head.",
+    "verified_input_hashes": {
+      "publications/arxiv/main.tex": {
+        "sha256": "9b99fd8496e991e40acef7588bca4a96b894ddb1603f0c864fecd014bebaa845",
+        "git_blob": "7e4082eb7ee54f40bc10393d3dd2df542b20b0e9",
+        "bytes": 21231
+      },
+      "publications/arxiv/metadata.json": {
+        "sha256": "364d109592a3b0dc9b3b83f783af07dff4eaceeb86d7c88d10cc26eeae4674e5",
+        "git_blob": "0bee8fc5b9a4abdbe36d2aea17f755a70432c016",
+        "bytes": 2154
+      },
+      "publications/arxiv/references.bib": {
+        "sha256": "c67c3ed8e55d15bf49393221b3f62a2e35110bfac9229ca73baace8238d461fc",
+        "git_blob": "d5768ea77855620083df09578b82093a61caff3b",
+        "bytes": 1230
+      },
+      "publications/substack/post-01-draft.md": {
+        "sha256": "033dcdf8675c3b58ee8b10722c3a1d078144e83535537cb814c47582832819c7",
+        "git_blob": "456585efdc8a578166e2431c3d5b101a0777058f",
+        "bytes": 4269
+      },
+      "publications/substack/series-outline.md": {
+        "sha256": "68ce523fee5652deff366fdd677353e0d286ca73f1f9ae0488ee01ea930e9b51",
+        "git_blob": "75294af62bf09110b1ccd89c1d4608d990443492",
+        "bytes": 2378
+      },
+      "scripts/prepare_publication_provider.py": {
+        "sha256": "8c71e58b2426343f6e531cdadada77e6ca03829dd0e4ace75a05ce40d9149855",
+        "git_blob": "5ad54e8f85d8850b65b5002b63b4b2f48e6ac72a",
+        "bytes": 3505
+      },
+      "src/pelicanbench/publication.py": {
+        "sha256": "a0b6fb9e95f1db42f7804f8bb3d3609e3607567b28486d9cae7b4059ec14c1a8",
+        "git_blob": "dea648a7913ae749b704e2536b2444247acbdb2a",
+        "bytes": 32903
+      },
+      "tests/unit/test_publication_provider_preparation.py": {
+        "sha256": "23944af3bd29e2d90f3e5f86fd6c5d02fc7aa213b1b131384edf245bbf9b2910",
+        "git_blob": "5e1d9fa01f5cfe51ac26c9463efeefd0daf364e4",
+        "bytes": 4300
+      },
+      "publications/arxiv/README.md": {
+        "sha256": "c102216cfa7eace45432edcfb13b3321ddf5acfb4641977f203961a0f10dd91b",
+        "git_blob": "d153f3d44d313453016620eec954713d410897f4",
+        "bytes": 3013
+      },
+      "publications/arxiv/author-review-checklist.md": {
+        "sha256": "a59f751c63f0e4976df6d71d7c60aab420ab0b5707761076020b60fbb6fd6e21",
+        "git_blob": "68b32a12cdde669fe6e659eb9d4a605ca5904463",
+        "bytes": 3656
+      },
+      "publications/arxiv/figures/evidence-table.tex": {
+        "sha256": "fed931247d120ddd2617f91d15676b8baa3196c1932fcbf8fc52df79a21d6089",
+        "git_blob": "d74f96844b7cd9fa629afbd59a323fe4653c3aaa",
+        "bytes": 1681
+      },
+      "publications/arxiv/figures/provenance-figure.svg": {
+        "sha256": "a903e3b683ba9fd7745f6c2e31a82229b494bddc852ae9d7ef479e0699e8d644",
+        "git_blob": "a941e62bbd4f2ce07227ad6cb5795a9a9b765ddf",
+        "bytes": 1999
+      },
+      "publications/arxiv/figures/provenance-figure.tex": {
+        "sha256": "1862a8b7832cf504a642bc2e5ee9d6d5a8a603083b38e7bc03d8f636e2c8dabc",
+        "git_blob": "1faae4455708f6cbf53da911a6ac9b98290dd7be",
+        "bytes": 1339
+      },
+      "publications/substack/post-02-draft.md": {
+        "sha256": "c4b83cf2b9dde89ee6c9b733dc5ab32cb123803d0e2bc543b05873e74b597ad8",
+        "git_blob": "bab4bc5c496e39bb21df0da2dc6792287613ddb4",
+        "bytes": 4510
+      },
+      "publications/substack/post-03-draft.md": {
+        "sha256": "8318a70433059cd93bb444d76ee79bb93f3b035b260f0540d344f2bcf87241b4",
+        "git_blob": "0dc83c1d79496c3e87d3e215c693d8707e24260a",
+        "bytes": 4478
+      },
+      "publications/substack/post-04-draft.md": {
+        "sha256": "f8e73a81f69adabd778c1a542f1009aa9e16db253bbcf85ab7ec563b52901239",
+        "git_blob": "e9f15d02f1a992295d18eb40c9782a9af7caa730",
+        "bytes": 4401
+      },
+      "publications/substack/post-05-draft.md": {
+        "sha256": "ed3da3654ac7e07f4a58d133a2974acb3d8c52438be693d2ccf61fd0d9510cd4",
+        "git_blob": "5961c96f40a584a1365fadda90a2ebe628573c96",
+        "bytes": 4595
+      },
+      "publications/substack/post-06-draft.md": {
+        "sha256": "06321c84ba9b9db3044beb85a477c49b21b0d15d66897c0256ad7b50f0d027bc",
+        "git_blob": "d72df9970a862a26e339f5f5fad7b4587b2781f8",
+        "bytes": 4958
+      },
+      "tests/unit/test_publication_package.py": {
+        "sha256": "4300d426046b9e170e84476d6881658ae53d518e678bfeab270ca920a906b94e",
+        "git_blob": "2600e7f43487306e92193726afaa1d66709faafd",
+        "bytes": 3529
+      }
+    },
+    "focused_publication_tests": {
+      "result": "passed",
+      "passed": 58,
+      "seconds": 5.64,
+      "python": "3.14.11",
+      "command": ".venv/bin/python -m pytest -q tests/unit/test_publication_package.py tests/unit/test_publication_metadata.py tests/unit/test_publication_references.py tests/unit/test_publication_provider_preparation.py tests/unit/test_publication_release_version.py tests/test_ecosystem_publication_verification.py",
+      "log": "evidence/final-focused-tests.log"
+    },
+    "deterministic_bundle": {
+      "result": "passed",
+      "copies": 2,
+      "files_per_manifest": 70,
+      "total_files_including_manifest_and_checksums": 72,
+      "bundle_hash": "sha256:8525bea50aa6fb76f527a64510c2f5e581f63fd63a11b7255519ba7b58958be3",
+      "comparison": "diff -ru; no differences; independent review rechecked each declared payload hash and size",
+      "source_date_epoch": 1797292800
+    },
+    "native_provider": {
+      "commit": "18cb345a12664b9564e7c86f9b6e08ab31f8c234",
+      "component": "publishing/arxiv",
+      "command": "make quality",
+      "completed_runs": 2,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "configured_environment": "Task-local TeX lookup and normal pdflatex format generated from already-installed resources; no dependency or provider-source changes",
+      "toolchain": "TeX Live 2025/dev/Debian; pdfTeX 1.40.26; LaTeX2e 2024-11-01 patch 2; latexmk 4.86",
+      "preparation_unit_tests_passed": 8,
+      "readiness_manifest": "passed",
+      "source_validation": "passed",
+      "pdf": {
+        "pages": 6,
+        "bytes": 171940,
+        "sha256": "06212c3e8abadd059abcd41f7d1b8b81e01e91c85bcba073acb00137a742104f",
+        "repeated_build_byte_identical": true,
+        "fonts": {
+          "total": 10,
+          "embedded": 10,
+          "subset": 10,
+          "unicode_mapped": 10
+        },
+        "final_tex_pass": {
+          "overfull_boxes": 0,
+          "undefined_citations_or_references": false,
+          "underfull_table_paragraph_warnings": 2
+        },
+        "extracted_text_bytes": 22287,
+        "visual_inspection": {
+          "reviewer": "implementation agent",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "visible_clipping_or_overlap": false,
+          "human_author_review": false
+        },
+        "tagged": false,
+        "pdf_ua_or_assistive_technology_qualification": false
+      },
+      "source_archive": {
+        "sha256": "25e4d9e02295c8f380bc359b1c29862820d756330b7c12a6e68a58c20a08ae42",
+        "repeated_build_byte_identical": true,
+        "regular_files": 5,
+        "independent_source_comparison": "Four staged sources plus the generated main.bbl match the archive",
+        "bytes": 10311
+      },
+      "readiness_status": "ready_for_human_review",
+      "submission_performed": false,
+      "explicit_skips": [
+        "qpdf PDF audit: tool unavailable",
+        "LaTeX lint: chktex/lacheck unavailable",
+        "Vale prose lint: tool unavailable"
+      ],
+      "qualification_limit": "Two identical builds in this recovered local environment; no cross-environment or official arXiv-processor qualification inferred."
+    },
+    "accessible_series": {
+      "converter": "Pandoc 3.1.11.1",
+      "html_pages": 7,
+      "one_h1_per_page": true,
+      "language": "en",
+      "local_navigation_links_verified": 18,
+      "human_or_assistive_technology_review": false
+    },
+    "final_independent_agent_review": {
+      "result": "pass-with-open-gates",
+      "material_discrepancies": 0,
+      "scope": "Final bundle hashes/sizes, PDF page/font metadata and selected rendered pages, archive/source equivalence, seven HTML documents and navigation, provider skip disclosure",
+      "human_or_empirical_approval": false
+    },
+    "full_harness": {
+      "result": "terminated-exit-137",
+      "exit_code": 137,
+      "command": "bash scripts/harness.sh",
+      "python": "3.14.11",
+      "environment_restoration": {
+        "command": "uv sync --locked --extra dev --python 3.14",
+        "exit_code": 0,
+        "project_dependency_or_lock_changes": false
+      },
+      "syntax": "passed",
+      "pytest": "No terminal summary; process killed after progress exceeded 75%",
+      "assertion_failure_traceback_observed": false,
+      "coverage": "no result",
+      "later_harness_stages": "not reached",
+      "termination_cause": "unverified; no out-of-memory cause inferred",
+      "log": {
+        "path": "evidence/harness-final.log",
+        "bytes": 2775,
+        "sha256": "103ac8cab05925c117ba238689788c7ce3f1f198349587c18e86a1f069dfe237"
+      },
+      "environment_log": {
+        "path": "evidence/harness-final-environment.log",
+        "bytes": 2500,
+        "sha256": "a14feecaaecdc05cd9ff2ea47ec785f6fe4dfd8ad3ef22e88bfe16229594f749"
+      },
+      "prior_attempts": "Two interrupted executions retained as historical observations; none establishes a full-harness pass",
+      "running_retry": false
+    },
+    "hosted_checks": {
+      "result": "pending",
+      "observed_source_commit": "99057c5b1a9f184cfda855604047d00010470342",
+      "publication_run": "https://github.com/edithatogo/pelican-bench/actions/runs/50621715360",
+      "ci_run": "https://github.com/edithatogo/pelican-bench/actions/runs/50621715395"
+    },
+    "publication_artifacts_storage_note": "Native hashes refer to the original build files retained in the review ZIP. A separately saved PDF preview returned different container bytes; its extracted text and all six page renderings were checked as identical. Delivery metadata is retained privately in the review package and does not change native qualification.",
+    "track_record_checks": {
+      "generated_conductor_views": {
+        "command": ".venv/bin/python scripts/generate_conductor_docs.py --check",
+        "exit_code": 0,
+        "result": "Conductor registry and status views are current."
+      },
+      "conductor_installation": {
+        "command": ".venv/bin/python scripts/sync_conductor_install.py --check",
+        "exit_code": 0,
+        "result": "Conductor gitlink, source bytes, local adapters and independent review are synchronized."
+      },
+      "whitespace": {
+        "commands": [
+          "git diff --check",
+          "git diff --cached --check"
+        ],
+        "exit_codes": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "evidence_package": {
+    "filename": "pelicanbench-t19-local-review-2026-12-20.zip",
+    "scope": "Private review export containing the deterministic source bundle, actual PDF/source archive, seven HTML series pages, text alternative, execution logs and this receipt.",
+    "path_convention": "Evidence paths in final_source_qualification are relative to this review package; the files are not additional repository source inputs.",
+    "hosted_receipts_required": true
+  }
+}

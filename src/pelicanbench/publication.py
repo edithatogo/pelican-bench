@@ -8,6 +8,7 @@ publication action itself.
 from __future__ import annotations
 
 import hashlib
+import re
 import shutil
 from datetime import date
 from pathlib import Path
@@ -15,7 +16,7 @@ from typing import Literal, cast
 
 from pydantic import BaseModel, ConfigDict
 
-from .io import content_hash, read_json, write_json
+from .io import content_hash, file_hash, read_json, write_json
 from .publication_references import build_reference_sidecar
 from .timeutil import utc_now_iso
 from .versioning import release_metadata
@@ -167,6 +168,127 @@ def source_registry_to_csl(
     if applied != set(corrections):
         raise ValueError("publication metadata correction refers to an unknown source")
     return sorted(output, key=lambda item: str(item["id"]))
+
+
+def _latex_text(value: str) -> str:
+    # Print projection only: the canonical Unicode CSL records remain unchanged.
+    return value.translate(
+        str.maketrans(
+            {
+                "\\": r"\textbackslash{}",
+                "&": r"\&",
+                "%": r"\%",
+                "$": r"\$",
+                "#": r"\#",
+                "_": r"\_",
+                "{": r"\{",
+                "}": r"\}",
+                "~": r"\textasciitilde{}",
+                "^": r"\textasciicircum{}",
+                "🚲": "[bicycle]",
+                "—": "---",
+                "\u2013": "--",
+                "…": r"\ldots{}",
+                "“": '"',
+                "”": '"',
+                "\u2018": "'",
+                "\u2019": "'",
+            }
+        )
+    )
+
+
+def csl_to_bibtex(records: list[dict[str, object]]) -> str:
+    """Project the existing literal-author CSL subset into portable plain BibTeX."""
+    entries: list[str] = []
+    for item in records:
+        key = str(item["id"])
+        url = str(item["URL"])
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.:-]*", key):
+            raise ValueError("unsupported BibTeX citation key")
+        if not url.startswith("https://") or any(char in url for char in "{}\\\n\r"):
+            raise ValueError("unsupported bibliography URL")
+        fields = {
+            "title": _latex_text(str(item["title"])),
+            "howpublished": r"\url{" + url + "}",
+        }
+        authors = cast(list[dict[str, str]], item.get("author", []))
+        if authors:
+            fields["author"] = " and ".join(
+                "{" + _latex_text(author["literal"]) + "}" for author in authors
+            )
+        issued = cast(dict[str, list[list[int]]], item.get("issued", {})).get("date-parts")
+        if issued:
+            fields["year"] = str(issued[0][0])
+            fields["date"] = "-".join(f"{number:02d}" for number in issued[0])
+        lines = [
+            f"@misc{{{key},",
+            *(f"  {name:<8}= {{{value}}}," for name, value in fields.items()),
+            "}",
+        ]
+        entries.append("\n".join(lines))
+    return (
+        "% Generated from the corrected CSL records; unknown dates stay absent.\n\n"
+        + "\n\n".join(entries)
+        + "\n"
+    )
+
+
+def validate_manuscript_citations(manuscript: str, records: list[dict[str, object]]) -> None:
+    """Check the plain citation commands used by this manuscript, not arbitrary TeX."""
+    known = {str(item["id"]) for item in records}
+    cited = {
+        key.strip()
+        for group in re.findall(r"\\cite\{([^}]+)\}", manuscript)
+        for key in group.split(",")
+    }
+    if missing := cited - known:
+        raise ValueError(f"unknown manuscript citation: {sorted(missing)}")
+
+
+def _write_publication_asset_provenance(project: Path, output: Path) -> None:
+    """Bind native, authored figure sources to their existing public method inputs."""
+    paper = output / "arxiv/paper"
+    inputs = (
+        "docs/benchmark-card.md",
+        "docs/scorer-card.md",
+        "docs/data-card.md",
+        "docs/v1-pilot-analysis-plan.md",
+        "benchmark/tasks/v1-candidate-commitment.json",
+        "docs/t09-crossed-scalable-candidate.md",
+        "src/pelicanbench/publication.py",
+    )
+    description = (
+        "Methods schematic, not an empirical result. Frozen task and rights inputs lead "
+        "to immutable attempt and artifact records. Source checks and canonical rendering "
+        "supply technical diagnostics. Separate image-only semantic and blinded human "
+        "assessment require their own qualification before scientific comparisons. "
+        "Failures and provenance remain attached throughout."
+    )
+    assets = {
+        name: {
+            "sha256": file_hash(paper / "figures" / name),
+            "kind": "methods-illustration",
+            "description": description
+            if "figure" in name
+            else "Evidence boundary table: implementation evidence and the scientific claims it cannot establish.",
+        }
+        for name in ("provenance-figure.tex", "provenance-figure.svg", "evidence-table.tex")
+    }
+    write_json(
+        paper / "figures/provenance.json",
+        {
+            "schema_version": "pelicanbench.publication-figures.v1",
+            "description": description,
+            "inputs": {name: file_hash(project / name) for name in inputs},
+            "assets": assets,
+            "empirical_results": "pending-not-reported",
+            "human_review_performed": False,
+            "external_writes_executed": False,
+            "rights": "Project-authored methods illustrations; repository LICENSE retained. Manuscript deposit licence remains undecided.",
+            "regeneration": "Build the publication bundle, then the pinned provider quality target. The native LaTeX and SVG files are canonical editable figure sources.",
+        },
+    )
 
 
 def default_publication_plan() -> PublicationPlan:
@@ -346,6 +468,15 @@ def build_publication_bundle(
 ) -> PublicationBundleManifest:
     project = Path(root).resolve()
     metadata = release_metadata(project, software_version) if software_version is not None else {}
+    source_registry = read_json(project / "data/sources/source-registry.json")
+    metadata_corrections = read_json(
+        project / "publications/arxiv/reference-metadata-corrections.json"
+    )
+    csl_records = source_registry_to_csl(source_registry, metadata_corrections=metadata_corrections)
+    validate_manuscript_citations(
+        (project / "publications/arxiv/main.tex").read_text(encoding="utf-8"), csl_records
+    )
+    bibliography = csl_to_bibtex(csl_records)
     output = Path(output_directory).resolve()
     if output.exists() and any(output.iterdir()):
         if not overwrite:
@@ -358,12 +489,22 @@ def build_publication_bundle(
         "publications/arxiv",
         "CITATION.cff",
         "codemeta.json",
+        "LICENSE",
         "data/sources/source-registry.json",
         "data/sources/rights-ledger.json",
         "docs/benchmark-card.md",
         "docs/data-card.md",
         "docs/scorer-card.md",
         "docs/empirical-basis.md",
+        "docs/benchmark-methodology.md",
+        "docs/agentic-drawing.md",
+        "docs/reproducible-environments.md",
+        "docs/blinding-and-unblinding.md",
+        "docs/t09-crossed-scalable-candidate.md",
+        "conductor/workflow.md",
+        "src/pelicanbench/trajectory.py",
+        "src/pelicanbench/publication.py",
+        "benchmark/protocol/v1-study-lock.json",
         "docs/human-evaluation-protocol.md",
         "docs/v1-pilot-amendment-001.md",
         "docs/v1-pilot-analysis-plan.md",
@@ -390,12 +531,22 @@ def build_publication_bundle(
         "publications/arxiv": "arxiv/paper",
         "CITATION.cff": "metadata/CITATION.cff",
         "codemeta.json": "metadata/codemeta.json",
+        "LICENSE": "metadata/LICENSE",
         "data/sources/source-registry.json": "sources/source-registry.json",
         "data/sources/rights-ledger.json": "sources/rights-ledger.json",
         "docs/benchmark-card.md": "documentation/benchmark-card.md",
         "docs/data-card.md": "documentation/data-card.md",
         "docs/scorer-card.md": "documentation/scorer-card.md",
         "docs/empirical-basis.md": "documentation/empirical-basis.md",
+        "docs/benchmark-methodology.md": "documentation/benchmark-methodology.md",
+        "docs/agentic-drawing.md": "documentation/agentic-drawing.md",
+        "docs/reproducible-environments.md": "documentation/reproducible-environments.md",
+        "docs/blinding-and-unblinding.md": "documentation/blinding-and-unblinding.md",
+        "docs/t09-crossed-scalable-candidate.md": "documentation/t09-crossed-scalable-candidate.md",
+        "conductor/workflow.md": "documentation/conductor-workflow.md",
+        "src/pelicanbench/trajectory.py": "evidence/trajectory-source.py",
+        "src/pelicanbench/publication.py": "evidence/publication-source.py",
+        "benchmark/protocol/v1-study-lock.json": "candidate/v1-study-lock.json",
         "docs/human-evaluation-protocol.md": "documentation/human-evaluation-protocol.md",
         "docs/v1-pilot-amendment-001.md": "documentation/v1-pilot-amendment-001.md",
         "docs/v1-pilot-analysis-plan.md": "documentation/v1-pilot-analysis-plan.md",
@@ -438,11 +589,8 @@ def build_publication_bundle(
     for name, document in metadata.items():
         write_json(output / "metadata" / name, document)
 
-    source_registry = read_json(project / "data/sources/source-registry.json")
-    metadata_corrections = read_json(
-        project / "publications/arxiv/reference-metadata-corrections.json"
-    )
-    csl_records = source_registry_to_csl(source_registry, metadata_corrections=metadata_corrections)
+    (output / "arxiv/paper/references.bib").write_text(bibliography, encoding="utf-8")
+    _write_publication_asset_provenance(project, output)
     # Keep a generic references surface and the exact workspace shape expected by
     # SourceRight. The two files are intentionally identical and are checked below.
     write_json(output / "references/references.csl.json", csl_records)
