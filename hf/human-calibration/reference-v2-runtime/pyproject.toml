@@ -5,7 +5,7 @@ description = "Optional local practice UI runtime; no participant collection aut
 requires-python = ">=3.14,<3.15"
 dependencies = [
   "cairosvg==2.9.1",
-  "gradio==6.33.0",
+  "gradio==6.34.0",
   "meteorjson[orjson]==3.13.0",
   "meteorjson-orjson==0.1.0",
   "pelicanbench",

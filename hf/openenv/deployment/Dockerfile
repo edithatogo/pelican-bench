@@ -1,5 +1,5 @@
 FROM --platform=linux/amd64 ghcr.io/astral-sh/uv:0.13.15@sha256:ab9d52c317b0d865ba3b5a267641157938b68aa057ac775dc952d40bd3ecd9d5 AS resolver
-FROM --platform=linux/amd64 python:3.14.11-slim-bookworm@sha256:8113e7fe6bf6713f1db2c837e440008dee31fa8455f28f7cc9b087044436edba
+FROM --platform=linux/amd64 python:3.15.2-slim-bookworm@sha256:1ec2babe71a186a01d1573326faf2ed410f62122dc2e687455b6d48ab8606363
 
 COPY --from=resolver /uv /usr/local/bin/uv
 ENV UV_PYTHON_DOWNLOADS=never \

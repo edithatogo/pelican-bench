@@ -703,16 +703,16 @@ feedback = [
 [package.metadata]
 requires-dist = [
     { name = "basedpyright", marker = "extra == 'dev'", specifier = ">=1.39" },
-    { name = "cairosvg", specifier = ">=2.9" },
+    { name = "cairosvg", specifier = "==2.9.1" },
     { name = "coverage", extras = ["toml"], marker = "extra == 'dev'", specifier = ">=7.15" },
-    { name = "defusedxml", specifier = ">=0.7.1" },
-    { name = "huggingface-hub", marker = "extra == 'hub'", specifier = ">=1.28" },
+    { name = "defusedxml", specifier = "==0.7.1" },
+    { name = "huggingface-hub", marker = "extra == 'hub'", specifier = "==1.28.0" },
     { name = "hypothesis", marker = "extra == 'dev'", specifier = ">=6.165" },
-    { name = "jsonschema", specifier = ">=4.26" },
+    { name = "jsonschema", specifier = "==4.26.0" },
     { name = "mutmut", marker = "extra == 'mutation'", specifier = ">=3.7" },
-    { name = "numpy", specifier = ">=2.5" },
+    { name = "numpy", specifier = "==2.5.2" },
     { name = "pillow", specifier = ">=12.3" },
-    { name = "pydantic", specifier = ">=2.10" },
+    { name = "pydantic", specifier = "==2.13.4" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=9.1" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=7.1" },
     { name = "pytest-randomly", marker = "extra == 'dev'", specifier = ">=3.16" },
@@ -720,7 +720,7 @@ requires-dist = [
     { name = "pytest-xdist", marker = "extra == 'dev'", specifier = ">=3.6" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.16" },
     { name = "ty", marker = "extra == 'dev'", specifier = ">=0.0.74" },
-    { name = "typer", specifier = ">=0.27" },
+    { name = "typer", specifier = "==0.27.1" },
 ]
 provides-extras = ["analysis", "dev", "explorer", "hub", "image", "mutation"]
 
