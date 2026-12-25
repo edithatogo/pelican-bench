@@ -140,9 +140,8 @@ def _number(value: Any, low: float, high: float) -> float:
 
 def null_variance(design: Design, scenario: dict) -> dict[str, float]:
     """Exact null variance with independent artifact-level structural-zero failures."""
-    if (
-        set(scenario) != {"baseline", "failure_probability", "sd"}
-        or set(scenario["sd"]) != set(COMPONENTS)
+    if set(scenario) != {"baseline", "failure_probability", "sd"} or set(scenario["sd"]) != set(
+        COMPONENTS
     ):
         raise ValueError("explicit baseline, failure and all component SDs required")
     baseline = _number(scenario["baseline"], 0, 1)
@@ -261,7 +260,14 @@ def campaign(
 ) -> dict:
     """Evaluate role-specific WP03 designs, preserving initial assignments."""
     keys = {
-        "schema_version", "status", "models", "draws", "seed", "effects", "scenarios", "target_power"
+        "schema_version",
+        "status",
+        "models",
+        "draws",
+        "seed",
+        "effects",
+        "scenarios",
+        "target_power",
     }
     if (
         set(assumptions) != keys

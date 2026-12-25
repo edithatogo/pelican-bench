@@ -51,6 +51,12 @@
       "automerge": false
     },
     {
+      "description": "Hold Python images below 3.15 until pydantic-core publishes cp315 wheels",
+      "matchManagers": ["dockerfile"],
+      "matchPackageNames": ["python"],
+      "allowedVersions": "<3.15"
+    },
+    {
       "description": "Keep GitHub Actions immutable",
       "matchManagers": [
         "github-actions"
