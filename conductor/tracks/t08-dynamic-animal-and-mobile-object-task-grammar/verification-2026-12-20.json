@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0.0",
+  "track_id": "T08",
+  "record_date": "2026-12-20",
+  "source": {
+    "repository": "edithatogo/pelican-bench",
+    "base_commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+    "branch": "fix/t08-candidate-qualification-20261220",
+    "reviewed_blobs": {
+      "src/pelicanbench/candidate.py": "1b51f671f2da5e8224ced0540717fc993bc40a27",
+      "tests/integration/test_candidate_validation.py": "1956b4a0bfea78f453c9b844f815aed6fd944d63"
+    }
+  },
+  "environment": {
+    "python": "3.14.11",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "uv": "0.13.15",
+    "conductor_submodule": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+    "entire_cli": "unavailable"
+  },
+  "candidate_validation": {
+    "schema_version": "1.0.0",
+    "release": "PB-2026.08-v1-candidate",
+    "task_count": 113,
+    "scenario_count": 81,
+    "prompt_count": 113,
+    "canary_count": 9,
+    "panel_counts": {
+      "castillo-2026-factorial-bridge": 48,
+      "heritage-anchor": 1,
+      "pelicanbench-interface-confirmatory-v1": 64
+    },
+    "task_commitment": "sha256:757e79a0bcd143214268e43c4f42abb273955d9c164b952dca0d6ca123f0bcb8",
+    "design_sha256": "sha256:42e036d7e86c4ad419687f4df7648dc0cbd63770af93153905bd99f5079c88e5",
+    "empirical_exact_prompt_coverage": 1,
+    "findings": [],
+    "passed": true
+  },
+  "protocol_verification": {
+    "valid": true,
+    "checked_files": 61,
+    "missing_files": [],
+    "mismatched_files": [],
+    "errors": []
+  },
+  "frozen_task_content_hash": "sha256:b5be11f49921d65db45cff254900d5a3f97686eb9936dd0b080b99bbb5fa2e7e",
+  "frozen_file_hashes": {
+    "benchmark/tasks/v1-candidate.jsonl": "sha256:ff1702201c02d92171b88ab9d6c70ae28e9a517a9fe5e0422bc28797691e40a2",
+    "benchmark/tasks/v1-candidate-canary.jsonl": "sha256:395c0e6e063642df4eda79e9a60dc9756ed31b6ce4e09deec03e8add58be02d7",
+    "benchmark/tasks/v1-candidate-design.json": "sha256:42e036d7e86c4ad419687f4df7648dc0cbd63770af93153905bd99f5079c88e5",
+    "benchmark/tasks/v1-candidate-commitment.json": "sha256:fe24830bbf20fd4ccfa7c6c294df2b4523435104d505074777fb607651ecc25b",
+    "benchmark/evidence/snapshots/prospective-pilot-plan.json": "sha256:485d516ac4c860b24695d38ba50c00418810707565ff431def439f206d040d15",
+    "benchmark/evidence/snapshots/prospective-pilot-plan-cells.jsonl": "sha256:aa992e16bab6ad86a7bd6ab20f30ddb172d1d6895ee07631da342e31c1bb368e",
+    "benchmark/protocol/v1-study-lock.json": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+    "docs/v1-pilot-analysis-plan.md": "sha256:5d5a393ea239fdf1b3a9f73bc1ca0903544bd85b2d180360778877fa7d19a36e"
+  },
+  "checks": [
+    {
+      "command": "uv run --locked --extra dev python -m pytest -q tests/integration/test_candidate_validation.py tests/test_ontology_taskgen.py tests/edge/test_task_public_boundary.py tests/integration/test_prospective_plan.py tests/edge/test_candidate_qualification_boundaries.py",
+      "phase": "before change",
+      "status": "passed",
+      "passed": 38
+    },
+    {
+      "command": "uv run --locked --extra dev python -m pytest -q tests/integration/test_candidate_validation.py",
+      "phase": "new regressions before implementation",
+      "status": "expected failure",
+      "failed": 9,
+      "passed": 4
+    },
+    {
+      "command": "uv run --locked --extra dev python -m pytest -q tests/integration/test_candidate_validation.py tests/test_ontology_taskgen.py tests/edge/test_task_public_boundary.py tests/integration/test_prospective_plan.py tests/edge/test_candidate_qualification_boundaries.py tests/integration/test_empirical_nlp_bridge.py tests/e2e/test_pilot_quality_cli.py",
+      "phase": "after fix",
+      "status": "passed",
+      "passed": 59,
+      "seconds": 3.49
+    },
+    {
+      "command": "uv run --locked --extra dev python -m pytest -q tests/integration/test_candidate_validation.py",
+      "phase": "separate-agent review retest",
+      "status": "passed",
+      "passed": 18,
+      "seconds": 0.7
+    },
+    {
+      "command": "uv run --locked --extra dev ruff check src/pelicanbench/candidate.py tests/integration/test_candidate_validation.py",
+      "status": "passed"
+    },
+    {
+      "command": "git diff --check",
+      "status": "passed"
+    },
+    {
+      "command": "uv run --locked --extra dev bash scripts/harness.sh",
+      "status": "interrupted",
+      "exit_code": 137,
+      "last_observed_test_progress_percent": 23,
+      "cause": "not established",
+      "full_harness_pass": false
+    }
+  ],
+  "review": {
+    "kind": "separate-agent code review in same environment",
+    "finding": "unavailable or non-object prospective snapshot escaped structured validation",
+    "resolution": "return prospective-plan-unavailable; missing, malformed, non-object and missing-binding tests pass",
+    "remaining_material_code_findings": 0,
+    "independent_environment_evidence": false,
+    "human_review": false
+  },
+  "prospective": {
+    "planned_generations": 2178,
+    "qualification_canary_cells": 63,
+    "unique_frozen_endpoints": 7,
+    "ready_cells": 0,
+    "approved_hard_budget": null,
+    "model_calls_this_change": 0
+  },
+  "reconstruction": {
+    "checked_in_grammar_version": "0.3.0",
+    "candidate_grammar_versions": {
+      "not-declared": 49,
+      "0.4.0": 64
+    },
+    "full_candidate_regeneration": "not established"
+  },
+  "track_state": {
+    "evidence_level": "E2",
+    "P2": "partial",
+    "P3": "planned"
+  },
+  "hosted_checks": {
+    "status": "pending PR execution"
+  },
+  "integration_ready": false
+}
