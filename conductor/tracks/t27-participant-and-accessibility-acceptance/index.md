@@ -9,3 +9,5 @@ Complete participant co-design, native assistive-technology evaluation, qualifie
 - [Exact original specification](inherited-spec.md)
 - [Exact original plan](inherited-plan.md)
 - [Exact original metadata](inherited-metadata.json)
+- [Prepared acceptance materials](acceptance-materials.md)
+- [Engineering verification](verification-2026-12-20.md)
