@@ -164,7 +164,15 @@ def run_benchmark(
                 error_type=type(exc).__name__,
                 error_message=str(exc)[-4000:],
                 raw_response_hash=response_hash,
-                metadata={"retry_errors": list(getattr(exc, "errors", ())), **response_metadata},
+                metadata={
+                    "retry_errors": list(getattr(exc, "errors", ())),
+                    **{
+                        key: getattr(exc, key)
+                        for key in ("generation_metadata", "retry_generation_metadata")
+                        if hasattr(exc, key)
+                    },
+                    **response_metadata,
+                },
             )
             trials.append(failure)
             failures.append(failure)
