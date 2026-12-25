@@ -1,0 +1,197 @@
+{
+  "schema_version": "t15-native-continuation/0.1",
+  "date": "2026-12-20",
+  "track_id": "T15",
+  "base_main": "06713ef8a630492d5d27075365a7b7fec863acd3",
+  "reviewed_candidate": "89e9358d3bb2e8630b42e41c13f394dfb01d8b82",
+  "pull_request": "https://github.com/edithatogo/pelican-bench/pull/278",
+  "phase_status": {
+    "P2": "partial",
+    "P3": "planned"
+  },
+  "evidence_level": "E2",
+  "score_compatibility": "additive-native-prototype-reference-no-svg-v1-or-r5-change",
+  "scope": {
+    "native_prototype_persistence": "candidate; actual pinned replay pending",
+    "playback_qualified": false,
+    "plugin_File_export_qualified": false,
+    "independent_application_reproduction": false,
+    "empirical_calibration": false,
+    "production_qualified": false,
+    "model_calls": 0,
+    "permissions_changed": false,
+    "runtime_pins_changed": false,
+    "dependencies_changed": false
+  },
+  "upstream": {
+    "revision": "4651a5962ffe83925d775d1b80af4e702e9fab81",
+    "application_version": "2.20.0",
+    "supported_capability": "Board.addInteraction after-delay / navigate-to / linear dissolve; content:write already present",
+    "file_export_issue": "https://github.com/penpot/penpot/issues/11554",
+    "export_failure_run": "https://github.com/edithatogo/pelican-bench/actions/runs/49532940765",
+    "source_urls": [
+      "https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/plugins/libs/plugin-types/index.d.ts",
+      "https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/frontend/src/app/plugins/file.cljs",
+      "https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/frontend/src/app/plugins/parser.cljs",
+      "https://github.com/penpot/penpot/blob/4651a5962ffe83925d775d1b80af4e702e9fab81/mcp/packages/plugin/public/manifest.json"
+    ]
+  },
+  "historical_native_readback": {
+    "execution_source": "ef77d632c81f6f14802b7234f79552ef8c8dd7da",
+    "run_url": "https://github.com/edithatogo/pelican-bench/actions/runs/49578264253",
+    "run_attempt": 1,
+    "job_id": 152662221863,
+    "artifact_id": 16898513330,
+    "artifact_bytes": 3000781,
+    "artifact_sha256": "8989831124e2864c35844a3fefbec67a48e6dae82990625a64b43f451a1b818d",
+    "outer_zip_members_crc_verified": 289,
+    "declared_artifacts_verified": 267,
+    "declared_artifact_bytes": 10464440,
+    "native_exports": 8,
+    "shape_snapshots": 374,
+    "decoded_pngs": 20,
+    "original_checks": 36,
+    "original_mcp_calls": 89,
+    "original_expected_controls": 12,
+    "baseline_source_bindings_verified": 8,
+    "baseline_source": "06713ef8a630492d5d27075365a7b7fec863acd3",
+    "semantic_receipt": "benchmark/evidence/t00-t20-finalization-2026-12-15/receiving-ef77d632/native-export-semantic-readback.json",
+    "qualification_boundary": "Fresh retained-artifact verification; no new application replay or independent application reproduction.",
+    "reporting_error": "An ad hoc summary used len() on integer expected_tool_failures after successful archive/image checks and verifier equality; repository verifier itself exited 0."
+  },
+  "candidate_static_readback": {
+    "schema_version": "t15-candidate-static-readback.v1",
+    "reader_python": "3.14.11 (main, Dec 11 2026, 14:43:08) [Clang 23.1.3 ]",
+    "command": [
+      "uv",
+      "run",
+      "--locked",
+      "--extra",
+      "dev",
+      "python",
+      "-B",
+      "adapters/penpot/qualification/run_native.py",
+      "--verify-exports",
+      "/workspace/scratch/8c5cc30ffcf7/t15-evidence-readback/native-snapshots"
+    ],
+    "exit_code": 0,
+    "verifier_sha256": "2f48370049bb57581a74cef1caea5eda75465e54b4fc4b0785be658ab902ba9d",
+    "native_exports": 8,
+    "shape_snapshots": 374,
+    "matches_prior_readback": true,
+    "matches_retained_semantic_receipt": true,
+    "output_sha256": "7ea5f11fa140a981d11764497b4710bec7c2d8387df7190efa6d4da6816d37f9",
+    "application_replay_executed": false,
+    "independent_reproduction": false,
+    "passed": true,
+    "source_base_commit": "89e9358d3bb2e8630b42e41c13f394dfb01d8b82",
+    "source_tree_state": "89e9358 plus root-applied formatter-only changes; verifier bytes bound by verifier_sha256"
+  },
+  "tests": [
+    {
+      "scope": "test-first JS prototype helper",
+      "command": "node --test tests/contract/penpot_reference_contract.mjs",
+      "result": "expected failure before implementation: missing createPrototypeReference export"
+    },
+    {
+      "scope": "test-first Python prototype archive reader",
+      "command": "uv run --locked --extra dev python -m pytest tests/contract/test_penpot_native_exports.py -k prototype_readback_binds -q",
+      "result": "expected failure before implementation: 1 failed, 54 deselected; missing verify_prototype_export"
+    },
+    {
+      "scope": "candidate focused tests",
+      "source": "89e9358d3bb2e8630b42e41c13f394dfb01d8b82",
+      "command": "uv run --locked --extra dev python -m pytest -q tests/contract/test_penpot_native.py tests/contract/test_penpot_native_exports.py tests/contract/test_penpot_reference.py tests/contract/test_penpot_loopback_relay.py tests/agent tests/autonomous -o addopts=",
+      "exit_code": 0,
+      "passed": 121,
+      "duration_seconds": 3.65
+    },
+    {
+      "scope": "independent agent review JS tests",
+      "source": "89e9358d3bb2e8630b42e41c13f394dfb01d8b82",
+      "command": "node --test tests/contract/penpot_reference_contract.mjs tests/contract/penpot_native_contract.mjs",
+      "exit_code": 0,
+      "passed": 42,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "independent agent review Python tests",
+      "source": "89e9358d3bb2e8630b42e41c13f394dfb01d8b82",
+      "command": ".venv/bin/python -m pytest -q tests/contract/test_penpot_native_exports.py tests/contract/test_penpot_native.py tests/contract/test_penpot_reference.py tests/contract/test_penpot_loopback_relay.py",
+      "exit_code": 0,
+      "passed": 117,
+      "duration_seconds": 3.71
+    },
+    {
+      "scope": "formatted candidate style and derived views",
+      "result": "Ruff check and format check passed for both changed Python files; generated views current (28 tracks, 112 phases, 5 release blockers); git diff --check passed",
+      "exit_code": 0
+    }
+  ],
+  "review": {
+    "kind": "independent-agent-code-review",
+    "source": "89e9358d3bb2e8630b42e41c13f394dfb01d8b82",
+    "changed_files_reviewed": 8,
+    "blocking_findings": 0,
+    "qualification": "Code review and deterministic tests only; no human or independent application-reproduction claim.",
+    "followup": "Four formatting-only layout changes retain logic. Full harness and native receiving remain required."
+  },
+  "full_local_harness": {
+    "command": "uv run --locked --extra dev bash scripts/harness.sh",
+    "exit_code": 137,
+    "result": "terminated during primary pytest coverage stage; not a full pass",
+    "source_state": "89e9358 plus four formatter-only layout changes",
+    "log_sha256": "c759cfb5b3c3703b768cbf96c18b1b48a524d35a01c26493fae5c9f9b11ea26d",
+    "log": "== Syntax ==\n== Unit, malicious, integration, and contract tests ==\n.scripts/harness.sh: line 44:    11 Killed                  python -m pytest -q --cov=pelicanbench --cov-branch --cov-report=term-missing --cov-report=xml --cov-fail-under=90\n",
+    "cause": "Not established; executor repeatedly disconnected and recovered. No threshold or selector was changed."
+  },
+  "svg_reference_readback": {
+    "archive": "benchmark/evidence/advisory/t15/svg-animation/reference-capture-20261215.tar.xz",
+    "archive_sha256": "60a17eb650b124c482165f36351ce513f46d54955496006ddba6b5b33f127286",
+    "member_count": 662,
+    "inventory_sha256": "24b79a6a90944a1b576ccf7adc0a42fd25a8d7a069b2797ee7e49abc46bb85a2",
+    "completed": "Outer archive hash, member census, inventory JSON hash and existing timeline contract checks.",
+    "full_inventory_and_media_recheck": "Interrupted during executor recovery; no completed summary and no new full-loop pass claimed.",
+    "historical_receipt": "benchmark/evidence/t00-t20-finalization-2026-12-15/t15-svg-animation-independent-readback.json"
+  },
+  "receiving": {
+    "state": "pending",
+    "candidate_native_run": "https://github.com/edithatogo/pelican-bench/actions/runs/50620993051",
+    "candidate_ci_run": "https://github.com/edithatogo/pelican-bench/actions/runs/50620992876",
+    "note": "Queued when recorded, bound to 89e9358. Subsequent formatting/evidence commit needs its own hosted source reconciliation."
+  },
+  "remaining_gates": [
+    {
+      "gate": "full unchanged harness and protected receiving checks",
+      "owner": "T15 implementation / designated integrator",
+      "next_action": "Obtain successful exact-source hosted results; preserve local exit137."
+    },
+    {
+      "gate": "actual native prototype interaction persistence",
+      "owner": "T15",
+      "next_action": "Read back current-source native runtime, API snapshots, native archive, action/error inventory and cleanup receipt."
+    },
+    {
+      "gate": "plugin File.export",
+      "owner": "Penpot upstream, then T15 receiving owner",
+      "next_action": "Receive supported upstream correction and qualify a new pinned runtime; retain UI download and historical failure meanwhile."
+    },
+    {
+      "gate": "native playback and broader temporal qualification",
+      "owner": "T15 native playback boundary / T21 temporal study owner",
+      "next_action": "Observe View-mode playback/timing separately; keep T21 temporal calibration and video comparisons distinct from persisted interaction metadata."
+    },
+    {
+      "gate": "semantic/contextual calibration",
+      "owner": "T15 with T07/T21 scientific owners",
+      "next_action": "Use admitted blinded ratings and declared comparative criteria; no empirical data are supplied by these fixtures."
+    },
+    {
+      "gate": "independent application reproduction and sustained operations",
+      "owner": "independent reproduction owner / application maintainer",
+      "next_action": "Execute separately owned pinned replay and retain operational/stable-release evidence."
+    }
+  ],
+  "integration_ready": false
+}

@@ -416,38 +416,42 @@ class OpenAICompatibleAdapter(ModelAdapter):
             if self.response_retention is not None
             else None
         )
+        usage = value.get("usage", {})
+        metadata = {
+            "seed": seed,
+            "endpoint": _redact_provider_secret(self.endpoint, token),
+            "http_status": status,
+            "usage": usage if isinstance(usage, dict) else {},
+            "finish_reason": choice.get("finish_reason"),
+            "stream": self.stream,
+            "stream_event_count": value.get("stream_event_count", 0),
+            "credential_redacted": redaction_applied,
+            "prompt_profile": _redact_provider_secret(
+                {
+                    "first_user_prefix": self.first_user_prefix,
+                    "assistant_prefill": self.assistant_prefill,
+                },
+                token,
+            ),
+        }
         try:
             output = self._extract_svg(content)
         except RuntimeError as exc:
-            # Keep the original exception type/message and one invocation while
-            # making the already-redacted incomplete body available to the runner.
+            # Preserve the original outcome and already-redacted diagnostics.
+            # A failed invocation's usage is evidence, not an aggregate retry cost.
+            exc.__dict__["generation_metadata"] = metadata
             if captured is not None:
                 exc.__dict__["retained_response"] = captured
             raise
-        usage = value.get("usage", {})
-        finish_reason = choice.get("finish_reason")
+        # Preserve successful-response validation without replacing an extraction
+        # failure with an unrelated provider-metadata conversion error.
+        metadata["stream_event_count"] = int(metadata["stream_event_count"])
         return GenerationResult(
             task_id=task.task_id,
             output=output,
             media_type="image/svg+xml",
             raw_response=content,
-            metadata={
-                "seed": seed,
-                "endpoint": _redact_provider_secret(self.endpoint, token),
-                "http_status": status,
-                "usage": usage if isinstance(usage, dict) else {},
-                "finish_reason": finish_reason,
-                "stream": self.stream,
-                "stream_event_count": int(value.get("stream_event_count", 0)),
-                "credential_redacted": redaction_applied,
-                "prompt_profile": _redact_provider_secret(
-                    {
-                        "first_user_prefix": self.first_user_prefix,
-                        "assistant_prefill": self.assistant_prefill,
-                    },
-                    token,
-                ),
-            },
+            metadata=metadata,
             retained_response=captured,
         )
 
@@ -479,21 +483,39 @@ class RetryingAdapter(ModelAdapter):
 
     def generate(self, task: BenchmarkTask, *, seed: int) -> GenerationResult:
         errors: list[str] = []
+        retry_generation_metadata: list[dict[str, Any]] = []
         for attempt in range(1, self.max_attempts + 1):
             try:
                 result = self.inner.generate(task, seed=seed)
             except self.retryable as exc:
                 errors.append(f"{type(exc).__name__}: {exc}")
+                diagnostics = {
+                    key: getattr(exc, key)
+                    for key in ("generation_metadata", "retry_generation_metadata")
+                    if hasattr(exc, key)
+                }
+                if diagnostics:
+                    retry_generation_metadata.append({"attempt": attempt, **diagnostics})
                 if attempt >= self.max_attempts:
-                    raise AdapterGenerationError(
+                    failure = AdapterGenerationError(
                         f"adapter failed after {attempt} attempts: {errors[-1]}",
                         attempts=attempt,
                         errors=tuple(errors),
-                    ) from exc
+                    )
+                    if retry_generation_metadata:
+                        failure.__dict__["retry_generation_metadata"] = retry_generation_metadata
+                    raise failure from exc
                 if self.backoff_seconds:
                     time.sleep(self.backoff_seconds * attempt)
                 continue
             metadata = dict(result.metadata)
+            inner_history = metadata.get("retry_generation_metadata")
+            if inner_history:
+                retry_generation_metadata.append(
+                    {"attempt": attempt, "retry_generation_metadata": inner_history}
+                )
+            if retry_generation_metadata:
+                metadata["retry_generation_metadata"] = retry_generation_metadata
             metadata.update(
                 {
                     "attempts": attempt,

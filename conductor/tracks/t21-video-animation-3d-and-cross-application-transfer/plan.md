@@ -73,3 +73,56 @@ judge, model comparison or independent scene replay is established by this work.
 - [ ] Establish renderer/application upgrade bridges and cross-environment tolerances.
 - [ ] Validate operational incident handling, archival and maintained release evidence.
 - [ ] Expand rigs, physical simulation, longer clips or transfer only through separately specified tasks.
+
+## 20 December 2026 reference-motion qualification follow-up
+
+**Source:** [PR #269](https://github.com/edithatogo/pelican-bench/pull/269),
+code commit `79228818663dccb12c0293781c52570bc5a49f34`, based on freshly fetched
+main `06713ef8a630492d5d27075365a7b7fec863acd3`.
+
+- [x] Strengthen the existing trusted-reference capture guard for finite poses,
+  independent sign-invariant front/rear wheel motion and the static-to-video
+  two-second subject/wheel relationship. Nine Node tests pass, including all four
+  exported contexts, sixteen negative controls and a repeated-endpoint orientation
+  positive control. No generator, dependency, adapter or profile is added.
+- [x] Reuse the retained Three.js and Blender evidence: both archive hashes match,
+  and the new guard passes on all eight captured observation sets. All four static
+  views agree with frame 24 for subject position and both wheel orientations under
+  the existing fixed tolerances. This inspection is not a new render, whole-scene
+  equivalence or independent scientific reproduction.
+- [x] Independently review the source and retest: no material findings, nine
+  passing Node tests after review, and an actual hosted native pilot with 78 scene
+  tests, 122 cycling tests, nine Node tests, twelve valid bundles, eight new video
+  captures, four Blender native reopens and two same-runtime replays. Artifact
+  readback verified all 528 inventoried members and 106 original/replay files.
+- [x] Run the unchanged full harness on the reviewed source: the hosted Python job
+  returned `HARNESS_OK`, 2,748 passes, nine skips, eleven passing subtests and
+  92.46% combined line-and-branch coverage against the retained 90% gate. The
+  original bound verification receipt and all six associated artifact hashes
+  were verified. The local harness was killed during pytest with exit 137 and
+  remains recorded as a failed execution, separately from the hosted success.
+
+The source-bound [qualification receipt](../../../benchmark/evidence/advisory/t21/reference-motion-20261220/verification.json)
+records the actual checks, immutable source, artifacts, skipped lanes and remaining
+gates. The tested hosted merge checkout `07aca8fd5957462de267722d428bee9e6d131dd0`
+has exactly the reviewed code tree `5186fbc8fa1c1339a5301e612f057ae3bdca2eda`.
+P2 and P3 remain planned; no shared generated registry or T15-owned path is edited.
+Final-head required checks and receiving-main verification remain integration gates.
+
+### Separately staged acceptance
+
+1. **Integration:** the designated integrator refreshes the final PR head, base,
+   required checks and receiving evidence before ordinary integration. The
+   existing scene workflow owns any subsequent capture/replay; no new orchestration
+   or unrestricted renderer is introduced.
+2. **Application qualification:** T21-P2-W01 / #204 retains the supported official
+   Blender MCP, stateful trace and isolation requirements. T15 owns the Penpot
+   export and temporal-capability work.
+3. **Calibrated judging and prospective attempts:** T21-P2-W02 / #205 retains
+   separate spatial/temporal calibration with T07/T09, followed by independently
+   identified, prospectively locked model attempts with T10. Frames, views and
+   static derivatives remain observations of their original creation attempt.
+4. **Independent reproduction and hardening:** a separate reproducer supplies E4
+   evidence with prespecified tolerances. T21/T17/T20 retain untrusted execution,
+   sustained limits and operational release gates. No new model, paid service,
+   permission or untrusted rendering is commissioned by this follow-up.

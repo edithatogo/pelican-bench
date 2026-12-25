@@ -37,3 +37,22 @@ State: `partial`. Evidence: `E2`.
 - [ ] Verify original package criteria, detailed protocols and release-blocker criteria before proposing P3 closure.
 
 No successor P3 is complete. Future closure requires its own evidence and authorized decisions. The engineering archive is received only after the approved implementation, independent review, full harness and protected CI gates pass.
+
+## Authorized preparation — 20 December 2026
+
+- [~] Extend the existing synthetic browser checker with actual Tab/Shift+Tab
+  traversal, visible focus, labels/landmarks, each response stage, 320-pixel reflow,
+  200% text/CSS zoom, reduced-motion styles and keyboard recovery/withdrawal.
+  Source: `scripts/check_human_collection_http_browser.py`; actual qualification
+  and failed attempts are retained in [the verification record](verification-2026-12-20.md).
+- [~] Prepare [co-design, native AT, accessibility-statement, privacy and independent
+  human-study review materials](acceptance-materials.md) using the existing
+  protocols, generated participant-information template and collection service.
+  These are unassessed review materials, not completed human or production evidence.
+- [ ] Receive independent engineering review, full harness and exact-source
+  protected/optional-browser checks before the implementation handoff.
+
+T27 remains P3 partial / E2. No inherited task, work-package criterion, release
+blocker, governance byte or frozen study input is changed by this preparation.
+T26 owns production qualification; T07 owns calibration analysis; T14 retains its
+D044 exact-hash rating-authorization gate. Recruitment remains closed.

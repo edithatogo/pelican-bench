@@ -1,0 +1,23 @@
+{
+  "cairo": "1.18.4",
+  "inkscape_version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+  "packages": {
+    "CairoSVG": "2.9.1",
+    "Pillow": "13.0.0",
+    "defusedxml": "0.7.1",
+    "numpy": "2.5.2",
+    "pytest": "9.1.1",
+    "ruff": "0.16.4"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.14.11",
+  "tools": {
+    "cargo": false,
+    "entire": false,
+    "inkscape": true,
+    "mojo": false,
+    "python3.14t": false,
+    "rustc": false,
+    "vale": false
+  }
+}

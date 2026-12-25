@@ -1,7 +1,8 @@
 // Mock API contracts only. These tests do not qualify a live Penpot application.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {createReference, editReference, inspectReference} from '../../adapters/penpot/qualification/reference.mjs';
+import {createReference, editReference, inspectReference, createPrototypeReference,
+  inspectPrototypeReference} from '../../adapters/penpot/qualification/reference.mjs';
 
 function fixture() {
   const shapes = new Map();
@@ -9,7 +10,8 @@ function fixture() {
   const effects = {exports: 0, transactions: 0, saves: 0};
   const make = (type) => {
     const shape = {id: `shape-${count++}`, type, name: '', parent: null, children: [],
-      x: 0, y: 0, width: 0, height: 0, fills: [], strokes: [],
+      x: 0, y: 0, width: 0, height: 0, fills: [], strokes: [], interactions: [],
+      addInteraction(trigger, action, delay) { this.interactions.push({trigger, action, delay}); },
       resize(width, height) { this.width = width; this.height = height; },
       appendChild(child) { child.parent = this; this.children.push(child); }};
     shapes.set(shape.id, shape);
@@ -27,6 +29,40 @@ function fixture() {
   };
   return {penpot, shapes, effects, make};
 }
+
+test('native prototype reference records a separate delayed board transition', async () => {
+  const f = fixture();
+  const initial = await createPrototypeReference(f.penpot);
+  assert.equal(initial.application_qualified, false);
+  assert.equal(initial.attempt_id, 'native-prototype-transition');
+  assert.equal(f.shapes.size, 2);
+  assert.deepEqual(initial.boards[0].interactions, [{trigger: 'after-delay', delay: 600,
+    action: {type: 'navigate-to', destination: initial.board_ids[1], preserveScrollPosition: false,
+      animation: {type: 'dissolve', duration: 250, easing: 'linear'}}}]);
+  assert.deepEqual(inspectPrototypeReference(f.penpot, initial), initial);
+  const before = {...f.effects};
+  await assert.rejects(createPrototypeReference(f.penpot), /already exists/);
+  assert.deepEqual(f.effects, before);
+});
+
+test('prototype readback rejects wrong identity, altered timing and unexpected transitions', async () => {
+  for (const change of [
+    (f, c) => { c.page_id = 'another-page'; },
+    (f, c) => { c.board_ids[1] = c.board_ids[0]; },
+    (f, c) => { f.shapes.get(c.board_ids[0]).interactions[0].delay = 601; },
+    (f, c) => { f.shapes.get(c.board_ids[0]).interactions[0].action.destination = f.shapes.get(c.board_ids[0]); },
+    (f, c) => { f.shapes.get(c.board_ids[0]).interactions[0].action.animation.duration = 0.25; },
+    (f, c) => { f.shapes.get(c.board_ids[1]).interactions.push(f.shapes.get(c.board_ids[0]).interactions[0]); },
+    (f, c) => { f.shapes.get(c.board_ids[1]).x += 1; },
+  ]) {
+    const f = fixture();
+    const checkpoint = await createPrototypeReference(f.penpot);
+    change(f, checkpoint);
+    const before = {...f.effects};
+    assert.throws(() => inspectPrototypeReference(f.penpot, checkpoint));
+    assert.deepEqual(f.effects, before);
+  }
+});
 
 for (const scenario of [null, 'beach-footpath', 'velodrome', 'enduro-world-championships', 'belgian-cobbled-classic']) {
   test(`native reference shape membership: ${scenario ?? 'plain'}`, async () => {

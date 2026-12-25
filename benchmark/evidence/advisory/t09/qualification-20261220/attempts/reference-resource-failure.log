@@ -1,0 +1,17 @@
+{"setting": "balanced", "seed": 20261215, "reference_passed": true}
+{"setting": "imbalanced", "seed": 20262215, "reference_passed": true}
+{"setting": "repeated", "seed": 20263215, "reference_passed": true}
+{"setting": "target", "seed": 20264215, "reference_passed": true}
+{"setting": "repeated", "seed": 20263227, "reference_passed": true}
+Traceback (most recent call last):
+  File "/workspace/scratch/8f5aa543efbd/pelican-t09/scripts/verify_crossed_reml.py", line 427, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/8f5aa543efbd/pelican-t09/scripts/verify_crossed_reml.py", line 381, in main
+    result = function(root, plan, emit)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/8f5aa543efbd/pelican-t09/scripts/verify_crossed_reml.py", line 194, in compare_reference
+    emit(record)
+  File "/workspace/scratch/8f5aa543efbd/pelican-t09/scripts/verify_crossed_reml.py", line 362, in emit
+    journal.write(json.dumps(record, sort_keys=True) + "\n")
+OSError: [Errno 28] No space left on device

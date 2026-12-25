@@ -1,0 +1,25 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--randomly-seed=20261220",
+    "tests/test_svg_scoring.py",
+    "tests/test_metamorphic.py",
+    "tests/test_assurance_render_bridge.py",
+    "tests/test_render_bridge_unit.py",
+    "tests/integration/test_scoring_evidence_boundaries.py",
+    "tests/unit/test_scoring_range.py",
+    "tests/unit/test_svg_namespace_audit.py",
+    "tests/unit/test_svg_survivor_regressions.py",
+    "tests/contract/test_namespace_compatibility_runner.py",
+    "tests/property/test_generated_safety_properties.py",
+    "tests/integration/test_protocol_lock.py"
+  ],
+  "exit_code": 0,
+  "duration_seconds": 12.072,
+  "log": "existing-regressions.log",
+  "evidence_level": "E2",
+  "new_tests_included": false
+}

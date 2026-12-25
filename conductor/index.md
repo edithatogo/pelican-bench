@@ -15,6 +15,7 @@
 
 ## Tracks
 
+- [Remaining-track implementation plan and Ponytail prompts (20 December 2026)](prompts/remaining-tracks-20261220/README.md)
 - [Track registry](./tracks.md)
 - [Programme map](./programme-map.md)
 - [Evidence status](./status.md)

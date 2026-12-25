@@ -1,0 +1,253 @@
+{
+  "schema_version": "pelicanbench.t26-local-qualification.v1",
+  "track_id": "T26",
+  "report_date": "2026-12-20",
+  "date_context": "Australia/Brisbane",
+  "base_commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+  "scope": "Synthetic composition of the received operations profile and existing ASGI participant adapter; local preparation only.",
+  "source_test": {
+    "path": "tests/integration/test_t26_operational_http_v2.py",
+    "sha256": "sha256:e941e134524ce7e8bc2078e271bde3c636de6a72db962f74d524b5589bc1a1b5"
+  },
+  "runtime": {
+    "python": "3.14.11",
+    "uv": "0.13.15"
+  },
+  "focused_regression": {
+    "command": "python -m pytest -q tests/integration/test_t26_operational_http_v2.py tests/integration/test_human_collection_operations_v2.py tests/integration/test_human_collection_http_v2.py tests/integration/test_human_collection_v2.py --junitxml=<private report>",
+    "passed": 138,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 48.187,
+    "log_sha256": "sha256:cf784795689713c63c734b93b94ed61dbaeae026bf52f0fab4566c9ed2e89f98"
+  },
+  "standalone_operations": {
+    "checks": [
+      "expired-invitation-reissue",
+      "persisted-independent-anchor-restart",
+      "expired-grant-rotation",
+      "original-withdrawal-deadline-preserved",
+      "old-grants-revoked",
+      "legacy-service-reopen-rejected",
+      "managed-export-and-backup-erased",
+      "other-participant-active-rows-preserved"
+    ],
+    "collection_authorized": false,
+    "evidence_level": "E2",
+    "external_copies_erased": false,
+    "final_checkpoint_sha256": "sha256:15ba3be30470e0a9fe5f17baf24b67b844a53ba11c727bdc3e2cb81f0c8978cb",
+    "managed_copies_erased": 2,
+    "model_calls": 0,
+    "network_calls": 0,
+    "passed": true,
+    "production_qualified": false,
+    "real_participants": 0,
+    "runtime": {
+      "python": "3.14.11",
+      "sqlite": "3.55.0"
+    },
+    "schema_version": "pelicanbench.human-collection-operations-qualification.v2",
+    "source_hashes": {
+      "scripts/qualify_human_collection_operations_v2.py": "sha256:0e57cb7573eff8ad99a5b6e9ca92136c8b78a2001b1acae1fe37d6e53fd6832b",
+      "src/pelicanbench/human_collection_http_v2.py": "sha256:af93c12ef309d2491cbe903ef54109416460d63ad547833029fbe0d0acaaa4d3",
+      "src/pelicanbench/human_collection_operations_v2.py": "sha256:75b9dadf7de199284a6b1d6a949a0e79e8270fc98e8357f6e181bff375613c01",
+      "src/pelicanbench/human_collection_v2.py": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7",
+      "src/pelicanbench/human_study_exchange.py": "sha256:bbf38bd6eae2e500bdabce990a450c435c15c579188119e37883199faf01991c"
+    },
+    "synthetic_only": true,
+    "synthetic_rows_after_withdrawal": 11,
+    "synthetic_rows_before_withdrawal": 22
+  },
+  "independent_review": {
+    "role": "Separate engineering-agent reviewer in the same executor",
+    "material_findings_remaining": 0,
+    "new_test_passed": 1,
+    "failed": 0,
+    "duration_seconds": 5.597,
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "relative_links": "all resolve",
+    "source_hashes": "all four readback hashes match actual source",
+    "correction": "Relative documentation links were corrected before final readback.",
+    "independent_operational_reproduction": false,
+    "human_witness": false,
+    "published_head_reviewed": "79d84d6c4a418b4c8a18313949f827b02c86b8e1",
+    "published_paths_verified": 5
+  },
+  "full_local_harness": {
+    "command": "uv run --locked --extra dev bash scripts/harness.sh",
+    "status": "incomplete",
+    "exit_code": 137,
+    "last_stage": "pytest with coverage",
+    "observation": "The shell reported the pytest process as Killed; no complete pytest result or HARNESS_OK was emitted. Cause not established.",
+    "log_sha256": "sha256:65f809865831ddba69ba25b64844b5e84b318e319b71f22c5542a7f321b1880c",
+    "gate_passed": false,
+    "second_attempt": {
+      "status": "unverified_due_to_executor_disconnect",
+      "setup": "Fresh copied locked core environment and pinned Conductor submodule requested for the committed source.",
+      "observation": "Executor transport was lost before a complete result could be retrieved. No second pass is claimed."
+    }
+  },
+  "optional_loopback_http": {
+    "status": "passed_local_synthetic_only",
+    "source_commit": "79d84d6c4a418b4c8a18313949f827b02c86b8e1",
+    "receipt": {
+      "checks": [
+        "real-HTTP-consent-and-canonical-return-validation",
+        "owned-media-and-session-isolation",
+        "blind-prompt-boundary",
+        "cross-origin-rejection",
+        "query-credential-rejection",
+        "operator-HTTP-routes-absent",
+        "clock-controlled-expiry-over-HTTP",
+        "withdrawal-after-session-expiry",
+        "idempotent-withdrawal",
+        "other-owner-preserved"
+      ],
+      "collection_authorized": false,
+      "evidence_level": "E2",
+      "json_runtime": {
+        "compatibility_version": "0.1.0",
+        "key_cache_regression_passed": true,
+        "maintenance_end": "2027-05-31",
+        "meteorjson_version": "3.13.0",
+        "orjson_distribution_absent": true,
+        "orjson_import_is_meteorjson": true
+      },
+      "model_calls": 0,
+      "native_assistive_technology_qualified": false,
+      "owned_png_reads": 4,
+      "passed": true,
+      "production_qualified": false,
+      "real_http_loopback": true,
+      "real_participants": 0,
+      "remaining_other_owner_rows": 9,
+      "runtime": {
+        "python": "3.14.11",
+        "uvicorn": "0.57.0"
+      },
+      "schema_version": "pelicanbench.human-http-qualification.v2",
+      "source_files": [
+        {
+          "path": "src/pelicanbench/human_collection_http_v2.py",
+          "sha256": "sha256:af93c12ef309d2491cbe903ef54109416460d63ad547833029fbe0d0acaaa4d3"
+        },
+        {
+          "path": "src/pelicanbench/human_collection_v2.py",
+          "sha256": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7"
+        },
+        {
+          "path": "hf/human-calibration/collection-v2/index.html",
+          "sha256": "sha256:c4d97a8980f2b02ee6bed1fe46d8dc8ae89e817c3b3beed83d5c9d95a30314dd"
+        },
+        {
+          "path": "hf/human-calibration/collection-v2/app.js",
+          "sha256": "sha256:7ac23bdca0285f340b1759f945126c4833d9daa92fa21508e80ee48052e56b3c"
+        },
+        {
+          "path": "hf/human-calibration/collection-v2/style.css",
+          "sha256": "sha256:2a1fd3bcb7e1e23d9c15fc89f0b237d660528186eac1b1443c52d64317653b17"
+        },
+        {
+          "path": "scripts/qualify_human_collection_http_v2.py",
+          "sha256": "sha256:b93dd81986dfd58f7791ece066ef81c9f614bfbeb9782d6e18e05899ace554dd"
+        },
+        {
+          "path": "scripts/qualification_checks.py",
+          "sha256": "sha256:462010c7d124a61db1d6eea106ece7c43d60334fdbc5a2af39c2e2e07e82852f"
+        }
+      ],
+      "synthetic_only": true,
+      "synthetic_response_count": 18
+    },
+    "retained_prior_attempts": [
+      {
+        "outcome": "ImportError",
+        "detail": "PIL.Image could not be imported after executor reconnection."
+      },
+      {
+        "outcome": "interrupted",
+        "detail": "The same locked 68-package environment was reinstalled; reconnection prevented retention of a success receipt."
+      },
+      {
+        "outcome": "ImportError",
+        "detail": "A further attempt still could not import PIL.Image; the installed Image.py entry was a symlink into the executor cache. Copying the unchanged locked runtime to temporary storage subsequently passed."
+      },
+      {
+        "outcome": "environment_repair_aborted",
+        "exit_code": 134,
+        "detail": "Copy-based repair in the workspace aborted while that filesystem was full."
+      }
+    ],
+    "final_environment": "The unchanged optional lock was installed with copied package files in the executor's temporary filesystem; no dependency or lock changes.",
+    "production_endpoint_verified": false
+  },
+  "interruptions": [
+    "Executor repeatedly reconnected; early /tmp artifacts were lost and were not counted as retained evidence.",
+    "An optional-runtime copy attempt failed with no space left on device. Task-owned partial environments were replaced using the existing uv cache, without lock or dependency changes."
+  ],
+  "unavailable_local_tools": [
+    "Entire CLI",
+    "Docker",
+    "Cargo"
+  ],
+  "hosted_required_checks": {
+    "status": "queued_at_readback",
+    "observed_at_utc": "2026-12-20T11:57:56Z",
+    "head_commit": "79d84d6c4a418b4c8a18313949f827b02c86b8e1",
+    "gate_passed": false,
+    "ci_url": "https://github.com/edithatogo/pelican-bench/actions/runs/50621419115",
+    "clean_clone_url": "https://github.com/edithatogo/pelican-bench/actions/runs/50621419152",
+    "scope": "Historical queue readback of the implementation commit. The current PR head's required checks remain mandatory and must be refreshed by the integrator."
+  },
+  "boundaries": {
+    "real_participants": 0,
+    "model_calls": 0,
+    "new_production_credentials": 0,
+    "external_deployments": 0,
+    "collection_authorized": false,
+    "production_qualified": false,
+    "tls_qualified": false,
+    "backup_restoration_qualified": false,
+    "external_copies_erased": false,
+    "native_assistive_technology_qualified": false,
+    "phase_status": {
+      "P2": "partial",
+      "P3": "planned"
+    },
+    "evidence_level": "E2",
+    "participant_package_state": "blocked",
+    "participant_package_evidence_level": "E0"
+  },
+  "receiving_record_updated_at_utc": "2026-12-20T11:57:56Z",
+  "implementation_commit": "79d84d6c4a418b4c8a18313949f827b02c86b8e1",
+  "openenv_source_export": {
+    "command": "GIT_OPTIONAL_LOCKS=0 python hf/openenv/build_deployment.py --output <new temporary directory>",
+    "source_commit": "79d84d6c4a418b4c8a18313949f827b02c86b8e1",
+    "source_tree": "a1f466dcf45c97d207aed92e1af8de3f35a68922",
+    "working_tree_dirty": false,
+    "prepared_files": 28,
+    "hashed_payload_files": 27,
+    "all_payload_hashes_and_lengths_verified": true,
+    "manifest_sha256": "sha256:d35966ba118577ba9516959f715b2ac0748a9e2225f02cbbb53ff7d18a06f885",
+    "resolver": "uv 0.13.15 (x86_64-unknown-linux-gnu)",
+    "publication_performed": false,
+    "publication_eligible": false,
+    "image_built_or_executed": false,
+    "initial_attempt": "git status could not refresh its index because the workspace filesystem was full; retried with Git's native optional index writes disabled. The clean-source check remained enforced."
+  },
+  "generated_views": {
+    "status": "passed",
+    "commands": [
+      "PYTHONPATH=src python scripts/generate_issue_manifest.py --check",
+      "PYTHONPATH=src python scripts/generate_conductor_docs.py --check"
+    ],
+    "runtime_profile": "hf/human-calibration/reference-v2-runtime/uv.lock; Python 3.14.11",
+    "tracks": 28,
+    "phases": 112,
+    "release_blockers": 5,
+    "registry_and_status_current": true,
+    "prior_environment_attempts": "The original virtual environment could not import pelicanbench.io and then pydantic.BaseModel after reconnection. The unchanged commands passed using the copied locked runtime and repository PYTHONPATH."
+  }
+}

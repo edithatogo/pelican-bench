@@ -97,3 +97,57 @@ This engineering repeat is not panel promotion or independent human reproduction
 ### Subsequent r10 repetitions
 
 Run 49476763112 at c800 retained all nine bodies, with six complete SVGs, four source rejections, two accepted-source renderer failures and three incomplete generations. Run 49479664443 at 9d68 retained all nine bodies, with seven complete SVGs, three source rejections, four secure renders and two incomplete generations. All nine response hashes/statuses in the third r10 run match the first r10 run. The differing second run and all failures remain retained; recorded aws/azure platform strings alone do not establish the cause. Each run failed the original qualification thresholds, and none promotes the model or changes the prospective panel. All nine cells and bound artifacts were reverified offline without model calls or writes.
+
+## T10 qualification handoff — 20 December 2026
+
+**State remains P2 partial / P3 planned / E2.**
+[Draft PR #272](https://github.com/edithatogo/pelican-bench/pull/272) is based on
+`06713ef8a630492d5d27075365a7b7fec863acd3`. Its reviewed implementation is
+`f06125337be89142b208f9f90d7684ad7d724948`. The remote registry and issues
+#69–#72 agree with the stated baseline; W01–W03 were already received.
+No open track-owned PR existed when this work began.
+
+- [x] Compare the four retained canary archives through the existing verifier:
+  36 cells and 536 unchanged files; zero model calls. Every original model
+  qualification remains failed. See the
+  [unaltered replay receipt](evidence/2026-12-20/retained-canary-replay.json).
+- [x] Prepare a candidate repair for missing failure diagnostics. The direct
+  adapter preserves its already-redacted usage, finish reason and transport
+  metadata on the original incomplete-SVG exception. The runner and bounded
+  retry wrapper retain those diagnostics with explicit nested attempt boundaries.
+  Existing charge accounting and response-body admission remain unchanged.
+- [x] Run the bounded agent review, fix and focused retest. New regression tests
+  produced six failures against the original code; the final candidate passed
+  64 focused tests in 11.11 seconds and Ruff lint/format checks. Independent
+  agent review found and resolved one nested-retry history overwrite.
+- [!] Admit the repaired implementation. The unchanged r10 lock freezes both
+  modified production files. Its existing verifier checks 61 files and correctly
+  rejects `adapters.py` and `runner.py`. This task does not amend the lock,
+  change the frozen campaign or exempt the repair from that gate.
+- [!] Complete the full harness and required hosted checks on an admitted source.
+  The local full harness was interrupted by executor loss; the retained log
+  reached syntax and test startup only. Hosted checks were queued when the
+  handoff was recorded. Neither result establishes a full pass.
+- [!] Complete W04 and the independent/operational exit criteria using admitted
+  endpoints and actual evidence. Current default handoff readiness is blocked
+  for all seven frozen model IDs.
+
+The [session qualification receipt](evidence/2026-12-20/qualification-session.json)
+retains exact commands, source identities, the measured environment, current
+readiness output, independent-agent review, interrupted attempts and named owners
+for the remaining gates. Focused regression success does not override
+the frozen-source decision. **This contribution is not ready for independent
+integration and must remain a draft candidate.**
+
+The first and third r10 executions match all nine response hashes and statuses.
+The second matches none of those response hashes, despite matching task/seed
+pairs. Recorded AWS/Azure strings do not explain this variation. r8 lacks
+original message bodies; nine failed-generation trials across the four archives
+lack reported usage and finish reasons. Those missing values are not reconstructed.
+
+The benchmark steward and designated integrator own any future governed
+protocol renewal and final reception. Endpoint operators must supply the existing
+profile/revision/terms/price/scoped-authorization evidence and retained canary
+outcomes. T07 judge validity and T20 release/operational acceptance retain their
+existing owners. No merge, pruning, archival, endpoint execution or status
+promotion occurred in this session.
