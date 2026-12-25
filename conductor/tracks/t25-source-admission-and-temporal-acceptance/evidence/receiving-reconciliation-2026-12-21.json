@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0.0",
+  "track_id": "T25",
+  "observation_date": "2026-12-21",
+  "status": "engineering-verified-empirical-and-native-integration-blocked",
+  "source": {
+    "repository": "edithatogo/pelican-bench",
+    "pr": 271,
+    "pr_url": "https://github.com/edithatogo/pelican-bench/pull/271",
+    "candidate_sha": "87aa6b5eb3d697b162b729162a6b7b665236f843",
+    "branch": "fix/t25-source-temporal-acceptance-20261220",
+    "previous_tested_base": "06713ef8a630492d5d27075365a7b7fec863acd3",
+    "current_main_observed": "b5460a87cfdc63ae0df83a93be85f017f528c150",
+    "main_changed_paths_overlap_t25": false,
+    "receiving_sha": null,
+    "hosted_test_merge_sha": "60c6d0b3dd1b4f53aa6d9d67afef448fdf8a80d4",
+    "hosted_test_merge_tree": "c37775433ffa0c2720b517d1cb27861dc3d56801",
+    "candidate_tree": "c37775433ffa0c2720b517d1cb27861dc3d56801"
+  },
+  "checks": {
+    "candidate_total": 28,
+    "success": 26,
+    "skipped": 1,
+    "failed": 1,
+    "all_eight_active_ruleset_required_checks_success": true,
+    "required_contexts": [
+      "python (3.14)",
+      "python-quality",
+      "installed-wheel",
+      "privacy-and-secrets",
+      "renderer-bridge",
+      "rust",
+      "audit",
+      "ontology-shacl"
+    ],
+    "active_ruleset": "https://github.com/edithatogo/pelican-bench/rules/29489015",
+    "skip": "full-mutmut conditional",
+    "failure": "native-replay",
+    "full_harness": {
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50622391952/job/156202735371",
+      "python": "3.14.11",
+      "passed": 2752,
+      "skipped": 9,
+      "subtests_passed": 11,
+      "coverage_percent": 92.46,
+      "coverage_gate_percent": 90,
+      "harness_ok": true
+    },
+    "same_seed_local_pytest": {
+      "seed": 3165855789,
+      "exit_code": 0,
+      "passed": 2755,
+      "skipped": 6,
+      "subtests_passed": 11,
+      "coverage_percent": 92.54,
+      "pytest_seconds": 780.92,
+      "full_harness_rerun": false
+    },
+    "prior_local_harness": {
+      "attempts": 2,
+      "exit_codes": [
+        137,
+        137
+      ],
+      "unidentified_failure_marker_in_second_attempt": true,
+      "original_failure_identity_unknown": true
+    },
+    "native_replay": {
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50622391945/job/156213435988",
+      "status": "failure",
+      "failed_test": "tests/unit/test_fixture_profile.py::test_actual_profile_separates_measurement_and_verifies_outputs",
+      "cause": "copied fixture git rev-parse HEAD exit 128",
+      "artifact_id": 17367184063,
+      "archive_sha256": "sha256:74cc3b652ca8715a436654b1fcf7139d7e740427912a5575c00e0f5a4c8be73c",
+      "retained_member_hashes_checked": 17,
+      "source_input_hashes_checked": 1980,
+      "repair_owned_by": "T17 PR #277",
+      "repeatability_qualified": false
+    }
+  },
+  "evidence": {
+    "inventory_sha256": "sha256:eb3d19c127387f2b022d94d58d5e8174f766e72b68437e649b7c21c4053790f9",
+    "artifact_count": 6,
+    "static_profile_accepts": 5,
+    "render_hashes": 5,
+    "animated_rejections": 1,
+    "eligible_temporal_observations": 0,
+    "temporal_estimate": null,
+    "temporal_interval": null,
+    "original_generation_execution_receipts": 0,
+    "calibrated_semantic_assessments": 0,
+    "independent_empirical_operations_receipts": 0,
+    "prior_replay_observations_outcomes_timeline_identical": true,
+    "rights_audit": {
+      "passed": true,
+      "registered_sources": 5,
+      "sourced_records": 255
+    }
+  },
+  "owners_and_missing_gates": [
+    {
+      "owner": "T17 incumbent",
+      "gate": "Qualify shared Git-context/native replay repair at candidate and eventual receiving revision."
+    },
+    {
+      "owner": "T25 implementer and incumbent integrator",
+      "gate": "Exact-head independent review, qualified native CI and ordinary protected integration, followed by receiving-main CI."
+    },
+    {
+      "owner": "source publisher/custodian and benchmark steward",
+      "gate": "Authentic per-artifact original run and generation provenance with justified time basis."
+    },
+    {
+      "owner": "T07 and T26/T27",
+      "gate": "Actual calibrated semantic observations and approved collection/calibration receipts."
+    },
+    {
+      "owner": "T25 scientific owner and T09",
+      "gate": "Prespecified estimable temporal comparison, independent sampling units and justified uncertainty."
+    },
+    {
+      "owner": "benchmark steward and designated independent operator/witness",
+      "gate": "Executed empirical operations, incident, backup and recovery acceptance receipts."
+    }
+  ],
+  "independent_source_review": "https://github.com/edithatogo/pelican-bench/blob/87aa6b5eb3d697b162b729162a6b7b665236f843/conductor/tracks/t25-source-admission-and-temporal-acceptance/evidence/independent-review-2026-12-20.json",
+  "independent_empirical_review_performed": false,
+  "source_admission_unchanged": true,
+  "normative_scores_unchanged": true,
+  "phase_status": {
+    "P0": "complete",
+    "P1": "complete",
+    "P2": "complete",
+    "P3": "partial"
+  },
+  "evidence_level": "E2",
+  "integration_ready": false,
+  "scientific_acceptance_complete": false,
+  "limitations": [
+    "This receipt is a dated engineering verification, not an original model-run receipt.",
+    "The hosted CI success is for the candidate tree at the prior tested base, not for receiving main.",
+    "Skipped and failed checks remain distinct from success.",
+    "Authentic provenance/calibration and independent empirical operations are not synthesized or imputed."
+  ]
+}

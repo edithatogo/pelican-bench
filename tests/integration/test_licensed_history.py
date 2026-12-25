@@ -251,3 +251,84 @@ def test_history_source_integrity_and_admission_cannot_be_self_promoted(history,
     write_json(bundle / "manifest.json", manifest)
     with pytest.raises(ValueError):
         analyse(root)
+
+
+def test_acceptance_preserves_missing_provenance_and_binds_every_artifact(history):
+    root, bundle, analyse = history
+    report = analyse(root)
+    acceptance = report["acceptance"]
+    rows = acceptance["artifacts"]
+    inventory = {
+        item["local_path"]: item
+        for item in read_json(bundle / "manifest.json")["files"]
+        if str(item["local_path"]).endswith(".svg")
+    }
+    assert {row["artifact"] for row in rows} == set(inventory)
+    assert acceptance["eligible_temporal_observations"] == 0
+    assert acceptance["excluded_temporal_observations"] == report["artifact_count"] == 6
+    assert acceptance["temporal_estimate"] is None
+    assert acceptance["temporal_interval"] is None
+    assert acceptance["independent_operations_receipt"] is None
+    for row, outcome in zip(rows, report["outcomes"], strict=True):
+        item = inventory[row["artifact"]]
+        assert row["artifact"] == outcome["artifact"]
+        assert row["artifact_sha256"] == item["sha256"]
+        assert row["upstream_revision"] == item["upstream_revision"]
+        assert row["upstream_path"] == item["upstream_path"]
+        assert row["publication_commit_time"] == item["publication_commit_time"]
+        assert row["publisher_model_label"] == Path(row["artifact"]).stem
+        assert all(value is None for value in row["generation_provenance"].values())
+        assert all(value is None for value in row["calibrated_semantics"].values())
+        assert row["temporal_eligible"] is False
+        assert set(row["exclusions"]) >= {
+            "generation-execution-provenance-not-supplied",
+            "calibrated-semantic-annotations-not-supplied",
+            "temporal-comparison-not-validated",
+        }
+        assert row["render_hash"] == outcome["features"]["render"].get("render_hash")
+    rejected = next(row for row in rows if row["artifact"] == "fixture-animated.svg")
+    assert rejected["render_hash"] is None
+    assert "static-profile-rejected" in rejected["exclusions"]
+    assert not report["release_eligible"] and not report["empirical_release_claim_permitted"]
+
+
+@pytest.mark.parametrize("render", [{}, {"render_error": "fixture-render-failure"}])
+def test_static_inspection_acceptance_does_not_imply_a_render(history, monkeypatch, render):
+    root, _bundle, analyse = history
+    monkeypatch.setitem(
+        analyse.__globals__,
+        "analyse_svg",
+        lambda _svg: {"valid": True, "render": render},
+    )
+    report = analyse(root)
+    assert report["static_profile_accepted"] == 6
+    assert all(
+        row["render_hash"] is None
+        and "canonical-render-unavailable" in row["exclusions"]
+        and not row["temporal_eligible"]
+        for row in report["acceptance"]["artifacts"]
+    )
+
+
+def test_approved_inventory_replay_keeps_temporal_estimates_unidentified():
+    analyse = runpy.run_path(str(ROOT / "scripts/analyse_licensed_history.py"))[
+        "analyse_licensed_history"
+    ]
+    report = analyse(ROOT)
+    prior = read_json(
+        ROOT
+        / "benchmark/evidence/requested-track-followup-2026-12-15"
+        / "t05-authorized-history-analysis.json"
+    )
+    assert report["inventory_sha256"] == prior["inventory_sha256"]
+    assert report["observations"] == prior["observations"]
+    assert report["timeline"] == prior["timeline"]
+    assert report["artifact_count"] == 6 and report["static_profile_accepted"] == 5
+    acceptance = report["acceptance"]
+    assert acceptance["eligible_temporal_observations"] == 0
+    assert acceptance["temporal_estimate"] is None and acceptance["temporal_interval"] is None
+    rejected = [
+        row for row in acceptance["artifacts"] if "static-profile-rejected" in row["exclusions"]
+    ]
+    assert [row["artifact"] for row in rejected] == ["Qwen3.8-27B-UD-Q4_K_XL.svg"]
+    assert rejected[0]["render_hash"] is None
