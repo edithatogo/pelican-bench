@@ -1,0 +1,111 @@
+{
+  "schema_version": "pelicanbench.t16-qualification.v1",
+  "recorded_date": "2026-12-20",
+  "base_main": "06713ef8a630492d5d27075365a7b7fec863acd3",
+  "implementation_commit": "da41aecb098620dd8138d60684475388e8b8fb31",
+  "implementation_tree": "ed12e95cd202ae75bd04f36912e6ab3c42b19793",
+  "pull_request": "https://github.com/edithatogo/pelican-bench/pull/283",
+  "evidence_level": "E2",
+  "phase_status": {
+    "P2": "partial",
+    "P3": "planned"
+  },
+  "empirical_transfer_demonstrated": false,
+  "human_promotion_authorized": false,
+  "independent_environment_claimed": false,
+  "integration_ready": false,
+  "source_sha256": {
+    "conductor/tracks/t16-trajectories-self-learning-and-skill-acquisition/study/fixture-packet.json": "002a2603c22a5a08bca5d726b688ad5e2ae2addc6b91d9e6ac579d037962858b",
+    "conductor/tracks/t16-trajectories-self-learning-and-skill-acquisition/study/protocol.md": "92f02f44bd7671334b0154fd9c1dde413e73f1e5020f61bfa8107138296a67cc",
+    "scripts/replay_t16_transfer.py": "e1716b770a36f60c22552765d74e79b8cd98929930feb324b8945bcf51461529",
+    "src/pelicanbench/simulation.py": "a8cdcbb2ad24978fcfdca938319c37d4871958a6cdd67a99fe24f0cc81bee95f",
+    "tests/agent/test_t16_transfer_replay.py": "9aad44e80c51523d67f5c6c24ad8a0d436d3ae91da581d63320309937eea5cb6",
+    "tests/dst/test_deterministic_simulation.py": "1b79ca023172aa7d0c48a6d63b604c45c8337f37822adcf958c19676d41eb2a7"
+  },
+  "baseline": {
+    "scope": "unchanged baseline only",
+    "python": "3.14.11",
+    "tests_passed": 70
+  },
+  "final_simulation": {
+    "tests_passed": 68,
+    "exit_code": 0,
+    "log": "conductor/tracks/t16-trajectories-self-learning-and-skill-acquisition/study/simulation-tests.log",
+    "compatibility_receipt": "conductor/tracks/t16-trajectories-self-learning-and-skill-acquisition/study/simulation-compatibility.json"
+  },
+  "independent_review": {
+    "kind": "separate-agent-native-review",
+    "blocking_findings": 0,
+    "tests_passed": 94,
+    "exit_code": 0,
+    "receipt": "conductor/tracks/t16-trajectories-self-learning-and-skill-acquisition/study/independent-review.json",
+    "logs": [
+      "conductor/tracks/t16-trajectories-self-learning-and-skill-acquisition/study/independent-tests.log",
+      "conductor/tracks/t16-trajectories-self-learning-and-skill-acquisition/study/independent-lint.log",
+      "conductor/tracks/t16-trajectories-self-learning-and-skill-acquisition/study/independent-format.log"
+    ],
+    "scoped_review_complete": true,
+    "full_harness_included": false
+  },
+  "deterministic_replay": {
+    "attempts": 12,
+    "primary_scenarios": 2,
+    "repeat_reports_equal": true,
+    "packet_semantic_hash": "sha256:058c884ef258301cbd790ac5fe23fa9b1429099cc17b9ecb3e497a3b35be526a",
+    "report": "conductor/tracks/t16-trajectories-self-learning-and-skill-acquisition/study/fixture-replay.json",
+    "report_hash": "sha256:315be87e1562ad2b518948da47e06eefc3914de3d87d57ba876f8eb0192fe258",
+    "report_file_sha256": "4cae11be3e991dc6fbc5195a76d07ffe9041344023f8fc8416503beb86140985",
+    "all_trial_response_artifact_and_simulation_hashes_verified": true,
+    "primary_mean_delta": {
+      "brier_score": 0,
+      "error_clearance_count": 0,
+      "error_rate": 0,
+      "final_score": 1,
+      "goal_success": 1,
+      "improvement": 1,
+      "repeated_state_fraction": -0.20833333333333334,
+      "state_preserving_actions": -1,
+      "verified_goal_recovery": 1
+    },
+    "mean_brier_all_attempts": 0.22916666666666666
+  },
+  "historical_receipt_compatibility": {
+    "byte_identical": true,
+    "combined_file_sha256": "1c90ce095afe12da12283605f179daf9fca7349a269aa4b5f335489dd807bd00"
+  },
+  "full_harness": {
+    "status": "pending-final-source",
+    "required_command": "uv run --locked --extra dev bash scripts/harness.sh",
+    "earlier_local_attempt": "Started before final nested-snapshot correction; not final-source acceptance evidence. Executor disconnections are not passes.",
+    "hosted_initial_source": "da41aecb098620dd8138d60684475388e8b8fb31",
+    "hosted_initial_run": "https://github.com/edithatogo/pelican-bench/actions/runs/50621523685",
+    "final_head_native_checks_required": true
+  },
+  "remaining_gates": [
+    {
+      "gate": "Final candidate native gates and protected receiving",
+      "owner": "designated integrator",
+      "needs": "Full unchanged harness, required hosted checks and actual receiving evidence; no merge performed by this implementation agent."
+    },
+    {
+      "gate": "T16 prospective empirical transfer",
+      "owner": "T16 study owner with T10 admission owner",
+      "needs": "Current immutable approved model/runtime/adapter, approved execution scope, reviewed frozen protocol and genuinely disjoint acquisition/held-out evidence with all matched attempts retained."
+    },
+    {
+      "gate": "Independent empirical analysis and reproduction",
+      "owner": "T16 study owner and independent verifier",
+      "needs": "Actual numerical/uncertainty/calibration results and independent environment reproduction; scripted fixture outputs cannot substitute."
+    },
+    {
+      "gate": "Governed promotion",
+      "owner": "benchmark owner",
+      "needs": "Explicit accountable human decision after contamination/regression review, scope/expiry/rollback conditions."
+    },
+    {
+      "gate": "P3 operational/stable-release acceptance",
+      "owner": "T16 owner consuming shared assurance evidence",
+      "needs": "Measured budgets, compatibility/migration evidence, required security/supply-chain gates, operational/incident ownership and actual stable-release evidence."
+    }
+  ]
+}
