@@ -6,7 +6,7 @@ requires-python = ">=3.14,<3.15"
 dependencies = [
   "meteorjson[orjson]==3.13.0",
   "meteorjson-orjson==0.1.0",
-  "openenv==1.0.0",
+  "openenv==1.1.0",
   "pelicanbench",
 ]
 
