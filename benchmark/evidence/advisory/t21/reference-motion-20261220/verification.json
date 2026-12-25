@@ -1,0 +1,265 @@
+{
+  "schema_version": "0.1.0",
+  "track_id": "T21",
+  "evidence_kind": "reference-guard-qualification",
+  "implementation_base_commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+  "code_commit": "79228818663dccb12c0293781c52570bc5a49f34",
+  "code_tree": "5186fbc8fa1c1339a5301e612f057ae3bdca2eda",
+  "status": "fixture-verified-reference-slice",
+  "source_bindings": {
+    "web/scene-renderer/cycling-cli.mjs": "sha256:0f6d0e705915ffab3b600c0539620336c57d2b2324f772fd8b6e58e12aef9b16",
+    "web/scene-renderer/cycling-test.mjs": "sha256:23641a0f2e783f2392382ecf8a67134e05448135c3607cad43ea436462fe1817"
+  },
+  "local_checks": {
+    "node": {
+      "command": "npm test --prefix web/scene-renderer",
+      "runtime": "Node.js 24.24.0",
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "negative_controls": 16,
+      "contexts": 4,
+      "retest_after_independent_review": "passed",
+      "log": {
+        "path": "node-tests.log",
+        "sha256": "sha256:89d903a63b9f6084fac41542f3e9d5138773b8e2bfc27d8a59bf4ce4ca9cd910"
+      }
+    },
+    "javascript_syntax": {
+      "command": "node --check (both changed JavaScript files)",
+      "passed": true
+    },
+    "whitespace": {
+      "command": "git diff --check",
+      "passed": true
+    },
+    "full_harness": {
+      "command": "bash scripts/harness.sh",
+      "runtime": "Python 3.14.11; existing locked environment; PYTHONPATH points to the isolated worktree",
+      "passed": false,
+      "status": "terminated",
+      "exit_code": 137,
+      "termination": "pytest was killed during the test phase; no complete test, coverage or HARNESS_OK result",
+      "retry_policy": "No gate weakened; full existing hosted CI remains required",
+      "log": {
+        "path": "harness.log",
+        "sha256": "sha256:ac0dbb9ae1e741e3abd5a55c0881066a7405e9f0d4229231abf65f0483c93280"
+      },
+      "worktree_source": "Fresh isolated main 06713ef8a630492d5d27075365a7b7fec863acd3 plus the two byte-identical changes published in code_commit"
+    },
+    "focused_python": {
+      "status": "unconfirmed-after-executor-disconnections",
+      "passed": null
+    },
+    "fresh_browser_capture": {
+      "status": "not-completed-locally",
+      "passed": null
+    },
+    "environment_note": "Repeated executor disconnects removed temporary storage. Node tests were rerun successfully and their successful result retained. The full harness termination is retained as a non-passing result.",
+    "conductor_views": {
+      "commands": [
+        "python scripts/generate_issue_manifest.py --check",
+        "python scripts/generate_conductor_docs.py --check"
+      ],
+      "passed": true,
+      "tracks": 28,
+      "phases": 112,
+      "retained_release_blockers": 5,
+      "registry_and_status_current": true
+    }
+  },
+  "retained_observations": {
+    "verification": "archive hashes and real captured diagnostics inspected without executing archived source",
+    "archive_hashes": {
+      "cycling-blender-reference-20261215.tar.xz": "sha256:04d283899674c0f54262a0ef1b515969c82169e9365775d7767ca5ee62d8e610",
+      "cycling-threejs-svg-reference-20261215.tar.xz": "sha256:22b5bd1e37ce61f7faf6ca67b3c4f9cf3efad433c828718706dc5ebf5d7fd570"
+    },
+    "archive_audit_sha256": "sha256:2e337491260fe295a5d51b8d8dba34304b21ea666498454668f42042958b39f4",
+    "guard_cases": [
+      "threejs/beach-footpath",
+      "threejs/belgian-cobbled-classic",
+      "threejs/enduro-world-championships",
+      "threejs/velodrome",
+      "blender/beach-footpath",
+      "blender/belgian-cobbled-classic",
+      "blender/enduro-world-championships",
+      "blender/velodrome"
+    ],
+    "new_guard_passed_cases": 8,
+    "frames_per_case": 48,
+    "static_views_per_case": 4,
+    "snapshot_scope": "Subject world position and front/rear wheel local orientation only; not whole-scene or pixel equivalence",
+    "snapshot_time_seconds": 2,
+    "fixed_tolerances": {
+      "position": 0.00001,
+      "orientation_radians": 0.001,
+      "quaternion_unit_norm": 0.00001
+    },
+    "maximum_observed_errors": {
+      "position": 5.960464455334602e-9,
+      "orientation_radians": 1.1920928955078128e-7,
+      "quaternion_unit_norm": 8.636413362239637e-8
+    },
+    "tolerances_tuned_to_observations": false,
+    "rendering_executed": false,
+    "independent_reproduction": false,
+    "archive_audit_file": "retained-observation-audit.json"
+  },
+  "independent_review": {
+    "kind": "independent-agent-code-review",
+    "source_commit": "79228818663dccb12c0293781c52570bc5a49f34",
+    "material_findings": 0,
+    "corrective_code_changes": 0,
+    "review_cycles": 1,
+    "e4_reproduction": false
+  },
+  "boundaries": {
+    "p2": "planned",
+    "p3": "planned",
+    "static_results_and_frozen_svg_preserved": true,
+    "application_qualified": false,
+    "empirical_claim_permitted": false,
+    "model_attempts": 0,
+    "human_calibration_performed": false,
+    "untrusted_rendering_enabled": false,
+    "independent_reproduction": false
+  },
+  "remaining_gates": [
+    {
+      "gate": "Final PR required checks and receiving integration",
+      "owner": "Designated integrator",
+      "evidence": "Refresh final head/base and all required checks; preserve code qualification receipts and obtain receiving-main evidence after an ordinary protected merge"
+    },
+    {
+      "gate": "T21-P2-W01",
+      "issue": "https://github.com/edithatogo/pelican-bench/issues/204",
+      "owner": "T21 application qualification; coordinate native boundaries with T15",
+      "evidence": "Supported isolated official Blender MCP runtime and observed create/inspect/edit/export/reload/recovery trace"
+    },
+    {
+      "gate": "T21-P2-W02 calibrated judging",
+      "issue": "https://github.com/edithatogo/pelican-bench/issues/205",
+      "owner": "T21 with T07/T09",
+      "evidence": "Separate spatial/temporal human and judge calibration under the existing protocol"
+    },
+    {
+      "gate": "T21-P2-W02 prospective attempts",
+      "issue": "https://github.com/edithatogo/pelican-bench/issues/205",
+      "owner": "T21 with T10",
+      "evidence": "Prospectively locked model/tool/runtime/input/assets/feedback/budget identities and all actual successes/failures"
+    },
+    {
+      "gate": "Independent reproduction and P3 hardening",
+      "owner": "Independent reproducer, T21/T17/T20, designated integrator",
+      "evidence": "Separate reproduction with prespecified cross-environment tolerances; isolation, operational incident and release evidence"
+    }
+  ],
+  "recorded_at": "2026-12-20T12:02:30Z",
+  "evidence_level": "E2",
+  "score_compatibility": "reference-capture-checks-only-no-svg-protocol-or-scoring-change",
+  "integration_gate": "This receipt qualifies code_commit. Refresh final PR head/base/required checks before independent integration; receiving-main evidence, merge, pruning and archival remain with the designated integrator.",
+  "hosted_code_validation": {
+    "head_sha": "79228818663dccb12c0293781c52570bc5a49f34",
+    "checkout_sha": "07aca8fd5957462de267722d428bee9e6d131dd0",
+    "checkout_tree": "5186fbc8fa1c1339a5301e612f057ae3bdca2eda",
+    "checkout_tree_matches_reviewed_code": true,
+    "native_reference": {
+      "run_url": "https://github.com/edithatogo/pelican-bench/actions/runs/50620647213",
+      "job_id": 156197289490,
+      "conclusion": "success",
+      "scene_tests_passed": 78,
+      "cycling_tests_passed": 122,
+      "node_tests_passed": 9,
+      "node_tests_failed": 0,
+      "original_static_bundles_passed": 5,
+      "cycling_bundles_passed": 12,
+      "video_captures_passed": 8,
+      "frames_per_video": 48,
+      "native_blender_reopens_passed": 4,
+      "native_blender_version": "4.3.2",
+      "native_reopen_scripts_disabled": true,
+      "same_runtime_replays_passed": 2,
+      "byte_equal_files_per_replay": 53,
+      "artifact": {
+        "id": 17364426458,
+        "name": "scene-reference-evidence",
+        "bytes": 24985119,
+        "sha256": "sha256:c22d9a385b21a8070c4a9a84daa112233023a1efccf858663aaad48f33e3b36f",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50620647213/artifacts/17364426458",
+        "archive_readback_passed": true,
+        "zip_members": 785,
+        "manifest_inventory_files_rehashed_and_sized": 528,
+        "native_reopen_receipts_verified": 4,
+        "replay_members_directly_compared": 106,
+        "all_eight_motion_check_records_verified": true
+      },
+      "semantics_assessed": false,
+      "physics_assessed": false,
+      "application_qualified": false,
+      "independent_scientific_reproduction": false
+    },
+    "full_harness": {
+      "run_url": "https://github.com/edithatogo/pelican-bench/actions/runs/50620647208",
+      "job_id": 156197289734,
+      "conclusion": "success",
+      "command": "bash scripts/harness.sh",
+      "harness_ok": true,
+      "tests_passed": 2748,
+      "tests_skipped": 9,
+      "subtests_passed": 11,
+      "taxonomy_categories_passed": 11,
+      "type_completeness_percent": 92.5,
+      "coverage": {
+        "required_combined_percent": 90,
+        "combined_percent": 92.4579191848559,
+        "lines_covered": 14218,
+        "lines_valid": 15043,
+        "branches_covered": 4293,
+        "branches_valid": 4978,
+        "sha256": "sha256:6eb1481ea580c23aa8047527bd0b18860896954c1fa6a64a27404fc39205320c"
+      },
+      "skipped_tests": [
+        {
+          "count": 1,
+          "reason": "Actual OCR qualification belongs to its dedicated receiving workflow"
+        },
+        {
+          "count": 2,
+          "reason": "Inkscape absent in the Python job; dedicated renderer-bridge job passed"
+        },
+        {
+          "count": 1,
+          "reason": "Live provider/runtime qualification settings required"
+        },
+        {
+          "count": 4,
+          "reason": "Lock-pinned optional mutation extra required"
+        },
+        {
+          "count": 1,
+          "reason": "Optional genuine SHACL engine absent in the Python job; dedicated ontology job remains a separate gate"
+        }
+      ],
+      "unavailable_local_lanes_in_hosted_harness": [
+        "Vale executable (repository-native prose audit passed; separate prose job passed)",
+        "Mojo compiler",
+        "nightly Rust",
+        "free-threaded Python",
+        "Entire CLI (project settings validated)"
+      ],
+      "artifact": {
+        "id": 17363873229,
+        "name": "pelicanbench-ci-3.14",
+        "bytes": 716696,
+        "sha256": "sha256:66bee07075e0abf70b47e7bb0293c9b85302b94393978808400241c3e7818ad0",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50620647208/artifacts/17363873229",
+        "archive_readback_passed": true,
+        "zip_members": 45,
+        "receipt_sha256": "sha256:72dad0b84f0ee662d7bc1bd74d9154897d8dfedfd4ecbe15e6d527bd3b0bb28d",
+        "receipt_result": "pass",
+        "receipt_revision": "07aca8fd5957462de267722d428bee9e6d131dd0",
+        "bound_artifacts_rehashed": 6
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": "pelicanbench.t09-wp01-inference-alternatives.v1",
+  "status": "advisory-development-not-promotion",
+  "predecessor": "t09-crossed-grouped-profile-reml-bootstrap-v3",
+  "confidence": 0.95,
+  "minimum_successful_refit_fraction": 0.95,
+  "methods": [
+    "normal",
+    "residual-t",
+    "satterthwaite-expected-information",
+    "percentile",
+    "basic",
+    "bootstrap-t",
+    "absolute-bootstrap-t",
+    "bias-corrected"
+  ],
+  "reference": {
+    "base_seed": 381100000,
+    "outer_draws": 2000,
+    "bootstrap_draws": 399,
+    "cases": [
+      {
+        "name": "iid-normal-mean",
+        "independent_units": 12,
+        "truth": 0.5,
+        "unit_sd": 1.0
+      },
+      {
+        "name": "balanced-random-intercept-group-mean",
+        "independent_units": 6,
+        "truth": 0.5,
+        "unit_sd": 1.5
+      }
+    ]
+  },
+  "crossed": {
+    "base_seed": 481000000,
+    "development_seed_offset": 100000,
+    "settings": [
+      "balanced",
+      "imbalanced",
+      "repeated",
+      "target",
+      "zero-evaluator-variance",
+      "heavy-tailed-residual",
+      "heteroskedastic-residual"
+    ],
+    "smoke": {
+      "outer_draws": 2,
+      "bootstrap_draws": 19,
+      "maximum_elapsed_seconds": 300
+    },
+    "development": {
+      "outer_draws": 8,
+      "bootstrap_draws": 399,
+      "maximum_elapsed_seconds": 1800
+    },
+    "maximum_peak_rss_mib": 512
+  },
+  "seed_rule": "base + setting_seed_stride * zero-based setting index + zero-based draw index; crossed development adds development_seed_offset; bootstrap adds bootstrap_seed_offset. All planned outer and bootstrap seed ranges are disjoint, including from the retained first reference attempt and original acceptance campaign. Additional inherited generator noise streams at outer seed +500000 are also reserved.",
+  "coverage": "All requested outer draws are denominators, including failed point fits, incomplete runs and unavailable intervals; report width and conditional coverage separately; no winner selected on these cases.",
+  "satterthwaite": "Expected restricted Fisher information delta approximation, interior variance components only, n <= 256, information condition number <= 1e10. No Kenward-Roger adjustment.",
+  "bias_correction": "BC only, no acceleration; nominal expected tail count (B+1)*alpha >= 10; adjusted probabilities must resolve within 1/(B+1) to B/(B+1); otherwise unavailable.",
+  "independent_evaluation": {
+    "status": "not-authorized-or-executed",
+    "proposed_outer_draws_per_setting": 2000,
+    "proposed_bootstrap_draws": 1999,
+    "required": "Independent reviewer locks estimator, estimands, scenario matrix, sufficient computational budget and previously unexamined evaluation seeds before running; preserve all original failed acceptance evidence and unchanged criteria."
+  },
+  "confirmatory_eligible": false,
+  "uncertainty_coverage_qualified": false,
+  "empirical_release_claim_permitted": false,
+  "revision": 3,
+  "setting_seed_stride": 10000,
+  "bootstrap_seed_offset": 1000000,
+  "revision_reason": "First local reference execution used 1000 spacing for 2000 outer draws and crossed base overlapped a reference bootstrap range. Retained separately; no methods, thresholds or decisions changed. Revision 3 additionally reserves the existing generator auxiliary noise seeds and binds partial journals."
+}

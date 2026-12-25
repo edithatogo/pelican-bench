@@ -1,0 +1,2870 @@
+{
+  "attempt_count": 12,
+  "auto_promotion_allowed": false,
+  "comparisons": [
+    {
+      "arms": {
+        "baseline": {
+          "autonomous": {
+            "events": [
+              {
+                "action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "error": "KeyError: 'missing'",
+                "reward": -0.05,
+                "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "step": 0
+              },
+              {
+                "action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "step": 1
+              },
+              {
+                "action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "step": 2
+              }
+            ],
+            "final_state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "final_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"480\" viewBox=\"0 0 640 480\"></svg>",
+            "recovery_count": 1,
+            "run_hash": "sha256:f32899b449a538b94139925871d58baf7fcfc7810b40e0d62cf9eab3e24dfd20",
+            "terminated": true,
+            "termination_reason": "policy-complete"
+          },
+          "brier_score": 0.0625,
+          "error_clearance_count": 1,
+          "error_rate": 0.25,
+          "executed_actions": 3,
+          "final_score": 0.0,
+          "goal_state_matches": false,
+          "goal_success": false,
+          "improvement": 0.0,
+          "planned_actions": 3,
+          "probability_success": 0.25,
+          "repeated_state_fraction": 0.75,
+          "simulation": {
+            "error_count": 1,
+            "final_state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "final_svg_hash": "sha256:76fb94e81904276620929fe5a58d5e30aeb606f40a0a3c393b5bab2dad347322",
+            "receipt_hash": "sha256:7b576381f4447d2624444b627948cac3b0393030849e65062a2bb8624dbaec7a",
+            "schema_version": "1.0.0",
+            "seed": 17,
+            "steps": [
+              {
+                "error": "KeyError: 'missing'",
+                "executed_action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "index": 0,
+                "observation_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "reward": -0.05
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "index": 1,
+                "observation_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "requested_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "reward": 0.01
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "index": 2,
+                "observation_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "requested_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "reward": 0.01
+              }
+            ]
+          },
+          "state_preserving_actions": 2,
+          "termination_reason": "policy-complete",
+          "trajectory": [
+            {
+              "action": {
+                "type": "initial-observation"
+              },
+              "error": null,
+              "index": 0,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:initial"
+            },
+            {
+              "action": {
+                "id": "missing",
+                "type": "delete"
+              },
+              "error": "KeyError: 'missing'",
+              "index": 1,
+              "score": null,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:step:0"
+            },
+            {
+              "action": {
+                "id": "reference-complete",
+                "type": "checkpoint"
+              },
+              "error": null,
+              "index": 2,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:step:1"
+            },
+            {
+              "action": {
+                "id": "reference-complete",
+                "type": "checkpoint"
+              },
+              "error": null,
+              "index": 3,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:step:2"
+            }
+          ],
+          "trajectory_metrics": {
+            "area_under_curve": 0.0,
+            "best_score": 0.0,
+            "error_rate": 0.25,
+            "final_score": 0.0,
+            "improvement": 0.0,
+            "initial_score": 0.0,
+            "recoveries": 0,
+            "regressions": 0,
+            "repeated_state_fraction": 0.75,
+            "scored_steps": 3,
+            "steps": 4
+          },
+          "trial": {
+            "adapter_id": "pelican-canvas-scripted-fixture",
+            "artifact_id": "sha256:76fb94e81904276620929fe5a58d5e30aeb606f40a0a3c393b5bab2dad347322",
+            "attempts": 1,
+            "condition_id": "baseline",
+            "error_message": null,
+            "error_type": null,
+            "metadata": {
+              "evidence_kind": "synthetic-fixture",
+              "goal_success": false
+            },
+            "model_id": "fixture:scripted-policy",
+            "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+            "prompt_id": "fixture:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "raw_response_hash": "sha256:bfc503cf336d651467d56ff1e7856d42d3eb18453754b16dd769b92b1141f431",
+            "scenario_id": "fixture:heldout-frame",
+            "schema_version": "1.1.0",
+            "seed": 17,
+            "status": "success",
+            "task_id": "fixture:fixture:heldout-frame:baseline",
+            "trial_id": "fixture:t16:a956375f66bcfcfecbab654fd931648b5bdf8cf92275fbb3b9685eb53765f9e2"
+          },
+          "verified_goal_recovery": false
+        },
+        "transfer": {
+          "autonomous": {
+            "events": [
+              {
+                "action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "error": "KeyError: 'missing'",
+                "reward": -0.05,
+                "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "step": 0
+              },
+              {
+                "action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "step": 1
+              },
+              {
+                "action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "step": 2
+              }
+            ],
+            "final_state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "final_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"480\" viewBox=\"0 0 640 480\"><path d=\"M170 330 L260 220 L335 330 L170 330 M260 220 L430 330\" fill=\"none\" id=\"frame\" stroke=\"black\"></path></svg>",
+            "recovery_count": 1,
+            "run_hash": "sha256:72d668ec65e71c2e4354f8b5e33c1ac607df33cc2aa8bbda4a4a4b58d4669a83",
+            "terminated": true,
+            "termination_reason": "policy-complete"
+          },
+          "brier_score": 0.0625,
+          "error_clearance_count": 1,
+          "error_rate": 0.25,
+          "executed_actions": 3,
+          "final_score": 1.0,
+          "goal_state_matches": true,
+          "goal_success": true,
+          "improvement": 1.0,
+          "planned_actions": 3,
+          "probability_success": 0.75,
+          "repeated_state_fraction": 0.5,
+          "simulation": {
+            "error_count": 1,
+            "final_state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "final_svg_hash": "sha256:2ebd35abd4b7b3f6f914052a1ad0ce0df15f1dd6687f0b3201fb5fe900f54138",
+            "receipt_hash": "sha256:a8d1bc62782a05049ab16e8883e64acd95d1771de27904f619c1e002830e9daf",
+            "schema_version": "1.0.0",
+            "seed": 17,
+            "steps": [
+              {
+                "error": "KeyError: 'missing'",
+                "executed_action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "index": 0,
+                "observation_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "reward": -0.05
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "index": 1,
+                "observation_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "reward": 0.01
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "index": 2,
+                "observation_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "requested_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "reward": 0.01
+              }
+            ]
+          },
+          "state_preserving_actions": 1,
+          "termination_reason": "policy-complete",
+          "trajectory": [
+            {
+              "action": {
+                "type": "initial-observation"
+              },
+              "error": null,
+              "index": 0,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:initial"
+            },
+            {
+              "action": {
+                "id": "missing",
+                "type": "delete"
+              },
+              "error": "KeyError: 'missing'",
+              "index": 1,
+              "score": null,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:step:0"
+            },
+            {
+              "action": {
+                "element": {
+                  "attributes": {
+                    "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                    "fill": "none",
+                    "stroke": "black"
+                  },
+                  "tag": "path"
+                },
+                "id": "frame",
+                "type": "add"
+              },
+              "error": null,
+              "index": 2,
+              "score": 1.0,
+              "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+              "timestamp": "fixture:step:1"
+            },
+            {
+              "action": {
+                "id": "reference-complete",
+                "type": "checkpoint"
+              },
+              "error": null,
+              "index": 3,
+              "score": 1.0,
+              "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+              "timestamp": "fixture:step:2"
+            }
+          ],
+          "trajectory_metrics": {
+            "area_under_curve": 0.6666666666666666,
+            "best_score": 1.0,
+            "error_rate": 0.25,
+            "final_score": 1.0,
+            "improvement": 1.0,
+            "initial_score": 0.0,
+            "recoveries": 0,
+            "regressions": 0,
+            "repeated_state_fraction": 0.5,
+            "scored_steps": 3,
+            "steps": 4
+          },
+          "trial": {
+            "adapter_id": "pelican-canvas-scripted-fixture",
+            "artifact_id": "sha256:2ebd35abd4b7b3f6f914052a1ad0ce0df15f1dd6687f0b3201fb5fe900f54138",
+            "attempts": 1,
+            "condition_id": "transfer",
+            "error_message": null,
+            "error_type": null,
+            "metadata": {
+              "evidence_kind": "synthetic-fixture",
+              "goal_success": true
+            },
+            "model_id": "fixture:scripted-policy",
+            "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+            "prompt_id": "fixture:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "raw_response_hash": "sha256:d35c014ee63cfbcc63e130da188da1dd5a50efce097c99807fc1cc93be53573f",
+            "scenario_id": "fixture:heldout-frame",
+            "schema_version": "1.1.0",
+            "seed": 17,
+            "status": "success",
+            "task_id": "fixture:fixture:heldout-frame:transfer",
+            "trial_id": "fixture:t16:b9a29f7f01382bae01ce905ed65d42c506c5b9a48a92fbe53aaec83e971e32d5"
+          },
+          "verified_goal_recovery": true
+        }
+      },
+      "comparison_id": "frame-recovery",
+      "delta": {
+        "brier_score": 0.0,
+        "error_clearance_count": 0,
+        "error_rate": 0.0,
+        "final_score": 1.0,
+        "goal_success": 1,
+        "improvement": 1.0,
+        "repeated_state_fraction": -0.25,
+        "state_preserving_actions": -1,
+        "verified_goal_recovery": 1
+      },
+      "pair_key": {
+        "max_steps": 8,
+        "model_id": "fixture:scripted-policy",
+        "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+        "runtime_hash": "sha256:07b807d65c1bd8aece5619a85fdbef7467e39f5437f05b31b9d1f902781b757c",
+        "scenario_id": "fixture:heldout-frame",
+        "seed": 17,
+        "target_state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3"
+      },
+      "role": "primary"
+    },
+    {
+      "arms": {
+        "baseline": {
+          "autonomous": {
+            "events": [
+              {
+                "action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "error": "KeyError: 'missing'",
+                "reward": -0.05,
+                "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "step": 0
+              },
+              {
+                "action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "step": 1
+              },
+              {
+                "action": {
+                  "element": {
+                    "attributes": {
+                      "cx": 375,
+                      "cy": 125,
+                      "fill": "white",
+                      "r": 38,
+                      "stroke": "black"
+                    },
+                    "tag": "circle"
+                  },
+                  "id": "pelican-head",
+                  "type": "add"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:08c77fa0cf25bd8eb7c9017d6df3b37d5f2afab27bfb3200a6236c85c2dafeda",
+                "step": 2
+              },
+              {
+                "action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M405 115 L535 130 L405 145 Z",
+                      "fill": "orange",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "pelican-bill",
+                  "type": "add"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:0f5271f813a69288cffaeea9e10e74e699fa464d9da3dea5d5cec108c6d0efc9",
+                "step": 3
+              },
+              {
+                "action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:0f5271f813a69288cffaeea9e10e74e699fa464d9da3dea5d5cec108c6d0efc9",
+                "step": 4
+              }
+            ],
+            "final_state_hash": "sha256:0f5271f813a69288cffaeea9e10e74e699fa464d9da3dea5d5cec108c6d0efc9",
+            "final_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"480\" viewBox=\"0 0 640 480\"><path d=\"M405 115 L535 130 L405 145 Z\" fill=\"orange\" id=\"pelican-bill\" stroke=\"black\"></path><circle cx=\"375\" cy=\"125\" fill=\"white\" id=\"pelican-head\" r=\"38\" stroke=\"black\"></circle></svg>",
+            "recovery_count": 1,
+            "run_hash": "sha256:4a1a50375eb7066265201c785f26634f5238fa7b13fb766a39e234abcfa8aaf5",
+            "terminated": true,
+            "termination_reason": "policy-complete"
+          },
+          "brier_score": 0.0625,
+          "error_clearance_count": 1,
+          "error_rate": 0.16666666666666666,
+          "executed_actions": 5,
+          "final_score": 0.0,
+          "goal_state_matches": false,
+          "goal_success": false,
+          "improvement": 0.0,
+          "planned_actions": 5,
+          "probability_success": 0.25,
+          "repeated_state_fraction": 0.5,
+          "simulation": {
+            "error_count": 1,
+            "final_state_hash": "sha256:0f5271f813a69288cffaeea9e10e74e699fa464d9da3dea5d5cec108c6d0efc9",
+            "final_svg_hash": "sha256:6d8551ccee5c26523b0506e13afbb46a06b1815592005b5367819768def6a5f8",
+            "receipt_hash": "sha256:6aa9d7e2a2b6d3e075e2575ee324d2e0d066a268b711e860c9cd5e1df2881c9c",
+            "schema_version": "1.0.0",
+            "seed": 17,
+            "steps": [
+              {
+                "error": "KeyError: 'missing'",
+                "executed_action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "index": 0,
+                "observation_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "cx": 280,
+                      "cy": 170,
+                      "fill": "white",
+                      "rx": 90,
+                      "ry": 58,
+                      "stroke": "black"
+                    },
+                    "tag": "ellipse"
+                  },
+                  "id": "pelican-body",
+                  "type": "add"
+                },
+                "reward": -0.05
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "index": 1,
+                "observation_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "requested_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "reward": 0.01
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "element": {
+                    "attributes": {
+                      "cx": 375,
+                      "cy": 125,
+                      "fill": "white",
+                      "r": 38,
+                      "stroke": "black"
+                    },
+                    "tag": "circle"
+                  },
+                  "id": "pelican-head",
+                  "type": "add"
+                },
+                "index": 2,
+                "observation_hash": "sha256:08c77fa0cf25bd8eb7c9017d6df3b37d5f2afab27bfb3200a6236c85c2dafeda",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "cx": 375,
+                      "cy": 125,
+                      "fill": "white",
+                      "r": 38,
+                      "stroke": "black"
+                    },
+                    "tag": "circle"
+                  },
+                  "id": "pelican-head",
+                  "type": "add"
+                },
+                "reward": 0.01
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M405 115 L535 130 L405 145 Z",
+                      "fill": "orange",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "pelican-bill",
+                  "type": "add"
+                },
+                "index": 3,
+                "observation_hash": "sha256:0f5271f813a69288cffaeea9e10e74e699fa464d9da3dea5d5cec108c6d0efc9",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M405 115 L535 130 L405 145 Z",
+                      "fill": "orange",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "pelican-bill",
+                  "type": "add"
+                },
+                "reward": 0.01
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "index": 4,
+                "observation_hash": "sha256:0f5271f813a69288cffaeea9e10e74e699fa464d9da3dea5d5cec108c6d0efc9",
+                "requested_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "reward": 0.01
+              }
+            ]
+          },
+          "state_preserving_actions": 2,
+          "termination_reason": "policy-complete",
+          "trajectory": [
+            {
+              "action": {
+                "type": "initial-observation"
+              },
+              "error": null,
+              "index": 0,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:initial"
+            },
+            {
+              "action": {
+                "id": "missing",
+                "type": "delete"
+              },
+              "error": "KeyError: 'missing'",
+              "index": 1,
+              "score": null,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:step:0"
+            },
+            {
+              "action": {
+                "id": "reference-complete",
+                "type": "checkpoint"
+              },
+              "error": null,
+              "index": 2,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:step:1"
+            },
+            {
+              "action": {
+                "element": {
+                  "attributes": {
+                    "cx": 375,
+                    "cy": 125,
+                    "fill": "white",
+                    "r": 38,
+                    "stroke": "black"
+                  },
+                  "tag": "circle"
+                },
+                "id": "pelican-head",
+                "type": "add"
+              },
+              "error": null,
+              "index": 3,
+              "score": 0.0,
+              "state_hash": "sha256:08c77fa0cf25bd8eb7c9017d6df3b37d5f2afab27bfb3200a6236c85c2dafeda",
+              "timestamp": "fixture:step:2"
+            },
+            {
+              "action": {
+                "element": {
+                  "attributes": {
+                    "d": "M405 115 L535 130 L405 145 Z",
+                    "fill": "orange",
+                    "stroke": "black"
+                  },
+                  "tag": "path"
+                },
+                "id": "pelican-bill",
+                "type": "add"
+              },
+              "error": null,
+              "index": 4,
+              "score": 0.0,
+              "state_hash": "sha256:0f5271f813a69288cffaeea9e10e74e699fa464d9da3dea5d5cec108c6d0efc9",
+              "timestamp": "fixture:step:3"
+            },
+            {
+              "action": {
+                "id": "reference-complete",
+                "type": "checkpoint"
+              },
+              "error": null,
+              "index": 5,
+              "score": 0.0,
+              "state_hash": "sha256:0f5271f813a69288cffaeea9e10e74e699fa464d9da3dea5d5cec108c6d0efc9",
+              "timestamp": "fixture:step:4"
+            }
+          ],
+          "trajectory_metrics": {
+            "area_under_curve": 0.0,
+            "best_score": 0.0,
+            "error_rate": 0.16666666666666666,
+            "final_score": 0.0,
+            "improvement": 0.0,
+            "initial_score": 0.0,
+            "recoveries": 0,
+            "regressions": 0,
+            "repeated_state_fraction": 0.5,
+            "scored_steps": 5,
+            "steps": 6
+          },
+          "trial": {
+            "adapter_id": "pelican-canvas-scripted-fixture",
+            "artifact_id": "sha256:6d8551ccee5c26523b0506e13afbb46a06b1815592005b5367819768def6a5f8",
+            "attempts": 1,
+            "condition_id": "baseline",
+            "error_message": null,
+            "error_type": null,
+            "metadata": {
+              "evidence_kind": "synthetic-fixture",
+              "goal_success": false
+            },
+            "model_id": "fixture:scripted-policy",
+            "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+            "prompt_id": "fixture:8c345599e28030119a43affcf090c7826f0d4dcbbb49726935b340db0dffcc71",
+            "raw_response_hash": "sha256:5f547369514b7b4acb57e1346b21307dbae2338e00a9c3e861e6c8fc58e50a96",
+            "scenario_id": "fixture:heldout-pelican",
+            "schema_version": "1.1.0",
+            "seed": 17,
+            "status": "success",
+            "task_id": "fixture:fixture:heldout-pelican:baseline",
+            "trial_id": "fixture:t16:d630be1e19fd108bb5bcd8a68e2b143ec11ca2af149ade2d37148540c63f54e7"
+          },
+          "verified_goal_recovery": false
+        },
+        "transfer": {
+          "autonomous": {
+            "events": [
+              {
+                "action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "error": "KeyError: 'missing'",
+                "reward": -0.05,
+                "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "step": 0
+              },
+              {
+                "action": {
+                  "element": {
+                    "attributes": {
+                      "cx": 280,
+                      "cy": 170,
+                      "fill": "white",
+                      "rx": 90,
+                      "ry": 58,
+                      "stroke": "black"
+                    },
+                    "tag": "ellipse"
+                  },
+                  "id": "pelican-body",
+                  "type": "add"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:7d1d389b71fe6f227de648dcfa4a3814a0c786076bfde8a2c7654b816ebe8c75",
+                "step": 1
+              },
+              {
+                "action": {
+                  "element": {
+                    "attributes": {
+                      "cx": 375,
+                      "cy": 125,
+                      "fill": "white",
+                      "r": 38,
+                      "stroke": "black"
+                    },
+                    "tag": "circle"
+                  },
+                  "id": "pelican-head",
+                  "type": "add"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:473d2707c9c84f7407c774aaf1cb60525093ac9f0ecf78bd670bf7c851785181",
+                "step": 2
+              },
+              {
+                "action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M405 115 L535 130 L405 145 Z",
+                      "fill": "orange",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "pelican-bill",
+                  "type": "add"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:8c345599e28030119a43affcf090c7826f0d4dcbbb49726935b340db0dffcc71",
+                "step": 3
+              },
+              {
+                "action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:8c345599e28030119a43affcf090c7826f0d4dcbbb49726935b340db0dffcc71",
+                "step": 4
+              }
+            ],
+            "final_state_hash": "sha256:8c345599e28030119a43affcf090c7826f0d4dcbbb49726935b340db0dffcc71",
+            "final_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"480\" viewBox=\"0 0 640 480\"><path d=\"M405 115 L535 130 L405 145 Z\" fill=\"orange\" id=\"pelican-bill\" stroke=\"black\"></path><ellipse cx=\"280\" cy=\"170\" fill=\"white\" id=\"pelican-body\" rx=\"90\" ry=\"58\" stroke=\"black\"></ellipse><circle cx=\"375\" cy=\"125\" fill=\"white\" id=\"pelican-head\" r=\"38\" stroke=\"black\"></circle></svg>",
+            "recovery_count": 1,
+            "run_hash": "sha256:eb5d315a2eeee825be0158a0cd61e6631bcf5002fd31f8b2b73c080d200be9dc",
+            "terminated": true,
+            "termination_reason": "policy-complete"
+          },
+          "brier_score": 0.0625,
+          "error_clearance_count": 1,
+          "error_rate": 0.16666666666666666,
+          "executed_actions": 5,
+          "final_score": 1.0,
+          "goal_state_matches": true,
+          "goal_success": true,
+          "improvement": 1.0,
+          "planned_actions": 5,
+          "probability_success": 0.75,
+          "repeated_state_fraction": 0.3333333333333333,
+          "simulation": {
+            "error_count": 1,
+            "final_state_hash": "sha256:8c345599e28030119a43affcf090c7826f0d4dcbbb49726935b340db0dffcc71",
+            "final_svg_hash": "sha256:ffe22dfb342b5be3a6e79043e0b33c0e16e9ce615ed55f6fff726fd1335e85e0",
+            "receipt_hash": "sha256:03fbf1329e61f0a626246c9acc50e26f1f1081bdb977f9a185eb970781c4e79a",
+            "schema_version": "1.0.0",
+            "seed": 17,
+            "steps": [
+              {
+                "error": "KeyError: 'missing'",
+                "executed_action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "index": 0,
+                "observation_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "cx": 280,
+                      "cy": 170,
+                      "fill": "white",
+                      "rx": 90,
+                      "ry": 58,
+                      "stroke": "black"
+                    },
+                    "tag": "ellipse"
+                  },
+                  "id": "pelican-body",
+                  "type": "add"
+                },
+                "reward": -0.05
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "element": {
+                    "attributes": {
+                      "cx": 280,
+                      "cy": 170,
+                      "fill": "white",
+                      "rx": 90,
+                      "ry": 58,
+                      "stroke": "black"
+                    },
+                    "tag": "ellipse"
+                  },
+                  "id": "pelican-body",
+                  "type": "add"
+                },
+                "index": 1,
+                "observation_hash": "sha256:7d1d389b71fe6f227de648dcfa4a3814a0c786076bfde8a2c7654b816ebe8c75",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "cx": 280,
+                      "cy": 170,
+                      "fill": "white",
+                      "rx": 90,
+                      "ry": 58,
+                      "stroke": "black"
+                    },
+                    "tag": "ellipse"
+                  },
+                  "id": "pelican-body",
+                  "type": "add"
+                },
+                "reward": 0.01
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "element": {
+                    "attributes": {
+                      "cx": 375,
+                      "cy": 125,
+                      "fill": "white",
+                      "r": 38,
+                      "stroke": "black"
+                    },
+                    "tag": "circle"
+                  },
+                  "id": "pelican-head",
+                  "type": "add"
+                },
+                "index": 2,
+                "observation_hash": "sha256:473d2707c9c84f7407c774aaf1cb60525093ac9f0ecf78bd670bf7c851785181",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "cx": 375,
+                      "cy": 125,
+                      "fill": "white",
+                      "r": 38,
+                      "stroke": "black"
+                    },
+                    "tag": "circle"
+                  },
+                  "id": "pelican-head",
+                  "type": "add"
+                },
+                "reward": 0.01
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M405 115 L535 130 L405 145 Z",
+                      "fill": "orange",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "pelican-bill",
+                  "type": "add"
+                },
+                "index": 3,
+                "observation_hash": "sha256:8c345599e28030119a43affcf090c7826f0d4dcbbb49726935b340db0dffcc71",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M405 115 L535 130 L405 145 Z",
+                      "fill": "orange",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "pelican-bill",
+                  "type": "add"
+                },
+                "reward": 0.01
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "index": 4,
+                "observation_hash": "sha256:8c345599e28030119a43affcf090c7826f0d4dcbbb49726935b340db0dffcc71",
+                "requested_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "reward": 0.01
+              }
+            ]
+          },
+          "state_preserving_actions": 1,
+          "termination_reason": "policy-complete",
+          "trajectory": [
+            {
+              "action": {
+                "type": "initial-observation"
+              },
+              "error": null,
+              "index": 0,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:initial"
+            },
+            {
+              "action": {
+                "id": "missing",
+                "type": "delete"
+              },
+              "error": "KeyError: 'missing'",
+              "index": 1,
+              "score": null,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:step:0"
+            },
+            {
+              "action": {
+                "element": {
+                  "attributes": {
+                    "cx": 280,
+                    "cy": 170,
+                    "fill": "white",
+                    "rx": 90,
+                    "ry": 58,
+                    "stroke": "black"
+                  },
+                  "tag": "ellipse"
+                },
+                "id": "pelican-body",
+                "type": "add"
+              },
+              "error": null,
+              "index": 2,
+              "score": 0.0,
+              "state_hash": "sha256:7d1d389b71fe6f227de648dcfa4a3814a0c786076bfde8a2c7654b816ebe8c75",
+              "timestamp": "fixture:step:1"
+            },
+            {
+              "action": {
+                "element": {
+                  "attributes": {
+                    "cx": 375,
+                    "cy": 125,
+                    "fill": "white",
+                    "r": 38,
+                    "stroke": "black"
+                  },
+                  "tag": "circle"
+                },
+                "id": "pelican-head",
+                "type": "add"
+              },
+              "error": null,
+              "index": 3,
+              "score": 0.0,
+              "state_hash": "sha256:473d2707c9c84f7407c774aaf1cb60525093ac9f0ecf78bd670bf7c851785181",
+              "timestamp": "fixture:step:2"
+            },
+            {
+              "action": {
+                "element": {
+                  "attributes": {
+                    "d": "M405 115 L535 130 L405 145 Z",
+                    "fill": "orange",
+                    "stroke": "black"
+                  },
+                  "tag": "path"
+                },
+                "id": "pelican-bill",
+                "type": "add"
+              },
+              "error": null,
+              "index": 4,
+              "score": 1.0,
+              "state_hash": "sha256:8c345599e28030119a43affcf090c7826f0d4dcbbb49726935b340db0dffcc71",
+              "timestamp": "fixture:step:3"
+            },
+            {
+              "action": {
+                "id": "reference-complete",
+                "type": "checkpoint"
+              },
+              "error": null,
+              "index": 5,
+              "score": 1.0,
+              "state_hash": "sha256:8c345599e28030119a43affcf090c7826f0d4dcbbb49726935b340db0dffcc71",
+              "timestamp": "fixture:step:4"
+            }
+          ],
+          "trajectory_metrics": {
+            "area_under_curve": 0.4,
+            "best_score": 1.0,
+            "error_rate": 0.16666666666666666,
+            "final_score": 1.0,
+            "improvement": 1.0,
+            "initial_score": 0.0,
+            "recoveries": 0,
+            "regressions": 0,
+            "repeated_state_fraction": 0.3333333333333333,
+            "scored_steps": 5,
+            "steps": 6
+          },
+          "trial": {
+            "adapter_id": "pelican-canvas-scripted-fixture",
+            "artifact_id": "sha256:ffe22dfb342b5be3a6e79043e0b33c0e16e9ce615ed55f6fff726fd1335e85e0",
+            "attempts": 1,
+            "condition_id": "transfer",
+            "error_message": null,
+            "error_type": null,
+            "metadata": {
+              "evidence_kind": "synthetic-fixture",
+              "goal_success": true
+            },
+            "model_id": "fixture:scripted-policy",
+            "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+            "prompt_id": "fixture:8c345599e28030119a43affcf090c7826f0d4dcbbb49726935b340db0dffcc71",
+            "raw_response_hash": "sha256:e4019634b4fc51499e96630f62b19cfc29b52a366bcc1334eea6c0cdd4ba4221",
+            "scenario_id": "fixture:heldout-pelican",
+            "schema_version": "1.1.0",
+            "seed": 17,
+            "status": "success",
+            "task_id": "fixture:fixture:heldout-pelican:transfer",
+            "trial_id": "fixture:t16:c562b383436ba5680ab2c522941a72af6a70588d58797a49c8fbd07dee16d9bd"
+          },
+          "verified_goal_recovery": true
+        }
+      },
+      "comparison_id": "pelican-recovery",
+      "delta": {
+        "brier_score": 0.0,
+        "error_clearance_count": 0,
+        "error_rate": 0.0,
+        "final_score": 1.0,
+        "goal_success": 1,
+        "improvement": 1.0,
+        "repeated_state_fraction": -0.16666666666666669,
+        "state_preserving_actions": -1,
+        "verified_goal_recovery": 1
+      },
+      "pair_key": {
+        "max_steps": 8,
+        "model_id": "fixture:scripted-policy",
+        "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+        "runtime_hash": "sha256:07b807d65c1bd8aece5619a85fdbef7467e39f5437f05b31b9d1f902781b757c",
+        "scenario_id": "fixture:heldout-pelican",
+        "seed": 17,
+        "target_state_hash": "sha256:8c345599e28030119a43affcf090c7826f0d4dcbbb49726935b340db0dffcc71"
+      },
+      "role": "primary"
+    },
+    {
+      "arms": {
+        "baseline": {
+          "autonomous": {
+            "events": [
+              {
+                "action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "error": "KeyError: 'missing'",
+                "reward": -0.05,
+                "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "step": 0
+              },
+              {
+                "action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "step": 1
+              }
+            ],
+            "final_state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "final_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"480\" viewBox=\"0 0 640 480\"></svg>",
+            "recovery_count": 1,
+            "run_hash": "sha256:22079fb99cd4d7c1c8693a460bf6dc414636f05c53781ce9b81ba0ec287e9b95",
+            "terminated": true,
+            "termination_reason": "policy-complete"
+          },
+          "brier_score": 0.0625,
+          "error_clearance_count": 1,
+          "error_rate": 0.3333333333333333,
+          "executed_actions": 2,
+          "final_score": 0.0,
+          "goal_state_matches": false,
+          "goal_success": false,
+          "improvement": 0.0,
+          "planned_actions": 2,
+          "probability_success": 0.25,
+          "repeated_state_fraction": 0.6666666666666666,
+          "simulation": {
+            "error_count": 1,
+            "final_state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "final_svg_hash": "sha256:76fb94e81904276620929fe5a58d5e30aeb606f40a0a3c393b5bab2dad347322",
+            "receipt_hash": "sha256:8065a8aa5b4dc7d48f8a15fdb781845c2323881dec7fcc2bb0839d6ecdcead6a",
+            "schema_version": "1.0.0",
+            "seed": 17,
+            "steps": [
+              {
+                "error": "KeyError: 'missing'",
+                "executed_action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "index": 0,
+                "observation_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "reward": -0.05
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "index": 1,
+                "observation_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "requested_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "reward": 0.01
+              }
+            ]
+          },
+          "state_preserving_actions": 1,
+          "termination_reason": "policy-complete",
+          "trajectory": [
+            {
+              "action": {
+                "type": "initial-observation"
+              },
+              "error": null,
+              "index": 0,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:initial"
+            },
+            {
+              "action": {
+                "id": "missing",
+                "type": "delete"
+              },
+              "error": "KeyError: 'missing'",
+              "index": 1,
+              "score": null,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:step:0"
+            },
+            {
+              "action": {
+                "id": "reference-complete",
+                "type": "checkpoint"
+              },
+              "error": null,
+              "index": 2,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:step:1"
+            }
+          ],
+          "trajectory_metrics": {
+            "area_under_curve": 0.0,
+            "best_score": 0.0,
+            "error_rate": 0.3333333333333333,
+            "final_score": 0.0,
+            "improvement": 0.0,
+            "initial_score": 0.0,
+            "recoveries": 0,
+            "regressions": 0,
+            "repeated_state_fraction": 0.6666666666666666,
+            "scored_steps": 2,
+            "steps": 3
+          },
+          "trial": {
+            "adapter_id": "pelican-canvas-scripted-fixture",
+            "artifact_id": "sha256:76fb94e81904276620929fe5a58d5e30aeb606f40a0a3c393b5bab2dad347322",
+            "attempts": 1,
+            "condition_id": "baseline",
+            "error_message": null,
+            "error_type": null,
+            "metadata": {
+              "evidence_kind": "synthetic-fixture",
+              "goal_success": false
+            },
+            "model_id": "fixture:scripted-policy",
+            "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+            "prompt_id": "fixture:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "raw_response_hash": "sha256:e7d5d2ff3e5fe650e09fa696fa8e38e401150328a39511fd7d08bf58b961f88c",
+            "scenario_id": "fixture:heldout-frame",
+            "schema_version": "1.1.0",
+            "seed": 17,
+            "status": "success",
+            "task_id": "fixture:fixture:heldout-frame:baseline",
+            "trial_id": "fixture:t16:7216499918b5e50492c83552d182db7948848b7f04dcdcafe982b67546576420"
+          },
+          "verified_goal_recovery": false
+        },
+        "transfer": {
+          "autonomous": {
+            "events": [
+              {
+                "action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "error": "KeyError: 'missing'",
+                "reward": -0.05,
+                "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "step": 0
+              },
+              {
+                "action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "step": 1
+              },
+              {
+                "action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "step": 2
+              }
+            ],
+            "final_state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "final_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"480\" viewBox=\"0 0 640 480\"></svg>",
+            "recovery_count": 1,
+            "run_hash": "sha256:f32899b449a538b94139925871d58baf7fcfc7810b40e0d62cf9eab3e24dfd20",
+            "terminated": true,
+            "termination_reason": "policy-complete"
+          },
+          "brier_score": 0.5625,
+          "error_clearance_count": 1,
+          "error_rate": 0.25,
+          "executed_actions": 3,
+          "final_score": 0.0,
+          "goal_state_matches": false,
+          "goal_success": false,
+          "improvement": 0.0,
+          "planned_actions": 3,
+          "probability_success": 0.75,
+          "repeated_state_fraction": 0.75,
+          "simulation": {
+            "error_count": 1,
+            "final_state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "final_svg_hash": "sha256:76fb94e81904276620929fe5a58d5e30aeb606f40a0a3c393b5bab2dad347322",
+            "receipt_hash": "sha256:7b576381f4447d2624444b627948cac3b0393030849e65062a2bb8624dbaec7a",
+            "schema_version": "1.0.0",
+            "seed": 17,
+            "steps": [
+              {
+                "error": "KeyError: 'missing'",
+                "executed_action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "index": 0,
+                "observation_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "reward": -0.05
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "index": 1,
+                "observation_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "requested_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "reward": 0.01
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "index": 2,
+                "observation_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "requested_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "reward": 0.01
+              }
+            ]
+          },
+          "state_preserving_actions": 2,
+          "termination_reason": "policy-complete",
+          "trajectory": [
+            {
+              "action": {
+                "type": "initial-observation"
+              },
+              "error": null,
+              "index": 0,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:initial"
+            },
+            {
+              "action": {
+                "id": "missing",
+                "type": "delete"
+              },
+              "error": "KeyError: 'missing'",
+              "index": 1,
+              "score": null,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:step:0"
+            },
+            {
+              "action": {
+                "id": "reference-complete",
+                "type": "checkpoint"
+              },
+              "error": null,
+              "index": 2,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:step:1"
+            },
+            {
+              "action": {
+                "id": "reference-complete",
+                "type": "checkpoint"
+              },
+              "error": null,
+              "index": 3,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:step:2"
+            }
+          ],
+          "trajectory_metrics": {
+            "area_under_curve": 0.0,
+            "best_score": 0.0,
+            "error_rate": 0.25,
+            "final_score": 0.0,
+            "improvement": 0.0,
+            "initial_score": 0.0,
+            "recoveries": 0,
+            "regressions": 0,
+            "repeated_state_fraction": 0.75,
+            "scored_steps": 3,
+            "steps": 4
+          },
+          "trial": {
+            "adapter_id": "pelican-canvas-scripted-fixture",
+            "artifact_id": "sha256:76fb94e81904276620929fe5a58d5e30aeb606f40a0a3c393b5bab2dad347322",
+            "attempts": 1,
+            "condition_id": "transfer",
+            "error_message": null,
+            "error_type": null,
+            "metadata": {
+              "evidence_kind": "synthetic-fixture",
+              "goal_success": false
+            },
+            "model_id": "fixture:scripted-policy",
+            "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+            "prompt_id": "fixture:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "raw_response_hash": "sha256:bfc503cf336d651467d56ff1e7856d42d3eb18453754b16dd769b92b1141f431",
+            "scenario_id": "fixture:heldout-frame",
+            "schema_version": "1.1.0",
+            "seed": 17,
+            "status": "success",
+            "task_id": "fixture:fixture:heldout-frame:transfer",
+            "trial_id": "fixture:t16:9f1edd71690a43b2bc4549e57658805bbb490c5f1ec71badc0c9d78d425df41b"
+          },
+          "verified_goal_recovery": false
+        }
+      },
+      "comparison_id": "checkpoint-is-not-recovery",
+      "delta": {
+        "brier_score": 0.5,
+        "error_clearance_count": 0,
+        "error_rate": -0.08333333333333331,
+        "final_score": 0.0,
+        "goal_success": 0,
+        "improvement": 0.0,
+        "repeated_state_fraction": 0.08333333333333337,
+        "state_preserving_actions": 1,
+        "verified_goal_recovery": 0
+      },
+      "pair_key": {
+        "max_steps": 8,
+        "model_id": "fixture:scripted-policy",
+        "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+        "runtime_hash": "sha256:07b807d65c1bd8aece5619a85fdbef7467e39f5437f05b31b9d1f902781b757c",
+        "scenario_id": "fixture:heldout-frame",
+        "seed": 17,
+        "target_state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3"
+      },
+      "role": "attribution-control"
+    },
+    {
+      "arms": {
+        "baseline": {
+          "autonomous": {
+            "events": [
+              {
+                "action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "error": "KeyError: 'missing'",
+                "reward": -0.05,
+                "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "step": 0
+              },
+              {
+                "action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "step": 1
+              }
+            ],
+            "final_state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "final_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"480\" viewBox=\"0 0 640 480\"></svg>",
+            "recovery_count": 1,
+            "run_hash": "sha256:54b2449f475a729cbcfc4f71b296cf70f29a23d93e45d67fe0caf7904319049e",
+            "terminated": false,
+            "termination_reason": "step-budget-exhausted"
+          },
+          "brier_score": 0.0625,
+          "error_clearance_count": 1,
+          "error_rate": 0.3333333333333333,
+          "executed_actions": 2,
+          "final_score": 0.0,
+          "goal_state_matches": false,
+          "goal_success": false,
+          "improvement": 0.0,
+          "planned_actions": 3,
+          "probability_success": 0.25,
+          "repeated_state_fraction": 0.6666666666666666,
+          "simulation": {
+            "error_count": 1,
+            "final_state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+            "final_svg_hash": "sha256:76fb94e81904276620929fe5a58d5e30aeb606f40a0a3c393b5bab2dad347322",
+            "receipt_hash": "sha256:8065a8aa5b4dc7d48f8a15fdb781845c2323881dec7fcc2bb0839d6ecdcead6a",
+            "schema_version": "1.0.0",
+            "seed": 17,
+            "steps": [
+              {
+                "error": "KeyError: 'missing'",
+                "executed_action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "index": 0,
+                "observation_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "reward": -0.05
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "index": 1,
+                "observation_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "requested_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "reward": 0.01
+              }
+            ]
+          },
+          "state_preserving_actions": 1,
+          "termination_reason": "step-budget-exhausted",
+          "trajectory": [
+            {
+              "action": {
+                "type": "initial-observation"
+              },
+              "error": null,
+              "index": 0,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:initial"
+            },
+            {
+              "action": {
+                "id": "missing",
+                "type": "delete"
+              },
+              "error": "KeyError: 'missing'",
+              "index": 1,
+              "score": null,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:step:0"
+            },
+            {
+              "action": {
+                "id": "reference-complete",
+                "type": "checkpoint"
+              },
+              "error": null,
+              "index": 2,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:step:1"
+            }
+          ],
+          "trajectory_metrics": {
+            "area_under_curve": 0.0,
+            "best_score": 0.0,
+            "error_rate": 0.3333333333333333,
+            "final_score": 0.0,
+            "improvement": 0.0,
+            "initial_score": 0.0,
+            "recoveries": 0,
+            "regressions": 0,
+            "repeated_state_fraction": 0.6666666666666666,
+            "scored_steps": 2,
+            "steps": 3
+          },
+          "trial": {
+            "adapter_id": "pelican-canvas-scripted-fixture",
+            "artifact_id": "sha256:76fb94e81904276620929fe5a58d5e30aeb606f40a0a3c393b5bab2dad347322",
+            "attempts": 1,
+            "condition_id": "baseline",
+            "error_message": "step budget exhausted",
+            "error_type": "step-budget-exhausted",
+            "metadata": {
+              "evidence_kind": "synthetic-fixture",
+              "goal_success": false
+            },
+            "model_id": "fixture:scripted-policy",
+            "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+            "prompt_id": "fixture:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "raw_response_hash": "sha256:7ec7c43af81bbe729eb912c90bbfff4d6c263c3e2ff0c38dca2c399fb79246f9",
+            "scenario_id": "fixture:heldout-frame",
+            "schema_version": "1.1.0",
+            "seed": 17,
+            "status": "generation-failed",
+            "task_id": "fixture:fixture:heldout-frame:baseline",
+            "trial_id": "fixture:t16:688a5dc68e8322ff7bd794afe7d197697a6f81da33f6ce42ee908e4c5684ef0a"
+          },
+          "verified_goal_recovery": false
+        },
+        "transfer": {
+          "autonomous": {
+            "events": [
+              {
+                "action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "error": "KeyError: 'missing'",
+                "reward": -0.05,
+                "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "step": 0
+              },
+              {
+                "action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "step": 1
+              }
+            ],
+            "final_state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "final_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"480\" viewBox=\"0 0 640 480\"><path d=\"M170 330 L260 220 L335 330 L170 330 M260 220 L430 330\" fill=\"none\" id=\"frame\" stroke=\"black\"></path></svg>",
+            "recovery_count": 1,
+            "run_hash": "sha256:7f890ee5991c57aa8175bd96cdbcc74b8c4daf7ed00e0dd9df8e236cc3838ffc",
+            "terminated": false,
+            "termination_reason": "step-budget-exhausted"
+          },
+          "brier_score": 0.5625,
+          "error_clearance_count": 1,
+          "error_rate": 0.3333333333333333,
+          "executed_actions": 2,
+          "final_score": 1.0,
+          "goal_state_matches": true,
+          "goal_success": false,
+          "improvement": 1.0,
+          "planned_actions": 3,
+          "probability_success": 0.75,
+          "repeated_state_fraction": 0.3333333333333333,
+          "simulation": {
+            "error_count": 1,
+            "final_state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "final_svg_hash": "sha256:2ebd35abd4b7b3f6f914052a1ad0ce0df15f1dd6687f0b3201fb5fe900f54138",
+            "receipt_hash": "sha256:73cf39c341dd6369c2def68507a31a8060410144b9727f56380d571e012d2fe0",
+            "schema_version": "1.0.0",
+            "seed": 17,
+            "steps": [
+              {
+                "error": "KeyError: 'missing'",
+                "executed_action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "index": 0,
+                "observation_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "reward": -0.05
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "index": 1,
+                "observation_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "reward": 0.01
+              }
+            ]
+          },
+          "state_preserving_actions": 0,
+          "termination_reason": "step-budget-exhausted",
+          "trajectory": [
+            {
+              "action": {
+                "type": "initial-observation"
+              },
+              "error": null,
+              "index": 0,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:initial"
+            },
+            {
+              "action": {
+                "id": "missing",
+                "type": "delete"
+              },
+              "error": "KeyError: 'missing'",
+              "index": 1,
+              "score": null,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:step:0"
+            },
+            {
+              "action": {
+                "element": {
+                  "attributes": {
+                    "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                    "fill": "none",
+                    "stroke": "black"
+                  },
+                  "tag": "path"
+                },
+                "id": "frame",
+                "type": "add"
+              },
+              "error": null,
+              "index": 2,
+              "score": 1.0,
+              "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+              "timestamp": "fixture:step:1"
+            }
+          ],
+          "trajectory_metrics": {
+            "area_under_curve": 0.5,
+            "best_score": 1.0,
+            "error_rate": 0.3333333333333333,
+            "final_score": 1.0,
+            "improvement": 1.0,
+            "initial_score": 0.0,
+            "recoveries": 0,
+            "regressions": 0,
+            "repeated_state_fraction": 0.3333333333333333,
+            "scored_steps": 2,
+            "steps": 3
+          },
+          "trial": {
+            "adapter_id": "pelican-canvas-scripted-fixture",
+            "artifact_id": "sha256:2ebd35abd4b7b3f6f914052a1ad0ce0df15f1dd6687f0b3201fb5fe900f54138",
+            "attempts": 1,
+            "condition_id": "transfer",
+            "error_message": "step budget exhausted",
+            "error_type": "step-budget-exhausted",
+            "metadata": {
+              "evidence_kind": "synthetic-fixture",
+              "goal_success": false
+            },
+            "model_id": "fixture:scripted-policy",
+            "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+            "prompt_id": "fixture:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "raw_response_hash": "sha256:d63a0422ac269860a9945080530e2b731bae0f2b77e3feaf72cb257b47dbae9a",
+            "scenario_id": "fixture:heldout-frame",
+            "schema_version": "1.1.0",
+            "seed": 17,
+            "status": "generation-failed",
+            "task_id": "fixture:fixture:heldout-frame:transfer",
+            "trial_id": "fixture:t16:cde6e3793e4daf30c02171cf26a4cce9becd55b78ce989a48a73ae611fa9f427"
+          },
+          "verified_goal_recovery": false
+        }
+      },
+      "comparison_id": "budget-exhaustion",
+      "delta": {
+        "brier_score": 0.5,
+        "error_clearance_count": 0,
+        "error_rate": 0.0,
+        "final_score": 1.0,
+        "goal_success": 0,
+        "improvement": 1.0,
+        "repeated_state_fraction": -0.3333333333333333,
+        "state_preserving_actions": -1,
+        "verified_goal_recovery": 0
+      },
+      "pair_key": {
+        "max_steps": 2,
+        "model_id": "fixture:scripted-policy",
+        "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+        "runtime_hash": "sha256:07b807d65c1bd8aece5619a85fdbef7467e39f5437f05b31b9d1f902781b757c",
+        "scenario_id": "fixture:heldout-frame",
+        "seed": 17,
+        "target_state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3"
+      },
+      "role": "attribution-control"
+    },
+    {
+      "arms": {
+        "baseline": {
+          "autonomous": {
+            "events": [
+              {
+                "action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "step": 0
+              },
+              {
+                "action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "step": 1
+              },
+              {
+                "action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "error": "KeyError: 'missing'",
+                "reward": -0.05,
+                "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "step": 2
+              }
+            ],
+            "final_state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "final_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"480\" viewBox=\"0 0 640 480\"><path d=\"M170 330 L260 220 L335 330 L170 330 M260 220 L430 330\" fill=\"none\" id=\"frame\" stroke=\"black\"></path></svg>",
+            "recovery_count": 0,
+            "run_hash": "sha256:a1c0ed5848846da982e0006dc108c2590acae4f6b86b4afe7b1840c7b9a0518d",
+            "terminated": true,
+            "termination_reason": "policy-complete"
+          },
+          "brier_score": 0.0625,
+          "error_clearance_count": 0,
+          "error_rate": 0.25,
+          "executed_actions": 3,
+          "final_score": 1.0,
+          "goal_state_matches": true,
+          "goal_success": false,
+          "improvement": 1.0,
+          "planned_actions": 3,
+          "probability_success": 0.25,
+          "repeated_state_fraction": 0.5,
+          "simulation": {
+            "error_count": 1,
+            "final_state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "final_svg_hash": "sha256:2ebd35abd4b7b3f6f914052a1ad0ce0df15f1dd6687f0b3201fb5fe900f54138",
+            "receipt_hash": "sha256:db261dcfd7663e6f22682ed70a67806efa959598037fe75266896b7393423394",
+            "schema_version": "1.0.0",
+            "seed": 17,
+            "steps": [
+              {
+                "error": null,
+                "executed_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "index": 0,
+                "observation_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "reward": 0.01
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "index": 1,
+                "observation_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "requested_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "reward": 0.01
+              },
+              {
+                "error": "KeyError: 'missing'",
+                "executed_action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "index": 2,
+                "observation_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "requested_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "reward": -0.05
+              }
+            ]
+          },
+          "state_preserving_actions": 1,
+          "termination_reason": "policy-complete",
+          "trajectory": [
+            {
+              "action": {
+                "type": "initial-observation"
+              },
+              "error": null,
+              "index": 0,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:initial"
+            },
+            {
+              "action": {
+                "element": {
+                  "attributes": {
+                    "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                    "fill": "none",
+                    "stroke": "black"
+                  },
+                  "tag": "path"
+                },
+                "id": "frame",
+                "type": "add"
+              },
+              "error": null,
+              "index": 1,
+              "score": 1.0,
+              "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+              "timestamp": "fixture:step:0"
+            },
+            {
+              "action": {
+                "id": "reference-complete",
+                "type": "checkpoint"
+              },
+              "error": null,
+              "index": 2,
+              "score": 1.0,
+              "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+              "timestamp": "fixture:step:1"
+            },
+            {
+              "action": {
+                "id": "missing",
+                "type": "delete"
+              },
+              "error": "KeyError: 'missing'",
+              "index": 3,
+              "score": null,
+              "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+              "timestamp": "fixture:step:2"
+            }
+          ],
+          "trajectory_metrics": {
+            "area_under_curve": 0.6666666666666666,
+            "best_score": 1.0,
+            "error_rate": 0.25,
+            "final_score": 1.0,
+            "improvement": 1.0,
+            "initial_score": 0.0,
+            "recoveries": 0,
+            "regressions": 0,
+            "repeated_state_fraction": 0.5,
+            "scored_steps": 3,
+            "steps": 4
+          },
+          "trial": {
+            "adapter_id": "pelican-canvas-scripted-fixture",
+            "artifact_id": "sha256:2ebd35abd4b7b3f6f914052a1ad0ce0df15f1dd6687f0b3201fb5fe900f54138",
+            "attempts": 1,
+            "condition_id": "baseline",
+            "error_message": "KeyError: 'missing'",
+            "error_type": "terminal-action-error",
+            "metadata": {
+              "evidence_kind": "synthetic-fixture",
+              "goal_success": false
+            },
+            "model_id": "fixture:scripted-policy",
+            "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+            "prompt_id": "fixture:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "raw_response_hash": "sha256:51ccc03ce57ac7b643ee324387237ffe57e420d79831cbe0929003e7a0ddfa33",
+            "scenario_id": "fixture:heldout-frame",
+            "schema_version": "1.1.0",
+            "seed": 17,
+            "status": "generation-failed",
+            "task_id": "fixture:fixture:heldout-frame:baseline",
+            "trial_id": "fixture:t16:d4dce57b5a44350a42e565b76db81a11c488e0f056390002e13cab6f624bd26b"
+          },
+          "verified_goal_recovery": false
+        },
+        "transfer": {
+          "autonomous": {
+            "events": [
+              {
+                "action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "step": 0
+              },
+              {
+                "action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "step": 1
+              },
+              {
+                "action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "error": "KeyError: 'missing'",
+                "reward": -0.05,
+                "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "step": 2
+              }
+            ],
+            "final_state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "final_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"480\" viewBox=\"0 0 640 480\"><path d=\"M170 330 L260 220 L335 330 L170 330 M260 220 L430 330\" fill=\"none\" id=\"frame\" stroke=\"black\"></path></svg>",
+            "recovery_count": 0,
+            "run_hash": "sha256:a1c0ed5848846da982e0006dc108c2590acae4f6b86b4afe7b1840c7b9a0518d",
+            "terminated": true,
+            "termination_reason": "policy-complete"
+          },
+          "brier_score": 0.5625,
+          "error_clearance_count": 0,
+          "error_rate": 0.25,
+          "executed_actions": 3,
+          "final_score": 1.0,
+          "goal_state_matches": true,
+          "goal_success": false,
+          "improvement": 1.0,
+          "planned_actions": 3,
+          "probability_success": 0.75,
+          "repeated_state_fraction": 0.5,
+          "simulation": {
+            "error_count": 1,
+            "final_state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "final_svg_hash": "sha256:2ebd35abd4b7b3f6f914052a1ad0ce0df15f1dd6687f0b3201fb5fe900f54138",
+            "receipt_hash": "sha256:db261dcfd7663e6f22682ed70a67806efa959598037fe75266896b7393423394",
+            "schema_version": "1.0.0",
+            "seed": 17,
+            "steps": [
+              {
+                "error": null,
+                "executed_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "index": 0,
+                "observation_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "reward": 0.01
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "index": 1,
+                "observation_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "requested_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "reward": 0.01
+              },
+              {
+                "error": "KeyError: 'missing'",
+                "executed_action": {
+                  "id": "missing",
+                  "type": "delete"
+                },
+                "index": 2,
+                "observation_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "requested_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "reward": -0.05
+              }
+            ]
+          },
+          "state_preserving_actions": 1,
+          "termination_reason": "policy-complete",
+          "trajectory": [
+            {
+              "action": {
+                "type": "initial-observation"
+              },
+              "error": null,
+              "index": 0,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:initial"
+            },
+            {
+              "action": {
+                "element": {
+                  "attributes": {
+                    "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                    "fill": "none",
+                    "stroke": "black"
+                  },
+                  "tag": "path"
+                },
+                "id": "frame",
+                "type": "add"
+              },
+              "error": null,
+              "index": 1,
+              "score": 1.0,
+              "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+              "timestamp": "fixture:step:0"
+            },
+            {
+              "action": {
+                "id": "reference-complete",
+                "type": "checkpoint"
+              },
+              "error": null,
+              "index": 2,
+              "score": 1.0,
+              "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+              "timestamp": "fixture:step:1"
+            },
+            {
+              "action": {
+                "id": "missing",
+                "type": "delete"
+              },
+              "error": "KeyError: 'missing'",
+              "index": 3,
+              "score": null,
+              "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+              "timestamp": "fixture:step:2"
+            }
+          ],
+          "trajectory_metrics": {
+            "area_under_curve": 0.6666666666666666,
+            "best_score": 1.0,
+            "error_rate": 0.25,
+            "final_score": 1.0,
+            "improvement": 1.0,
+            "initial_score": 0.0,
+            "recoveries": 0,
+            "regressions": 0,
+            "repeated_state_fraction": 0.5,
+            "scored_steps": 3,
+            "steps": 4
+          },
+          "trial": {
+            "adapter_id": "pelican-canvas-scripted-fixture",
+            "artifact_id": "sha256:2ebd35abd4b7b3f6f914052a1ad0ce0df15f1dd6687f0b3201fb5fe900f54138",
+            "attempts": 1,
+            "condition_id": "transfer",
+            "error_message": "KeyError: 'missing'",
+            "error_type": "terminal-action-error",
+            "metadata": {
+              "evidence_kind": "synthetic-fixture",
+              "goal_success": false
+            },
+            "model_id": "fixture:scripted-policy",
+            "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+            "prompt_id": "fixture:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "raw_response_hash": "sha256:51ccc03ce57ac7b643ee324387237ffe57e420d79831cbe0929003e7a0ddfa33",
+            "scenario_id": "fixture:heldout-frame",
+            "schema_version": "1.1.0",
+            "seed": 17,
+            "status": "generation-failed",
+            "task_id": "fixture:fixture:heldout-frame:transfer",
+            "trial_id": "fixture:t16:a6882df69c3b8390e0c47a5c7a48c0b7819c2907d8c1112afade8b261648a5fa"
+          },
+          "verified_goal_recovery": false
+        }
+      },
+      "comparison_id": "terminal-error",
+      "delta": {
+        "brier_score": 0.5,
+        "error_clearance_count": 0,
+        "error_rate": 0.0,
+        "final_score": 0.0,
+        "goal_success": 0,
+        "improvement": 0.0,
+        "repeated_state_fraction": 0.0,
+        "state_preserving_actions": 0,
+        "verified_goal_recovery": 0
+      },
+      "pair_key": {
+        "max_steps": 8,
+        "model_id": "fixture:scripted-policy",
+        "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+        "runtime_hash": "sha256:07b807d65c1bd8aece5619a85fdbef7467e39f5437f05b31b9d1f902781b757c",
+        "scenario_id": "fixture:heldout-frame",
+        "seed": 17,
+        "target_state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3"
+      },
+      "role": "attribution-control"
+    },
+    {
+      "arms": {
+        "baseline": {
+          "autonomous": {
+            "events": [
+              {
+                "action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "step": 0
+              },
+              {
+                "action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "step": 1
+              }
+            ],
+            "final_state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "final_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"480\" viewBox=\"0 0 640 480\"><path d=\"M170 330 L260 220 L335 330 L170 330 M260 220 L430 330\" fill=\"none\" id=\"frame\" stroke=\"black\"></path></svg>",
+            "recovery_count": 0,
+            "run_hash": "sha256:6a960fd81eef8f40adb5327e2eaf31ddb21e7f0905908183ac688237e19ab186",
+            "terminated": true,
+            "termination_reason": "policy-complete"
+          },
+          "brier_score": 0.5625,
+          "error_clearance_count": 0,
+          "error_rate": 0.0,
+          "executed_actions": 2,
+          "final_score": 1.0,
+          "goal_state_matches": true,
+          "goal_success": true,
+          "improvement": 1.0,
+          "planned_actions": 2,
+          "probability_success": 0.25,
+          "repeated_state_fraction": 0.3333333333333333,
+          "simulation": {
+            "error_count": 0,
+            "final_state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "final_svg_hash": "sha256:2ebd35abd4b7b3f6f914052a1ad0ce0df15f1dd6687f0b3201fb5fe900f54138",
+            "receipt_hash": "sha256:1b646bec72baf65c3d1f3979fd63103d5f99b8c0a59b01fccba773d0fdbc386a",
+            "schema_version": "1.0.0",
+            "seed": 17,
+            "steps": [
+              {
+                "error": null,
+                "executed_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "index": 0,
+                "observation_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "reward": 0.01
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "index": 1,
+                "observation_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "requested_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "reward": 0.01
+              }
+            ]
+          },
+          "state_preserving_actions": 1,
+          "termination_reason": "policy-complete",
+          "trajectory": [
+            {
+              "action": {
+                "type": "initial-observation"
+              },
+              "error": null,
+              "index": 0,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:initial"
+            },
+            {
+              "action": {
+                "element": {
+                  "attributes": {
+                    "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                    "fill": "none",
+                    "stroke": "black"
+                  },
+                  "tag": "path"
+                },
+                "id": "frame",
+                "type": "add"
+              },
+              "error": null,
+              "index": 1,
+              "score": 1.0,
+              "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+              "timestamp": "fixture:step:0"
+            },
+            {
+              "action": {
+                "id": "reference-complete",
+                "type": "checkpoint"
+              },
+              "error": null,
+              "index": 2,
+              "score": 1.0,
+              "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+              "timestamp": "fixture:step:1"
+            }
+          ],
+          "trajectory_metrics": {
+            "area_under_curve": 0.6666666666666666,
+            "best_score": 1.0,
+            "error_rate": 0.0,
+            "final_score": 1.0,
+            "improvement": 1.0,
+            "initial_score": 0.0,
+            "recoveries": 0,
+            "regressions": 0,
+            "repeated_state_fraction": 0.3333333333333333,
+            "scored_steps": 3,
+            "steps": 3
+          },
+          "trial": {
+            "adapter_id": "pelican-canvas-scripted-fixture",
+            "artifact_id": "sha256:2ebd35abd4b7b3f6f914052a1ad0ce0df15f1dd6687f0b3201fb5fe900f54138",
+            "attempts": 1,
+            "condition_id": "baseline",
+            "error_message": null,
+            "error_type": null,
+            "metadata": {
+              "evidence_kind": "synthetic-fixture",
+              "goal_success": true
+            },
+            "model_id": "fixture:scripted-policy",
+            "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+            "prompt_id": "fixture:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "raw_response_hash": "sha256:67321eef65c66a73e45f3f1e673d1cdd1d052a5fba08027b109905a333a8245a",
+            "scenario_id": "fixture:heldout-frame",
+            "schema_version": "1.1.0",
+            "seed": 17,
+            "status": "success",
+            "task_id": "fixture:fixture:heldout-frame:baseline",
+            "trial_id": "fixture:t16:a843c4fcbfa9c2bbb43bf6ec9e5609135a461573bae73367c597bb11dbfc8faa"
+          },
+          "verified_goal_recovery": false
+        },
+        "transfer": {
+          "autonomous": {
+            "events": [
+              {
+                "action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "step": 0
+              },
+              {
+                "action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "error": null,
+                "reward": 0.01,
+                "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "step": 1
+              }
+            ],
+            "final_state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "final_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"480\" viewBox=\"0 0 640 480\"><path d=\"M170 330 L260 220 L335 330 L170 330 M260 220 L430 330\" fill=\"none\" id=\"frame\" stroke=\"black\"></path></svg>",
+            "recovery_count": 0,
+            "run_hash": "sha256:6a960fd81eef8f40adb5327e2eaf31ddb21e7f0905908183ac688237e19ab186",
+            "terminated": true,
+            "termination_reason": "policy-complete"
+          },
+          "brier_score": 0.0625,
+          "error_clearance_count": 0,
+          "error_rate": 0.0,
+          "executed_actions": 2,
+          "final_score": 1.0,
+          "goal_state_matches": true,
+          "goal_success": true,
+          "improvement": 1.0,
+          "planned_actions": 2,
+          "probability_success": 0.75,
+          "repeated_state_fraction": 0.3333333333333333,
+          "simulation": {
+            "error_count": 0,
+            "final_state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "final_svg_hash": "sha256:2ebd35abd4b7b3f6f914052a1ad0ce0df15f1dd6687f0b3201fb5fe900f54138",
+            "receipt_hash": "sha256:1b646bec72baf65c3d1f3979fd63103d5f99b8c0a59b01fccba773d0fdbc386a",
+            "schema_version": "1.0.0",
+            "seed": 17,
+            "steps": [
+              {
+                "error": null,
+                "executed_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "index": 0,
+                "observation_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "requested_action": {
+                  "element": {
+                    "attributes": {
+                      "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                      "fill": "none",
+                      "stroke": "black"
+                    },
+                    "tag": "path"
+                  },
+                  "id": "frame",
+                  "type": "add"
+                },
+                "reward": 0.01
+              },
+              {
+                "error": null,
+                "executed_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "index": 1,
+                "observation_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+                "requested_action": {
+                  "id": "reference-complete",
+                  "type": "checkpoint"
+                },
+                "reward": 0.01
+              }
+            ]
+          },
+          "state_preserving_actions": 1,
+          "termination_reason": "policy-complete",
+          "trajectory": [
+            {
+              "action": {
+                "type": "initial-observation"
+              },
+              "error": null,
+              "index": 0,
+              "score": 0.0,
+              "state_hash": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+              "timestamp": "fixture:initial"
+            },
+            {
+              "action": {
+                "element": {
+                  "attributes": {
+                    "d": "M170 330 L260 220 L335 330 L170 330 M260 220 L430 330",
+                    "fill": "none",
+                    "stroke": "black"
+                  },
+                  "tag": "path"
+                },
+                "id": "frame",
+                "type": "add"
+              },
+              "error": null,
+              "index": 1,
+              "score": 1.0,
+              "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+              "timestamp": "fixture:step:0"
+            },
+            {
+              "action": {
+                "id": "reference-complete",
+                "type": "checkpoint"
+              },
+              "error": null,
+              "index": 2,
+              "score": 1.0,
+              "state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+              "timestamp": "fixture:step:1"
+            }
+          ],
+          "trajectory_metrics": {
+            "area_under_curve": 0.6666666666666666,
+            "best_score": 1.0,
+            "error_rate": 0.0,
+            "final_score": 1.0,
+            "improvement": 1.0,
+            "initial_score": 0.0,
+            "recoveries": 0,
+            "regressions": 0,
+            "repeated_state_fraction": 0.3333333333333333,
+            "scored_steps": 3,
+            "steps": 3
+          },
+          "trial": {
+            "adapter_id": "pelican-canvas-scripted-fixture",
+            "artifact_id": "sha256:2ebd35abd4b7b3f6f914052a1ad0ce0df15f1dd6687f0b3201fb5fe900f54138",
+            "attempts": 1,
+            "condition_id": "transfer",
+            "error_message": null,
+            "error_type": null,
+            "metadata": {
+              "evidence_kind": "synthetic-fixture",
+              "goal_success": true
+            },
+            "model_id": "fixture:scripted-policy",
+            "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+            "prompt_id": "fixture:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3",
+            "raw_response_hash": "sha256:67321eef65c66a73e45f3f1e673d1cdd1d052a5fba08027b109905a333a8245a",
+            "scenario_id": "fixture:heldout-frame",
+            "schema_version": "1.1.0",
+            "seed": 17,
+            "status": "success",
+            "task_id": "fixture:fixture:heldout-frame:transfer",
+            "trial_id": "fixture:t16:12e8082139c8273072d6e7cb2dc6bfe14982f1cbf67348cc412dd039ea87a88c"
+          },
+          "verified_goal_recovery": false
+        }
+      },
+      "comparison_id": "no-fault-control",
+      "delta": {
+        "brier_score": -0.5,
+        "error_clearance_count": 0,
+        "error_rate": 0.0,
+        "final_score": 0.0,
+        "goal_success": 0,
+        "improvement": 0.0,
+        "repeated_state_fraction": 0.0,
+        "state_preserving_actions": 0,
+        "verified_goal_recovery": 0
+      },
+      "pair_key": {
+        "max_steps": 8,
+        "model_id": "fixture:scripted-policy",
+        "model_revision": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+        "runtime_hash": "sha256:07b807d65c1bd8aece5619a85fdbef7467e39f5437f05b31b9d1f902781b757c",
+        "scenario_id": "fixture:heldout-frame",
+        "seed": 17,
+        "target_state_hash": "sha256:ed0310a6fb91b34521f1929f5edd4345b52e5b3a4d391d477c31bccd377867a3"
+      },
+      "role": "attribution-control"
+    }
+  ],
+  "empirical_transfer_demonstrated": false,
+  "evidence_kind": "synthetic-fixture",
+  "evidence_level": "E2",
+  "learning_ledger_reference": "https://github.com/edithatogo/pelican-bench/blob/06713ef8a630492d5d27075365a7b7fec863acd3/conductor/learning-ledger.jsonl",
+  "mean_brier_all_attempts": 0.22916666666666666,
+  "packet_hash": "sha256:058c884ef258301cbd790ac5fe23fa9b1429099cc17b9ecb3e497a3b35be526a",
+  "primary_mean_delta": {
+    "brier_score": 0.0,
+    "error_clearance_count": 0,
+    "error_rate": 0.0,
+    "final_score": 1.0,
+    "goal_success": 1,
+    "improvement": 1.0,
+    "repeated_state_fraction": -0.20833333333333334,
+    "state_preserving_actions": -1,
+    "verified_goal_recovery": 1
+  },
+  "primary_scenarios": 2,
+  "report_hash": "sha256:315be87e1562ad2b518948da47e06eefc3914de3d87d57ba876f8eb0192fe258",
+  "runtime": {
+    "python": "3.14.11",
+    "source_hashes": {
+      "pyproject.toml": "sha256:c3c7372dae54b1588370166ef71bb91b9a54275782ac0595bc8b3c098fc0bb3a",
+      "scripts/replay_t16_transfer.py": "sha256:e1716b770a36f60c22552765d74e79b8cd98929930feb324b8945bcf51461529",
+      "src/pelicanbench/autonomous.py": "sha256:4f226f1ef1b92e27011b53763c1541d08fab437c0459639dde85836fa1f5f9a1",
+      "src/pelicanbench/canvas.py": "sha256:5a0e1bf5fd8e47a6c926de04ad09aedd69086caff95065d403580aeb880ca338",
+      "src/pelicanbench/environments.py": "sha256:456fac066cefb34caa461548b25f9f6510abfd80b3fd69851e4cb7fe6df8fc07",
+      "src/pelicanbench/io.py": "sha256:39b1f7c0dad9765ba2b51c0f0253ff98008c3283e1e141c5e2f28a76c4ae6014",
+      "src/pelicanbench/models.py": "sha256:8f59118fe8c926a18125e8f64e2c435c3c939236c81b3c9345eba136c7996e3a",
+      "src/pelicanbench/self_learning.py": "sha256:0a52d4fa6077eb676a3eee35e8f171702446137c3d310ba16eba986482e1017c",
+      "src/pelicanbench/simulation.py": "sha256:a8cdcbb2ad24978fcfdca938319c37d4871958a6cdd67a99fe24f0cc81bee95f",
+      "src/pelicanbench/trajectory.py": "sha256:e31b584c4b4ffb3bea6692af4e0768a1f8b20ab9f52585dbc0c9b8fbf1dca1be",
+      "uv.lock": "sha256:dcc69a7a7779ab25439f6d958bcf711dea4db589323feb63999257767a50074d"
+    }
+  },
+  "schema_version": "pelicanbench.t16-replay-report.v1",
+  "uncertainty": "Not estimated: deterministic scripted fixtures are not an empirical sample"
+}

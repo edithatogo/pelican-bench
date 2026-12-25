@@ -33,6 +33,8 @@ def prepare(bundle: Path, provider: Path) -> None:
     metadata = json.loads((source / "metadata.json").read_text())
     if metadata["submission_status"] != "not-submitted":
         raise ValueError("only non-submitted manuscript preparation is supported")
+    if not isinstance(metadata.get("abstract"), str) or not metadata["abstract"].strip():
+        raise ValueError("the authored manuscript abstract is required before preparation")
     destination = provider / "publishing/arxiv/paper"
     preserved = {"latexmkrc", "readiness-manifest.json"}
     if not all((destination / name).is_file() for name in preserved):
@@ -46,11 +48,14 @@ def prepare(bundle: Path, provider: Path) -> None:
             path.unlink()
     for name in ("main.tex", "references.bib"):
         shutil.copyfile(source / name, destination / name)
+    # Native figure sources are manuscript inputs, not template examples.
+    if (source / "figures").is_dir():
+        shutil.copytree(source / "figures", destination / "figures")
     shutil.copyfile(source / "metadata.json", destination / "pelicanbench-metadata-provenance.json")
     mapped = {
         "title": metadata["title"],
         "authors": metadata["authors"],
-        "abstract": "Methods and software alpha; empirical calibration remains outstanding.",
+        "abstract": metadata["abstract"],
         "categories": [metadata["primary_category"], *metadata["secondary_categories"]],
         "license": metadata["license_decision"],
         "comments": "Review preparation only. Authorship, category and license decisions remain open.",

@@ -29,6 +29,16 @@
 
 **Current limitation:** Learning governance and trajectory metrics exist; empirical agent transfer studies remain outstanding.
 
+### Qualification package — 20 December 2026
+
+- [x] Task: Qualify bounded action/fault replay and retain historical valid receipt bytes. Final focused simulation checks: 68 passed; historical receipts are byte-identical. See [verification receipt](study/verification.json).
+- [x] Task: Replay the fixed public baseline/transfer packet with held-out identity/content checks, matched faults/budgets, complete failed-attempt retention, separate recovery attribution and predeclared calibration. Two identical replays retained all 12 attempts. See [study protocol](study/protocol.md), [fixture packet](study/fixture-packet.json), and [replay evidence](study/fixture-replay.json).
+- [x] Task: Complete bounded independent review and corrective retesting. Separate-agent verification passed 94 focused tests, checked all 12 response/artifact/simulation digests and left no scoped blocking finding. This is same-environment E2 evidence, not human or E4 review. See [review receipt](study/independent-review.json).
+- [~] Task: Complete the unchanged full harness and hosted checks on the final candidate. Earlier executor interruptions and the local run started before the final correction do not establish this gate. Protected receiving remains with the designated integrator.
+- [!] Task: Execute and independently verify an admitted prospective cross-task model study. The T16 study owner needs current T10 model/runtime admission, approved execution scope, a reviewed frozen prospective protocol and actual matched responses/trajectories. Scripted fixtures cannot close this gate.
+
+The current source was reconciled against remote main `06713ef8a630492d5d27075365a7b7fec863acd3`, received in PR #266. The unchanged local baseline passed 70 focused T16 tests in the locked Python 3.14.11 environment. Those results apply to the baseline only. The packet retains E2 authority and does not change phase status, normative scores, frozen benchmark inputs, the shared registry, or the learning ledger.
+
 ## P3 Hardened
 
 **Phase state:** `planned`

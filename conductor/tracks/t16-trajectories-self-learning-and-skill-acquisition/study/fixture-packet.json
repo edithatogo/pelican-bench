@@ -1,0 +1,292 @@
+{
+  "schema_version": "pelicanbench.t16-replay.v1",
+  "evidence_kind": "synthetic-fixture",
+  "source_main": "06713ef8a630492d5d27075365a7b7fec863acd3",
+  "learning_ledger_reference": "https://github.com/edithatogo/pelican-bench/blob/06713ef8a630492d5d27075365a7b7fec863acd3/conductor/learning-ledger.jsonl",
+  "reference_source_blob": "cd2f472d8f6d64f1a46e119306a61cddc1ef0eb6",
+  "acquisition": [
+    {
+      "scenario_id": "fixture:acquire-wheel",
+      "target_indices": [
+        0
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_id": "frame-recovery",
+      "role": "primary",
+      "scenario_id": "fixture:heldout-frame",
+      "target_indices": [
+        2
+      ],
+      "seed": 17,
+      "max_steps": 8,
+      "arms": [
+        {
+          "condition_id": "baseline",
+          "action_indices": [
+            2,
+            8,
+            8
+          ],
+          "faults": [
+            {
+              "index": 0,
+              "replacement": {
+                "type": "delete",
+                "id": "missing"
+              }
+            }
+          ],
+          "probability_success": 0.25
+        },
+        {
+          "condition_id": "transfer",
+          "action_indices": [
+            2,
+            2,
+            8
+          ],
+          "faults": [
+            {
+              "index": 0,
+              "replacement": {
+                "type": "delete",
+                "id": "missing"
+              }
+            }
+          ],
+          "probability_success": 0.75
+        }
+      ]
+    },
+    {
+      "comparison_id": "pelican-recovery",
+      "role": "primary",
+      "scenario_id": "fixture:heldout-pelican",
+      "target_indices": [
+        3,
+        4,
+        5
+      ],
+      "seed": 17,
+      "max_steps": 8,
+      "arms": [
+        {
+          "condition_id": "baseline",
+          "action_indices": [
+            3,
+            8,
+            4,
+            5,
+            8
+          ],
+          "faults": [
+            {
+              "index": 0,
+              "replacement": {
+                "type": "delete",
+                "id": "missing"
+              }
+            }
+          ],
+          "probability_success": 0.25
+        },
+        {
+          "condition_id": "transfer",
+          "action_indices": [
+            3,
+            3,
+            4,
+            5,
+            8
+          ],
+          "faults": [
+            {
+              "index": 0,
+              "replacement": {
+                "type": "delete",
+                "id": "missing"
+              }
+            }
+          ],
+          "probability_success": 0.75
+        }
+      ]
+    },
+    {
+      "comparison_id": "checkpoint-is-not-recovery",
+      "role": "attribution-control",
+      "scenario_id": "fixture:heldout-frame",
+      "target_indices": [
+        2
+      ],
+      "seed": 17,
+      "max_steps": 8,
+      "arms": [
+        {
+          "condition_id": "baseline",
+          "action_indices": [
+            2,
+            8
+          ],
+          "faults": [
+            {
+              "index": 0,
+              "replacement": {
+                "type": "delete",
+                "id": "missing"
+              }
+            }
+          ],
+          "probability_success": 0.25
+        },
+        {
+          "condition_id": "transfer",
+          "action_indices": [
+            2,
+            8,
+            8
+          ],
+          "faults": [
+            {
+              "index": 0,
+              "replacement": {
+                "type": "delete",
+                "id": "missing"
+              }
+            }
+          ],
+          "probability_success": 0.75
+        }
+      ]
+    },
+    {
+      "comparison_id": "budget-exhaustion",
+      "role": "attribution-control",
+      "scenario_id": "fixture:heldout-frame",
+      "target_indices": [
+        2
+      ],
+      "seed": 17,
+      "max_steps": 2,
+      "arms": [
+        {
+          "condition_id": "baseline",
+          "action_indices": [
+            2,
+            8,
+            8
+          ],
+          "faults": [
+            {
+              "index": 0,
+              "replacement": {
+                "type": "delete",
+                "id": "missing"
+              }
+            }
+          ],
+          "probability_success": 0.25
+        },
+        {
+          "condition_id": "transfer",
+          "action_indices": [
+            2,
+            2,
+            8
+          ],
+          "faults": [
+            {
+              "index": 0,
+              "replacement": {
+                "type": "delete",
+                "id": "missing"
+              }
+            }
+          ],
+          "probability_success": 0.75
+        }
+      ]
+    },
+    {
+      "comparison_id": "terminal-error",
+      "role": "attribution-control",
+      "scenario_id": "fixture:heldout-frame",
+      "target_indices": [
+        2
+      ],
+      "seed": 17,
+      "max_steps": 8,
+      "arms": [
+        {
+          "condition_id": "baseline",
+          "action_indices": [
+            2,
+            8,
+            8
+          ],
+          "faults": [
+            {
+              "index": 2,
+              "replacement": {
+                "type": "delete",
+                "id": "missing"
+              }
+            }
+          ],
+          "probability_success": 0.25
+        },
+        {
+          "condition_id": "transfer",
+          "action_indices": [
+            2,
+            8,
+            8
+          ],
+          "faults": [
+            {
+              "index": 2,
+              "replacement": {
+                "type": "delete",
+                "id": "missing"
+              }
+            }
+          ],
+          "probability_success": 0.75
+        }
+      ]
+    },
+    {
+      "comparison_id": "no-fault-control",
+      "role": "attribution-control",
+      "scenario_id": "fixture:heldout-frame",
+      "target_indices": [
+        2
+      ],
+      "seed": 17,
+      "max_steps": 8,
+      "arms": [
+        {
+          "condition_id": "baseline",
+          "action_indices": [
+            2,
+            8
+          ],
+          "faults": [],
+          "probability_success": 0.25
+        },
+        {
+          "condition_id": "transfer",
+          "action_indices": [
+            2,
+            8
+          ],
+          "faults": [],
+          "probability_success": 0.75
+        }
+      ]
+    }
+  ]
+}

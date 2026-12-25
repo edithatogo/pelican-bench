@@ -104,6 +104,7 @@ def analyse_licensed_history(root: Path) -> dict[str, Any]:
         raise ValueError("historical bundle contains an undeclared file")
     observations: list[HistoricalObservation] = []
     outcomes: list[dict[str, Any]] = []
+    acceptance_rows: list[dict[str, Any]] = []
     for item in entries:
         name = item.get("local_path")
         if not isinstance(name, str) or not name.endswith(".svg"):
@@ -142,6 +143,46 @@ def analyse_licensed_history(root: Path) -> dict[str, Any]:
             )
         )
         outcomes.append({"artifact": name, "features": features})
+        # The admitted inventory supplies publication metadata, not original run
+        # receipts or calibrated labels. A future evidence intake needs review;
+        # newly asserted metadata cannot authenticate these historical executions.
+        exclusions = [
+            "generation-execution-provenance-not-supplied",
+            "calibrated-semantic-annotations-not-supplied",
+            "temporal-comparison-not-validated",
+        ]
+        render_hash = features["render"].get("render_hash")
+        if not features["valid"]:
+            exclusions.append("static-profile-rejected")
+        elif render_hash is None:
+            exclusions.append("canonical-render-unavailable")
+        acceptance_rows.append(
+            {
+                "artifact": name,
+                "artifact_sha256": item["sha256"],
+                "upstream_revision": item["upstream_revision"],
+                "upstream_path": item["upstream_path"],
+                "publication_commit_time": item["publication_commit_time"],
+                "publisher_model_label": Path(name).stem,
+                "generation_provenance": {
+                    "generated_at": None,
+                    "generation_time_interval": None,
+                    "model_revision": None,
+                    "prompt": None,
+                    "configuration": None,
+                    "execution_receipt": None,
+                },
+                "render_hash": render_hash,
+                "calibrated_semantics": {
+                    "assessment": None,
+                    "calibration_receipt": None,
+                    "estimate": None,
+                    "uncertainty_interval": None,
+                },
+                "temporal_eligible": False,
+                "exclusions": exclusions,
+            }
+        )
     if not observations:
         raise ValueError("historical inventory contains no SVG observations")
     report = {
@@ -156,6 +197,18 @@ def analyse_licensed_history(root: Path) -> dict[str, Any]:
         "timeline": timeline_summary(observations),
         "observations": [item.model_dump(mode="json") for item in observations],
         "outcomes": outcomes,
+        "acceptance": {
+            "status": "blocked-missing-authentic-evidence",
+            "evidence_scope": "admitted inventory and retained source evidence only",
+            "date_basis": "upstream Git committer timestamp, not generation time",
+            "artifacts": acceptance_rows,
+            "eligible_temporal_observations": 0,
+            "excluded_temporal_observations": len(acceptance_rows),
+            "temporal_estimate": None,
+            "temporal_interval": None,
+            "uncertainty_basis": "not identifiable; no authenticated times or calibrated outcomes",
+            "independent_operations_receipt": None,
+        },
         "runtime": observe_qualification_environment(root),
         "evidence_level": "E2",
         "empirical_release_claim_permitted": False,

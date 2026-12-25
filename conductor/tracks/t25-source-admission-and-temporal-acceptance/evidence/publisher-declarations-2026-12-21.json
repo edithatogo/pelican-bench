@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0.0",
+  "track_id": "T25",
+  "date": "2026-12-21",
+  "evidence_type": "publisher-attributed-revision-metadata-not-original-run-provenance",
+  "source_id": "bbinwang-pelican-bicycle",
+  "approved_inventory_sha256": "sha256:eb3d19c127387f2b022d94d58d5e8174f766e72b68437e649b7c21c4053790f9",
+  "scope": "Read-only retrieval of Git blobs already present at each approved SVG source revision. README and config URLs are metadata pointers only; config bytes are not admitted, copied or analysed as new benchmark inputs.",
+  "artifact_count": 6,
+  "source_declared_prompt_count": 6,
+  "config_blob_references": 5,
+  "configs_unavailable_in_approved_revision": 1,
+  "entries": [
+    {
+      "artifact": "Qwen3.6-27B-PRISM-PRO-DQ-agent.svg",
+      "artifact_sha256": "sha256:c55dcfab90cf81f2644e659e8927bacdae1250132688ebd09103bc4e1984b041",
+      "approved_svg_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6",
+      "publisher_readme": {
+        "url": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/README.md",
+        "git_blob": "a12a3b68408859abcc7bc55aeed9dc024986c03b",
+        "statement": "Shared SVG prompt and llama.cpp-based run setup are publisher declarations, not independently authenticated attempt records."
+      },
+      "publisher_declared_prompt": "Generate an SVG of a pelican riding a bicycle.",
+      "publisher_declared_config": {
+        "path": "configs/Qwen3.6-27B-PRISM-PRO-DQ-agent.config",
+        "url": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/configs/Qwen3.6-27B-PRISM-PRO-DQ-agent.config",
+        "git_blob": "4fe109b30c9bc5d91bb894de09606126929f1537"
+      },
+      "config_absence_reason": null,
+      "original_execution_proof": null,
+      "verified_generation_time": null,
+      "verified_prompt": null,
+      "verified_model_revision": null,
+      "temporal_eligible": false
+    },
+    {
+      "artifact": "Qwen3.6-27B-PRISM-PRO-DQ-code.svg",
+      "artifact_sha256": "sha256:ca08fa51d5132238d6e714f5f0880ca9747cfc5598c8090519aee402fb3be5fd",
+      "approved_svg_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6",
+      "publisher_readme": {
+        "url": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/README.md",
+        "git_blob": "a12a3b68408859abcc7bc55aeed9dc024986c03b",
+        "statement": "Shared SVG prompt and llama.cpp-based run setup are publisher declarations, not independently authenticated attempt records."
+      },
+      "publisher_declared_prompt": "Generate an SVG of a pelican riding a bicycle.",
+      "publisher_declared_config": {
+        "path": "configs/Qwen3.6-27B-PRISM-PRO-DQ-code.config",
+        "url": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/configs/Qwen3.6-27B-PRISM-PRO-DQ-code.config",
+        "git_blob": "acceefc06ecc54e115e1f048cec77826192b2f05"
+      },
+      "config_absence_reason": null,
+      "original_execution_proof": null,
+      "verified_generation_time": null,
+      "verified_prompt": null,
+      "verified_model_revision": null,
+      "temporal_eligible": false
+    },
+    {
+      "artifact": "Qwen3.6-27B-Q4KM.svg",
+      "artifact_sha256": "sha256:0174b2b40b0d7ed2fbbac13a63e97847dcb9338d15895644a3fdca2a14f8709b",
+      "approved_svg_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6",
+      "publisher_readme": {
+        "url": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/README.md",
+        "git_blob": "a12a3b68408859abcc7bc55aeed9dc024986c03b",
+        "statement": "Shared SVG prompt and llama.cpp-based run setup are publisher declarations, not independently authenticated attempt records."
+      },
+      "publisher_declared_prompt": "Generate an SVG of a pelican riding a bicycle.",
+      "publisher_declared_config": {
+        "path": "configs/Qwen3.6-27B-Q4KM.config",
+        "url": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/configs/Qwen3.6-27B-Q4KM.config",
+        "git_blob": "681821def96c2c4ec0f2e4f9c7fdb8e36ae4b8ad"
+      },
+      "config_absence_reason": null,
+      "original_execution_proof": null,
+      "verified_generation_time": null,
+      "verified_prompt": null,
+      "verified_model_revision": null,
+      "temporal_eligible": false
+    },
+    {
+      "artifact": "Qwen3.6-35B-A3B-UD-IQ4_XS.svg",
+      "artifact_sha256": "sha256:48344c2beafb759371b368bae698e95792da1bfed9c760fc564d49e190c58434",
+      "approved_svg_revision": "8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6",
+      "publisher_readme": {
+        "url": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/README.md",
+        "git_blob": "a12a3b68408859abcc7bc55aeed9dc024986c03b",
+        "statement": "Shared SVG prompt and llama.cpp-based run setup are publisher declarations, not independently authenticated attempt records."
+      },
+      "publisher_declared_prompt": "Generate an SVG of a pelican riding a bicycle.",
+      "publisher_declared_config": {
+        "path": "configs/Qwen3.6-35B-A3B-UD-IQ4_XS.config",
+        "url": "https://github.com/bbinwang/pelican-bicycle/blob/8dec7ffc5bac8eda112d7ed5bdde6177dbf329d6/configs/Qwen3.6-35B-A3B-UD-IQ4_XS.config",
+        "git_blob": "e0b887ce5273704ed502e44bd0e6a595af4c6fea"
+      },
+      "config_absence_reason": null,
+      "original_execution_proof": null,
+      "verified_generation_time": null,
+      "verified_prompt": null,
+      "verified_model_revision": null,
+      "temporal_eligible": false
+    },
+    {
+      "artifact": "Qwen3.8-27B-UD-Q4_K_XL.svg",
+      "artifact_sha256": "sha256:e48736b21f0ed11c044e2ca06937a3d0dce5b0ddc4118283adc69216638b8f59",
+      "approved_svg_revision": "b14acbb2ebe9d9be5f0dec3d35d8f4ae6fcaa432",
+      "publisher_readme": {
+        "url": "https://github.com/bbinwang/pelican-bicycle/blob/b14acbb2ebe9d9be5f0dec3d35d8f4ae6fcaa432/README.md",
+        "git_blob": "697a9ce59587719c973f6573513b07b11c16e8f1",
+        "statement": "Shared SVG prompt and llama.cpp-based run setup are publisher declarations, not independently authenticated attempt records."
+      },
+      "publisher_declared_prompt": "Generate an SVG of a pelican riding a bicycle.",
+      "publisher_declared_config": {
+        "path": "configs/Qwen3.8-27B-UD-Q4_K_XL.config",
+        "url": "https://github.com/bbinwang/pelican-bicycle/blob/b14acbb2ebe9d9be5f0dec3d35d8f4ae6fcaa432/configs/Qwen3.8-27B-UD-Q4_K_XL.config",
+        "git_blob": "bee071c6073fb11dd2ee0823db0d2df93f37454c"
+      },
+      "config_absence_reason": null,
+      "original_execution_proof": null,
+      "verified_generation_time": null,
+      "verified_prompt": null,
+      "verified_model_revision": null,
+      "temporal_eligible": false
+    },
+    {
+      "artifact": "Qwen4-35B-A3B-NVFP4-KVFP8.svg",
+      "artifact_sha256": "sha256:0639fbe26698f9ca41a518629074b61b755bd1359b70c5f217193ff490703780",
+      "approved_svg_revision": "f57fa0b6587d4d7a4dbea95a06d850fb07200c61",
+      "publisher_readme": {
+        "url": "https://github.com/bbinwang/pelican-bicycle/blob/f57fa0b6587d4d7a4dbea95a06d850fb07200c61/README.md",
+        "git_blob": "8eb324851a2addebfadc62729076a6270536f451",
+        "statement": "Shared SVG prompt and llama.cpp-based run setup are publisher declarations, not independently authenticated attempt records."
+      },
+      "publisher_declared_prompt": "Generate an SVG of a pelican riding a bicycle.",
+      "publisher_declared_config": null,
+      "config_absence_reason": "No Qwen4 configuration file in the approved source revision.",
+      "original_execution_proof": null,
+      "verified_generation_time": null,
+      "verified_prompt": null,
+      "verified_model_revision": null,
+      "temporal_eligible": false
+    }
+  ],
+  "limitations": [
+    "Publisher declarations, including the common prompt, model name and launcher config, do not authenticate the prompt, launch settings or model weight revision used for an individual SVG generation attempt.",
+    "Original raw request/response transaction IDs, contemporaneous execution logs, authoritative generation timestamps and independently verified run provenance remain absent.",
+    "Four artifacts have the same upstream revision/committer timestamp. This timestamp is not their generation timestamp and does not establish separate samples or time intervals.",
+    "These metadata pointers expand neither rights admission nor the executable inventory. A different raw artifact/config as experimental input would need separate review.",
+    "Publisher qualitative gallery descriptions are not blinded or calibrated semantic observations.",
+    "All six remain temporally ineligible, and null estimands, intervals, calibration and independent operations receipts remain unchanged."
+  ],
+  "original_run_provenance_accepted": false,
+  "calibration_accepted": false,
+  "temporal_validation_accepted": false,
+  "source_permission_reconsidered": false,
+  "independent_operations_accepted": false,
+  "integration_ready": false,
+  "phase_status": "P3 partial",
+  "evidence_level": "E2"
+}

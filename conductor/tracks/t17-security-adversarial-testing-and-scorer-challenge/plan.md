@@ -217,3 +217,46 @@ and receiving observations are recorded on [T17-P2 / issue #115](https://github.
 This is bounded E2 engineering evidence. It does not reconstruct missing
 historical failures, establish broad equivalence, change old denominators or
 close consequential survivor triage, T17 P2/P3 or scientific acceptance.
+
+## Defensive qualification continuation — 20 December 2026
+
+Current remote main `06713ef8a630492d5d27075365a7b7fec863acd3` includes
+PR #264 and the separately owned maintenance reception in PR #266. T17 remains
+E2, P2 partial and P3 planned.
+
+- [x] Reconcile the received native replay failure from run
+  [50602445208](https://github.com/edithatogo/pelican-bench/actions/runs/50602445208).
+  All 17 retained artifact hashes verify. Statistics collection stops because
+  the copied project lacks the Git context required by fixture profiling;
+  zero mutants were attempted. Preserve this as a baseline failure.
+- [~] Repair shared workspace staging using an independent local Git clone and
+  source index, preserving the actual HEAD and current tracked bytes. Two new
+  ordinary/linked-worktree regressions fail before the fix. The repaired
+  workspace/replay/adapter selection passes 29 tests. A fresh checkout of the
+  formatted committed candidate passes 32 focused tests. Actual fixture-profile
+  snapshots match all 103 workload files after staging 1,978 tracked inputs;
+  the source HEAD and bytes remain unchanged. The full harness remains required.
+- [~] Add three benign contract-receipt controls covering identity/payload binding,
+  ordered nested diagnostics and root errors. The focused selection passes
+  13 tests. Exact inspection identifies five consequential historical
+  receipt-binding mutants and one runtime no-op control for native replay;
+  no survivor is reclassified from unmutated test results.
+- [~] Obtain independent AI static defensive review of the existing scorer flow
+  and candidate repair. No blocking finding was identified in this bounded
+  scope. Independent readback verifies all five uploaded candidate files and
+  exact repair/test blobs. This does not satisfy the independent human/external
+  challenge gate.
+- [ ] Run the unchanged complete harness, final-source repeated replay, selected
+  contract-survivor replay and the full native campaign. Interrupted local
+  attempts remain separate from completed evidence. The final candidate harness
+  was interrupted before a test summary; the six-key replay produced no retained
+  receipt when the executor disconnected again. Nine hosted workflows were queued
+  at the recorded checkpoint; no hosted result is inferred.
+- [ ] Leave actual receiving-main qualification and integration to the designated
+  integrator; retain OCR specificity, human adjudication, sustained independent
+  fuzzing, isolated scanner qualification and P3 operational gates.
+
+The [qualification record](evidence/qualification-20261220.json) binds the
+candidate code blobs, actual focused results, historical artifact identities,
+review limits and responsible next actions. Shared registries, phase metadata,
+release blockers, workflows and normative benchmark inputs are unchanged.
