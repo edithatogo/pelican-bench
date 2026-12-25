@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 610" role="img" aria-labelledby="title description" lang="en">
+  <title id="title">PelicanBench methods: from frozen inputs to qualified assessment</title>
+  <desc id="description">Methods schematic, not an empirical result. Frozen task and rights inputs lead to immutable attempt and artifact records. Source checks and canonical rendering supply technical diagnostics. Separate image-only semantic and blinded human assessment require their own qualification before scientific comparisons. Failures and provenance remain attached throughout.</desc>
+  <rect width="920" height="610" fill="white"/>
+  <g fill="white" stroke="#222" stroke-width="2">
+    <rect x="40" y="25" width="840" height="100" rx="6"/>
+    <rect x="40" y="175" width="840" height="100" rx="6"/>
+    <rect x="40" y="325" width="840" height="100" rx="6"/>
+    <rect x="40" y="475" width="840" height="110" rx="6"/>
+  </g>
+  <g fill="none" stroke="#222" stroke-width="2">
+    <path d="M460 125V166m-8-9 8 9 8-9 M460 275V316m-8-9 8 9 8-9 M460 425V466m-8-9 8 9 8-9"/>
+  </g>
+  <g fill="#111" text-anchor="middle" font-family="DejaVu Sans, sans-serif">
+    <g font-size="24" font-weight="bold">
+      <text x="460" y="65">Frozen tasks and rights</text>
+      <text x="460" y="215">Immutable attempt and artifact records</text>
+      <text x="460" y="365">Technical diagnostics and canonical render</text>
+      <text x="460" y="515">Separately qualified assessment</text>
+    </g>
+    <g font-size="19">
+      <text x="460" y="99">Scenario, exact prompt, intervention, commitment, permitted use</text>
+      <text x="460" y="249">Revision, seed, settings, original output, failure, cost, retry history</text>
+      <text x="460" y="399">Source validity and artifact quality; exact render identity</text>
+      <text x="460" y="549">Image-only semantics and blinded human ratings</text>
+      <text x="460" y="574">Scientific qualification pending</text>
+    </g>
+  </g>
+</svg>

@@ -2,23 +2,349 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
 \usepackage{hyperref}
+\hypersetup{hidelinks,pdflang={en}}
+\newcommand{\repo}[2]{\href{https://github.com/edithatogo/pelican-bench/blob/06713ef8a630492d5d27075365a7b7fec863acd3/#1}{#2}}
 \title{PelicanBench: A Longitudinal, Compositional, and Agentic Visual Evaluation Suite}
 \author{Dylan Mordaunt}
-\date{}
+\date{Methods/software alpha; local review draft, 20 December 2026}
 \begin{document}
 \maketitle
+
 \begin{abstract}
-PelicanBench converts the recurring challenge of generating a pelican riding a bicycle into a dynamic evaluation suite for vector generation, compositional relations, repair, and agentic drawing. We describe typed animal, mobility-system, and interface ontologies; a rights-aware longitudinal archive; secure SVG analysis; multidimensional scorecards; human calibration; factorial contamination analysis; and trajectory evaluation. This repository release is an MVP methods and software artifact rather than a completed empirical leaderboard.
+PelicanBench provides versioned contracts for studying visual systems asked to
+depict an animal interacting with a mobile object. Its public pelican-on-a-bicycle
+anchor is supplemented by an affordance-aware candidate task set, separate
+generation and intervention conditions, source-independent semantic assessment,
+failure-retaining execution records, and a planned blinded human-calibration
+study. This methods/software alpha describes those contracts and their limits.
+Deterministic fixtures and engineering receipts support bounded claims about
+implementation and reproducibility; they do not establish calibrated measurement,
+model rankings, independent scientific reproduction, or successful skill
+transfer. The prospective study and its human calibration remain pending. We
+specify the units, denominators, provenance, rights boundaries, and qualification
+requirements needed before empirical comparisons can be reported. The accompanying
+publication package contains reproducible methods illustrations, citation
+metadata, and a human-author review checklist. No new empirical findings are
+reported, and this local draft has not been submitted or approved for publication.
 \end{abstract}
-\section{Introduction}
-The public anchor is memorable but exposed. Our primary benchmark samples related animals, mobile non-living objects, roles, views, and styles while preserving longitudinal comparability.
-\section{Methods}
-\subsection{Task ontology} Separate animal and object ontologies are composed through a typed interface ontology.
-\subsection{Scoring} Source integrity, anatomy, mechanics, interaction, composition, vector quality, and instruction coverage are reported separately with critical gates.
-\subsection{Agentic trajectories} We analyse improvement, area under the score trajectory, regressions, recovery, repeated actions, cost, and edit preservation.
-\subsection{Human calibration} Pairwise blinded ratings are planned for calibration of automatic structural and semantic scorers; empirical calibration remains outstanding.
-\section{Planned analyses}
-Planned analyses cover longitudinal trends, dynamic challenge performance, repair success, application transfer, and the Pelicanmaxxing interaction index. The repository specifies these analyses in a versioned protocol; external preregistration is not established by this draft.
-\section{Limitations}
-Historical data are observational and rights-constrained; V1 structural scores are not complete semantic judgements; empirical human calibration remains future work.
+
+\section{Rationale and scope}
+
+An image may contain a recognisable animal and a recognisable bicycle without
+showing a coherent riding relationship. This distinction makes the familiar
+pelican prompt useful for explaining compositional evaluation: constituents,
+relations, and visual presentation can succeed or fail separately. Simon
+Willison's public archive supplies historical context for the recurring
+prompt~\cite{simon-tag-archive}; the related agentic-drawing discussion motivates
+examining the process of producing and revising an artifact as well as its final
+appearance~\cite{rareinsights-agentic}. These sources establish context, not a
+controlled experiment or validated measurement scale.
+
+The intended inference is deliberately bounded. PelicanBench asks how reliably a
+specified model system, provider, harness, and configuration produces a visible,
+editable depiction under a recorded task condition. It does not estimate general
+intelligence, universal artistic merit, accessibility benefit, or real-world
+safety. The \repo{docs/benchmark-card.md}{benchmark card} defines separate heritage
+SVG, compositional SVG, raster, reference-assisted, repair, and agentic conditions.
+A system with reference images, iterative feedback, or drawing tools has a
+different intervention from a one-shot generator. Their outcomes must retain
+those labels rather than enter an undifferentiated ranking.
+
+This paper is a methods and software description. All counts below describe
+committed designs or documented engineering inputs. None is an observed
+prospective success rate, a human-calibration result, or evidence that one model
+outperforms another.
+
+\section{Versioned evidence and experimental units}
+
+The \repo{docs/benchmark-methodology.md}{methodology} separates seven identities.
+A \emph{scenario} specifies a semantic scene; a \emph{prompt} is its exact
+verbalisation; a \emph{condition} records the intervention; a \emph{trial} records
+an invocation, revision, seed, and provider settings. An \emph{artifact} identifies
+output bytes, an \emph{evaluation} binds an assessor to an artifact, and a
+\emph{run} groups the immutable records and provenance. Altering trial randomness
+does not create a new semantic scenario. Multiple judgements of one artifact and
+multiple revisions within one agent run are dependent observations.
+
+The project's \repo{conductor/workflow.md}{evidence framework} distinguishes a
+defined contract (E0), implementation (E1), fixture verification (E2), empirical
+calibration (E3), independent reproduction (E4), and operational hardening (E5).
+These labels describe the evidence supporting a particular claim, not a uniform
+quality score for the repository. A passing engineering test can establish that
+an invalid record is rejected; it cannot establish that a visual score agrees
+with people. Likewise, cross-platform byte reproduction is technical evidence,
+not independent scientific replication.
+
+Figure~\ref{fig:provenance} shows the separation between task, execution, and
+assessment records. Table~\ref{tab:evidence} identifies the corresponding
+qualification boundaries. Both are methods illustrations derived from existing
+contracts, not plots of experimental outcomes.
+
+\input{figures/provenance-figure.tex}
+\input{figures/evidence-table.tex}
+
+\section{Affordance-aware candidate task design}
+
+Animal, mobile-object, and interface ontologies describe body plans, contact
+capabilities, support, control, containment, and propulsion. This allows tasks to
+specify an interpretable physical relationship without treating every possible
+animal--object pairing as equivalent. A bicycle's straddling and propulsion
+requirements differ from sitting inside and controlling a tuk-tuk; apparent
+constituent recognition alone does not resolve that distinction.
+
+The \repo{docs/v1-pilot-analysis-plan.md}{prespecified candidate plan} contains
+113 prompt tasks representing 81 semantic scenarios. One task is the public
+heritage anchor; 48 form an exact historical-prompt bridge; 64 form the primary
+confirmatory panel, with two verbal formulations for each of 32 scenarios. The
+confirmatory design crosses four animals with eight objects, with two objects
+in each of four interface strata: straddle and propel, stand and balance, sit
+inside and control, and occupy and propel. These are design quantities, not
+completed observations. The selected panel is not a probability sample of all
+animals, mobility devices, artistic styles, or naturally occurring prompts.
+
+The initial design specifies three replicates per model--task cell: six candidate
+model families for the heritage and confirmatory panels and seven candidate
+endpoints for the bridge. Its 2,178 planned cells are distinct from the model
+qualification canaries. Endpoint qualification, current execution terms, an
+admissible analysis, and the study gates must be satisfied before a comparative
+campaign is interpreted. The \repo{benchmark/protocol/v1-study-lock.json}{study
+lock} binds the inferential inputs; numbered amendments preserve the original
+analysis and record changes explicitly.
+
+The public anchor and development fixtures remain separate from sealed challenge
+material. Publication may expose commitments and permissible metadata without
+revealing hidden task contents. Learning or scoring rules cannot be promoted
+using sealed-task evidence alone. Exposure of the heritage prompt is an explicit
+limitation, not a reason to describe its performance as representative of unseen
+compositions.
+
+\section{Measurement: source, render, and semantics}
+
+The \repo{docs/scorer-card.md}{scorer card} defines three channels. Source checks
+apply bounded parsing, active-content and external-resource rejection, and
+complexity constraints. Artifact diagnostics describe grouping, portability, and
+editability. Canonical rendering supplies a pixel-derived identity and low-level
+diagnostics such as non-blankness and visible bounds. A separate semantic channel
+answers atomic questions from the canonical image and binds each assessment to
+the exact task and render hash.
+
+Submission-controlled names, roles, comments, and metadata cannot establish that
+an animal is recognisable, a vehicle is mechanically coherent, or the requested
+interaction is visible. The current architecture retains this separation because
+the historical structural scorer could give semantic credit to source labels.
+That retained regression history supports an engineering rationale for the
+boundary; it does not prove that the replacement semantic layer is empirically
+valid.
+
+Outputs are a score vector with critical gates. The gates require admissible
+source, a non-blank render, a source-independent assessment matching the task and
+render, and the required animal, object, and interaction questions at the
+versioned thresholds. Attractive composition cannot compensate for an absent
+critical constituent or relationship. A composite, where reported, is secondary
+to the dimensions and its weights must be explicit.
+
+Automatic judging has additional limitations. The
+\repo{docs/v1-pilot-analysis-plan.md}{candidate protocol} calls for family-diverse
+blind extractors, prompt-aware atomic judges, and human calibration, with
+generator-family and leave-one-family-out sensitivities. Visible evaluator
+instructions in a render are a separate contamination risk from SVG metadata.
+The current protocol retains but quarantines text-bearing artifacts from
+automatic semantic judging; vector-outlined text remains a stated residual
+limitation. Neither a technical canary nor a plausible confidence number supplies
+human alignment. The fixed assessor used in deterministic tests remains
+explicitly fixture-only.
+
+\section{Execution, repair, and agent trajectories}
+
+The \repo{docs/v1-pilot-analysis-plan.md}{execution plan} retains planned cells,
+leased attempts, successful artifacts, quarantined artifacts, provider failures,
+infrastructure failures, retries, and charged cost as separate quantities.
+Refusals, invalid outputs, timeouts, and exhausted retries remain visible outcomes.
+A later success does not erase an earlier failure or become an undisclosed
+best-of selection. Validity and quality conditional on validity answer different
+questions and require their own denominators.
+
+Repair conditions preserve the initial artifact, the requested edit, and the
+result. Evaluation must distinguish fixing the target defect from damaging a
+previously correct region, introducing a new defect, or simply regenerating the
+whole scene. The \repo{docs/agentic-drawing.md}{drawing strategy} similarly
+distinguishes native construction, imported-artifact repair, and any declared
+generative delegate. PelicanCanvas is a deterministic reference contract;
+application-specific receipts are needed for native save, export, reload, and
+recovery claims. Historical Krita tooling is a provenance and trajectory-import
+reference~\cite{krita-cli}, not evidence that every contemporary application
+adapter is operationally qualified.
+
+The existing \repo{src/pelicanbench/trajectory.py}{trajectory implementation}
+summarises initial, final, and best observed scores; final-minus-initial
+improvement; regressions; recoveries; repeated states; and recorded tool errors.
+Its legacy \texttt{area\_\allowbreak under\_\allowbreak curve} field is the arithmetic mean of scored
+steps, not an integral over elapsed time. A missing score is not a measured zero,
+and repeated state does not by itself establish that an action was unnecessary.
+Feedback, observation frequency, stopping rules, and budgets must therefore be
+fixed before conditions are compared. Local recovery fixtures and a governed
+learning ledger do not establish transferable agent skills: that claim still
+requires predeclared comparisons and held-out empirical replay.
+
+\section{Planned human calibration and blinding}
+
+The \repo{docs/human-evaluation-protocol.md}{human protocol} uses a locked
+three-stage sequence. Raters first describe the image without seeing its prompt,
+model identity, SVG source, or automatic scores. The prompt is then disclosed
+for defect naming and separate animal, object, and interaction ratings. Finally,
+within-task pairs receive blinded, randomised presentation. Recognition,
+criterion assessment, and preference remain different outcomes.
+
+The planning target is 96 artifacts, stratified by system and interface with
+representation of invalid, boundary, and high-disagreement cases. Ten per cent
+of assignments are repeated to estimate within-rater consistency. These are
+sampling assumptions, not a completed recruitment target or a sufficient power
+calculation for every hierarchical effect. Public, illustration, avian-anatomy,
+and mechanics panels answer different questions; expert judgement does not
+automatically supersede public recognisability.
+
+Governance, eligibility, consent, compensation, accessibility, withdrawal,
+retention, and exclusion rules require confirmation before collection. Research
+exports minimise personal information and keep recruitment identities outside
+the released rating table. Original ratings remain immutable when adjudication
+is added. Response availability, missingness, disagreement, confidence
+calibration, and duplicate consistency must be reported alongside comparative
+estimates.
+
+The \repo{docs/blinding-and-unblinding.md}{blinding policy} separates generator
+identity from assessment material and requires frozen analysis and data records
+before authorised unblinding. Procedural separation operated by one developer
+does not amount to independent custody. This manuscript reports no collected
+human-calibration outcomes or claim of independent organisational blinding.
+
+\section{Prespecified analysis and outstanding statistical qualification}
+
+The intended confirmatory analysis accounts for model system, animal, object,
+interface, prompt formulation, scenario, and replicate structure. Human and
+automatic-judge analyses additionally account for rater, panel, judge, and family.
+Planned outputs include dimension estimates, conjunctive success, uncertainty,
+reliability, cost and latency, judge sensitivity, and rank uncertainty. The
+initial three-replicate analysis remains mandatory if a blinded, prespecified
+reassessment adds a five- or seven-replicate wave.
+
+The Pelicanmaxxing quantity is a pelican-by-bicycle interaction after adjustment
+for general animal, object, and relation performance. An interaction may identify
+prompt-specific performance under the chosen design. It does not identify
+intentional training, its causal mechanism, or the absence of alternative
+explanations. The public anchor, exact bridge, and confirmatory panel therefore
+retain separate estimands and interpretation.
+
+Numerical implementations are also subject to qualification. The
+\repo{docs/t09-crossed-scalable-candidate.md}{retained T09 assessment} describes
+advisory grouped-covariance and restricted-maximum-likelihood candidates,
+reference comparisons, and a failed finite-sample interval diagnostic. Numerical
+agreement and successful refitting do not establish interval coverage for the
+planned study. That failure remains unresolved in the source snapshot used
+here; this paper does not select a newly qualified estimator or report
+confirmatory model effects. Allocation-specific uncertainty qualification and
+independent statistical review remain prerequisites for those claims.
+
+Prespecified sensitivities include judge-family composition, human-only outcomes
+on the calibration subset, prompt formulation, first-attempt versus eventual
+success, invalid-output handling, renderer differences, and the initial versus
+expanded replicate wave. Missing judge or human assessments require explicit
+reasons and denominators. They cannot silently remove inconvenient generations.
+
+\section{Reproducibility, historical material, and rights}
+
+The \repo{docs/reproducible-environments.md}{environment contract} distinguishes
+declared dependencies, the reviewed resolver lock, observed installed versions,
+and native-library or image identities. Run bundles bind tasks, model/provider
+revisions, settings, seeds, attempt records, artifacts, renders, assessments,
+costs, and reproduction instructions. Development-session records supplement
+these execution records and cannot substitute for them. A changed renderer or
+scorer requires an explicit compatibility decision and bridge evidence before
+historical scores are compared.
+
+The historical archive is observational. Source selection, unavailable failures,
+changing prompts, interfaces, revisions, and publication choices can confound
+apparent temporal trends. Missing historical fields remain missing. Commentary
+is a source-derived annotation, not a human ground-truth label for the current
+rubric. Prospective controlled comparisons and retrospective descriptive
+analysis are kept separate.
+
+Public availability does not establish redistribution permission. The
+\repo{docs/data-card.md}{data card} and
+\repo{data/sources/rights-ledger.json}{operative rights ledger} distinguish
+project-original material, permitted metadata, specifically admitted artifacts,
+and prospective provider outputs. The six SVGs in one approved MIT inventory do
+not confer permission to mirror other works, nor establish authentic
+model-generation provenance. This manuscript's figures are project-authored
+methods illustrations. They neither reproduce historical images nor imply a
+blanket licence for future benchmark data.
+
+The publication builder exports a checksummed hand-off containing source,
+citations, cards, and bounded evidence. Its primary-source metadata observations
+remain separate from scientific support, human reference review, and rights
+decisions. An earlier PDF or provider receipt applies to its bound inputs; it
+does not validate later manuscript bytes. Deterministic rebuilding is a
+reproducibility check, not author approval or permission to submit.
+
+\section{Limitations and scope of the present contribution}
+
+The principal contribution is an inspectable arrangement of experimental
+identities, measurement boundaries, failure accounting, and publication
+provenance. Its value as a scientific benchmark remains conditional on empirical
+measurement validity, qualified prospective execution, human calibration,
+appropriate uncertainty, and independent reproduction. No leaderboard, learning
+benefit, longitudinal improvement, or accessibility effect is established here.
+
+The task panel privileges selected English-language visual compositions and
+cannot support unrestricted generalisation. Native applications, renderer
+versions, model-provider revisions, judge composition, and rater populations may
+alter the measured result. Release and operational maturity also require evidence
+beyond a deterministic fixture campaign. The remaining gates are retained as
+limitations so a technically reproducible package cannot be mistaken for a
+completed empirical study.
+
+\section*{Declarations for human-author review}
+
+\textbf{Authorship and approval.} The author line preserves existing draft
+metadata. Authorship, affiliation, ORCID, contributions, accountability, and
+approval of the final text are unconfirmed. No agent can supply those decisions.
+
+\textbf{Assisted preparation.} AI assistance was used to develop this expanded
+draft and its publication package. The responsible human author must verify all
+claims and references and approve the final disclosure appropriate to the chosen
+venue. Automated editing and engineering review are not human scholarly review.
+
+\textbf{Ethics, funding, and competing interests.} This manuscript reports no
+new participant study. Applicable governance determinations, funding statements,
+competing interests, acknowledgements, and permissions require author review;
+absence of a completed statement must not be interpreted as absence of an issue.
+
+\textbf{Availability and licensing.} The repository and the local source package
+provide methods and provenance for review. Candidate arXiv categories,
+manuscript licence, endorsement, data-deposit decisions, and submission approval
+remain pending. Existing software or artifact licences do not decide the
+manuscript's publication licence. No arXiv, Substack, or dataset publication is
+performed by this package.
+
+\appendix
+\section{Source snapshot and review map}\label{app:traceability}
+
+Repository hyperlinks in this draft resolve to source revision
+\href{https://github.com/edithatogo/pelican-bench/commit/06713ef8a630492d5d27075365a7b7fec863acd3}{\texttt{06713ef8}}.
+The local package manifest separately identifies the authored LaTeX and
+methods-figure sources, the evidence table, and the regenerated citation and
+provenance records. Authored sources retain the editorial decisions; regeneration derives
+only the declared exports. Reviewers should compare the text with the benchmark,
+scorer, and data cards; the locked pilot and amendment ledger; human-calibration and blinding
+protocols; the T09 uncertainty limitations; and the T19 publication receipts.
+
+The five retained bibliographic observations are described in
+\repo{docs/t19-reference-verification.md}{the primary-reference verification
+record}. They establish bounded metadata provenance and retain a human review
+queue. The accompanying checklist requires verification of reference-to-claim
+support, table and figure provenance, readable text alternatives, permissions,
+declarations, and the final PDF. A successful build does not close any of those
+human decisions.
+
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}

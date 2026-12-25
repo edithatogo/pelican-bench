@@ -27,6 +27,7 @@ def provider_handoff(root, tmp_path, monkeypatch):
         json.dumps(
             {
                 "title": "Methods alpha",
+                "abstract": "The actual authored abstract; scientific acceptance remains pending.",
                 "authors": [{"name": "Author"}],
                 "primary_category": "cs.CV",
                 "secondary_categories": ["cs.AI"],
@@ -35,6 +36,8 @@ def provider_handoff(root, tmp_path, monkeypatch):
             }
         )
     )
+    (source / "figures").mkdir()
+    (source / "figures/methods.tex").write_text("native methods figure")
     (bundle / ".sourceright").mkdir()
     (bundle / ".sourceright/references.verification.json").write_text("{}")
     monkeypatch.setattr(
@@ -49,6 +52,10 @@ def test_provider_staging_preserves_build_and_human_gates(provider_handoff):
     prepare, bundle, provider, paper = provider_handoff
     prepare(bundle, provider)
     assert (paper / "main.tex").read_text() == "actual draft"
+    assert (paper / "figures/methods.tex").read_text() == "native methods figure"
+    assert json.loads((paper / "metadata.json").read_text())["abstract"] == (
+        "The actual authored abstract; scientific acceptance remains pending."
+    )
     assert (paper / "latexmkrc").read_text() == "reviewed compiler configuration"
     assert json.loads((paper / "readiness-manifest.json").read_text()) == {
         "human_gates": ["authorship"]
@@ -85,5 +92,16 @@ def test_provider_staging_refuses_submitted_metadata(provider_handoff):
     metadata["submission_status"] = "submitted"
     path.write_text(json.dumps(metadata))
     with pytest.raises(ValueError, match="non-submitted"):
+        prepare(bundle, provider)
+    assert (paper / "example.tex").exists()
+
+
+def test_provider_staging_refuses_missing_abstract_before_mutation(provider_handoff):
+    prepare, bundle, provider, paper = provider_handoff
+    path = bundle / "arxiv/paper/metadata.json"
+    metadata = json.loads(path.read_text())
+    metadata.pop("abstract")
+    path.write_text(json.dumps(metadata))
+    with pytest.raises(ValueError, match="authored manuscript abstract"):
         prepare(bundle, provider)
     assert (paper / "example.tex").exists()
