@@ -114,3 +114,52 @@ is superseded for that E2 engineering scope. Production identity, invitation del
 private operations, native assistive-technology qualification, real participants
 and empirical analysis remain incomplete. T07-P2-W04 stays partial and T07-P3-W01
 stays planned.
+
+## Judge-side analysis continuation — 20 December 2026
+
+Fresh remote main `06713ef8a630492d5d27075365a7b7fec863acd3` retains P2 partial,
+P3 planned and E2 evidence. No open T07 PR or admitted T07 empirical rating batch
+was found during the initial track/issue reconciliation. The two T14 steward
+rehearsal ratings are outside this calibration protocol and remain excluded.
+Production hosting and participant acceptance remain with T26/T27 (#236 and #242).
+
+- [x] Connect the existing validated exchange, atomic-question metrics, blinded
+  pairwise analysis and crossed-statistics candidate through the versioned
+  [offline analysis package](analysis-package.md), preserving missing labels
+  and unidentifiable designs.
+- [x] Add matched judge revision/wave drift diagnostics with unchanged render,
+  question and protocol bindings and whole-task uncertainty.
+- [x] Run the bounded independent review, fix the reported issues and retest:
+  73 focused tests passed locally and 73 passed in the separate agent rerun.
+  The independent frozen-protocol verifier checked all 61 files successfully.
+- [~] Complete the unchanged full repository and hosted gates. The initial local
+  harness was killed with exit 137. The retry passed 2,798 tests and 11 subtests
+  with 92.68% coverage and six explicit skips, then failed one unchanged T15
+  child-process cleanup test in the unit category rerun. Ten of eleven categories
+  passed, including 580 integration tests. No complete harness pass is claimed.
+  See the [verification receipt](evidence/verification-20261220.json), both
+  retained harness logs and [category results](evidence/category-results-20261220.json).
+- [!] T15's SVG/reference-rendering test owner (#104, assigned to edithatogo) and
+  the designated integrator must
+  correct the process-status read/exit race without concealing live children,
+  then complete the unchanged full and exact-head hosted gates.
+- [!] Execute empirical calibration only after the steward admits an existing
+  eligible batch with independently retained input/authority bindings. This
+  engineering continuation supplies no collection or recruitment approval.
+
+The adjacent T09 #282, T26 #281 and T27 #279 draft PRs have no changed-file
+overlap with this work and do not clear these acceptance gates. T09 retains
+failed interval-coverage diagnostics and a nonidentifiable role-specific
+allocation. T26 requires an authorised service operator, private store and actual
+hosted/recovery evidence. T27 requires activity-specific governance and actual
+participant/native assistive-technology acceptance. Their immutable source
+identities and next actions are recorded in the receipt.
+
+The frozen protocol, normative score, historical evidence, shared status views
+and other tracks' records remain unchanged. Independent statistical qualification
+belongs to T09 and the steward-appointed statistician. Merge, receiving-main
+verification, branch pruning and archival remain with the designated integrator.
+
+Main later received documentation PR #268 at `6700393b234adc7569ee4e89fbe1d5c6ac94e639`.
+Its 21 index/prompt Markdown changes have no overlap and do not alter this tested
+source or the failing test. Receiving-main verification remains with the integrator.
