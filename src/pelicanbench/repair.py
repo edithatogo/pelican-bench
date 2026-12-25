@@ -11,7 +11,7 @@ from PIL import Image as _PILImage
 
 from .models import BenchmarkTask
 from .render import SVGRenderError, render_svg
-from .svg import inspect_svg
+from .svg import assert_safe_svg
 
 
 @dataclass(frozen=True, slots=True)
@@ -34,7 +34,7 @@ class RepairScore:
 
 
 def _declared_roles(svg: str) -> set[str]:
-    return set(inspect_svg(svg).features.get("declared_role_counts", {}))
+    return set(assert_safe_svg(svg).features.get("declared_role_counts", {}))
 
 
 def _objective_score(roles: set[str], requirements: list[RepairRequirement]) -> float:
