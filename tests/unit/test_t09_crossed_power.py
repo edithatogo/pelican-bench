@@ -47,7 +47,7 @@ def scenario(failure=0.0):
 def test_weights_recover_declared_effect_and_equal_family_weight(contrast):
     original = rows()
     extra = (original[0][0], "a", "a/e2")
-    design = MODULE["prepare"](original + [extra], ("a/m", "b/m"), contrast, 3)
+    design = MODULE["prepare"]([*original, extra], ("a/m", "b/m"), contrast, 3)
     assert design.weights.sum() == pytest.approx(0, abs=1e-14)
     assert design.weights @ design.effect == pytest.approx(1)
     a = original[0][0]
@@ -117,7 +117,7 @@ def test_failed_artifacts_remain_in_denominator_and_attenuate_effect():
 
 def test_duplicate_missing_and_mixed_family_assignments_refuse():
     original = rows()
-    for bad in (original + original[:1], original[1:], original + [(original[0][0], "b", "a/e1")]):
+    for bad in ([*original, *original[:1]], original[1:], [*original, (original[0][0], "b", "a/e1")]):
         with pytest.raises(ValueError):
             MODULE["prepare"](bad, ("a/m", "b/m"), "mean-difference", 3)
     with pytest.raises(ValueError, match="replicates"):
