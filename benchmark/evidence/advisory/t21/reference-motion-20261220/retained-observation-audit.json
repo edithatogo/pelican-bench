@@ -1,0 +1,285 @@
+{
+  "schema_version": "0.1.0",
+  "audit": "t21-historical-capture-diagnostics",
+  "status": "complete",
+  "evidence_kind": "reference-fixture",
+  "independently_reproduced": false,
+  "empirical_claim_permitted": false,
+  "application_qualified": false,
+  "rendering_performed": false,
+  "archive_source_executed": false,
+  "source_commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+  "verification_json_sha256": "sha256:6863b357fac2c5d08ce3e221eb665912816415f197f300e29057be3747c95785",
+  "preexisting_test_source_sha256": "sha256:756563aabcc1aa4151bbed7d3deffa30cfdffdaeec6f0b848f1c77bf5e6c39eb",
+  "tolerances": {
+    "position_absolute": 1e-05,
+    "orientation_radians": 0.001,
+    "quaternion_unit_norm_absolute": 1e-05
+  },
+  "orientation_comparison": "2*acos(min(1,abs(dot(q1,q2))/(norm(q1)*norm(q2)))); quaternion sign invariant",
+  "archives": [
+    {
+      "path": "benchmark/evidence/advisory/t21/cycling-context/cycling-blender-reference-20261215.tar.xz",
+      "actual_sha256": "sha256:04d283899674c0f54262a0ef1b515969c82169e9365775d7767ca5ee62d8e610",
+      "expected_sha256": "sha256:04d283899674c0f54262a0ef1b515969c82169e9365775d7767ca5ee62d8e610",
+      "hash_matches": true
+    },
+    {
+      "path": "benchmark/evidence/advisory/t21/cycling-context/cycling-threejs-svg-reference-20261215.tar.xz",
+      "actual_sha256": "sha256:22b5bd1e37ce61f7faf6ca67b3c4f9cf3efad433c828718706dc5ebf5d7fd570",
+      "expected_sha256": "sha256:22b5bd1e37ce61f7faf6ca67b3c4f9cf3efad433c828718706dc5ebf5d7fd570",
+      "hash_matches": true
+    }
+  ],
+  "cases": [
+    {
+      "archive": "cycling-blender-reference-20261215.tar.xz",
+      "bundle_prefix": "blender/beach-footpath",
+      "video_metadata_sha256": "sha256:eef523e3ec4533d006ab816de40f9863e8467f32a36c5bc3454b51b82b74578a",
+      "render_metadata_sha256": "sha256:866e425526bb1cc584e09cab4946274243b8464083896867940840b224cebc4c",
+      "frame_count": 48,
+      "view_count": 4,
+      "finite_subject_positions": true,
+      "finite_camera_matrices": true,
+      "finite_wheel_quaternions": true,
+      "max_quaternion_norm_error": 8.636413362239637e-08,
+      "quaternions_unit_within_tolerance": true,
+      "video_camera_exactly_fixed": true,
+      "static_snapshot_max_position_error": 0.0,
+      "static_snapshot_max_wheel_angle_error_radians": {
+        "front": 1.1920928955078128e-07,
+        "rear": 1.1920928955078128e-07
+      },
+      "max_wheel_orientation_change_from_first_radians": {
+        "front": 3.131991254422558,
+        "rear": 3.131991254422558
+      },
+      "minimum_adjacent_wheel_orientation_change_radians": {
+        "front": 0.11185616170803063,
+        "rear": 0.11185616170803063
+      },
+      "max_subject_displacement_from_first": 3.9166665474576043,
+      "frame24_time_seconds": 2,
+      "static_snapshot_within_fixed_tolerances": true,
+      "passed": true
+    },
+    {
+      "archive": "cycling-blender-reference-20261215.tar.xz",
+      "bundle_prefix": "blender/belgian-cobbled-classic",
+      "video_metadata_sha256": "sha256:e01eccbc98a622fbf5cd55026ae9b83cf78ffd8be5bf12a0eb5ea48199f1084e",
+      "render_metadata_sha256": "sha256:3509c50d58aa6da278ce2f3d656a166006c841d1d14dd0a791a67a735b41a27c",
+      "frame_count": 48,
+      "view_count": 4,
+      "finite_subject_positions": true,
+      "finite_camera_matrices": true,
+      "finite_wheel_quaternions": true,
+      "max_quaternion_norm_error": 8.636413362239637e-08,
+      "quaternions_unit_within_tolerance": true,
+      "video_camera_exactly_fixed": true,
+      "static_snapshot_max_position_error": 0.0,
+      "static_snapshot_max_wheel_angle_error_radians": {
+        "front": 1.1920928955078128e-07,
+        "rear": 1.1920928955078128e-07
+      },
+      "max_wheel_orientation_change_from_first_radians": {
+        "front": 3.131991254422558,
+        "rear": 3.131991254422558
+      },
+      "minimum_adjacent_wheel_orientation_change_radians": {
+        "front": 0.11185616170803063,
+        "rear": 0.11185616170803063
+      },
+      "max_subject_displacement_from_first": 3.9166803346242003,
+      "frame24_time_seconds": 2,
+      "static_snapshot_within_fixed_tolerances": true,
+      "passed": true
+    },
+    {
+      "archive": "cycling-blender-reference-20261215.tar.xz",
+      "bundle_prefix": "blender/enduro-world-championships",
+      "video_metadata_sha256": "sha256:000647cd19f732454966ecb38ca83474a28b2496886554edea4a77180b8478b6",
+      "render_metadata_sha256": "sha256:e4b4cddcfeeaf9f5a852959f4b509d7d1c86d07cf07799ef28bf10b8ee63f016",
+      "frame_count": 48,
+      "view_count": 4,
+      "finite_subject_positions": true,
+      "finite_camera_matrices": true,
+      "finite_wheel_quaternions": true,
+      "max_quaternion_norm_error": 5.8941449831984016e-08,
+      "quaternions_unit_within_tolerance": true,
+      "video_camera_exactly_fixed": true,
+      "static_snapshot_max_position_error": 0.0,
+      "static_snapshot_max_wheel_angle_error_radians": {
+        "front": 0.0,
+        "rear": 0.0
+      },
+      "max_wheel_orientation_change_from_first_radians": {
+        "front": 3.131991243246827,
+        "rear": 3.131991243246827
+      },
+      "minimum_adjacent_wheel_orientation_change_radians": {
+        "front": 0.11185616170803063,
+        "rear": 0.11185616170803063
+      },
+      "max_subject_displacement_from_first": 3.9604839438458885,
+      "frame24_time_seconds": 2,
+      "static_snapshot_within_fixed_tolerances": true,
+      "passed": true
+    },
+    {
+      "archive": "cycling-blender-reference-20261215.tar.xz",
+      "bundle_prefix": "blender/velodrome",
+      "video_metadata_sha256": "sha256:fb7039d519b6c944f14d5854c52647ea606e5be47ed08ebe8b07097cb3a328ff",
+      "render_metadata_sha256": "sha256:091337f9289ea6a83161b1b32805fc322f58e976ed95878fc7a327480d7d6123",
+      "frame_count": 48,
+      "view_count": 4,
+      "finite_subject_positions": true,
+      "finite_camera_matrices": true,
+      "finite_wheel_quaternions": true,
+      "max_quaternion_norm_error": 8.636413362239637e-08,
+      "quaternions_unit_within_tolerance": true,
+      "video_camera_exactly_fixed": true,
+      "static_snapshot_max_position_error": 0.0,
+      "static_snapshot_max_wheel_angle_error_radians": {
+        "front": 1.1920928955078128e-07,
+        "rear": 1.1920928955078128e-07
+      },
+      "max_wheel_orientation_change_from_first_radians": {
+        "front": 3.131991254422558,
+        "rear": 3.131991254422558
+      },
+      "minimum_adjacent_wheel_orientation_change_radians": {
+        "front": 0.11185616170803063,
+        "rear": 0.11185616170803063
+      },
+      "max_subject_displacement_from_first": 3.9166665474576043,
+      "frame24_time_seconds": 2,
+      "static_snapshot_within_fixed_tolerances": true,
+      "passed": true
+    },
+    {
+      "archive": "cycling-threejs-svg-reference-20261215.tar.xz",
+      "bundle_prefix": "threejs/beach-footpath",
+      "video_metadata_sha256": "sha256:b984a400b1987b5bb6659a264aabd00912129ec26af7cbacc55bdcd884a30e6e",
+      "render_metadata_sha256": "sha256:38f8ab142963ce8048c79fa3e9a149975c769dd5247ed48e84158b1a4d1008ac",
+      "frame_count": 48,
+      "view_count": 4,
+      "finite_subject_positions": true,
+      "finite_camera_matrices": true,
+      "finite_wheel_quaternions": true,
+      "max_quaternion_norm_error": 3.664503256395335e-08,
+      "quaternions_unit_within_tolerance": true,
+      "video_camera_exactly_fixed": true,
+      "static_snapshot_max_position_error": 3.3527612630646075e-10,
+      "static_snapshot_max_wheel_angle_error_radians": {
+        "front": 2.9802322387695312e-08,
+        "rear": 2.9802322387695312e-08
+      },
+      "max_wheel_orientation_change_from_first_radians": {
+        "front": 3.131991158497496,
+        "rear": 3.131991158497496
+      },
+      "minimum_adjacent_wheel_orientation_change_radians": {
+        "front": 0.1118565266770561,
+        "rear": 0.1118565266770561
+      },
+      "max_subject_displacement_from_first": 3.9166665474576043,
+      "frame24_time_seconds": 2,
+      "static_snapshot_within_fixed_tolerances": true,
+      "passed": true
+    },
+    {
+      "archive": "cycling-threejs-svg-reference-20261215.tar.xz",
+      "bundle_prefix": "threejs/belgian-cobbled-classic",
+      "video_metadata_sha256": "sha256:c82f6c3fc9b9fdeb370aed2950878304f9da4bc3b89da6ccd8eeab59d4c5beed",
+      "render_metadata_sha256": "sha256:cfa17860b3523a75b8400848d91cfa2a190af19fd9e7f27fb0abd2a8096a1b98",
+      "frame_count": 48,
+      "view_count": 4,
+      "finite_subject_positions": true,
+      "finite_camera_matrices": true,
+      "finite_wheel_quaternions": true,
+      "max_quaternion_norm_error": 3.664503256395335e-08,
+      "quaternions_unit_within_tolerance": true,
+      "video_camera_exactly_fixed": true,
+      "static_snapshot_max_position_error": 2.9802322693006644e-09,
+      "static_snapshot_max_wheel_angle_error_radians": {
+        "front": 2.9802322387695312e-08,
+        "rear": 2.9802322387695312e-08
+      },
+      "max_wheel_orientation_change_from_first_radians": {
+        "front": 3.131991158497496,
+        "rear": 3.131991158497496
+      },
+      "minimum_adjacent_wheel_orientation_change_radians": {
+        "front": 0.1118565266770561,
+        "rear": 0.1118565266770561
+      },
+      "max_subject_displacement_from_first": 3.9166803346242003,
+      "frame24_time_seconds": 2,
+      "static_snapshot_within_fixed_tolerances": true,
+      "passed": true
+    },
+    {
+      "archive": "cycling-threejs-svg-reference-20261215.tar.xz",
+      "bundle_prefix": "threejs/enduro-world-championships",
+      "video_metadata_sha256": "sha256:59fc99b02d6d9e013a9e005c0b4878f9679e70d53e701c63055dfd1762915fd1",
+      "render_metadata_sha256": "sha256:cfd03b80ce02203e3568857ff0e1f33a5eaa9b8327ec9ee1facd05ba56e95e67",
+      "frame_count": 48,
+      "view_count": 4,
+      "finite_subject_positions": true,
+      "finite_camera_matrices": true,
+      "finite_wheel_quaternions": true,
+      "max_quaternion_norm_error": 3.664503256395335e-08,
+      "quaternions_unit_within_tolerance": true,
+      "video_camera_exactly_fixed": true,
+      "static_snapshot_max_position_error": 5.960464455334602e-09,
+      "static_snapshot_max_wheel_angle_error_radians": {
+        "front": 2.9802322387695312e-08,
+        "rear": 2.9802322387695312e-08
+      },
+      "max_wheel_orientation_change_from_first_radians": {
+        "front": 3.131991158497496,
+        "rear": 3.131991158497496
+      },
+      "minimum_adjacent_wheel_orientation_change_radians": {
+        "front": 0.1118565266770561,
+        "rear": 0.1118565266770561
+      },
+      "max_subject_displacement_from_first": 3.9604839438458885,
+      "frame24_time_seconds": 2,
+      "static_snapshot_within_fixed_tolerances": true,
+      "passed": true
+    },
+    {
+      "archive": "cycling-threejs-svg-reference-20261215.tar.xz",
+      "bundle_prefix": "threejs/velodrome",
+      "video_metadata_sha256": "sha256:3013791f30960f978e809f9fd75bdb0b0f4d93bbedebe922e0e3770ae7fec85c",
+      "render_metadata_sha256": "sha256:2bcb3c28e246f61ce9a7be019f61d04ceb17568330e06a5b18f58777f0a670ef",
+      "frame_count": 48,
+      "view_count": 4,
+      "finite_subject_positions": true,
+      "finite_camera_matrices": true,
+      "finite_wheel_quaternions": true,
+      "max_quaternion_norm_error": 3.664503256395335e-08,
+      "quaternions_unit_within_tolerance": true,
+      "video_camera_exactly_fixed": true,
+      "static_snapshot_max_position_error": 5.9604643443123e-10,
+      "static_snapshot_max_wheel_angle_error_radians": {
+        "front": 2.9802322387695312e-08,
+        "rear": 2.9802322387695312e-08
+      },
+      "max_wheel_orientation_change_from_first_radians": {
+        "front": 3.131991158497496,
+        "rear": 3.131991158497496
+      },
+      "minimum_adjacent_wheel_orientation_change_radians": {
+        "front": 0.1118565266770561,
+        "rear": 0.1118565266770561
+      },
+      "max_subject_displacement_from_first": 3.9166665474576043,
+      "frame24_time_seconds": 2,
+      "static_snapshot_within_fixed_tolerances": true,
+      "passed": true
+    }
+  ],
+  "passed": true
+}
