@@ -1,0 +1,660 @@
+{
+  "schema_version": "1.0.0",
+  "type": "t12-receiving-and-capability-observation",
+  "observed_date_client": "2026-12-20",
+  "repository": "edithatogo/pelican-bench",
+  "source_commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+  "source_tree": "46019e352912c7f9183b730434bb7bf3c4950aa1",
+  "evidence_level": "E2",
+  "track_state": {
+    "track_id": "T12",
+    "P2": "partial",
+    "P3": "planned"
+  },
+  "scope": "Current-main provider readback and actual local capability observations. This is not a published-release receipt or an independent study reproduction.",
+  "ownership": {
+    "owned_records": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/",
+    "shared_release_authority": "T20",
+    "shared_maintenance_adoption": "T20",
+    "upstream_contracts": "repository-standards F05/F06",
+    "workflow_holds_and_frozen_protocol_renewal": "repository owner and T10 protocol owner",
+    "merge_pruning_archival": "designated integrator"
+  },
+  "source_observation": {
+    "main_ref_url": "https://api.github.com/repos/edithatogo/pelican-bench/git/ref/heads/main",
+    "open_pull_requests_url": "https://api.github.com/repos/edithatogo/pelican-bench/pulls?state=open&per_page=100",
+    "open_pull_requests": [],
+    "received_pull_request": 266,
+    "received_pull_request_url": "https://github.com/edithatogo/pelican-bench/pull/266",
+    "selected_maintenance_producer": "b95483b615841565708f3ae8c0439a4df4e037e0",
+    "selected_producer_is_not_a_claim_of_F05_F06_completion": true,
+    "source_bindings": [
+      {
+        "path": "conductor/tracks/t12-ci-cd-supply-chain-and-entire-provenance/metadata.json",
+        "git_blob": "d72a8288f28d1ccc16a9eb965ba756f69f84546f"
+      },
+      {
+        "path": "conductor/tracks.md",
+        "git_blob": "eb0ec6e6ca91207825f6bca3a82dde7d7c3e5258"
+      },
+      {
+        "path": "conductor/work-packages.json",
+        "git_blob": "9aadbe2de69209053fd53cfb60d151c94c842d31"
+      },
+      {
+        "path": ".github/repository-maintenance.json",
+        "git_blob": "e1e7ac4a20f99407b1b5910cdd1c2f6463957d38"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "git_blob": "17fa819eb6a803a3438f8f7ba5616011d3291e7a"
+      },
+      {
+        "path": ".github/workflows/quality.yml",
+        "git_blob": "7b41478a644dcceffcc1fbf68a474f9d5e3ec168"
+      },
+      {
+        "path": ".github/workflows/clean-clone.yml",
+        "git_blob": "2db4d7ac743a14d1b09fb8005f799c5fe001a40a"
+      },
+      {
+        "path": ".github/workflows/release.yml",
+        "git_blob": "0558c52c4b5e379a0ed313a419bb6473b51903d9"
+      },
+      {
+        "path": ".entire/settings.json",
+        "git_blob": "8173bb39d459f4bbbbcf306440eac137963a2d67"
+      },
+      {
+        "path": ".codex/hooks.json",
+        "git_blob": "7b1e6c45149f931385e75081aec83cd8ed843e8e"
+      },
+      {
+        "path": "scripts/harness.sh",
+        "git_blob": "d19b7183fd3a54d3c97afc8427541a0265c3c35a"
+      },
+      {
+        "path": "scripts/check_release_inputs.py",
+        "git_blob": "cf6cbbaa65737744b7089067f165a299f0f8311d"
+      },
+      {
+        "path": "scripts/publish_github_release.py",
+        "git_blob": "da70bff96c07b8e287262680a2ab79d57902d1c6"
+      },
+      {
+        "path": "scripts/verify_clean_clone.sh",
+        "git_blob": "ddf6aff2a97342189da9f723fdb8649722cf7d37"
+      },
+      {
+        "path": "uv.lock",
+        "git_blob": "529fe9802fa7f4a7bff9ccc8fa08782e21f658e6"
+      }
+    ],
+    "captured_before_candidate_pr_creation": true
+  },
+  "current_main_runs": {
+    "url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs?head_sha=06713ef8a630492d5d27075365a7b7fec863acd3&per_page=100",
+    "total_count": 16,
+    "complete_first_page": true,
+    "runs": [
+      {
+        "id": 50618716840,
+        "name": "Merge conflict reconciliation",
+        "event": "workflow_run",
+        "head_sha": "06713ef8a630492d5d27075365a7b7fec863acd3",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50618716840"
+      },
+      {
+        "id": 50618716833,
+        "name": "Repository maintenance",
+        "event": "workflow_run",
+        "head_sha": "06713ef8a630492d5d27075365a7b7fec863acd3",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50618716833"
+      },
+      {
+        "id": 50618188560,
+        "name": "Repository maintenance",
+        "event": "workflow_run",
+        "head_sha": "06713ef8a630492d5d27075365a7b7fec863acd3",
+        "conclusion": "cancelled",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50618188560"
+      },
+      {
+        "id": 50618188576,
+        "name": "Merge conflict reconciliation",
+        "event": "workflow_run",
+        "head_sha": "06713ef8a630492d5d27075365a7b7fec863acd3",
+        "conclusion": "cancelled",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50618188576"
+      },
+      {
+        "id": 50618071909,
+        "name": "Merge conflict reconciliation",
+        "event": "workflow_run",
+        "head_sha": "06713ef8a630492d5d27075365a7b7fec863acd3",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50618071909"
+      },
+      {
+        "id": 50618071907,
+        "name": "Repository maintenance",
+        "event": "workflow_run",
+        "head_sha": "06713ef8a630492d5d27075365a7b7fec863acd3",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50618071907"
+      },
+      {
+        "id": 50614561886,
+        "name": "Repository maintenance",
+        "event": "push",
+        "head_sha": "06713ef8a630492d5d27075365a7b7fec863acd3",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561886"
+      },
+      {
+        "id": 50614561402,
+        "name": "OpenSSF Scorecard",
+        "event": "push",
+        "head_sha": "06713ef8a630492d5d27075365a7b7fec863acd3",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561402"
+      },
+      {
+        "id": 50614561735,
+        "name": "Merge conflict reconciliation",
+        "event": "push",
+        "head_sha": "06713ef8a630492d5d27075365a7b7fec863acd3",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561735"
+      },
+      {
+        "id": 50614561545,
+        "name": "Repository health",
+        "event": "push",
+        "head_sha": "06713ef8a630492d5d27075365a7b7fec863acd3",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561545"
+      },
+      {
+        "id": 50614561458,
+        "name": "Privacy and secrets",
+        "event": "push",
+        "head_sha": "06713ef8a630492d5d27075365a7b7fec863acd3",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561458"
+      },
+      {
+        "id": 50614561400,
+        "name": "Static quality and prose",
+        "event": "push",
+        "head_sha": "06713ef8a630492d5d27075365a7b7fec863acd3",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561400"
+      },
+      {
+        "id": 50614561392,
+        "name": "Synchronize Conductor issues",
+        "event": "push",
+        "head_sha": "06713ef8a630492d5d27075365a7b7fec863acd3",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561392"
+      },
+      {
+        "id": 50614561613,
+        "name": "CI",
+        "event": "push",
+        "head_sha": "06713ef8a630492d5d27075365a7b7fec863acd3",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561613"
+      },
+      {
+        "id": 50614561403,
+        "name": "Mutation testing",
+        "event": "push",
+        "head_sha": "06713ef8a630492d5d27075365a7b7fec863acd3",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561403"
+      },
+      {
+        "id": 50614560772,
+        "name": "Push on main",
+        "event": "dynamic",
+        "head_sha": "06713ef8a630492d5d27075365a7b7fec863acd3",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614560772"
+      }
+    ],
+    "clean_clone_run_present": false,
+    "limitations": [
+      "Run conclusions are provider observations. They do not independently verify downloaded artifact bytes.",
+      "The two cancelled maintenance runs remain cancelled; later success is recorded separately.",
+      "T20 owns acceptance of maintenance adoption. This record does not close its track."
+    ]
+  },
+  "required_checks": {
+    "ruleset_url": "https://api.github.com/repos/edithatogo/pelican-bench/rulesets/29489015",
+    "ruleset_id": 29489015,
+    "enforcement": "active",
+    "bypass_actor_count": 0,
+    "contexts": [
+      "python (3.14)",
+      "python-quality",
+      "installed-wheel",
+      "privacy-and-secrets",
+      "renderer-bridge",
+      "rust",
+      "audit",
+      "ontology-shacl"
+    ],
+    "observations_on_main": [
+      {
+        "name": "python (3.14)",
+        "status": "completed",
+        "conclusion": "success",
+        "job_id": 156178313701,
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561613/job/156178313701"
+      },
+      {
+        "name": "python-quality",
+        "status": "completed",
+        "conclusion": "success",
+        "job_id": 156178313131,
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561400/job/156178313131"
+      },
+      {
+        "name": "installed-wheel",
+        "status": "completed",
+        "conclusion": "success",
+        "job_id": 156178313770,
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561613/job/156178313770"
+      },
+      {
+        "name": "privacy-and-secrets",
+        "status": "completed",
+        "conclusion": "success",
+        "job_id": 156178313302,
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561458/job/156178313302"
+      },
+      {
+        "name": "renderer-bridge",
+        "status": "completed",
+        "conclusion": "success",
+        "job_id": 156178313668,
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561613/job/156178313668"
+      },
+      {
+        "name": "rust",
+        "status": "completed",
+        "conclusion": "success",
+        "job_id": 156178313691,
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561613/job/156178313691"
+      },
+      {
+        "name": "audit",
+        "status": "not_observed_on_this_push",
+        "conclusion": null
+      },
+      {
+        "name": "ontology-shacl",
+        "status": "completed",
+        "conclusion": "success",
+        "job_id": 156178313692,
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561613/job/156178313692"
+      }
+    ],
+    "limitation": "The audit check is required for PR integration; it is absent from this receiving-push check inventory. The candidate PR needs its own required checks."
+  },
+  "verified_log_observations": {
+    "python_harness": {
+      "run_id": 50614561613,
+      "job_id": 156178313701,
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561613/job/156178313701",
+      "passed": 2748,
+      "skipped": 9,
+      "subtests_passed": 11,
+      "combined_line_branch_coverage_percent": 92.46,
+      "required_combined_coverage_percent": 90,
+      "statements": 15043,
+      "branches": 4978,
+      "completion_marker": "HARNESS_OK",
+      "static_audit_errors": 0,
+      "static_audit_warnings": 82,
+      "entire": "skipped: CLI unavailable",
+      "log_excerpt": [
+        "2026-12-20T11:19:47.9644941Z Required test coverage of 90% reached. Total coverage: 92.46%",
+        "2026-12-20T11:19:47.9650948Z 2748 passed, 9 skipped, 11 subtests passed in 146.45s (0:02:26)",
+        "2026-12-20T11:22:59.5283452Z Entire runtime check skipped: CLI unavailable; project settings are validated.",
+        "2026-12-20T11:22:59.5284798Z HARNESS_OK"
+      ]
+    },
+    "static_quality": {
+      "run_id": 50614561400,
+      "job_id": 156178313131,
+      "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561400/job/156178313131",
+      "conclusion": "success",
+      "free_threaded_passed": 974,
+      "free_threaded_skipped": 5,
+      "static_audit_errors": 0,
+      "static_audit_warnings": 82,
+      "log_excerpt": [
+        "2026-12-20T10:46:08.2376447Z Static audit: 492 files, 0 errors, 82 warnings.",
+        "2026-12-20T10:46:11.3556868Z 0 errors, 0 warnings, 0 notes",
+        "2026-12-20T10:47:16.1654811Z 974 passed, 5 skipped in 50.07s"
+      ]
+    },
+    "mutation": {
+      "run_id": 50614561403,
+      "jobs": [
+        {
+          "id": 156181907928,
+          "name": "smoke",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561403/job/156181907928"
+        },
+        {
+          "id": 156189658824,
+          "name": "source-mutation",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561403/job/156189658824"
+        },
+        {
+          "id": 156189660663,
+          "name": "full-mutmut",
+          "conclusion": "skipped",
+          "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50614561403/job/156189660663"
+        }
+      ],
+      "limitation": "Passing smoke and source-mutation jobs do not establish a full-mutmut campaign; full-mutmut was skipped."
+    },
+    "codecov": [
+      {
+        "context": "codecov/patch",
+        "state": "success",
+        "target_url": "https://app.codecov.io/gh/edithatogo/pelican-bench/commit/06713ef8a630492d5d27075365a7b7fec863acd3"
+      }
+    ]
+  },
+  "retained_artifact_metadata": {
+    "run_id": 50614561613,
+    "url": "https://api.github.com/repos/edithatogo/pelican-bench/actions/runs/50614561613/artifacts",
+    "artifacts": [
+      {
+        "id": 17363011767,
+        "name": "python-versioning-qualification",
+        "bytes": 1448680,
+        "provider_digest": "sha256:7f922671d293cbe2d9c50cd82c7773bfab96a22cb4cf79206a1c148ff523615a",
+        "expired": false,
+        "source_commit": "06713ef8a630492d5d27075365a7b7fec863acd3"
+      },
+      {
+        "id": 17362945107,
+        "name": "canvas-adapter-image",
+        "bytes": 6068,
+        "provider_digest": "sha256:45d1dcba2b7dfa1e4191b054bddf6cad7a12b4ba041b459601b79aa38d9391cc",
+        "expired": false,
+        "source_commit": "06713ef8a630492d5d27075365a7b7fec863acd3"
+      },
+      {
+        "id": 17362834352,
+        "name": "pelicanbench-ci-3.14",
+        "bytes": 716689,
+        "provider_digest": "sha256:3892de3cd39f7e1654d2ad41defcfb3742953ab302d8bad033178fc3b1b147e4",
+        "expired": false,
+        "source_commit": "06713ef8a630492d5d27075365a7b7fec863acd3"
+      },
+      {
+        "id": 17361844149,
+        "name": "ontology-shacl-evidence",
+        "bytes": 1433,
+        "provider_digest": "sha256:98a25f742c3f4d7ba1b777eae57962057898549fbf61d83781fc9324da1f59b9",
+        "expired": false,
+        "source_commit": "06713ef8a630492d5d27075365a7b7fec863acd3"
+      }
+    ],
+    "downloaded": false,
+    "independently_verified_bytes": false
+  },
+  "local_execution": {
+    "fresh_full_clone": true,
+    "isolated_worktree": true,
+    "checked_out_commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+    "submodule_commit": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+    "locked_environment": {
+      "command": "uv sync --locked --extra dev --python 3.14",
+      "exit_code": 0,
+      "python": "3.14.11",
+      "uv": "0.13.15",
+      "installed_packages": 44
+    },
+    "clean_clone_attempt": {
+      "command": "GIT_SSL_CAINFO=<existing executor CA bundle> bash scripts/verify_clean_clone.sh HEAD <new receipt path>",
+      "source_commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+      "state": "interrupted_executor_offline",
+      "exit_code": null,
+      "last_observed_stage": "harness syntax stage after locked environment installation",
+      "completion_marker_observed": false,
+      "acceptance_receipt_observed": false,
+      "limitations": [
+        "The executor disconnected and then became offline before a completion result could be collected.",
+        "No clean-clone success, test count, coverage result or published-release verification is claimed from this attempt.",
+        "The first reconnection retained the partial log and confirmed the acceptance receipt was absent. The later worktree harness is a separate attempt."
+      ],
+      "retained_log": {
+        "path": "evidence-20261220/clean-clone-interrupted.log",
+        "bytes": 1706,
+        "sha256": "sha256:0fecf5e706a50ae5451809ed48dab96fe68fddcf2e789a8dd49b6ed789d440ae",
+        "last_line": "== Syntax ==",
+        "storage": "Raw bytes recovered after executor reconnection and retained with this observation."
+      },
+      "publication_or_reproduction_claim": false
+    },
+    "capabilities": {
+      "entire_cli": {
+        "available": false,
+        "observation": "shutil.which('entire') returned None"
+      },
+      "codex_executable": {
+        "available": true,
+        "session_hook_trust_verified": false
+      },
+      "native_attestation_verifier": {
+        "gh_version": "2.46.0",
+        "command": "gh attestation verify --help",
+        "exit_code": 1,
+        "observation": "unknown command \"attestation\" for \"gh\"",
+        "available": false
+      },
+      "private_checkpoint_transport": {
+        "verified": false,
+        "committed_push_sessions": true,
+        "committed_telemetry": false,
+        "historical_local_push_disabled_is_not_current_configuration": true,
+        "local_override_not_verified": true,
+        "transcripts_uploaded": false
+      }
+    },
+    "worktree_harness_attempt": {
+      "command": "uv run --locked --extra dev bash scripts/harness.sh",
+      "source_commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+      "source_changes": "T12 records only",
+      "state": "terminated_without_completion",
+      "exit_code": 137,
+      "last_observed_stage": "pytest progress after tests started",
+      "completion_marker_observed": false,
+      "full_suite_result": null,
+      "root_cause": "not established",
+      "limitations": [
+        "The executor disconnected during execution; the process later returned exit 137.",
+        "No test count, coverage result or successful full-harness result is inferred.",
+        "The last observed partial log does not establish which test was active when the process terminated."
+      ],
+      "retained_log": {
+        "path": "evidence-20261220/worktree-harness-interrupted.log",
+        "bytes": 1659,
+        "sha256": "sha256:c2702659ebf8fc944fdf837a906bc42a8cfa3bf56b277a94ba86926ab9509770",
+        "storage": "Raw bytes recovered after executor reconnection; pytest was killed before a full result."
+      }
+    },
+    "record_checks": [
+      {
+        "command": ".venv/bin/python scripts/generate_issue_manifest.py --check",
+        "exit_code": 0,
+        "stdout": "Verified 28 tracks, 112 phases and 5 release blockers.",
+        "scope": "local T12 draft before final evidence wording"
+      },
+      {
+        "command": ".venv/bin/python scripts/generate_conductor_docs.py --check",
+        "exit_code": 0,
+        "stdout": "Conductor registry and status views are current.",
+        "scope": "local T12 draft before final evidence wording"
+      },
+      {
+        "command": "git diff --check",
+        "exit_code": 0,
+        "scope": "tracked T12 plan diff before final evidence wording"
+      }
+    ],
+    "final_candidate_native_checks": "required_on_PR; local final rerun unavailable during executor outage",
+    "final_record_recheck": {
+      "commands": [
+        ".venv/bin/python scripts/generate_issue_manifest.py --check",
+        ".venv/bin/python scripts/generate_conductor_docs.py --check",
+        ".venv/bin/python scripts/validate_repo.py",
+        "git diff --check",
+        "read-only JSON/source/log consistency assertions"
+      ],
+      "state": "executor_disconnected_before_results_collected",
+      "successful_completion_claimed": false,
+      "limitation": "Earlier native record checks passed on the draft. These subsequent final-record commands have no observed completion result and do not replace candidate hosted checks."
+    }
+  },
+  "release_observation": {
+    "url": "https://api.github.com/repos/edithatogo/pelican-bench/releases?per_page=100",
+    "published_releases": [],
+    "released_artifact_verification": "blocked_no_published_release",
+    "release_publication_authorized_in_this_session": false,
+    "release_attestation_verified": false,
+    "independent_published_release_reproduction": false
+  },
+  "frozen_workflows": [
+    {
+      "id": 454574318,
+      "name": "Local CPU SVG canary",
+      "path": ".github/workflows/local-cpu-canary.yml",
+      "state": "active",
+      "source_binding": {
+        "path": ".github/workflows/local-cpu-canary.yml",
+        "git_blob": "1bafd1a5a3d5a2ca18a8ec8b9b0996e0fff44eb9"
+      },
+      "recorded_installer": "python -m pip install uv==0.11.8",
+      "state_changed": false,
+      "owner": "repository owner and T10 protocol owner"
+    },
+    {
+      "id": 454480148,
+      "name": "SVG model qualification",
+      "path": ".github/workflows/model-qualification.yml",
+      "state": "active",
+      "source_binding": {
+        "path": ".github/workflows/model-qualification.yml",
+        "git_blob": "e3c27de778f9784927fc8618e4169e5fce5118b3"
+      },
+      "recorded_installer": "python -m pip install uv==0.11.8",
+      "state_changed": false,
+      "owner": "repository owner and T10 protocol owner"
+    }
+  ],
+  "existing_standard": {
+    "repository": "edithatogo/repository-standards",
+    "inspected_revision": "b95483b615841565708f3ae8c0439a4df4e037e0",
+    "contract_path": "docs/release-supply-chain-standard.md",
+    "contract_blob": "e26e69a23daab3d9ab80b82f0d9d3ea7c8dae724",
+    "url": "https://github.com/edithatogo/repository-standards/blob/b95483b615841565708f3ae8c0439a4df4e037e0/docs/release-supply-chain-standard.md",
+    "actual_release_gates": [
+      "resolved SBOM",
+      "vulnerability database age <= 120 hours",
+      "exact artifact digests",
+      "independently verified hosted provenance",
+      "two build comparisons or documented nondeterminism",
+      "rollback instructions"
+    ],
+    "offline_contract_can_authorize_publication": false,
+    "consumer_or_upstream_completion_claimed": false
+  },
+  "release_helper_followup": {
+    "owner": "T20",
+    "source": "scripts/check_release_inputs.py::handoff_receipt",
+    "observation": "The helper validates the declared commit's format but does not itself compare it with the checked-out commit validated by release_versions. Both production workflow callers separately check checkout/tag/GITHUB_SHA equality.",
+    "next_action": "T20 may bind the declared commit within the existing helper, use the actual fixture commit and add one focused mismatch regression during its owned handoff follow-up.",
+    "code_changed": false,
+    "current_workflow_failure_claimed": false,
+    "reproduction_executed": false
+  },
+  "remaining_gates": [
+    {
+      "gate": "Actual supported-agent Entire session",
+      "owner": "supported-agent runtime owner",
+      "evidence_needed": "Available CLI, reviewed/trusted lifecycle hooks, a real subsequent session and source/checkpoint binding."
+    },
+    {
+      "gate": "Private checkpoint transport",
+      "owner": "repository owner and runtime owner",
+      "evidence_needed": "Verified local privacy settings and an existing approved private destination with actual authorized transport/readback. No transcript upload to public artifacts."
+    },
+    {
+      "gate": "Authorized published release and F05/F06 receiving",
+      "owner": "T20 release owner and upstream contract owners",
+      "evidence_needed": "Actual eligible tag/release assets, resolved SBOM, fresh audit, source-bound hosted attestations and the existing central contract gates."
+    },
+    {
+      "gate": "Independent published-release verification",
+      "owner": "independent receiving verifier",
+      "evidence_needed": "An approved environment with native attestation verification, actual published artifact bytes, exact source/workflow/subject verification and a fresh reproduction."
+    },
+    {
+      "gate": "Frozen r10 workflow containment and renewal",
+      "owner": "repository owner and T10 protocol owner",
+      "evidence_needed": "The existing explicit workflow-hold decision and governed protocol renewal; both workflows remain active."
+    },
+    {
+      "gate": "P3 sustained operational acceptance",
+      "owner": "T12 steward with T20 integrator",
+      "evidence_needed": "Declared performance/security/supply-chain budgets, bridge and migration policy acceptance, incident/ownership/archival evidence and stable-release checkpoint."
+    }
+  ],
+  "claims": {
+    "published_release_verified": false,
+    "entire_session_verified": false,
+    "independent_study_reproduction": false,
+    "track_complete": false,
+    "shared_files_modified": false,
+    "dependencies_added": false,
+    "normative_score_impact": "none",
+    "prior_failure_evidence_rewritten": false
+  },
+  "independent_review": {
+    "kind": "independent-agent Conductor review",
+    "reviewed_commit": "7f3135a296a132f69e87544f07e09e6b26ca7392",
+    "reviewed_tree": "f21041696b01171219305390c12e79252aacf4c0",
+    "compared_base": "06713ef8a630492d5d27075365a7b7fec863acd3",
+    "material_findings": [],
+    "verified": [
+      "historical plan prefix",
+      "15 source blobs and two frozen-workflow blobs",
+      "16 current-source run identities and conclusions",
+      "hosted CI and quality log excerpts",
+      "eight required contexts and no bypass actors",
+      "four artifact metadata records without downloaded-byte claims",
+      "empty release inventory",
+      "F05 contract identity and claim boundaries",
+      "track and ownership boundaries"
+    ],
+    "limitations": [
+      "Independent agent review is not human acceptance or independent empirical reproduction.",
+      "Local capability and process observations belong to the implementation session and were not independently rerun by the reviewer.",
+      "This review precedes the subsequent byte-retention and review-record delta, which is checked separately in the PR."
+    ]
+  }
+}

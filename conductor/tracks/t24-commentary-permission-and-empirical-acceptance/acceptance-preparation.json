@@ -1,0 +1,347 @@
+{
+  "corpus_ownership_record": {
+    "accountable_role": "benchmark-steward",
+    "backup_role": null,
+    "corpus_custodian": "benchmark-steward",
+    "external_source_reviewer": "unassigned"
+  },
+  "empirical_acceptance": "blocked",
+  "excluded_engineering_evidence": {
+    "contribution_to_required_commentary_documents": 0,
+    "project_original_prompt_records": 48,
+    "synthetic_fixture_documents": 3
+  },
+  "held_source": {
+    "applies_to": [
+      "data/derived/simon-archive-metadata-2026-12-15.jsonl",
+      "data/derived/simon-feed-metadata-2026-12-15.jsonl"
+    ],
+    "reasons": [
+      "No accepted permission for raw and derived commentary is recorded for this source.",
+      "No full commentary documents are retained in these admitted inventories.",
+      "No human annotation, adjudication or normative-review receipts were supplied."
+    ],
+    "rights_decision": "link-only-until-review",
+    "rights_status": "metadata-only",
+    "source_id": "simon-tag-archive"
+  },
+  "inventory": {
+    "archive_records": 164,
+    "archive_without_feed": 134,
+    "eligible_commentary_documents": 0,
+    "exact_url_associations": 30,
+    "feed_outside_archive": 0,
+    "feed_records": 30,
+    "retained_commentary_documents": 0,
+    "unique_post_urls": 164
+  },
+  "ownership_limit": "A general source-operations role is not a corpus appointment receipt.",
+  "schema_version": "t24-acceptance-preparation-v1",
+  "scope": "Existing admitted metadata only; no acquisition or annotation execution",
+  "source_bindings": [
+    {
+      "path": "data/sources/source-registry.json",
+      "sha256": "sha256:cd64b01d908021cead56425339603320777f0113077a0e7d9e04f666bf670067"
+    },
+    {
+      "path": "data/sources/rights-ledger.json",
+      "sha256": "sha256:b18303304ff8711204725845c5ccc66087e2d0a838a451337728b8d1524d49ee"
+    },
+    {
+      "path": "data/derived/simon-archive-metadata-2026-12-15.jsonl",
+      "sha256": "sha256:69492be7c9640cb12872b6e4d9102e0073c886de25cad7ac1a16fe37a13eab4a"
+    },
+    {
+      "path": "data/derived/simon-feed-metadata-2026-12-15.jsonl",
+      "sha256": "sha256:973b37ed127a7a511a3c0642c21e49f28ea7841ff3b26cd413679f1beb5e789f"
+    },
+    {
+      "path": "data/sources/simon-archive-2026-12-15.json",
+      "sha256": "sha256:37398c6d2503295141c5613c933ce986b1aa61cd7a3ec7d2aa4bc52aaba3bfae"
+    },
+    {
+      "path": "benchmark/evidence/snapshots/simon-corpus-operations.json",
+      "sha256": "sha256:afb7de2f4d9f08a4c2c6a99faf0eddbd00cf75df33788fd9d533827ab47a235b"
+    },
+    {
+      "path": "data/derived/simon-feed-metadata-2026-12-15.summary.json",
+      "sha256": "sha256:93149af7203ef4ab09b82942804aa7ca5a00e67328637118b292822ae1f1edf4"
+    },
+    {
+      "path": "data/sources/operations-policy.json",
+      "sha256": "sha256:78bab896a8da35c36ef160526e08efec5f50b1fc8266fba7150b82ebed536a7e"
+    },
+    {
+      "path": "data/fixtures/corpus.jsonl",
+      "sha256": "sha256:bf9f559ef4fe467044f12adb0052730fde79fa233cc5f381cc5b786ebc9090e5"
+    },
+    {
+      "path": "data/derived/castillo-2026-prompt-corpus.jsonl",
+      "sha256": "sha256:58827ed65540e4bb828d5d72525fd2b2cae9a605c606f9a9224cd46036610d33"
+    },
+    {
+      "path": "docs/simon-corpus-method.md",
+      "sha256": "sha256:24f9d4e0b4712ac155eb22011cb84cc0be84e0318014f75ad6b30d85ac27c091"
+    },
+    {
+      "path": "docs/simon-corpus-incident-runbook.md",
+      "sha256": "sha256:d21730906007245dae42958690dad2a5dec05d01aa7c0bcec2c9f06238915610"
+    },
+    {
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/inherited-corpus-method.md",
+      "sha256": "sha256:859d1284b66944e02d8c468bd8aceef9339768e64457075d851390bd9ceb461d"
+    },
+    {
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/spec.md",
+      "sha256": "sha256:ccfcc3778a9aa64c29487a1c4999f136fb3db9c58a8caa48901661c04561a299"
+    },
+    {
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/metadata.json",
+      "sha256": "sha256:a118c0a7067498e034bca1006ec5ef1ff9c1f95d074b312781faf8f4ba7a9a11"
+    },
+    {
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/acceptance-preparation.md",
+      "sha256": "sha256:784dcac345ef93857fa84da109c76b579e3823a6c891b1cd69f44e05a09bfc20"
+    },
+    {
+      "path": "src/pelicanbench/corpus.py",
+      "sha256": "sha256:b6409037c2805e861666f4c3ce91bc0d8cb8fffd70311b0fd3f834cf2f68d5e9"
+    },
+    {
+      "path": "src/pelicanbench/corpus_cli.py",
+      "sha256": "sha256:e2d0d6318dbb14a417ae41bd3f62d36498a4ea17a893fa7a5673d48d0f99a54c"
+    },
+    {
+      "path": "scripts/prepare_t24_acceptance.py",
+      "sha256": "sha256:b89873118ba608af836a62cf3fe6fdeebecaee819a52de7b5e778e0b4436728d"
+    }
+  ],
+  "study": {
+    "held_out_metrics": null,
+    "human_annotation_receipts_supplied": 0,
+    "human_reviewed_normative_mappings": null,
+    "required_annotators_per_document": 2,
+    "required_documents": 100,
+    "selected_documents": [],
+    "split_and_stratum_assignments": "pending permitted documents and protocol review",
+    "stratification": [
+      "time",
+      "model family",
+      "post length",
+      "commentary type"
+    ]
+  },
+  "track_id": "T24",
+  "url_associations": [
+    {
+      "archive_record_id": "archive:79efbb054d4af9fc0fe9",
+      "feed_content_sha256": "sha256:385abb5ed8436b1bfa412a4c8be993a74d8409c04a45c0085213ba1df8bcfa69",
+      "feed_record_id": "simon:e347c94f3abae7598e2d",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Aug/16/qwen-38-27b/"
+    },
+    {
+      "archive_record_id": "archive:36b5e8b2003a4c350a5a",
+      "feed_content_sha256": "sha256:4ba0dbb6940a3fa42e131ba67f435c06605f01de80586ea78b0c0edd124d58aa",
+      "feed_record_id": "simon:021e638fcebb89002b6f",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Aug/25/pelican-watercolor/"
+    },
+    {
+      "archive_record_id": "archive:c66ebdceece6d7fbeb90",
+      "feed_content_sha256": "sha256:e5caef0714219c5de75d7cd1eedcc7b69d0b2f362c5689c3ce317ddd0bec5d2c",
+      "feed_record_id": "simon:4a7b744e795592b9bfdf",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Aug/26/qwen38-flash-next/"
+    },
+    {
+      "archive_record_id": "archive:6ef15d8f5d40cbba42e3",
+      "feed_content_sha256": "sha256:68d4770ddfdbc9c0d66da33f8ef7c39130523271bf8b81ae906b80fcf5aa015e",
+      "feed_record_id": "simon:6e4eaa15ddfd1b0627d2",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Aug/29/hy4/"
+    },
+    {
+      "archive_record_id": "archive:ba4a52074ba011041080",
+      "feed_content_sha256": "sha256:3b76c1a36bbf1d47a1f35178872dbae6fc05599c14bddf97a25c3e423027126c",
+      "feed_record_id": "simon:261ad795cc6b2f816fb5",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/"
+    },
+    {
+      "archive_record_id": "archive:e5607ea9b345667894ac",
+      "feed_content_sha256": "sha256:a0853cdc5850946e6925c354be3497ad147f49061b8accf3d94c19bf9267deec",
+      "feed_record_id": "simon:c93cabee239adec8a920",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Nov/10/llm-gemini/"
+    },
+    {
+      "archive_record_id": "archive:5b86eed0286e0e3b833c",
+      "feed_content_sha256": "sha256:bdb9ca3943c1299f31931616700898e3860d676138aafd31eeb9c9f15ace2389",
+      "feed_record_id": "simon:cc50411b3ca14ee63961",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Nov/12/llm-gemini/"
+    },
+    {
+      "archive_record_id": "archive:0b5f35342ecc69a52f03",
+      "feed_content_sha256": "sha256:cba6eb5c96bf5776acc50f83071989b131954e84b704bc7e588da8b3a40e0a80",
+      "feed_record_id": "simon:4ed227eb74f6cfd5861a",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Nov/17/gpt62-astra-and-sol/"
+    },
+    {
+      "archive_record_id": "archive:02f125d9c6cc44016cdd",
+      "feed_content_sha256": "sha256:3e8b345462336952951faca7fc7505bd651946e322f2779cda811dbdeda5b13e",
+      "feed_record_id": "simon:60e5f5e64e4a25c81b77",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Nov/18/llm-gemini/"
+    },
+    {
+      "archive_record_id": "archive:8b57b72566ad3c58d871",
+      "feed_content_sha256": "sha256:4ab5499ab1ca97e87769ce2fd95aa86b047aceb3ebec1b460d831c2f33b5b532",
+      "feed_record_id": "simon:c88cbec2b179e755ec3f",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Nov/20/llm-gemini/"
+    },
+    {
+      "archive_record_id": "archive:478ea25aeed3c99796b0",
+      "feed_content_sha256": "sha256:192ef8055b6442df6d21bf3a309c3128104a4b0ab1397394d9c55cb75278cfa2",
+      "feed_record_id": "simon:08c7951c32f4657fd183",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Nov/20/token-fraud-is-here-and-its-bad/"
+    },
+    {
+      "archive_record_id": "archive:2f3ef0ead000ffc6df4c",
+      "feed_content_sha256": "sha256:c71b612462538281162657ed4058dae0d0806d1d0901879099e13d148a2c3e85",
+      "feed_record_id": "simon:47abbd4f6fc009886dcd",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Nov/23/glm-54/"
+    },
+    {
+      "archive_record_id": "archive:86b4ba3155e4ca0c3b2f",
+      "feed_content_sha256": "sha256:f0da1f0cbc39aaa1ae082652f4047abbfde1c49b6e5e7d387f93ce716b37c2bb",
+      "feed_record_id": "simon:34e5a18e28863f1ec718",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Nov/9/llm-anthropic/"
+    },
+    {
+      "archive_record_id": "archive:f99ea621acd6e4bbbe5b",
+      "feed_content_sha256": "sha256:a834f027df02e3eb333fbf01f3d5b466237239a48907c6bc243cf9f2a476602c",
+      "feed_record_id": "simon:a5faae28662388823500",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Oct/12/llm-meta-ai/"
+    },
+    {
+      "archive_record_id": "archive:39b03f627696e97fefd3",
+      "feed_content_sha256": "sha256:f830c479c2f3aab596f093b943a98796705ee52f68136c1364a13162fc840ac3",
+      "feed_record_id": "simon:8d0c3de6b53ac9c225e8",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Oct/13/llm-gemini/"
+    },
+    {
+      "archive_record_id": "archive:c706b8884b6bc82406c5",
+      "feed_content_sha256": "sha256:7a429218c9eeb192418e12cfd648eed656be75545ed4763ed129f92bb273da84",
+      "feed_record_id": "simon:62e04d8f1d0fa07aee5d",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Oct/17/web-edit/"
+    },
+    {
+      "archive_record_id": "archive:87e22db35085845a3193",
+      "feed_content_sha256": "sha256:783f03c2991e498a93c4c8df8d8a55a9a7d2b783f3aee4b4935bb495858624c1",
+      "feed_record_id": "simon:b9a37af89f7dd2898649",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Oct/22/de-staat-freedom/"
+    },
+    {
+      "archive_record_id": "archive:9e0308113d32ae3fc536",
+      "feed_content_sha256": "sha256:ae95acd730f2dc62b1affd58b63bd2e32ac5ed32e327fa163dfae400ba6d7513",
+      "feed_record_id": "simon:7eab77dfe436db4d2546",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Oct/23/kimi-k31-pro/"
+    },
+    {
+      "archive_record_id": "archive:c15b1e3c66d845646c4c",
+      "feed_content_sha256": "sha256:332bf03444db9d59f00c2a2c7c72c57944720a086650af24c04d2142383e847e",
+      "feed_record_id": "simon:246b970c9a323fb23e76",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Oct/26/gpt-61-terra/"
+    },
+    {
+      "archive_record_id": "archive:0e8219bd64331ee357c2",
+      "feed_content_sha256": "sha256:1c48e14e923c2cda0d2d86dd5328c189023515372d4d0e25ba5d2facc0e8624c",
+      "feed_record_id": "simon:df35854b0c9f60e26398",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Oct/6/le-chonk/"
+    },
+    {
+      "archive_record_id": "archive:231befe88d753d0247c6",
+      "feed_content_sha256": "sha256:e1e895ced7367d72fecee2054ff31685bbc7a0a59d9775b6529843bec05ed1f8",
+      "feed_record_id": "simon:d22d9eb7802e7f65e9d1",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Oct/7/claude-haiku-5-5/"
+    },
+    {
+      "archive_record_id": "archive:6cb14383ff4a603d1b19",
+      "feed_content_sha256": "sha256:8c79554c30d7288f7ce500e9996204704138aae1b013f47d55668b9b1b4a283b",
+      "feed_record_id": "simon:15b969b99a4bd8bad43b",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Sep/1/claude-fable-5-1/"
+    },
+    {
+      "archive_record_id": "archive:55668e9d93e2c01a2445",
+      "feed_content_sha256": "sha256:d98eeea1635075573e1b725fc13a63e22d0370a64ed3e717a4461eec1cf3fce1",
+      "feed_record_id": "simon:3a191841f659e0d3df1d",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Sep/18/the-creative-spirit-of-who-framed-roger-rabbit/"
+    },
+    {
+      "archive_record_id": "archive:18c439efc6c9e049e8bc",
+      "feed_content_sha256": "sha256:8f9730a7258a245e7f5a2db3cb3413bd9944cc0e1e542ff19da0ce5970c0f35d",
+      "feed_record_id": "simon:bbdb5f453b2d27f5ca13",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Sep/2/llm-gemini/"
+    },
+    {
+      "archive_record_id": "archive:6d6d661c684a6428063e",
+      "feed_content_sha256": "sha256:2c482f252e357a16ec4fcb5d12abafb293156f5089e06f846219f7b4ac5e161e",
+      "feed_record_id": "simon:685053d06331a9369cb6",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Sep/22/opus-and-sol-and-luna/"
+    },
+    {
+      "archive_record_id": "archive:64e27cc1872ee8386150",
+      "feed_content_sha256": "sha256:0d1a750139a23150cb7a811a8979807ec6bfc083a8548e3edb19f63e9e132ffb",
+      "feed_record_id": "simon:257718d542c5e82953d6",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Sep/28/claude-sonnet-5-5/"
+    },
+    {
+      "archive_record_id": "archive:41625591abfe53de1f2e",
+      "feed_content_sha256": "sha256:e36206f3a8f9e4bbac94918e7f2138432d144fe7572403c9533b1e019ed0feb1",
+      "feed_record_id": "simon:3b6c79aade94175f7d20",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Sep/29/hn-49898129/"
+    },
+    {
+      "archive_record_id": "archive:1cfa4c2a073edcd892b3",
+      "feed_content_sha256": "sha256:51fe26a945f9a61d9067838c944398384a331c51a66afeb10ccaeaacee83f409",
+      "feed_record_id": "simon:9e50e42db10d5b30cd13",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Sep/4/astra-pelicans/"
+    },
+    {
+      "archive_record_id": "archive:1a7ad445c458128bdb7b",
+      "feed_content_sha256": "sha256:be1d26a59703ecb63173b9b927ec96252af25a1f399bcc3b6f6a10b488c9e49d",
+      "feed_record_id": "simon:1c4a023595d91aabc9a2",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Sep/5/blender-coding-agents-macos/"
+    },
+    {
+      "archive_record_id": "archive:9f6de6a442ea3eb6b5ca",
+      "feed_content_sha256": "sha256:d87f3f8b09a6889367b3f5bba757bb34ba49aebc7b526b255986377c75eba001",
+      "feed_record_id": "simon:6f225142c64f36617ce0",
+      "text_revision_equivalence": "unestablished",
+      "url": "https://simonwillison.net/2026/Sep/5/introducing-gpt-6-astra-for-developers/"
+    }
+  ]
+}

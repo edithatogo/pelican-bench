@@ -1,0 +1,12 @@
+$ .venv/bin/python -m pytest -q --randomly-seed=20261220 tests/unit/test_t06_geometry_compatibility.py
+..........                                                               [100%]
+10 passed in 0.36s
+$ .venv/bin/ruff check tests/unit/test_t06_geometry_compatibility.py
+All checks passed!
+$ .venv/bin/ruff format --check tests/unit/test_t06_geometry_compatibility.py
+1 file already formatted
+$ .venv/bin/python scripts/generate_issue_manifest.py --check
+Verified 28 tracks, 112 phases and 5 release blockers.
+$ .venv/bin/python scripts/generate_conductor_docs.py --check
+Conductor registry and status views are current.
+$ git diff --check
