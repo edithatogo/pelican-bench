@@ -49,7 +49,43 @@ def prepare_workspace(root: Path, destination: Path) -> int:
         files.append(relative)
     if not files:
         raise ValueError("mutation workspace requires a nonempty tracked inventory")
+    index = subprocess.run(  # nosec B603 B607: preserve the source index, including gitlinks
+        ["git", "-c", "core.fsmonitor=false", "ls-files", "--stage", "-z"],
+        cwd=root,
+        capture_output=True,
+        check=True,
+        timeout=30,
+    ).stdout
     destination.mkdir(parents=True, exist_ok=False)
+    # Provenance tests need the actual HEAD even outside the source checkout.
+    # Own the metadata and objects; copy no source configuration or hooks, and
+    # preserve staged changes without inventing a commit for the copied bytes.
+    for arguments, standard_input in (
+        (
+            (
+                "clone",
+                "--quiet",
+                "--no-checkout",
+                "--no-hardlinks",
+                "--local",
+                "--dissociate",
+                "--template=",
+                str(root),
+                str(destination),
+            ),
+            None,
+        ),
+        (("remote", "remove", "origin"), None),
+        (("update-index", "-z", "--index-info"), index),
+    ):
+        subprocess.run(  # nosec B603 B607: fixed local Git operations, no remote credentials
+            ["git", "-c", "core.fsmonitor=false", *arguments],
+            cwd=destination,
+            input=standard_input,
+            capture_output=True,
+            check=True,
+            timeout=30,
+        )
     for relative in files:
         for prefix in (destination, destination / "mutants"):
             target = prefix / relative
