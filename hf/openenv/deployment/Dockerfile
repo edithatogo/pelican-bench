@@ -1,5 +1,5 @@
 FROM --platform=linux/amd64 ghcr.io/astral-sh/uv:0.13.15@sha256:ab9d52c317b0d865ba3b5a267641157938b68aa057ac775dc952d40bd3ecd9d5 AS resolver
-FROM --platform=linux/amd64 python:3.15.2-slim-bookworm@sha256:1ec2babe71a186a01d1573326faf2ed410f62122dc2e687455b6d48ab8606363
+FROM --platform=linux/amd64 python:3.14.11-slim-bookworm@sha256:4d84f2ac464feeb211ba2fdc3e8766446938404b01ab71b16171404119d20b85
 
 COPY --from=resolver /uv /usr/local/bin/uv
 ENV UV_PYTHON_DOWNLOADS=never \
@@ -18,7 +18,7 @@ WORKDIR /app
 COPY . /app
 RUN uv venv --python /usr/local/bin/python /opt/openenv-venv \
     && uv pip sync --python /opt/openenv-venv/bin/python --require-hashes \
-       --only-binary :all: /app/runtime-requirements.txt \
+        --only-binary :all: /app/runtime-requirements.txt \
     && useradd --create-home --uid 1000 --user-group --shell /usr/sbin/nologin pelican
 
 USER 1000:1000
