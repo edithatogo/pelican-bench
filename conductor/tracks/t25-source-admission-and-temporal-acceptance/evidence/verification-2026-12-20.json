@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.0.0",
+  "track_id": "T25",
+  "recorded_at": "2026-12-20T12:01:20Z",
+  "time_basis": "UTC tool observation after the fresh replay and interrupted complete harness",
+  "source": {
+    "repository": "edithatogo/pelican-bench",
+    "base_commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+    "branch": "fix/t25-source-temporal-acceptance-20261220",
+    "admission_pr": 245,
+    "admission_merge": "79e258124f34c3d98b6677dc2c9a9f736e2e3d80",
+    "track_issues": [
+      231,
+      230
+    ],
+    "implementation_commit": "2fec5d7f6cd50494406a3776a8c697edac4cf5cd"
+  },
+  "status": "focused-checks-passed-full-harness-incomplete-untriaged-failure",
+  "evidence_level": "E2",
+  "phase_status": {
+    "P0": "complete",
+    "P1": "complete",
+    "P2": "complete",
+    "P3": "partial"
+  },
+  "approved_inventory": {
+    "path": "data/candidates/licensed-history/manifest.json",
+    "sha256": "sha256:eb3d19c127387f2b022d94d58d5e8174f766e72b68437e649b7c21c4053790f9",
+    "unchanged": true
+  },
+  "environment": {
+    "python": "3.14.11",
+    "setup_command": "uv sync --locked --offline --python 3.14 --extra dev",
+    "setup_exit_code": 0,
+    "conductor_commit": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+    "entire_available": false,
+    "native_cairo": "1.18.4",
+    "final_runtime_state": "Virtual environment retained, but its managed Python3.14 executable is absent after reconnection."
+  },
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q tests/integration/test_licensed_history.py -k 'acceptance_preserves or inspection_acceptance or estimates_unidentified' --tb=short",
+      "exit_code": 1,
+      "failed": 4,
+      "deselected": 14,
+      "seconds": 2.31,
+      "phase": "before implementation; expected missing acceptance field"
+    },
+    {
+      "command": ".venv/bin/ruff format scripts/analyse_licensed_history.py tests/integration/test_licensed_history.py",
+      "exit_code": 0,
+      "reformatted_files": 1,
+      "unchanged_files": 1
+    },
+    {
+      "command": ".venv/bin/ruff check scripts/analyse_licensed_history.py tests/integration/test_licensed_history.py",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/integration/test_licensed_history.py tests/edge/test_longitudinal_integrity.py tests/contract/test_longitudinal_scaling.py tests/contract/test_candidate_permission_scope.py --tb=short",
+      "exit_code": 0,
+      "passed": 66,
+      "seconds": 4.13
+    },
+    {
+      "command": ".venv/bin/python scripts/analyse_licensed_history.py --output conductor/tracks/t25-source-admission-and-temporal-acceptance/evidence/history-analysis-2026-12-20.json",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python scripts/check_rights.py",
+      "exit_code": 0,
+      "registered_sources": 5,
+      "sourced_records": 255
+    },
+    {
+      "command": "PATH=\"$PWD/.venv/bin:$PATH\" UV_OFFLINE=1 bash scripts/harness.sh",
+      "source_commit": "43c31bbb62aa77e978af1b708ceff68b657af790",
+      "exit_code": 137,
+      "result": "Two complete-harness attempts each exited 137 during pytest. The retry also emitted one unidentified F marker; no final summary or coverage result.",
+      "diagnosed_cause": null
+    },
+    {
+      "command": "git diff --check",
+      "source_commit": "43c31bbb62aa77e978af1b708ceff68b657af790",
+      "exit_code": 0,
+      "tracked_tree_clean": true
+    }
+  ],
+  "observed_focused_replay": {
+    "artifact_count": 6,
+    "static_profile_accepted": 5,
+    "animated_rejection": "Qwen3.8-27B-UD-Q4_K_XL.svg",
+    "observations_equal_prior": true,
+    "timeline_equal_prior": true,
+    "eligible_temporal_observations": 0,
+    "temporal_estimate": null,
+    "temporal_interval": null,
+    "basis": "Passing actual-inventory regression and a fresh standalone descriptive replay, independently reviewed as engineering evidence."
+  },
+  "independent_engineering_review": {
+    "status": "no-actionable-source-findings",
+    "receipt": "conductor/tracks/t25-source-admission-and-temporal-acceptance/evidence/independent-review-2026-12-20.json",
+    "reviewed_commit": "2fec5d7f6cd50494406a3776a8c697edac4cf5cd",
+    "tests_rerun_by_reviewer": false
+  },
+  "full_harness": {
+    "status": "incomplete-two-exit-137-attempts-and-one-untriaged-failure-marker",
+    "command": "PATH=\"$PWD/.venv/bin:$PATH\" UV_OFFLINE=1 bash scripts/harness.sh",
+    "source_commit": "43c31bbb62aa77e978af1b708ceff68b657af790",
+    "attempts": [
+      {
+        "attempt": 1,
+        "exit_code": 137,
+        "completed_stages": [
+          "syntax"
+        ],
+        "failed_node_id": null,
+        "complete_test_summary": false,
+        "failure_markers_observed": 0,
+        "log": "== Syntax ==\n== Unit, malicious, integration, and contract tests ==\n........................................................................ [  2%]\n.........scripts/harness.sh: line 44:    75 Killed                  python -m pytest -q --cov=pelicanbench --cov-branch --cov-report=term-missing --cov-report=xml --cov-fail-under=90\n"
+      },
+      {
+        "attempt": 2,
+        "exit_code": 137,
+        "completed_stages": [
+          "syntax"
+        ],
+        "failed_node_id": null,
+        "complete_test_summary": false,
+        "failure_markers_observed": 1,
+        "pytest_randomly_seed": 3165855789,
+        "log": "== Syntax ==\n== Unit, malicious, integration, and contract tests ==\n............s........................................................... [  2%]\n........................................................................ [  5%]\n........................................................................ [  7%]\n........................................................................ [ 10%]\n........................................................................ [ 13%]\n.s...................................................................... [ 15%]\n........................................................................ [ 18%]\n........................................................................ [ 20%]\n............................................................. [ 23%]\n........................................................................ [ 25%]\n........................................................................ [ 28%]\n.....................................................F.................. [ 30%]\n........................................................................ [ 33%]\n........................................................................ [ 36%]\n........................................................................ [ 38%]\n........................................................................ [ 41%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n.......................s.s......s....................................... [ 49%]\n........................................................................ [ 51%]\n........................................................................ [ 54%]\n........................................................................ [ 56%]\n.................scripts/harness.sh: line 44:    10 Killed                  python -m pytest -q --cov=pelicanbench --cov-branch --cov-report=term-missing --cov-report=xml --cov-fail-under=90\n"
+      }
+    ],
+    "diagnosis": "Both pytest processes were killed before the summary. The second log contains one F marker; no failed node or traceback was emitted. Termination cause and failure identity are not established.",
+    "diagnostic_followup": {
+      "command": "python -m pytest --collect-only -q --randomly-seed=3165855789",
+      "status": "blocked-after-reconnection-by-missing-python-runtime",
+      "observed_failure_progress_offset_zero_based": 834,
+      "offset_basis": "Count of progress result characters; not a verified failed test identity.",
+      "attempts": [
+        {
+          "command": "python -m pytest --collect-only -q --randomly-seed=3165855789",
+          "result": "Executor transport disconnected before process creation."
+        },
+        {
+          "command": ".venv/bin/python -m pytest --collect-only -q --randomly-seed=3165855789",
+          "exit_code": 127,
+          "result": ".venv/bin/python: No such file or directory"
+        },
+        {
+          "command": "ls -ld .venv .venv/bin .venv/bin/python; readlink .venv/bin/python; uv python list --only-installed",
+          "exit_code": 0,
+          "result": "Virtual environment remains; its symlink targets the absent CPython3.14 managed runtime. Only Python3.12 and3.13 were listed as installed."
+        },
+        {
+          "command": "uv python install --offline 3.14.11",
+          "exit_code": 2,
+          "result": "The requested Python runtime was not found in the cache; offline restoration could not complete."
+        }
+      ],
+      "required_runtime": "CPython3.14.11 in the existing approved environment",
+      "next_action": "Restore the approved locked runtime or await hosted execution, identify the failed test with seed3165855789, and complete the unchanged full harness before integration."
+    },
+    "hosted_run": "https://github.com/edithatogo/pelican-bench/actions/runs/50620903561",
+    "hosted_head": "43c31bbb62aa77e978af1b708ceff68b657af790",
+    "hosted_status": "queued",
+    "hosted_observed_at": "2026-12-20T11:54:41Z",
+    "required_next_action": "In a healthy approved environment, identify and resolve or route the failure using the recorded seed, rerun the unchanged full harness, then verify protected checks for the final PR revision."
+  },
+  "protected_receiving_checks": {
+    "status": "pending-or-queued-not-passed",
+    "observed_head": "43c31bbb62aa77e978af1b708ceff68b657af790",
+    "observed_at": "2026-12-20T11:49:59Z",
+    "runs": [
+      {
+        "name": "Security",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50620903563",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Native mutation replay",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50620903519",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Dependency review",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50620903527",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Privacy and secrets",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50620903566",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "CI",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50620903561",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Static quality and prose",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50620903559",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Repository health",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50620903656",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Clean-clone reproduction",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50620903583",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "name": "Mutation testing",
+        "url": "https://github.com/edithatogo/pelican-bench/actions/runs/50620903564",
+        "status": "pending",
+        "conclusion": null
+      }
+    ],
+    "required_next_action": "Designated integrator verifies the final PR head's complete required checks before integration."
+  },
+  "limitations": [
+    "Four new regression cases failed with KeyError: acceptance before implementation; 66 focused cases passed afterward.",
+    "The workspace repeatedly disconnected. Two full harness attempts exited 137 during pytest; the retry includes one unidentified F marker. No full test/coverage result or termination diagnosis is asserted.",
+    "New semantic fields and original execution/generation fields are explicitly unmeasured or unprovided, not inferred from source metadata.",
+    "Source permission does not establish model provenance, semantic calibration, temporal validity or independent empirical operations.",
+    "No human review, independent empirical replay, production acceptance, normative promotion or publication is claimed.",
+    "Shared metadata/registries and all frozen evidence remain unchanged."
+  ],
+  "fresh_descriptive_replay": {
+    "path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/evidence/history-analysis-2026-12-20.json",
+    "file_sha256": "sha256:cc7b2a1947c5531c495ec7171da8bea87ed6c2fa95f394e35d8fcef4863105b2",
+    "report_hash": "sha256:cfd87cbaf621d7d5461fe0a326888a53e6b56a5c00a9def8316e8550a9b3c738",
+    "analyzer_git_blob": "228e27cf7bf656581540db970d402516f9f156a3",
+    "comparison": {
+      "observations_equal": true,
+      "timeline_equal": true,
+      "outcomes_equal": true,
+      "inventory_equal": true,
+      "rights_ledger_equal": true,
+      "artifact_count": 6,
+      "static_profile_accepted": 5,
+      "render_hashes": 5,
+      "temporal_eligible": 0
+    },
+    "independently_executed_empirical_run": false
+  },
+  "native_contract_checks": {
+    "source_commit": "43c31bbb62aa77e978af1b708ceff68b657af790",
+    "checks": [
+      {
+        "command": ".venv/bin/python scripts/validate_repo.py",
+        "exit_code": 0,
+        "summary": "Repository contract valid."
+      },
+      {
+        "command": ".venv/bin/python scripts/generate_schemas.py --check",
+        "exit_code": 0,
+        "summary": "Verified 21 schema snapshots."
+      },
+      {
+        "command": ".venv/bin/python scripts/generate_issue_manifest.py --check",
+        "exit_code": 0,
+        "summary": "Verified 28 tracks, 112 phases and 5 release blockers."
+      },
+      {
+        "command": ".venv/bin/python scripts/generate_conductor_docs.py --check",
+        "exit_code": 0,
+        "summary": "Conductor registry and status views are current."
+      },
+      {
+        "command": ".venv/bin/python scripts/sync_conductor_install.py --check",
+        "exit_code": 0,
+        "summary": "Passed after correcting the local cloned submodule origin to the upstream URL"
+      },
+      {
+        "command": ".venv/bin/python scripts/prose_audit.py --output artifacts/t25-verification/prose-audit.json",
+        "exit_code": 0,
+        "summary": ""
+      },
+      {
+        "command": ".venv/bin/python scripts/static_audit.py --output artifacts/t25-verification/static-audit.json",
+        "exit_code": 0,
+        "summary": "1080 files; 0 errors; 82 warnings"
+      }
+    ],
+    "environment_correction": {
+      "initial_command": "python scripts/sync_conductor_install.py --check",
+      "initial_exit_code": 1,
+      "initial_result": "unexpected Conductor submodule origin",
+      "correction": "Set only the local verification submodule origin to https://github.com/gemini-cli-extensions/conductor.git; pinned commit and source bytes unchanged.",
+      "retest_exit_code": 0,
+      "repository_contract_retest_exit_code": 0
+    }
+  },
+  "source_bindings": [
+    {
+      "path": "scripts/analyse_licensed_history.py",
+      "git_blob": "228e27cf7bf656581540db970d402516f9f156a3"
+    },
+    {
+      "path": "tests/integration/test_licensed_history.py",
+      "git_blob": "bb74d7ca95257a481f109db5c70b01b2a846ba41"
+    }
+  ],
+  "integration_ready": false,
+  "independent_empirical_acceptance": false
+}

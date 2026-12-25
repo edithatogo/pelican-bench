@@ -1,0 +1,5 @@
+== Syntax ==
+== Unit, malicious, integration, and contract tests ==
+........................................................................ [  2%]
+........................................................................ [  5%]
+......scripts/harness.sh: line 44:    11 Killed                  python -m pytest -q --cov=pelicanbench --cov-branch --cov-report=term-missing --cov-report=xml --cov-fail-under=90
