@@ -52,7 +52,9 @@ def test_weights_recover_declared_effect_and_equal_family_weight(contrast):
     assert design.weights @ design.effect == pytest.approx(1)
     a = original[0][0]
     w = {
-        e: v for (artifact, _, e), v in zip(design.rows, design.weights, strict=True) if artifact == a
+        e: v
+        for (artifact, _, e), v in zip(design.rows, design.weights, strict=True)
+        if artifact == a
     }
     assert w["a/e1"] == pytest.approx(w["a/e2"])
     assert w["a/e1"] + w["a/e2"] == pytest.approx(w["b/e1"])
