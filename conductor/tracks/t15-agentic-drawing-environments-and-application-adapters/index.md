@@ -4,4 +4,5 @@
 - [Implementation plan](./plan.md)
 - [Metadata](./metadata.json)
 
-Build a benchmark-owned canvas and adapters for Penpot, Figma, Krita legacy, Inkscape and future applications.
+Qualify native vector construction through Penpot's upstream MCP and Plugin API.
+Retain PelicanCanvas as the deterministic reference and Krita as historical evidence.
