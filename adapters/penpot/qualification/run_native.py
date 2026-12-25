@@ -21,8 +21,8 @@ import time
 import urllib.error
 import urllib.request
 import zipfile
-from collections.abc import Callable, Sequence
-from contextlib import suppress
+from collections.abc import Callable, Iterator, Sequence
+from contextlib import contextmanager, suppress
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -626,14 +626,17 @@ def _native_geometry(shape: dict[str, Any], expected: dict[str, Any], *, path: b
     )
 
 
-def _native_snapshot(output: Path, number: int, phase: str, scenario: str) -> tuple[dict, bytes]:
-    path = output / f"context-{number}-{phase}.json"
+def _native_state(path: Path) -> tuple[dict[str, Any], bytes]:
     _native_require(
         not path.is_symlink() and path.is_file() and path.stat().st_size <= 2 * 1024 * 1024,
         "missing or unbounded recorded state",
     )
     data = path.read_bytes()
-    state = _native_json(data)
+    return _native_json(data), data
+
+
+def _native_snapshot(output: Path, number: int, phase: str, scenario: str) -> tuple[dict, bytes]:
+    state, data = _native_state(output / f"context-{number}-{phase}.json")
     _native_require(
         state.get("schema_version") == "0.1.0"
         and state.get("condition_id") == "penpot-app"
@@ -668,8 +671,10 @@ def _native_snapshot(output: Path, number: int, phase: str, scenario: str) -> tu
     return state, data
 
 
-def _native_scene(native: zipfile.ZipFile, state: dict[str, Any]) -> dict[str, Any]:
-    """Bind the one-file, one-page reference fixture to its editable v3 JSON objects."""
+def _native_document(
+    native: zipfile.ZipFile, state: dict[str, Any], expected_ids: set[str]
+) -> dict[str, Any]:
+    """Bind a one-file, one-page fixture to its exact editable v3 object inventory."""
     names = set(native.namelist())
 
     def read(name: str) -> dict[str, Any]:
@@ -680,10 +685,7 @@ def _native_scene(native: zipfile.ZipFile, state: dict[str, Any]) -> dict[str, A
         return _native_json(native.read(name))
 
     file_id, page_id = state["file_id"], state["page_id"]
-    board_id, frame_id = state["board_id"], state["frame_id"]
-    zero = "00000000-0000-0000-0000-000000000000"
     prefix = f"files/{file_id}/pages/{page_id}/"
-    expected_ids = {zero, board_id, *state["shape_ids"]}
     _native_require(
         {name for name in names if re.fullmatch(r"files/[^/]+\.json", name)}
         == {f"files/{file_id}.json"}
@@ -715,6 +717,15 @@ def _native_scene(native: zipfile.ZipFile, state: dict[str, Any]) -> dict[str, A
             shape.get("id") == shape_id and shape.get("pageId") == page_id,
             "object identity differs from its member and page",
         )
+    return {"page": page, "objects": objects}
+
+
+def _native_scene(native: zipfile.ZipFile, state: dict[str, Any]) -> dict[str, Any]:
+    """Bind the static reference fixture to its geometry, styles and hierarchy."""
+    zero = "00000000-0000-0000-0000-000000000000"
+    board_id, frame_id = state["board_id"], state["frame_id"]
+    scene = _native_document(native, state, {zero, board_id, *state["shape_ids"]})
+    objects = scene["objects"]
     root, board = objects[zero], objects[board_id]
     for shape, children in ((root, [board_id]), (board, state["shape_ids"])):
         _native_require(
@@ -787,7 +798,7 @@ def _native_scene(native: zipfile.ZipFile, state: dict[str, Any]) -> dict[str, A
         objects[frame_id]["name"] == "bicycle-frame" and objects[frame_id]["type"] == "path",
         "original editable bicycle frame required",
     )
-    return {"page": page, "objects": objects}
+    return scene
 
 
 def _native_colour_change(before: dict[str, Any]) -> dict[str, Any]:
@@ -802,6 +813,32 @@ def _native_colour_change(before: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+@contextmanager
+def _native_archive(archive: Path) -> Iterator[zipfile.ZipFile]:
+    """Apply the same bounded, non-extracting archive contract to each native fixture."""
+    if archive.is_symlink() or not archive.is_file():
+        raise ValueError(f"missing native project: {archive.name}")
+    _native_require(64 <= archive.stat().st_size <= 16 * 1024 * 1024, "archive size outside bound")
+    with zipfile.ZipFile(archive) as native:
+        members = native.infolist()
+        _native_require(0 < len(members) <= 10_000, "member count outside bound")
+        _native_require(
+            sum(member.file_size for member in members) <= 64 * 1024 * 1024,
+            "expansion outside bound",
+        )
+        _native_require(
+            len(set(native.namelist())) == len(members)
+            and all(
+                "\\" not in member.filename
+                and not set(member.filename.split("/")).intersection({"", ".", ".."})
+                for member in members
+            ),
+            "duplicate or ambiguous member path",
+        )
+        _native_require(native.testzip() is None, "failed its CRC check")
+        yield native
+
+
 def verify_native_exports(output: Path) -> list[dict[str, Any]]:
     """Verify bounded ZIP integrity and editable scene/state correspondence without extraction."""
     results: list[dict[str, Any]] = []
@@ -813,28 +850,8 @@ def verify_native_exports(output: Path) -> list[dict[str, Any]]:
         observations = []
         for phase in ("initial", "final"):
             archive = output / f"context-{number}-{phase}.penpot"
-            if archive.is_symlink() or not archive.is_file():
-                raise ValueError(f"missing native project: {archive.name}")
-            _native_require(
-                64 <= archive.stat().st_size <= 16 * 1024 * 1024, "archive size outside bound"
-            )
-            with zipfile.ZipFile(archive) as native:
+            with _native_archive(archive) as native:
                 members = native.infolist()
-                if not members or len(members) > 10_000:
-                    raise ValueError("native project member count outside bound")
-                if sum(member.file_size for member in members) > 64 * 1024 * 1024:
-                    raise ValueError("native project expansion outside bound")
-                _native_require(
-                    len(set(native.namelist())) == len(members)
-                    and all(
-                        "\\" not in member.filename
-                        and not set(member.filename.split("/")).intersection({"", ".", ".."})
-                        for member in members
-                    ),
-                    "duplicate or ambiguous member path",
-                )
-                if native.testzip() is not None:
-                    raise ValueError("native project failed its CRC check")
                 try:
                     state, state_bytes = _native_snapshot(output, number, phase, scenario)
                     scene = _native_scene(native, state)
@@ -888,6 +905,154 @@ def verify_native_exports(output: Path) -> list[dict[str, Any]]:
         for record in results[-2:]:
             record["semantic_verification"]["frame_only_colour_change"] = True
     return results
+
+
+def verify_prototype_export(output: Path) -> dict[str, Any]:
+    """Verify the separate timed board-interaction fixture's persistence, never playback."""
+    state, initial_bytes = _native_state(output / "prototype-initial.json")
+    reopened, reopened_bytes = _native_state(output / "prototype-reopened.json")
+    _native_require(_native_equal(state, reopened), "prototype state changed after reopening")
+    runtime = json.loads((HERE / "runtime.json").read_text())
+    fixed = {
+        "schema_version": "0.1.0",
+        "condition_id": "penpot-app",
+        "attempt_id": "native-prototype-transition",
+        "application_version": runtime["application_version"],
+        "application_qualified": False,
+        "evidence_kind": "reference-fixture",
+    }
+    _native_require(
+        set(state) == set(fixed) | {"file_id", "page_id", "board_ids", "boards"}
+        and all(_native_equal(state.get(key), value) for key, value in fixed.items()),
+        "prototype state contract mismatch",
+    )
+    board_ids, boards = state["board_ids"], state["boards"]
+    _native_require(
+        isinstance(board_ids, list)
+        and len(board_ids) == 2
+        and isinstance(boards, list)
+        and len(boards) == 2,
+        "prototype requires exactly two boards",
+    )
+    identities = [state["file_id"], state["page_id"], *board_ids]
+    zero = "00000000-0000-0000-0000-000000000000"
+    _native_require(
+        all(
+            isinstance(item, str)
+            and re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", item)
+            and item != zero
+            for item in identities
+        )
+        and len(set(identities)) == 4,
+        "prototype file/page/board identities are invalid",
+    )
+    api_interaction = {
+        "trigger": "after-delay",
+        "delay": 600,
+        "action": {
+            "type": "navigate-to",
+            "destination": board_ids[1],
+            "preserveScrollPosition": False,
+            "animation": {"type": "dissolve", "duration": 250, "easing": "linear"},
+        },
+    }
+    stored_interaction = {
+        "eventType": "after-delay",
+        "actionType": "navigate",
+        "destination": board_ids[1],
+        "positionRelativeTo": None,
+        "preserveScroll": False,
+        "delay": 600,
+        "animation": {"animationType": "dissolve", "duration": 250, "easing": "linear"},
+    }
+    archive = output / "prototype.penpot"
+    with _native_archive(archive) as native:
+        try:
+            scene = _native_document(native, state, {zero, *board_ids})
+            root = scene["objects"][zero]
+            _native_require(
+                root.get("type") == "frame"
+                and root.get("parentId") == zero
+                and root.get("frameId") == zero
+                and root.get("shapes") == board_ids
+                and root.get("interactions", []) == [],
+                "prototype root hierarchy mismatch",
+            )
+            _native_geometry(root, {"x": 0, "y": 0, "width": 0.01, "height": 0.01}, path=False)
+            for index, (name, x, colour) in enumerate(
+                (("start", 0, "#2575c4"), ("end", 400, "#db3545"))
+            ):
+                recorded = boards[index]
+                expected = {
+                    "id": board_ids[index],
+                    "name": f"PelicanBench-prototype-{name}",
+                    "type": "board",
+                    "x": x,
+                    "y": 0,
+                    "width": 320,
+                    "height": 240,
+                    "interactions": [api_interaction] if index == 0 else [],
+                }
+                _native_require(
+                    isinstance(recorded, dict)
+                    and set(recorded) == set(expected) | {"fills", "strokes"}
+                    and all(
+                        _native_equal(recorded.get(key), value) for key, value in expected.items()
+                    )
+                    and _native_equal(
+                        _native_styles(recorded["fills"], "fills"),
+                        [{"fillColor": colour, "fillOpacity": 1}],
+                    )
+                    and recorded["strokes"] == [],
+                    "prototype board or interaction differs from the declared fixture",
+                )
+                shape = scene["objects"][board_ids[index]]
+                _native_require(
+                    shape.get("type") == "frame"
+                    and shape.get("name") == expected["name"]
+                    and shape.get("parentId") == zero
+                    and shape.get("frameId") == zero
+                    and shape.get("shapes") == []
+                    and shape.get("hideFillOnExport", False) is False
+                    and _native_equal(
+                        shape.get("interactions", []),
+                        [stored_interaction] if index == 0 else [],
+                    ),
+                    "prototype native board hierarchy or interaction mismatch",
+                )
+                _native_geometry(shape, recorded, path=False)
+                for style in ("fills", "strokes"):
+                    _native_require(
+                        _native_equal(
+                            _native_styles(shape[style], style),
+                            _native_styles(recorded[style], style),
+                        ),
+                        "prototype native board style differs from recorded state",
+                    )
+        except (KeyError, TypeError, IndexError, AttributeError) as error:
+            raise ValueError("native project malformed prototype record") from error
+        members = len(native.infolist())
+    return {
+        "contract_version": "0.1.0",
+        "path": archive.name,
+        "bytes": archive.stat().st_size,
+        "sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
+        "members": members,
+        "crc_verified": True,
+        "extracted": False,
+        "file_id": state["file_id"],
+        "page_id": state["page_id"],
+        "board_ids": board_ids,
+        "page": scene["page"],
+        "state_sha256": {
+            "prototype-initial.json": hashlib.sha256(initial_bytes).hexdigest(),
+            "prototype-reopened.json": hashlib.sha256(reopened_bytes).hexdigest(),
+        },
+        "native_persistence_qualified": True,
+        "playback_qualified": False,
+        "application_replay_executed": False,
+        "independent_reproduction": False,
+    }
 
 
 def finalize_runtime(
@@ -1045,6 +1210,11 @@ def main() -> int:
         type=Path,
         help="read back eight existing projects and states; no application launch",
     )
+    mode.add_argument(
+        "--verify-prototype-export",
+        type=Path,
+        help="read back a retained native prototype and its states; no application launch",
+    )
     args = parser.parse_args()
     if args.verify_exports is not None:
         print(
@@ -1056,6 +1226,9 @@ def main() -> int:
                 indent=2,
             )
         )
+        return 0
+    if args.verify_prototype_export is not None:
+        print(json.dumps(verify_prototype_export(args.verify_prototype_export), indent=2))
         return 0
     output = args.output.resolve()
     if output.exists():
@@ -1225,6 +1398,15 @@ def main() -> int:
             ):
                 raise ValueError("the actual four-context trajectory did not qualify")
             report["native_exports"] = verify_native_exports(output)
+            prototype = native_receipt.get("prototype_interaction")
+            if (
+                not isinstance(prototype, dict)
+                or prototype.get("api_persistence_qualified") is not True
+            ):
+                raise ValueError(
+                    "the actual prototype interaction did not persist through reopening"
+                )
+            report["prototype_interaction"] = verify_prototype_export(output)
             report["native_receipt_sha256"] = hashlib.sha256(
                 (output / "native-qualification.json").read_bytes()
             ).hexdigest()

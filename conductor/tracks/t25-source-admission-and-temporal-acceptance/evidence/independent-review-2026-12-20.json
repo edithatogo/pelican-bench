@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "track_id": "T25",
+  "review_kind": "independent-agent-engineering-source-review",
+  "reviewer": "/root/t25_acceptance_audit",
+  "reviewed_commit": "2fec5d7f6cd50494406a3776a8c697edac4cf5cd",
+  "base_commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+  "recorded_at": "2026-12-20T11:45:24Z",
+  "status": "no-actionable-source-findings-full-gates-pending",
+  "findings": [],
+  "reviewed_files": [
+    "scripts/analyse_licensed_history.py",
+    "tests/integration/test_licensed_history.py",
+    "conductor/tracks/t25-source-admission-and-temporal-acceptance/acceptance-package.md",
+    "conductor/tracks/t25-source-admission-and-temporal-acceptance/plan.md",
+    "conductor/tracks/t25-source-admission-and-temporal-acceptance/index.md",
+    "conductor/tracks/t25-source-admission-and-temporal-acceptance/evidence/verification-2026-12-20.json"
+  ],
+  "source_bindings": [
+    {
+      "path": "scripts/analyse_licensed_history.py",
+      "git_blob": "228e27cf7bf656581540db970d402516f9f156a3"
+    },
+    {
+      "path": "tests/integration/test_licensed_history.py",
+      "git_blob": "bb74d7ca95257a481f109db5c70b01b2a846ba41"
+    },
+    {
+      "path": "conductor/tracks/t25-source-admission-and-temporal-acceptance/acceptance-package.md",
+      "git_blob": "3ed0b18045c2ac962039e05c36bda65793fd4b57"
+    }
+  ],
+  "conclusions": [
+    "All six changed files read through the GitHub connector and compared with the immutable base.",
+    "Existing verified artifact hashes and source revision/path bindings are reused; approved inventory and rights remain unchanged.",
+    "Publication times and publisher labels remain separate from authenticated generation/execution evidence.",
+    "Generation, semantic calibration, temporal uncertainty and independent operations evidence remain absent; no temporal eligibility is asserted.",
+    "Missing or failed canonical rendering is separate from static inspection acceptance.",
+    "The animated rejection remains in the inventory/exclusion denominator.",
+    "Existing observations, descriptive timeline, historical reports and longitudinal formula remain unchanged.",
+    "Regression source covers artifact reconciliation, missing/failed rendering and the actual approved replay.",
+    "Preparation reuses existing contracts, keeps collection with its designated owners and preserves privacy boundaries."
+  ],
+  "tests_rerun_by_reviewer": false,
+  "test_basis": "Reviewer inspected the implementer's recorded four red cases, 66 green focused cases and Ruff success; workspace offline prevented independent execution.",
+  "required_before_integration": [
+    "Full harness for the actual revision",
+    "Protected receiving checks and integrator verification"
+  ],
+  "not_supplied": [
+    "Human scientific review",
+    "Original generation/execution provenance",
+    "Calibrated human observations",
+    "Empirical temporal validation",
+    "Independent empirical operations"
+  ],
+  "generated_evidence_addendum": {
+    "recorded_at": "2026-12-20T11:49:59Z",
+    "reviewer": "/root/t25_acceptance_audit",
+    "status": "passed-read-only-comparison",
+    "command_exit_code": 0,
+    "report_file_sha256": "sha256:cc7b2a1947c5531c495ec7171da8bea87ed6c2fa95f394e35d8fcef4863105b2",
+    "report_hash": "sha256:cfd87cbaf621d7d5461fe0a326888a53e6b56a5c00a9def8316e8550a9b3c738",
+    "added_top_level_keys": [
+      "acceptance"
+    ],
+    "removed_top_level_keys": [],
+    "changed_existing_fields": [
+      "runtime",
+      "report_hash"
+    ],
+    "observations_equal": true,
+    "outcomes_equal": true,
+    "timeline_equal": true,
+    "approved_inventory_scope_equal": true,
+    "bindings_match_approved_manifest": true,
+    "artifact_count": 6,
+    "static_profile_accepted": 5,
+    "render_hash_count": 5,
+    "eligible_temporal_observations": 0,
+    "all_generation_and_calibration_fields_null": true,
+    "independent_operations_receipt": null,
+    "findings": [],
+    "scope": "Independent engineering review of the implementer's descriptive replay; analyzer/tests not rerun by reviewer and no separately executed empirical evidence supplied."
+  },
+  "full_gate_followup": "The implementer subsequently observed two incomplete harness attempts (exit 137), including an unidentified failure marker on retry. Source review does not resolve this full-verification gate."
+}

@@ -197,3 +197,74 @@ export async function editReference(penpot, checkpoint) {
   await penpot.waitForSave(60000);
   return inspectReference(penpot, checkpoint);
 }
+
+// A separate native prototype fixture; board transitions do not qualify video or playback.
+export function inspectPrototypeReference(penpot, checkpoint) {
+  if (!checkpoint || checkpoint.schema_version !== "0.1.0" ||
+      checkpoint.condition_id !== "penpot-app" || checkpoint.attempt_id !== "native-prototype-transition" ||
+      !Array.isArray(checkpoint.board_ids) || checkpoint.board_ids.length !== 2 ||
+      new Set(checkpoint.board_ids).size !== 2 ||
+      checkpoint.board_ids.some((id) => typeof id !== "string" || !id || id.length > 128)) {
+    throw new Error("Invalid native prototype checkpoint");
+  }
+  if (penpot.currentFile?.id !== checkpoint.file_id || penpot.currentPage?.id !== checkpoint.page_id) {
+    throw new Error("Open the prototype's original Penpot file and page");
+  }
+  const boards = checkpoint.board_ids.map((id, index) => {
+    const shape = penpot.currentPage.getShapeById(id);
+    const name = index === 0 ? "PelicanBench-prototype-start" : "PelicanBench-prototype-end";
+    const colour = index === 0 ? "#2575c4" : "#db3545";
+    if (!shape || shape.type !== "board" || shape.name !== name ||
+        shape.x !== index * 400 || shape.y !== 0 || shape.width !== 320 || shape.height !== 240 ||
+        shape.children.length !== 0 || shape.fills.length !== 1 ||
+        shape.fills[0].fillColor !== colour || shape.fills[0].fillOpacity !== 1 || shape.strokes.length !== 0) {
+      throw new Error("Native prototype board identity, geometry or style changed");
+    }
+    const interactions = shape.interactions.map((interaction) => {
+      const action = interaction.action;
+      return { trigger: interaction.trigger, delay: interaction.delay,
+        action: { type: action.type, destination: action.destination?.id,
+          preserveScrollPosition: action.preserveScrollPosition,
+          animation: action.animation && { type: action.animation.type,
+            duration: action.animation.duration, easing: action.animation.easing } } };
+    });
+    const expected = index === 0 ? [{ trigger: "after-delay", delay: 600,
+      action: { type: "navigate-to", destination: checkpoint.board_ids[1], preserveScrollPosition: false,
+        animation: { type: "dissolve", duration: 250, easing: "linear" } } }] : [];
+    if (JSON.stringify(interactions) !== JSON.stringify(expected)) {
+      throw new Error("Native prototype interaction differs from the declared transition");
+    }
+    return { id, name, type: shape.type, x: shape.x, y: shape.y, width: shape.width, height: shape.height,
+      fills: shape.fills, strokes: shape.strokes, interactions };
+  });
+  return { schema_version: "0.1.0", condition_id: "penpot-app", attempt_id: "native-prototype-transition",
+    file_id: checkpoint.file_id, page_id: checkpoint.page_id, board_ids: [...checkpoint.board_ids],
+    application_version: String(penpot.version), application_qualified: false,
+    evidence_kind: "reference-fixture", boards };
+}
+
+export async function createPrototypeReference(penpot) {
+  if (!penpot.currentFile || !penpot.currentPage) throw new Error("Open a disposable Penpot file");
+  if (["start", "end"].some((name) =>
+    penpot.currentPage.findShapes({ name: `PelicanBench-prototype-${name}` }).length)) {
+    throw new Error("Prototype attempt already exists; do not replace it");
+  }
+  const transaction = penpot.history.undoBlockBegin();
+  let checkpoint;
+  try {
+    const boards = ["start", "end"].map((name, index) => {
+      const board = penpot.createBoard();
+      board.name = `PelicanBench-prototype-${name}`;
+      board.x = index * 400; board.y = 0; board.resize(320, 240);
+      board.fills = [{ fillColor: index === 0 ? "#2575c4" : "#db3545", fillOpacity: 1 }];
+      board.strokes = [];
+      return board;
+    });
+    boards[0].addInteraction("after-delay", { type: "navigate-to", destination: boards[1],
+      preserveScrollPosition: false, animation: { type: "dissolve", duration: 250, easing: "linear" } }, 600);
+    checkpoint = { schema_version: "0.1.0", condition_id: "penpot-app", attempt_id: "native-prototype-transition",
+      file_id: penpot.currentFile.id, page_id: penpot.currentPage.id, board_ids: boards.map((board) => board.id) };
+  } finally { penpot.history.undoBlockFinish(transaction); }
+  await penpot.waitForSave(60000);
+  return inspectPrototypeReference(penpot, checkpoint);
+}

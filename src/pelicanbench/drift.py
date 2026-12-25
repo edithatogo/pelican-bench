@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass
-from math import log
+from math import inf, log
 from statistics import mean
 
 
@@ -34,6 +34,19 @@ def compare_distributions(
     warn_threshold: float = 0.1,
     bridge_threshold: float = 0.25,
 ) -> DriftReport:
+    """Compare scores with a positive integer bin count and finite ordered thresholds.
+
+    Thresholds accept nonnegative int/float values, excluding booleans. Equal
+    thresholds retain bridge-action precedence; one bin is an explicit choice.
+    """
+    if type(bins) is not int or bins < 1:
+        raise ValueError("bins must be a positive integer")
+    thresholds = (warn_threshold, bridge_threshold)
+    if (
+        any(isinstance(value, bool) or not isinstance(value, (int, float)) for value in thresholds)
+        or not 0 <= warn_threshold <= bridge_threshold < inf
+    ):
+        raise ValueError("drift thresholds must be finite, nonnegative and ordered")
     first = list(baseline)
     second = list(candidate)
     if not first or not second:

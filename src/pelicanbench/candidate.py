@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from .empirical_nlp import PromptRecord, annotate_prompt_corpus, task_design_coverage
-from .io import file_hash, read_json, read_jsonl
+from .io import content_hash, file_hash, read_json, read_jsonl
 from .models import BenchmarkTask
 from .taskgen import task_set_commitment
 
@@ -136,6 +136,7 @@ def validate_candidate(
     commitment_path: str = "benchmark/tasks/v1-candidate-commitment.json",
     canary_path: str = "benchmark/tasks/v1-candidate-canary.jsonl",
     empirical_source_path: str = "data/derived/castillo-2026-prompt-corpus.jsonl",
+    prospective_plan_path: str = "benchmark/evidence/snapshots/prospective-pilot-plan.json",
 ) -> CandidateValidationReport:
     project = Path(root)
     tasks = [BenchmarkTask.model_validate(item) for item in read_jsonl(project / task_path)]
@@ -186,6 +187,32 @@ def validate_candidate(
             )
 
     candidate_commitment = task_set_commitment(tasks)
+    try:
+        prospective = read_json(project / prospective_plan_path)
+        if not isinstance(prospective, dict):
+            raise ValueError("prospective plan must be an object")
+    except (OSError, ValueError) as exc:
+        findings.append(CandidateFinding("error", "prospective-plan-unavailable", str(exc)))
+    else:
+        # Reuse the frozen plan's full-content binding, including task order.
+        # Stable identity tuples alone do not bind prompt or metadata contents.
+        task_content = content_hash([task.model_dump(mode="json") for task in tasks])
+        if prospective.get("task_set_hash") != task_content:
+            findings.append(
+                CandidateFinding(
+                    "error",
+                    "task-content-mismatch",
+                    "task contents differ from the frozen prospective plan",
+                )
+            )
+        if prospective.get("task_identity_commitment") != candidate_commitment:
+            findings.append(
+                CandidateFinding(
+                    "error",
+                    "prospective-identity-mismatch",
+                    "prospective task identity commitment differs",
+                )
+            )
     if commitment.get("commitment") != candidate_commitment:
         findings.append(
             CandidateFinding(

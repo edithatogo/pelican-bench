@@ -1,6 +1,7 @@
 """Editable archive readback rejects valid ZIPs that do not contain the recorded scene."""
 
 import copy
+import hashlib
 import importlib.util
 import json
 import sys
@@ -372,3 +373,196 @@ def test_export_readback_cli_does_not_launch_application_or_change_evidence(
     assert receipt["application_replay_executed"] is False
     assert len(receipt["native_exports"]) == 8
     assert before == {path.name: path.read_bytes() for path in native_exports.iterdir()}
+
+
+def prototype_case():
+    original, members = case(1, "initial")
+    source, destination = original["board_id"], original["frame_id"]
+    file_id, page_id = original["file_id"], original["page_id"]
+    prefix = f"files/{file_id}/pages/{page_id}/"
+    interaction = {
+        "trigger": "after-delay",
+        "delay": 600,
+        "action": {
+            "type": "navigate-to",
+            "destination": destination,
+            "preserveScrollPosition": False,
+            "animation": {"type": "dissolve", "duration": 250, "easing": "linear"},
+        },
+    }
+    boards = []
+    for board_id, name, x, colour, interactions in (
+        (source, "start", 0, "#2575c4", [interaction]),
+        (destination, "end", 400, "#db3545", []),
+    ):
+        boards.append(
+            {
+                "id": board_id,
+                "name": f"PelicanBench-prototype-{name}",
+                "type": "board",
+                "x": x,
+                "y": 0,
+                "width": 320,
+                "height": 240,
+                "fills": [{"fillColor": colour, "fillOpacity": 1, "fillColorGradient": None}],
+                "strokes": [],
+                "interactions": interactions,
+            }
+        )
+    state = {
+        "schema_version": "0.1.0",
+        "condition_id": "penpot-app",
+        "attempt_id": "native-prototype-transition",
+        "file_id": file_id,
+        "page_id": page_id,
+        "board_ids": [source, destination],
+        "application_version": "2.20.0",
+        "application_qualified": False,
+        "evidence_kind": "reference-fixture",
+        "boards": boards,
+    }
+    members = {key: value for key, value in members.items() if not key.startswith(prefix)}
+    members["manifest.json"]["files"][0]["name"] = state["attempt_id"]
+    members[f"files/{file_id}.json"]["name"] = state["attempt_id"]
+    members[prefix[:-1] + ".json"]["flows"] = [{"name": "Flow 1", "startingFrame": source}]
+    members[prefix + ZERO + ".json"] = {
+        **bounds(0, 0, 0.01, 0.01),
+        "id": ZERO,
+        "pageId": page_id,
+        "parentId": ZERO,
+        "frameId": ZERO,
+        "type": "frame",
+        "shapes": [source, destination],
+    }
+    for board in boards:
+        native_interactions = []
+        if board["id"] == source:
+            native_interactions = [
+                {
+                    "eventType": "after-delay",
+                    "actionType": "navigate",
+                    "destination": destination,
+                    "positionRelativeTo": None,
+                    "preserveScroll": False,
+                    "delay": 600,
+                    "animation": {"animationType": "dissolve", "duration": 250, "easing": "linear"},
+                }
+            ]
+        members[prefix + board["id"] + ".json"] = {
+            **board,
+            **bounds(board["x"], 0, 320, 240),
+            "type": "frame",
+            "pageId": page_id,
+            "parentId": ZERO,
+            "frameId": ZERO,
+            "shapes": [],
+            "interactions": native_interactions,
+        }
+    return state, members
+
+
+def write_prototype(output, state, members, reopened=None):
+    (output / "prototype-initial.json").write_text(json.dumps(state))
+    (output / "prototype-reopened.json").write_text(
+        json.dumps(state if reopened is None else reopened)
+    )
+    with zipfile.ZipFile(output / "prototype.penpot", "w") as archive:
+        for name, value in members.items():
+            archive.writestr(name, json.dumps(value))
+
+
+def test_prototype_readback_binds_native_interaction_without_playback_or_application_launch(
+    tmp_path, monkeypatch, capsys
+):
+    state, members = prototype_case()
+    write_prototype(tmp_path, state, members)
+    before = {path.name: path.read_bytes() for path in tmp_path.iterdir()}
+    runner = load_runner()
+
+    def unexpected_execution(*args, **kwargs):
+        pytest.fail("prototype readback must not start the application")
+
+    monkeypatch.setattr(runner, "execute", unexpected_execution)
+    monkeypatch.setattr(sys, "argv", ["run_native.py", "--verify-prototype-export", str(tmp_path)])
+    assert runner.main() == 0
+    record = json.loads(capsys.readouterr().out)
+    assert record["native_persistence_qualified"] is True
+    assert record["playback_qualified"] is False
+    assert record["independent_reproduction"] is False
+    assert record["application_replay_executed"] is False
+    assert record["board_ids"] == state["board_ids"]
+    assert record["page"]["flows"][0]["startingFrame"] == state["board_ids"][0]
+    assert record["sha256"] == hashlib.sha256(before["prototype.penpot"]).hexdigest()
+    for name, digest in record["state_sha256"].items():
+        assert digest == hashlib.sha256(before[name]).hexdigest()
+    assert before == {path.name: path.read_bytes() for path in tmp_path.iterdir()}
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "reopened",
+        "identity",
+        "runtime",
+        "api-delay",
+        "api-bool",
+        "destination",
+        "delay",
+        "duration",
+        "animation",
+        "extra-interaction",
+        "destination-interaction",
+        "geometry",
+        "colour",
+        "extra-shape",
+        "manifest",
+        "scroll-bool",
+        "matching-redefined-contract",
+    ],
+)
+def test_prototype_readback_rejects_changed_or_redefined_transition(tmp_path, change):
+    state, members = prototype_case()
+    reopened = copy.deepcopy(state)
+    prefix = f"files/{state['file_id']}/pages/{state['page_id']}/"
+    source = members[prefix + state["board_ids"][0] + ".json"]
+    destination = members[prefix + state["board_ids"][1] + ".json"]
+    interaction = source["interactions"][0]
+    if change == "reopened":
+        reopened["boards"][0]["interactions"] = []
+    elif change == "identity":
+        state["board_ids"] = [state["board_ids"][0]] * 2
+    elif change == "runtime":
+        state["application_version"] = "unqualified"
+    elif change == "api-delay":
+        state["boards"][0]["interactions"][0]["delay"] = 601
+    elif change == "api-bool":
+        state["boards"][0]["x"] = False
+    elif change == "destination":
+        interaction["destination"] = state["board_ids"][0]
+    elif change == "delay":
+        interaction["delay"] = 601
+    elif change == "duration":
+        interaction["animation"]["duration"] = 251
+    elif change == "animation":
+        interaction["animation"]["animationType"] = "slide"
+    elif change == "extra-interaction":
+        source["interactions"].append(copy.deepcopy(interaction))
+    elif change == "destination-interaction":
+        destination["interactions"] = [copy.deepcopy(interaction)]
+    elif change == "geometry":
+        source["selrect"]["width"] += 1
+    elif change == "colour":
+        source["fills"][0]["fillColor"] = "#ffffff"
+    elif change == "extra-shape":
+        members[prefix + state["file_id"] + ".json"] = copy.deepcopy(source)
+    elif change == "manifest":
+        members["manifest.json"]["files"][0]["id"] = state["page_id"]
+    elif change == "scroll-bool":
+        interaction["preserveScroll"] = 0
+    elif change == "matching-redefined-contract":
+        state["boards"][0]["interactions"][0]["delay"] = interaction["delay"] = 999
+    if change != "reopened":
+        reopened = copy.deepcopy(state)
+    write_prototype(tmp_path, state, members, reopened)
+    with pytest.raises(ValueError, match="native project"):
+        load_runner().verify_prototype_export(tmp_path)

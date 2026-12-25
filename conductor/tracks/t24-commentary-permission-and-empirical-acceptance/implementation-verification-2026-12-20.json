@@ -1,0 +1,188 @@
+{
+  "schema_version": "t24-preparation-verification-v1",
+  "track_id": "T24",
+  "recorded_on": "2026-12-20",
+  "status": "preparation-verified-full-qualification-pending",
+  "baseline_revision": "06713ef8a630492d5d27075365a7b7fec863acd3",
+  "reviewed_implementation_revision": "e22cfdb72cf41598a8e59fd6fe06372337272a60",
+  "reviewed_implementation_tree": "5584e4fe61546312598dcb795f3691a727b14a7d",
+  "pull_request": "https://github.com/edithatogo/pelican-bench/pull/280",
+  "implementation_bindings": [
+    {
+      "path": "scripts/prepare_t24_acceptance.py",
+      "sha256": "sha256:b89873118ba608af836a62cf3fe6fdeebecaee819a52de7b5e778e0b4436728d"
+    },
+    {
+      "path": "tests/contract/test_t24_acceptance_preparation.py",
+      "sha256": "sha256:23bbf1d7b2f984aad5172571882686853a98ee6d62618a5cf9159033af591ea3"
+    },
+    {
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/acceptance-preparation.md",
+      "sha256": "sha256:784dcac345ef93857fa84da109c76b579e3823a6c891b1cd69f44e05a09bfc20"
+    },
+    {
+      "path": "conductor/tracks/t24-commentary-permission-and-empirical-acceptance/acceptance-preparation.json",
+      "sha256": "sha256:8021757e2955d982972410a3b9a1ff67c86f26c724c81b9354b3473b24e32519"
+    }
+  ],
+  "test_first": {
+    "result": "six setup errors before the new preparation script existed",
+    "count": 6,
+    "exit_code": 1
+  },
+  "focused_suite": {
+    "command": ".venv/bin/python -m pytest -q tests/contract/test_t24_acceptance_preparation.py tests/edge/test_corpus_identity.py tests/integration/test_corpus_identity_cli.py tests/integration/test_simon_corpus.py tests/integration/test_simon_archive.py tests/integration/test_empirical_nlp_bridge.py tests/contract/test_simon_corpus_operations.py",
+    "python": "3.14.11",
+    "passed": 61,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 5.59,
+    "exit_code": 0,
+    "scope": "Engineering checks on admitted metadata and project-original fixtures; no human or full-commentary study."
+  },
+  "native_checks": [
+    {
+      "command": ".venv/bin/python scripts/check_rights.py",
+      "exit_code": 0,
+      "result": "5 registered sources; 255 sourced records"
+    },
+    {
+      "command": ".venv/bin/python scripts/generate_issue_manifest.py --check",
+      "exit_code": 0,
+      "result": "28 tracks; 112 phases; 5 release blockers"
+    },
+    {
+      "command": ".venv/bin/python scripts/generate_conductor_docs.py --check",
+      "exit_code": 0,
+      "result": "Current derived views"
+    },
+    {
+      "command": ".venv/bin/python scripts/sync_conductor_install.py --check",
+      "exit_code": 0,
+      "result": "Pinned Conductor gitlink, source bytes and local adapters synchronized"
+    },
+    {
+      "command": ".venv/bin/python scripts/prepare_t24_acceptance.py --check",
+      "exit_code": 0,
+      "result": "T24_PREPARATION_OK; empirical acceptance remains blocked"
+    },
+    {
+      "command": ".venv/bin/ruff check scripts/prepare_t24_acceptance.py tests/contract/test_t24_acceptance_preparation.py",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/ruff format --check scripts/prepare_t24_acceptance.py tests/contract/test_t24_acceptance_preparation.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 0
+    }
+  ],
+  "compatibility": {
+    "inherited_inputs_unchanged": true,
+    "extractor_and_frozen_cli_unchanged": true,
+    "source_registry_and_rights_ledger_unchanged": true,
+    "frozen_protocol_unchanged": true,
+    "shared_conductor_and_github_records_unchanged": true,
+    "check": "git diff HEAD --exit-code with those explicit paths",
+    "exit_code": 0
+  },
+  "independent_review": {
+    "reviewer": "/root/t24_static_review",
+    "scope": "Independent software and preparation review; not rights approval, custody acceptance or human study evidence.",
+    "result": "passed-after-bounded-fixes",
+    "open_findings": [],
+    "fixes_verified": [
+      "Hold wording describes recorded permission without inferring the absence of prior review.",
+      "The metadata drift test calls the real --check path and verifies stale-receipt refusal.",
+      "Documentation preserves binding requirements while acknowledging the appended plan record."
+    ],
+    "receipt_bindings_verified": 19,
+    "immutable_github_input_blobs_verified": 19,
+    "immutable_github_changed_files_verified": 6,
+    "supplemental_receipt_check": {
+      "python": "3.12.16",
+      "exit_code": 0
+    },
+    "native_command": ".venv/bin/python -m pytest -q tests/contract/test_t24_acceptance_preparation.py -k 'source_binding or permission_change'",
+    "native_result": {
+      "python": "3.14.11",
+      "passed": 2,
+      "deselected": 4,
+      "duration_seconds": 0.1,
+      "exit_code": 0
+    }
+  },
+  "full_harness_attempt": {
+    "command": "PATH=\"$PWD/.venv/bin:$PATH\" UV_OFFLINE=1 bash scripts/harness.sh",
+    "source_tree": "5584e4fe61546312598dcb795f3691a727b14a7d",
+    "status": "interrupted-by-executor-restart; completion-unverified",
+    "exit_code": null,
+    "retained_log_lines": [
+      "== Syntax ==",
+      "== Unit, malicious, integration, and contract tests =="
+    ],
+    "reason": "exec-server transport recovery failed because the executor key changed; no test completion or process exit was retained.",
+    "interpretation": "Neither HARNESS_OK nor a full-suite result is claimed."
+  },
+  "environment_limit": {
+    "later_storage_failure": "The workspace later reported no space left on device while writing the handoff receipt.",
+    "recovery": "Removed only the task-created ignored .venv (444 MB), after retaining its completed test results, to save the handoff. No other task files or branches were removed.",
+    "local_reexecution": "Recreate the documented locked development environment before rerunning native gates."
+  },
+  "hosted_checks": {
+    "reviewed_head": "e22cfdb72cf41598a8e59fd6fe06372337272a60",
+    "observed_state": "queued",
+    "ci_run": "https://github.com/edithatogo/pelican-bench/actions/runs/50621200576",
+    "required_contexts": [
+      "python (3.14)",
+      "python-quality",
+      "installed-wheel",
+      "privacy-and-secrets",
+      "renderer-bridge",
+      "rust",
+      "audit",
+      "ontology-shacl"
+    ],
+    "final_head_checks_required": true,
+    "receiving_main_checks_required": true
+  },
+  "unchanged_acceptance": {
+    "evidence_level": "E2",
+    "P3": "partial",
+    "eligible_commentary_documents": 0,
+    "required_documents": 100,
+    "required_annotators_per_document": 2,
+    "empirical_acceptance": "blocked"
+  },
+  "remaining_gates": [
+    {
+      "gate": "Independent raw and derived commentary rights acceptance",
+      "owner": "benchmark-steward and an authorized independent reviewer",
+      "next_action": "Review exact source/revision uses and record accepted permission or continued holds in the existing source records."
+    },
+    {
+      "gate": "Backup corpus custody and independent operations",
+      "owner": "benchmark-steward",
+      "next_action": "Authorize an actual backup custodian and retain appointment, access and corpus-recovery exercise receipts."
+    },
+    {
+      "gate": "100-document double annotation and adjudication",
+      "owner": "study steward, authorized corpus custodian, human annotators and adjudicator",
+      "next_action": "Admit permitted revisions, prospectively freeze eligibility/strata/split and obtain two actual independent human annotations per document."
+    },
+    {
+      "gate": "Held-out NLP and normative idea coverage",
+      "owner": "study analysts, human reviewers and benchmark-steward",
+      "next_action": "Run the locked analysis on eligible labels; retain support, agreement, errors and reviewed mappings/unincorporated ideas."
+    },
+    {
+      "gate": "Full candidate and receiving qualification",
+      "owner": "designated integrator",
+      "next_action": "Obtain the unchanged full harness and all required final-head/protected checks, then verify receiving-main evidence before integration acceptance."
+    }
+  ],
+  "ready_for_independent_integration": false,
+  "integration_limit": "Scoped preparation review passed; the draft remains pending full final-head qualification. Merge, pruning and archival stay with the designated integrator."
+}

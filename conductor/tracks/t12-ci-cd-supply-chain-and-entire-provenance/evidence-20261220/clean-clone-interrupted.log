@@ -1,0 +1,55 @@
+Using CPython 3.14.11
+Creating virtual environment at: /tmp/pelicanbench-clean-clone-pFsRcH/environment
+Resolved 67 packages in 2ms
+   Building pelicanbench @ file:///tmp/pelicanbench-clean-clone-pFsRcH/repo
+      Built pelicanbench @ file:///tmp/pelicanbench-clean-clone-pFsRcH/repo
+Prepared 1 package in 2.41s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 44 packages in 14.72s
+ + annotated-doc==0.0.5
+ + annotated-types==0.8.0
+ + attrs==26.1.0
+ + basedpyright==1.39.10
+ + cairocffi==1.7.1
+ + cairosvg==2.9.1
+ + cffi==2.1.1
+ + coverage==7.15.4
+ + cssselect2==0.9.0
+ + defusedxml==0.7.1
+ + execnet==2.1.2
+ + hypothesis==6.165.10
+ + iniconfig==2.3.0
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + markdown-it-py==4.2.0
+ + mdurl==0.1.2
+ + nodejs-wheel-binaries==24.19.0
+ + numpy==2.5.2
+ + packaging==26.3
+ + pelicanbench==0.6.0a2.dev134+g06713ef (from file:///tmp/pelicanbench-clean-clone-pFsRcH/repo)
+ + pillow==13.0.0
+ + pluggy==1.6.0
+ + pycparser==3.0
+ + pydantic==2.13.4
+ + pydantic-core==2.46.4
+ + pygments==2.21.0
+ + pytest==9.1.1
+ + pytest-cov==7.1.0
+ + pytest-randomly==4.1.0
+ + pytest-timeout==2.4.0
+ + pytest-xdist==3.8.0
+ + referencing==0.37.0
+ + rich==15.0.0
+ + rpds-py==2026.6.3
+ + ruff==0.16.4
+ + shellingham==1.5.4
+ + sortedcontainers==2.4.0
+ + tinycss2==1.5.1
+ + ty==0.0.74
+ + typer==0.27.1
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.4
+ + webencodings==0.6.1
+== Syntax ==
