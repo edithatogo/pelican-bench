@@ -1,0 +1,95 @@
+{
+  "engine_versions": {
+    "html5rdf": "1.2.1",
+    "owlrl": "7.6.2",
+    "packaging": "26.3",
+    "prettytable": "3.19.0",
+    "pyparsing": "3.3.4",
+    "pyshacl": "0.40.1",
+    "rdflib": "7.6.0",
+    "wcwidth": "0.9.6"
+  },
+  "evidence_level": "E2",
+  "generator_sha256": "64baf778d1ac95c9b54bddd8cee0be7afce05b04c002c92a7b70b2d42308c87c",
+  "limits": [
+    "Existing shapes only; no expert or empirical validation.",
+    "No namespace registration, semantic import or normative change.",
+    "Not full-harness evidence or independent reproduction."
+  ],
+  "negative_fixtures_rejected": [
+    "bad-tier",
+    "missing-concept-id",
+    "missing-feature",
+    "missing-relation-id",
+    "multiple-concept-ids",
+    "non-string-id"
+  ],
+  "ontologies": [
+    {
+      "concepts": 22,
+      "conforms": true,
+      "export_sha256": "9216c6b4a1be806ac17249aae550e5d8ab4401341871db9987fda96dd472a308",
+      "path": "benchmark/ontologies/animal.json",
+      "relations": 2,
+      "source_sha256": "7e491bea626862c472e3aeda7652538dc9af395a4b2ff57855b515f2021f64de",
+      "triples": 410
+    },
+    {
+      "concepts": 10,
+      "conforms": true,
+      "export_sha256": "cc6abae31e2cfcf062cdb9d97c759b7baf0fffadb34e8308db75f96989e6669e",
+      "path": "benchmark/ontologies/bicycle.json",
+      "relations": 2,
+      "source_sha256": "2dbe676236e4dcafd082bbf4c3c09a7839ebaa7d9960705d9f6e9e931d721a16",
+      "triples": 293
+    },
+    {
+      "concepts": 4,
+      "conforms": true,
+      "export_sha256": "fcf1a7408e72ffb3502c0d5d0d80156e56581ac760da2d1a9e043c7720a59615",
+      "path": "benchmark/ontologies/interface.json",
+      "relations": 8,
+      "source_sha256": "1c4a795da83f92187e1c5feadd230ba8b16f21d872b661aa7d907b3aeab491ab",
+      "triples": 61
+    },
+    {
+      "concepts": 19,
+      "conforms": true,
+      "export_sha256": "f10da5d7666b16c09d142498e62da181ead0a4b3451052c300e46d0cc9668a77",
+      "path": "benchmark/ontologies/mobile-object.json",
+      "relations": 2,
+      "source_sha256": "69d487850dbc51529a54356d3487abf9bc319f63abf66dd8fb880e8594276e15",
+      "triples": 356
+    },
+    {
+      "concepts": 4,
+      "conforms": true,
+      "export_sha256": "b92daa403a639a085ebf9b036d1b8e4a66b7bc4a3e938ed797e5b8d6d4b18272",
+      "path": "benchmark/ontologies/pelican-bicycle.json",
+      "relations": 3,
+      "source_sha256": "db6ea54917d0794425b579a46a4203f25af24d0b1461e694ece5f825f1a1eacc",
+      "triples": 68
+    },
+    {
+      "concepts": 10,
+      "conforms": true,
+      "export_sha256": "95eb19b8e0d5115915294f5c545f06db680448289b9d11c087d2645ae67e684f",
+      "path": "benchmark/ontologies/pelican.json",
+      "relations": 2,
+      "source_sha256": "c897cc075de3ce2a5aaf630fab34ed5aa05957dd71d69b8e662ddbe4300a5f7d",
+      "triples": 230
+    },
+    {
+      "concepts": 7,
+      "conforms": true,
+      "export_sha256": "a0d14bf97e433996c33bce2d8983466c7df6550e515938f3b19b373b3e54c638",
+      "path": "benchmark/ontologies/tuk-tuk.json",
+      "relations": 3,
+      "source_sha256": "3d1993e4bf6c1c479541a84d8f588e88aaa68d7cf38d75244a2827e3c4e71a43",
+      "triples": 203
+    }
+  ],
+  "schema_version": "ontology-shacl-local-v1",
+  "shape_sha256": "6c68cfa5b94022c733d89ad4a5ebdbc3343cf8c7afcbe4e5f6125d9cbab51054",
+  "status": "existing-shapes-fixture-verified"
+}
