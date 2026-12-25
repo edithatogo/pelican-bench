@@ -260,7 +260,14 @@ def campaign(
 ) -> dict:
     """Evaluate role-specific WP03 designs, preserving initial assignments."""
     keys = {
-        "schema_version", "status", "models", "draws", "seed", "effects", "scenarios", "target_power"
+        "schema_version",
+        "status",
+        "models",
+        "draws",
+        "seed",
+        "effects",
+        "scenarios",
+        "target_power",
     }
     if (
         set(assumptions) != keys
