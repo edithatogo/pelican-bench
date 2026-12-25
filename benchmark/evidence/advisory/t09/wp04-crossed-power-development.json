@@ -1,0 +1,51 @@
+{
+  "schema_version": "pelicanbench.t09-wp04-power-development-receipt.v1",
+  "parent": "02620c378f9c034ebbeeb52eae7df4a4a6e2854a",
+  "source_sha256": "7f3a7e2749f2bba6c38a55220135d980a12a3adbe981c7c05e8e4c671a1d6d2a",
+  "test_sha256": "2ed0a1ac11cb59fab8d04af96bb1d2835441b408efa083497dd444d476afea34",
+  "receiving_test_sha256": "f30cd78ccf20273fd9608db8e250c298e4076b2674bbc74b95c0784b5e050564",
+  "plan_sha256": "32c8ec8da89493578e421b8fea6c7ac31bda7f2f6d0ad31de58b38006dd5a887",
+  "local_report_sha256": "8428f373d573be417732599694f4e7fdedaddfc6a77b94c3624d1be14089132d",
+  "projection_sha256": "e857606c63bb0dffd253cb8d1316aed350c3f6ef6af5cd1e55f826f71a40d208",
+  "verified_wp03_assignment_hashes": {
+    "blind-open-set/overlap": "5c4085228dd6e64e0440bb0c46009f11938439f294ac7336171d87bb2c2d3089",
+    "blind-open-set/reserve-overlap": "6a81f90322ab187697f44281df12cd626ac95a3f1a3971845afda8a344a95844",
+    "prompt-aware-atomic/overlap": "5162f7f5820d4893d600bce40484efc0eee1bccbf895e7ebab50ed81122c331d",
+    "prompt-aware-atomic/reserve-overlap": "67d084451847ad9187f37164a788c0fdf103aa3a8b5f2dc49b40df6a20d6aad2"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "elapsed_seconds": 16.456812680999974,
+    "peak_rss_mib": 104.38671875
+  },
+  "focused_tests_passed": 13,
+  "receiving_tests_added": 2,
+  "native_cli_observed_locally": false,
+  "full_harness_observed_locally": false,
+  "simulation": {
+    "cases": 108,
+    "draws_per_case": 2000,
+    "total_paired_outer_draws": 216000,
+    "retained_failed_artifact_instances": 2304834,
+    "null_size_range": [
+      0.0385,
+      0.061
+    ],
+    "null_size_screens_flagged": 2,
+    "empirical_over_analytic_null_sd_range": [
+      0.9588822117567155,
+      1.033758195771987
+    ],
+    "maximum_absolute_power_discrepancy_no_failure": 0.03218682208454682,
+    "target_interaction_cases": 54,
+    "target_interaction_cases_passing_grid_screen": 0,
+    "maximum_target_interaction_power_at_effect_0_15": 0.174,
+    "cases_above_full_native_row_bound": 24
+  },
+  "scope": "Known-variance Gaussian planning, actual WP04 core executed with independent public projection/assignment reconstruction; not fitted REML or empirical pilot power.",
+  "prospective_power_qualified": false,
+  "confirmatory_eligible": false,
+  "decision_eligible": false,
+  "empirical_inputs_admitted": false
+}
