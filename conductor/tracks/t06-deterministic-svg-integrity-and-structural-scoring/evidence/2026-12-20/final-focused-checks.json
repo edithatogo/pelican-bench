@@ -1,0 +1,72 @@
+{
+  "recorded_at": "2026-12-20T11:43:42Z",
+  "checks": [
+    {
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--randomly-seed=20261220",
+        "tests/unit/test_t06_geometry_compatibility.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.902
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "check",
+        "tests/unit/test_t06_geometry_compatibility.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.015
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "tests/unit/test_t06_geometry_compatibility.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.011
+    },
+    {
+      "command": [
+        ".venv/bin/python",
+        "scripts/generate_issue_manifest.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.253
+    },
+    {
+      "command": [
+        ".venv/bin/python",
+        "scripts/generate_conductor_docs.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.248
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.016
+    }
+  ],
+  "passed": true,
+  "log": "final-focused-checks.log",
+  "receipt_recovery": {
+    "original_write_failed": "OSError ENOSPC after all six commands returned 0",
+    "recovered_from": "captured process output and completed log",
+    "commands_reexecuted_for_recovery": false,
+    "run_finished_at": null,
+    "limitation": "The exact finish timestamp was not retained; recorded_at is the recovery record timestamp."
+  }
+}

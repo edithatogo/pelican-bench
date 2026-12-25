@@ -74,13 +74,61 @@ def test_staging_includes_all_tracked_inputs_and_excludes_local_files(
     actual = {
         path.relative_to(destination).as_posix()
         for path in destination.rglob("*")
-        if path.is_file()
+        if path.is_file() and ".git" not in path.relative_to(destination).parts
     }
     assert actual == tracked | {f"mutants/{path}" for path in tracked}
     (destination / "mutants/src/example/__init__.py").write_text("mutated", encoding="utf-8")
     assert (destination / "src/example/__init__.py").read_bytes() == (
         project / "src/example/__init__.py"
     ).read_bytes()
+
+
+@pytest.mark.parametrize("linked_worktree", [False, True])
+def test_staging_preserves_git_revision_and_dirty_index_without_shared_metadata(
+    project: Path, tmp_path: Path, prepare, linked_worktree: bool
+) -> None:
+    _git(
+        project,
+        "-c",
+        "user.name=Mutation fixture",
+        "-c",
+        "user.email=mutation@example.invalid",
+        "commit",
+        "-qm",
+        "baseline",
+    )
+    if linked_worktree:
+        linked = tmp_path / "linked"
+        _git(project, "worktree", "add", "--detach", str(linked), "HEAD")
+        project = linked
+    _git(project, "config", "fixture.private", "do-not-copy")
+    _git(project, "remote", "add", "origin", "https://example.invalid/local-fixture.git")
+    (project / "codecov.yml").write_text("target: 91%\n", encoding="utf-8")
+    _git(project, "add", "codecov.yml")
+    (project / "codecov.yml").write_text("target: 92%\n", encoding="utf-8")
+    added = project / "tests/added.py"
+    added.write_text("# staged-only input\n", encoding="utf-8")
+    _git(project, "add", "tests/added.py")
+    revision = _git(project, "rev-parse", "HEAD")
+    inventory = _git(project, "ls-files", "--stage")
+    status = _git(project, "status", "--porcelain=v1", "--untracked-files=no")
+    index = Path(_git(project, "rev-parse", "--path-format=absolute", "--git-path", "index"))
+    original_index = index.read_bytes()
+
+    destination = tmp_path / "workspace"
+    assert prepare(project, destination) == 8
+    assert _git(destination, "rev-parse", "HEAD") == revision
+    assert _git(destination, "rev-parse", "--show-toplevel") == str(destination)
+    assert _git(destination, "ls-files", "--stage") == inventory
+    assert _git(destination, "status", "--porcelain=v1", "--untracked-files=no") == status
+    assert _git(destination, "remote") == ""
+    assert "fixture.private" not in _git(destination, "config", "--local", "--list")
+    assert not (destination / ".git/objects/info/alternates").exists()
+    assert not (destination / ".git/hooks").exists()
+    assert (destination / "codecov.yml").read_bytes() == (project / "codecov.yml").read_bytes()
+    _git(destination, "update-index", "--assume-unchanged", "codecov.yml")
+    assert index.read_bytes() == original_index
+    assert _git(project, "rev-parse", "HEAD") == revision
 
 
 @pytest.mark.parametrize("problem", ["missing", "symlink", "unmerged"])

@@ -1,0 +1,186 @@
+{
+  "track_id": "T06",
+  "recorded_at": "2026-12-20T11:43:42Z",
+  "evidence_level": "E2",
+  "baseline": {
+    "commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+    "tree": "46019e352912c7f9183b730434bb7bf3c4950aa1",
+    "received_pr": 266,
+    "phase_status": {
+      "P2": "partial",
+      "P3": "planned"
+    },
+    "open_prs_on_reconciliation": 0
+  },
+  "workflow": {
+    "implementation": "repository conductor-implement",
+    "review": "repository conductor-review",
+    "ponytail": "full",
+    "submodule_commit": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+    "new_orchestration": false
+  },
+  "scope": {
+    "production_changes": false,
+    "normative_score_changes": false,
+    "dependency_changes": false,
+    "shared_record_changes": false,
+    "historical_output_changes": false
+  },
+  "source_preservation": {
+    "baseline_comparison": "recursive Git tree comparison through the existing GitHub connector",
+    "compared_package_tree": "adcb54266ab8c904eabba19af0fbce0c6963f886",
+    "expected_changed_files": 18,
+    "observed_changed_files": 18,
+    "deleted_files": 0,
+    "unmodified_baseline_files": 1948,
+    "unexpected_changes": [],
+    "local_protected_diff_empty": true,
+    "local_source_files_compared_to_baseline": 12
+  },
+  "source_bindings_sha256": {
+    "benchmark/protocol/lock-spec.json": "sha256:a101739c14ed0191efc6b9909b688553c00bfaf40d6eb01aecc51f1632790623",
+    "benchmark/protocol/v1-study-lock.json": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+    "src/pelicanbench/render.py": "sha256:223c3c8b63f3807ed70c256b9befb6c7346f5100a1cf63deb7a6b3b565182b02",
+    "src/pelicanbench/scoring.py": "sha256:ea15feb57b091f546896c45d3edf5b70ff522150567ad3521ba18e3842cf844c",
+    "src/pelicanbench/svg.py": "sha256:f478eacc274d38541b54d2c1dc5a0f9c5935c9ee851aca5a0b28653202fa5a2f",
+    "src/pelicanbench/svg_namespace_audit.py": "sha256:2c3630fd4c9e73046adb14aebd249844d8eb180f3990bacdf5677401f2bea2ad"
+  },
+  "retained_file_git_blobs": {
+    "tests/unit/test_t06_geometry_compatibility.py": "af67344124690bebd3dfd9dba1969a98acee102d",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/qualification-handoff.md": "149666d90bfd81bc4b04a178cd688abdc0ae9820",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/existing-regressions.json": "45b887f8a7e58bebea2c4b3259a69dbbae2b8eaa",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/existing-regressions.log": "4dd4243134a16c21a6c001f73e8f90aa6e930e86",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/full-harness.json": "40712b9ea89d49b12ad1a1d77307b0c3a8c9ff42",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/full-harness.log": "f371a1d6745898d8ba7078333db883481687855a",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/namespace-compatibility.json": "c3a1dc3dd6ab01d202aad908ebdfb3f0b11c4b75",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/namespace-compatibility.log": "3d1e01a45907d54324235df0572918e2151be2dd",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/namespace-replay.json": "598ff4e71c4334a8aceee22666b311116dcf67ce",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/new-regressions.json": "5cb436858c0ba4a5ebc5e1a0b5ba973b00f6f6d9",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/new-regressions.log": "91cc7680b85f4d189a35a882829d2455ccd2ec3b",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/renderer-conformance.json": "64ae8a306cb0b403be05bfb2e10610a9a6819c47",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/renderer-conformance.log": "bd63abbbc226c02fcbbfa55737ad927f031a996d",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/runtime.json": "6daf45b21b4ed46962f2c17837b0c8a5d00a1413",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/plan.md": "6a424885c7523b02f1c2f0ad26c3f9009bf52f05",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/final-focused-checks.json": "c08987581f99d5841b7848d2202cd32178003534",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/final-focused-checks.log": "862db9a5809a30db5dd52804a6ea77878b39c4b1",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/independent-review.json": "7271d9280cab30e4f816caa4cb685b97db683710"
+  },
+  "retained_pre_outage_sha256": {
+    "tests/unit/test_t06_geometry_compatibility.py": "sha256:410b42fd3dfabda1643caf5e6cce5ac6eb1e9ac7205aea5f27d3a18d0fba5ab4",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/qualification-handoff.md": "sha256:b30aedf32151dda0db864fd06b1d3d265ab0fb407c1320a8a60557461461cd11",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/existing-regressions.json": "sha256:144478e003be1d9d7ca6a7fbeab2fbb9f5fc76cd1c72247d0bb20276e475dad8",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/existing-regressions.log": "sha256:8333ea003faca612eec94aef3f452440603057c96f9e85702d62acfc86f3c1e4",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/full-harness.json": "sha256:82afb6382442e2a0edd181a5772e7944385f088aa42759c0d1f4da1dd4fb4865",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/full-harness.log": "sha256:c0254839c20c2cca48d58ba8f35e515a9185246f5cc672ab5e003dacf3520168",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/namespace-compatibility.json": "sha256:d05fd9096339cac972903ef8d962c97237ef3fa79a982c344121741618099654",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/namespace-compatibility.log": "sha256:b3c41f67c685bb7105ff38dc8384967e652ab5f66d648cffebf86c9f41afe1a4",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/namespace-replay.json": "sha256:d0981ce8b26eb2909f434a1c9bdefe7b94a466755b3f1b4b97020b234ac50a3f",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/new-regressions.json": "sha256:a5b71a98c74800f9befc47e482e620d17cd4d8ec93135d74ddf526734a8a5011",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/new-regressions.log": "sha256:da57924463144c475807d5c66466ceca129136d2763405e2b0d9822c31fc402b",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/renderer-conformance.json": "sha256:f2bc01226f533a905ae444368620f8d044b8e9d9267362483a4f83b943361139",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/renderer-conformance.log": "sha256:0ed154d14b1f02d087d0017920e070b69ac4c04152764b23526e6c849fede589",
+    "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/runtime.json": "sha256:2039bcb741ad8f5a6d583eba8c6365754383a3efffc65512739ac6db263c4d43"
+  },
+  "runtime": {
+    "cairo": "1.18.4",
+    "inkscape_version": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+    "packages": {
+      "CairoSVG": "2.9.1",
+      "Pillow": "13.0.0",
+      "defusedxml": "0.7.1",
+      "numpy": "2.5.2",
+      "pytest": "9.1.1",
+      "ruff": "0.16.4"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.14.11",
+    "tools": {
+      "cargo": false,
+      "entire": false,
+      "inkscape": true,
+      "mojo": false,
+      "python3.14t": false,
+      "rustc": false,
+      "vale": false
+    }
+  },
+  "test_results": {
+    "existing_focused": {
+      "passed": 118,
+      "exit_code": 0,
+      "receipt": "existing-regressions.json"
+    },
+    "new_focused": {
+      "passed": 10,
+      "exit_code": 0,
+      "receipt": "new-regressions.json"
+    },
+    "post_review": {
+      "passed": 10,
+      "six_commands_returned_zero": true,
+      "receipt": "final-focused-checks.json",
+      "receipt_recovered_from_captured_output": true
+    }
+  },
+  "reference_comparisons": {
+    "namespace": {
+      "receipt": "namespace-compatibility.json",
+      "replay_receipt": "namespace-replay.json",
+      "public_inputs": 13,
+      "synthetic_inputs": 8,
+      "all_results_equal_retained_review": true
+    },
+    "renderer": {
+      "receipt": "renderer-conformance.json",
+      "command": [
+        ".venv/bin/python",
+        "scripts/qualify_renderer_toolchain.py",
+        "--output",
+        "conductor/tracks/t06-deterministic-svg-integrity-and-structural-scoring/evidence/2026-12-20/renderer-conformance.json"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.058,
+      "fixture_hashes_matched": 2,
+      "installed_inkscape_comparison": true,
+      "mean_absolute_error": 0,
+      "differing_pixel_fraction": 0
+    }
+  },
+  "full_local_harness": {
+    "receipt": "full-harness.json",
+    "exit_code": 137,
+    "status": "interrupted-during-pytest",
+    "passed": false,
+    "root_cause": "undetermined; executor subsequently went offline and reconnected",
+    "test_total_and_coverage": null,
+    "required_next_gate": "complete unchanged native/hosted harness and all required PR checks"
+  },
+  "independent_engineering_review": {
+    "receipt": "independent-review.json",
+    "reviewer": "separate coding agent in the same session",
+    "author_of_test_file": false,
+    "material_content_findings": 0,
+    "receipt_packaging_findings": 1,
+    "repair": "Final focused receipt recovered from captured outcomes; final package bound to Git blob identifiers after completion.",
+    "final_repair_review": "pending review of the remote artifact",
+    "disposition": "Content review passed; full gates and final receipt review remain.",
+    "independent_scientific_study": false
+  },
+  "remaining_acceptance": [
+    "prospective compatibility scope, inventory, tolerances and independent determination",
+    "explicit human normative promotion if the namespace policy is adopted",
+    "RB-01-C3 human and automatic-judge calibration through T07",
+    "RB-01-C4 independent scorer challenge through T17",
+    "P3 performance, resource, security/supply-chain, migration and operational evidence",
+    "complete required checks and designated-integrator reception"
+  ],
+  "authority_effect": {
+    "human_data_collected": false,
+    "model_calls": 0,
+    "sealed_inputs_accessed": false,
+    "normative_promotion": false,
+    "phase_promotion": false,
+    "independent_reproduction_claim": false
+  },
+  "limitation": "Public and synthetic functional qualification only; no empirical, held-out, human, operational or independent scientific acceptance. This record does not predict hosted CI results."
+}

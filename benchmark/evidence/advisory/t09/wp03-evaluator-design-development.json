@@ -1,0 +1,43 @@
+{
+  "schema_version": "pelicanbench.t09-wp03-design-receipt.v1",
+  "parent": "67caa9497da6e98fb052c76629572090a44dc3bd",
+  "source_sha256": "3d4119e7f0e89db0cb36b9a6af2ea556e9295fe1a5d26f02b090aea89cbf945d",
+  "test_sha256": "732c0d70c0c119775ed924910a7ca52506d873dd4f863efd954a5d207e3b68c8",
+  "receiving_test_sha256": "4dfdc8fa207b97f223e0f1ae63f819b72de2d0f367697921b1a433a85e90de53",
+  "projection_sha256": "e857606c63bb0dffd253cb8d1316aed350c3f6ef6af5cd1e55f826f71a40d208",
+  "local_report_sha256": "370839da43a0c5777ebc3ad929b1eea21cf85d85110eb50309c05892aed7b36d",
+  "primary_artifacts": 1152,
+  "roles": {
+    "blind-open-set": {
+      "baseline": 2304,
+      "minimum_additive": 2688,
+      "resilient": 4032,
+      "minimum_assignment_sha256": "5c4085228dd6e64e0440bb0c46009f11938439f294ac7336171d87bb2c2d3089",
+      "resilient_assignment_sha256": "6a81f90322ab187697f44281df12cd626ac95a3f1a3971845afda8a344a95844",
+      "minimum_gram_eigenvalue": 0.3616577198549767,
+      "resilient_gram_eigenvalue": 0.47249313365064627
+    },
+    "prompt-aware-atomic": {
+      "baseline": 3456,
+      "minimum_additive": 4032,
+      "resilient": 5376,
+      "minimum_assignment_sha256": "5162f7f5820d4893d600bce40484efc0eee1bccbf895e7ebab50ed81122c331d",
+      "resilient_assignment_sha256": "67d084451847ad9187f37164a788c0fdf103aa3a8b5f2dc49b40df6a20d6aad2",
+      "minimum_gram_eigenvalue": 0.47249313365064627,
+      "resilient_gram_eigenvalue": 0.5388142769279257
+    }
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "elapsed_seconds": 2.23988098000018,
+    "peak_rss_mib": 135.71484375
+  },
+  "focused_tests_passed": 13,
+  "full_native_rank_replay_observed": false,
+  "full_harness_observed": false,
+  "actual_evaluators_qualified": false,
+  "outcomes_measured_or_fitted": false,
+  "prospective_allocation_qualified": false,
+  "confirmatory_eligible": false
+}

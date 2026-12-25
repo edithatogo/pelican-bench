@@ -329,6 +329,44 @@ def test_count_age_retention_and_idempotent_dry_run(
     assert _log_files(log_directory) == [latest]
 
 
+def test_failed_retention_resumes_without_rewriting_surviving_logs(
+    tiny_app: typer.Typer, log_directory: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    first, second, latest = [_write_run(tiny_app, log_directory) for _ in range(3)]
+    now = time.time_ns()
+    for index, path in enumerate((first, second, latest)):
+        modified = now - (2 - index) * 1_000_000_000
+        os.utime(path, ns=(modified, modified))
+    original = {path: path.read_bytes() for path in (second, latest)}
+    policy = RetentionPolicy(days=7, max_files=1)
+    unlink = event_logging.os.unlink
+
+    def fail_second_deletion(name: str, *, dir_fd: int | None = None) -> None:
+        if name == second.name:
+            raise OSError(SECRET)
+        unlink(name, dir_fd=dir_fd)
+
+    with monkeypatch.context() as patcher:
+        patcher.setattr(event_logging.os, "unlink", fail_second_deletion)
+        with pytest.raises(EventLogError, match="storage operation failed") as raised:
+            retain_event_logs(log_directory, policy, apply=True)
+
+    assert SECRET not in str(raised.value)
+    assert not first.exists()
+    assert set(_log_files(log_directory)) == {second, latest}
+    assert {path: path.read_bytes() for path in original} == original
+    assert not (log_directory / ".pelicanbench-event-log.lock").exists()
+    assert summarize_event_logs(log_directory)["log_count"] == 2
+
+    resumed = retain_event_logs(log_directory, policy, apply=True)
+    assert resumed["eligible_for_deletion"] == 1
+    assert resumed["files_after"] == 1
+    assert _log_files(log_directory) == [latest]
+    assert latest.read_bytes() == original[latest]
+    assert retain_event_logs(log_directory, policy, apply=True)["eligible_for_deletion"] == 0
+    assert latest.read_bytes() == original[latest]
+
+
 def test_summary_and_retention_commands_consume_real_log_pairs(
     tiny_app: typer.Typer, log_directory: Path
 ) -> None:

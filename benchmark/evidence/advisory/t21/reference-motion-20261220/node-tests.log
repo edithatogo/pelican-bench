@@ -1,0 +1,27 @@
+
+> @pelicanbench/scene-renderer@0.1.0 test
+> node --test test.mjs cycling-test.mjs
+
+✔ all four animated frozen exports pass Khronos, preserve the static profile boundary and repeat deterministically (926.985268ms)
+✔ the emitted GLB itself moves subject and wheels; the static artifact is its two-second snapshot (462.917979ms)
+✔ new capture refuses unacknowledged input and sealed output including dangling manifest links (983.480025ms)
+✔ reference motion binds both wheel orientations and the static snapshot, with negative controls (331.525868ms)
+✔ official exporter is repeatable and the colour edit preserves every geometry byte (256.231195ms)
+✔ Khronos reports are bound to the actual bytes and do not call a plane a semantic success (200.292924ms)
+✔ malformed headers, external resources and unsupported media fail before rendering (69.183815ms)
+✔ the unqualified browser worker refuses inputs without trusted-fixture acknowledgement (808.990303ms)
+✔ reference, render and validation cannot overwrite sealed bundles or symlink manifests (1054.294044ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4691.976348
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

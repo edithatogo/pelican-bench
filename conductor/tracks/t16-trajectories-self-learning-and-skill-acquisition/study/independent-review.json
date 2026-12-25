@@ -1,0 +1,89 @@
+{
+  "after": {
+    "conductor/tracks/t16-trajectories-self-learning-and-skill-acquisition/study/fixture-packet.json": "002a2603c22a5a08bca5d726b688ad5e2ae2addc6b91d9e6ac579d037962858b",
+    "conductor/tracks/t16-trajectories-self-learning-and-skill-acquisition/study/protocol.md": "92f02f44bd7671334b0154fd9c1dde413e73f1e5020f61bfa8107138296a67cc",
+    "scripts/replay_t16_transfer.py": "e1716b770a36f60c22552765d74e79b8cd98929930feb324b8945bcf51461529",
+    "src/pelicanbench/simulation.py": "a8cdcbb2ad24978fcfdca938319c37d4871958a6cdd67a99fe24f0cc81bee95f",
+    "tests/agent/test_t16_transfer_replay.py": "9aad44e80c51523d67f5c6c24ad8a0d436d3ae91da581d63320309937eea5cb6",
+    "tests/dst/test_deterministic_simulation.py": "1b79ca023172aa7d0c48a6d63b604c45c8337f37822adcf958c19676d41eb2a7"
+  },
+  "all_12_simulation_receipt_hashes_verified": true,
+  "all_12_trial_payload_and_artifact_hashes_verified": true,
+  "before": {
+    "conductor/tracks/t16-trajectories-self-learning-and-skill-acquisition/study/fixture-packet.json": "002a2603c22a5a08bca5d726b688ad5e2ae2addc6b91d9e6ac579d037962858b",
+    "conductor/tracks/t16-trajectories-self-learning-and-skill-acquisition/study/protocol.md": "92f02f44bd7671334b0154fd9c1dde413e73f1e5020f61bfa8107138296a67cc",
+    "scripts/replay_t16_transfer.py": "e1716b770a36f60c22552765d74e79b8cd98929930feb324b8945bcf51461529",
+    "src/pelicanbench/simulation.py": "a8cdcbb2ad24978fcfdca938319c37d4871958a6cdd67a99fe24f0cc81bee95f",
+    "tests/agent/test_t16_transfer_replay.py": "9aad44e80c51523d67f5c6c24ad8a0d436d3ae91da581d63320309937eea5cb6",
+    "tests/dst/test_deterministic_simulation.py": "1b79ca023172aa7d0c48a6d63b604c45c8337f37822adcf958c19676d41eb2a7"
+  },
+  "independent_environment_claimed": false,
+  "independent_human_review_claimed": false,
+  "mean_brier_all_attempts": 0.22916666666666666,
+  "nested_snapshot_reproduction_fixed": true,
+  "packet_hash": "sha256:058c884ef258301cbd790ac5fe23fa9b1429099cc17b9ecb3e497a3b35be526a",
+  "primary_mean_delta": {
+    "brier_score": 0.0,
+    "error_clearance_count": 0,
+    "error_rate": 0.0,
+    "final_score": 1.0,
+    "goal_success": 1,
+    "improvement": 1.0,
+    "repeated_state_fraction": -0.20833333333333334,
+    "state_preserving_actions": -1,
+    "verified_goal_recovery": 1
+  },
+  "python": "3.14.11 (main, Dec 11 2026, 14:43:08) [Clang 23.1.3 ]",
+  "replay_report": "/workspace/scratch/e3ecef83fb8f/receipts/t16-independent-final-replay.json",
+  "replay_report_file_sha256": "4cae11be3e991dc6fbc5195a76d07ffe9041344023f8fc8416503beb86140985",
+  "replay_report_hash": "sha256:315be87e1562ad2b518948da47e06eefc3914de3d87d57ba876f8eb0192fe258",
+  "report_replay_equal": true,
+  "results": [
+    {
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/agent/test_t16_transfer_replay.py",
+        "tests/dst/test_deterministic_simulation.py",
+        "tests/edge/test_trajectory_integrity.py",
+        "tests/contract/test_learning_existing_boundaries.py",
+        "tests/autonomous/test_autonomous_recovery.py"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/e3ecef83fb8f/receipts/t16-independent-final-0.log",
+      "log_sha256": "95ab8707fa4827f2c418fa2c8456503b4c25bff5a5cd24977023344247f0e27d"
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "check",
+        "src/pelicanbench/simulation.py",
+        "tests/dst/test_deterministic_simulation.py",
+        "scripts/replay_t16_transfer.py",
+        "tests/agent/test_t16_transfer_replay.py"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/e3ecef83fb8f/receipts/t16-independent-final-1.log",
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "src/pelicanbench/simulation.py",
+        "tests/dst/test_deterministic_simulation.py",
+        "scripts/replay_t16_transfer.py",
+        "tests/agent/test_t16_transfer_replay.py"
+      ],
+      "exit_code": 0,
+      "log": "/workspace/scratch/e3ecef83fb8f/receipts/t16-independent-final-2.log",
+      "log_sha256": "177f260a5645724013185e4b140c7045cc39e56c0c97b120f5cb23599f85f0de"
+    }
+  ],
+  "review_kind": "separate-agent-native-review",
+  "same_sources": true,
+  "terminal_failure_classes_verified": true
+}

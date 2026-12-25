@@ -95,3 +95,59 @@ reports and optimizer records. All 61 frozen protocol inputs remain unchanged.
 This bounded engineering improvement does not repair the retained coverage
 failure, establish portable performance limits or complete statistical power,
 prospective outcome/allocation or independent reproduction requirements.
+
+
+## Statistical qualification follow-through — 20 December 2026
+
+- [x] Reconcile remote main `06713ef8a630492d5d27075365a7b7fec863acd3`, received PRs #248/#257, open T09 issues and published work ownership. No existing T09 PR was open; retain E2, P2 partial and P3 planned.
+- [~] Recount the immutable failed campaign and bind a reproducible analysis package to the frozen protocol, actual allocation and imported source. The final five analysis tests and ten coverage tests passed in separate native runs. Both command-line entry points completed with negative scientific decisions; full native/hosted gates remain outstanding.
+- [x] Complete a bounded independent code review, fix the imported-source provenance finding, and retest the two affected suites. The final combined independent run ended with exit 137 and is not counted as a pass. See the session review receipt for exact reviewed source identities and execution limits.
+- [!] Qualify finite-sample intervals, prospective power and the adjusted Pelicanmaxxing estimand. The original coverage failure remains, the actual role-specific singleton-family allocation is unidentifiable under the candidate, and the frozen marginal index fails a nested-relation negative control.
+- [!] Receive admitted multi-model/human outcomes and independent human statistical reproduction. Fixtures, placeholder allocations and agent review do not supply those inputs.
+
+See [the qualification handoff](./qualification-20261220.md) for reproduction,
+deliberate limitations, missing evidence and responsible workstreams, and
+[the session receipt](../../../benchmark/evidence/advisory/t09/qualification-20261220/session-review.json).
+The original dense candidate, negative simulations, 61 r10 inputs and all
+acceptance thresholds remain unchanged. Shared status/registry files are not edited.
+
+## Portable recount and retained native replay — 21 December 2026
+
+- [x] Reconcile main `6700393b234adc7569ee4e89fbe1d5c6ac94e639`, existing PR #282 and active T17 ownership of the shared native replay repair. Keep one T09 writer and the incumbent integrator.
+- [x] Reproduce and repair the macOS Wilson endpoint comparison defect. Independent agent review approved the two-file change; the final 18 focused tests pass. Counts, field keys, acceptance decisions, archive hashes and scientific thresholds remain exact.
+- [x] Complete the unchanged native harness: 2,769 primary tests and 11 subtests passed, six tests skipped, 92.54% coverage and all 11 taxonomy categories passed; terminal result `HARNESS_OK`.
+- [x] Retain completed standalone diagnostics, all seven unchanged statsmodels reference comparisons and the fixed scale replay with 199/199 refits, 165.76 seconds and 98.18 MiB peak memory. Bind original bytes and runtime/source identity in the execution archive.
+- [x] Verify the reviewed code commit `b212a9ae35a5a8984ed6826bc992a1944db476bf`: all eight configured required contexts, full hosted harness, Linux/macOS clean clones and cross-platform comparison pass.
+- [~] Observe the final evidence-only head and complete independent integration through the existing integrator. Code-commit checks do not stand in for later-head or receiving-main checks.
+- [!] Shared native mutation replay remains failed and actively owned by T17 PR #277. Full native campaign qualification is separate from smoke/source-mutation success.
+- [!] Retain the 16 failed 17/20 coverage cells, prospective power and allocation gaps, frozen-index negative control and missing empirical/independent-human evidence. No acceptance simulation, threshold or maturity promotion is changed.
+
+Evidence and coordinator handoff: [qualification-20261221.md](./qualification-20261221.md)
+and [session-review.json](../../../benchmark/evidence/advisory/t09/qualification-20261221/session-review.json).
+## WP01: finite-sample inference alternatives — 21 December 2026
+
+- [~] Prepare advisory interval alternatives and common-refit comparison. Eight methods, 17 focused local tests, 4,000 corrected Gaussian reference datasets and an eight-dataset independent statsmodels smoke are evidenced in [the WP01 execution handoff](./wp01-inference-alternatives-20261221.md).
+- [!] Execute all predeclared actual grouped-REML smoke/development shards in the pinned runtime; complete the unchanged locked harness and independent Conductor review. Seven of eight independent-library smoke datasets fail the unchanged 95% successful-refit requirement. No winner or coverage qualification is inferred.
+- [!] Agree final estimands, boundary policy, resources and independent evaluation before selecting or qualifying a replacement inference method. All original acceptance failures and scientific gates remain unchanged.
+
+The candidate is prepared as a successor of the existing draft; receiving branch
+and main evidence remain with the incumbent integrator.
+
+## WP02: adjusted Pelicanmaxxing index — 22 December 2026
+
+- [~] Implement the segregated, equally weighted finite-panel interaction and same-interface/relation contrast. Twenty-one focused tests pass; six paired synthetic controls include the actual unchanged frozen function. The historical -0.2 false interaction becomes zero. See [WP02 implementation and handoff](./wp02-adjusted-index-20261222.md).
+- [~] Verify conditional descriptive uncertainty with a predeclared independent-block development control. Retain all 400 outcomes and observed 90.0%/94.5% coverage at nominal 95%; this is not coverage qualification.
+- [!] Complete full locked harness, independent Conductor/statistical review, actual allocation and admitted data linkage, bridge-required compatibility and promotion decision. The existing frozen score and all earlier failed scientific gates remain unchanged.
+
+## WP03: evaluator design optimisation — 22 December 2026
+
+- [~] Compare fixed-only, pooled-random and replicated-family alternatives on the exact frozen primary-panel projection. Thirteen focused tests and an independent dense-kernel reference pass; the existing singleton-family allocation remains nonidentifiable.
+- [~] Identify minimum incumbent-preserving overlap (960 additional ratings) and reserve-family design (3,648 additional ratings) preserving both roles' minimum family diversity after separate sensitivity exclusions. See [WP03 design and handoff](./wp03-evaluator-design-20261222.md) and [development receipt](../../../benchmark/evidence/advisory/t09/wp03-evaluator-design-development.json).
+- [!] Run full locked receiving tests and native design cross-check; obtain T07/steward review of actual distinct role-qualified endpoints, allocation amendment, power and independent statistical qualification. No real observations, frozen changes or maturity promotion.
+
+## WP04: crossed-design power simulator — 22 December 2026
+
+- [~] Implement the segregated Gaussian known-variance planning simulator on WP03 allocations, with complete denominators, three/five/seven-replicate sensitivity, equal-family weighting and explicit crossed heterogeneity and artifact-failure assumptions. Thirteen focused tests and 108 design/assumption combinations completed; see [WP04 method and handoff](./wp04-crossed-power-20261222.md).
+- [~] Retain all 216,000 requested paired outer draws in case denominators, two flagged null-size screens and the weak target-interaction power. No automatic replicate recommendation or change to frozen policy. [Development receipt](../../../benchmark/evidence/advisory/t09/wp04-crossed-power-development.json).
+- [!] Run native CLI/receiving verification and independent Conductor/statistical review; obtain approved outcome/variance/failure assumptions, estimands and qualified inference. Actual pilot power, endpoint qualification, scientific and integration gates remain open.
+

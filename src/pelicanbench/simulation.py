@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
+from copy import deepcopy
 from dataclasses import dataclass
+from itertools import islice
 from typing import Any
 
 from .canvas import CanvasEnvironment
 from .environments import PelicanCanvasOpenEnv
 from .io import content_hash
+from .trajectory import MAX_TRAJECTORY_EVENTS
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,19 +83,30 @@ def run_canvas_simulation(
         raise ValueError("seed cannot be negative")
     if max_elements < 1:
         raise ValueError("max_elements must be positive")
+    action_values = [
+        deepcopy(dict(action)) for action in islice(actions, MAX_TRAJECTORY_EVENTS + 1)
+    ]
+    if len(action_values) > MAX_TRAJECTORY_EVENTS:
+        raise ValueError("simulation exceeds 10,000 actions")
     fault_map: dict[int, dict[str, Any]] = {}
-    for fault in faults:
+    for position, fault in enumerate(islice(faults, MAX_TRAJECTORY_EVENTS + 1)):
+        if position == MAX_TRAJECTORY_EVENTS:
+            raise ValueError("simulation exceeds 10,000 faults")
+        if isinstance(fault.index, bool) or not isinstance(fault.index, int):
+            raise ValueError("fault index must be an integer")
         if fault.index < 0:
             raise ValueError("fault index cannot be negative")
         if fault.index in fault_map:
             raise ValueError(f"duplicate fault index: {fault.index}")
-        fault_map[fault.index] = dict(fault.replacement)
+        fault_map[fault.index] = deepcopy(fault.replacement)
+    if any(index >= len(action_values) for index in fault_map):
+        raise ValueError("fault index is outside the action sequence")
 
     canvas = CanvasEnvironment(max_elements=max_elements)
     environment = PelicanCanvasOpenEnv(canvas)
     environment.reset()
     recorded: list[SimulationStep] = []
-    for index, action_value in enumerate(actions):
+    for index, action_value in enumerate(action_values):
         requested = dict(action_value)
         executed = dict(fault_map.get(index, requested))
         response = environment.step(executed)
@@ -137,8 +151,13 @@ def assert_deterministic_replay(
 ) -> SimulationReceipt:
     """Run the same simulation twice and reject any hidden state or nondeterminism."""
 
-    action_values = tuple(dict(action) for action in actions)
-    fault_values = tuple(faults)
+    action_values = tuple(
+        deepcopy(dict(action)) for action in islice(actions, MAX_TRAJECTORY_EVENTS + 1)
+    )
+    fault_values = tuple(
+        FaultInjection(fault.index, deepcopy(fault.replacement))
+        for fault in islice(faults, MAX_TRAJECTORY_EVENTS + 1)
+    )
     first = run_canvas_simulation(action_values, seed=seed, faults=fault_values)
     second = run_canvas_simulation(action_values, seed=seed, faults=fault_values)
     if first != second:

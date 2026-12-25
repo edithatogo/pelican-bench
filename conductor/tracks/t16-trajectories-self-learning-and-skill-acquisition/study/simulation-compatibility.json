@@ -1,0 +1,19 @@
+{
+  "before_after_bytes_equal": true,
+  "sha256": "1c90ce095afe12da12283605f179daf9fca7349a269aa4b5f335489dd807bd00",
+  "receipt_hashes": {
+    "clean": "sha256:06a2c53bd641f3bd85fd76c01d0cdddbd65827935e68519559e360a58a7a5955",
+    "fault": "sha256:087a097524be4bc40b847ac7378b06bea1b0431d61b61e7a0d1134bc974355de"
+  },
+  "source_sha256": {
+    "src/pelicanbench/simulation.py": "a8cdcbb2ad24978fcfdca938319c37d4871958a6cdd67a99fe24f0cc81bee95f",
+    "tests/dst/test_deterministic_simulation.py": "1b79ca023172aa7d0c48a6d63b604c45c8337f37822adcf958c19676d41eb2a7"
+  },
+  "log_sha256": {
+    "t16-simulation-nested-red.log": "9443b4398761597da93decdf294814ee486cc53c9634bc2fd25a7ea0eff72e8b",
+    "t16-simulation-green-final.log": "b9d1743ef7df7ecaec2137de5c807e8ac0642183e5e06f5ff8053dc9f8bf9ec6",
+    "t16-simulation-ruff-final.log": "afa20b27dacc9bf0aba3c1d265964c21e04ab42f6e39e2dd4769718ceded003a"
+  },
+  "focused_result": "68 passed in 0.84s",
+  "ruff_result": "All checks passed; 2 files already formatted"
+}

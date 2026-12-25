@@ -1,0 +1,53 @@
+{
+  "accessibility_views": [],
+  "checks": [],
+  "collection_authorized": false,
+  "error": "BrowserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input",
+  "error_type": "TargetClosedError",
+  "evidence_level": "E2",
+  "model_calls": 0,
+  "native_assistive_technology_qualified": false,
+  "native_browser_zoom_qualified": false,
+  "passed": false,
+  "production_qualified": false,
+  "real_participants": 0,
+  "schema_version": "pelicanbench.human-http-browser.v2",
+  "server_error_bytes": 0,
+  "server_exit_code": 0,
+  "source_files": [
+    {
+      "path": "src/pelicanbench/human_collection_http_v2.py",
+      "sha256": "sha256:af93c12ef309d2491cbe903ef54109416460d63ad547833029fbe0d0acaaa4d3"
+    },
+    {
+      "path": "src/pelicanbench/human_collection_v2.py",
+      "sha256": "sha256:479b255a4b37b4137570f54e2ed58c30bea7e463397f8fc1afbc3b10a4c6cbe7"
+    },
+    {
+      "path": "hf/human-calibration/collection-v2/index.html",
+      "sha256": "sha256:c4d97a8980f2b02ee6bed1fe46d8dc8ae89e817c3b3beed83d5c9d95a30314dd"
+    },
+    {
+      "path": "hf/human-calibration/collection-v2/app.js",
+      "sha256": "sha256:7ac23bdca0285f340b1759f945126c4833d9daa92fa21508e80ee48052e56b3c"
+    },
+    {
+      "path": "hf/human-calibration/collection-v2/style.css",
+      "sha256": "sha256:2a1fd3bcb7e1e23d9c15fc89f0b237d660528186eac1b1443c52d64317653b17"
+    },
+    {
+      "path": "scripts/qualify_human_collection_http_v2.py",
+      "sha256": "sha256:b93dd81986dfd58f7791ece066ef81c9f614bfbeb9782d6e18e05899ace554dd"
+    },
+    {
+      "path": "scripts/check_human_collection_http_browser.py",
+      "sha256": "sha256:6d703b13fa592b1f50d844e9f0f146ba4b87c36a3c10c57686a8adad53c14b5f"
+    },
+    {
+      "path": "scripts/qualification_checks.py",
+      "sha256": "sha256:462010c7d124a61db1d6eea106ece7c43d60334fdbc5a2af39c2e2e07e82852f"
+    }
+  ],
+  "synthetic_only": true,
+  "wcag_conformance_claimed": false
+}
