@@ -1,0 +1,525 @@
+{
+  "schema_version": "pelicanbench.t07-engineering-verification.v1",
+  "recorded_date": "2026-12-20",
+  "track": "T07",
+  "baseline": {
+    "commit": "06713ef8a630492d5d27075365a7b7fec863acd3",
+    "tree": "46019e352912c7f9183b730434bb7bf3c4950aa1",
+    "p2": "partial",
+    "p3": "planned",
+    "evidence_level": "E2"
+  },
+  "scope": "Synthetic software validation and preparatory offline analysis; no human recruitment, new collection, empirical calibration or operational acceptance.",
+  "source_bindings": [
+    {
+      "path": "src/pelicanbench/calibration_analysis.py",
+      "git_blob": "93961bfa5676c4994f05663c39536818d049640c",
+      "sha256": "sha256:33c0bba2cfd796cce984b7e3a3187d09e75193ec57c916e7222d71f4d6d5bb0a"
+    },
+    {
+      "path": "src/pelicanbench/calibration_effects.py",
+      "git_blob": "2c13e15090834a25f98bb43594a074cd3c2ec2d5",
+      "sha256": "sha256:88727d0c87582ec044ea03104db285a708a2b382185d1f361731e9606063b151"
+    },
+    {
+      "path": "src/pelicanbench/judge_drift.py",
+      "git_blob": "2f028a814d47c7db411a8c62ad6d5bd790ab7f07",
+      "sha256": "sha256:3c3b2558b0e21ae0d5b3f0c97f58410026c7c2b3e1fee374d53d23dfbaf7c116"
+    },
+    {
+      "path": "scripts/analyse_t07_calibration.py",
+      "git_blob": "255dc39d27bfd00f41d5ae02826bade600cab622",
+      "sha256": "sha256:f8596f2a0335b0f89d89126c6b7d411ffef3dd740d922de834d62cf1470b8db9"
+    },
+    {
+      "path": "tests/integration/test_calibration_analysis.py",
+      "git_blob": "43d38d4aff8b10885d6398c91668116f8097872e",
+      "sha256": "sha256:3e49cbee5766f4174152ea51fb0628229241062d72a8ff951ebd7ac91c91dc6c"
+    },
+    {
+      "path": "tests/integration/test_calibration_effects.py",
+      "git_blob": "e8ddaed486458af87ae2fa34d8dfe8fe0bb19635",
+      "sha256": "sha256:7cb128e9d0780cd1ed3d6fe6c68a4884b6c9b1396ebbeb67ee028cf0fbdb8e74"
+    },
+    {
+      "path": "tests/integration/test_judge_drift.py",
+      "git_blob": "6d8b3e5c4081deea1f9b1f65ef479d82780a0d8f",
+      "sha256": "sha256:2e45e6ac26ff01db3c49395a2f32b0a017b49f193171a04833d112d34feaa837"
+    },
+    {
+      "path": "tests/integration/test_t07_analysis_runner.py",
+      "git_blob": "41ee9022f9a50b05d3a89f49c30d8013241ccfea",
+      "sha256": "sha256:d71fc8e5a8051b6789db417efaee98515d9d1839550eb46daf950a1d9e0e90a1"
+    }
+  ],
+  "runtime": {
+    "python": "3.14.11",
+    "numpy": "2.5.2",
+    "environment": "Existing locked uv development environment; unchanged uv.lock and pyproject.toml"
+  },
+  "checks": [
+    {
+      "command": ".venv/bin/python -m pytest -q tests/integration/test_calibration_analysis.py tests/integration/test_calibration_effects.py tests/integration/test_judge_drift.py tests/integration/test_t07_analysis_runner.py tests/integration/test_judge_sensitivity.py",
+      "result": "passed",
+      "passed": 73,
+      "duration_seconds": 2.39,
+      "exit_code": 0,
+      "executor": "implementation agent"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/integration/test_calibration_analysis.py tests/integration/test_calibration_effects.py tests/integration/test_judge_drift.py tests/integration/test_t07_analysis_runner.py tests/integration/test_judge_sensitivity.py",
+      "result": "passed",
+      "passed": 73,
+      "duration_seconds": 4.27,
+      "exit_code": 0,
+      "executor": "separate engineering review agent in the same shared environment"
+    },
+    {
+      "command": ".venv/bin/pelicanbench verify-study-protocol --root . --lock benchmark/protocol/v1-study-lock.json",
+      "result": "passed",
+      "checked_files": 61,
+      "valid": true,
+      "errors": [],
+      "mismatched_files": [],
+      "missing_files": [],
+      "executor": "separate engineering review agent"
+    },
+    {
+      "command": "ruff check and ruff format --check on changed Python files",
+      "result": "passed",
+      "evidence": "Observed final focused local checks; full repository lane remains required"
+    },
+    {
+      "command": "ty check src/pelicanbench/calibration_analysis.py src/pelicanbench/calibration_effects.py src/pelicanbench/judge_drift.py",
+      "result": "passed"
+    },
+    {
+      "command": "python scripts/generate_issue_manifest.py --check",
+      "result": "passed",
+      "tracks": 28,
+      "phases": 112,
+      "blockers": 5
+    },
+    {
+      "command": "python scripts/generate_conductor_docs.py --check",
+      "result": "passed"
+    },
+    {
+      "command": "git diff --cached --check",
+      "result": "passed",
+      "evidence": "Eleven implementation, test and track-package files staged in the relocated isolated worktree"
+    },
+    {
+      "command": "uv run --locked --extra dev bash scripts/harness.sh",
+      "result": "incomplete-killed",
+      "exit_code": 137,
+      "last_phase": "pytest with branch coverage and the unchanged 90 percent coverage gate",
+      "last_observed_progress_percent": 43,
+      "full_suite_result_available": false,
+      "harness_pass_observed": false,
+      "termination_cause": "Not established by the retained terminal output; the executor also disconnected and the shared volume filled during this session",
+      "terminal_excerpt": "scripts/harness.sh: line 44:    14 Killed                  python -m pytest -q --cov=pelicanbench --cov-branch --cov-report=term-missing --cov-report=xml --cov-fail-under=90"
+    }
+  ],
+  "review": {
+    "disposition": "No material remaining software issue in the bounded final review; preparatory PR only, subject to full gates",
+    "reviewer": "Separate agent /root/ownership_reconciliation",
+    "independent_human_or_statistical_review": false,
+    "initial_failure": {
+      "analysis_git_blob": "efb240cea35777e0e9fdfb6a3ac10c55875cb613",
+      "passed": 27,
+      "failed": 1,
+      "finding": "Equivalent A/B reversals changed Bradley-Terry floating-point results"
+    },
+    "fixes": [
+      "Canonical model-pair orientation before existing fitting",
+      "Exact prompt and scenario binding for atomic task catalogues",
+      "Strict numeric JSON judge scores",
+      "Opaque source labels in aggregate sensitivity and drift, without an anonymisation claim",
+      "Validated returns before restricted study-plan use",
+      "Separately bound baseline protocol",
+      "Source, runtime and environment-lock provenance",
+      "Integrated validated-return effects join regression preserving repeats and unavailable designs"
+    ],
+    "final_result": "73 passed; frozen protocol valid; no further fix requested",
+    "packaging_readback": {
+      "commit": "bb6cd34451817f8e0913f91ca0fb1ca1d856c32d",
+      "files": 12,
+      "python_blobs_verified": 8,
+      "disposition": "No material packaging issue; exact source and receipt bindings verified by separate agent"
+    }
+  },
+  "ownership": [
+    {
+      "track": "T09",
+      "pr": 282,
+      "head": "980e35b036b9006acabaef4d53bde83e127a71c2",
+      "overlap": false,
+      "remaining_gate": "Retained coverage diagnostic fails; actual per-role singleton fixed families cannot separately identify evaluator effects",
+      "next_action": "T07/T09 agree an estimable approved allocation or effect structure; T09 and steward-appointed independent statistician qualify inference and power"
+    },
+    {
+      "track": "T26",
+      "pr": 281,
+      "head": "79d84d6c4a418b4c8a18313949f827b02c86b8e1",
+      "overlap": false,
+      "remaining_gate": "No qualified production participant endpoint/private-store/custody/recovery evidence",
+      "next_action": "Steward appoints service operator and data custodian and identifies an existing authorised hosting target"
+    },
+    {
+      "track": "T27",
+      "pr": 279,
+      "head": "19eb7a2485e053737916b05f028e0e1814759f47",
+      "overlap": false,
+      "remaining_gate": "Unassessed participant/native assistive-technology acceptance and activity-specific governance",
+      "next_action": "Steward appoints study/accessibility/privacy/review owners before invitations or observations"
+    }
+  ],
+  "remaining_gates": [
+    {
+      "gate": "Unchanged full repository gate and exact-final-head hosted checks",
+      "owner": "edithatogo, T15 owner (#104, active PR #278), and designated integrator",
+      "status": "blocked",
+      "failure": "Unit-category rerun raises FileNotFoundError when /proc child status disappears between exists() and read_text(); main full test stage passed",
+      "next_action": "Make the existing process-exit assertion tolerate normal process disappearance without hiding a live child, coordinate the shared-file correction, then rerun unchanged full gates on the receiving source"
+    },
+    {
+      "gate": "Eligible existing T07 ratings and independently retained admission/input authority",
+      "owner": "Study steward",
+      "status": "not received"
+    },
+    {
+      "gate": "Reviewed atomic binary outcomes on exact questions and renders",
+      "owner": "Study/adjudication owner",
+      "status": "not received"
+    },
+    {
+      "gate": "Supported crossed design and independent statistical/uncertainty qualification",
+      "owner": "T07 analyst, T09 and steward-appointed independent statistician",
+      "status": "not qualified"
+    },
+    {
+      "gate": "Production hosting, privacy custody, participant/accessibility acceptance",
+      "owner": "T26/T27 and study steward",
+      "status": "not accepted"
+    },
+    {
+      "gate": "Sustained operational drift, bridge/migration and P3 acceptance",
+      "owner": "T07/T20 and designated integrator",
+      "status": "not accepted"
+    }
+  ],
+  "claims": {
+    "empirical_release_claim_permitted": false,
+    "production_eligible": false,
+    "track_complete": false,
+    "full_harness_passed": false,
+    "independent_integration_ready": false
+  },
+  "receiving_main_observation": {
+    "commit": "6700393b234adc7569ee4e89fbe1d5c6ac94e639",
+    "received_pr": 268,
+    "changed_files": 21,
+    "scope": "Conductor index and implementation-prompt Markdown only",
+    "overlap_with_t07": false,
+    "source_or_test_changes": false
+  },
+  "followup_native_checks": {
+    "tested_commit": "bb6cd34451817f8e0913f91ca0fb1ca1d856c32d",
+    "results": [
+      {
+        "command": ".venv/bin/ruff check src tests scripts hf",
+        "result": "passed",
+        "exit_code": 0
+      },
+      {
+        "command": ".venv/bin/ruff format --check src tests scripts hf",
+        "result": "passed",
+        "files_already_formatted": 401,
+        "exit_code": 0
+      },
+      {
+        "command": ".venv/bin/ty check src/pelicanbench",
+        "result": "passed",
+        "exit_code": 0
+      },
+      {
+        "command": ".venv/bin/basedpyright src/pelicanbench/adapters.py src/pelicanbench/verification.py",
+        "result": "passed",
+        "errors": 0,
+        "warnings": 0,
+        "notes": 0,
+        "exit_code": 0
+      },
+      {
+        "command": ".venv/bin/python scripts/generate_issue_manifest.py --check",
+        "result": "passed",
+        "tracks": 28,
+        "phases": 112,
+        "blockers": 5,
+        "exit_code": 0
+      },
+      {
+        "command": ".venv/bin/python scripts/generate_conductor_docs.py --check",
+        "result": "passed",
+        "exit_code": 0
+      },
+      {
+        "command": ".venv/bin/python scripts/prose_audit.py --output artifacts/t07-20261220/prose-audit.json",
+        "result": "passed",
+        "files": 259,
+        "errors": 0,
+        "warnings": 0,
+        "exit_code": 0
+      },
+      {
+        "command": ".venv/bin/python scripts/static_audit.py --output artifacts/t07-20261220/static-audit.json",
+        "result": "passed",
+        "files_scanned": 1100,
+        "errors": 0,
+        "warnings": 82,
+        "exit_code": 0
+      },
+      {
+        "command": ".venv/bin/pelicanbench verify-study-protocol --root . --lock benchmark/protocol/v1-study-lock.json",
+        "result": "passed",
+        "checked_files": 61,
+        "missing_files": [],
+        "mismatched_files": [],
+        "errors": [],
+        "exit_code": 0
+      },
+      {
+        "command": ".venv/bin/python scripts/validate_repo.py",
+        "result": "passed",
+        "exit_code": 0
+      },
+      {
+        "command": ".venv/bin/python scripts/sync_conductor_install.py --check",
+        "result": "passed",
+        "exit_code": 0
+      },
+      {
+        "command": "git diff --check and git status --short",
+        "result": "passed-clean-worktree",
+        "exit_code": 0
+      },
+      {
+        "command": "SHA-256 and Git blob verification against the committed source-binding receipt",
+        "result": "passed",
+        "files": 8,
+        "exit_code": 0
+      },
+      {
+        "command": "uv run --locked --extra dev basedpyright --verifytypes pelicanbench",
+        "result": "passed-existing-completeness-gate",
+        "type_completeness_score_percent": 92.5,
+        "required_floor_percent": 90,
+        "tool_exit_code": 1,
+        "gate_exit_code": 0,
+        "interpretation": "The unchanged harness judges the reported completeness score against 90 percent; the tool itself exits nonzero below 100 percent."
+      }
+    ]
+  },
+  "full_harness_retry": {
+    "tested_commit": "bb6cd34451817f8e0913f91ca0fb1ca1d856c32d",
+    "command": "uv run --locked --extra dev bash scripts/harness.sh",
+    "result": "failed-category-gate",
+    "exit_code": 1,
+    "main_test_stage": {
+      "tested_commit": "bb6cd34451817f8e0913f91ca0fb1ca1d856c32d",
+      "passed": 2798,
+      "skipped": 6,
+      "subtests_passed": 11,
+      "seconds": 537.61,
+      "total_coverage_percent": 92.68,
+      "coverage_threshold_percent": 90,
+      "skips": [
+        {
+          "count": 1,
+          "reason": "Explicit qualified provider/runtime settings required for the live evidence-archive lane"
+        },
+        {
+          "count": 1,
+          "reason": "Optional genuine SHACL engine unavailable; not SHACL success"
+        },
+        {
+          "count": 4,
+          "reason": "Lock-pinned optional mutation extra unavailable; native mutation lanes remain required separately"
+        }
+      ]
+    },
+    "mutation_smoke": {
+      "mutants_killed": 9,
+      "mutants_total": 9,
+      "passed": true
+    },
+    "taxonomy": {
+      "categories_passed": 10,
+      "categories_total": 11,
+      "categories": [
+        {
+          "category": "unit",
+          "passed": false,
+          "duration_seconds": 458.875,
+          "returncode": 1,
+          "failed_test": "tests/test_cycling_svg_animation.py::test_svg_capture_kills_child_after_successful_leader_exit",
+          "passed_tests": 1510,
+          "failed_tests": 1,
+          "skipped_tests": 5,
+          "subtests_passed": 11
+        },
+        {
+          "category": "integration",
+          "passed": true,
+          "duration_seconds": 36.18,
+          "returncode": 0,
+          "summary": "580 passed in 34.87s"
+        },
+        {
+          "category": "e2e",
+          "passed": true,
+          "duration_seconds": 12.848,
+          "returncode": 0,
+          "summary": "32 passed in 11.77s"
+        },
+        {
+          "category": "property",
+          "passed": true,
+          "duration_seconds": 2.535,
+          "returncode": 0,
+          "summary": "13 passed in 1.57s"
+        },
+        {
+          "category": "mutation",
+          "passed": true,
+          "duration_seconds": 2.822,
+          "returncode": 0,
+          "summary": "54 passed in 1.71s"
+        },
+        {
+          "category": "edge",
+          "passed": true,
+          "duration_seconds": 3.166,
+          "returncode": 0,
+          "summary": "205 passed in 1.88s"
+        },
+        {
+          "category": "dst",
+          "passed": true,
+          "duration_seconds": 0.735,
+          "returncode": 0,
+          "summary": "3 passed in 0.03s"
+        },
+        {
+          "category": "contract",
+          "passed": true,
+          "duration_seconds": 1.964,
+          "returncode": 0,
+          "summary": "6 passed in 1.10s"
+        },
+        {
+          "category": "metamorphic",
+          "passed": true,
+          "duration_seconds": 1.446,
+          "returncode": 0,
+          "summary": "2 passed in 0.62s"
+        },
+        {
+          "category": "agent",
+          "passed": true,
+          "duration_seconds": 2.306,
+          "returncode": 0,
+          "summary": "4 passed in 0.06s"
+        },
+        {
+          "category": "autonomous",
+          "passed": true,
+          "duration_seconds": 0.943,
+          "returncode": 0,
+          "summary": "2 passed in 0.03s"
+        }
+      ],
+      "complete_receipt": "evidence/category-results-20261220.json"
+    },
+    "harness_pass_observed": false,
+    "quality_gate_and_subsequent_harness_lanes_reached": false
+  },
+  "retained_artifacts": [
+    {
+      "path": "evidence/full-harness-retry-20261220.txt",
+      "sha256": "sha256:a29ae87cb8b7055398769e3e83cc702c575ca30cdb767a3bacb2434d3cbb3def",
+      "bytes": 47078
+    },
+    {
+      "path": "evidence/full-harness-interrupted-20261220.txt",
+      "sha256": "sha256:d525c5193ad172f4d3772424d541eb5c8a30df700382c035038532ea9613339e",
+      "bytes": 1655
+    },
+    {
+      "path": "evidence/category-results-20261220.json",
+      "sha256": "sha256:1c830394ac9ceb45b69cc0e8a3a555d6064240542bbbd705a83d4bcd06095b66",
+      "bytes": 9419
+    }
+  ],
+  "toolchain_deferrals": [
+    {
+      "tool": "vale",
+      "required_in_ci": true,
+      "verification_state": "deferred-to-ci"
+    },
+    {
+      "tool": "mutmut",
+      "required_in_ci": false,
+      "verification_state": "deferred-to-ci"
+    },
+    {
+      "tool": "cargo",
+      "required_in_ci": true,
+      "verification_state": "deferred-to-ci"
+    },
+    {
+      "tool": "mojo",
+      "required_in_ci": false,
+      "verification_state": "deferred-to-ci"
+    },
+    {
+      "tool": "entire",
+      "required_in_ci": false,
+      "verification_state": "deferred-to-ci"
+    }
+  ],
+  "artifact_paths_relative_to": "conductor/tracks/t07-semantic-judges-and-human-calibration",
+  "external_gate_failure": {
+    "owner": "edithatogo, T15 owner, coordinated by the designated integrator",
+    "issue": "https://github.com/edithatogo/pelican-bench/issues/104",
+    "active_owner_pr": "https://github.com/edithatogo/pelican-bench/pull/278",
+    "active_owner_pr_head": "4da54f63fd9fdd7dc10835364b2483c7f8c30cc8",
+    "active_owner_pr_changes_failing_files": false,
+    "failing_test": "tests/test_cycling_svg_animation.py::test_svg_capture_kills_child_after_successful_leader_exit",
+    "files": [
+      {
+        "path": "tests/test_cycling_svg_animation.py",
+        "git_blob": "36df4e16e8d4dca4bb7514a66ae0652eed1c9195"
+      },
+      {
+        "path": "scripts/build_cycling_svg_animation.py",
+        "git_blob": "1f8518f417a467fe0f47865ae3d469e9fe011d37"
+      }
+    ],
+    "verified_identical_at": [
+      "06713ef8a630492d5d27075365a7b7fec863acd3",
+      "bb6cd34451817f8e0913f91ca0fb1ca1d856c32d",
+      "6700393b234adc7569ee4e89fbe1d5c6ac94e639"
+    ],
+    "independent_agent_triage": "The existing termination assertion has separate exists() and read_text() calls. Normal process disappearance between them raises FileNotFoundError. The traceback does not establish a surviving descendant or new T07 behaviour. No direct source/dependency/test-logic relation to the new T07 files was found.",
+    "source_or_test_changed_by_t07": false,
+    "rerun_to_green_performed": false
+  },
+  "unqualified_type_invocation": {
+    "command": ".venv/bin/basedpyright --verifytypes pelicanbench without the activated locked PATH",
+    "result": "No py.typed file found; zero package symbols discovered",
+    "score_percent": 0,
+    "disposition": "Package-resolution failure of the direct invocation, not a qualified completeness result. Repeated using the existing uv-run environment without any source or threshold change."
+  }
+}
