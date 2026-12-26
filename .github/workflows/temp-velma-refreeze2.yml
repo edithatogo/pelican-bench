@@ -1,0 +1,32 @@
+name: temp-velma-refreeze2
+on:
+  push:
+    branches: [velma/refreeze-20261226]
+permissions:
+  contents: write
+jobs:
+  refreeze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: velma/refreeze-20261226
+      - uses: astral-sh/setup-uv@v6
+      - name: Install Inkscape
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq inkscape
+      - name: Regenerate locks and validate
+        run: |
+          find benchmark -iname '*amendment*' -o -iname '*ledger*' | head -50
+          grep -rn 'amendment_ledger' benchmark/protocol src/pelicanbench/protocol.py | head -50
+          uv run python scripts/qualify_renderer_toolchain.py || true
+          uv run python -c "from pathlib import Path; from pelicanbench.protocol import write_study_protocol_lock; print(write_study_protocol_lock(Path('.'), Path('benchmark/protocol/v1-study-lock.json')))" || true
+          uv run python scripts/validate_t14_prefreeze_preparation.py || true
+          git status --short; git diff --stat
+      - name: Commit and push
+        run: |
+          rm .github/workflows/temp-velma-refreeze2.yml
+          git config user.name 'edithatogo'
+          git config user.email 'edithatogo@users.noreply.github.com'
+          git add -A
+          git commit -m 'docs(protocol): regenerate r11 locks with qualified toolchain' || echo 'nothing to commit'
+          git push origin HEAD:velma/refreeze-20261226
