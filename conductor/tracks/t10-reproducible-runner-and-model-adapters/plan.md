@@ -151,3 +151,12 @@ profile/revision/terms/price/scoped-authorization evidence and retained canary
 outcomes. T07 judge validity and T20 release/operational acceptance retain their
 existing owners. No merge, pruning, archival, endpoint execution or status
 promotion occurred in this session.
+
+## 2026-12-26 public maintenance check
+
+- [~] An explicit type on the existing metadata dictionary restores static
+  checking without changing the data. The focused adapter and verification
+  checks passed with basedpyright, ty and Ruff. The before and after Python
+  instructions, constants and names match.
+- [!] The frozen r10 check already rejects the adapter and runner inputs.
+  The steward retains the protocol renewal decision. No endpoint ran.

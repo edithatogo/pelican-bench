@@ -452,3 +452,14 @@ main, actual receiving runs, remaining owners and acceptance limits. The existin
 The follow-up records exact remaining release, performance, retention and
 reproduction gates and reuses their existing tools. It does not promote P2/P3 or
 substitute development fixtures for published, scientific or sustained evidence.
+
+## 2026-12-26 public maintenance follow-up
+
+- [~] Reproduced the static checking and engineering plan mismatches on
+  71457d35 and checked the T10 and T17 repairs separately. The installed
+  maintenance queue stays in handoff mode.
+- [!] The offline run of `bash scripts/harness.sh` passed 3,027 tests,
+  skipped 6 and failed 6. The r10 adapter and runner bindings and T14
+  toolchain lock require steward reconciliation. The bootstrap check
+  also rejects the frozen adapter. No additional bootstrap drift is proven.
+  No freeze, release or maturity status changes are authorized by this run.

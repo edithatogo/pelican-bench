@@ -417,7 +417,7 @@ class OpenAICompatibleAdapter(ModelAdapter):
             else None
         )
         usage = value.get("usage", {})
-        metadata = {
+        metadata: dict[str, Any] = {
             "seed": seed,
             "endpoint": _redact_provider_secret(self.endpoint, token),
             "http_status": status,

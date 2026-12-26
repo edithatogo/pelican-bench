@@ -10,7 +10,7 @@
       "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_13",
       "rationale": "The complete escaped credential must be masked: deleting its leading match character leaves a credential character and corrupts partial lookalikes.",
       "source": "src/pelicanbench/adapters.py",
-      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "source_sha256": "edf4d20ee12906dace76863907442cbf4e09c7d2e64314989d29795470275923",
       "target": "_redact_provider_secret",
       "tests": [
         "tests/mutation/test_provider_redaction_survivors.py"
@@ -26,7 +26,7 @@
       "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_15",
       "rationale": "The complete escaped credential must be masked: deleting its trailing match character leaves a credential character and corrupts partial lookalikes.",
       "source": "src/pelicanbench/adapters.py",
-      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "source_sha256": "edf4d20ee12906dace76863907442cbf4e09c7d2e64314989d29795470275923",
       "target": "_redact_provider_secret",
       "tests": [
         "tests/mutation/test_provider_redaction_survivors.py"
@@ -42,7 +42,7 @@
       "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_16",
       "rationale": "The declared replacement marker must remain exact. This is a diagnostic-format fault, not a credential disclosure.",
       "source": "src/pelicanbench/adapters.py",
-      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "source_sha256": "edf4d20ee12906dace76863907442cbf4e09c7d2e64314989d29795470275923",
       "target": "_redact_provider_secret",
       "tests": [
         "tests/mutation/test_provider_redaction_survivors.py"
@@ -58,7 +58,7 @@
       "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_22",
       "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
       "source": "src/pelicanbench/adapters.py",
-      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "source_sha256": "edf4d20ee12906dace76863907442cbf4e09c7d2e64314989d29795470275923",
       "target": "_redact_provider_secret",
       "tests": [
         "tests/mutation/test_provider_redaction_survivors.py"
@@ -74,7 +74,7 @@
       "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_26",
       "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
       "source": "src/pelicanbench/adapters.py",
-      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "source_sha256": "edf4d20ee12906dace76863907442cbf4e09c7d2e64314989d29795470275923",
       "target": "_redact_provider_secret",
       "tests": [
         "tests/mutation/test_provider_redaction_survivors.py"
@@ -90,7 +90,7 @@
       "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_27",
       "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
       "source": "src/pelicanbench/adapters.py",
-      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "source_sha256": "edf4d20ee12906dace76863907442cbf4e09c7d2e64314989d29795470275923",
       "target": "_redact_provider_secret",
       "tests": [
         "tests/mutation/test_provider_redaction_survivors.py"
@@ -106,7 +106,7 @@
       "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_28",
       "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
       "source": "src/pelicanbench/adapters.py",
-      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "source_sha256": "edf4d20ee12906dace76863907442cbf4e09c7d2e64314989d29795470275923",
       "target": "_redact_provider_secret",
       "tests": [
         "tests/mutation/test_provider_redaction_survivors.py"
@@ -122,7 +122,7 @@
       "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_37",
       "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
       "source": "src/pelicanbench/adapters.py",
-      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "source_sha256": "edf4d20ee12906dace76863907442cbf4e09c7d2e64314989d29795470275923",
       "target": "_redact_provider_secret",
       "tests": [
         "tests/mutation/test_provider_redaction_survivors.py"
@@ -138,7 +138,7 @@
       "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_41",
       "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
       "source": "src/pelicanbench/adapters.py",
-      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "source_sha256": "edf4d20ee12906dace76863907442cbf4e09c7d2e64314989d29795470275923",
       "target": "_redact_provider_secret",
       "tests": [
         "tests/mutation/test_provider_redaction_survivors.py"
@@ -154,7 +154,7 @@
       "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_42",
       "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
       "source": "src/pelicanbench/adapters.py",
-      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "source_sha256": "edf4d20ee12906dace76863907442cbf4e09c7d2e64314989d29795470275923",
       "target": "_redact_provider_secret",
       "tests": [
         "tests/mutation/test_provider_redaction_survivors.py"
@@ -170,7 +170,7 @@
       "native_mutant_reference": "pelicanbench.adapters.x__redact_provider_secret__mutmut_43",
       "rationale": "typing.cast returns value unchanged at runtime; changing only its annotation does not change redaction behavior. No static-type-check equivalence is claimed.",
       "source": "src/pelicanbench/adapters.py",
-      "source_sha256": "5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d",
+      "source_sha256": "edf4d20ee12906dace76863907442cbf4e09c7d2e64314989d29795470275923",
       "target": "_redact_provider_secret",
       "tests": [
         "tests/mutation/test_provider_redaction_survivors.py"

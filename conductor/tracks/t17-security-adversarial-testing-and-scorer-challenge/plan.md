@@ -260,3 +260,14 @@ The [qualification record](evidence/qualification-20261220.json) binds the
 candidate code blobs, actual focused results, historical artifact identities,
 review limits and responsible next actions. Shared registries, phase metadata,
 release blockers, workflows and normative benchmark inputs are unchanged.
+
+## 2026-12-26 engineering replay
+
+- [~] Rebound 5 and 11 file digests in the two active engineering plans
+  after comparing each target method with its prior source. All target
+  definitions, test expectations and historical receipts are unchanged.
+  The local source campaign replay matched all 54 expectations (51 killed,
+  3 survived). The separate provider replay matched all 11 (3 killed,
+  8 survived). The contract test checks each active plan against source.
+- [ ] Keep native integration and existing release gates open. These results
+  apply only to the isolated engineering fixtures.

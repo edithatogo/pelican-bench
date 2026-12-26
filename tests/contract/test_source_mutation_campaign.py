@@ -38,6 +38,14 @@ def test_v2_plan_covers_declared_inventory_and_preserves_v1_cases(campaign, root
     assert not any(item["unselected_methods"] for item in inventory)
 
 
+def test_provider_recheck_plan_binds_the_current_adapter_source(campaign, root: Path) -> None:
+    plan = campaign["read_plan"](root / "benchmark/mutation/provider-redaction-survivors-v1.json")
+    assert len(plan["cases"]) == 11
+    assert {case["source"] for case in plan["cases"]} == {"src/pelicanbench/adapters.py"}
+    assert {case["target"] for case in plan["cases"]} == {"_redact_provider_secret"}
+    campaign["snapshot_inputs"](root, plan)
+
+
 def test_method_patch_preserves_dataclass_and_staticmethod_headers(campaign) -> None:
     source = (
         "from dataclasses import dataclass\n"
