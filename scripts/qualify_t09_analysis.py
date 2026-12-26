@@ -23,9 +23,10 @@ from pelicanbench.prospective import build_prospective_pilot_plan
 from pelicanbench.protocol import verify_study_protocol
 from pelicanbench.statistics import Observation, estimate_interaction
 
-# Independent anchors: this package diagnoses the received r10 inputs, never rewrites them.
+# Amendment 011 archived r10. Only the received r11 lock describes the current files.
 INPUTS = {
-    "benchmark/protocol/v1-study-lock.json": "31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+    "benchmark/protocol/v1-study-lock.json": "26b39d9699e92c5cd7e96ab148971a68d955a6cd8c907f7c10c47a727e687d2a",
+    "benchmark/protocol/archive/v1-study-lock-r10.json": "31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
     "benchmark/tasks/v1-candidate.jsonl": "ff1702201c02d92171b88ab9d6c70ae28e9a517a9fe5e0422bc28797691e40a2",
     "benchmark/design/power-simulation.json": "4ce32b67cd66cbae37105e2fe8c7ff1da3f2cab1f37c13fbadab673d5dc49c4f",
     "benchmark/qualification/t09-crossed-reml-plan.json": "ec13bdcad2f7d5f52abebd16415683d2874fd3dc6f6e06e5f9599735a32e5810",
@@ -62,7 +63,7 @@ def bind_inputs(root: Path) -> dict:
     lock = read_json(root / "benchmark/protocol/v1-study-lock.json")
     verification = verify_study_protocol(root, lock)
     if not verification.valid:
-        raise ValueError(f"r10 protocol verification failed: {verification.as_dict()}")
+        raise ValueError(f"r11 protocol verification failed: {verification.as_dict()}")
     return {
         "protocol": verification.as_dict(),
         "protocol_revision": lock["protocol_revision"],

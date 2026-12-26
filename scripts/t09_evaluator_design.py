@@ -15,10 +15,13 @@ from typing import Any
 
 import numpy as np
 
+from pelicanbench.protocol import verify_study_protocol
+
 PANEL = "pelicanbench-interface-confirmatory-v1"
 ROLES = ("blind-open-set", "prompt-aware-atomic")
 ANCHORS = {
-    "benchmark/protocol/v1-study-lock.json": "31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
+    "benchmark/protocol/v1-study-lock.json": "26b39d9699e92c5cd7e96ab148971a68d955a6cd8c907f7c10c47a727e687d2a",
+    "benchmark/protocol/archive/v1-study-lock-r10.json": "31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
     "benchmark/tasks/v1-candidate.jsonl": "ff1702201c02d92171b88ab9d6c70ae28e9a517a9fe5e0422bc28797691e40a2",
     "benchmark/models/prospective-panel.json": "4da4af3acdad0a786fafa88455a96d21a3c7a67b2e0e04e871575f1dd509bc2d",
     "benchmark/judges/prospective-panel.json": "584b834d228b6172d2a47a87feccb8be8a2daec47f5f93f588e66e8116a48fd2",
@@ -63,6 +66,10 @@ def load_frozen(root: Path) -> tuple[list[Artifact], dict, dict]:
             if path.endswith(".jsonl")
             else json.loads(data)
         )
+    # The archived r10 digest establishes history, not the current protocol.
+    verification = verify_study_protocol(root, documents["benchmark/protocol/v1-study-lock.json"])
+    if not verification.valid:
+        raise ValueError(f"r11 protocol verification failed: {verification.as_dict()}")
     tasks = {t["task_id"]: t for t in documents["benchmark/tasks/v1-candidate.jsonl"]}
     rows = []
     for cell in documents["benchmark/evidence/snapshots/prospective-pilot-plan-cells.jsonl"]:

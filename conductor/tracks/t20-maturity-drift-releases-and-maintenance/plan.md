@@ -463,3 +463,12 @@ substitute development fixtures for published, scientific or sustained evidence.
   toolchain lock require steward reconciliation. The bootstrap check
   also rejects the frozen adapter. No additional bootstrap drift is proven.
   No freeze, release or maturity status changes are authorized by this run.
+
+## 2026-12-26 T09 receiving follow-up
+
+- [~] Reconciled #292 and #293 at 502dae3. The maintenance receipt from run
+  51966490918 identified failed native checks and had no open PRs or queued
+  tasks. The T09 repair addresses CI and quality without changing protocol
+  files or promoting the observer to a writer.
+- [!] Native replay and the full mutation campaign require their own evidence.
+  Keep the benchmark gates open until the hosted results are verified.
