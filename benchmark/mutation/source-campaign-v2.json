@@ -506,7 +506,7 @@
       "id": "candidate-finding-error-severity",
       "rationale": "Export must not silently downgrade an error finding to a warning.",
       "source": "src/pelicanbench/candidate.py",
-      "source_sha256": "84ff31c85d8672e466643e5766af97c1720bc273382dca1b8e29aa19c551d2cd",
+      "source_sha256": "ef53762b82be9735b704a9d1828802c04ebd7a1b46e527510e43fa6b23ad3065",
       "target": "CandidateFinding.as_dict",
       "tests": [
         "tests/mutation/test_decorated_receipt_behaviors.py::test_candidate_finding_export_does_not_downgrade_error"
@@ -520,7 +520,7 @@
       "id": "candidate-error-eligibility",
       "rationale": "Any error among advisory findings must keep the candidate ineligible.",
       "source": "src/pelicanbench/candidate.py",
-      "source_sha256": "84ff31c85d8672e466643e5766af97c1720bc273382dca1b8e29aa19c551d2cd",
+      "source_sha256": "ef53762b82be9735b704a9d1828802c04ebd7a1b46e527510e43fa6b23ad3065",
       "target": "CandidateValidationReport.passed",
       "tests": [
         "tests/mutation/test_decorated_receipt_behaviors.py::test_candidate_eligibility_rejects_an_error_among_warnings"
@@ -534,7 +534,7 @@
       "id": "candidate-export-failed-status",
       "rationale": "A failed candidate must remain failed in its exported receipt.",
       "source": "src/pelicanbench/candidate.py",
-      "source_sha256": "84ff31c85d8672e466643e5766af97c1720bc273382dca1b8e29aa19c551d2cd",
+      "source_sha256": "ef53762b82be9735b704a9d1828802c04ebd7a1b46e527510e43fa6b23ad3065",
       "target": "CandidateValidationReport.as_dict",
       "tests": [
         "tests/mutation/test_decorated_receipt_behaviors.py::test_candidate_export_retains_failure_and_task_commitment"
@@ -744,7 +744,7 @@
       "id": "simulation-step-executed-action",
       "rationale": "A fallback/no-op action must remain distinguishable from the failed requested action.",
       "source": "src/pelicanbench/simulation.py",
-      "source_sha256": "7d6a60a7e092ebc50da22ac45828de317ec25d2e7c462c28879a2a24433bb5e0",
+      "source_sha256": "a8cdcbb2ad24978fcfdca938319c37d4871958a6cdd67a99fe24f0cc81bee95f",
       "target": "SimulationStep.as_dict",
       "tests": [
         "tests/mutation/test_decorated_receipt_behaviors.py::test_simulation_step_export_preserves_requested_and_executed_actions"
@@ -758,7 +758,7 @@
       "id": "simulation-receipt-error-count",
       "rationale": "Retained simulation errors must not disappear from the receipt error count.",
       "source": "src/pelicanbench/simulation.py",
-      "source_sha256": "7d6a60a7e092ebc50da22ac45828de317ec25d2e7c462c28879a2a24433bb5e0",
+      "source_sha256": "a8cdcbb2ad24978fcfdca938319c37d4871958a6cdd67a99fe24f0cc81bee95f",
       "target": "SimulationReceipt.as_dict",
       "tests": [
         "tests/mutation/test_decorated_receipt_behaviors.py::test_simulation_receipt_export_retains_errors_and_excludes_self_hash_on_request"
