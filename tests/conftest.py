@@ -27,6 +27,13 @@ def root() -> Path:
 
 
 @pytest.fixture(scope="session")
+def import_checkout(root: Path, pytestconfig: pytest.Config) -> Path:
+    """Bind diagnostics to the checkout selected by the mutation runner."""
+    staged = root / "mutants"
+    return staged if pytestconfig.getini("pythonpath") == [staged / "src"] else root
+
+
+@pytest.fixture(scope="session")
 def grammar(root: Path):
     return load_grammar(root / "benchmark/tasks/grammar.json")
 

@@ -11,17 +11,13 @@ def qualification(root):
     return runpy.run_path(str(root / "scripts/qualify_t09_analysis.py"))
 
 
-def test_imported_source_must_match_bound_checkout(qualification, root, monkeypatch, pytestconfig):
-    # The mutation runner stages tests at the checkout root but explicitly
-    # selects mutants/src for imports. Bind to that tree only in that mode.
-    staged = root / "mutants"
-    checkout = staged if pytestconfig.getini("pythonpath") == [staged / "src"] else root
-    assert qualification["source_identity"](checkout)
+def test_imported_source_must_match_bound_checkout(qualification, import_checkout, monkeypatch):
+    assert qualification["source_identity"](import_checkout)
     monkeypatch.setattr(
         sys.modules["pelicanbench.statistics"], "__file__", "/unrelated/statistics.py"
     )
     with pytest.raises(ValueError, match="outside the requested checkout"):
-        qualification["source_identity"](checkout)
+        qualification["source_identity"](import_checkout)
 
 
 def test_protocol_binding_rejects_changed_input(qualification, root, tmp_path):
