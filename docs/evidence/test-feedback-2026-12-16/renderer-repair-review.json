@@ -23,7 +23,7 @@
     "all_frozen_file_sizes_and_sha256_verified": true,
     "frozen_file_count": 61,
     "frozen_lock_identical_to_base": true,
-    "frozen_protocol": "PB-PROTOCOL-2026.08-r10",
+    "frozen_protocol": "PB-PROTOCOL-2026.08-r11",
     "historical_renderer_packet_binding_matches": true,
     "historical_t14_renderer_and_packet_identical_to_base": true,
     "prior_reviews_unchanged_sha256": {

@@ -8,7 +8,7 @@
     "implementation_commit": "f06125337be89142b208f9f90d7684ad7d724948",
     "implementation_tree": "c458ac9d184dc56b8440219460d44e291b950d9e",
     "pull_request": "https://github.com/edithatogo/pelican-bench/pull/272",
-    "frozen_protocol_revision": "PB-PROTOCOL-2026.08-r10",
+    "frozen_protocol_revision": "PB-PROTOCOL-2026.08-r11",
     "frozen_protocol_lock_changed": false,
     "campaign_executed": false,
     "model_calls": 0
@@ -1541,7 +1541,7 @@
           "src/pelicanbench/runner.py"
         ],
         "missing_files": [],
-        "protocol_revision": "PB-PROTOCOL-2026.08-r10",
+        "protocol_revision": "PB-PROTOCOL-2026.08-r11",
         "valid": false
       },
       "ready": false,

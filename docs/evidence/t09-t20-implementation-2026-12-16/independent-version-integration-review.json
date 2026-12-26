@@ -169,7 +169,7 @@
     "locked_files": 61,
     "mismatches": [],
     "path": "benchmark/protocol/v1-study-lock.json",
-    "revision": "PB-PROTOCOL-2026.08-r10",
+    "revision": "PB-PROTOCOL-2026.08-r11",
     "sha256": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59"
   },
   "hostile_environment": {
