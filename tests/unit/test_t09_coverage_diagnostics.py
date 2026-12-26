@@ -14,8 +14,8 @@ from pelicanbench.design_assurance import wilson_interval
 
 
 @pytest.fixture
-def diagnostic(root: Path):
-    return runpy.run_path(str(root / "scripts/diagnose_t09_coverage.py"))
+def diagnostic(t09_runtime_root: Path):
+    return runpy.run_path(str(t09_runtime_root / "scripts/diagnose_t09_coverage.py"))
 
 
 @pytest.fixture
@@ -195,16 +195,20 @@ def test_tampered_archive_rejects_before_parsing(diagnostic, root: Path, tmp_pat
         diagnostic["load_evidence"](tmp_path)
 
 
-def test_runtime_rejects_wrong_import_path(diagnostic, root: Path, tmp_path: Path, monkeypatch):
+def test_runtime_rejects_wrong_import_path(
+    diagnostic, t09_runtime_root: Path, tmp_path: Path, monkeypatch
+):
     monkeypatch.setattr(
         diagnostic["design_assurance"], "__file__", str(tmp_path / "design_assurance.py")
     )
     with pytest.raises(ValueError, match="imported design_assurance"):
-        diagnostic["runtime_binding"](root)
+        diagnostic["runtime_binding"](t09_runtime_root)
 
 
-def test_actual_retained_archive_keeps_every_failure(diagnostic, root: Path):
-    runtime = diagnostic["runtime_binding"](root)
+def test_actual_retained_archive_keeps_every_failure(
+    diagnostic, root: Path, t09_runtime_root: Path
+):
+    runtime = diagnostic["runtime_binding"](t09_runtime_root)
     report, plan, bindings = diagnostic["load_evidence"](root)
     result = diagnostic["diagnose"](report, plan)
     cells = [cell for setting in result["settings"] for cell in setting["coefficients"].values()]
@@ -214,5 +218,5 @@ def test_actual_retained_archive_keeps_every_failure(diagnostic, root: Path):
     assert {cell["covered"] for cell in failed} == {17}
     assert result["evidence_validation_passed"] is True
     assert result["coverage_gate_passed"] is False
-    assert diagnostic["runtime_binding"](root) == runtime
+    assert diagnostic["runtime_binding"](t09_runtime_root) == runtime
     assert all(key in bindings for key in (diagnostic["PLAN"], diagnostic["RETENTION"]))

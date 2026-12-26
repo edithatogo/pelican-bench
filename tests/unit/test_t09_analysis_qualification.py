@@ -1,33 +1,28 @@
 """T09 qualification must expose frozen-design limitations without promoting them."""
 
-import os
 import runpy
 import sys
-from pathlib import Path
 
 import pytest
 
 
 @pytest.fixture
-def qualification(root):
-    return runpy.run_path(str(root / "scripts/qualify_t09_analysis.py"))
+def qualification(t09_runtime_root):
+    return runpy.run_path(str(t09_runtime_root / "scripts/qualify_t09_analysis.py"))
 
 
-def test_imported_source_must_match_bound_checkout(qualification, root, monkeypatch, pytestconfig):
-    # The native runner keeps canonical tests in the parent and loads behavior
-    # from mutants/src. Neither tree may stand in for the other.
-    source_root = root
-    if "MUTANT_UNDER_TEST" in os.environ and Path.cwd() == root / "mutants":
-        source_root = root / "mutants"
-        assert pytestconfig.getini("pythonpath") == [source_root / "src"]
+def test_imported_source_must_match_bound_checkout(
+    qualification, root, monkeypatch, t09_runtime_root
+):
+    if t09_runtime_root != root:
         with pytest.raises(ValueError, match="outside the requested checkout"):
             qualification["source_identity"](root)
-    assert qualification["source_identity"](source_root)
+    assert qualification["source_identity"](t09_runtime_root)
     monkeypatch.setattr(
         sys.modules["pelicanbench.statistics"], "__file__", "/unrelated/statistics.py"
     )
     with pytest.raises(ValueError, match="outside the requested checkout: statistics"):
-        qualification["source_identity"](source_root)
+        qualification["source_identity"](t09_runtime_root)
 
 
 def test_protocol_binding_rejects_changed_input(qualification, root, tmp_path):

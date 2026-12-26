@@ -281,3 +281,10 @@ release blockers, workflows and normative benchmark inputs are unchanged.
   replay. Production source verification and the three replay selections
   remain unchanged.
 - [ ] Verify all three native repetitions and the separate full campaign.
+
+- [~] The first native retry reached the next checkout mismatch in the
+  retained-coverage diagnostic. The second iteration binds all three T09
+  runtime tests to the same verified tree. Canonical protocol and evidence
+  inputs stay at the original root. All 100 T09 tests passed in the original
+  checkout and in three staged runner modes. A mismatched import path or
+  working directory failed as expected. All 16 retained failed cells remain.
