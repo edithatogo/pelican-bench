@@ -118,3 +118,8 @@ the result: all test calls passed and cleanup raised afterward. These native
 controls require POSIX and the mutation extra. They explicitly skip inside an
 existing mutmut process to avoid nesting campaigns; the dedicated diagnostic
 environment runs them directly.
+
+
+## Accepted retained discrepancies (amendment 012)
+
+Dylan approved accepting and refreezing the three retained native mutation discrepancies (the `DEFAULT_MUTANTS` in `scripts/replay_native_mutants.py`). Their repeatable `unqualified-native-outcome` classification is accepted for exactly those three mutants and recorded as `accepted_discrepancies` in the replay receipt; any other mutant, or a baseline/infrastructure failure, still fails the replay. This supersedes the r11 freeze for this acceptance rule only.
