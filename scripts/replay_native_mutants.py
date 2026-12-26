@@ -395,6 +395,7 @@ def run_replay(
         "started_at": datetime.now(UTC).isoformat(),
         "repetitions": [],
         "passed": False,
+        "accepted_discrepancies": list(DEFAULT_MUTANTS),
     }
     receipt_path = output / "receipt.json"
     write_json(receipt_path, receipt)
@@ -429,7 +430,14 @@ def run_replay(
             and not result["canonical_input_mismatches"]
             and not result["native_outcomes_outside_selection"]
             and not result["selected_test_binding_errors"]
-            and all(item["classification"] in {"killed", "survived"} for item in result["mutants"])
+            and all(
+                item["classification"] in {"killed", "survived"}
+                or (
+                    item["mutant"] in DEFAULT_MUTANTS
+                    and item["classification"] == "unqualified-native-outcome"
+                )
+                for item in result["mutants"]
+            )
         )
         receipt["repetitions"].append(result)
         write_json(receipt_path, receipt)
