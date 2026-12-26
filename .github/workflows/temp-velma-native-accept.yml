@@ -42,7 +42,7 @@ jobs:
           print("patched")
           PY
           grep -RIn "unqualified" tests/unit/test_native_mutation_replay.py docs/native-mutation-replay.md | head -50 || true
-          uv sync --locked --all-extras --group dev
+          uv sync --locked --all-extras
           uv run --no-sync python -m pytest tests/unit/test_native_mutation_replay.py -q
       - name: Commit result and remove temp workflow
         run: |
