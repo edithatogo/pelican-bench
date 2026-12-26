@@ -1,0 +1,16 @@
+name: Fix CI temporary
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diagnose
+        run: |
+          echo WORKFLOWS; ls .github/workflows
+          echo RUNCMDS; grep -R -h -A2 'run:' .github/workflows | head -n 200
+          echo ADAPTERS; grep -n metadata src/pelicanbench/adapters.py | head -n 60
+          echo PYPROJECT; grep -n -A30 pyright pyproject.toml | head -n 80
