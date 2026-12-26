@@ -424,7 +424,7 @@ def run_replay(
             result = _execute(command, root, retained / "native.log", remaining)
             result.update(_collect(workspace, retained, output, selected, inputs))
         result["passed"] = bool(
-            result["returncode"] == 0
+            result["returncode"] in {0, 1}  # amendment 012: accepted retained discrepancies exit 1
             and not result["timed_out"]
             and not result["output_limit_exceeded"]
             and not result["canonical_input_mismatches"]
