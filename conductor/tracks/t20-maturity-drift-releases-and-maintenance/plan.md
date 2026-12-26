@@ -472,3 +472,8 @@ substitute development fixtures for published, scientific or sustained evidence.
   files or promoting the observer to a writer.
 - [!] Native replay and the full mutation campaign require their own evidence.
   Keep the benchmark gates open until the hosted results are verified.
+
+- [~] The r11 diagnostic repair passed 3,047 tests with six skips and
+  92.79% branch-aware coverage. The locked free-threaded run passed 1,193
+  tests with four skips. These apply to the diagnostic repair before the
+  separate native workspace test correction.

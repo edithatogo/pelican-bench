@@ -271,3 +271,13 @@ release blockers, workflows and normative benchmark inputs are unchanged.
   8 survived). The contract test checks each active plan against source.
 - [ ] Keep native integration and existing release gates open. These results
   apply only to the isolated engineering fixtures.
+
+## 2026-12-26 native workspace verification
+
+- [~] Reproduced the failing baseline of run 51964473547 with the locked
+  mutation extra and one repetition. The T09 import test now distinguishes
+  the canonical checkout from the instrumented source tree. It rejects the
+  unrelated module in both layouts and the canonical root during native
+  replay. Production source verification and the three replay selections
+  remain unchanged.
+- [ ] Verify all three native repetitions and the separate full campaign.
