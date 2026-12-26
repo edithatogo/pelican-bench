@@ -147,7 +147,7 @@
     "files": 61,
     "hash_or_length_mismatches": [],
     "lock_sha256": "31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
-    "revision": "PB-PROTOCOL-2026.08-r10"
+    "revision": "PB-PROTOCOL-2026.08-r11"
   },
   "received_commit": "b30a18dc31a05bee28e71a00d177d3c384683f66",
   "received_pr_head": "cb9af2234b62cb7b1bca55eba92bdbb02f1235c4",

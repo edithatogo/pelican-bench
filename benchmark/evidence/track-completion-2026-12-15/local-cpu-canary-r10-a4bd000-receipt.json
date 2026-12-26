@@ -33,7 +33,7 @@
     "source_security_rejections": 3
   },
   "prospective_panel_changed": false,
-  "protocol_revision": "PB-PROTOCOL-2026.08-r10",
+  "protocol_revision": "PB-PROTOCOL-2026.08-r11",
   "provider_cost_usd": 0,
   "qualification_report_sha256": "sha256:27146a656aa5d3f24b58b0970bab142617ce85b1888406814eeb5c0a1e742cae",
   "recorded_at": "2026-12-15T06:34:10.547041+00:00",

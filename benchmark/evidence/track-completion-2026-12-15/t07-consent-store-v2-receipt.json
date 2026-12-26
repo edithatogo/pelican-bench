@@ -35,7 +35,7 @@
     "lock_sha256": "sha256:31f3f49091aa88dedc3776f035cd9fbfac5e47fdd33a6434cbc422094ac92d59",
     "mismatched_files": [],
     "missing_files": [],
-    "protocol_revision": "PB-PROTOCOL-2026.08-r10",
+    "protocol_revision": "PB-PROTOCOL-2026.08-r11",
     "valid": true
   },
   "public_deployment_performed": false,

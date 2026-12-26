@@ -36,7 +36,7 @@ execution must qualify the replacement; earlier uv 0.11.8 runs cannot do so.
 
 ## Two active frozen installers remain unresolved
 
-These files are among the 61 exact inputs of `PB-PROTOCOL-2026.08-r10`:
+These files are among the 61 exact inputs of `PB-PROTOCOL-2026.08-r11`:
 
 | Workflow | GitHub identity | State observed on 16 December 2026 |
 | --- | --- | --- |

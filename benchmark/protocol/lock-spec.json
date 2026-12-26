@@ -66,6 +66,6 @@
     "src/pelicanbench/trajectory.py"
   ],
   "generated_at": "2026-12-15T04:50:51.697238+00:00",
-  "protocol_revision": "PB-PROTOCOL-2026.08-r10",
+  "protocol_revision": "PB-PROTOCOL-2026.08-r11",
   "schema_version": "1.0.0"
 }
