@@ -60,7 +60,7 @@
     {
       "bytes": 2855,
       "path": "benchmark/protocol/lock-spec.json",
-      "sha256": "sha256:a101739c14ed0191efc6b9909b688553c00bfaf40d6eb01aecc51f1632790623"
+      "sha256": "sha256:fa0806c56d5543d7bec3ac19523a5f09cd263368a974079cf7b809f91c786355"
     },
     {
       "bytes": 816,
@@ -168,9 +168,9 @@
       "sha256": "sha256:6d51b7baf351cc43113a8529d2f52164cdbfd212175e4a698a57588ff4e932e5"
     },
     {
-      "bytes": 22195,
+      "bytes": 23385,
       "path": "src/pelicanbench/adapters.py",
-      "sha256": "sha256:5f108f088b896d8b897c688a2211019c0b8a8dfd81f164c2b4c077539754347d"
+      "sha256": "sha256:edf4d20ee12906dace76863907442cbf4e09c7d2e64314989d29795470275923"
     },
     {
       "bytes": 9081,
@@ -278,9 +278,9 @@
       "sha256": "sha256:a66a2c4661998e85c3d04c030ef2d1cc914423a5035e6cb415cd42bd3b57d4b9"
     },
     {
-      "bytes": 15850,
+      "bytes": 16136,
       "path": "src/pelicanbench/runner.py",
-      "sha256": "sha256:3dee4af1143486d5cf49e6158ff719743c38fea6672d1d3d231713ed508d1c27"
+      "sha256": "sha256:618e9cd3b577c18380233f05424e7d677b71e7745075a8730c8334a294bad68d"
     },
     {
       "bytes": 10676,
@@ -310,7 +310,7 @@
   ],
   "generated_at": "2026-12-15T04:50:51.697238+00:00",
   "protocol_id": "pelicanbench-v1-study-protocol",
-  "protocol_revision": "PB-PROTOCOL-2026.08-r10",
+  "protocol_revision": "PB-PROTOCOL-2026.08-r11",
   "schema_version": "1.0.0",
   "task_identity_commitment": "sha256:757e79a0bcd143214268e43c4f42abb273955d9c164b952dca0d6ca123f0bcb8"
 }
