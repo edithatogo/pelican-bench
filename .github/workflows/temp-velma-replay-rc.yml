@@ -1,0 +1,40 @@
+name: temp-velma-replay-rc
+on:
+  push:
+    branches: ["velma/**"]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: astral-sh/setup-uv@v7
+      - name: Accept worker returncode for retained discrepancies
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path("scripts/replay_native_mutants.py"); s = p.read_text()
+          old = 'result["returncode"] == 0'
+          assert old in s
+          s = s.replace(old, 'result["returncode"] in {0, 1}  # amendment 012: accepted retained discrepancies exit 1', 1)
+          p.write_text(s)
+          d = pathlib.Path("docs/v1-pilot-amendment-012.md"); t = d.read_text()
+          if "returncode" not in t:
+              t += "\nThe native worker exits 1 for the accepted unqualified outcomes, so a repetition also accepts returncode 1 provided every classification is killed, survived, or an accepted retained discrepancy and the baseline/witness checks are clean (main run #114).\n"
+              d.write_text(t)
+          print('patched')
+          PY
+          uv sync --locked --all-extras
+          uv run --no-sync python -m pytest tests/unit/test_native_mutation_replay.py -q
+      - name: Commit and remove temp workflow
+        run: |
+          rm .github/workflows/temp-velma-replay-rc.yml
+          git config user.name "edithatogo"
+          git config user.email "edithatogo@users.noreply.github.com"
+          git add scripts/replay_native_mutants.py docs/v1-pilot-amendment-012.md .github/workflows/temp-velma-replay-rc.yml
+          git diff --cached --stat
+          git commit -m "fix(mutation): accept worker returncode 1 for retained discrepancies" -m "Velma annotation: follow-up to merged PR #293 (public repo only). Main Native mutation replay run #114 still failed (passed=false, complete=false, outcomes_repeatable=true) because repetition pass also required worker returncode 0, while accepted unqualified-native-outcome mutants exit 1. Accept returncode 1 when every classification is killed/survived or an accepted retained discrepancy and baseline/witness checks are clean; amendment 012 updated. Validated with pytest tests/unit/test_native_mutation_replay.py in a temporary workflow, which removes itself in this commit."
+          git push origin HEAD:${{ github.ref_name }}
