@@ -29,6 +29,12 @@ statistics, clean tests, forced-failure control and duration-based test ordering
 remain active. The diagnostic does not pin measured durations or infer that the
 test order is identical across repetitions. It retains actual selected order.
 
+For exact keys in the configured module list, the launcher instruments only
+their modules. Other source files remain available unchanged to the same test
+suite. The native ledger then contains generated entries for those modules.
+Full campaigns, pattern selectors and unmapped requests keep the original
+instrumentation scope.
+
 The default selection is exactly these three previously observed keys:
 
 | Mutant | Generated change | Relevant test contract |
