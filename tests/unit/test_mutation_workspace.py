@@ -30,6 +30,21 @@ def prepare(root: Path):
     return runpy.run_path(str(root / "scripts/run_mutation_campaign.py"))["prepare_workspace"]
 
 
+def test_exact_selection_limits_instrumentation_to_configured_modules(root: Path) -> None:
+    select = runpy.run_path(str(root / "scripts/run_mutation_campaign.py"))[
+        "selected_mutation_paths"
+    ]
+    paths = ["src/example/__init__.py", "src/example/svg.py", "src/example/adapters.py"]
+    target = "example.adapters.xǁCallableAdapterǁgenerate__mutmut_2"
+    assert select(paths, [target]) == [paths[2]]
+    assert select(paths, [target, "example.x_value__mutmut_1"]) == [paths[0], paths[2]]
+    assert select(paths, []) == paths
+    assert select(paths, [target, "missing.x_value__mutmut_1"]) == paths
+    assert select(paths, ["example.adapters.*"]) == paths
+    patterns = [*paths, "src/extra/*"]
+    assert select(patterns, [target]) == patterns
+
+
 @pytest.fixture
 def project(tmp_path: Path) -> Path:
     root = tmp_path / "project"
