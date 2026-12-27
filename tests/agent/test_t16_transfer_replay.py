@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import copy
-import runpy
+import os
+import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
-from pelicanbench.io import read_json
+from pelicanbench.io import read_json, write_json
 
 pytestmark = pytest.mark.agent
 ROOT = Path(__file__).resolve().parents[2]
@@ -16,8 +19,42 @@ TRACK = ROOT / "conductor/tracks/t16-trajectories-self-learning-and-skill-acquis
 
 
 @pytest.fixture
-def replay():
-    return runpy.run_path(str(ROOT / "scripts/replay_t16_transfer.py"))["replay"]
+def replay(tmp_path_factory: pytest.TempPathFactory):
+    # The frozen packet binds the tracked autonomous.py bytes. Run the real CLI
+    # in a fresh interpreter so instrumented imports cannot replace that checkout.
+    def run(value: dict) -> dict:
+        folder = tmp_path_factory.mktemp("t16")
+        source = write_json(folder / "packet.json", value)
+        output = folder / "report.json"
+        subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "scripts/replay_t16_transfer.py"),
+                "--packet",
+                str(source),
+                "--output",
+                str(output),
+            ],
+            cwd=ROOT,
+            env={**os.environ, "PYTHONPATH": str(ROOT / "src")},
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=30,
+        )
+        return read_json(output)
+
+    return run
+
+
+def validation_message(error: subprocess.CalledProcessError) -> str:
+    assert error.returncode == 1
+    final = error.stderr.rsplit("Traceback (most recent call last):", 1)[-1]
+    failure = re.search(
+        r"(?m)^(?:ValueError|(?:pydantic_core\._pydantic_core\.)?ValidationError): ", final
+    )
+    assert failure, error.stderr
+    return final[failure.end() :]
 
 
 def packet():
@@ -25,8 +62,8 @@ def packet():
 
 
 def test_frozen_replay_retains_all_attempts_and_separates_attribution(replay):
-    first = replay(ROOT, packet())
-    assert first == replay(ROOT, packet())
+    first = replay(packet())
+    assert first == replay(packet())
     assert first["evidence_level"] == "E2"
     assert first["empirical_transfer_demonstrated"] is False
     assert first["auto_promotion_allowed"] is False
@@ -97,15 +134,16 @@ def test_packet_rejects_unmatched_contaminated_or_relabelled_inputs(replay, chan
         first["arms"][1]["probability_success"] = float("nan")
     else:
         value["evidence_kind"] = "empirical"
-    with pytest.raises(ValueError, match=message):
-        replay(ROOT, value)
+    with pytest.raises(subprocess.CalledProcessError) as error:
+        replay(value)
+    assert message in validation_message(error.value)
 
 
 def test_checkpoint_fault_before_normal_goal_is_not_skill_recovery(replay):
     value = packet()
     for arm in value["comparisons"][0]["arms"]:
         arm["action_indices"] = [8, 2, 8]
-    result = replay(ROOT, value)["comparisons"][0]
+    result = replay(value)["comparisons"][0]
     for arm in result["arms"].values():
         assert arm["goal_success"] is True
         assert arm["error_clearance_count"] == 1
@@ -116,5 +154,6 @@ def test_fault_beyond_shorter_arm_fails_with_a_validation_error(replay):
     value = packet()
     case = value["comparisons"][4]
     case["arms"][1]["action_indices"] = [2]
-    with pytest.raises(ValueError, match="actual attempt budget"):
-        replay(ROOT, value)
+    with pytest.raises(subprocess.CalledProcessError) as error:
+        replay(value)
+    assert "actual attempt budget" in validation_message(error.value)

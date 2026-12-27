@@ -94,6 +94,23 @@ def prepare_workspace(root: Path, destination: Path) -> int:
     return len(files)
 
 
+def selected_mutation_paths(paths: list[str], names: list[str]) -> list[str]:
+    """Avoid instrumenting unrelated modules when every target is exact and configured."""
+    if not names or any(re.search(r"[*?\[]", value) for value in paths + names):
+        return paths
+    modules = {
+        path: path.removeprefix("src/")
+        .removesuffix(".py")
+        .replace("/", ".")
+        .removesuffix(".__init__")
+        for path in paths
+    }
+    requested = {name.rpartition(".")[0] for name in names}
+    if not requested.issubset(modules.values()):
+        return paths
+    return [path for path in paths if modules[path] in requested]
+
+
 def main() -> None:
     """Keep native mutmut selection and reporting, with a clean input workspace."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -133,6 +150,9 @@ def main() -> None:
     # dependency before mutmut takes its module snapshot.
     importlib.import_module("numpy")
     configuration = importlib.import_module("mutmut.configuration").Config.get()
+    configuration.only_mutate = selected_mutation_paths(
+        configuration.only_mutate, arguments.mutant_names
+    )
     # The same tests inspect canonical artifact/lock bytes in this clean snapshot.
     # Native mutmut still puts mutants/src first on sys.path for behavioral imports.
     configuration.pytest_add_cli_args_test_selection = [
