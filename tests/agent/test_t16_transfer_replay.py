@@ -16,17 +16,19 @@ TRACK = ROOT / "conductor/tracks/t16-trajectories-self-learning-and-skill-acquis
 
 
 @pytest.fixture
-def replay():
-    return runpy.run_path(str(ROOT / "scripts/replay_t16_transfer.py"))["replay"]
+def replay(import_checkout: Path):
+    return runpy.run_path(str(import_checkout / "scripts/replay_t16_transfer.py"))["replay"]
 
 
 def packet():
     return read_json(TRACK / "study/fixture-packet.json")
 
 
-def test_frozen_replay_retains_all_attempts_and_separates_attribution(replay):
-    first = replay(ROOT, packet())
-    assert first == replay(ROOT, packet())
+def test_frozen_replay_retains_all_attempts_and_separates_attribution(
+    replay, import_checkout: Path
+):
+    first = replay(import_checkout, packet())
+    assert first == replay(import_checkout, packet())
     assert first["evidence_level"] == "E2"
     assert first["empirical_transfer_demonstrated"] is False
     assert first["auto_promotion_allowed"] is False
@@ -74,7 +76,9 @@ def test_frozen_replay_retains_all_attempts_and_separates_attribution(replay):
         ("empirical-label", "evidence_kind"),
     ],
 )
-def test_packet_rejects_unmatched_contaminated_or_relabelled_inputs(replay, change, message):
+def test_packet_rejects_unmatched_contaminated_or_relabelled_inputs(
+    replay, import_checkout: Path, change, message
+):
     value = copy.deepcopy(packet())
     first = value["comparisons"][0]
     if change == "missing-arm":
@@ -98,23 +102,23 @@ def test_packet_rejects_unmatched_contaminated_or_relabelled_inputs(replay, chan
     else:
         value["evidence_kind"] = "empirical"
     with pytest.raises(ValueError, match=message):
-        replay(ROOT, value)
+        replay(import_checkout, value)
 
 
-def test_checkpoint_fault_before_normal_goal_is_not_skill_recovery(replay):
+def test_checkpoint_fault_before_normal_goal_is_not_skill_recovery(replay, import_checkout: Path):
     value = packet()
     for arm in value["comparisons"][0]["arms"]:
         arm["action_indices"] = [8, 2, 8]
-    result = replay(ROOT, value)["comparisons"][0]
+    result = replay(import_checkout, value)["comparisons"][0]
     for arm in result["arms"].values():
         assert arm["goal_success"] is True
         assert arm["error_clearance_count"] == 1
         assert arm["verified_goal_recovery"] is False
 
 
-def test_fault_beyond_shorter_arm_fails_with_a_validation_error(replay):
+def test_fault_beyond_shorter_arm_fails_with_a_validation_error(replay, import_checkout: Path):
     value = packet()
     case = value["comparisons"][4]
     case["arms"][1]["action_indices"] = [2]
     with pytest.raises(ValueError, match="actual attempt budget"):
-        replay(ROOT, value)
+        replay(import_checkout, value)
