@@ -151,3 +151,14 @@ and main evidence remain with the incumbent integrator.
 - [~] Retain all 216,000 requested paired outer draws in case denominators, two flagged null-size screens and the weak target-interaction power. No automatic replicate recommendation or change to frozen policy. [Development receipt](../../../benchmark/evidence/advisory/t09/wp04-crossed-power-development.json).
 - [!] Run native CLI/receiving verification and independent Conductor/statistical review; obtain approved outcome/variance/failure assumptions, estimands and qualified inference. Actual pilot power, endpoint qualification, scientific and integration gates remain open.
 
+
+## 2026-12-26 T09 receiving checks after amendment 011
+
+- [~] Bind the two diagnostics to the received r11 lock in #292 and retain the
+  original r10 digest at its archive path. The current protocol verification
+  covers 61 files. The five previously failing tests now pass in the 100-test
+  run of `python -m pytest -q tests/unit/test_t09*`. Both evaluator roles,
+  the 1,152-artifact projection and the crossed-power allocation checks remain.
+- [!] No frozen file, outcome, allocation, score, eligibility condition or
+  historical report changed. Keep WP03 and WP04 review gates open. Require
+  independent engineering review and the receiving checks before closing.

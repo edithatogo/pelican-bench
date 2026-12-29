@@ -260,3 +260,38 @@ The [qualification record](evidence/qualification-20261220.json) binds the
 candidate code blobs, actual focused results, historical artifact identities,
 review limits and responsible next actions. Shared registries, phase metadata,
 release blockers, workflows and normative benchmark inputs are unchanged.
+
+## 2026-12-26 engineering replay
+
+- [~] Rebound 5 and 11 file digests in the two active engineering plans
+  after comparing each target method with its prior source. All target
+  definitions, test expectations and historical receipts are unchanged.
+  The local source campaign replay matched all 54 expectations (51 killed,
+  3 survived). The separate provider replay matched all 11 (3 killed,
+  8 survived). The contract test checks each active plan against source.
+- [ ] Keep native integration and existing release gates open. These results
+  apply only to the isolated engineering fixtures.
+
+## 2026-12-26 native workspace verification
+
+- [~] Reproduced the failing baseline of run 51964473547 with the locked
+  mutation extra and one repetition. The T09 import test now distinguishes
+  the canonical checkout from the instrumented source tree. It rejects the
+  unrelated module in both layouts and the canonical root during native
+  replay. Production source verification and the three replay selections
+  remain unchanged.
+- [ ] Verify all three native repetitions and the separate full campaign.
+
+- [~] The first native retry reached the next checkout mismatch in the
+  retained-coverage diagnostic. The second iteration binds all three T09
+  runtime tests to the same verified tree. Canonical protocol and evidence
+  inputs stay at the original root. All 100 T09 tests passed in the original
+  checkout and in three staged runner modes. A mismatched import path or
+  working directory failed as expected. All 16 retained failed cells remain.
+
+- [!] Stop the native repair after two iterations. The broader test selection
+  in the staged workspace still fails 11 checks in
+  `tests/agent/test_t16_transfer_replay.py`. All 13 tests in that file pass
+  in the canonical checkout. The replay requires its imported implementation
+  and reference actions to match the frozen source. Keep this gate open for
+  separate T16 review. Do not replace the packet digest or omit those tests.

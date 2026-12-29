@@ -7,17 +7,22 @@ import pytest
 
 
 @pytest.fixture
-def qualification(root):
-    return runpy.run_path(str(root / "scripts/qualify_t09_analysis.py"))
+def qualification(t09_runtime_root):
+    return runpy.run_path(str(t09_runtime_root / "scripts/qualify_t09_analysis.py"))
 
 
-def test_imported_source_must_match_bound_checkout(qualification, import_checkout, monkeypatch):
-    assert qualification["source_identity"](import_checkout)
+def test_imported_source_must_match_bound_checkout(
+    qualification, root, monkeypatch, t09_runtime_root
+):
+    if t09_runtime_root != root:
+        with pytest.raises(ValueError, match="outside the requested checkout"):
+            qualification["source_identity"](root)
+    assert qualification["source_identity"](t09_runtime_root)
     monkeypatch.setattr(
         sys.modules["pelicanbench.statistics"], "__file__", "/unrelated/statistics.py"
     )
-    with pytest.raises(ValueError, match="outside the requested checkout"):
-        qualification["source_identity"](import_checkout)
+    with pytest.raises(ValueError, match="outside the requested checkout: statistics"):
+        qualification["source_identity"](t09_runtime_root)
 
 
 def test_protocol_binding_rejects_changed_input(qualification, root, tmp_path):

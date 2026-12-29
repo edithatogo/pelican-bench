@@ -12,8 +12,8 @@ SCRIPT = Path("scripts/t09_evaluator_design.py")
 
 
 @pytest.mark.parametrize("role", runpy.run_path(str(ROOT / SCRIPT))["ROLES"])
-def test_actual_allocation_native_rank_agreement(role, import_checkout: Path):
-    module = runpy.run_path(str(import_checkout / SCRIPT))
+def test_actual_allocation_native_rank_agreement(role, t09_runtime_root: Path):
+    module = runpy.run_path(str(t09_runtime_root / SCRIPT))
     artifacts, judges, _ = module["load_frozen"](ROOT)
     panel = {j["family"]: j["judge_id"] for j in judges["judges"] if role in j["roles"]}
     assert len(artifacts) == 1152

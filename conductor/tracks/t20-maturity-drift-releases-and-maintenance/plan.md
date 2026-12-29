@@ -452,3 +452,28 @@ main, actual receiving runs, remaining owners and acceptance limits. The existin
 The follow-up records exact remaining release, performance, retention and
 reproduction gates and reuses their existing tools. It does not promote P2/P3 or
 substitute development fixtures for published, scientific or sustained evidence.
+
+## 2026-12-26 public maintenance follow-up
+
+- [~] Reproduced the static checking and engineering plan mismatches on
+  71457d35 and checked the T10 and T17 repairs separately. The installed
+  maintenance queue stays in handoff mode.
+- [!] The offline run of `bash scripts/harness.sh` passed 3,027 tests,
+  skipped 6 and failed 6. The r10 adapter and runner bindings and T14
+  toolchain lock require steward reconciliation. The bootstrap check
+  also rejects the frozen adapter. No additional bootstrap drift is proven.
+  No freeze, release or maturity status changes are authorized by this run.
+
+## 2026-12-26 T09 receiving follow-up
+
+- [~] Reconciled #292 and #293 at 502dae3. The maintenance receipt from run
+  51966490918 identified failed native checks and had no open PRs or queued
+  tasks. The T09 repair addresses CI and quality without changing protocol
+  files or promoting the observer to a writer.
+- [!] Native replay and the full mutation campaign require their own evidence.
+  Keep the benchmark gates open until the hosted results are verified.
+
+- [~] The r11 diagnostic repair passed 3,047 tests with six skips and
+  92.79% branch-aware coverage. The locked free-threaded run passed 1,193
+  tests with four skips. These apply to the diagnostic repair before the
+  separate native workspace test correction.
