@@ -35,14 +35,13 @@ image = []
 dev = [
   "coverage[toml]>=7.15",
   "hypothesis>=6.165",
-  "basedpyright>=1.39",
   "pytest>=9.1",
   "pytest-cov>=7.1",
   "pytest-randomly>=3.16",
   "pytest-timeout>=2.3",
   "pytest-xdist>=3.6",
-  "ruff>=0.16",
-  "ty>=0.0.74",
+  "ruff>=0.17.8,<0.18",
+  "ty>=1.5.0,<2",
 ]
 mutation = [
   "mutmut>=3.7",
@@ -141,15 +140,13 @@ ignore = ["E501"]
 known-first-party = ["pelicanbench"]
 
 
-[tool.pyright]
-pythonVersion = "3.14"
-typeCheckingMode = "strict"
+[tool.ty.environment]
+python-version = "3.14"
+python-platform = "linux"
+
+[tool.ty.src]
 include = ["src"]
 exclude = [".agents/plugins/conductor", "artifacts", "dist"]
-reportMissingTypeStubs = "warning"
-reportUnknownMemberType = "error"
-reportUnknownArgumentType = "error"
-reportUnknownVariableType = "error"
 
 [tool.mutmut]
 source_paths = ["src/pelicanbench"]
