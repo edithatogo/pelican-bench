@@ -186,3 +186,6 @@ also_copy = []
 mutate_only_covered_lines = true
 max_stack_depth = 12
 pytest_add_cli_args = ["-o", "addopts=-q"]
+
+[tool.pyright]
+typeCheckingMode = "strict"
