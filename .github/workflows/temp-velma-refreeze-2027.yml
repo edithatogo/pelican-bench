@@ -1,6 +1,7 @@
 name: temp-velma-refreeze-2027
 on:
-  workflow_dispatch:
+  push:
+    branches: [fix/pelican-refreeze]
 permissions:
   contents: write
 jobs:
