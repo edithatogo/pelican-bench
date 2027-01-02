@@ -42,8 +42,6 @@ jobs:
         run: ruff format --check src tests scripts hf
       - name: ty fast typing
         run: ty check src/pelicanbench
-      - name: basedpyright canonical typing
-        run: basedpyright src/pelicanbench/adapters.py src/pelicanbench/verification.py
       - name: Nightly Rust conformance
         run: |
           rustup toolchain install nightly --profile minimal --component clippy
