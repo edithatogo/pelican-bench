@@ -1,0 +1,34 @@
+name: temp-velma-refreeze-2027
+on:
+  push:
+    branches: [fix/pelican-refreeze]
+permissions:
+  contents: write
+jobs:
+  refreeze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - run: pip install uv && uv lock
+      - name: Rebind renderer hashes
+        run: |
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          f=Path('benchmark/toolchains/renderer-current.json')
+          d=json.loads(f.read_text())
+          for name in ('pyproject.toml','uv.lock'):
+              d['inputs'][name]=hashlib.sha256(Path(name).read_bytes()).hexdigest()
+          f.write_text(json.dumps(d,indent=2,sort_keys=True)+'\n')
+          PY
+      - run: python3 scripts/validate_t14_prefreeze_preparation.py
+      - name: Commit lock
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add pyproject.toml uv.lock benchmark/toolchains/renderer-current.json
+          git diff --cached --stat
+          git commit -m 'fix(python): lock basedpyright and re-freeze toolchain hashes'
+          git push origin HEAD:${{ github.ref_name }}
