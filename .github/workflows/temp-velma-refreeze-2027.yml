@@ -24,7 +24,7 @@ jobs:
               s=s.rstrip()+'\n\n[tool.pyright]\ntypeCheckingMode = "strict"\n'
           p.write_text(s)
           q=Path('.github/workflows/quality.yml'); t=q.read_text()
-          old='      - name: Type check (ty)\n        run: uv run --extra dev ty check src tests\n'
+          old='      - name: Type check with ty\n        run: uv run ty check --python-version 3.14\n'
           new=old+'      - name: Type check (basedpyright version)\n        run: uv run --extra dev basedpyright --version\n      - name: Type check (basedpyright)\n        run: uv run --extra dev basedpyright src tests\n'
           if 'basedpyright' not in t:
               assert old in t, 'quality ty step not found'
