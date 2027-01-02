@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add pyproject.toml uv.lock .github/workflows/quality.yml benchmark/toolchains/renderer-current.json
+          git add pyproject.toml uv.lock benchmark/toolchains/renderer-current.json
           git diff --cached --stat
           git commit -m 'fix(python): restore basedpyright and re-freeze toolchain hashes'
           git push origin HEAD:${{ github.ref_name }}
