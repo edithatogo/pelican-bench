@@ -24,9 +24,9 @@
   ],
   "evidence_level": "E2",
   "inputs": {
-    "pyproject.toml": "1c19100d35bf9f2d73bfbcd28bdb76baecf8bf89050c0445344dcdce83a75ea1",
+    "pyproject.toml": "2a1cf6b8547a012dfb4ae5fb35cc51b28e1f4ea5d497329530c37f992b151ead",
     "src/pelicanbench/render.py": "223c3c8b63f3807ed70c256b9befb6c7346f5100a1cf63deb7a6b3b565182b02",
-    "uv.lock": "aa6ae3f2d1ef7a5dad4ee8371753842e9073d2d45790ccf851f9beee508a3e5e"
+    "uv.lock": "69316dd01b2f04a978f63706b96ec92e4ca9d2a95634b6458c9f15ccb0be5ceb"
   },
   "limitation": "Two public fixture comparisons and renderer bridge; no T14 or empirical promotion.",
   "observed_at": "2026-12-26T13:27:24.058488Z",
